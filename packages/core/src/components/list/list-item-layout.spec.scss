@@ -1,12 +1,16 @@
-// The default theme's list and button styles, which specs don't load otherwise.
+// The default theme's list, button and typography styles, which specs don't load otherwise.
 @use "@liquid-js/lyr-core/styles/all" as *;
 @use "list.component.theme" as list;
 @use "../button/button.component.theme" as button;
+@use "../../styles/global/overrides";
 
 $nb-enabled-themes: (default);
 
 @include nb-install {
     @include nb-theme-base;
+
+    // The global link look, which a link that covers an item doesn't take.
+    @include overrides.nb-theme-overrides;
     @include list.nb-list-theme;
     @include button.nb-buttons-theme;
 }

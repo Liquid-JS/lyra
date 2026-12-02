@@ -2,7 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { userEvent } from 'vitest/browser'
 
-import { NbButtonModule, NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonModule, NbListItemLinkDirective, NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -18,12 +18,15 @@ import { NbButtonModule, NbListModule, NbThemeModule } from '@liquid-js/lyr-core
           <nb-list-item-actions><button nbButton size="small" class="pay">Pay</button></nb-list-item-actions>
         </nb-list-item>
         <nb-list-item class="plain"><span class="one">One</span><span class="two">Two</span></nb-list-item>
+        <nb-list-item class="pressable">
+          <nb-list-item-title><button nbListItemLink type="button" class="button-link">Join</button></nb-list-item-title>
+        </nb-list-item>
       </nb-list>
     </div>
   `,
     styleUrl: './list-item-layout.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbListModule, NbButtonModule]
+    imports: [NbListModule, NbListItemLinkDirective, NbButtonModule]
 })
 class ListItemHostComponent {}
 
@@ -73,6 +76,19 @@ describe('nb-list-item layout and nbListItemLink', () => {
         expect(hitAt('nb-list-item-description')).toBe(element('.link'))
         expect(hitAt('.start')).toBe(element('.link'))
         expect(hitAt('.pay')).toBe(element('.pay'))
+    })
+
+    it('should draw a link or a button that covers the item as its title, not as a link or a button', () => {
+        for (const selector of ['.link', '.button-link']) {
+            const style = getComputedStyle(element(selector))
+            expect(style.color).toBe(getComputedStyle(element(selector).parentElement as HTMLElement).color)
+            expect(style.textDecorationLine).toBe('none')
+        }
+        const button = getComputedStyle(element('.button-link'))
+        expect(button.backgroundColor).toBe('rgba(0, 0, 0, 0)')
+        expect(button.borderTopWidth).toBe('0px')
+        expect(button.paddingInlineStart).toBe('0px')
+        expect(rect('.button-link').left).toBeCloseTo(rect('.pressable nb-list-item-title').left, 0)
     })
 
     it('should show the link\'s hover on the item', async () => {

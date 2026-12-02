@@ -93,7 +93,9 @@
         line-height: nb-theme(text-paragraph-2-line-height);
     }
 
-    a {
+    // A link that covers a card or a list item, e.g. its title, is that text, which the card or item shows the states
+    // of: it doesn't look like a link.
+    a:where(:not(.card-link, .list-item-link)) {
         color: nb-theme(link-text-color);
         text-decoration: nb-theme(link-text-decoration);
         font-size: inherit;

@@ -55,8 +55,9 @@ import {
  * </nb-list-item>
  * ```
  *
- * An item that leads somewhere has an `nbListItemLink`, usually in its title: it covers the whole item, so the
- * item responds to hover, presses and focus as one, while its actions stay their own.
+ * An item that leads somewhere has an `nbListItemLink`, an `<a>`, or a `<button>` for an action, usually its title: it
+ * covers the whole item, so the item responds to hover, presses and focus as one, while its actions stay their own.
+ * It's drawn as the title, not as a link or a button.
  * @stacked-example(Item layout and links, list/list-item-layout.component)
  *
  * A list that scrolls, e.g. one with a fixed height, takes the keyboard focus so it can be scrolled with the keys; a
@@ -201,7 +202,8 @@ export class NbListItemActionsComponent {}
 
 /**
  * Makes a link or button in a `nb-list-item`, usually its title, cover the whole item: a click anywhere on the item
- * follows it, and the item shows its hover, active and focus states. Its actions stay clickable on their own.
+ * follows it, and the item shows its hover, active and focus states. Its actions stay clickable on their own. It looks
+ * like the text it's in, e.g. the title, not a link or a button; a class on it gives it a look of its own.
  *
  * ```html
  * <nb-list-item>

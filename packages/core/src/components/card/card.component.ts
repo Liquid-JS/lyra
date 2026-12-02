@@ -143,8 +143,8 @@ export class NbCardActionsComponent {}
  * @stacked-example(Card Appearances, card/card-appearances.component)
  *
  * A card that leads somewhere has an `nbCardLink`: a link or button inside it, usually its title, that covers the
- * whole card, so the card responds to hover, presses and focus as one. Other buttons and links in the card stay
- * their own. Screen readers find the link with its own text, so give it one that names the card:
+ * whole card, so the card responds to hover, presses and focus as one. It's drawn as the text it's in, e.g. the
+ * header's, not as a link or a button. Other buttons and links in the card stay their own. Screen readers find the link with its own text, so give it one that names the card:
  * @stacked-example(Interactive Card, card/card-interactive.component)
  *
  * A card has no margin of its own: space cards with the layout around them, e.g. a grid's `gap`, or the theme's
@@ -250,7 +250,8 @@ export class NbCardComponent {
 /**
  * Makes a link or button inside a `nb-card`, usually its title, cover the whole card: a click anywhere on the card
  * follows it, and the card shows its hover, active and focus states. Other buttons and links in the card stay
- * clickable on their own.
+ * clickable on their own. It looks like the text it's in, e.g. the header's, not a link or a button; a class on it gives
+ * it a look of its own.
  *
  * ```html
  * <nb-card>
