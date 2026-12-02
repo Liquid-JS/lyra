@@ -1,5 +1,5 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join, posix, resolve } from 'node:path'
 import * as ts from 'typescript'
 import { collectSourceFiles, extractApi, type DocClass } from './api.ts'
 import { exportThemes } from './themes.ts'
@@ -109,7 +109,17 @@ function exampleFiles(id: string): string[] {
     if (EXTENSIONS.some((extension) => id.endsWith(`.${extension}`))) {
         return [id]
     }
-    return EXTENSIONS.map((extension) => `${id}.${extension}`).filter((file) => existsSync(join(examplesDir, file)))
+    const own = (base: string) => EXTENSIONS.map((extension) => `${base}.${extension}`).filter((file) => existsSync(join(examplesDir, file)))
+    const files = own(id)
+    // The example's own parts it imports, e.g. a custom calendar cell, which a reader needs to make it.
+    const script = files.find((file) => file.endsWith('.ts'))
+    if (script) {
+        for (const [, path] of readFileSync(join(examplesDir, script), 'utf8').matchAll(/from '(\.{1,2}\/[^']+)'/g)) {
+            const base = posix.join(posix.dirname(id), path)
+            files.push(...own(base).filter((file) => !files.includes(file)))
+        }
+    }
+    return files
 }
 
 // A page whose `source` names a class the API doesn't have breaks the whole docs app at runtime, so fail here instead,
