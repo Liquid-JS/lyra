@@ -9,6 +9,10 @@ export const LAYOUT_ROUTES: Routes = [
         ],
         children: [
             {
+                path: 'layout-adaptive.component',
+                loadComponent: () => import('./layout-adaptive.component').then((m) => m.LayoutAdaptiveComponent)
+            },
+            {
                 path: 'layout-column-left.component',
                 loadComponent: () => import('./layout-column-left.component').then((m) => m.LayoutColumnLeftComponent)
             },

@@ -1,0 +1,1 @@
+var n=[{path:`input-group-showcase.component`,loadComponent:()=>import(`./chunk-CGMLTB1e.js`).then(o=>o.InputGroupShowcaseComponent)},{path:`input-group-full-width.component`,loadComponent:()=>import(`./chunk-CPL1Qzic.js`).then(o=>o.InputGroupFullWidthComponent)}];export{n as INPUT_GROUP_ROUTES};

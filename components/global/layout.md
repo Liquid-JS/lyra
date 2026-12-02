@@ -1,0 +1,594 @@
+# Layout
+
+## NbLayoutComponent
+
+The page's frame: a header, sidebars, columns and a footer. The components go inside it; it also applies the theme
+and holds the overlays.
+
+### Example: Showcase
+
+`layout/layout-showcase.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { NbLayoutComponent, NbLayoutHeaderComponent, NbLayoutColumnComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-showcase',
+    templateUrl: './layout-showcase.component.html',
+    imports: [NbLayoutComponent, NbLayoutHeaderComponent, NbLayoutColumnComponent]
+})
+export class LayoutShowcaseComponent {}
+```
+
+`layout/layout-showcase.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-header>Awesome Company</nb-layout-header>
+    <nb-layout-column class="colored-column-warning">Left column</nb-layout-column>
+    <nb-layout-column class="colored-column-danger">Right column</nb-layout-column>
+</nb-layout>
+```
+
+```html
+<nb-layout>
+ <nb-layout-header></nb-layout-header>
+ <nb-layout-footer></nb-layout-footer>
+ <nb-layout-column></nb-layout-column>
+ <nb-sidebar></nb-sidebar>
+</nb-layout>
+```
+### Installation
+
+Import `NbLayoutComponent`, `NbLayoutHeaderComponent`, `NbLayoutColumnComponent` and `NbLayoutFooterComponent` into
+your standalone component:
+```ts
+@Component({
+  imports: [NbLayoutComponent, NbLayoutHeaderComponent, NbLayoutColumnComponent, NbLayoutFooterComponent],
+})
+export class PageComponent { }
+```
+
+With NgModules:
+
+Import `NbLayoutModule` to your app module.
+```ts
+@NgModule({
+  imports: [
+    // ...
+    NbLayoutModule,
+  ],
+})
+export class AppModule { }
+```
+### Usage
+The layout is at least as tall as the view port (`layout-min-height`). The page scrolls as a whole by default;
+with `withScroll`, the layout's own container scrolls instead, so the body has no scrollbar. `windowMode` turns
+the layout into a floating window, centred under a margin on wide screens, and scrolls inside it.
+
+Overlays, e.g. dialogs, popovers and toasts, are attached to the layout, so they lie over everything in it. The
+layout also applies the theme: on a theme change it puts the theme's `nb-theme-<name>` class on the body, which
+the theme's styles are scoped to. See [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md).
+
+### Example: Layout With Footer
+
+`layout/layout-w-footer.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbLayoutComponent,
+    NbLayoutHeaderComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-w-footer-showcase',
+    templateUrl: './layout-w-footer.component.html',
+    imports: [NbLayoutComponent, NbLayoutHeaderComponent, NbLayoutColumnComponent, NbLayoutFooterComponent]
+})
+export class LayoutWFooterComponent {}
+```
+
+`layout/layout-w-footer.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-header>Awesome Company</nb-layout-header>
+    <nb-layout-column class="colored-column-basic">Hello World!</nb-layout-column>
+    <nb-layout-footer>Contact us</nb-layout-footer>
+</nb-layout>
+```
+
+An app that draws under a phone's notch and home bar, with `viewport-fit=cover` in its viewport meta tag, keeps
+them clear: the header's colour reaches the top of the screen with its bar below the notch, an open drawer and a
+fixed footer reach its edges with their content clear of them, and the page and toasts stay inside them, also held
+sideways. The browser gives the insets; a native shell that knows them otherwise sets `--nb-safe-area-top`,
+`--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`.
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+With `center`, the columns take the theme's `layout-content-width` and sit in the middle of wider screens:
+
+```html
+<nb-layout center>
+  <nb-layout-header>Awesome Company</nb-layout-header>
+
+  <nb-layout-column>
+    Hello World!
+  </nb-layout-column>
+
+  <nb-layout-footer>Contact us</nb-layout-footer>
+</nb-layout>
+```
+
+The columns pad the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and
+`layout-small-padding` below 768 px; a block that runs edge to edge, e.g. a hero, needs them at 0, and its own
+padding. The header is `header-height` tall, padded by `header-padding` at every width.
+
+One layout serves every screen. From `md` up, the header holds the sections as tabs (`nb-route-tabset
+outlet="false"`) and the actions; below it, `*nbShownBelow` shows a menu button that opens a drawer (`nb-sidebar
+drawer`), `nb-actions collapse="menu"` folds the actions into a menu, and the sections are a tab bar along the bottom
+(`appearance="bar"` in a fixed footer):
+
+### Example: Adaptive
+
+`layout/layout-adaptive.component.ts`:
+
+```ts
+import { Component, computed, inject } from '@angular/core'
+import { toSignal } from '@angular/core/rxjs-interop'
+import { ActivatedRoute } from '@angular/router'
+import { map } from 'rxjs'
+import {
+    NbActionComponent,
+    NbActionsComponent,
+    NbButtonComponent,
+    NbCardModule,
+    NbIconComponent,
+    NbLayoutModule,
+    NbMenuComponent,
+    NbRouteTabsetComponent,
+    NbSidebarModule,
+    NbSidebarService,
+    NbUserComponent,
+    type NbMenuItem,
+    type NbRouteTab
+} from '@liquid-js/lyr-core'
+
+/**
+ * One layout for every screen: from `md` up, the header holds the brand, the sections as tabs, the actions and the
+ * user; below it, a menu button opens a drawer with the account's links, the actions fold into a menu, and the
+ * sections are a tab bar along the bottom.
+ */
+@Component({
+    selector: 'nb-layout-adaptive',
+    template: `
+    <nb-layout>
+      <nb-layout-header fixed>
+        <button *nbShownBelow="'md'" nbButton ghost type="button" aria-label="Open the menu"
+          (click)="sidebar.toggle(false, 'drawer')">
+          <nb-icon icon="menu-outline" />
+        </button>
+        <span class="brand">Acme</span>
+        <nb-route-tabset *nbShownAbove="'md'" class="sections" [tabs]="headerSections" outlet="false" />
+        <nb-actions size="small" collapse="menu" below="md" class="actions">
+          <nb-action icon="search-outline" title="Search" />
+          <nb-action icon="bell-outline" title="Notifications" badgeDot badgeStatus="danger" />
+          <nb-action *nbShownAbove="'md'">
+            <nb-user name="Jane Doe" title="Designer" size="small" />
+          </nb-action>
+        </nb-actions>
+      </nb-layout-header>
+
+      <nb-sidebar *nbShownBelow="'md'" fixed drawer tag="drawer" state="collapsed">
+        <nb-sidebar-header>
+          <nb-user name="Jane Doe" title="Designer" size="large" />
+        </nb-sidebar-header>
+        <nb-menu [items]="account" />
+      </nb-sidebar>
+
+      <nb-layout-column>
+        <nb-card>
+          <nb-card-header>{{ section() }}</nb-card-header>
+          <nb-card-body>The page's content. Make the window narrower than 768 px to see the phone's layout.</nb-card-body>
+        </nb-card>
+      </nb-layout-column>
+
+      <nb-layout-footer *nbShownBelow="'md'" fixed>
+        <nb-route-tabset [tabs]="sections" outlet="false" appearance="bar" />
+      </nb-layout-footer>
+    </nb-layout>
+  `,
+    styles: `
+    .brand {
+      font-weight: 700;
+      margin-inline-end: 2rem;
+    }
+
+    /* In the header, the tabs' line is the header's edge, and they take the room between the brand and the actions. */
+    .sections {
+      --route-tabset-divider-width: 0;
+
+      flex: 1;
+      margin-inline-end: 2rem;
+    }
+
+    .actions {
+      margin-inline-start: auto;
+    }
+  `,
+    imports: [
+        NbLayoutModule,
+        NbSidebarModule,
+        NbMenuComponent,
+        NbActionsComponent,
+        NbActionComponent,
+        NbButtonComponent,
+        NbIconComponent,
+        NbUserComponent,
+        NbRouteTabsetComponent,
+        NbCardModule
+    ]
+})
+export class LayoutAdaptiveComponent {
+    readonly sidebar = inject(NbSidebarService)
+
+    // The sections are this page with a query parameter here; an app's are its routes, e.g. `/inbox`.
+    readonly sections: NbRouteTab[] = [
+        { title: 'Today', icon: 'home-outline', route: [], queryParams: { section: 'today' } },
+        { title: 'Inbox', icon: 'email-outline', route: [], queryParams: { section: 'inbox' }, badgeText: '3', badgeStatus: 'danger' },
+        { title: 'Projects', icon: 'folder-outline', route: [], queryParams: { section: 'projects' } },
+        { title: 'Reports', icon: 'bar-chart-outline', route: [], queryParams: { section: 'reports' } }
+    ]
+
+    // The header's tabs are titles alone; the phone's bar has the icons too.
+    readonly headerSections = this.sections.map(({ icon: _icon, ...tab }) => tab)
+
+    readonly account: NbMenuItem[] = [
+        { title: 'Profile', icon: 'person-outline' },
+        { title: 'Settings', icon: 'settings-2-outline' },
+        { title: 'Sign out', icon: 'log-out-outline' }
+    ]
+
+    private readonly query = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('section') ?? 'today')))
+    protected readonly section = computed(() => this.sections.find((tab) => tab.queryParams?.['section'] === this.query())?.title ?? 'Today')
+}
+```
+
+### Inputs
+
+- `center`: `boolean` — The columns take the theme's `layout-content-width` and sit in the middle of wider screens.
+- `restoreScrollTop`: `boolean` — Scrolls to the top when the router navigates to another path; on by default.
+- `windowMode`: `boolean` — The layout, with its sidebars and fixed header, floats like a window: centred, with a margin above it, on screens wider than the theme's `$layout-window-mode-max-width`. The layout scrolls inside, as with `withScroll`.
+- `withScroll`: `boolean` — The layout's own container scrolls, rather than the page; `windowMode` implies it.
+
+### Properties
+
+- `withScrollValue`: `Signal<boolean>` — Whether the scrollbars are on the layout: with `withScroll`, or in window mode.
+- `withSubheader`: `WritableSignal<boolean>` — Whether the layout has a subheader, which `nb-layout-header` sets.
+
+### Methods
+
+- `getDimensions(): NbLayoutDimensions` — The client and scroll size of what scrolls: the layout's container with `withScroll`, the document otherwise.
+- `getScrollPosition(): NbScrollPosition` — The scroll position of what scrolls: the layout's container with `withScroll`, the window otherwise.
+- `ngAfterViewInit(): void`
+- `ngOnDestroy(): void`
+- `onResize(event: Event): void`
+- `onScroll($event: Event): void`
+
+### Theme variables
+
+- `layout-background-color`: `#edf1f7`, following `background-basic-color-3`
+- `layout-text-color`: `#222b45`, following `text-basic-color`
+- `layout-text-font-family`: `Inter, sans-serif`, following `text-paragraph-font-family`
+- `layout-text-font-size`: `0.9375rem`, following `text-paragraph-font-size`
+- `layout-text-font-weight`: `400`, following `text-paragraph-font-weight`
+- `layout-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
+- `layout-min-height`: `100dvh`
+- `layout-content-width`: `900px`
+- `layout-window-mode-min-width`: `300px`
+- `layout-window-mode-background-color`: `#edf1f7`, following `background-basic-color-3`
+- `layout-window-mode-padding-top`: `4.75rem`
+- `layout-window-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `layout-padding`: `2.25rem,2.25rem,0.75rem`
+- `layout-medium-padding`: `1.5rem,1.5rem,0.5rem`
+- `layout-small-padding`: `1rem,1rem,0`
+- `layout-scrollbar-background-color`: `#f7f9fc`, following `scrollbar-background-color`
+- `layout-scrollbar-color`: `#e4e9f2`, following `scrollbar-color`
+- `layout-scrollbar-width`: `0.3125rem`, following `scrollbar-width`
+
+## NbLayoutHeaderComponent
+
+The page's header, above the columns and sidebars. A `fixed` header stays at the top of the view port while the
+page scrolls, and the sidebars start below it:
+
+### Example: Fixed Header
+
+`layout/layout-fixed-header.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { NbLayoutComponent, NbLayoutHeaderComponent, NbLayoutColumnComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-fixed-header',
+    templateUrl: './layout-fixed-header.component.html',
+    imports: [NbLayoutComponent, NbLayoutHeaderComponent, NbLayoutColumnComponent]
+})
+export class LayoutFixedHeaderComponent {}
+```
+
+`layout/layout-fixed-header.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-header fixed>Awesome Company</nb-layout-header>
+    <nb-layout-column class="colored-column-basic">Hello World!</nb-layout-column>
+</nb-layout>
+```
+
+A `subheader` header sits beside the sidebar, above the columns, rather than above the sidebar:
+```html
+<nb-layout-header subheader></nb-layout-header>
+```
+
+### Example: Subheader
+
+`layout/layout-sidebar-subheader.component.ts`:
+
+```ts
+import { Component, inject } from '@angular/core'
+import {
+    NbSidebarService,
+    NbLayoutComponent,
+    NbLayoutHeaderComponent,
+    NbLayoutColumnComponent,
+    NbSidebarComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-sidebar-subheader',
+    templateUrl: './layout-sidebar-subheader.component.html',
+    imports: [NbLayoutComponent, NbLayoutHeaderComponent, NbSidebarComponent, NbLayoutColumnComponent]
+})
+export class LayoutSidebarSubheaderComponent {
+    private readonly sidebarService = inject(NbSidebarService)
+
+    toggle() {
+        this.sidebarService.toggle(true)
+        return false
+    }
+}
+```
+
+`layout/layout-sidebar-subheader.component.html`:
+
+```html
+<nb-layout>
+
+    <nb-layout-header subheader>
+        <a href="#"
+            (click)="toggle()"><i class="nb-menu"></i></a>
+    </nb-layout-header>
+
+    <nb-sidebar />
+
+    <nb-layout-column class="colored-column-basic">Layout Content</nb-layout-column>
+</nb-layout>
+```
+
+The sidebar then has no shadow, and the header can't be `fixed`.
+
+A layout can have both, a fixed header and a subheader:
+
+### Example: Subheader
+
+`layout/layout-subheader.component.ts`:
+
+```ts
+import { Component, inject } from '@angular/core'
+import {
+    NbSidebarService,
+    NbLayoutComponent,
+    NbLayoutHeaderComponent,
+    NbLayoutColumnComponent,
+    NbActionsComponent,
+    NbActionComponent,
+    NbSidebarComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-subheader',
+    templateUrl: './layout-subheader.component.html',
+    imports: [
+        NbLayoutComponent,
+        NbLayoutHeaderComponent,
+        NbActionsComponent,
+        NbActionComponent,
+        NbSidebarComponent,
+        NbLayoutColumnComponent
+    ]
+})
+export class LayoutSubheaderComponent {
+    private readonly sidebarService = inject(NbSidebarService)
+
+    toggle() {
+        this.sidebarService.toggle(true)
+        return false
+    }
+}
+```
+
+`layout/layout-subheader.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-header fixed>
+        <a href="#"
+            (click)="toggle()"><i class="nb-menu"></i></a>
+    </nb-layout-header>
+
+    <nb-layout-header subheader>
+        <nb-actions>
+            <nb-action icon="home-outline" />
+            <nb-action icon="search-outline" />
+            <nb-action icon="edit-outline" />
+        </nb-actions>
+    </nb-layout-header>
+
+    <nb-sidebar />
+
+    <nb-layout-column class="colored-column-basic">Layout Content</nb-layout-column>
+</nb-layout>
+```
+
+### Inputs
+
+- `fixed`: `boolean` — The header stays at the top of the view port while the page scrolls.
+- `subheader`: `boolean` — The header sits beside the sidebar, above the columns; it can't be `fixed`, and the sidebar loses its shadow.
+
+### Properties
+
+- `fixedValue`: `Signal<boolean>` — A subheader can't be fixed; the `fixed` input is kept, so it applies again when `subheader` is turned off.
+
+### Theme variables
+
+- `header-background-color`: `#ffffff`, following `background-basic-color-1`
+- `header-text-color`: `#222b45`, following `text-basic-color`
+- `header-text-font-family`: `Inter, sans-serif`, following `text-paragraph-font-family`
+- `header-text-font-size`: `0.9375rem`, following `text-paragraph-font-size`
+- `header-text-font-weight`: `400`, following `text-paragraph-font-weight`
+- `header-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
+- `header-height`: `4.5rem`
+- `header-padding`: `1.25rem`
+- `header-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+
+## NbLayoutColumnComponent
+
+A column of the layout's content, between the sidebars; a layout can have any number. The columns share the width
+in the order they're written, in the page's direction; `start` moves one to the start edge, `left` to the left
+edge whatever the direction:
+
+### Example: Column Left
+
+`layout/layout-column-left.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { NbLayoutComponent, NbLayoutColumnComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-column-left',
+    templateUrl: './layout-column-left.component.html',
+    imports: [NbLayoutComponent, NbLayoutColumnComponent]
+})
+export class LayoutColumnLeftComponent {}
+```
+
+`layout/layout-column-left.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-column class="colored-column-warning">Second</nb-layout-column>
+    <nb-layout-column class="colored-column-info">Third</nb-layout-column>
+    <nb-layout-column left
+        class="colored-column-success">First (but third in template)</nb-layout-column>
+</nb-layout>
+```
+
+### Inputs
+
+- `left`: `boolean` — Moves the column to the left edge, whatever the direction of the page; `start` takes precedence.
+- `start`: `boolean` — Moves the column to the start edge: the left in a left to right page, the right in a right to left one.
+
+## NbLayoutFooterComponent
+
+The page's footer, under the columns, beside the sidebars. A `fixed` footer stays at the bottom of the view port
+while the columns scroll past it, clear of a phone's home bar, e.g. with a phone's navigation in it, shown only on
+narrow screens with `*nbShownBelow`:
+
+```html
+<nb-layout-footer fixed *nbShownBelow="'md'">
+  <nb-route-tabset [tabs]="sections" outlet="false" appearance="bar" />
+</nb-layout-footer>
+```
+
+A fixed footer's height is `--nb-layout-footer-height` on the layout, for what the page fixes above it, e.g. a
+booking bar over a phone's tab bar: `bottom: var(--nb-layout-footer-height, 0px)`. It follows the footer's size, and
+goes with the footer.
+
+### Inputs
+
+- `fixed`: `boolean` — The footer stays at the bottom of the view port while the columns scroll past it.
+
+### Theme variables
+
+- `footer-background-color`: `#ffffff`, following `background-basic-color-1`
+- `footer-text-color`: `#222b45`, following `text-basic-color`
+- `footer-text-font-family`: `Inter, sans-serif`, following `text-paragraph-font-family`
+- `footer-text-font-size`: `0.9375rem`, following `text-paragraph-font-size`
+- `footer-text-font-weight`: `400`, following `text-paragraph-font-weight`
+- `footer-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
+- `footer-text-highlight-color`: `#3469d1`, following `text-primary-color`
+- `footer-padding`: `1.25rem`
+- `footer-divider-color`: `#edf1f7`, following `divider-color`
+- `footer-divider-style`: `solid`, following `divider-style`
+- `footer-divider-width`: `1px`, following `divider-width`
+- `footer-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+
+## NbShownAboveDirective
+
+Shows its content only while the window is as wide as a media breakpoint or wider, e.g. a header's tabs, where a
+phone has them along the bottom:
+
+```html
+<nb-route-tabset *nbShownAbove="'md'" [tabs]="sections" outlet="false" />
+```
+
+Until `nb-layout` measures the window, e.g. on the server, the content is shown. Import `NbShownAboveDirective`
+into your standalone component, or `NbLayoutModule`, which has it.
+
+### Inputs
+
+- `nbShownAbove`: `string` — The media breakpoint, e.g. `md`, 768 px wide unless the app sets others (`DEFAULT_MEDIA_BREAKPOINTS`).
+
+## NbShownBelowDirective
+
+Shows its content only while the window is narrower than a media breakpoint, e.g. a phone's navigation along the
+bottom, or the button that opens a phone's drawer:
+
+```html
+<nb-layout-footer fixed *nbShownBelow="'md'">
+  <nb-route-tabset [tabs]="sections" outlet="false" appearance="bar" />
+</nb-layout-footer>
+```
+
+Until `nb-layout` measures the window, e.g. on the server, the content isn't shown. Import `NbShownBelowDirective`
+into your standalone component, or `NbLayoutModule`, which has it.
+
+### Inputs
+
+- `nbShownBelow`: `string` — The media breakpoint, e.g. `md`, 768 px wide unless the app sets others (`DEFAULT_MEDIA_BREAKPOINTS`).
+
+## NbLtrDirective
+
+Shows its content only while the layout's direction is left to right; see `NbLayoutDirectionService`.
+
+```html
+<div *nbLtr>Shown in a left to right page</div>
+```
+
+## NbRtlDirective
+
+Shows its content only while the layout's direction is right to left; see `NbLayoutDirectionService`.
+
+```html
+<div *nbRtl>Shown in a right to left page</div>
+```
+
+This page on the web: https://liquid-js.github.io/lyra/components/global/layout/

@@ -1,0 +1,118 @@
+import { Component, computed, inject } from '@angular/core'
+import { toSignal } from '@angular/core/rxjs-interop'
+import { ActivatedRoute } from '@angular/router'
+import { map } from 'rxjs'
+import {
+    NbActionComponent,
+    NbActionsComponent,
+    NbButtonComponent,
+    NbCardModule,
+    NbIconComponent,
+    NbLayoutModule,
+    NbMenuComponent,
+    NbRouteTabsetComponent,
+    NbSidebarModule,
+    NbSidebarService,
+    NbUserComponent,
+    type NbMenuItem,
+    type NbRouteTab
+} from '@liquid-js/lyr-core'
+
+/**
+ * One layout for every screen: from `md` up, the header holds the brand, the sections as tabs, the actions and the
+ * user; below it, a menu button opens a drawer with the account's links, the actions fold into a menu, and the
+ * sections are a tab bar along the bottom.
+ */
+@Component({
+    selector: 'nb-layout-adaptive',
+    template: `
+    <nb-layout>
+      <nb-layout-header fixed>
+        <button *nbShownBelow="'md'" nbButton ghost type="button" aria-label="Open the menu"
+          (click)="sidebar.toggle(false, 'drawer')">
+          <nb-icon icon="menu-outline" />
+        </button>
+        <span class="brand">Acme</span>
+        <nb-route-tabset *nbShownAbove="'md'" class="sections" [tabs]="headerSections" outlet="false" />
+        <nb-actions size="small" collapse="menu" below="md" class="actions">
+          <nb-action icon="search-outline" title="Search" />
+          <nb-action icon="bell-outline" title="Notifications" badgeDot badgeStatus="danger" />
+          <nb-action *nbShownAbove="'md'">
+            <nb-user name="Jane Doe" title="Designer" size="small" />
+          </nb-action>
+        </nb-actions>
+      </nb-layout-header>
+
+      <nb-sidebar *nbShownBelow="'md'" fixed drawer tag="drawer" state="collapsed">
+        <nb-sidebar-header>
+          <nb-user name="Jane Doe" title="Designer" size="large" />
+        </nb-sidebar-header>
+        <nb-menu [items]="account" />
+      </nb-sidebar>
+
+      <nb-layout-column>
+        <nb-card>
+          <nb-card-header>{{ section() }}</nb-card-header>
+          <nb-card-body>The page's content. Make the window narrower than 768 px to see the phone's layout.</nb-card-body>
+        </nb-card>
+      </nb-layout-column>
+
+      <nb-layout-footer *nbShownBelow="'md'" fixed>
+        <nb-route-tabset [tabs]="sections" outlet="false" appearance="bar" />
+      </nb-layout-footer>
+    </nb-layout>
+  `,
+    styles: `
+    .brand {
+      font-weight: 700;
+      margin-inline-end: 2rem;
+    }
+
+    /* In the header, the tabs' line is the header's edge, and they take the room between the brand and the actions. */
+    .sections {
+      --route-tabset-divider-width: 0;
+
+      flex: 1;
+      margin-inline-end: 2rem;
+    }
+
+    .actions {
+      margin-inline-start: auto;
+    }
+  `,
+    imports: [
+        NbLayoutModule,
+        NbSidebarModule,
+        NbMenuComponent,
+        NbActionsComponent,
+        NbActionComponent,
+        NbButtonComponent,
+        NbIconComponent,
+        NbUserComponent,
+        NbRouteTabsetComponent,
+        NbCardModule
+    ]
+})
+export class LayoutAdaptiveComponent {
+    readonly sidebar = inject(NbSidebarService)
+
+    // The sections are this page with a query parameter here; an app's are its routes, e.g. `/inbox`.
+    readonly sections: NbRouteTab[] = [
+        { title: 'Today', icon: 'home-outline', route: [], queryParams: { section: 'today' } },
+        { title: 'Inbox', icon: 'email-outline', route: [], queryParams: { section: 'inbox' }, badgeText: '3', badgeStatus: 'danger' },
+        { title: 'Projects', icon: 'folder-outline', route: [], queryParams: { section: 'projects' } },
+        { title: 'Reports', icon: 'bar-chart-outline', route: [], queryParams: { section: 'reports' } }
+    ]
+
+    // The header's tabs are titles alone; the phone's bar has the icons too.
+    readonly headerSections = this.sections.map(({ icon: _icon, ...tab }) => tab)
+
+    readonly account: NbMenuItem[] = [
+        { title: 'Profile', icon: 'person-outline' },
+        { title: 'Settings', icon: 'settings-2-outline' },
+        { title: 'Sign out', icon: 'log-out-outline' }
+    ]
+
+    private readonly query = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('section') ?? 'today')))
+    protected readonly section = computed(() => this.sections.find((tab) => tab.queryParams?.['section'] === this.query())?.title ?? 'Today')
+}

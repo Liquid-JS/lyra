@@ -15,6 +15,14 @@ export const CHART_ROUTES: Routes = [
             {
                 path: 'chart-showcase.component',
                 loadComponent: () => import('./chart-showcase.component').then((m) => m.ChartShowcaseComponent)
+            },
+            {
+                path: 'chart-chartjs.component',
+                loadComponent: () => import('./chart-chartjs.component').then((m) => m.ChartChartjsComponent)
+            },
+            {
+                path: 'chart-styled.component',
+                loadComponent: () => import('./chart-styled.component').then((m) => m.ChartStyledComponent)
             }
         ]
     }

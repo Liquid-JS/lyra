@@ -1,0 +1,200 @@
+# Lyra
+
+> An Angular UI library: components, themes as CSS variables, authentication and security, and a design kit for Sketch. Each page of its docs is here as Markdown, with its examples' code and its API.
+
+Start with the install guide and the components' pages. A component's page has its description, examples, inputs, outputs, methods and theme variables.
+
+## Docs: Getting Started
+
+- [What is Lyra?](https://liquid-js.github.io/lyra/docs/getting-started/what-is-lyra.md): Lyra is an Angular UI library with a design system of its own:
+- [Where to start?](https://liquid-js.github.io/lyra/docs/getting-started/where-to-start.md): Lyra is a set of modules for Angular.
+
+## Docs: Guides
+
+- [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md): In a project made with the Angular CLI, the schematic installs and configures Lyra:
+- [Create Lyra Page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md): A page with a sticky header and a sidebar:
+- [Backend integration](https://liquid-js.github.io/lyra/docs/guides/backend-integration.md): The app can call the API server directly with CORS, but a proxy is better:
+- [Stored State](https://liquid-js.github.io/lyra/docs/guides/stored-state.md): `declareStorage` keeps an app's state, a cache or settings in IndexedDB, and in step across the app's tabs.
+- [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md): Lyra's components show and announce texts:
+- [Design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md): Lyra's design kit has the components as symbols for design tools, made from the components themselves in the default theme:
+- [Server deployment](https://liquid-js.github.io/lyra/docs/guides/server-deployment.md): A built Lyra app is static HTML, JavaScript and CSS:
+
+## Docs: Migration
+
+- [General Instructions](https://liquid-js.github.io/lyra/docs/migration/general-instructions.md): Lyra follows semantic versioning, and its major version tracks the Angular major it supports:
+- [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular.md): Lyra continues Nebular 17 with Angular 22 support.
+
+## Docs: Usability
+
+- [Right-to-left (RTL)](https://liquid-js.github.io/lyra/docs/usability/right-to-left-rtl.md): All Lyra components support RTL.
+
+## Components
+
+- [All Components](https://liquid-js.github.io/lyra/components/all-components.md)
+
+## Components: Global
+
+- [Layout](https://liquid-js.github.io/lyra/components/global/layout.md): The page's frame:
+- [Card](https://liquid-js.github.io/lyra/components/global/card.md): Basic content container component.
+- [Flip Card](https://liquid-js.github.io/lyra/components/global/flip-card.md): A card with two sides, which flips over to show its back.
+- [Reveal Card](https://liquid-js.github.io/lyra/components/global/reveal-card.md): A card with a back that slides up over its front.
+- [Stepper](https://liquid-js.github.io/lyra/components/global/stepper.md): Steps through a process one `nb-step` at a time:
+- [Accordion](https://liquid-js.github.io/lyra/components/global/accordion.md): An accordion allows to toggle the display of sections of content
+- [List](https://liquid-js.github.io/lyra/components/global/list.md): A list of `nb-list-item`s, each holding any content, with dividers between them.
+- [Infinite List](https://liquid-js.github.io/lyra/components/global/infinite-list.md): Tells when a list is scrolled near its top or bottom, e.g.
+
+## Components: Navigation
+
+- [Sidebar](https://liquid-js.github.io/lyra/components/navigation/sidebar.md): A sidebar of the layout, e.g.
+- [Menu](https://liquid-js.github.io/lyra/components/navigation/menu.md): A navigation menu of `NbMenuItem`s, with submenus of any depth, in a column or in a row.
+- [Tabs](https://liquid-js.github.io/lyra/components/navigation/tabs.md): Tabs that each show their content when selected.
+- [Actions](https://liquid-js.github.io/lyra/components/navigation/actions.md): Shows a row of actions, vertically centred, in several sizes.
+- [Breadcrumbs](https://liquid-js.github.io/lyra/components/navigation/breadcrumbs.md): Shows the pages leading to the current one, e.g.
+- [Table of Contents](https://liquid-js.github.io/lyra/components/navigation/table-of-contents.md): Lists the headings of a page and shows which section is in view (scroll-spy).
+
+## Components: Forms
+
+- [Input](https://liquid-js.github.io/lyra/components/forms/input.md): Styles an `<input>` or `<textarea>` as a field of the design system.
+- [Input Group](https://liquid-js.github.io/lyra/components/forms/input-group.md): Joins adjacent controls into one, as `nb-button-group` does for buttons.
+- [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md): Shows the errors of a control with `nbValidation` once they should show, and describes the control with them (`aria-describedby`).
+- [File Drop](https://liquid-js.github.io/lyra/components/forms/file-drop.md): A form control for choosing files by dropping them, pasting them, or picking them in the browser's file dialog.
+- [Button](https://liquid-js.github.io/lyra/components/forms/button.md): Basic button component.
+- [Button Group](https://liquid-js.github.io/lyra/components/forms/button-group.md): Groups buttons into one strip, and sets their appearance, size, shape, status and disabled state as a group.
+- [Checkbox](https://liquid-js.github.io/lyra/components/forms/checkbox.md): A checkbox with a label, coloured by its status.
+- [Toggle](https://liquid-js.github.io/lyra/components/forms/toggle.md): A switch between on and off, with a label; a native checkbox with the `switch` role underneath.
+- [Radio](https://liquid-js.github.io/lyra/components/forms/radio.md): A radio button, styled like the design system's; a native `<input type="radio">` underneath.
+- [Swatch](https://liquid-js.github.io/lyra/components/forms/swatch.md): Options shown as swatches:
+- [Select](https://liquid-js.github.io/lyra/components/forms/select.md): A dropdown that selects one of its `nb-option`s, or several with `multiple`.
+- [Autocomplete](https://liquid-js.github.io/lyra/components/forms/autocomplete.md): Attaches an `nb-autocomplete` to an input:
+- [Datepicker](https://liquid-js.github.io/lyra/components/forms/datepicker.md): A form control that picks a date, a range or a date with a time in a calendar, which opens under the input when the user focuses or clicks it; a focus from a script, such as a dialog's autofocus, does
+- [Timepicker](https://liquid-js.github.io/lyra/components/forms/timepicker.md): A form control on an input that picks a time:
+- [Tag](https://liquid-js.github.io/lyra/components/forms/tag.md): A list of `nb-tag`s, placed in it or managed from a value, with an optional `nbTagInput` to add more.
+
+## Components: Modals & Overlays
+
+- [Popover](https://liquid-js.github.io/lyra/components/modals-overlays/popover.md): Opens a popover with a template, a component or a text beside its host element.
+- [Context Menu](https://liquid-js.github.io/lyra/components/modals-overlays/context-menu.md): Opens a menu of items from an element, e.g.
+- [Dialog](https://liquid-js.github.io/lyra/components/modals-overlays/dialog.md): Opens dialogs:
+- [Toastr](https://liquid-js.github.io/lyra/components/modals-overlays/toastr.md): Shows toast notifications.
+- [Tooltip](https://liquid-js.github.io/lyra/components/modals-overlays/tooltip.md): Shows a short hint, text and/or an icon, beside its host element.
+- [Window](https://liquid-js.github.io/lyra/components/modals-overlays/window.md): Opens windows:
+- [Overlay Host](https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host.md): Shows the overlays of the components inside it, such as select options, autocompletes, datepickers, popovers and tooltips, in its own element instead of the layout or the document body.
+
+## Components: More
+
+- [Global Search](https://liquid-js.github.io/lyra/components/more/global-search.md): A search button that opens a search field over the whole page, with an animation of the chosen `type`.
+- [User (Avatar)](https://liquid-js.github.io/lyra/components/more/user-avatar.md): A user's avatar with their name and title beside it.
+- [Theme Select](https://liquid-js.github.io/lyra/components/more/theme-select.md): A select of the app's themes, which the user's choice changes and, with `preferences`, keeps:
+- [Alert](https://liquid-js.github.io/lyra/components/more/alert.md): A message that stands out from the page, coloured by its status.
+- [Icon](https://liquid-js.github.io/lyra/components/more/icon.md): Renders an SVG or font icon from a registered icon pack.
+- [Spinner](https://liquid-js.github.io/lyra/components/more/spinner.md): Covers its host with a spinner while something loads; the host is `aria-busy` meanwhile.
+- [Progress Bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md): Shows how far something has progressed, as a bar or a ring.
+- [Badge](https://liquid-js.github.io/lyra/components/more/badge.md): Badge is a simple labeling component.
+- [Divider](https://liquid-js.github.io/lyra/components/more/divider.md): A line that separates content:
+- [Slider](https://liquid-js.github.io/lyra/components/more/slider.md): A slider picks a number, or a range with `range`, by dragging a thumb along a track, or with the keyboard.
+- [Skeleton](https://liquid-js.github.io/lyra/components/more/skeleton.md): Shows an element as a placeholder while its content loads:
+- [Page Indicator](https://liquid-js.github.io/lyra/components/more/page-indicator.md): A row of dots for the pages of a pager, such as slides, onboarding screens or the steps of a form, with the current page's dot drawn long.
+- [Chat UI](https://liquid-js.github.io/lyra/components/more/chat-ui.md): A chat:
+- [Calendar](https://liquid-js.github.io/lyra/components/more/calendar.md): Picks a date from a grid of days, months or years.
+- [Calendar Range](https://liquid-js.github.io/lyra/components/more/calendar-range.md): Picks a range of dates:
+
+## Components: CDK
+
+- [Calendar Kit](https://liquid-js.github.io/lyra/components/cdk/calendar-kit.md): The parts the calendars are built from, for building a calendar of your own:
+
+## Components: Data
+
+- [Table](https://liquid-js.github.io/lyra/components/data/table.md): A table of rows from a data source, typically `nbTableDataSource()`, in columns described with templates:
+- [Tree Grid](https://liquid-js.github.io/lyra/components/data/tree-grid.md): A table of nested rows, which open and close, with sorting and filtering.
+- [Pagination](https://liquid-js.github.io/lyra/components/data/pagination.md): Moves through the pages of a list or table:
+
+## Components: Services
+
+- [LayoutScrollService](https://liquid-js.github.io/lyra/components/services/layoutscrollservice.md): The layout's scroll:
+- [LayoutRulerService](https://liquid-js.github.io/lyra/components/services/layoutrulerservice.md): Measures the layout's scroll container:
+
+## Examples
+
+- [Example Apps](https://liquid-js.github.io/lyra/examples/example-apps.md)
+
+## Icons
+
+- [Browse Icons](https://liquid-js.github.io/lyra/icons/browse-icons.md)
+- [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md): `<nb-icon>` shows an `icon="icon-name"` from a `pack="icon-pack"`, or from the default pack without `pack`.
+
+## Theme
+
+- [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md)
+
+## Theme: Design System
+
+- [Design System Intro](https://liquid-js.github.io/lyra/theme/design-system/design-system-intro.md): Lyra's components follow a design system of their own:
+- [Design System Theme](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md): In Lyra's design system a **theme** is a set of semantic variables, and the connections between them, that describe the application's look & feel.
+- [Typography](https://liquid-js.github.io/lyra/theme/design-system/typography.md): Typography is part of the design system:
+
+## Theme: Customization
+
+- [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md): Lyra's styles come as prebuilt CSS by default.
+- [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md): The `nb-theme` Sass function gives a theme variable as its CSS custom property:
+- [Style Other Elements](https://liquid-js.github.io/lyra/theme/customization/style-other-elements.md): A third-party component, or markup of your own, can look like the Lyra components around it:
+- [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md): A custom theme is registered like the changes in Theme Customization, under a name of its own and on top of a parent theme, so it only lists what differs.
+- [Component Defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md): A theme sets how components look; component defaults set which variant they start as.
+- [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md): Lyra's themes are CSS custom properties.
+- [Enable Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md): Several themes in one app, switched at run time.
+- [Changing Theme](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md): Lyra has 6 built-in themes - `default`, `dark`, `corporate`, `cosmic`, `material-light` and `material-dark`.
+
+## Theme: Built-in Themes
+
+- [Default Theme](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md): - `color-primary-100`:
+- [Dark Theme](https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme.md): - `color-primary-100`:
+- [Cosmic Theme](https://liquid-js.github.io/lyra/theme/built-in-themes/cosmic-theme.md): - `color-primary-100`:
+- [Corporate Theme](https://liquid-js.github.io/lyra/theme/built-in-themes/corporate-theme.md): - `color-primary-100`:
+- [Material Light Theme](https://liquid-js.github.io/lyra/theme/built-in-themes/material-light-theme.md): - `color-primary-100`:
+- [Material Dark Theme](https://liquid-js.github.io/lyra/theme/built-in-themes/material-dark-theme.md): - `color-primary-100`:
+
+## Theme: Services
+
+- [ThemeService](https://liquid-js.github.io/lyra/theme/services/themeservice.md): Keeps the theme shown, which `nb-layout` puts on the body as `nb-theme-<name>`, and gives its JS variables; it also tells which media breakpoint the window's width is in, and relays classes to add to 
+- [MediaBreakpoints](https://liquid-js.github.io/lyra/theme/services/mediabreakpoints.md): Tells which of the configured media breakpoints a width falls in, e.g.
+- [JSThemesRegistry](https://liquid-js.github.io/lyra/theme/services/jsthemesregistry.md): The JS themes' variables, by theme name; `NbThemeService.getJsTheme` gives the current theme's.
+
+## Extras: Components
+
+- [Markdown Editor](https://liquid-js.github.io/lyra/extras/components/markdown-editor.md): A markdown editor, with a toolbar, a preview and a WYSIWYG mode:
+- [Markdown Viewer](https://liquid-js.github.io/lyra/extras/components/markdown-viewer.md): Shows markdown, in the theme's text styles:
+- [Phone Input](https://liquid-js.github.io/lyra/extras/components/phone-input.md): A phone number field with the country's flag, which picks the country:
+- [Input Mask](https://liquid-js.github.io/lyra/extras/components/input-mask.md): Formats what the user types in a field with a mask, e.g.
+- [Color Picker](https://liquid-js.github.io/lyra/extras/components/color-picker.md): A field for a colour, with a swatch and a picker dialog:
+- [QR Code](https://liquid-js.github.io/lyra/extras/components/qr-code.md): Shows `data` as a QR code, e.g.
+- [Video & Audio](https://liquid-js.github.io/lyra/extras/components/video-audio.md): Plays a video with Lyra's controls:
+- [Chart](https://liquid-js.github.io/lyra/extras/components/chart.md): A Chart.js chart in the theme's colours, font and lines, which follows the theme and the content size as they change:
+
+## Extras: Auth
+
+- [Introduction](https://liquid-js.github.io/lyra/extras/auth/introduction.md): The Auth module is a pluggable authentication layer:
+- [Installation](https://liquid-js.github.io/lyra/extras/auth/installation.md): The built-in Auth components need Lyra Core; the strategies and services alone don't.
+- [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md): An `Auth Strategy` holds the logic of one authentication flow (email/password, OAuth2, ...):
+- [Configuring UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md): The Auth module's components:
+- [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md): When the settings of the Auth components aren't enough, make components of your own.
+- [Redirect after Login](https://liquid-js.github.io/lyra/extras/auth/redirect-after-login.md): By default, a strategy redirects to `/` on success, and stays on the same page on failure (`failure:
+- [Getting User Token](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md): With a strategy configured, the next step is to use the token the backend returns:
+- [Protecting application routes](https://liquid-js.github.io/lyra/extras/auth/protecting-application-routes.md): Take an app with two areas:
+- [Configuring Google OAuth2](https://liquid-js.github.io/lyra/extras/auth/configuring-google-oauth2.md): `NbOAuth2AuthStrategy` signs in with OAuth2 providers such as Google or Facebook, with no backend of your own, as OAuth2 allows.
+- [Configuring Azure OAuth2](https://liquid-js.github.io/lyra/extras/auth/configuring-azure-oauth2.md): `NbOAuth2AuthStrategy` signs in with OAuth2 providers such as Azure, with no backend of your own:
+- [Backend API endpoints](https://liquid-js.github.io/lyra/extras/auth/backend-api-endpoints.md): The endpoints `NbPasswordAuthStrategy` calls by default, under its `baseEndpoint` of `/api/auth/`.
+- [Firebase Authentication](https://liquid-js.github.io/lyra/extras/auth/firebase-authentication.md): `@liquid-js/lyr-firebase-auth` adds Firebase authentication to `@liquid-js/lyr-auth`, with these strategies:
+- [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md): Signs in, up and out with a named strategy, and keeps the token it gets in the token storage; the auth components go through it rather than a strategy.
+- [NbPasswordAuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nbpasswordauthstrategy.md): Signs in, up and out, and requests and resets the password, against an email and password backend.
+- [NbOAuth2AuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md): Signs in with an OAuth2 server.
+- [NbDummyAuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nbdummyauthstrategy.md): A strategy without a backend, for setting up the auth before there is one:
+- [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md): Gets, sets and clears the token in the `NbTokenStorage`, and tells when it changes, also from another tab.
+- [NbTokenLocalStorage](https://liquid-js.github.io/lyra/extras/auth/nbtokenlocalstorage.md): Keeps the token in `localStorage` when it's remembered, and in `sessionStorage` when it isn't, so it's gone when the browser closes.
+
+## Extras: Security
+
+- [Introduction](https://liquid-js.github.io/lyra/extras/security/introduction.md): Where `Lyra Auth` _authenticates_ a user, `Lyra Security` _authorizes_ one:
+- [Installation](https://liquid-js.github.io/lyra/extras/security/installation.md): The Security package doesn't depend on the Auth or Core packages, though they go well together.
+- [ACL Configuration & Usage](https://liquid-js.github.io/lyra/extras/security/acl-configuration-usage.md): An ACL (access control list) says "who can do what against what resource".
+- [Multiple User Roles](https://liquid-js.github.io/lyra/extras/security/multiple-user-roles.md): A user can have more than one role:
+- [NbAclService](https://liquid-js.github.io/lyra/extras/security/nbaclservice.md): The access control list:
+- [NbAccessChecker](https://liquid-js.github.io/lyra/extras/security/nbaccesschecker.md): Checks what the current user may do:

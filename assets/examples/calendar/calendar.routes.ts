@@ -44,5 +44,13 @@ export const CALENDAR_ROUTES: Routes = [
     {
         path: 'calendar-form.component',
         loadComponent: () => import('./calendar-form.component').then((m) => m.CalendarFormComponent)
+    },
+    {
+        path: 'calendar-marked.component',
+        loadComponent: () => import('./calendar-marked.component').then((m) => m.CalendarMarkedComponent)
+    },
+    {
+        path: 'calendar-weeks.component',
+        loadComponent: () => import('./calendar-weeks.component').then((m) => m.CalendarWeeksComponent)
     }
 ]

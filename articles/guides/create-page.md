@@ -43,6 +43,13 @@ page's module instead, and `NbSidebarModule.forRoot()` into the app's root modul
   </div>
 </div>
 
+The page's own styles go in its component, where Angular keeps them to the page. Lyra's components use short class
+names inside them, e.g. `title`, `header` or `page`, so a global class of the app's own with such a name, in
+`styles.scss`, reaches into them too: give the app's global classes a prefix of its own, e.g. `app-page`.
+
+For a page that adapts from a laptop to a phone, with tabs in the header and a tab bar along the bottom, see the
+[Layout](components/global/layout) component's Adaptive example.
+
 ---
 
 ## Related Articles

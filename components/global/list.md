@@ -1,0 +1,294 @@
+# List
+
+## NbListComponent
+
+A list of `nb-list-item`s, each holding any content, with dividers between them.
+
+### Example: Simple list
+
+`list/simple-list-showcase.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent } from '@liquid-js/lyr-core'
+import { fruits } from './fruits-list'
+
+@Component({
+    templateUrl: './simple-list-showcase.component.html',
+    styleUrls: ['./simple-list-showcase.component.scss'],
+    imports: [NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent]
+})
+export class SimpleListShowcaseComponent {
+    fruits = fruits
+}
+```
+
+`list/simple-list-showcase.component.html`:
+
+```html
+<nb-card size="medium">
+    <nb-card-header> Some fruits </nb-card-header>
+    <nb-list>
+        @for (fruit of fruits; track fruit) {
+        <nb-list-item>
+            {{ fruit }}
+        </nb-list-item>
+        }
+    </nb-list>
+</nb-card>
+```
+
+`list/simple-list-showcase.component.scss`:
+
+```scss
+nb-card {
+    min-width: 10rem;
+    max-width: 20rem;
+    margin: 0 auto 2rem;
+}
+```
+
+`list/fruits-list.ts`:
+
+```ts
+export const fruits: string[] = [
+    'Lemons',
+    'Raspberries',
+    'Strawberries',
+    'Blackberries',
+    'Kiwis',
+    'Grapefruit',
+    'Avocado',
+    'Watermelon',
+    'Cantaloupe',
+    'Oranges',
+    'Peaches'
+]
+```
+
+### Installation
+
+Import `NbListComponent`, `NbListItemComponent` into your standalone component:
+```ts
+@Component({
+  imports: [NbListComponent, NbListItemComponent],
+})
+export class PageComponent { }
+```
+
+With NgModules:
+
+Import `NbListModule` to your feature module.
+```ts
+@NgModule({
+  imports: [
+    // ...
+    NbListModule,
+  ],
+})
+export class PageModule { }
+```
+### Usage
+
+### Example: Users list
+
+`list/users-list-showcase.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { NbCardComponent, NbListComponent, NbListItemComponent, NbUserComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    templateUrl: './users-list-showcase.component.html',
+    styleUrls: ['./simple-list-showcase.component.scss'],
+    imports: [NbCardComponent, NbListComponent, NbListItemComponent, NbUserComponent]
+})
+export class UsersListShowcaseComponent {
+    users: Array<{ name: string, title: string }> = [
+        { name: 'Jane Doe', title: 'Head of design' },
+        { name: 'John Smith', title: 'Head of engineering' },
+        { name: 'Emma Brown', title: 'Product designer' },
+        { name: 'Olivia Wilson', title: 'Finance manager' },
+        { name: 'Liam Johnson', title: 'Senior engineer' }
+    ]
+}
+```
+
+`list/users-list-showcase.component.html`:
+
+```html
+<nb-card size="small">
+    <nb-list>
+        @for (user of users; track user) {
+        <nb-list-item>
+            <nb-user [name]="user.name"
+                [title]="user.title" />
+        </nb-list-item>
+        }
+    </nb-list>
+</nb-card>
+```
+
+An item can have a title, with a description under it, between what comes before it, such as an icon or an
+avatar, and its actions at the end:
+
+```html
+<nb-list-item>
+  <nb-icon icon="file-text-outline" />
+  <nb-list-item-title>
+    Invoice 1042
+    <nb-list-item-description>Due 1 March, $120.00</nb-list-item-description>
+  </nb-list-item-title>
+  <nb-list-item-actions>
+    <button nbButton ghost size="small">Pay</button>
+  </nb-list-item-actions>
+</nb-list-item>
+```
+
+An item that leads somewhere has an `nbListItemLink`, an `<a>`, or a `<button>` for an action, usually its title: it
+covers the whole item, so the item responds to hover, presses and focus as one, while its actions stay their own.
+It's drawn as the title, not as a link or a button.
+
+### Example: Item layout and links
+
+`list/list-item-layout.component.ts`:
+
+```ts
+import { Component, computed, inject, signal } from '@angular/core'
+import { toSignal } from '@angular/core/rxjs-interop'
+import { ActivatedRoute, RouterLink } from '@angular/router'
+import { map } from 'rxjs'
+import { NbButtonModule, NbCardModule, NbIconModule, NbListModule } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-list-item-layout',
+    templateUrl: './list-item-layout.component.html',
+    imports: [RouterLink, NbCardModule, NbListModule, NbIconModule, NbButtonModule]
+})
+export class ListItemLayoutComponent {
+    readonly invoices = [
+        { id: '1042', due: '1 March', amount: '$120.00', paid: false },
+        { id: '1041', due: '1 February', amount: '$120.00', paid: true },
+        { id: '1040', due: '1 January', amount: '$95.50', paid: true }
+    ]
+
+    readonly invoiceId = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('invoice'))))
+    readonly opened = computed(() => this.invoiceId() ?? 'none')
+    readonly paying = signal('none')
+}
+```
+
+`list/list-item-layout.component.html`:
+
+```html
+<nb-card>
+    <nb-list>
+        @for (invoice of invoices; track invoice.id) {
+        <nb-list-item>
+            <nb-icon icon="file-text-outline" />
+            <nb-list-item-title>
+                <a nbListItemLink
+                    routerLink="."
+                    [queryParams]="{ invoice: invoice.id }">Invoice {{ invoice.id }}</a>
+                <nb-list-item-description>Due {{ invoice.due }}, {{ invoice.amount }}</nb-list-item-description>
+            </nb-list-item-title>
+            <nb-list-item-actions>
+                @if (invoice.paid) {
+                <span class="caption">Paid</span>
+                } @else {
+                <button nbButton
+                    edge="end"
+                    ghost
+                    size="small"
+                    status="primary"
+                    type="button"
+                    (click)="paying.set(invoice.id)">Pay</button>
+                }
+            </nb-list-item-actions>
+        </nb-list-item>
+        }
+    </nb-list>
+</nb-card>
+
+<p class="result">Opened: {{ opened() }}. Paying: {{ paying() }}.</p>
+```
+
+A list that scrolls, e.g. one with a fixed height, takes the keyboard focus so it can be scrolled with the keys; a
+`tabindex` set on it is left alone.
+
+### Inputs
+
+- `role`: `string` — The ARIA role; `list` by default.
+
+### Methods
+
+- `ngAfterViewInit(): void`
+- `ngOnDestroy(): void`
+
+### Theme variables
+
+- `list-scrollbar-color`: `#e4e9f2`, following `scrollbar-color`
+- `list-scrollbar-background-color`: `#f7f9fc`, following `scrollbar-background-color`
+- `list-scrollbar-width`: `0.3125rem`, following `scrollbar-width`
+- `list-item-divider-color`: `#edf1f7`, following `divider-color`
+- `list-item-divider-style`: `solid`, following `divider-style`
+- `list-item-divider-width`: `1px`, following `divider-width`
+- `list-item-padding`: `1rem`
+- `list-item-padding-inline`: `1.1875rem`, following `control-medium-inset`
+- `list-card-edge-padding`: `1.5rem`
+- `list-item-text-color`: `#222b45`, following `text-basic-color`
+- `list-item-font-family`: `Inter, sans-serif`, following `text-paragraph-font-family`
+- `list-item-font-size`: `0.9375rem`, following `text-paragraph-font-size`
+- `list-item-font-weight`: `400`, following `text-paragraph-font-weight`
+- `list-item-line-height`: `1.25rem`, following `text-paragraph-line-height`
+- `list-item-gap`: `1rem`
+- `list-item-title-text-color`: `#222b45`, following `list-item-text-color`
+- `list-item-title-font-family`: `Inter, sans-serif`, following `text-subtitle-2-font-family`
+- `list-item-title-font-size`: `0.8125rem`, following `text-subtitle-2-font-size`
+- `list-item-title-font-weight`: `600`, following `text-subtitle-2-font-weight`
+- `list-item-title-line-height`: `1.5rem`, following `text-subtitle-2-line-height`
+- `list-item-description-text-color`: `#8f9bb3`, following `text-hint-color`
+- `list-item-description-font-family`: `Inter, sans-serif`, following `text-paragraph-2-font-family`
+- `list-item-description-font-size`: `0.8125rem`, following `text-paragraph-2-font-size`
+- `list-item-description-font-weight`: `400`, following `text-paragraph-2-font-weight`
+- `list-item-description-line-height`: `1.125rem`, following `text-paragraph-2-line-height`
+- `list-item-actions-gap`: `0.5rem`
+- `list-item-hover-background-color`: `#f7f9fc`, following `background-basic-color-2`
+- `list-item-active-background-color`: `#edf1f7`, following `background-basic-color-3`
+- `list-item-outline-width`: `0.375rem`, following `outline-width`
+- `list-item-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
+
+## NbListItemComponent
+
+An item of a `nb-list`, holding any content; a direct child of the list.
+
+### Inputs
+
+- `role`: `string` — The ARIA role; `listitem` by default.
+
+## NbListItemTitleComponent
+
+The title of a `nb-list-item`, which takes its free space. A `nb-list-item-description` in it goes under the
+title.
+
+## NbListItemDescriptionComponent
+
+A description under the title of a `nb-list-item`, in a `nb-list-item-title`.
+
+## NbListItemActionsComponent
+
+The actions of a `nb-list-item`, such as buttons, at its end.
+
+## NbListItemLinkDirective
+
+Makes a link or button in a `nb-list-item`, usually its title, cover the whole item: a click anywhere on the item
+follows it, and the item shows its hover, active and focus states. Its actions stay clickable on their own. It looks
+like the text it's in, e.g. the title, not a link or a button; a class on it gives it a look of its own.
+
+```html
+<nb-list-item>
+  <nb-list-item-title><a nbListItemLink routerLink="/invoices/1042">Invoice 1042</a></nb-list-item-title>
+</nb-list-item>
+```
+
+This page on the web: https://liquid-js.github.io/lyra/components/global/list/

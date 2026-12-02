@@ -1,0 +1,528 @@
+# Material Dark Theme
+
+## Variables of the Material dark theme, over dark
+
+- `color-primary-100`: `#fffbfe`
+- `color-primary-200`: `#f6edff`
+- `color-primary-300`: `#eaddff`
+- `color-primary-400`: `#ddcdff`
+- `color-primary-500`: `#d0bcff`
+- `color-primary-600`: `#b69df8`
+- `color-primary-700`: `#9a82db`
+- `color-primary-800`: `#7f67be`
+- `color-primary-900`: `#6750a4`
+- `color-primary-transparent-100`: `rgba(208, 188, 255, 0.08)`
+- `color-primary-transparent-200`: `rgba(208, 188, 255, 0.16)`
+- `color-primary-transparent-300`: `rgba(208, 188, 255, 0.24)`
+- `color-primary-transparent-400`: `rgba(208, 188, 255, 0.32)`
+- `color-primary-transparent-500`: `rgba(208, 188, 255, 0.4)`
+- `color-primary-transparent-600`: `rgba(208, 188, 255, 0.48)`
+- `color-success-100`: `#ddf2d7`
+- `color-success-200`: `#c5eabc`
+- `color-success-300`: `#aee1a4`
+- `color-success-400`: `#9ddd95`
+- `color-success-500`: `#8fd88a`
+- `color-success-600`: `#88cf81`
+- `color-success-700`: `#7fc476`
+- `color-success-800`: `#77ba6c`
+- `color-success-900`: `#6aaa5b`
+- `color-success-transparent-100`: `rgba(143, 216, 138, 0.08)`
+- `color-success-transparent-200`: `rgba(143, 216, 138, 0.16)`
+- `color-success-transparent-300`: `rgba(143, 216, 138, 0.24)`
+- `color-success-transparent-400`: `rgba(143, 216, 138, 0.32)`
+- `color-success-transparent-500`: `rgba(143, 216, 138, 0.4)`
+- `color-success-transparent-600`: `rgba(143, 216, 138, 0.48)`
+- `color-info-100`: `#dbefff`
+- `color-info-200`: `#c4e4ff`
+- `color-info-300`: `#aed9ff`
+- `color-info-400`: `#a0d2ff`
+- `color-info-500`: `#96ccff`
+- `color-info-600`: `#8dc4f6`
+- `color-info-700`: `#83b9ea`
+- `color-info-800`: `#79b0e0`
+- `color-info-900`: `#68a0cf`
+- `color-info-transparent-100`: `rgba(150, 204, 255, 0.08)`
+- `color-info-transparent-200`: `rgba(150, 204, 255, 0.16)`
+- `color-info-transparent-300`: `rgba(150, 204, 255, 0.24)`
+- `color-info-transparent-400`: `rgba(150, 204, 255, 0.32)`
+- `color-info-transparent-500`: `rgba(150, 204, 255, 0.4)`
+- `color-info-transparent-600`: `rgba(150, 204, 255, 0.48)`
+- `color-warning-100`: `#ffe7d1`
+- `color-warning-200`: `#ffd8b0`
+- `color-warning-300`: `#ffc992`
+- `color-warning-400`: `#ffbf7b`
+- `color-warning-500`: `#ffb869`
+- `color-warning-600`: `#f6af61`
+- `color-warning-700`: `#eba457`
+- `color-warning-800`: `#e19a4e`
+- `color-warning-900`: `#d18a3d`
+- `color-warning-transparent-100`: `rgba(255, 184, 105, 0.08)`
+- `color-warning-transparent-200`: `rgba(255, 184, 105, 0.16)`
+- `color-warning-transparent-300`: `rgba(255, 184, 105, 0.24)`
+- `color-warning-transparent-400`: `rgba(255, 184, 105, 0.32)`
+- `color-warning-transparent-500`: `rgba(255, 184, 105, 0.4)`
+- `color-warning-transparent-600`: `rgba(255, 184, 105, 0.48)`
+- `color-danger-100`: `#fffbf9`
+- `color-danger-200`: `#fceeee`
+- `color-danger-300`: `#f9dedc`
+- `color-danger-400`: `#f5cbc8`
+- `color-danger-500`: `#f2b8b5`
+- `color-danger-600`: `#ec928e`
+- `color-danger-700`: `#e46962`
+- `color-danger-800`: `#dc362e`
+- `color-danger-900`: `#b3261e`
+- `color-danger-transparent-100`: `rgba(242, 184, 181, 0.08)`
+- `color-danger-transparent-200`: `rgba(242, 184, 181, 0.16)`
+- `color-danger-transparent-300`: `rgba(242, 184, 181, 0.24)`
+- `color-danger-transparent-400`: `rgba(242, 184, 181, 0.32)`
+- `color-danger-transparent-500`: `rgba(242, 184, 181, 0.4)`
+- `color-danger-transparent-600`: `rgba(242, 184, 181, 0.48)`
+- `color-basic-100`: `#ffffff`, following `color-basic-100`
+- `color-basic-200`: `#f7f2fa`
+- `color-basic-300`: `#e6e0e9`
+- `color-basic-400`: `#cac4d0`
+- `color-basic-500`: `#938f99`
+- `color-basic-600`: `#79747e`
+- `color-basic-700`: `#49454f`
+- `color-basic-800`: `#36343b`
+- `color-basic-900`: `#2b2930`
+- `color-basic-1000`: `#211f26`
+- `color-basic-1100`: `#141218`
+- `color-basic-transparent-100`: `rgba(147, 143, 153, 0.08)`
+- `color-basic-transparent-200`: `rgba(147, 143, 153, 0.16)`
+- `color-basic-transparent-300`: `rgba(147, 143, 153, 0.24)`
+- `color-basic-transparent-400`: `rgba(147, 143, 153, 0.32)`
+- `color-basic-transparent-500`: `rgba(147, 143, 153, 0.4)`
+- `color-basic-transparent-600`: `rgba(147, 143, 153, 0.48)`
+- `color-basic-control-transparent-100`: `rgba(255, 255, 255, 0.08)`, following `color-basic-control-transparent-100`
+- `color-basic-control-transparent-200`: `rgba(255, 255, 255, 0.16)`, following `color-basic-control-transparent-200`
+- `color-basic-control-transparent-300`: `rgba(255, 255, 255, 0.24)`, following `color-basic-control-transparent-300`
+- `color-basic-control-transparent-400`: `rgba(255, 255, 255, 0.32)`, following `color-basic-control-transparent-400`
+- `color-basic-control-transparent-500`: `rgba(255, 255, 255, 0.4)`, following `color-basic-control-transparent-500`
+- `color-basic-control-transparent-600`: `rgba(255, 255, 255, 0.48)`, following `color-basic-control-transparent-600`
+- `color-basic-focus`: `#cac4d0`, following `color-basic-400`
+- `color-basic-hover`: `#f7f2fa`, following `color-basic-200`
+- `color-basic-default`: `#e6e0e9`, following `color-basic-300`
+- `color-basic-active`: `#cac4d0`, following `color-basic-400`
+- `color-basic-disabled`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-basic-focus-border`: `#938f99`, following `color-basic-500`
+- `color-basic-hover-border`: `#f7f2fa`, following `color-basic-hover`
+- `color-basic-default-border`: `#e6e0e9`, following `color-basic-default`
+- `color-basic-active-border`: `#cac4d0`, following `color-basic-active`
+- `color-basic-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-basic-disabled`
+- `color-basic-transparent-focus`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-basic-transparent-hover`: `rgba(147, 143, 153, 0.16)`, following `color-basic-transparent-200`
+- `color-basic-transparent-default`: `rgba(147, 143, 153, 0.08)`, following `color-basic-transparent-100`
+- `color-basic-transparent-active`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-basic-transparent-disabled`: `rgba(147, 143, 153, 0.16)`, following `color-basic-transparent-200`
+- `color-basic-transparent-focus-border`: `#79747e`, following `color-basic-600`
+- `color-basic-transparent-hover-border`: `#79747e`, following `color-basic-600`
+- `color-basic-transparent-default-border`: `#79747e`, following `color-basic-600`
+- `color-basic-transparent-active-border`: `#79747e`, following `color-basic-600`
+- `color-basic-transparent-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-primary-focus`: `#b69df8`, following `color-primary-600`
+- `color-primary-hover`: `#ddcdff`, following `color-primary-400`
+- `color-primary-default`: `#d0bcff`, following `color-primary-500`
+- `color-primary-active`: `#b69df8`, following `color-primary-600`
+- `color-primary-disabled`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-primary-focus-border`: `#9a82db`, following `color-primary-700`
+- `color-primary-hover-border`: `#ddcdff`, following `color-primary-hover`
+- `color-primary-default-border`: `#d0bcff`, following `color-primary-default`
+- `color-primary-active-border`: `#b69df8`, following `color-primary-active`
+- `color-primary-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-primary-disabled`
+- `color-primary-transparent-focus`: `rgba(208, 188, 255, 0.24)`, following `color-primary-transparent-300`
+- `color-primary-transparent-hover`: `rgba(208, 188, 255, 0.16)`, following `color-primary-transparent-200`
+- `color-primary-transparent-default`: `rgba(208, 188, 255, 0.08)`, following `color-primary-transparent-100`
+- `color-primary-transparent-active`: `rgba(208, 188, 255, 0.24)`, following `color-primary-transparent-300`
+- `color-primary-transparent-disabled`: `rgba(147, 143, 153, 0.16)`, following `color-basic-transparent-200`
+- `color-primary-transparent-focus-border`: `#d0bcff`, following `color-primary-500`
+- `color-primary-transparent-hover-border`: `#d0bcff`, following `color-primary-500`
+- `color-primary-transparent-default-border`: `#d0bcff`, following `color-primary-500`
+- `color-primary-transparent-active-border`: `#d0bcff`, following `color-primary-500`
+- `color-primary-transparent-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-success-focus`: `#88cf81`, following `color-success-600`
+- `color-success-hover`: `#9ddd95`, following `color-success-400`
+- `color-success-default`: `#8fd88a`, following `color-success-500`
+- `color-success-active`: `#88cf81`, following `color-success-600`
+- `color-success-disabled`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-success-focus-border`: `#7fc476`, following `color-success-700`
+- `color-success-hover-border`: `#9ddd95`, following `color-success-hover`
+- `color-success-default-border`: `#8fd88a`, following `color-success-default`
+- `color-success-active-border`: `#88cf81`, following `color-success-active`
+- `color-success-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-success-disabled`
+- `color-success-transparent-focus`: `rgba(143, 216, 138, 0.24)`, following `color-success-transparent-300`
+- `color-success-transparent-focus-border`: `#8fd88a`, following `color-success-500`
+- `color-success-transparent-hover`: `rgba(143, 216, 138, 0.16)`, following `color-success-transparent-200`
+- `color-success-transparent-hover-border`: `#8fd88a`, following `color-success-500`
+- `color-success-transparent-default`: `rgba(143, 216, 138, 0.08)`, following `color-success-transparent-100`
+- `color-success-transparent-default-border`: `#8fd88a`, following `color-success-500`
+- `color-success-transparent-active`: `rgba(143, 216, 138, 0.24)`, following `color-success-transparent-300`
+- `color-success-transparent-active-border`: `#8fd88a`, following `color-success-500`
+- `color-success-transparent-disabled`: `rgba(147, 143, 153, 0.16)`, following `color-basic-transparent-200`
+- `color-success-transparent-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-info-focus`: `#8dc4f6`, following `color-info-600`
+- `color-info-hover`: `#a0d2ff`, following `color-info-400`
+- `color-info-default`: `#96ccff`, following `color-info-500`
+- `color-info-active`: `#8dc4f6`, following `color-info-600`
+- `color-info-disabled`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-info-focus-border`: `#83b9ea`, following `color-info-700`
+- `color-info-hover-border`: `#a0d2ff`, following `color-info-hover`
+- `color-info-default-border`: `#96ccff`, following `color-info-default`
+- `color-info-active-border`: `#8dc4f6`, following `color-info-active`
+- `color-info-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-info-disabled`
+- `color-info-transparent-focus`: `rgba(150, 204, 255, 0.24)`, following `color-info-transparent-300`
+- `color-info-transparent-hover`: `rgba(150, 204, 255, 0.16)`, following `color-info-transparent-200`
+- `color-info-transparent-default`: `rgba(150, 204, 255, 0.08)`, following `color-info-transparent-100`
+- `color-info-transparent-active`: `rgba(150, 204, 255, 0.24)`, following `color-info-transparent-300`
+- `color-info-transparent-disabled`: `rgba(147, 143, 153, 0.16)`, following `color-basic-transparent-200`
+- `color-info-transparent-focus-border`: `#96ccff`, following `color-info-500`
+- `color-info-transparent-hover-border`: `#96ccff`, following `color-info-500`
+- `color-info-transparent-default-border`: `#96ccff`, following `color-info-500`
+- `color-info-transparent-active-border`: `#96ccff`, following `color-info-500`
+- `color-info-transparent-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-warning-focus`: `#f6af61`, following `color-warning-600`
+- `color-warning-hover`: `#ffbf7b`, following `color-warning-400`
+- `color-warning-default`: `#ffb869`, following `color-warning-500`
+- `color-warning-active`: `#f6af61`, following `color-warning-600`
+- `color-warning-disabled`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-warning-focus-border`: `#eba457`, following `color-warning-700`
+- `color-warning-hover-border`: `#ffbf7b`, following `color-warning-hover`
+- `color-warning-default-border`: `#ffb869`, following `color-warning-default`
+- `color-warning-active-border`: `#f6af61`, following `color-warning-active`
+- `color-warning-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-warning-disabled`
+- `color-warning-transparent-focus`: `rgba(255, 184, 105, 0.24)`, following `color-warning-transparent-300`
+- `color-warning-transparent-hover`: `rgba(255, 184, 105, 0.16)`, following `color-warning-transparent-200`
+- `color-warning-transparent-default`: `rgba(255, 184, 105, 0.08)`, following `color-warning-transparent-100`
+- `color-warning-transparent-active`: `rgba(255, 184, 105, 0.24)`, following `color-warning-transparent-300`
+- `color-warning-transparent-disabled`: `rgba(147, 143, 153, 0.16)`, following `color-basic-transparent-200`
+- `color-warning-transparent-focus-border`: `#ffb869`, following `color-warning-500`
+- `color-warning-transparent-hover-border`: `#ffb869`, following `color-warning-500`
+- `color-warning-transparent-default-border`: `#ffb869`, following `color-warning-500`
+- `color-warning-transparent-active-border`: `#ffb869`, following `color-warning-500`
+- `color-warning-transparent-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-danger-focus`: `#ec928e`, following `color-danger-600`
+- `color-danger-hover`: `#f5cbc8`, following `color-danger-400`
+- `color-danger-default`: `#f2b8b5`, following `color-danger-500`
+- `color-danger-active`: `#ec928e`, following `color-danger-600`
+- `color-danger-disabled`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-danger-focus-border`: `#e46962`, following `color-danger-700`
+- `color-danger-hover-border`: `#f5cbc8`, following `color-danger-hover`
+- `color-danger-default-border`: `#f2b8b5`, following `color-danger-default`
+- `color-danger-active-border`: `#ec928e`, following `color-danger-active`
+- `color-danger-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-danger-disabled`
+- `color-danger-transparent-focus`: `rgba(242, 184, 181, 0.24)`, following `color-danger-transparent-300`
+- `color-danger-transparent-hover`: `rgba(242, 184, 181, 0.16)`, following `color-danger-transparent-200`
+- `color-danger-transparent-default`: `rgba(242, 184, 181, 0.08)`, following `color-danger-transparent-100`
+- `color-danger-transparent-active`: `rgba(242, 184, 181, 0.24)`, following `color-danger-transparent-300`
+- `color-danger-transparent-disabled`: `rgba(147, 143, 153, 0.16)`, following `color-basic-transparent-200`
+- `color-danger-transparent-focus-border`: `#f2b8b5`, following `color-danger-500`
+- `color-danger-transparent-hover-border`: `#f2b8b5`, following `color-danger-500`
+- `color-danger-transparent-default-border`: `#f2b8b5`, following `color-danger-500`
+- `color-danger-transparent-active-border`: `#f2b8b5`, following `color-danger-500`
+- `color-danger-transparent-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-control-focus`: `#e6e0e9`, following `color-basic-300`
+- `color-control-hover`: `#f7f2fa`, following `color-basic-200`
+- `color-control-default`: `#ffffff`, following `color-basic-100`
+- `color-control-active`: `#e6e0e9`, following `color-basic-300`
+- `color-control-disabled`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `color-control-focus-border`: `#938f99`, following `color-basic-500`
+- `color-control-hover-border`: `#f7f2fa`, following `color-control-hover`
+- `color-control-default-border`: `#ffffff`, following `color-control-default`
+- `color-control-active-border`: `#e6e0e9`, following `color-control-active`
+- `color-control-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-control-disabled`
+- `color-control-transparent-focus`: `rgba(255, 255, 255, 0.24)`, following `color-basic-control-transparent-300`
+- `color-control-transparent-hover`: `rgba(255, 255, 255, 0.16)`, following `color-basic-control-transparent-200`
+- `color-control-transparent-default`: `rgba(255, 255, 255, 0.08)`, following `color-basic-control-transparent-100`
+- `color-control-transparent-active`: `rgba(255, 255, 255, 0.24)`, following `color-basic-control-transparent-300`
+- `color-control-transparent-disabled`: `rgba(147, 143, 153, 0.16)`, following `color-basic-transparent-200`
+- `color-control-transparent-focus-border`: `#ffffff`, following `color-basic-100`
+- `color-control-transparent-hover-border`: `#ffffff`, following `color-basic-100`
+- `color-control-transparent-default-border`: `#ffffff`, following `color-basic-100`
+- `color-control-transparent-active-border`: `#ffffff`, following `color-basic-100`
+- `color-control-transparent-disabled-border`: `rgba(147, 143, 153, 0.24)`, following `color-basic-transparent-300`
+- `background-basic-color-1`: `#211f26`
+- `background-basic-color-2`: `#1d1b20`
+- `background-basic-color-3`: `#141218`
+- `background-basic-color-4`: `#0f0d13`
+- `border-basic-color-1`: `#211f26`
+- `border-basic-color-2`: `#2b2930`
+- `border-basic-color-3`: `#49454f`
+- `border-basic-color-4`: `#938f99`
+- `border-basic-color-5`: `#cac4d0`
+- `background-alternative-color-1`: `#e6e0e9`
+- `background-alternative-color-2`: `#e6e0e9`
+- `background-alternative-color-3`: `#e6e0e9`
+- `background-alternative-color-4`: `#cac4d0`
+- `border-alternative-color-1`: `#e6e0e9`
+- `border-alternative-color-2`: `#e6e0e9`
+- `border-alternative-color-3`: `#e6e0e9`
+- `border-alternative-color-4`: `#cac4d0`
+- `border-alternative-color-5`: `#938f99`
+- `background-primary-color-1`: `#d0bcff`, following `color-primary-500`
+- `background-primary-color-2`: `#b69df8`, following `color-primary-600`
+- `background-primary-color-3`: `#9a82db`, following `color-primary-700`
+- `background-primary-color-4`: `#7f67be`, following `color-primary-800`
+- `border-primary-color-1`: `#d0bcff`, following `color-primary-500`
+- `border-primary-color-2`: `#b69df8`, following `color-primary-600`
+- `border-primary-color-3`: `#9a82db`, following `color-primary-700`
+- `border-primary-color-4`: `#7f67be`, following `color-primary-800`
+- `border-primary-color-5`: `#6750a4`, following `color-primary-900`
+- `background-success-color-1`: `#8fd88a`, following `color-success-500`
+- `background-success-color-2`: `#88cf81`, following `color-success-600`
+- `background-success-color-3`: `#7fc476`, following `color-success-700`
+- `background-success-color-4`: `#77ba6c`, following `color-success-800`
+- `border-success-color-1`: `#8fd88a`, following `color-success-500`
+- `border-success-color-2`: `#88cf81`, following `color-success-600`
+- `border-success-color-3`: `#7fc476`, following `color-success-700`
+- `border-success-color-4`: `#77ba6c`, following `color-success-800`
+- `border-success-color-5`: `#6aaa5b`, following `color-success-900`
+- `background-info-color-1`: `#96ccff`, following `color-info-500`
+- `background-info-color-2`: `#8dc4f6`, following `color-info-600`
+- `background-info-color-3`: `#83b9ea`, following `color-info-700`
+- `background-info-color-4`: `#79b0e0`, following `color-info-800`
+- `border-info-color-1`: `#96ccff`, following `color-info-500`
+- `border-info-color-2`: `#8dc4f6`, following `color-info-600`
+- `border-info-color-3`: `#83b9ea`, following `color-info-700`
+- `border-info-color-4`: `#79b0e0`, following `color-info-800`
+- `border-info-color-5`: `#68a0cf`, following `color-info-900`
+- `background-warning-color-1`: `#ffb869`, following `color-warning-500`
+- `background-warning-color-2`: `#f6af61`, following `color-warning-600`
+- `background-warning-color-3`: `#eba457`, following `color-warning-700`
+- `background-warning-color-4`: `#e19a4e`, following `color-warning-800`
+- `border-warning-color-1`: `#ffb869`, following `color-warning-500`
+- `border-warning-color-2`: `#f6af61`, following `color-warning-600`
+- `border-warning-color-3`: `#eba457`, following `color-warning-700`
+- `border-warning-color-4`: `#e19a4e`, following `color-warning-800`
+- `border-warning-color-5`: `#d18a3d`, following `color-warning-900`
+- `background-danger-color-1`: `#f2b8b5`, following `color-danger-500`
+- `background-danger-color-2`: `#ec928e`, following `color-danger-600`
+- `background-danger-color-3`: `#e46962`, following `color-danger-700`
+- `background-danger-color-4`: `#dc362e`, following `color-danger-800`
+- `border-danger-color-1`: `#f2b8b5`, following `color-danger-500`
+- `border-danger-color-2`: `#ec928e`, following `color-danger-600`
+- `border-danger-color-3`: `#e46962`, following `color-danger-700`
+- `border-danger-color-4`: `#dc362e`, following `color-danger-800`
+- `border-danger-color-5`: `#b3261e`, following `color-danger-900`
+- `text-basic-color`: `#e6e0e9`
+- `text-heading-color`: `#e6e0e9`, following `text-basic-color`
+- `text-alternate-color`: `#322f35`
+- `text-control-color`: `#1d1b20`
+- `text-control-primary-color`: `#1d1b20`, following `text-control-color`
+- `text-control-success-color`: `#1d1b20`, following `text-control-color`
+- `text-control-info-color`: `#1d1b20`, following `text-control-color`
+- `text-control-warning-color`: `#1d1b20`, following `text-control-color`
+- `text-control-danger-color`: `#1d1b20`, following `text-control-color`
+- `text-disabled-color`: `rgba(230, 224, 233, 0.38)`
+- `text-hint-color`: `#cac4d0`
+- `text-primary-color`: `#d0bcff`, following `color-primary-default`
+- `text-primary-focus-color`: `#b69df8`, following `color-primary-focus`
+- `text-primary-hover-color`: `#ddcdff`, following `color-primary-hover`
+- `text-primary-active-color`: `#b69df8`, following `color-primary-active`
+- `text-primary-disabled-color`: `#ddcdff`, following `color-primary-400`
+- `text-success-color`: `#8fd88a`, following `color-success-default`
+- `text-success-focus-color`: `#88cf81`, following `color-success-focus`
+- `text-success-hover-color`: `#9ddd95`, following `color-success-hover`
+- `text-success-active-color`: `#88cf81`, following `color-success-active`
+- `text-success-disabled-color`: `#9ddd95`, following `color-success-400`
+- `text-info-color`: `#96ccff`, following `color-info-default`
+- `text-info-focus-color`: `#8dc4f6`, following `color-info-focus`
+- `text-info-hover-color`: `#a0d2ff`, following `color-info-hover`
+- `text-info-active-color`: `#8dc4f6`, following `color-info-active`
+- `text-info-disabled-color`: `#a0d2ff`, following `color-info-400`
+- `text-warning-color`: `#ffb869`, following `color-warning-default`
+- `text-warning-focus-color`: `#f6af61`, following `color-warning-focus`
+- `text-warning-hover-color`: `#ffbf7b`, following `color-warning-hover`
+- `text-warning-active-color`: `#f6af61`, following `color-warning-active`
+- `text-warning-disabled-color`: `#ffbf7b`, following `color-warning-400`
+- `text-danger-color`: `#f2b8b5`, following `color-danger-default`
+- `text-danger-focus-color`: `#ec928e`, following `color-danger-focus`
+- `text-danger-hover-color`: `#f5cbc8`, following `color-danger-hover`
+- `text-danger-active-color`: `#ec928e`, following `color-danger-active`
+- `text-danger-disabled-color`: `#f5cbc8`, following `color-danger-400`
+- `font-family-primary`: `Roboto, "Helvetica Neue", Arial, sans-serif`
+- `font-family-secondary`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `font-family-mono`: `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`, following `font-family-mono`
+- `text-display-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
+- `text-display-font-size`: `3rem`, following `text-display-font-size`
+- `text-display-font-weight`: `400`
+- `text-display-line-height`: `3.5rem`, following `text-display-line-height`
+- `text-heading-1-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
+- `text-heading-1-font-size`: `2.25rem`, following `text-heading-1-font-size`
+- `text-heading-1-font-weight`: `400`
+- `text-heading-1-line-height`: `3rem`, following `text-heading-1-line-height`
+- `text-heading-2-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
+- `text-heading-2-font-size`: `2rem`, following `text-heading-2-font-size`
+- `text-heading-2-font-weight`: `400`
+- `text-heading-2-line-height`: `2.5rem`, following `text-heading-2-line-height`
+- `text-heading-3-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
+- `text-heading-3-font-size`: `1.875rem`, following `text-heading-3-font-size`
+- `text-heading-3-font-weight`: `400`
+- `text-heading-3-line-height`: `2.5rem`, following `text-heading-3-line-height`
+- `text-heading-4-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
+- `text-heading-4-font-size`: `1.625rem`, following `text-heading-4-font-size`
+- `text-heading-4-font-weight`: `400`
+- `text-heading-4-line-height`: `2rem`, following `text-heading-4-line-height`
+- `text-heading-5-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
+- `text-heading-5-font-size`: `1.375rem`, following `text-heading-5-font-size`
+- `text-heading-5-font-weight`: `400`
+- `text-heading-5-line-height`: `2rem`, following `text-heading-5-line-height`
+- `text-heading-6-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
+- `text-heading-6-font-size`: `1.125rem`, following `text-heading-6-font-size`
+- `text-heading-6-font-weight`: `500`
+- `text-heading-6-line-height`: `1.5rem`, following `text-heading-6-line-height`
+- `text-subtitle-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `text-subtitle-font-size`: `0.9375rem`, following `text-subtitle-font-size`
+- `text-subtitle-font-weight`: `500`
+- `text-subtitle-line-height`: `1.5rem`, following `text-subtitle-line-height`
+- `text-subtitle-2-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `text-subtitle-2-font-size`: `0.8125rem`, following `text-subtitle-2-font-size`
+- `text-subtitle-2-font-weight`: `500`
+- `text-subtitle-2-line-height`: `1.5rem`, following `text-subtitle-2-line-height`
+- `text-paragraph-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `text-paragraph-font-size`: `0.9375rem`, following `text-paragraph-font-size`
+- `text-paragraph-font-weight`: `400`, following `text-paragraph-font-weight`
+- `text-paragraph-line-height`: `1.25rem`, following `text-paragraph-line-height`
+- `text-paragraph-2-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `text-paragraph-2-font-size`: `0.8125rem`, following `text-paragraph-2-font-size`
+- `text-paragraph-2-font-weight`: `400`, following `text-paragraph-2-font-weight`
+- `text-paragraph-2-line-height`: `1.125rem`, following `text-paragraph-2-line-height`
+- `text-label-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `text-label-font-size`: `0.75rem`, following `text-label-font-size`
+- `text-label-font-weight`: `500`
+- `text-label-line-height`: `1rem`, following `text-label-line-height`
+- `text-caption-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `text-caption-font-size`: `0.75rem`, following `text-caption-font-size`
+- `text-caption-font-weight`: `400`, following `text-caption-font-weight`
+- `text-caption-line-height`: `1rem`, following `text-caption-line-height`
+- `text-caption-2-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `text-caption-2-font-size`: `0.75rem`, following `text-caption-2-font-size`
+- `text-caption-2-font-weight`: `500`
+- `text-caption-2-line-height`: `1rem`, following `text-caption-2-line-height`
+- `text-code-font-family`: `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`, following `font-family-mono`
+- `text-code-font-size`: `0.875rem`, following `text-code-font-size`
+- `text-code-font-weight`: `400`, following `text-code-font-weight`
+- `text-code-line-height`: `1.25rem`, following `text-code-line-height`
+- `text-button-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
+- `text-button-font-weight`: `500`
+- `text-button-tiny-font-size`: `0.625rem`, following `text-button-tiny-font-size`
+- `text-button-tiny-line-height`: `0.75rem`, following `text-button-tiny-line-height`
+- `text-button-small-font-size`: `0.75rem`, following `text-button-small-font-size`
+- `text-button-small-line-height`: `1rem`, following `text-button-small-line-height`
+- `text-button-medium-font-size`: `0.875rem`, following `text-button-medium-font-size`
+- `text-button-medium-line-height`: `1rem`, following `text-button-medium-line-height`
+- `text-button-large-font-size`: `1rem`, following `text-button-large-font-size`
+- `text-button-large-line-height`: `1.25rem`, following `text-button-large-line-height`
+- `text-button-giant-font-size`: `1.125rem`, following `text-button-giant-font-size`
+- `text-button-giant-line-height`: `1.5rem`, following `text-button-giant-line-height`
+- `border-radius`: `0.25rem`, following `border-radius`
+- `outline-width`: `0.375rem`, following `outline-width`
+- `outline-color`: `rgba(208, 188, 255, 0.24)`, following `color-primary-transparent-300`
+- `scrollbar-color`: `#0f0d13`, following `background-basic-color-4`
+- `scrollbar-background-color`: `#1d1b20`, following `background-basic-color-2`
+- `scrollbar-width`: `0.3125rem`, following `scrollbar-width`
+- `shadow`: `0,1px,2px,0,rgba(0, 0, 0, 0.3),0,2px,6px,2px,rgba(0, 0, 0, 0.15)`
+- `divider-color`: `#49454f`, following `border-basic-color-3`
+- `divider-style`: `solid`, following `divider-style`
+- `divider-width`: `1px`, following `divider-width`
+- `tag-outline-basic-text-color`: `#938f99`, following `color-basic-500`
+- `toggle-basic-switcher-background-color`: `#cac4d0`, following `text-hint-color`
+- `toggle-primary-switcher-background-color`: `#cac4d0`, following `text-hint-color`
+- `toggle-success-switcher-background-color`: `#cac4d0`, following `text-hint-color`
+- `toggle-info-switcher-background-color`: `#cac4d0`, following `text-hint-color`
+- `toggle-warning-switcher-background-color`: `#cac4d0`, following `text-hint-color`
+- `toggle-danger-switcher-background-color`: `#cac4d0`, following `text-hint-color`
+- `button-group-filled-button-basic-text-color`: `#49454f`
+- `skeleton-highlight-color`: `rgba(255, 255, 255, 0.09)`, following `skeleton-highlight-color`
+- `card-border-radius`: `0.75rem`, following `border-radius`
+- `card-border-color`: `#49454f`, following `border-basic-color-3`
+- `tag-border-radius`: `0.5rem`, following `border-radius`
+- `checkbox-border-radius`: `0.125rem`, following `border-radius`
+- `button-filled-text-transform`: `none`
+- `button-outline-text-transform`: `none`
+- `button-ghost-text-transform`: `none`
+- `button-hero-text-transform`: `none`
+- `tabset-tab-text-transform`: `none`
+- `route-tabset-tab-text-transform`: `none`
+- `tag-text-transform`: `none`
+- `input-basic-background-color`: `rgba(0, 0, 0, 0)`
+- `input-basic-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `input-basic-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-basic-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-basic-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `input-basic-border-color`: `#938f99`, following `border-basic-color-4`
+- `input-basic-hover-border-color`: `#e6e0e9`, following `text-basic-color`
+- `input-basic-focus-border-color`: `#d0bcff`, following `color-primary-default`
+- `input-basic-focus-and-hover-border-color`: `#d0bcff`, following `color-primary-default`
+- `select-outline-basic-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-basic-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-basic-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-basic-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-basic-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-basic-border-color`: `#938f99`, following `border-basic-color-4`
+- `select-outline-basic-hover-border-color`: `#e6e0e9`, following `text-basic-color`
+- `select-outline-basic-focus-border-color`: `#d0bcff`, following `color-primary-default`
+- `select-outline-basic-focus-and-hover-border-color`: `#d0bcff`, following `color-primary-default`
+- `header-shadow`: `none`
+- `card-shadow`: `none`
+- `input-primary-background-color`: `rgba(0, 0, 0, 0)`
+- `input-primary-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `input-primary-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-primary-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-primary-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-primary-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-primary-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-primary-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-primary-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-primary-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `input-success-background-color`: `rgba(0, 0, 0, 0)`
+- `input-success-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `input-success-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-success-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-success-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-success-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-success-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-success-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-success-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-success-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `input-info-background-color`: `rgba(0, 0, 0, 0)`
+- `input-info-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `input-info-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-info-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-info-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-info-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-info-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-info-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-info-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-info-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `input-warning-background-color`: `rgba(0, 0, 0, 0)`
+- `input-warning-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `input-warning-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-warning-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-warning-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-warning-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-warning-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-warning-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-warning-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-warning-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `input-danger-background-color`: `rgba(0, 0, 0, 0)`
+- `input-danger-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `input-danger-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-danger-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-danger-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-danger-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-danger-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-danger-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-danger-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-danger-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `input-control-background-color`: `rgba(0, 0, 0, 0)`
+- `input-control-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `input-control-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-control-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `input-control-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-control-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-control-focus-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-control-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-control-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
+- `select-outline-control-disabled-background-color`: `rgba(0, 0, 0, 0)`
+
+This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/material-dark-theme/

@@ -1,0 +1,437 @@
+# Cosmic Theme
+
+## Variables of the Cosmic theme, over dark
+
+- `color-primary-100`: `#efe9ff`
+- `color-primary-200`: `#dbcaff`
+- `color-primary-300`: `#c1a5ff`
+- `color-primary-400`: `#a37bf8`
+- `color-primary-500`: `#8a55f0`
+- `color-primary-600`: `#7136d8`
+- `color-primary-700`: `#5d1bc1`
+- `color-primary-800`: `#4a0e9e`
+- `color-primary-900`: `#3c0583`
+- `color-primary-transparent-100`: `rgba(138, 85, 240, 0.08)`
+- `color-primary-transparent-200`: `rgba(138, 85, 240, 0.16)`
+- `color-primary-transparent-300`: `rgba(138, 85, 240, 0.24)`
+- `color-primary-transparent-400`: `rgba(138, 85, 240, 0.32)`
+- `color-primary-transparent-500`: `rgba(138, 85, 240, 0.4)`
+- `color-primary-transparent-600`: `rgba(138, 85, 240, 0.48)`
+- `color-success-100`: `#f0fff5`, following `color-success-100`
+- `color-success-200`: `#ccfce3`, following `color-success-200`
+- `color-success-300`: `#8cfac7`, following `color-success-300`
+- `color-success-400`: `#3ae195`, following `color-success-400`
+- `color-success-500`: `#03ce86`, following `color-success-500`
+- `color-success-600`: `#02b184`, following `color-success-600`
+- `color-success-700`: `#00997a`, following `color-success-700`
+- `color-success-800`: `#007d6c`, following `color-success-800`
+- `color-success-900`: `#004a45`, following `color-success-900`
+- `color-success-transparent-100`: `rgba(3, 206, 134, 0.08)`, following `color-success-transparent-100`
+- `color-success-transparent-200`: `rgba(3, 206, 134, 0.16)`, following `color-success-transparent-200`
+- `color-success-transparent-300`: `rgba(3, 206, 134, 0.24)`, following `color-success-transparent-300`
+- `color-success-transparent-400`: `rgba(3, 206, 134, 0.32)`, following `color-success-transparent-400`
+- `color-success-transparent-500`: `rgba(3, 206, 134, 0.4)`, following `color-success-transparent-500`
+- `color-success-transparent-600`: `rgba(3, 206, 134, 0.48)`, following `color-success-transparent-600`
+- `color-info-100`: `#f2f8ff`, following `color-info-100`
+- `color-info-200`: `#c7e2ff`, following `color-info-200`
+- `color-info-300`: `#94cbff`, following `color-info-300`
+- `color-info-400`: `#42aaff`, following `color-info-400`
+- `color-info-500`: `#0095ff`, following `color-info-500`
+- `color-info-600`: `#006fd6`, following `color-info-600`
+- `color-info-700`: `#0057c2`, following `color-info-700`
+- `color-info-800`: `#0041a8`, following `color-info-800`
+- `color-info-900`: `#002885`, following `color-info-900`
+- `color-info-transparent-100`: `rgba(0, 149, 255, 0.08)`, following `color-info-transparent-100`
+- `color-info-transparent-200`: `rgba(0, 149, 255, 0.16)`, following `color-info-transparent-200`
+- `color-info-transparent-300`: `rgba(0, 149, 255, 0.24)`, following `color-info-transparent-300`
+- `color-info-transparent-400`: `rgba(0, 149, 255, 0.32)`, following `color-info-transparent-400`
+- `color-info-transparent-500`: `rgba(0, 149, 255, 0.4)`, following `color-info-transparent-500`
+- `color-info-transparent-600`: `rgba(0, 149, 255, 0.48)`, following `color-info-transparent-600`
+- `color-warning-100`: `#fffdf2`, following `color-warning-100`
+- `color-warning-200`: `#fff1c2`, following `color-warning-200`
+- `color-warning-300`: `#ffe59e`, following `color-warning-300`
+- `color-warning-400`: `#ffc94d`, following `color-warning-400`
+- `color-warning-500`: `#ffaa00`, following `color-warning-500`
+- `color-warning-600`: `#db8b00`, following `color-warning-600`
+- `color-warning-700`: `#b86e00`, following `color-warning-700`
+- `color-warning-800`: `#945400`, following `color-warning-800`
+- `color-warning-900`: `#703c00`, following `color-warning-900`
+- `color-warning-transparent-100`: `rgba(255, 170, 0, 0.08)`, following `color-warning-transparent-100`
+- `color-warning-transparent-200`: `rgba(255, 170, 0, 0.16)`, following `color-warning-transparent-200`
+- `color-warning-transparent-300`: `rgba(255, 170, 0, 0.24)`, following `color-warning-transparent-300`
+- `color-warning-transparent-400`: `rgba(255, 170, 0, 0.32)`, following `color-warning-transparent-400`
+- `color-warning-transparent-500`: `rgba(255, 170, 0, 0.4)`, following `color-warning-transparent-500`
+- `color-warning-transparent-600`: `rgba(255, 170, 0, 0.48)`, following `color-warning-transparent-600`
+- `color-danger-100`: `#fff2f2`, following `color-danger-100`
+- `color-danger-200`: `#ffd6d9`, following `color-danger-200`
+- `color-danger-300`: `#ffa8b4`, following `color-danger-300`
+- `color-danger-400`: `#ff708d`, following `color-danger-400`
+- `color-danger-500`: `#ff3d71`, following `color-danger-500`
+- `color-danger-600`: `#db2c66`, following `color-danger-600`
+- `color-danger-700`: `#b81d5b`, following `color-danger-700`
+- `color-danger-800`: `#94124e`, following `color-danger-800`
+- `color-danger-900`: `#700940`, following `color-danger-900`
+- `color-danger-transparent-100`: `rgba(255, 61, 113, 0.08)`, following `color-danger-transparent-100`
+- `color-danger-transparent-200`: `rgba(255, 61, 113, 0.16)`, following `color-danger-transparent-200`
+- `color-danger-transparent-300`: `rgba(255, 61, 113, 0.24)`, following `color-danger-transparent-300`
+- `color-danger-transparent-400`: `rgba(255, 61, 113, 0.32)`, following `color-danger-transparent-400`
+- `color-danger-transparent-500`: `rgba(255, 61, 113, 0.4)`, following `color-danger-transparent-500`
+- `color-danger-transparent-600`: `rgba(255, 61, 113, 0.48)`, following `color-danger-transparent-600`
+- `color-basic-100`: `#ffffff`, following `color-basic-100`
+- `color-basic-200`: `#f7f7fc`
+- `color-basic-300`: `#f0f0fa`
+- `color-basic-400`: `#e1e1f2`
+- `color-basic-500`: `#ceceeb`
+- `color-basic-600`: `#b4b4db`
+- `color-basic-700`: `#6a6a94`
+- `color-basic-800`: `#323259`
+- `color-basic-900`: `#252547`
+- `color-basic-1000`: `#1b1b38`
+- `color-basic-1100`: `#13132b`
+- `color-basic-transparent-100`: `rgba(180, 180, 219, 0.08)`
+- `color-basic-transparent-200`: `rgba(180, 180, 219, 0.16)`
+- `color-basic-transparent-300`: `rgba(180, 180, 219, 0.24)`
+- `color-basic-transparent-400`: `rgba(180, 180, 219, 0.32)`
+- `color-basic-transparent-500`: `rgba(180, 180, 219, 0.4)`
+- `color-basic-transparent-600`: `rgba(180, 180, 219, 0.48)`
+- `color-basic-control-transparent-100`: `rgba(255, 255, 255, 0.08)`, following `color-basic-control-transparent-100`
+- `color-basic-control-transparent-200`: `rgba(255, 255, 255, 0.16)`, following `color-basic-control-transparent-200`
+- `color-basic-control-transparent-300`: `rgba(255, 255, 255, 0.24)`, following `color-basic-control-transparent-300`
+- `color-basic-control-transparent-400`: `rgba(255, 255, 255, 0.32)`, following `color-basic-control-transparent-400`
+- `color-basic-control-transparent-500`: `rgba(255, 255, 255, 0.4)`, following `color-basic-control-transparent-500`
+- `color-basic-control-transparent-600`: `rgba(255, 255, 255, 0.48)`, following `color-basic-control-transparent-600`
+- `color-basic-focus`: `#e1e1f2`, following `color-basic-400`
+- `color-basic-hover`: `#f7f7fc`, following `color-basic-200`
+- `color-basic-default`: `#f0f0fa`, following `color-basic-300`
+- `color-basic-active`: `#e1e1f2`, following `color-basic-400`
+- `color-basic-disabled`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-basic-focus-border`: `#ceceeb`, following `color-basic-500`
+- `color-basic-hover-border`: `#f7f7fc`, following `color-basic-hover`
+- `color-basic-default-border`: `#f0f0fa`, following `color-basic-default`
+- `color-basic-active-border`: `#e1e1f2`, following `color-basic-active`
+- `color-basic-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-basic-disabled`
+- `color-basic-transparent-focus`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-basic-transparent-hover`: `rgba(180, 180, 219, 0.16)`, following `color-basic-transparent-200`
+- `color-basic-transparent-default`: `rgba(180, 180, 219, 0.08)`, following `color-basic-transparent-100`
+- `color-basic-transparent-active`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-basic-transparent-disabled`: `rgba(180, 180, 219, 0.16)`, following `color-basic-transparent-200`
+- `color-basic-transparent-focus-border`: `#b4b4db`, following `color-basic-600`
+- `color-basic-transparent-hover-border`: `#b4b4db`, following `color-basic-600`
+- `color-basic-transparent-default-border`: `#b4b4db`, following `color-basic-600`
+- `color-basic-transparent-active-border`: `#b4b4db`, following `color-basic-600`
+- `color-basic-transparent-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-primary-focus`: `#7136d8`, following `color-primary-600`
+- `color-primary-hover`: `#a37bf8`, following `color-primary-400`
+- `color-primary-default`: `#8a55f0`, following `color-primary-500`
+- `color-primary-active`: `#7136d8`, following `color-primary-600`
+- `color-primary-disabled`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-primary-focus-border`: `#5d1bc1`, following `color-primary-700`
+- `color-primary-hover-border`: `#a37bf8`, following `color-primary-hover`
+- `color-primary-default-border`: `#8a55f0`, following `color-primary-default`
+- `color-primary-active-border`: `#7136d8`, following `color-primary-active`
+- `color-primary-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-primary-disabled`
+- `color-primary-transparent-focus`: `rgba(138, 85, 240, 0.24)`, following `color-primary-transparent-300`
+- `color-primary-transparent-hover`: `rgba(138, 85, 240, 0.16)`, following `color-primary-transparent-200`
+- `color-primary-transparent-default`: `rgba(138, 85, 240, 0.08)`, following `color-primary-transparent-100`
+- `color-primary-transparent-active`: `rgba(138, 85, 240, 0.24)`, following `color-primary-transparent-300`
+- `color-primary-transparent-disabled`: `rgba(180, 180, 219, 0.16)`, following `color-basic-transparent-200`
+- `color-primary-transparent-focus-border`: `#8a55f0`, following `color-primary-500`
+- `color-primary-transparent-hover-border`: `#8a55f0`, following `color-primary-500`
+- `color-primary-transparent-default-border`: `#8a55f0`, following `color-primary-500`
+- `color-primary-transparent-active-border`: `#8a55f0`, following `color-primary-500`
+- `color-primary-transparent-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-success-focus`: `#02b184`, following `color-success-600`
+- `color-success-hover`: `#3ae195`, following `color-success-400`
+- `color-success-default`: `#03ce86`, following `color-success-500`
+- `color-success-active`: `#02b184`, following `color-success-600`
+- `color-success-disabled`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-success-focus-border`: `#00997a`, following `color-success-700`
+- `color-success-hover-border`: `#3ae195`, following `color-success-hover`
+- `color-success-default-border`: `#03ce86`, following `color-success-default`
+- `color-success-active-border`: `#02b184`, following `color-success-active`
+- `color-success-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-success-disabled`
+- `color-success-transparent-focus`: `rgba(3, 206, 134, 0.24)`, following `color-success-transparent-300`
+- `color-success-transparent-focus-border`: `#03ce86`, following `color-success-500`
+- `color-success-transparent-hover`: `rgba(3, 206, 134, 0.16)`, following `color-success-transparent-200`
+- `color-success-transparent-hover-border`: `#03ce86`, following `color-success-500`
+- `color-success-transparent-default`: `rgba(3, 206, 134, 0.08)`, following `color-success-transparent-100`
+- `color-success-transparent-default-border`: `#03ce86`, following `color-success-500`
+- `color-success-transparent-active`: `rgba(3, 206, 134, 0.24)`, following `color-success-transparent-300`
+- `color-success-transparent-active-border`: `#03ce86`, following `color-success-500`
+- `color-success-transparent-disabled`: `rgba(180, 180, 219, 0.16)`, following `color-basic-transparent-200`
+- `color-success-transparent-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-info-focus`: `#006fd6`, following `color-info-600`
+- `color-info-hover`: `#42aaff`, following `color-info-400`
+- `color-info-default`: `#0095ff`, following `color-info-500`
+- `color-info-active`: `#006fd6`, following `color-info-600`
+- `color-info-disabled`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-info-focus-border`: `#0057c2`, following `color-info-700`
+- `color-info-hover-border`: `#42aaff`, following `color-info-hover`
+- `color-info-default-border`: `#0095ff`, following `color-info-default`
+- `color-info-active-border`: `#006fd6`, following `color-info-active`
+- `color-info-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-info-disabled`
+- `color-info-transparent-focus`: `rgba(0, 149, 255, 0.24)`, following `color-info-transparent-300`
+- `color-info-transparent-hover`: `rgba(0, 149, 255, 0.16)`, following `color-info-transparent-200`
+- `color-info-transparent-default`: `rgba(0, 149, 255, 0.08)`, following `color-info-transparent-100`
+- `color-info-transparent-active`: `rgba(0, 149, 255, 0.24)`, following `color-info-transparent-300`
+- `color-info-transparent-disabled`: `rgba(180, 180, 219, 0.16)`, following `color-basic-transparent-200`
+- `color-info-transparent-focus-border`: `#0095ff`, following `color-info-500`
+- `color-info-transparent-hover-border`: `#0095ff`, following `color-info-500`
+- `color-info-transparent-default-border`: `#0095ff`, following `color-info-500`
+- `color-info-transparent-active-border`: `#0095ff`, following `color-info-500`
+- `color-info-transparent-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-warning-focus`: `#db8b00`, following `color-warning-600`
+- `color-warning-hover`: `#ffc94d`, following `color-warning-400`
+- `color-warning-default`: `#ffaa00`, following `color-warning-500`
+- `color-warning-active`: `#db8b00`, following `color-warning-600`
+- `color-warning-disabled`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-warning-focus-border`: `#b86e00`, following `color-warning-700`
+- `color-warning-hover-border`: `#ffc94d`, following `color-warning-hover`
+- `color-warning-default-border`: `#ffaa00`, following `color-warning-default`
+- `color-warning-active-border`: `#db8b00`, following `color-warning-active`
+- `color-warning-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-warning-disabled`
+- `color-warning-transparent-focus`: `rgba(255, 170, 0, 0.24)`, following `color-warning-transparent-300`
+- `color-warning-transparent-hover`: `rgba(255, 170, 0, 0.16)`, following `color-warning-transparent-200`
+- `color-warning-transparent-default`: `rgba(255, 170, 0, 0.08)`, following `color-warning-transparent-100`
+- `color-warning-transparent-active`: `rgba(255, 170, 0, 0.24)`, following `color-warning-transparent-300`
+- `color-warning-transparent-disabled`: `rgba(180, 180, 219, 0.16)`, following `color-basic-transparent-200`
+- `color-warning-transparent-focus-border`: `#ffaa00`, following `color-warning-500`
+- `color-warning-transparent-hover-border`: `#ffaa00`, following `color-warning-500`
+- `color-warning-transparent-default-border`: `#ffaa00`, following `color-warning-500`
+- `color-warning-transparent-active-border`: `#ffaa00`, following `color-warning-500`
+- `color-warning-transparent-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-danger-focus`: `#db2c66`, following `color-danger-600`
+- `color-danger-hover`: `#ff708d`, following `color-danger-400`
+- `color-danger-default`: `#ff3d71`, following `color-danger-500`
+- `color-danger-active`: `#db2c66`, following `color-danger-600`
+- `color-danger-disabled`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-danger-focus-border`: `#b81d5b`, following `color-danger-700`
+- `color-danger-hover-border`: `#ff708d`, following `color-danger-hover`
+- `color-danger-default-border`: `#ff3d71`, following `color-danger-default`
+- `color-danger-active-border`: `#db2c66`, following `color-danger-active`
+- `color-danger-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-danger-disabled`
+- `color-danger-transparent-focus`: `rgba(255, 61, 113, 0.24)`, following `color-danger-transparent-300`
+- `color-danger-transparent-hover`: `rgba(255, 61, 113, 0.16)`, following `color-danger-transparent-200`
+- `color-danger-transparent-default`: `rgba(255, 61, 113, 0.08)`, following `color-danger-transparent-100`
+- `color-danger-transparent-active`: `rgba(255, 61, 113, 0.24)`, following `color-danger-transparent-300`
+- `color-danger-transparent-disabled`: `rgba(180, 180, 219, 0.16)`, following `color-basic-transparent-200`
+- `color-danger-transparent-focus-border`: `#ff3d71`, following `color-danger-500`
+- `color-danger-transparent-hover-border`: `#ff3d71`, following `color-danger-500`
+- `color-danger-transparent-default-border`: `#ff3d71`, following `color-danger-500`
+- `color-danger-transparent-active-border`: `#ff3d71`, following `color-danger-500`
+- `color-danger-transparent-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-control-focus`: `#f0f0fa`, following `color-basic-300`
+- `color-control-hover`: `#f7f7fc`, following `color-basic-200`
+- `color-control-default`: `#ffffff`, following `color-basic-100`
+- `color-control-active`: `#f0f0fa`, following `color-basic-300`
+- `color-control-disabled`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `color-control-focus-border`: `#ceceeb`, following `color-basic-500`
+- `color-control-hover-border`: `#f7f7fc`, following `color-control-hover`
+- `color-control-default-border`: `#ffffff`, following `color-control-default`
+- `color-control-active-border`: `#f0f0fa`, following `color-control-active`
+- `color-control-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-control-disabled`
+- `color-control-transparent-focus`: `rgba(255, 255, 255, 0.24)`, following `color-basic-control-transparent-300`
+- `color-control-transparent-hover`: `rgba(255, 255, 255, 0.16)`, following `color-basic-control-transparent-200`
+- `color-control-transparent-default`: `rgba(255, 255, 255, 0.08)`, following `color-basic-control-transparent-100`
+- `color-control-transparent-active`: `rgba(255, 255, 255, 0.24)`, following `color-basic-control-transparent-300`
+- `color-control-transparent-disabled`: `rgba(180, 180, 219, 0.16)`, following `color-basic-transparent-200`
+- `color-control-transparent-focus-border`: `#ffffff`, following `color-basic-100`
+- `color-control-transparent-hover-border`: `#ffffff`, following `color-basic-100`
+- `color-control-transparent-default-border`: `#ffffff`, following `color-basic-100`
+- `color-control-transparent-active-border`: `#ffffff`, following `color-basic-100`
+- `color-control-transparent-disabled-border`: `rgba(180, 180, 219, 0.24)`, following `color-basic-transparent-300`
+- `background-basic-color-1`: `#323259`, following `color-basic-800`
+- `background-basic-color-2`: `#252547`, following `color-basic-900`
+- `background-basic-color-3`: `#1b1b38`, following `color-basic-1000`
+- `background-basic-color-4`: `#13132b`, following `color-basic-1100`
+- `border-basic-color-1`: `#323259`, following `color-basic-800`
+- `border-basic-color-2`: `#252547`, following `color-basic-900`
+- `border-basic-color-3`: `#1b1b38`, following `color-basic-1000`
+- `border-basic-color-4`: `#13132b`, following `color-basic-1100`
+- `border-basic-color-5`: `#13132b`, following `color-basic-1100`
+- `background-alternative-color-1`: `#ffffff`, following `color-basic-100`
+- `background-alternative-color-2`: `#f7f7fc`, following `color-basic-200`
+- `background-alternative-color-3`: `#f0f0fa`, following `color-basic-300`
+- `background-alternative-color-4`: `#e1e1f2`, following `color-basic-400`
+- `border-alternative-color-1`: `#ffffff`, following `color-basic-100`
+- `border-alternative-color-2`: `#f7f7fc`, following `color-basic-200`
+- `border-alternative-color-3`: `#f0f0fa`, following `color-basic-300`
+- `border-alternative-color-4`: `#e1e1f2`, following `color-basic-400`
+- `border-alternative-color-5`: `#ceceeb`, following `color-basic-500`
+- `background-primary-color-1`: `#8a55f0`, following `color-primary-500`
+- `background-primary-color-2`: `#7136d8`, following `color-primary-600`
+- `background-primary-color-3`: `#5d1bc1`, following `color-primary-700`
+- `background-primary-color-4`: `#4a0e9e`, following `color-primary-800`
+- `border-primary-color-1`: `#8a55f0`, following `color-primary-500`
+- `border-primary-color-2`: `#7136d8`, following `color-primary-600`
+- `border-primary-color-3`: `#5d1bc1`, following `color-primary-700`
+- `border-primary-color-4`: `#4a0e9e`, following `color-primary-800`
+- `border-primary-color-5`: `#3c0583`, following `color-primary-900`
+- `background-success-color-1`: `#03ce86`, following `color-success-500`
+- `background-success-color-2`: `#02b184`, following `color-success-600`
+- `background-success-color-3`: `#00997a`, following `color-success-700`
+- `background-success-color-4`: `#007d6c`, following `color-success-800`
+- `border-success-color-1`: `#03ce86`, following `color-success-500`
+- `border-success-color-2`: `#02b184`, following `color-success-600`
+- `border-success-color-3`: `#00997a`, following `color-success-700`
+- `border-success-color-4`: `#007d6c`, following `color-success-800`
+- `border-success-color-5`: `#004a45`, following `color-success-900`
+- `background-info-color-1`: `#0095ff`, following `color-info-500`
+- `background-info-color-2`: `#006fd6`, following `color-info-600`
+- `background-info-color-3`: `#0057c2`, following `color-info-700`
+- `background-info-color-4`: `#0041a8`, following `color-info-800`
+- `border-info-color-1`: `#0095ff`, following `color-info-500`
+- `border-info-color-2`: `#006fd6`, following `color-info-600`
+- `border-info-color-3`: `#0057c2`, following `color-info-700`
+- `border-info-color-4`: `#0041a8`, following `color-info-800`
+- `border-info-color-5`: `#002885`, following `color-info-900`
+- `background-warning-color-1`: `#ffaa00`, following `color-warning-500`
+- `background-warning-color-2`: `#db8b00`, following `color-warning-600`
+- `background-warning-color-3`: `#b86e00`, following `color-warning-700`
+- `background-warning-color-4`: `#945400`, following `color-warning-800`
+- `border-warning-color-1`: `#ffaa00`, following `color-warning-500`
+- `border-warning-color-2`: `#db8b00`, following `color-warning-600`
+- `border-warning-color-3`: `#b86e00`, following `color-warning-700`
+- `border-warning-color-4`: `#945400`, following `color-warning-800`
+- `border-warning-color-5`: `#703c00`, following `color-warning-900`
+- `background-danger-color-1`: `#ff3d71`, following `color-danger-500`
+- `background-danger-color-2`: `#db2c66`, following `color-danger-600`
+- `background-danger-color-3`: `#b81d5b`, following `color-danger-700`
+- `background-danger-color-4`: `#94124e`, following `color-danger-800`
+- `border-danger-color-1`: `#ff3d71`, following `color-danger-500`
+- `border-danger-color-2`: `#db2c66`, following `color-danger-600`
+- `border-danger-color-3`: `#b81d5b`, following `color-danger-700`
+- `border-danger-color-4`: `#94124e`, following `color-danger-800`
+- `border-danger-color-5`: `#700940`, following `color-danger-900`
+- `text-basic-color`: `#ffffff`, following `color-basic-100`
+- `text-heading-color`: `#ffffff`, following `text-basic-color`
+- `text-alternate-color`: `#252547`, following `color-basic-900`
+- `text-control-color`: `#ffffff`, following `color-basic-100`
+- `text-control-primary-color`: `#ffffff`, following `text-control-color`
+- `text-control-success-color`: `#ffffff`, following `text-control-color`
+- `text-control-info-color`: `#ffffff`, following `text-control-color`
+- `text-control-warning-color`: `#ffffff`, following `text-control-color`
+- `text-control-danger-color`: `#ffffff`, following `text-control-color`
+- `text-disabled-color`: `rgba(180, 180, 219, 0.48)`, following `color-basic-transparent-600`
+- `text-hint-color`: `#b4b4db`, following `color-basic-600`
+- `text-primary-color`: `#8a55f0`, following `color-primary-default`
+- `text-primary-focus-color`: `#c1a5ff`, following `color-primary-300`
+- `text-primary-hover-color`: `#a37bf8`, following `color-primary-hover`
+- `text-primary-active-color`: `#7136d8`, following `color-primary-active`
+- `text-primary-disabled-color`: `#a37bf8`, following `color-primary-400`
+- `text-success-color`: `#03ce86`, following `color-success-default`
+- `text-success-focus-color`: `#8cfac7`, following `color-success-300`
+- `text-success-hover-color`: `#3ae195`, following `color-success-hover`
+- `text-success-active-color`: `#02b184`, following `color-success-active`
+- `text-success-disabled-color`: `#3ae195`, following `color-success-400`
+- `text-info-color`: `#94cbff`, following `color-info-300`
+- `text-info-focus-color`: `#c7e2ff`, following `color-info-200`
+- `text-info-hover-color`: `#c7e2ff`, following `color-info-200`
+- `text-info-active-color`: `#94cbff`, following `color-info-300`
+- `text-info-disabled-color`: `#42aaff`, following `color-info-400`
+- `text-warning-color`: `#ffaa00`, following `color-warning-default`
+- `text-warning-focus-color`: `#ffe59e`, following `color-warning-300`
+- `text-warning-hover-color`: `#ffc94d`, following `color-warning-hover`
+- `text-warning-active-color`: `#db8b00`, following `color-warning-active`
+- `text-warning-disabled-color`: `#ffc94d`, following `color-warning-400`
+- `text-danger-color`: `#ff3d71`, following `color-danger-default`
+- `text-danger-focus-color`: `#ffa8b4`, following `color-danger-300`
+- `text-danger-hover-color`: `#ff708d`, following `color-danger-hover`
+- `text-danger-active-color`: `#db2c66`, following `color-danger-active`
+- `text-danger-disabled-color`: `#ff708d`, following `color-danger-400`
+- `font-family-primary`: `Inter, sans-serif`, following `font-family-primary`
+- `font-family-secondary`: `Inter, sans-serif`, following `font-family-primary`
+- `font-family-mono`: `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`, following `font-family-mono`
+- `text-display-font-family`: `Inter, sans-serif`, following `font-family-secondary`
+- `text-display-font-size`: `3rem`, following `text-display-font-size`
+- `text-display-font-weight`: `700`, following `text-display-font-weight`
+- `text-display-line-height`: `3.5rem`, following `text-display-line-height`
+- `text-heading-1-font-family`: `Inter, sans-serif`, following `font-family-secondary`
+- `text-heading-1-font-size`: `2.25rem`, following `text-heading-1-font-size`
+- `text-heading-1-font-weight`: `700`, following `text-heading-1-font-weight`
+- `text-heading-1-line-height`: `3rem`, following `text-heading-1-line-height`
+- `text-heading-2-font-family`: `Inter, sans-serif`, following `font-family-secondary`
+- `text-heading-2-font-size`: `2rem`, following `text-heading-2-font-size`
+- `text-heading-2-font-weight`: `700`, following `text-heading-2-font-weight`
+- `text-heading-2-line-height`: `2.5rem`, following `text-heading-2-line-height`
+- `text-heading-3-font-family`: `Inter, sans-serif`, following `font-family-secondary`
+- `text-heading-3-font-size`: `1.875rem`, following `text-heading-3-font-size`
+- `text-heading-3-font-weight`: `700`, following `text-heading-3-font-weight`
+- `text-heading-3-line-height`: `2.5rem`, following `text-heading-3-line-height`
+- `text-heading-4-font-family`: `Inter, sans-serif`, following `font-family-secondary`
+- `text-heading-4-font-size`: `1.625rem`, following `text-heading-4-font-size`
+- `text-heading-4-font-weight`: `700`, following `text-heading-4-font-weight`
+- `text-heading-4-line-height`: `2rem`, following `text-heading-4-line-height`
+- `text-heading-5-font-family`: `Inter, sans-serif`, following `font-family-secondary`
+- `text-heading-5-font-size`: `1.375rem`, following `text-heading-5-font-size`
+- `text-heading-5-font-weight`: `700`, following `text-heading-5-font-weight`
+- `text-heading-5-line-height`: `2rem`, following `text-heading-5-line-height`
+- `text-heading-6-font-family`: `Inter, sans-serif`, following `font-family-secondary`
+- `text-heading-6-font-size`: `1.125rem`, following `text-heading-6-font-size`
+- `text-heading-6-font-weight`: `700`, following `text-heading-6-font-weight`
+- `text-heading-6-line-height`: `1.5rem`, following `text-heading-6-line-height`
+- `text-subtitle-font-family`: `Inter, sans-serif`, following `font-family-primary`
+- `text-subtitle-font-size`: `0.9375rem`, following `text-subtitle-font-size`
+- `text-subtitle-font-weight`: `600`, following `text-subtitle-font-weight`
+- `text-subtitle-line-height`: `1.5rem`, following `text-subtitle-line-height`
+- `text-subtitle-2-font-family`: `Inter, sans-serif`, following `font-family-primary`
+- `text-subtitle-2-font-size`: `0.8125rem`, following `text-subtitle-2-font-size`
+- `text-subtitle-2-font-weight`: `600`, following `text-subtitle-2-font-weight`
+- `text-subtitle-2-line-height`: `1.5rem`, following `text-subtitle-2-line-height`
+- `text-paragraph-font-family`: `Inter, sans-serif`, following `font-family-primary`
+- `text-paragraph-font-size`: `0.9375rem`, following `text-paragraph-font-size`
+- `text-paragraph-font-weight`: `400`, following `text-paragraph-font-weight`
+- `text-paragraph-line-height`: `1.25rem`, following `text-paragraph-line-height`
+- `text-paragraph-2-font-family`: `Inter, sans-serif`, following `font-family-primary`
+- `text-paragraph-2-font-size`: `0.8125rem`, following `text-paragraph-2-font-size`
+- `text-paragraph-2-font-weight`: `400`, following `text-paragraph-2-font-weight`
+- `text-paragraph-2-line-height`: `1.125rem`, following `text-paragraph-2-line-height`
+- `text-label-font-family`: `Inter, sans-serif`, following `font-family-primary`
+- `text-label-font-size`: `0.75rem`, following `text-label-font-size`
+- `text-label-font-weight`: `700`, following `text-label-font-weight`
+- `text-label-line-height`: `1rem`, following `text-label-line-height`
+- `text-caption-font-family`: `Inter, sans-serif`, following `font-family-primary`
+- `text-caption-font-size`: `0.75rem`, following `text-caption-font-size`
+- `text-caption-font-weight`: `400`, following `text-caption-font-weight`
+- `text-caption-line-height`: `1rem`, following `text-caption-line-height`
+- `text-caption-2-font-family`: `Inter, sans-serif`, following `font-family-primary`
+- `text-caption-2-font-size`: `0.75rem`, following `text-caption-2-font-size`
+- `text-caption-2-font-weight`: `600`, following `text-caption-2-font-weight`
+- `text-caption-2-line-height`: `1rem`, following `text-caption-2-line-height`
+- `text-code-font-family`: `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`, following `font-family-mono`
+- `text-code-font-size`: `0.875rem`, following `text-code-font-size`
+- `text-code-font-weight`: `400`, following `text-code-font-weight`
+- `text-code-line-height`: `1.25rem`, following `text-code-line-height`
+- `text-button-font-family`: `Inter, sans-serif`, following `font-family-primary`
+- `text-button-font-weight`: `700`, following `text-button-font-weight`
+- `text-button-tiny-font-size`: `0.625rem`, following `text-button-tiny-font-size`
+- `text-button-tiny-line-height`: `0.75rem`, following `text-button-tiny-line-height`
+- `text-button-small-font-size`: `0.75rem`, following `text-button-small-font-size`
+- `text-button-small-line-height`: `1rem`, following `text-button-small-line-height`
+- `text-button-medium-font-size`: `0.875rem`, following `text-button-medium-font-size`
+- `text-button-medium-line-height`: `1rem`, following `text-button-medium-line-height`
+- `text-button-large-font-size`: `1rem`, following `text-button-large-font-size`
+- `text-button-large-line-height`: `1.25rem`, following `text-button-large-line-height`
+- `text-button-giant-font-size`: `1.125rem`, following `text-button-giant-font-size`
+- `text-button-giant-line-height`: `1.5rem`, following `text-button-giant-line-height`
+- `border-radius`: `0.25rem`, following `border-radius`
+- `outline-width`: `0.375rem`, following `outline-width`
+- `outline-color`: `#6a6a94`, following `color-basic-700`
+- `scrollbar-color`: `#13132b`, following `background-basic-color-4`
+- `scrollbar-background-color`: `#252547`, following `background-basic-color-2`
+- `scrollbar-width`: `0.3125rem`, following `scrollbar-width`
+- `shadow`: `0,0.5rem,1rem,0,#1a1f33`
+- `divider-color`: `#1b1b38`, following `border-basic-color-3`
+- `divider-style`: `solid`, following `divider-style`
+- `divider-width`: `1px`, following `divider-width`
+- `tag-outline-basic-text-color`: `#ceceeb`, following `color-basic-500`
+- `toggle-basic-switcher-background-color`: `#b4b4db`, following `text-hint-color`
+- `toggle-primary-switcher-background-color`: `#b4b4db`, following `text-hint-color`
+- `toggle-success-switcher-background-color`: `#b4b4db`, following `text-hint-color`
+- `toggle-info-switcher-background-color`: `#b4b4db`, following `text-hint-color`
+- `toggle-warning-switcher-background-color`: `#b4b4db`, following `text-hint-color`
+- `toggle-danger-switcher-background-color`: `#b4b4db`, following `text-hint-color`
+- `button-group-filled-button-basic-text-color`: `#6a6a94`, following `color-basic-700`
+- `skeleton-highlight-color`: `rgba(255, 255, 255, 0.09)`, following `skeleton-highlight-color`
+
+This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/cosmic-theme/
