@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
+
+### Bug Fixes
+
+* **docs:** open a section's first page from the section's own path ([3c2c81c](https://github.com/Liquid-JS/lyra/commit/3c2c81cce2b33643c70f54c8a39f1a5cc84ae7bd))
+* **docs:** write a theme's bare-0 lengths as 0px in the Theme Editor's CSS ([631505f](https://github.com/Liquid-JS/lyra/commit/631505f50f002e4db0d50f092fbe0e00bd0c4a47))
+
+### Features
+
+* **docs:** let the Theme Editor's design kit script name its document, plugin and control colours ([1071f63](https://github.com/Liquid-JS/lyra/commit/1071f63d1630c4e88ebeac576839d782d6835557))
+
 # [22.0.0-alpha.9](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.8...v22.0.0-alpha.9) (2026-11-27)
 
 ### Features

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
+
+### Bug Fixes
+
+* **design-kit:** draw components as code lays them out, as they're resized and themed ([9028a81](https://github.com/Liquid-JS/lyra/commit/9028a8185ab63424f3efbd87c323e62ab51738ee))
+
+### Features
+
+* **design-kit:** add chat messages, tag cells, chart marks and vector charts, and more looks ([8b61e88](https://github.com/Liquid-JS/lyra/commit/8b61e88cf339d6045da3bc308b907fd88eca72bc))
+* **design-kit:** check more of a design, and add helpers for overrides, logos, tabs and calendars ([820c150](https://github.com/Liquid-JS/lyra/commit/820c15082d130fa883e825c890b6f3011bb315d9))
+
 # [22.0.0-alpha.9](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.8...v22.0.0-alpha.9) (2026-11-27)
 
 ### Bug Fixes

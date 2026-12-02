@@ -3,6 +3,39 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
+
+### Bug Fixes
+
+* **core:** draw a link that covers a card or list item as its text, not as a link or a button ([35c7945](https://github.com/Liquid-JS/lyra/commit/35c7945ddc6ae105179271c75f80268088cfd5f2))
+* **core:** keep a dialog 1rem from a phone's edges ([580f6c9](https://github.com/Liquid-JS/lyra/commit/580f6c978ba5d36ae5730ca4b0971b590cffaf92))
+* **core:** keep a theme's corners where it gives a length as a bare 0 ([e91abe7](https://github.com/Liquid-JS/lyra/commit/e91abe7097e523d22bf300e180b3bdc6c787700b))
+* **core:** lay out an input's placeholder by its own direction ([4e06fdf](https://github.com/Liquid-JS/lyra/commit/4e06fdf163329c8504359d95b7761073966c932f))
+* **core:** leave the focus alone when a closed search hears of a navigation ([163cdd0](https://github.com/Liquid-JS/lyra/commit/163cdd0ffaa4910c89abb94b0cc26fda8208217a))
+* **core:** press a button group's value among toggles rendered in a loop ([0728318](https://github.com/Liquid-JS/lyra/commit/0728318f259000f963a050e060bba23ada92d8de))
+* **design-kit:** draw components as code lays them out, as they're resized and themed ([9028a81](https://github.com/Liquid-JS/lyra/commit/9028a8185ab63424f3efbd87c323e62ab51738ee))
+* **docs:** open a section's first page from the section's own path ([3c2c81c](https://github.com/Liquid-JS/lyra/commit/3c2c81cce2b33643c70f54c8a39f1a5cc84ae7bd))
+* **docs:** write a theme's bare-0 lengths as 0px in the Theme Editor's CSS ([631505f](https://github.com/Liquid-JS/lyra/commit/631505f50f002e4db0d50f092fbe0e00bd0c4a47))
+* **extras:** fill in only the colours a chart dataset leaves out, so a gradient area keeps its line ([71a460c](https://github.com/Liquid-JS/lyra/commit/71a460cd38a1388976747dc404fdcd0896cbd85a))
+
+### Features
+
+* **core:** add the theme's chart variables for text, axes, grid, lines, points, bars and tooltips ([3d962a9](https://github.com/Liquid-JS/lyra/commit/3d962a9e6bbdec0c77519f4376ec9d10f8e30612))
+* **core:** give a fixed footer's height to what's fixed above it ([d2cc81d](https://github.com/Liquid-JS/lyra/commit/d2cc81d5799f27a57af8cdca1fb13130bbdb18d1))
+* **core:** mark days in a calendar, e.g. those with an event ([67db645](https://github.com/Liquid-JS/lyra/commit/67db645fb5fe71958283c2d29c97cbb5b163df6a))
+* **core:** render an accordion's lazy content on the server too, with renderOnServer ([73c943c](https://github.com/Liquid-JS/lyra/commit/73c943caa251647a560a299c842bdecfbe2d2616))
+* **core:** round a calendar with calendar-border-radius, and its days apart ([4ff2e0f](https://github.com/Liquid-JS/lyra/commit/4ff2e0f6036c3156ed801923652f6386b2a3be9b))
+* **core:** show a calendar's weeks as a strip ([18181ae](https://github.com/Liquid-JS/lyra/commit/18181ae8aeac8a375d4eaecc396351daf9c6f057))
+* **core:** show a pressed toggle's colour in the dividers on both its sides ([3fad5ef](https://github.com/Liquid-JS/lyra/commit/3fad5ef47d3a0b0ea9313324d7f9b96502ed63fb))
+* **core:** tell a confirm dialog's cancel button from closing it ([cf0940e](https://github.com/Liquid-JS/lyra/commit/cf0940e40946e7ef4e95841bed73c814078f5e31))
+* **core:** theme a horizontal step's room, and show steps alone without content ([a6192e9](https://github.com/Liquid-JS/lyra/commit/a6192e9df9a092164ac096c2753a0a919bead6a6))
+* **design-kit:** add chat messages, tag cells, chart marks and vector charts, and more looks ([8b61e88](https://github.com/Liquid-JS/lyra/commit/8b61e88cf339d6045da3bc308b907fd88eca72bc))
+* **design-kit:** check more of a design, and add helpers for overrides, logos, tabs and calendars ([820c150](https://github.com/Liquid-JS/lyra/commit/820c15082d130fa883e825c890b6f3011bb315d9))
+* **docs:** let the Theme Editor's design kit script name its document, plugin and control colours ([1071f63](https://github.com/Liquid-JS/lyra/commit/1071f63d1630c4e88ebeac576839d782d6835557))
+* **docs:** publish every page as Markdown, with llms.txt listing them ([6d7aa6d](https://github.com/Liquid-JS/lyra/commit/6d7aa6de136ccf8b80cfd59f8c0e4f100c7e695d))
+* **docs:** show the parts an example imports, e.g. a calendar's custom day cell ([7fd6b52](https://github.com/Liquid-JS/lyra/commit/7fd6b52adad6673ce7f4ece1126716f6917ef43c))
+* **extras:** theme charts' lines, axes and text, and take Chart.js options on the basic charts ([733c5c3](https://github.com/Liquid-JS/lyra/commit/733c5c377dc8515a2f08b9e555cbd244af0bd455))
+
 # [22.0.0-alpha.9](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.8...v22.0.0-alpha.9) (2026-11-27)
 
 ### Bug Fixes

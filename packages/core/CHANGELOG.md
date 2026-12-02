@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
+
+### Bug Fixes
+
+* **core:** draw a link that covers a card or list item as its text, not as a link or a button ([35c7945](https://github.com/Liquid-JS/lyra/commit/35c7945ddc6ae105179271c75f80268088cfd5f2))
+* **core:** keep a dialog 1rem from a phone's edges ([580f6c9](https://github.com/Liquid-JS/lyra/commit/580f6c978ba5d36ae5730ca4b0971b590cffaf92))
+* **core:** keep a theme's corners where it gives a length as a bare 0 ([e91abe7](https://github.com/Liquid-JS/lyra/commit/e91abe7097e523d22bf300e180b3bdc6c787700b))
+* **core:** lay out an input's placeholder by its own direction ([4e06fdf](https://github.com/Liquid-JS/lyra/commit/4e06fdf163329c8504359d95b7761073966c932f))
+* **core:** leave the focus alone when a closed search hears of a navigation ([163cdd0](https://github.com/Liquid-JS/lyra/commit/163cdd0ffaa4910c89abb94b0cc26fda8208217a))
+* **core:** press a button group's value among toggles rendered in a loop ([0728318](https://github.com/Liquid-JS/lyra/commit/0728318f259000f963a050e060bba23ada92d8de))
+
+### Features
+
+* **core:** add the theme's chart variables for text, axes, grid, lines, points, bars and tooltips ([3d962a9](https://github.com/Liquid-JS/lyra/commit/3d962a9e6bbdec0c77519f4376ec9d10f8e30612))
+* **core:** give a fixed footer's height to what's fixed above it ([d2cc81d](https://github.com/Liquid-JS/lyra/commit/d2cc81d5799f27a57af8cdca1fb13130bbdb18d1))
+* **core:** mark days in a calendar, e.g. those with an event ([67db645](https://github.com/Liquid-JS/lyra/commit/67db645fb5fe71958283c2d29c97cbb5b163df6a))
+* **core:** render an accordion's lazy content on the server too, with renderOnServer ([73c943c](https://github.com/Liquid-JS/lyra/commit/73c943caa251647a560a299c842bdecfbe2d2616))
+* **core:** round a calendar with calendar-border-radius, and its days apart ([4ff2e0f](https://github.com/Liquid-JS/lyra/commit/4ff2e0f6036c3156ed801923652f6386b2a3be9b))
+* **core:** show a calendar's weeks as a strip ([18181ae](https://github.com/Liquid-JS/lyra/commit/18181ae8aeac8a375d4eaecc396351daf9c6f057))
+* **core:** show a pressed toggle's colour in the dividers on both its sides ([3fad5ef](https://github.com/Liquid-JS/lyra/commit/3fad5ef47d3a0b0ea9313324d7f9b96502ed63fb))
+* **core:** tell a confirm dialog's cancel button from closing it ([cf0940e](https://github.com/Liquid-JS/lyra/commit/cf0940e40946e7ef4e95841bed73c814078f5e31))
+* **core:** theme a horizontal step's room, and show steps alone without content ([a6192e9](https://github.com/Liquid-JS/lyra/commit/a6192e9df9a092164ac096c2753a0a919bead6a6))
+
 # [22.0.0-alpha.9](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.8...v22.0.0-alpha.9) (2026-11-27)
 
 ### Bug Fixes

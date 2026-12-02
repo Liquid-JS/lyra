@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
+
+### Bug Fixes
+
+* **extras:** fill in only the colours a chart dataset leaves out, so a gradient area keeps its line ([71a460c](https://github.com/Liquid-JS/lyra/commit/71a460cd38a1388976747dc404fdcd0896cbd85a))
+
+### Features
+
+* **extras:** theme charts' lines, axes and text, and take Chart.js options on the basic charts ([733c5c3](https://github.com/Liquid-JS/lyra/commit/733c5c377dc8515a2f08b9e555cbd244af0bd455))
+
 # [22.0.0-alpha.9](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.8...v22.0.0-alpha.9) (2026-11-27)
 
 ### Bug Fixes

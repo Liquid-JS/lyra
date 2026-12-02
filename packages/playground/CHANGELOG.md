@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
+
+### Features
+
+* **core:** mark days in a calendar, e.g. those with an event ([67db645](https://github.com/Liquid-JS/lyra/commit/67db645fb5fe71958283c2d29c97cbb5b163df6a))
+* **core:** show a calendar's weeks as a strip ([18181ae](https://github.com/Liquid-JS/lyra/commit/18181ae8aeac8a375d4eaecc396351daf9c6f057))
+* **design-kit:** add chat messages, tag cells, chart marks and vector charts, and more looks ([8b61e88](https://github.com/Liquid-JS/lyra/commit/8b61e88cf339d6045da3bc308b907fd88eca72bc))
+* **extras:** theme charts' lines, axes and text, and take Chart.js options on the basic charts ([733c5c3](https://github.com/Liquid-JS/lyra/commit/733c5c377dc8515a2f08b9e555cbd244af0bd455))
+
 # [22.0.0-alpha.9](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.8...v22.0.0-alpha.9) (2026-11-27)
 
 ### Bug Fixes
