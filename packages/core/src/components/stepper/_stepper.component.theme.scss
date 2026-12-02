@@ -3,13 +3,20 @@
 @mixin nb-stepper-theme {
     nb-stepper {
         &.horizontal {
+            // The room beside a step's index, which its label takes where it's wider, is the step's own.
             .header .step {
+                box-sizing: content-box;
                 width: nb-theme(stepper-step-index-width);
-                margin: 0 calc(#{nb-theme(stepper-step-index-width)} * 0.5);
+                padding-inline: nb-theme(stepper-horizontal-step-margin);
+            }
+
+            // Across, the room on either side of a connector is the steps' row's gap, as steps and connectors take turns.
+            .header {
+                column-gap: nb-theme(stepper-horizontal-connector-margin);
             }
 
             .header .connector {
-                margin: nb-theme(stepper-horizontal-connector-margin);
+                margin-block: nb-theme(stepper-horizontal-connector-margin);
             }
         }
 
@@ -82,6 +89,15 @@
             padding: nb-theme(stepper-step-content-padding);
         }
 
+        // Steps that hold nothing, e.g. a stepper that shows how far along something is: the stepper is its steps alone.
+        .step-content:not(:has(> :not(:empty))) {
+            display: none;
+        }
+
+        .header:has(+ .step-content:not(:has(> :not(:empty)))) {
+            margin-bottom: 0;
+        }
+
         // Under the steps, the content starts where the first step does, at the stepper's edge, as the text around the
         // stepper does; beside them, it keeps its padding from them.
         &.horizontal .step-content {
@@ -102,7 +118,7 @@
                 padding-bottom: nb-theme(stepper-step-text-line-height);
 
                 .step {
-                    margin: 0;
+                    padding-inline: 0;
                 }
 
                 .step .label {

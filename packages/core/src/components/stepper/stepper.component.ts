@@ -108,6 +108,16 @@ export interface NbStepChangeEvent {
  * <nb-stepper compact="false">…</nb-stepper>
  * ```
  *
+ * Steps without content show how far along something is, e.g. an order's stages: the stepper is its steps alone.
+ * `disableStepNavigation` keeps them from being chosen:
+ * ```html
+ * <nb-stepper [selectedIndex]="2" disableStepNavigation>
+ *   <nb-step label="Ordered" [completed]="true" />
+ *   <nb-step label="Packed" [completed]="true" />
+ *   <nb-step label="Shipped" />
+ * </nb-stepper>
+ * ```
+ *
  * `stepChange` emits an `NbStepChangeEvent` with the step selected and the one left:
  * @stacked-example(Step change event, stepper/stepper-step-change-event.component)
  * @styles
@@ -130,6 +140,7 @@ export interface NbStepChangeEvent {
  * stepper-step-index-completed-text-color:
  * stepper-connector-background-color:
  * stepper-connector-completed-background-color:
+ * stepper-horizontal-step-margin:
  * stepper-horizontal-connector-margin:
  * stepper-vertical-connector-margin:
  * stepper-vertical-connector-length:

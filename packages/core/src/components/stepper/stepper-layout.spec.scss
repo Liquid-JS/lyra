@@ -1,0 +1,13 @@
+// The default theme's stepper, which specs don't load otherwise, with less room beside a step in one of them.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "stepper.component.theme" as stepper;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include stepper.nb-stepper-theme;
+}
+
+.narrow-steps {
+    --stepper-horizontal-step-margin: 0.25rem;
+}
