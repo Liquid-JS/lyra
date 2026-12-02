@@ -35,6 +35,8 @@ const RULES: Array<[RegExp, (...parts: string[]) => string]> = [
     [new RegExp(`^background-${status}-color-(\\d+)$`), (s, n) => `Background/${title(s)}/${n}`],
     [new RegExp(`^border-${status}-color-(\\d+)$`), (s, n) => `Border/${title(s)}/${n}`],
     [/^text-(basic|heading|control|alternate|hint|disabled)-color$/, (s) => `Text/${title(s)}`],
+    // The text on a status's fill, e.g. dark text on a light warning fill.
+    [new RegExp(`^text-control-${status}-color$`), (s) => `Text/Control/${title(s)}`],
     [new RegExp(`^text-${status}-color$`), (s) => `Text/${title(s)}/Default`],
     [new RegExp(`^text-${status}-${state}-color$`), (s, st) => `Text/${title(s)}/${title(st)}`]
 ]

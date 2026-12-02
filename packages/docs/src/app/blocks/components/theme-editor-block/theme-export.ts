@@ -359,23 +359,34 @@ const KIT_PLUGIN = '/Library/Application Support/com.bohemiancoding.sketch3/Plug
  * A script for Sketch that gives the draft to the Lyra design kit, through the kit's plugin: in the kit, its colour
  * variables, styles and symbols take the theme, as the app does; in a design made with the kit, the theme is recorded
  * for the app, on its Theme page and in its settings (`lyra-theme`). Without the plugin, it records the theme for the
- * plugin's Lyra › Apply theme. Run from Plugins › Run Script or a Sketch MCP server's run-code tool.
+ * plugin's Lyra › Apply theme. Run from Plugins › Run Script, or a Sketch MCP server's run-code tool, where its first
+ * lines name the document and the plugin's theme script, as Sketch may have other documents in front and the plugin
+ * may not be installed.
  */
 export function designKitScript(draft: NgdThemeDraft, variables: Record<string, string>): string {
     const record = { name: draft.name, base: draft.base, variables, css: themeCss(draft, variables), scss: themeScss(draft, variables) }
     return `// ${draft.name}, for the Lyra design kit. Run it in Sketch from Plugins › Run Script, in your copy of the kit, then in
 // your design files: with the kit's plugin installed, the kit takes the theme as the app does, and a design records it
 // for whoever builds it. Without the plugin, it records the theme for the plugin's Lyra › Apply theme.
+// From a script runner, e.g. a Sketch MCP server's run-code tool, name the open document to theme, e.g. your copy of
+// the kit, and the plugin's theme script if it isn't installed: '<…>/Lyra design kit.sketchplugin/Contents/Sketch/theme.js'.
+const documentPath = ''
+const themeScript = ''
+
 const sketch = require('sketch')
 const theme = ${JSON.stringify(record, null, 2)}
-const doc = sketch.getSelectedDocument()
+const doc = documentPath
+  ? sketch.getDocuments().find((open) => open.path && decodeURIComponent(String(open.path)) === documentPath)
+  : sketch.getSelectedDocument()
 let apply
 try {
-  apply = require(require('os').homedir() + ${JSON.stringify(KIT_PLUGIN)})
+  apply = require(themeScript || require('os').homedir() + ${JSON.stringify(KIT_PLUGIN)})
 } catch (error) {
   apply = undefined
 }
-if (apply) {
+if (!doc) {
+  sketch.UI.alert('Lyra theme', documentPath ? 'Open ' + documentPath + ' in Sketch first.' : 'Open a document in Sketch first.')
+} else if (apply) {
   // It works in turns, so Sketch stays responsive meanwhile.
   sketch.UI.message('Applying the theme…')
   Promise.resolve()
