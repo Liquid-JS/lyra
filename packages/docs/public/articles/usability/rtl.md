@@ -75,8 +75,8 @@ Emails, phone numbers and URLs read left to right in both directions: an `nbInpu
 What Lyra marks, and what's left to the app:
 
 - Lyra's own texts, and the content it shows as a label or a message: tab, menu and option titles, tags, toasts, chat messages, the labels of checkboxes, radios and toggles, helper text and the error messages `nb-validation-errors` shows; an `nbValidationError` template's text is yours to mark.
-- Your own elements: mark them with `dir="auto"`, inline ones too, e.g. a `<span>` of a card's caption, which the rule above doesn't list.
-- Text fields where people may type in the other direction: `dir="auto"` on the `input` or `textarea`, so its text lays out by its own direction as it's typed.
+- Your own elements: mark them with `dir="auto"`, inline ones too, e.g. a `<span>` of a card's caption, which the rule above doesn't list. A block marked `dir="auto"` aligns by its own direction too, e.g. an English paragraph to the left in a right-to-left page: where it should keep to the page's side, give it `text-align: right` in that direction, as the rule above does.
+- Text fields where people may type in the other direction: `dir="auto"` on the `input` or `textarea`, so its text lays out by its own direction as it's typed. An `nbInput`'s placeholder already lays out by its own direction, e.g. "Reply to Ben..." with its ellipsis at its end in either direction.
 - Text that's partly code or numbers, e.g. "Ages 12+": check it in both directions, as its punctuation moves with the direction around it.
 
 ## Layout direction directives
