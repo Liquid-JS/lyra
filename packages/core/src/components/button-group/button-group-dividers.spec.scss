@@ -1,0 +1,14 @@
+// The default theme's button and button group styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "../button/button.component.theme" as button;
+@use "button-group.component.theme" as button-group;
+@use "button-toggle.component.theme" as button-toggle;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include button.nb-buttons-theme;
+    @include button-group.nb-buttons-group-theme;
+    @include button-toggle.nb-buttons-toggle-theme;
+}
