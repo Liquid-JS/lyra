@@ -139,7 +139,7 @@
 
                 &.today.selected {
                     background-color: nb-theme(calendar-cell-selected-background-color);
-                    border-radius: nb-theme(calendar-border-radius);
+                    border-radius: nb-theme(calendar-cell-border-radius);
 
                     .cell-content {
                         background-color: nb-theme(calendar-cell-today-selected-background-color);
@@ -191,23 +191,23 @@
 
             &.start {
                 @include nb-ltr {
-                    border-top-left-radius: nb-theme(calendar-border-radius);
-                    border-bottom-left-radius: nb-theme(calendar-border-radius);
+                    border-top-left-radius: nb-theme(calendar-cell-border-radius);
+                    border-bottom-left-radius: nb-theme(calendar-cell-border-radius);
                 }
                 @include nb-rtl {
-                    border-top-right-radius: nb-theme(calendar-border-radius);
-                    border-bottom-right-radius: nb-theme(calendar-border-radius);
+                    border-top-right-radius: nb-theme(calendar-cell-border-radius);
+                    border-bottom-right-radius: nb-theme(calendar-cell-border-radius);
                 }
             }
 
             &.end {
                 @include nb-ltr {
-                    border-top-right-radius: nb-theme(calendar-border-radius);
-                    border-bottom-right-radius: nb-theme(calendar-border-radius);
+                    border-top-right-radius: nb-theme(calendar-cell-border-radius);
+                    border-bottom-right-radius: nb-theme(calendar-cell-border-radius);
                 }
                 @include nb-rtl {
-                    border-top-left-radius: nb-theme(calendar-border-radius);
-                    border-bottom-left-radius: nb-theme(calendar-border-radius);
+                    border-top-left-radius: nb-theme(calendar-cell-border-radius);
+                    border-bottom-left-radius: nb-theme(calendar-cell-border-radius);
                 }
             }
         }

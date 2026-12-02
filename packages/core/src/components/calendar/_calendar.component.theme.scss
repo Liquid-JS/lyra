@@ -5,6 +5,7 @@
         nb-card {
             background-color: nb-theme(calendar-background-color);
             border: nb-theme(calendar-border-width) nb-theme(calendar-border-style) nb-theme(calendar-border-color);
+            border-radius: nb-theme(calendar-border-radius);
             box-shadow: none;
             margin: 0;
             width: nb-theme(calendar-width);

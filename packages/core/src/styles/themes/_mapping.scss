@@ -1725,7 +1725,7 @@ $nb-mapping: (
     calendar-cell-today-selected-active-background-color: color-control-transparent-active,
     calendar-cell-today-selected-active-border-color: transparent,
     // A range's corner where it runs on into the next row (the start's bottom one) or the last (the end's top one):
-    // square, as the rows touch; a theme with a gap between them rounds it like the others, e.g. calendar-border-radius.
+    // square, as the rows touch; a theme with a gap between them rounds it like the others, e.g. calendar-cell-border-radius.
     calendar-cell-range-joined-border-radius: 0,
     calendar-cell-today-in-range-background-color: color-control-transparent-default,
     calendar-cell-today-in-range-border-color: transparent,

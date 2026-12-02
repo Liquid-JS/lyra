@@ -1,0 +1,15 @@
+// The default theme's calendar, its cells and the card it's drawn in, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "calendar.component.theme" as calendar;
+@use "../calendar-kit/components/calendar-cell.theme" as cell;
+@use "../calendar-kit/components/calendar-day-picker/calendar-day-picker.component.theme" as day-picker;
+@use "../card/card.component.theme" as card;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include card.nb-card-theme;
+    @include calendar.nb-calendar-theme;
+    @include cell.nb-calendar-cell-theme;
+    @include day-picker.nb-calendar-day-picker-theme;
+}
