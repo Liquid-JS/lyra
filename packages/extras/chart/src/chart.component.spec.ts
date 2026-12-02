@@ -130,6 +130,32 @@ describe('nb-chart', () => {
         expect(chartOf('.plain')?.data.datasets[0].backgroundColor).toBe('rgba(52, 105, 209, 0.16)')
     })
 
+    it('should fill in only the colours a dataset leaves out', async () => {
+        const area = () => 'rgba(1, 2, 3, 0.5)'
+        host.type.set('line')
+        host.data.set({ labels: ['Jan', 'Feb'], datasets: [{ label: 'Gradient', data: [1, 2], backgroundColor: area }, { label: 'Own line', data: [2, 3], borderColor: '#123456' }] })
+        await render()
+        const [gradient, line] = (chartOf('.plain')?.data.datasets ?? []) as unknown as Array<Record<string, unknown>>
+        // Its own area stays, and its line and points take the palette's first colour.
+        expect(gradient['backgroundColor']).toBe(area)
+        expect(gradient['borderColor']).toBe('#3469d1')
+        expect(gradient['pointBackgroundColor']).toBe('#3469d1')
+        // A line of its own colour has points of that colour, and no tint of another under it.
+        expect(line['borderColor']).toBe('#123456')
+        expect(line['pointBackgroundColor']).toBe('#123456')
+        expect(line['backgroundColor']).toBeUndefined()
+    })
+
+    it('should write its ticks and legend in the theme\'s font, not Chart.js\'s default', () => {
+        const chart = chartOf('.line')
+        const family = (chart?.options as { font: { family: string } }).font.family
+        expect(family).not.toContain('Helvetica Neue')
+        const ticks = (chart?.scales['x']?.options as unknown as { ticks: { font: { family: string } } }).ticks
+        expect(ticks.font.family).toBe(family)
+        const legend = chart?.legend?.options.labels as unknown as { font: { family: string } }
+        expect(legend.font.family).toBe(family)
+    })
+
     it('should grow and shrink with its container', async () => {
         const canvas = () => fixture.nativeElement.querySelector('nb-chart.plain canvas') as HTMLCanvasElement
         const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))

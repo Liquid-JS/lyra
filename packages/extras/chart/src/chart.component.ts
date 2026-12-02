@@ -97,25 +97,34 @@ const CARTESIAN = new Set<string>(['line', 'bar', 'scatter', 'bubble'])
 
 type Writable = Record<string, unknown>
 
-/** The data, with the theme's colours on datasets that have none of their own. */
+/**
+ * The data, with the theme's colours where a dataset has none of its own: a line's or bar's colour, its area or fill,
+ * and its points' fill. One it gives, e.g. a gradient area, stays, and the others follow its own where they'd match it,
+ * e.g. a line's points its line.
+ */
 function themedData(type: string, data: ChartData, theme: NbChartTheme, palette: ReadonlyArray<NbChartColor>): ChartData {
     const color = (index: number) => theme.colorOf(palette[index % palette.length] ?? 'primary')
     const datasets = data.datasets.map((dataset, index) => {
         const own = dataset as unknown as Writable
-        if (own['backgroundColor'] !== undefined || own['borderColor'] !== undefined) {
-            return dataset
-        }
+        const themed: Writable = {}
         if (SLICED.has(type)) {
-            return {
-                ...dataset,
-                backgroundColor: dataset.data.map((_, slice) => color(slice).color),
-                borderColor: theme.surface
+            themed['backgroundColor'] = dataset.data.map((_, slice) => color(slice).color)
+            themed['borderColor'] = theme.surface
+        } else if (LINED.has(type)) {
+            const { color: main, tint } = color(index)
+            themed['borderColor'] = main
+            // A line in a colour of its own has Chart.js's area under it, as a tint of the palette's would clash.
+            if (own['borderColor'] === undefined) {
+                themed['backgroundColor'] = tint
             }
+            themed['pointBackgroundColor'] = own['borderColor'] ?? main
+        } else {
+            const main = color(index).color
+            themed['borderColor'] = own['backgroundColor'] ?? main
+            themed['backgroundColor'] = own['borderColor'] ?? main
         }
-        const { color: main, tint } = color(index)
-        return LINED.has(type)
-            ? { ...dataset, borderColor: main, backgroundColor: tint, pointBackgroundColor: main }
-            : { ...dataset, borderColor: main, backgroundColor: main }
+        const missing = Object.entries(themed).filter(([key]) => own[key] === undefined)
+        return missing.length ? { ...dataset, ...Object.fromEntries(missing) } : dataset
     })
     return { ...data, datasets } as ChartData
 }
@@ -191,9 +200,13 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
  * the common charts: mix datasets, add scales, write a plugin.
  * @stacked-example(Chart.js options and plugins, chart/chart-chartjs.component)
  *
- * Register the chart.js parts the app's charts use with `provideNbCharts`, e.g. `NB_LINE_CHART_PARTS`. A chart is
- * drawn on a canvas, which assistive technologies see as an image: name it, or describe what it shows, with
- * `aria-label`.
+ * Datasets get the colours of the statuses in `palette` (primary, success, info, warning, danger), in the datasets'
+ * order, whichever Chart.js `order` draws them in; slices of a pie or doughnut each get one. A colour a dataset gives
+ * stays, and only the ones it leaves out come from the palette: a line with a gradient area of its own, a scriptable
+ * `backgroundColor`, still takes its line's colour from it. Text, axes, grid lines, lines, points, bars, slices,
+ * tooltips and the font come from the theme's `chart-*` variables, under the chart's own options: a theme sets them for
+ * all of an app's charts, and CSS variables on an element for the charts in it.
+ * @stacked-example(Styled, chart/chart-styled.component)
  *
  * Two things Chart.js does that surprise: a legend with `usePointStyle` draws each marker as the dataset's points, so
  * `pointStyle: 'line'` is as thick as `pointBorderWidth`, and none where the points have no border; and a scale's
