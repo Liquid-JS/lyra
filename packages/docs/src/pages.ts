@@ -42,7 +42,8 @@ function all(prefix: string, nodes: RouteNode[]): string[] {
 function leafs(prefix: string, nodes: RouteNode[]): string[] {
     return nodes.flatMap((node) => {
         const path = `${prefix}/${node.path}`
-        return node.children.length ? all(path, node.children) : [path]
+        // A section's or a component page's own path too, which redirects to its first page or tab, so it's there to read.
+        return node.children.length ? [path, ...all(path, node.children)] : [path]
     })
 }
 

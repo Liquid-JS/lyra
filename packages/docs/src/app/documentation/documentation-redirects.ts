@@ -50,3 +50,28 @@ export function firstTabRedirects(area: NgdAreaEntry): Route[] {
     })
     return paths.map((path) => ({ path, pathMatch: 'full', redirectTo: firstTabRedirect }))
 }
+
+/**
+ * A redirect for each section's own path, e.g. `getting-started`, which opens its first page, on its first tab where
+ * it has tabs, as an area's opens its first page.
+ */
+export function firstSectionPageRedirects(area: NgdAreaEntry): Route[] {
+    return area.children.flatMap((child) => {
+        if (child.type !== 'section') {
+            return []
+        }
+        const first = child.children.find((page) => page.type === 'page' || page.type === 'tabs')
+        if (!first) {
+            return []
+        }
+        const segments = [createSlag(child.name), createSlag(first.name)]
+        const redirect: RedirectFunction = ({ queryParams, fragment }) => {
+            const tab = first.type === 'tabs' ? [firstTab(segments) ?? ''] : []
+            return inject(Router).createUrlTree(['/', inject(NGD_AREA), ...segments, ...tab], {
+                queryParams,
+                fragment: fragment ?? undefined
+            })
+        }
+        return [{ path: segments[0], pathMatch: 'full' as const, redirectTo: redirect }]
+    })
+}
