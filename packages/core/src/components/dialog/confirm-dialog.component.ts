@@ -99,9 +99,12 @@ let lastConfirmDialogId = 0
     </nb-card>
   `,
     styles: `
-    :host {
-      display: block;
-      max-width: 32rem;
+    /* In a layer of its own, so an app's max-width on nb-confirm-dialog is the one that counts. */
+    @layer nb-confirm-dialog {
+      :host {
+        display: block;
+        max-width: 32rem;
+      }
     }
 
     nb-card {
@@ -134,8 +137,8 @@ export class NbConfirmDialogComponent {
     protected readonly errorHandler = inject(ErrorHandler)
 
     constructor() {
-    // Escape cancels, unless the action is running; it's for this dialog only, not one it was opened from.
-        const escape = inject(NbEscapeStack).add(() => this.cancel())
+    // Escape dismisses it, unless the action is running; it's for this dialog only, not one it was opened from.
+        const escape = inject(NbEscapeStack).add(() => this.dismiss())
         inject(DestroyRef).onDestroy(() => escape.remove())
     }
 
@@ -186,6 +189,13 @@ export class NbConfirmDialogComponent {
     cancel() {
         if (!this.busy()) {
             this.dialogRef.close(false)
+        }
+    }
+
+    /** Closes it without an answer, as Escape does: neither button was pressed. */
+    dismiss() {
+        if (!this.busy()) {
+            this.dialogRef.close()
         }
     }
 

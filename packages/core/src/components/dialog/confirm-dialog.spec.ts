@@ -89,6 +89,20 @@ describe('NbDialogService.confirm', () => {
             expect(button('Cancel')).toBeTruthy()
         })
 
+        it('should be up to 32rem wide, or as wide as an app\'s own max-width', async () => {
+            void dialog.confirm({ title: 'Leave?', message: 'A message long enough to take the room it is given. '.repeat(8) })
+            await render()
+            const confirm = overlayContainer.querySelector('nb-confirm-dialog')
+            assert(confirm, 'no confirm dialog')
+            expect(getComputedStyle(confirm).maxWidth).toBe('512px')
+
+            const narrower = document.createElement('style')
+            narrower.textContent = 'nb-confirm-dialog { max-width: 20rem; }'
+            document.head.appendChild(narrower)
+            expect(getComputedStyle(confirm).maxWidth).toBe('320px')
+            narrower.remove()
+        })
+
         it('should focus the cancel button', async () => {
             void dialog.confirm({ title: 'Leave?' })
             await render()
@@ -112,7 +126,7 @@ describe('NbDialogService.confirm', () => {
             expect(overlayContainer.querySelector('nb-dialog-container')).toBeNull()
         })
 
-        it('should resolve to false when cancelled with the button or Escape', async () => {
+        it('should resolve to false when cancelled with the button, and to undefined with Escape', async () => {
             const cancelled = dialog.confirm({ title: 'Leave?' })
             await render()
             button('Cancel').click()
@@ -121,7 +135,7 @@ describe('NbDialogService.confirm', () => {
             const escaped = dialog.confirm({ title: 'Leave?' })
             await render()
             await escape()
-            await expect(escaped).resolves.toBe(false)
+            await expect(escaped).resolves.toBeUndefined()
         })
 
         it('should use the given texts and status', async () => {

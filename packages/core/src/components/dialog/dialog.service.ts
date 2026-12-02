@@ -194,7 +194,8 @@ export class NbDialogService {
 
     /**
      * Asks the user to confirm an action; resolves to `true` once they confirm and `action`, if given, completes,
-     * or to `false` when they cancel or the dialog closes otherwise.
+     * `false` when they press the cancel button, which may be a choice of its own, e.g. "Join the waitlist", or
+     * `undefined` when they close it otherwise, e.g. with Escape: either is falsy where only confirming counts.
      *
      * ```ts
      * const deleted = await this.dialogService.confirm({
@@ -209,7 +210,7 @@ export class NbDialogService {
      * @param options what it asks, and its buttons: an `NbConfirmDialogOptions`
      * @param userConfig the dialog's config, as `open()` takes it, e.g. `{ position: 'top', positionOffset: '6rem' }`
      */
-    confirm(options: NbConfirmDialogOptions, userConfig: Partial<NbDialogConfig> = {}): Promise<boolean> {
+    confirm(options: NbConfirmDialogOptions, userConfig: Partial<NbDialogConfig> = {}): Promise<boolean | undefined> {
         const ids = NbConfirmDialogComponent.nextIds()
         const dialogRef = this.open(NbConfirmDialogComponent, {
             // The dialog handles Escape itself, so it can ignore it while the action runs.
@@ -221,7 +222,7 @@ export class NbDialogService {
             ...userConfig,
             context: { options, ...ids }
         })
-        return new Promise((resolve) => dialogRef.onClose.subscribe((confirmed) => resolve(confirmed === true)))
+        return new Promise((resolve) => dialogRef.onClose.subscribe((answer) => resolve(typeof answer === 'boolean' ? answer : undefined)))
     }
 
     protected createOverlay(config: NbDialogConfig): NbOverlayRef {

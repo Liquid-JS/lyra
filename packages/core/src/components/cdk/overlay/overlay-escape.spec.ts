@@ -118,7 +118,7 @@ describe('Escape with overlays open', () => {
         expect(first).not.toHaveBeenCalled()
     })
 
-    it('should cancel a confirmation opened from a dialog, not the dialog', async () => {
+    it('should dismiss a confirmation opened from a dialog, not the dialog', async () => {
         const closed = vi.fn()
         dialogs.open(fixture.componentInstance.plain()).onClose.subscribe(closed)
         await render()
@@ -126,7 +126,7 @@ describe('Escape with overlays open', () => {
         await render()
 
         await escape()
-        await expect(confirmed).resolves.toBe(false)
+        await expect(confirmed).resolves.toBeUndefined()
         await settle()
         expect(closed).not.toHaveBeenCalled()
     })
