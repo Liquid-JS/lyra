@@ -1,7 +1,8 @@
-import { Component, computed, DestroyRef, inject, input, output } from '@angular/core'
+import { Component, computed, DestroyRef, inject, InjectionToken, input, output } from '@angular/core'
 
 import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues } from '../../model'
 import { NbDateService } from '../../services/date.service'
+import { NB_CALENDAR_MARKS, NbCalendarMarks } from '../../calendar-marks'
 
 @Component({
     selector: 'nb-calendar-day-cell',
@@ -10,6 +11,7 @@ import { NbDateService } from '../../services/date.service'
         '[class.today]': 'today()',
         '[class.bounding-month]': 'boundingMonth()',
         '[class.selected]': 'selected()',
+        '[class.marked]': 'marked()',
         '[class.empty]': 'empty()',
         '[class.disabled]': 'disabled()',
         '[class.size-large]': 'isLarge()',
@@ -46,6 +48,14 @@ export class NbCalendarDayCellComponent<D> implements NbCalendarCell<D, D> {
     readonly selected = computed((): boolean => this.dateService.isSameDaySafe(this.date(), this.selectedValue()))
 
     readonly empty = computed((): boolean => !this.date())
+
+    protected readonly marks = inject<NbCalendarMarks<D> | null>(NB_CALENDAR_MARKS as InjectionToken<NbCalendarMarks<D>>, { optional: true })
+
+    /** Whether the calendar marks the day, e.g. as one with an event. */
+    readonly marked = computed((): boolean => {
+        const date = this.date()
+        return !!date && !!this.marks?.marked()?.(date)
+    })
 
     readonly disabled = computed((): boolean => this.smallerThanMin() || this.greaterThanMax() || this.dontFitFilter())
 

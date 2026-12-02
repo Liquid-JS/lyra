@@ -1675,7 +1675,14 @@ $nb-mapping: (
     calendar-border-color: border-basic-color-4,
     calendar-border-style: solid,
     calendar-border-width: 0.0625rem,
-    calendar-border-radius: border-radius,
+    // The calendar's own corners, as a card's; its days', months' and years' are calendar-cell-border-radius.
+    calendar-border-radius: card-border-radius,
+    calendar-cell-border-radius: border-radius,
+    // A marked day's dot, under its date.
+    calendar-cell-marked-color: color-primary-default,
+    calendar-cell-marked-selected-color: text-control-primary-color,
+    calendar-cell-marked-size: 0.25rem,
+    calendar-cell-marked-offset: 0.25rem,
     calendar-text-color: text-basic-color,
     calendar-text-font-family: text-subtitle-font-family,
     calendar-text-font-size: text-subtitle-font-size,

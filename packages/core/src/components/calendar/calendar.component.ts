@@ -1,7 +1,7 @@
 import { Component, computed, ElementRef, forwardRef, inject, input, linkedSignal, model, output, Type, untracked } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 
-import { NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode } from '@liquid-js/lyr-core/calendar-kit'
+import { NB_CALENDAR_MARKS, NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode } from '@liquid-js/lyr-core/calendar-kit'
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { NbBaseCalendarComponent } from './base-calendar.component'
 
@@ -94,6 +94,11 @@ import { NbBaseCalendarComponent } from './base-calendar.component'
  * calendar-border-style:
  * calendar-border-width:
  * calendar-border-radius:
+ * calendar-cell-border-radius:
+ * calendar-cell-marked-color:
+ * calendar-cell-marked-selected-color:
+ * calendar-cell-marked-size:
+ * calendar-cell-marked-offset:
  * calendar-text-color:
  * calendar-text-font-family:
  * calendar-text-font-size:
@@ -200,7 +205,10 @@ import { NbBaseCalendarComponent } from './base-calendar.component'
     selector: 'nb-calendar',
     templateUrl: './calendar.component.html',
     imports: [NbBaseCalendarComponent],
-    providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => NbCalendarComponent), multi: true }],
+    providers: [
+        { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => NbCalendarComponent), multi: true },
+        { provide: NB_CALENDAR_MARKS, useExisting: forwardRef(() => NbCalendarComponent) }
+    ],
     host: {
         '[attr.aria-disabled]': 'isDisabled() || null',
         '(focusout)': 'onFocusOut($event)'
@@ -244,6 +252,15 @@ export class NbCalendarComponent<D> implements ControlValueAccessor {
      * Disables the days for which it returns `false`. Months and years aren't filtered.
      */
     readonly filter = input<(date: D) => boolean>()
+
+    /**
+     * Marks the days for which it returns `true` with a dot, e.g. those with an event; a marked day can still be picked.
+     * Give `markedLabel` too, so screen readers say what the mark means.
+     */
+    readonly marked = input<(date: D) => boolean>()
+
+    /** What a mark means, which screen readers say with a marked day's date, e.g. `Event`. */
+    readonly markedLabel = input<string>()
 
     /**
      * A component to render the days with, implementing `NbCalendarCell`.

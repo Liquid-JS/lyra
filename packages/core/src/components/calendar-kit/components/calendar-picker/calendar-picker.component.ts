@@ -16,6 +16,7 @@ import {
 
 import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues } from '../../model'
 import { NbDateService } from '../../services/date.service'
+import { NB_CALENDAR_MARKS, NbCalendarMarks } from '../../calendar-marks'
 import { NbCalendarPickerRowComponent } from './calendar-picker-row.component'
 
 /** What a cell of a calendar grid is: a day, a month or a year. */
@@ -62,6 +63,7 @@ export class NbCalendarPickerComponent<D, T> {
     protected readonly locale = inject(LOCALE_ID)
     protected readonly element: HTMLElement = inject(ElementRef).nativeElement
     protected readonly keyboard = inject<NbCalendarKeyboard<D>>(NB_CALENDAR_KEYBOARD, { optional: true })
+    protected readonly marks = inject<NbCalendarMarks<D>>(NB_CALENDAR_MARKS as InjectionToken<NbCalendarMarks<D>>, { optional: true })
 
     readonly data = input<Array<Array<D | undefined>>>()
     readonly visibleDate = input<D>()
@@ -249,7 +251,9 @@ export class NbCalendarPickerComponent<D, T> {
             return
         }
         cell.tabIndex = active ? 0 : -1
-        cell.setAttribute('aria-label', this.name(date))
+        // A marked day says what its mark means, e.g. an event, where the calendar names it.
+        const markedLabel = cell.classList.contains('marked') ? this.marks?.markedLabel() : undefined
+        cell.setAttribute('aria-label', markedLabel ? `${this.name(date)}, ${markedLabel}` : this.name(date))
         cell.setAttribute('aria-selected', String(SELECTED_CLASSES.some((name) => cell.classList.contains(name))))
         this.toggleAttribute(cell, 'aria-current', cell.classList.contains('today') ? 'date' : undefined)
         this.toggleAttribute(cell, 'aria-disabled', cell.classList.contains('disabled') ? 'true' : undefined)

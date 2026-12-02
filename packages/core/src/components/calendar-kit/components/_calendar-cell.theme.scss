@@ -49,7 +49,33 @@
             align-items: center;
             height: 100%;
             width: 100%;
-            border-radius: nb-theme(calendar-border-radius);
+            border-radius: nb-theme(calendar-cell-border-radius);
+        }
+
+        // A day the calendar marks, e.g. one with an event: a dot under its date, in the text's colour where the day is
+        // filled, and the disabled text's where it can't be picked.
+        .day-cell.marked .cell-content {
+            position: relative;
+
+            &:after {
+                content: "";
+                position: absolute;
+                bottom: nb-theme(calendar-cell-marked-offset);
+                left: 50%;
+                width: nb-theme(calendar-cell-marked-size);
+                height: nb-theme(calendar-cell-marked-size);
+                border-radius: 50%;
+                background-color: nb-theme(calendar-cell-marked-color);
+                transform: translateX(-50%);
+            }
+        }
+
+        .day-cell.marked.selected .cell-content:after {
+            background-color: nb-theme(calendar-cell-marked-selected-color);
+        }
+
+        .day-cell.marked.disabled .cell-content:after {
+            background-color: nb-theme(calendar-cell-disabled-text-color);
         }
 
         .day-cell,

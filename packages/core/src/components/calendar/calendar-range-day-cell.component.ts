@@ -1,6 +1,6 @@
-import { Component, computed, DestroyRef, inject, input, output } from '@angular/core'
+import { Component, computed, DestroyRef, inject, InjectionToken, input, output } from '@angular/core'
 
-import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues, NbDateService } from '@liquid-js/lyr-core/calendar-kit'
+import { NB_CALENDAR_MARKS, NbCalendarCell, NbCalendarMarks, NbCalendarSize, NbCalendarSizeValues, NbDateService } from '@liquid-js/lyr-core/calendar-kit'
 import { NbCalendarRange } from './calendar-range.component'
 import { NbBaseCalendarRangeCell } from './base-calendar-range-cell'
 
@@ -17,6 +17,7 @@ import { NbBaseCalendarRangeCell } from './base-calendar-range-cell'
         '[class.today]': 'today()',
         '[class.bounding-month]': 'boundingMonth()',
         '[class.selected]': 'selected()',
+        '[class.marked]': 'marked()',
         '[class.empty]': 'empty()',
         '[class.disabled]': 'disabled()',
         '[class.size-large]': 'isLarge()',
@@ -89,6 +90,14 @@ export class NbCalendarRangeDayCellComponent<D> extends NbBaseCalendarRangeCell<
     })
 
     readonly empty = computed((): boolean => !this.date())
+
+    protected readonly marks = inject<NbCalendarMarks<D> | null>(NB_CALENDAR_MARKS as InjectionToken<NbCalendarMarks<D>>, { optional: true })
+
+    /** Whether the calendar marks the day, e.g. as one with an event. */
+    readonly marked = computed((): boolean => {
+        const date = this.date()
+        return !!date && !!this.marks?.marked()?.(date)
+    })
 
     readonly disabled = computed((): boolean => this.smallerThanMin() || this.greaterThanMax() || this.dontFitFilter())
 
