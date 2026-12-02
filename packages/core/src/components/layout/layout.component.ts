@@ -1,4 +1,5 @@
 import {
+    afterRenderEffect,
     AfterViewInit,
     Component,
     computed,
@@ -514,6 +515,10 @@ export class NbLayoutHeaderComponent {
  * </nb-layout-footer>
  * ```
  *
+ * A fixed footer's height is `--nb-layout-footer-height` on the layout, for what the page fixes above it, e.g. a
+ * booking bar over a phone's tab bar: `bottom: var(--nb-layout-footer-height, 0px)`. It follows the footer's size, and
+ * goes with the footer.
+ *
  * @styles
  *
  * footer-background-color:
@@ -539,4 +544,23 @@ export class NbLayoutHeaderComponent {
 export class NbLayoutFooterComponent {
     /** The footer stays at the bottom of the view port while the columns scroll past it. */
     readonly fixed = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    constructor() {
+        // A fixed footer's height, on the layout, for what the page fixes above it.
+        const element: HTMLElement = inject(ElementRef).nativeElement
+        afterRenderEffect((onCleanup) => {
+            const layout = element.closest('nb-layout') as HTMLElement | null
+            if (!this.fixed() || !layout || typeof ResizeObserver === 'undefined') {
+                return
+            }
+            const publish = () => layout.style.setProperty('--nb-layout-footer-height', `${element.offsetHeight}px`)
+            const observer = new ResizeObserver(publish)
+            observer.observe(element)
+            publish()
+            onCleanup(() => {
+                observer.disconnect()
+                layout.style.removeProperty('--nb-layout-footer-height')
+            })
+        })
+    }
 }
