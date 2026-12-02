@@ -23,10 +23,12 @@ import { NbDialogConfig } from './dialog-config'
 @Component({
     selector: 'nb-dialog-container',
     template: '<ng-template nbPortalOutlet />',
-    // The overlay pane is capped to the viewport; dialogs taller or wider than it scroll instead of overflowing it.
+    // The overlay pane is capped to the viewport, and a dialog keeps 1rem from its edges, e.g. on a phone; dialogs taller
+    // or wider than that scroll instead of overflowing it.
     // A sheet spans the screen up to 36rem, its content flush with the bottom and clear of a phone's home bar.
     styles: `
         :host { display: block; max-width: 100%; max-height: 100%; overflow: auto; overscroll-behavior: contain; }
+        :host(:not(.sheet)) { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
         :host(.sheet) { width: 100vw; max-width: 36rem; }
         :host(.sheet) ::ng-deep > * {
             margin: 0;
