@@ -120,16 +120,36 @@ function themedData(type: string, data: ChartData, theme: NbChartTheme, palette:
     return { ...data, datasets } as ChartData
 }
 
-/** The theme's text, grid, tooltip and font, under the chart's own options. */
+/** The theme's text, grid, lines, tooltip and font, under the chart's own options. */
 function themedOptions(type: string, options: ChartOptions | undefined, theme: NbChartTheme): ChartOptions {
-    const axis = { ticks: { color: theme.hint }, grid: { color: theme.grid }, border: { color: theme.grid } }
+    // The theme's font on each part that writes text: Chart.js takes a chart's own `font` for none of them, but its
+    // global default, e.g. for an axis's ticks, the legend and the tooltip.
+    const font = { family: theme.fontFamily, size: theme.fontSize, weight: theme.fontWeight }
+    // A line 0 wide isn't drawn, as a canvas would keep its last width.
+    const axis = {
+        ticks: { color: theme.hint, font },
+        title: { font },
+        grid: { color: theme.grid, lineWidth: theme.gridWidth, display: theme.gridWidth > 0 },
+        border: { color: theme.grid, width: theme.axisLineWidth, display: theme.axisLineWidth > 0 }
+    }
     const defaults: Writable = {
         color: theme.text,
         borderColor: theme.grid,
-        font: { family: theme.fontFamily, size: theme.fontSize },
+        font,
+        elements: {
+            line: { borderWidth: theme.lineWidth },
+            point: { radius: theme.pointRadius },
+            bar: { borderRadius: theme.barBorderRadius },
+            arc: { borderWidth: theme.sliceBorderWidth }
+        },
         plugins: {
-            legend: { labels: { color: theme.text } },
+            legend: { labels: { color: theme.text, font }, title: { font } },
+            title: { font },
+            subtitle: { font },
             tooltip: {
+                titleFont: { family: theme.fontFamily },
+                bodyFont: { family: theme.fontFamily },
+                footerFont: { family: theme.fontFamily },
                 backgroundColor: theme.tooltipBackground,
                 titleColor: theme.tooltipText,
                 bodyColor: theme.tooltipText,
@@ -138,15 +158,25 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
         }
     }
     if (CARTESIAN.has(type)) {
-        defaults['scales'] = { x: axis, y: axis }
+        // Every scale the chart has, e.g. a second y axis of its own, and chart.js's x and y where it has none of its own
+        // on that axis, as a scale given options is drawn.
+        const own = Object.entries((options?.scales as Record<string, Writable | undefined> | undefined) ?? {})
+        const axisOf = ([id, scale]: [string, Writable | undefined]) =>
+            scale?.['axis'] ?? (['left', 'right'].includes(String(scale?.['position'])) ? 'y' : ['top', 'bottom'].includes(String(scale?.['position'])) ? 'x' : id[0])
+        const ids = new Set([
+            ...own.map(([id]) => id),
+            ...['x', 'y'].filter((axisName) => !own.some((entry) => entry[0] !== axisName && axisOf(entry) === axisName))
+        ])
+        defaults['scales'] = Object.fromEntries([...ids].map((id) => [id, axis]))
     } else if (type === 'radar' || type === 'polarArea') {
-        defaults['scales'] = { r: { ...axis, angleLines: { color: theme.grid }, pointLabels: { color: theme.text } } }
+        defaults['scales'] = { r: { ...axis, angleLines: { color: theme.grid }, pointLabels: { color: theme.text, font } } }
     }
     return merge({}, [defaults, options ?? {}]) as ChartOptions
 }
 
 /**
- * A chart.js chart, in the theme's colours and font, which follows the theme and the content size as they change:
+ * A [Chart.js](https://www.chartjs.org/docs/latest/) chart in the theme's colours, font and lines, which follows the
+ * theme and the content size as they change:
  *
  * ```html
  * <nb-chart type="bar" [data]="{ labels: months, datasets: [{ label: 'Orders', data: orders() }] }"
@@ -155,16 +185,34 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
  *
  * @stacked-example(Showcase, chart/chart-showcase.component)
  *
- * `type`, `data`, `options` and `plugins` are chart.js's, with its types, and the chart updates when they change.
- * Datasets without colours of their own get the colours of the statuses in `palette` (primary, success, info,
- * warning, danger); slices of a pie or doughnut each get one. Text, grid lines, tooltips and the font come from the
- * theme, under the chart's own options. `chart()` is the chart.js chart.
+ * It's all of Chart.js: `type`, `data`, `options` and `plugins` are Chart.js's, with its types, so every chart type,
+ * scale, interaction, animation and plugin Chart.js has, or one of the app's own, draws here, and the chart updates
+ * when they change. `chart()` is the Chart.js chart, e.g. to export it as an image. A data visualisation needn't fit
+ * the common charts: mix datasets, add scales, write a plugin.
+ * @stacked-example(Chart.js options and plugins, chart/chart-chartjs.component)
  *
  * Register the chart.js parts the app's charts use with `provideNbCharts`, e.g. `NB_LINE_CHART_PARTS`. A chart is
  * drawn on a canvas, which assistive technologies see as an image: name it, or describe what it shows, with
  * `aria-label`.
  *
- * For common charts, `nb-line-chart`, `nb-bar-chart` and `nb-pie-chart` take labels and series instead.
+ * Two things Chart.js does that surprise: a legend with `usePointStyle` draws each marker as the dataset's points, so
+ * `pointStyle: 'line'` is as thick as `pointBorderWidth`, and none where the points have no border; and a scale's
+ * `stepSize` gives way where `max` isn't a whole number of steps from `min`, e.g. ticks every 315 for a `max` of 1260
+ * and a `stepSize` of 300: ticks at values of your own are the scale's `afterBuildTicks`.
+ *
+ * Register the Chart.js parts the app's charts use with `provideNbCharts`, e.g. `NB_LINE_CHART_PARTS`, or Chart.js's
+ * own, e.g. `ScatterController` or `RadialLinearScale`, in the app's providers or a route's:
+ * ```ts
+ * bootstrapApplication(AppComponent, {
+ *   providers: [provideNbCharts(...NB_LINE_CHART_PARTS, ...NB_BAR_CHART_PARTS)],
+ * });
+ * ```
+ *
+ * A chart is drawn on a canvas, which assistive technologies see as an image: name it, or describe what it shows,
+ * with `aria-label`.
+ *
+ * For common charts, `nb-line-chart`, `nb-bar-chart` and `nb-pie-chart` take labels and series instead, with inputs
+ * for the legend, grid, axes and points; their `options` are Chart.js's too, over the ones the inputs give.
  *
  * ### Installation
  *
@@ -174,6 +222,22 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
  * ```bash
  * npm install chart.js
  * ```
+ * @styles
+ *
+ * chart-text-color:
+ * chart-text-font-family:
+ * chart-text-font-size:
+ * chart-text-font-weight:
+ * chart-axis-text-color:
+ * chart-axis-line-width:
+ * chart-grid-color:
+ * chart-grid-width:
+ * chart-line-width:
+ * chart-point-radius:
+ * chart-bar-border-radius:
+ * chart-slice-border-width:
+ * chart-tooltip-background-color:
+ * chart-tooltip-text-color:
  */
 @Component({
     selector: 'nb-chart',

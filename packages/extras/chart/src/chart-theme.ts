@@ -12,13 +12,14 @@ export type NbChartColor =
     | `oklch${string}`
     | `var(--${string})`
 
-/** The theme's colours and font, as a chart draws with them. */
+/** The theme's colours, font and lines, as a chart draws with them: its `chart-*` variables. */
 export interface NbChartTheme {
     /** Each status's colour, and a light tint of it for areas. */
     status: Record<NbComponentStatus, { color: string, tint: string }>
     /** A colour of the series' or slices' own, as the chart draws it, with a light tint of it for areas. */
     colorOf(color: NbChartColor): { color: string, tint: string }
     text: string
+    /** The axes' labels. */
     hint: string
     grid: string
     /** What slices are separated by: the background the chart is on, e.g. a card's. */
@@ -26,8 +27,16 @@ export interface NbChartTheme {
     tooltipBackground: string
     tooltipText: string
     fontFamily: string
-    /** The theme's caption size in pixels, which follows the content size. */
+    /** In pixels, which follows the content size: the theme's caption size by default. */
     fontSize: number
+    fontWeight: string
+    /** Widths and sizes in pixels; a grid or axis line 0 wide isn't drawn. */
+    gridWidth: number
+    axisLineWidth: number
+    lineWidth: number
+    pointRadius: number
+    barBorderRadius: number
+    sliceBorderWidth: number
 }
 
 const STATUSES: NbComponentStatus[] = ['basic', 'primary', 'success', 'info', 'warning', 'danger', 'control']
@@ -58,6 +67,12 @@ function surfaceOf(element: HTMLElement) {
 function pixels(length: string, rootFontSize: number) {
     const value = parseFloat(length)
     return length.trim().endsWith('rem') ? value * rootFontSize : value
+}
+
+/** A theme variable's length in pixels, or chart.js's own where the theme has none. */
+function lengthOr(length: string, fallback: number, rootFontSize: number) {
+    const value = pixels(length, rootFontSize)
+    return length && Number.isFinite(value) ? Math.max(0, value) : fallback
 }
 
 /**
@@ -104,19 +119,33 @@ export function nbReadChartTheme(element: HTMLElement, jsTheme?: NbJSThemeOption
         return { color, tint: tint(color, 0.16) }
     }
 
-    const caption = variable('text-caption-font-size')
+    // A theme built without the chart's own variables, e.g. an older one, gives the ones they follow.
+    const caption = variable('chart-text-font-size') || variable('text-caption-font-size')
+    const length = (name: string, fallback: number) => lengthOr(variable(name), fallback, rootFontSize)
     return {
         status,
         colorOf,
-        text: variable('text-basic-color') || js['fgText'] || style.color,
-        hint: variable('text-hint-color') || js['fg'] || style.color,
-        grid: variable('divider-color') || js['separator'] || 'rgba(128, 128, 128, 0.24)',
+        text: variable('chart-text-color') || variable('text-basic-color') || js['fgText'] || style.color,
+        hint: variable('chart-axis-text-color') || variable('text-hint-color') || js['fg'] || style.color,
+        grid: variable('chart-grid-color') || variable('divider-color') || js['separator'] || 'rgba(128, 128, 128, 0.24)',
         surface: surfaceOf(element) || variable('background-basic-color-1') || js['bg'] || '#ffffff',
         // As the theme's tooltips are.
         tooltipBackground:
-            variable('tooltip-background-color') || variable('background-alternative-color-3') || js['fgText'] || '#222b45',
-        tooltipText: variable('tooltip-text-color') || variable('text-alternate-color') || js['bg'] || '#ffffff',
-        fontFamily: variable('font-family-primary') || js['fontMain'] || style.fontFamily,
-        fontSize: caption ? pixels(caption, rootFontSize) : 0.75 * rootFontSize
+            variable('chart-tooltip-background-color') ||
+            variable('tooltip-background-color') ||
+            variable('background-alternative-color-3') ||
+            js['fgText'] ||
+            '#222b45',
+        tooltipText: variable('chart-tooltip-text-color') || variable('tooltip-text-color') || variable('text-alternate-color') || js['bg'] || '#ffffff',
+        fontFamily: variable('chart-text-font-family') || variable('font-family-primary') || js['fontMain'] || style.fontFamily,
+        fontSize: caption ? pixels(caption, rootFontSize) : 0.75 * rootFontSize,
+        fontWeight: variable('chart-text-font-weight') || 'normal',
+        // chart.js's own, where the theme has none.
+        gridWidth: length('chart-grid-width', 1),
+        axisLineWidth: length('chart-axis-line-width', 1),
+        lineWidth: length('chart-line-width', 3),
+        pointRadius: length('chart-point-radius', 3),
+        barBorderRadius: length('chart-bar-border-radius', 0),
+        sliceBorderWidth: length('chart-slice-border-width', 2)
     }
 }

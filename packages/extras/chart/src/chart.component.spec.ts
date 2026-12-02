@@ -26,6 +26,10 @@ import {
       <nb-pie-chart class="pie" doughnut [slices]="[{ label: 'Paid', value: 3, status: 'success' }, { label: 'Due', value: 1 }]" />
       <nb-pie-chart class="colours" style="--test-teal: #0e7490" [slices]="colourSlices" />
       <nb-pie-chart class="custom" style="--color-tertiary-default: rgb(10, 20, 30)" [slices]="customSlices" />
+      <nb-line-chart class="spark" legend="bottom" [points]="false" [grid]="false" [axes]="false"
+        [options]="{ plugins: { tooltip: { enabled: false } } }" [labels]="['Jan', 'Feb']" [series]="series()" />
+      <nb-pie-chart class="legendless" legend="none" [slices]="customSlices" />
+      <nb-chart class="scales" type="bar" [data]="scaledData" [options]="{ scales: { amount: { position: 'left' } } }" />
     </div>
   `,
     imports: [NbChartComponent, NbLineChartComponent, NbBarChartComponent, NbPieChartComponent]
@@ -45,6 +49,8 @@ class ChartHostComponent {
         { name: 'Visits', data: [10, 20] },
         { name: 'Target', data: [15, 15], status: 'basic', area: false, dashed: true }
     ]
+    // A dataset on a scale of the chart's own.
+    readonly scaledData: ChartData = { labels: ['Jan'], datasets: [{ label: 'Amount', data: [1], yAxisID: 'amount' }] }
     readonly width = signal('30rem')
     readonly type = signal<ChartType>('bar')
     readonly data = signal<ChartData>({
@@ -205,5 +211,58 @@ describe('nb-chart', () => {
         expect(typeOf('.pie')).toBe('doughnut')
         // Each slice in its status's colour: its own, or the next of the palette that no other slice has.
         expect(pie?.data.datasets[0].backgroundColor).toEqual(['#03ce86', '#3469d1'])
+    })
+
+    it('should draw lines, points, bars, slices, grid and axes as the theme\'s chart variables say', async () => {
+        const options = () => chartOf('.plain')?.options as unknown as {
+            elements: { line: { borderWidth: number }, point: { radius: number }, bar: { borderRadius: number }, arc: { borderWidth: number } }
+            scales: { x: { grid: { display: boolean, lineWidth: number }, border: { display: boolean } } }
+            font: { weight: string }
+        }
+        // chart.js's own, by default.
+        expect(options().elements).toEqual(
+            expect.objectContaining({ line: expect.objectContaining({ borderWidth: 3 }), point: expect.objectContaining({ radius: 3 }) })
+        )
+        expect(options().scales.x.grid).toEqual(expect.objectContaining({ display: true, lineWidth: 1 }))
+        const own = { '--chart-line-width': '1px', '--chart-point-radius': '0', '--chart-bar-border-radius': '0.25rem', '--chart-slice-border-width': '0', '--chart-grid-width': '0', '--chart-axis-line-width': '0', '--chart-text-font-weight': '600' }
+        Object.entries(own).forEach(([name, value]) => document.body.style.setProperty(name, value))
+        try {
+            await expect
+                .poll(async () => {
+                    await render()
+                    return options().elements.line.borderWidth
+                })
+                .toBe(1)
+            expect(options().elements.point.radius).toBe(0)
+            expect(options().elements.bar.borderRadius).toBe(4)
+            expect(options().elements.arc.borderWidth).toBe(0)
+            // A line 0 wide isn't drawn at all.
+            expect(options().scales.x.grid.display).toBe(false)
+            expect(options().scales.x.border.display).toBe(false)
+            expect(options().font.weight).toBe('600')
+        } finally {
+            Object.keys(own).forEach((name) => document.body.style.removeProperty(name))
+        }
+    })
+
+    it('should place or hide a chart\'s legend, grid, axes and points, with chart.js options over them', () => {
+        const spark = chartOf('.spark')?.options as unknown as {
+            plugins: { legend: { display: boolean, position: string }, tooltip: { enabled: boolean } }
+            scales: { x: { display: boolean, grid: { display: boolean } } }
+            elements: { point: { radius: number } }
+        }
+        expect(spark.plugins.legend).toEqual(expect.objectContaining({ display: true, position: 'bottom' }))
+        expect(spark.scales.x.display).toBe(false)
+        expect(spark.scales.x.grid.display).toBe(false)
+        expect(spark.elements.point.radius).toBe(0)
+        expect(spark.plugins.tooltip.enabled).toBe(false)
+        expect((chartOf('.legendless')?.options.plugins?.legend as { display: boolean }).display).toBe(false)
+        expect((chartOf('.pie')?.options.plugins?.legend as { position: string }).position).toBe('right')
+    })
+
+    it('should draw the scales a chart has in the theme\'s colours, without chart.js\'s own beside them', () => {
+        const chart = chartOf('.scales')
+        expect(Object.keys(chart?.scales ?? {}).sort()).toEqual(['amount', 'x'])
+        expect((chart?.options.scales?.['amount'] as { ticks: { color: string } }).ticks.color).toBe('#8f9bb3')
     })
 })

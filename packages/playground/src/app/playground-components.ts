@@ -2194,6 +2194,18 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/chart/chart-showcase.component',
                 component: 'ChartShowcaseComponent',
                 name: 'Chart Showcase'
+            },
+            {
+                path: 'chart-chartjs.component',
+                link: '/chart/chart-chartjs.component',
+                component: 'ChartChartjsComponent',
+                name: 'Chart Chartjs'
+            },
+            {
+                path: 'chart-styled.component',
+                link: '/chart/chart-styled.component',
+                component: 'ChartStyledComponent',
+                name: 'Chart Styled'
             }
         ]
     },

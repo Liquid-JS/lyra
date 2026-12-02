@@ -1,5 +1,6 @@
-import { booleanAttribute, Component, computed, input, Signal } from '@angular/core'
+import { booleanAttribute, Component, computed, input, InputSignal, Signal } from '@angular/core'
 import { ChartData, ChartOptions } from 'chart.js'
+import { merge } from 'chart.js/helpers'
 import { NbComponentOrCustomStatus } from '@liquid-js/lyr-core'
 
 import { NB_CHART_PALETTE, NbChartComponent } from './chart.component'
@@ -33,6 +34,26 @@ export interface NbChartSlice {
     color?: NbChartColor
 }
 
+/** Where a chart's legend is: `auto` shows it where it tells series apart, `none` hides it. */
+export type NbChartLegend = 'auto' | 'top' | 'bottom' | 'left' | 'right' | 'none'
+
+/** The legend's options: at its position, or by default, where there's more than one series. */
+function legendOf(legend: NbChartLegend, auto: 'top' | 'right' | 'none') {
+    const position = legend === 'auto' ? auto : legend
+    return position === 'none' ? { display: false } : { display: true, position }
+}
+
+/** The axes' options: without grid lines, or without the axes at all, e.g. for a sparkline. */
+function axesOf(grid: boolean, axes: boolean, stacked = false) {
+    const axis = { stacked, ...(axes ? {} : { display: false }), ...(grid ? {} : { grid: { display: false } }) }
+    return { x: axis, y: axis }
+}
+
+/** A chart's own options, with the app's chart.js options over them. */
+function withOwn<T extends object>(base: T, own: object | undefined): T {
+    return own ? (merge({}, [base, own]) as T) : base
+}
+
 /** The items' colours: their own, their status's, or the next of the palette that no other item has. */
 function colorsOf(items: ReadonlyArray<{ status?: NbComponentOrCustomStatus, color?: NbChartColor }>): NbChartColor[] {
     const taken = new Set(items.map((item) => item.color ?? item.status).filter((color) => color !== undefined))
@@ -48,10 +69,13 @@ function colorsOf(items: ReadonlyArray<{ status?: NbComponentOrCustomStatus, col
  * ```html
  * <nb-line-chart [labels]="months" [series]="[{ name: 'Visits', data: visits() }]" aria-label="Visits per month" />
  * ```
+ *
+ * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
+ * more, `nb-chart` takes Chart.js's data and plugins too.
  */
 @Component({
     selector: 'nb-line-chart',
-    template: '<nb-chart type="line" [data]="data()" [options]="options()" [palette]="palette()" [aria-label]="ariaLabel()" />',
+    template: '<nb-chart type="line" [data]="data()" [options]="chartOptions()" [palette]="palette()" [aria-label]="ariaLabel()" />',
     styles: ':host { display: block; }',
     imports: [NbChartComponent]
 })
@@ -64,6 +88,21 @@ export class NbLineChartComponent {
 
     /** Curves the lines between points. */
     readonly smooth = input(false, { transform: booleanAttribute })
+
+    /** Draws the values' points; without, a point shows as it's hovered. */
+    readonly points = input(true, { transform: booleanAttribute })
+
+    /** Where the legend is; by default at the top, where there's more than one series. */
+    readonly legend = input<NbChartLegend>('auto')
+
+    /** Draws grid lines across the chart. */
+    readonly grid = input(true, { transform: booleanAttribute })
+
+    /** Draws the axes, with their labels; without, e.g. a sparkline. */
+    readonly axes = input(true, { transform: booleanAttribute })
+
+    /** chart.js options of a line chart, over the ones the inputs give, for anything else chart.js draws. */
+    readonly options: InputSignal<ChartOptions<'line'> | undefined> = input<ChartOptions<'line'>>()
 
     /** Names the chart, or tells what it shows, for assistive technologies. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
@@ -81,9 +120,16 @@ export class NbLineChartComponent {
         }))
     }))
 
-    protected readonly options: Signal<ChartOptions<'line'>> = computed(() => ({
-        plugins: { legend: { display: this.series().length > 1 } }
-    }))
+    protected readonly chartOptions: Signal<ChartOptions<'line'>> = computed(() =>
+        withOwn<ChartOptions<'line'>>(
+            {
+                scales: axesOf(this.grid(), this.axes()),
+                ...(this.points() ? {} : { elements: { point: { radius: 0 } } }),
+                plugins: { legend: legendOf(this.legend(), this.series().length > 1 ? 'top' : 'none') }
+            },
+            this.options()
+        )
+    )
 }
 
 /**
@@ -92,10 +138,13 @@ export class NbLineChartComponent {
  * ```html
  * <nb-bar-chart [labels]="months" [series]="[{ name: 'Orders', data: orders() }]" aria-label="Orders per month" />
  * ```
+ *
+ * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
+ * more, `nb-chart` takes Chart.js's data and plugins too.
  */
 @Component({
     selector: 'nb-bar-chart',
-    template: '<nb-chart type="bar" [data]="data()" [options]="options()" [palette]="palette()" [aria-label]="ariaLabel()" />',
+    template: '<nb-chart type="bar" [data]="data()" [options]="chartOptions()" [palette]="palette()" [aria-label]="ariaLabel()" />',
     styles: ':host { display: block; }',
     imports: [NbChartComponent]
 })
@@ -109,6 +158,18 @@ export class NbBarChartComponent {
     /** The series' bars on top of each other. */
     readonly stacked = input(false, { transform: booleanAttribute })
 
+    /** Where the legend is; by default at the top, where there's more than one series. */
+    readonly legend = input<NbChartLegend>('auto')
+
+    /** Draws grid lines across the chart. */
+    readonly grid = input(true, { transform: booleanAttribute })
+
+    /** Draws the axes, with their labels. */
+    readonly axes = input(true, { transform: booleanAttribute })
+
+    /** chart.js options of a bar chart, over the ones the inputs give, for anything else chart.js draws. */
+    readonly options: InputSignal<ChartOptions<'bar'> | undefined> = input<ChartOptions<'bar'>>()
+
     /** Names the chart, or tells what it shows, for assistive technologies. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
 
@@ -119,11 +180,16 @@ export class NbBarChartComponent {
         datasets: this.series().map((series) => ({ label: series.name, data: [...series.data] }))
     }))
 
-    protected readonly options: Signal<ChartOptions<'bar'>> = computed(() => ({
-        indexAxis: this.horizontal() ? 'y' : 'x',
-        scales: { x: { stacked: this.stacked() }, y: { stacked: this.stacked() } },
-        plugins: { legend: { display: this.series().length > 1 } }
-    }))
+    protected readonly chartOptions: Signal<ChartOptions<'bar'>> = computed(() =>
+        withOwn<ChartOptions<'bar'>>(
+            {
+                indexAxis: this.horizontal() ? 'y' : 'x',
+                scales: axesOf(this.grid(), this.axes(), this.stacked()),
+                plugins: { legend: legendOf(this.legend(), this.series().length > 1 ? 'top' : 'none') }
+            },
+            this.options()
+        )
+    )
 }
 
 /**
@@ -132,6 +198,9 @@ export class NbBarChartComponent {
  * ```html
  * <nb-pie-chart doughnut [slices]="[{ label: 'Paid', value: 42 }, { label: 'Due', value: 8 }]" aria-label="Invoices" />
  * ```
+ *
+ * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
+ * more, `nb-chart` takes Chart.js's data and plugins too.
  */
 @Component({
     selector: 'nb-pie-chart',
@@ -139,7 +208,7 @@ export class NbBarChartComponent {
     <nb-chart
       [type]="doughnut() ? 'doughnut' : 'pie'"
       [data]="data()"
-      [options]="options"
+      [options]="chartOptions()"
       [palette]="palette()"
       [aria-label]="ariaLabel()"
     />
@@ -153,16 +222,21 @@ export class NbPieChartComponent {
     /** A ring rather than a pie. */
     readonly doughnut = input(false, { transform: booleanAttribute })
 
+    /** Where the legend is; by default beside the pie. */
+    readonly legend = input<NbChartLegend>('auto')
+
+    /** chart.js options of a pie or doughnut, over the ones the inputs give, for anything else chart.js draws. */
+    readonly options: InputSignal<ChartOptions<'pie' | 'doughnut'> | undefined> = input<ChartOptions<'pie' | 'doughnut'>>()
+
     /** Names the chart, or tells what it shows, for assistive technologies. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
 
     protected readonly palette = computed(() => colorsOf(this.slices()))
 
     // Wider than tall, with the legend beside it, so it sits in a card as the other charts do.
-    protected readonly options: ChartOptions<'pie' | 'doughnut'> = {
-        aspectRatio: 2,
-        plugins: { legend: { position: 'right' } }
-    }
+    protected readonly chartOptions: Signal<ChartOptions<'pie' | 'doughnut'>> = computed(() =>
+        withOwn<ChartOptions<'pie' | 'doughnut'>>({ aspectRatio: 2, plugins: { legend: legendOf(this.legend(), 'right') } }, this.options())
+    )
 
     protected readonly data: Signal<ChartData<'pie' | 'doughnut'>> = computed(() => ({
         labels: this.slices().map((slice) => slice.label),
