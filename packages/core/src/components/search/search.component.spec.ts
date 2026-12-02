@@ -10,7 +10,7 @@ import {
     NbThemeModule,
     NbLayoutComponent
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
+import { Router, RouterModule } from '@angular/router'
 
 describe('NbSearchFieldComponent', () => {
     let fixture: ComponentFixture<NbSearchFieldComponent>
@@ -144,5 +144,21 @@ describe('NbSearchComponent', () => {
 
         expect(searchInput).toHaveBeenCalledTimes(1)
         expect(searchInput).toHaveBeenCalledWith(searchTerm, undefined)
+    })
+
+    it('should leave the focus where it is on navigation, unless it was open', async () => {
+        document.body.appendChild(fixture.nativeElement)
+        const outside = document.createElement('button')
+        document.body.appendChild(outside)
+        outside.focus()
+        await TestBed.inject(Router).navigateByUrl('/')
+        expect(document.activeElement).toBe(outside)
+
+        vi.useFakeTimers()
+        searchComponent.openSearch()
+        await vi.advanceTimersByTimeAsync(0)
+        searchComponent.hideSearch()
+        expect(document.activeElement).toBe(searchComponent.searchButton().nativeElement)
+        outside.remove()
     })
 })

@@ -285,6 +285,10 @@ export class NbSearchComponent implements OnInit, OnDestroy {
     }
 
     hideSearch() {
+        // A closed search, e.g. as the router shows another page, leaves the focus where it is.
+        if (!this.showSearchField()) {
+            return
+        }
         this.removeLayoutClasses()
         this.showSearchField.set(false)
         // Render now, so the search field is closed before the button takes the focus back.
