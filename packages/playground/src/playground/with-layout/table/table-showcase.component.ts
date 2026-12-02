@@ -5,10 +5,12 @@ import {
     NbDataTableModule,
     NbInputModule,
     NbPaginationComponent,
-    nbTableDataSource
+    NbTagComponent,
+    nbTableDataSource,
+    type NbComponentStatus
 } from '@liquid-js/lyr-core'
 
-import { TABLE_USERS } from './table-users'
+import { TABLE_USERS, type TableUser } from './table-users'
 
 @Component({
     selector: 'nb-table-showcase',
@@ -21,9 +23,10 @@ import { TABLE_USERS } from './table-users'
       gap: 1rem;
     }
   `,
-    imports: [DatePipe, NbCardModule, NbDataTableModule, NbInputModule, NbPaginationComponent]
+    imports: [DatePipe, NbCardModule, NbDataTableModule, NbInputModule, NbPaginationComponent, NbTagComponent]
 })
 export class TableShowcaseComponent {
-    readonly columns = ['name', 'email', 'role', 'joined']
+    readonly columns = ['name', 'email', 'role', 'status', 'joined']
     readonly source = nbTableDataSource({ data: TABLE_USERS, pageSize: 5 })
+    readonly tagStatus: Record<TableUser['status'], NbComponentStatus> = { Active: 'success', Invited: 'info', Suspended: 'basic' }
 }

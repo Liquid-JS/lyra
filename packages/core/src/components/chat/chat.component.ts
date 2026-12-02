@@ -71,7 +71,8 @@ declare const $localize: NbLocalize
  * export class PageComponent { }
  * ```
  *
- * and add `provideNbChat()` to the application providers:
+ * A chat needs no provider. Its options, the Google Maps key that map messages take, come from `provideNbChat()` in
+ * the application providers, where an app has map messages:
  * ```ts
  * bootstrapApplication(AppComponent, {
  *   providers: [provideNbChat({ messageGoogleMapKey: 'MAP_KEY' })],

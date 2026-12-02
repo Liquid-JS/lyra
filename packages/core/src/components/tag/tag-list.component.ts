@@ -54,6 +54,11 @@ const SEPARATOR_CHARACTERS: Record<number, string> = { [COMMA]: ',', [SEMICOLON]
  * background under the pointer, and a filled basic tag in it darkens under the pointer rather than lightening, so
  * the tags never match the field:
  * @stacked-example(Sizes, tag/tag-list-sizes.component)
+ *
+ * A selected tag takes its appearance's pressed look, e.g. a darker filled tag. Filters drawn as a filled chip among
+ * outline ones bind each tag's look to whether it's picked, `[appearance]="picked ? 'filled' : 'outline'"` with
+ * `[status]="picked ? 'primary' : 'basic'"`; or the theme gives every selected outline tag that look at once, e.g.
+ * `tag-outline-basic-selected-background-color: color-primary-default`, with its `-border-color` and `-text-color`.
  * @styles
  *
  * tag-list-tiny-tag-offset:

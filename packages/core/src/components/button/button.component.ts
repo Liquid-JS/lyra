@@ -65,6 +65,8 @@ import { NbButton } from './base-button'
  * A ghost button shows its box only when hovered or pressed, so at the edge of a card, a header or a list item its
  * label or icon should line up with the text around it, as text would. `edge="start"` or `edge="end"` does that: the
  * button reaches past that side by as much as its content is inset, for its size and in either direction of the page.
+ * Its box needs that room: at the edge of a phone's page, whose padding is 1rem, a medium or larger one reaches past the
+ * window, so make it small there, or leave `edge` off.
  * `inline` does the same above and below: the button takes no more room in its row than its label, so a header or a
  * footer is as tall as with text alone.
  * ```html

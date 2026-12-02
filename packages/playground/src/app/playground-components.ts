@@ -2931,6 +2931,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Layout Header Test'
             },
             {
+                path: 'layout-adaptive.component',
+                link: '/layout/layout-adaptive.component',
+                component: 'LayoutAdaptiveComponent',
+                name: 'Layout Adaptive'
+            },
+            {
                 path: 'layout-showcase.component',
                 link: '/layout/layout-showcase.component',
                 component: 'LayoutShowcaseComponent',

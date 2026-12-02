@@ -96,6 +96,12 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * The columns pad the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and
  * `layout-small-padding` below 768 px; a block that runs edge to edge, e.g. a hero, needs them at 0, and its own
  * padding. The header is `header-height` tall, padded by `header-padding` at every width.
+ *
+ * One layout serves every screen. From `md` up, the header holds the sections as tabs (`nb-route-tabset
+ * outlet="false"`) and the actions; below it, `*nbShownBelow` shows a menu button that opens a drawer (`nb-sidebar
+ * drawer`), `nb-actions collapse="menu"` folds the actions into a menu, and the sections are a tab bar along the bottom
+ * (`appearance="bar"` in a fixed footer):
+ * @stacked-example(Adaptive, layout/layout-adaptive.component)
  * @styles
  *
  * layout-background-color:

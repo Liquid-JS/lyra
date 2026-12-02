@@ -242,7 +242,9 @@ export const NB_DATE_SERVICE_OPTIONS = new InjectionToken<NbDateServiceOptions>(
  * service's month or year format (`2026-03`, `2026`), or the datepicker's `format`, e.g. `MMM yyyy` with date-fns.
  * @stacked-example(Month and year pickers, datepicker/datepicker-picker-mode.component)
  *
- * `nb-date-timepicker` picks a time along with the date; the value is applied with its OK button:
+ * `nb-date-timepicker` picks a time along with the date; the value is applied with its OK button. It needs
+ * `provideNbDatepicker()` alone; its times follow the locale's format, unless `provideNbTimepicker({ twelveHoursFormat:
+ * true })` sets one for the app:
  *
  * ```html
  * <input nbInput placeholder="Pick Date" [nbDatepicker]="dateTimePicker">

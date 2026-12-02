@@ -103,7 +103,15 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  * `of: source` gives the row its type in the cell and row templates, so `user.name` is checked. The data source sorts
  * (`nbSort` with `nbSortHeader`), filters (`source.filters`) and pages (`nb-pagination [for]`) rows in the browser,
  * from `data`, or asks a server for a page with `load`, given its `params`, e.g. a customer's id. New filters, a new
- * order or new params go back to the first page.
+ * order or new params go back to the first page. It can start in an order, and sort a column by a value of its own:
+ * ```ts
+ * readonly source = nbTableDataSource({
+ *   data: this.swims,
+ *   pageSize: 6,
+ *   sort: { column: 'date', direction: 'desc' },
+ *   sortValue: (swim, column) => (column === 'date' ? swim.date.getTime() : swim[column]),
+ * });
+ * ```
  * @stacked-example(Rows from a server, table/table-server.component)
  *
  * `nb-select-column` adds a column of checkboxes, with one in the header for all the rows of the page; the data

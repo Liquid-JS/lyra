@@ -55,14 +55,14 @@ let nextDialogId = 0
  * export class PageComponent { }
  * ```
  *
- * and add `provideNbTimepicker()` to the application providers:
+ * Its times follow the locale's format, 12 or 24 hours. `provideNbTimepicker()` is optional: it sets one format for
+ * the app, e.g. 12 hours:
  * ```ts
  * bootstrapApplication(AppComponent, {
- *   providers: [provideNbTimepicker()],
+ *   providers: [provideNbTimepicker({ twelveHoursFormat: true })],
  * });
  * ```
- * In a lazy loaded route, add `provideNbTimepicker()` to the route's `providers` instead, so the route gets its own
- * instance.
+ * In a lazy loaded route, add it to the route's `providers` instead, for that route's pickers.
  *
  * With NgModules:
  *

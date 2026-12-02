@@ -74,6 +74,12 @@ import { NbBaseCalendarComponent } from './base-calendar.component'
  * `size="large"` is a larger calendar:
  * @stacked-example(Size, calendar/calendar-size.component)
  *
+ * The theme draws it as a card: its own border with `calendar-border-*` and its corners with `calendar-border-radius`;
+ * its days', months' and years' corners with `calendar-cell-border-radius`, and their sizes with
+ * `calendar-day-cell-width` and `calendar-day-cell-height`, `calendar-day-cell-large-*` for `size="large"`. It's as
+ * wide as `calendar-width`, or `calendar-large-width`, or narrower where it has less room, and its element is inline:
+ * centre it in what holds it, e.g. with `display: flex; justify-content: center`, rather than with its margins.
+ *
  * Days before `min` and after `max` are disabled, as are the months and years with no day in between:
  * @stacked-example(Borders, calendar/calendar-min-max.component)
  *
