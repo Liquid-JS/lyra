@@ -1,1 +1,0 @@
-var o=[{path:``,loadComponent:()=>import(`./chunk-Bdyk87j1.js`).then(e=>e.NgdExampleComponent),children:[{path:``,loadChildren:()=>import(`./chunk-U_2JR5sT.js`).then(e=>e.PLAYGROUND_ROUTES)},{path:`**`,loadComponent:()=>import(`./chunk-DIIwkVW8.js`).then(e=>e.NgdExample404Component)}]}];export{o as EXAMPLE_ROUTES};
