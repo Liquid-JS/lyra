@@ -261,9 +261,11 @@ implements ControlValueAccessor {
             }
             const value = valuesOf<T>(state)
             const toggles = this.toggles()
+            // Their values too, which toggles an app renders in a loop, e.g. with @for, are given after they're found.
+            const toggleValues = toggles.map((toggle) => toggle.value())
             untracked(() =>
-                toggles.forEach((toggle) => {
-                    const toggleValue = toggle.value()
+                toggles.forEach((toggle, index) => {
+                    const toggleValue = toggleValues[index]
                     toggle.setPressed(toggleValue !== undefined && value.includes(toggleValue))
                 })
             )
@@ -280,9 +282,9 @@ implements ControlValueAccessor {
             }
             pressedBefore = new Set(pressed)
 
-            const value = pressed.map((toggle) => toggle.value()).filter((item): item is T => typeof item !== 'undefined')
-            // Emit after change detection, as the group did before, so handlers can update what's already rendered.
-            queueMicrotask(() => this.emitValue(value))
+            // Emit after change detection, as the group did before, so handlers can update what's already rendered; the
+            // toggles pressed then, as the app's value may have pressed others meanwhile, e.g. toggles given their values late.
+            queueMicrotask(() => this.emitValue(this.pressedValues()))
         })
     }
 
@@ -307,6 +309,16 @@ implements ControlValueAccessor {
 
     setDisabledState(isDisabled: boolean) {
         this.isDisabled.set(isDisabled)
+    }
+
+    /** The values of the toggles pressed now. */
+    protected pressedValues(): T[] {
+        return untracked(() =>
+            this.toggles()
+                .filter((toggle) => toggle.isPressed())
+                .map((toggle) => toggle.value())
+                .filter((item): item is T => typeof item !== 'undefined')
+        )
     }
 
     protected emitValue(values: T[]) {
