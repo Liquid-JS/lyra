@@ -294,6 +294,12 @@ export class NbCalendarRangeComponent<D> implements ControlValueAccessor {
     readonly showWeekNumber = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /**
+     * Shows this many weeks from the visible date's, rather than its month, e.g. `2` for the next fortnight in a strip;
+     * the arrows move by as many weeks. Unset by default, so it shows months.
+     */
+    readonly weeks = input<number | undefined, unknown>(undefined, { transform: (value) => (value == null || value === '' ? undefined : Number(value)) })
+
+    /**
      * The header of the week numbers column; `#` by default.
      */
     readonly weekNumberSymbol = input<string>()

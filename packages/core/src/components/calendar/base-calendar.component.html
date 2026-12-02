@@ -23,6 +23,7 @@
             [date]="date()"
             [showWeekNumber]="showWeekNumber()"
             [firstDayOfWeek]="firstDayOfWeek()"
+            [weeks]="weeks()"
             (dateChange)="dateChange.emit($any($event))"
             [weekNumberSymbol]="weekNumberSymbol()" />
         }

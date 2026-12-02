@@ -98,12 +98,19 @@ export class NbCalendarDayPickerComponent<D, T> {
 
     readonly large = computed(() => this.size() === NbCalendarSize.LARGE)
 
+    /** Shows this many weeks from the visible date's, rather than its month, e.g. a fortnight's strip. */
+    readonly weekCount = input<number | undefined>(undefined, { alias: 'weeks' })
+
     /**
-     * The days shown, by week; the cells of the months around are `undefined` without `boundingMonths`.
+     * The days shown, by week; the cells of the months around are `undefined` without `boundingMonths`. With `weeks`,
+     * those weeks' days, of whichever month.
      */
-    readonly weeks = computed<Array<Array<D | undefined>>>(() =>
-        this.monthModel.createDaysGrid(this.visibleDate(), this.boundingMonths(), this.firstDayOfWeek())
-    )
+    readonly weeks = computed<Array<Array<D | undefined>>>(() => {
+        const count = this.weekCount()
+        return count
+            ? this.monthModel.createWeeks(this.visibleDate(), count, this.firstDayOfWeek())
+            : this.monthModel.createDaysGrid(this.visibleDate(), this.boundingMonths(), this.firstDayOfWeek())
+    })
 
     onSelect(day: D) {
         this.dateChange.emit(day)

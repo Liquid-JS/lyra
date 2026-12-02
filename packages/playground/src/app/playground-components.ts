@@ -380,6 +380,18 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/calendar/calendar-form.component',
                 component: 'CalendarFormComponent',
                 name: 'Calendar Form'
+            },
+            {
+                path: 'calendar-marked.component',
+                link: '/calendar/calendar-marked.component',
+                component: 'CalendarMarkedComponent',
+                name: 'Calendar Marked'
+            },
+            {
+                path: 'calendar-weeks.component',
+                link: '/calendar/calendar-weeks.component',
+                component: 'CalendarWeeksComponent',
+                name: 'Calendar Weeks'
             }
         ]
     },

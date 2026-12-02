@@ -80,6 +80,14 @@ import { NbBaseCalendarComponent } from './base-calendar.component'
  * `filter` disables the days for which it returns `false`, here the weekends:
  * @stacked-example(Filter, calendar/calendar-filter.component)
  *
+ * `weeks` shows that many weeks from the visible date's rather than its month, e.g. a fortnight to pick a day from in
+ * a strip, and its arrows move by as many weeks:
+ * @stacked-example(Weeks, calendar/calendar-weeks.component)
+ *
+ * `marked` marks the days for which it returns `true` with a dot, e.g. those with an event, and `markedLabel` tells
+ * screen readers what a mark means. A custom day cell shows them by injecting `NB_CALENDAR_MARKS`:
+ * @stacked-example(Marked days, calendar/calendar-marked.component)
+ *
  * `showWeekNumber` adds a column with the week numbers:
  * @stacked-example(Week number, calendar/calendar-week-number.component)
  *
@@ -319,6 +327,12 @@ export class NbCalendarComponent<D> implements ControlValueAccessor {
      * Shows a column with the week numbers before the days; off by default.
      */
     readonly showWeekNumber = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    /**
+     * Shows this many weeks from the visible date's, rather than its month, e.g. `2` for the next fortnight in a strip;
+     * the arrows move by as many weeks. Unset by default, so it shows months.
+     */
+    readonly weeks = input<number | undefined, unknown>(undefined, { transform: (value) => (value == null || value === '' ? undefined : Number(value)) })
 
     /**
      * The header of the week numbers column; `#` by default.

@@ -141,6 +141,9 @@ export class NbBaseCalendarComponent<D, T> implements NbCalendarKeyboard<D> {
      */
     readonly showWeekNumber = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
+    /** Shows this many weeks from the visible date's, rather than its month; the arrows move by as many weeks. */
+    readonly weeks = input<number>()
+
     /**
      * The header of the week numbers column; `#` by default.
      */
@@ -193,6 +196,11 @@ export class NbBaseCalendarComponent<D, T> implements NbCalendarKeyboard<D> {
         this.changeVisibleMonth(1)
     }
 
+    /** The weeks shown before or after these, where it shows weeks rather than a month. */
+    protected changeVisibleWeeks(direction: number) {
+        this.visibleDate.set(this.dateService.addDay(this.shownDate(), direction * this.dateService.DAYS_IN_WEEK * (this.weeks() ?? 1)))
+    }
+
     prevYear() {
         this.changeVisibleYear(-1)
     }
@@ -212,7 +220,7 @@ export class NbBaseCalendarComponent<D, T> implements NbCalendarKeyboard<D> {
     navigatePrev() {
         switch (this.activeViewMode()) {
             case NbCalendarViewMode.DATE:
-                return this.prevMonth()
+                return this.weeks() ? this.changeVisibleWeeks(-1) : this.prevMonth()
             case NbCalendarViewMode.MONTH:
                 return this.prevYear()
             case NbCalendarViewMode.YEAR:
@@ -223,7 +231,7 @@ export class NbBaseCalendarComponent<D, T> implements NbCalendarKeyboard<D> {
     navigateNext() {
         switch (this.activeViewMode()) {
             case NbCalendarViewMode.DATE:
-                return this.nextMonth()
+                return this.weeks() ? this.changeVisibleWeeks(1) : this.nextMonth()
             case NbCalendarViewMode.MONTH:
                 return this.nextYear()
             case NbCalendarViewMode.YEAR:

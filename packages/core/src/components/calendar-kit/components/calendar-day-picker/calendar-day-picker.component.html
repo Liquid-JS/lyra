@@ -6,8 +6,9 @@
 <div class="days-container">
     <nb-calendar-days-names [size]="size()"
         [firstDayOfWeek]="firstDayOfWeek()" />
+    <!-- Weeks across months show every day as their own, not as another month's. -->
     <nb-calendar-picker [data]="weeks()"
-        [visibleDate]="visibleDate()"
+        [visibleDate]="weekCount() ? undefined : visibleDate()"
         [selectedValue]="date()"
         [cellComponent]="cellComponent()"
         [min]="min()"

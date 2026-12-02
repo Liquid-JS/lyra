@@ -72,6 +72,14 @@ export class NbCalendarMonthModelService<D> {
             .map((date) => boundingMonth ? date : undefined)
     }
 
+    /** `count` weeks of days, from the start of the week with `date`, e.g. a fortnight's strip. */
+    createWeeks(date: D, count: number, firstDayOfWeek?: number): D[][] {
+        const start = this.dateService.addDay(date, -this.getWeekStartDiff(date, firstDayOfWeek))
+        return Array.from({ length: count }, (_, week) =>
+            Array.from({ length: this.dateService.DAYS_IN_WEEK }, (__, day) => this.dateService.addDay(start, week * this.dateService.DAYS_IN_WEEK + day))
+        )
+    }
+
     private getStartOfWeekDayDiff(date: D, firstDayOfWeek?: number): number {
         const startOfMonth = this.dateService.getMonthStart(date)
         return this.getWeekStartDiff(startOfMonth, firstDayOfWeek)

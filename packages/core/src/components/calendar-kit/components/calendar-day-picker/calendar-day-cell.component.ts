@@ -43,7 +43,8 @@ export class NbCalendarDayCellComponent<D> implements NbCalendarCell<D, D> {
 
     readonly today = computed((): boolean => this.dateService.isSameDaySafe(this.date(), this.dateService.today()))
 
-    readonly boundingMonth = computed((): boolean => !this.dateService.isSameMonthSafe(this.date(), this.visibleDate()))
+    // Not where no month is shown, e.g. in a strip of weeks.
+    readonly boundingMonth = computed((): boolean => !!this.visibleDate() && !this.dateService.isSameMonthSafe(this.date(), this.visibleDate()))
 
     readonly selected = computed((): boolean => this.dateService.isSameDaySafe(this.date(), this.selectedValue()))
 
