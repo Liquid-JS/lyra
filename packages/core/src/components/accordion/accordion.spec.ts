@@ -1,6 +1,6 @@
-import { Component, viewChild, viewChildren } from '@angular/core'
+import { Component, PLATFORM_ID, viewChild, viewChildren } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { NbAccordionItemComponent, NbAccordionModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbAccordionItemComponent, NbAccordionModule, NbThemeModule, provideNbComponentDefaults } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -55,6 +55,26 @@ describe('nb-accordion', () => {
         fixture.componentInstance.item().close()
         fixture.detectChanges()
         expect(content()).not.toBeNull()
+    })
+
+    it('should render every item\'s lazy content on the server with renderOnServer, and only then', () => {
+        const contentOn = (platform: string, renderOnServer: boolean) => {
+            TestBed.resetTestingModule()
+            TestBed.configureTestingModule({
+                imports: [NbThemeModule.forRoot(), NbAccordionLazyTestComponent],
+                providers: [{ provide: PLATFORM_ID, useValue: platform }, provideNbComponentDefaults({ accordion: { renderOnServer } })]
+            })
+            const fixture = TestBed.createComponent(NbAccordionLazyTestComponent)
+            fixture.detectChanges()
+            const content = fixture.nativeElement.querySelector('.lazy-content') as HTMLElement | null
+            // The item stays closed either way.
+            expect(fixture.componentInstance.item().isCollapsed()).toBe(true)
+            fixture.destroy()
+            return content?.textContent
+        }
+        expect(contentOn('server', true)).toBe('Lazy body')
+        expect(contentOn('server', false)).toBeUndefined()
+        expect(contentOn('browser', true)).toBeUndefined()
     })
 
     it('should report each item state change once', () => {

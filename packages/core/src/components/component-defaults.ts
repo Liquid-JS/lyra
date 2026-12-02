@@ -72,7 +72,8 @@ export interface NbComponentDefaults extends NbControlDefaults {
     /** Cards; their size is a height, so the controls' size doesn't apply. */
     card?: { appearance?: NbCardAppearance }
     chat?: { appearance?: NbContainerAppearance }
-    accordion?: { appearance?: NbContainerAppearance }
+    /** Accordions, and whether they render their items' lazy content on the server too, `renderOnServer`. */
+    accordion?: { appearance?: NbContainerAppearance, renderOnServer?: boolean }
     /** Data tables (`nbTable`); one in a card has the card's appearance. */
     table?: { appearance?: NbContainerAppearance }
     /** Tree grids (`nbTreeGrid`); one in a card has the card's appearance. */
