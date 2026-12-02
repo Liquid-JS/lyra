@@ -262,9 +262,17 @@ export function themeScss(draft: NgdThemeDraft, variables: Record<string, string
     ].join('\n')
 }
 
+/**
+ * A theme value as CSS writes it: a length given as a bare 0, e.g. `card-border-width: 0`, as `0px`, as Lyra's
+ * themes write it, since calc() can't take a bare 0 with lengths, e.g. a card's inner corners, its radius less its border.
+ */
+function cssValue(key: string, given: string): string {
+    return given.trim() === '0' && !key.includes('opacity') && /-(width|radius|padding|margin|gap|height|offset|size|spacing)$/.test(key) ? '0px' : given
+}
+
 /** The draft as CSS variables over its base theme. */
 export function themeCss(draft: NgdThemeDraft, variables: Record<string, string>): string {
-    const entries = Object.entries(variables).map(([key, entry]) => `  --${key}: ${entry};`)
+    const entries = Object.entries(variables).map(([key, entry]) => `  --${key}: ${cssValue(key, entry)};`)
     return [
         `/* ${draft.name} as CSS variables over Lyra's ${draft.base} theme: after its prebuilt CSS, with provideNbTheme({ name: '${draft.base}' }). */`,
         ...fontsComment(draft, (text) => `/* ${text} */`),
