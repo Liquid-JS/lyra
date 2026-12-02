@@ -52,8 +52,10 @@ test('picks a colour with lyr-extras', async ({ page }) => {
     const field = page.getByRole('textbox', { name: 'Brand color' })
     await expect(field).toHaveValue('#3366ff')
 
-    // Focus opens the dialog.
-    await field.focus()
+    // The user's focus opens the dialog, here with Tab from the field before it; a script's focus doesn't.
+    await page.locator('input.masked').focus()
+    await page.keyboard.press('Tab')
+    await expect(field).toBeFocused()
     await expect(page.locator('.color-picker')).toBeVisible()
     await field.fill('rgb(0, 214, 143)')
     await page.locator('nb-card').first().click()
@@ -62,13 +64,26 @@ test('picks a colour with lyr-extras', async ({ page }) => {
 
 test('opens a select from lyr-core and picks an option', async ({ page }) => {
     await page.goto('/')
-    const select = page.locator('nb-select[aria-label="City"]')
+    // Its aria-label names its button; the first select is the single one.
+    const select = page.locator('nb-select').first().getByRole('button', { name: 'City' })
     // Without a layout to set the theme class, the select has no size to click, so it opens from the keyboard.
-    await select.locator('button').focus()
+    await select.focus()
     await page.keyboard.press('ArrowDown')
     // The options open in an overlay, outside the select.
     const option = page.locator('.cdk-overlay-container nb-option', { hasText: 'London' })
     await expect(option).toBeAttached()
     await page.keyboard.press('Enter')
-    await expect(select.locator('button')).toContainText('London')
+    await expect(select).toContainText('London')
+})
+
+test('renders an accordion\'s lazy content on the server alone, and in the browser as its item opens', async ({ page, request }) => {
+    // The server's HTML has the closed item's content.
+    const html = await (await request.get('/')).text()
+    expect(html).toContain('Orders ship within two days.')
+
+    // The browser leaves it out once it's hydrated, until the item opens.
+    await page.goto('/')
+    await expect(page.locator('.lazy-shipping')).toHaveCount(0)
+    await page.locator('nb-accordion-item-header').click()
+    await expect(page.locator('.lazy-shipping')).toBeVisible()
 })

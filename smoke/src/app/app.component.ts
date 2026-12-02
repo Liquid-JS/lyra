@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { NbCardBodyComponent, NbCardComponent, NbOptionComponent, NbSelectComponent } from '@liquid-js/lyr-core'
+import { NbAccordionModule, NbCardBodyComponent, NbCardComponent, NbOptionComponent, NbSelectComponent } from '@liquid-js/lyr-core'
 import { NbColorPickerComponent } from '@liquid-js/lyr-extras/color-picker'
 import { NbMarkdownEditorComponent } from '@liquid-js/lyr-extras/markdown-editor'
 import { NbMaskDirective } from '@liquid-js/lyr-extras/mask'
@@ -25,6 +25,15 @@ import { NbQrCodeComponent } from '@liquid-js/lyr-extras/qr-code'
     <nb-select multiple aria-label="Cities" [selected]="cities" (selectedChange)="selectCities($event)">
       <nb-option value="London">London</nb-option>
     </nb-select>
+    <!-- Its closed item's lazy content is in the server's HTML, and created in the browser as it opens. -->
+    <nb-accordion renderOnServer>
+      <nb-accordion-item>
+        <nb-accordion-item-header>Shipping</nb-accordion-item-header>
+        <nb-accordion-item-body>
+          <p class="lazy-shipping" *nbAccordionItemBodyContent>Orders ship within two days.</p>
+        </nb-accordion-item-body>
+      </nb-accordion-item>
+    </nb-accordion>
   `,
     imports: [
         FormsModule,
@@ -37,7 +46,8 @@ import { NbQrCodeComponent } from '@liquid-js/lyr-extras/qr-code'
         NbMaskDirective,
         NbColorPickerComponent,
         NbSelectComponent,
-        NbOptionComponent
+        NbOptionComponent,
+        NbAccordionModule
     ]
 })
 export class AppComponent {
