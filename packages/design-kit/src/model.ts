@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 
 import { TYPOGRAPHY, TYPOGRAPHY_COLOURS, iconSymbol, title, typographyTransform, variableName } from '../../docs/src/design-kit-names.ts'
 import type { BoundMeasure, Captured, CapturedNode } from './capture.ts'
-import { COMPONENTS, type ComponentSpec } from './components.ts'
+import { COMPONENTS, type ComponentSpec, isSized } from './components.ts'
 import type { Binding, Gradient, Kit, KitComponent, KitSymbol, Layer, LayerBindings, LayerStyle, Paint, Shadow, Starter, StyleBinding, StyleBindings, StyleMeasure, TextStyle } from './kit.ts'
 
 /**
@@ -107,6 +107,9 @@ interface Band {
     size: number
     paint: Paint
 }
+
+/** The captured colour variable of a band's side. */
+const BAND_BORDERS = { top: 'borderTop', right: 'borderRight', bottom: 'borderBottom', left: 'borderLeft' } as const
 
 /** A conic gradient as an angular one: its stops' positions in turns, a stop at 0 where the one before it is. */
 function conicOf(value: string): Gradient | undefined {
@@ -455,14 +458,19 @@ function textStyleOf(node: CapturedNode): TextStyle {
     }
     const paint = paintOf(node.style.color) ?? { color: '#000000' }
     const matching = typographyOf(font)
-    const category = matching && followsTypography(node, matching) ? matching : undefined
+    // A card header's text, wherever a card is drawn, e.g. in a dialog, has one style of its own, which follows the card
+    // header's font variables, as a brand often sets its headers in a font of its own, e.g. a serif: a typography's style
+    // stands for every part with that font, so the kit couldn't show it.
+    const cardHeader = node.bindings?.fontFamily?.variable === 'card-header-text-font-family'
+    const category = matching && !cardHeader && followsTypography(node, matching) ? matching : undefined
     const colour = paint.variable ? TYPOGRAPHY_COLOURS[paint.variable] : undefined
     const shadows = shadowsOf(node.style.textShadow)
     return {
         font,
         paint,
         shadows,
-        ...(category && colour && !shadows.length ? { typography: `${TYPOGRAPHY[category]}/${colour}` } : {})
+        ...(category && colour && !shadows.length ? { typography: `${TYPOGRAPHY[category]}/${colour}` } : {}),
+        ...(cardHeader && colour && !shadows.length ? { shared: `Card Header Text/${colour}` } : {})
     }
 }
 
@@ -645,6 +653,44 @@ function hugInHuggingRows(layer: Layer, inHuggingRow = false) {
 }
 
 /**
+ * Neighbours in a stack that overlap, e.g. a button group's buttons, which share a border: a design tool's stack draws
+ * the first on top, where the browser draws the later one, unless the first is raised, e.g. a pressed toggle. The
+ * later one's lines in the overlap, e.g. its divider, are drawn in the one before too, at its end, under what it draws
+ * itself: they show as in the browser, and a raised one's own line, e.g. a pressed toggle's end, still covers them.
+ * Every combination has them, so a symbol keeps one structure.
+ */
+function showCoveredBands(layer: Layer, looks: Draft['looks']) {
+    const layout = layer.layout
+    if (!layout || layout.gap > -0.5) {
+        return
+    }
+    const row = layout.direction === 'row'
+    const inFlow = layer.children.filter((child) => !child.absolute)
+    for (let at = 0; at < inFlow.length - 1; at++) {
+        const [before, after] = [inFlow[at], inFlow[at + 1]]
+        const end = row ? before.x + before.width : before.y + before.height
+        if (end - (row ? after.x : after.y) < 0.5) {
+            continue
+        }
+        const covered = after.children.filter((band) => band.band && (row ? after.x + band.x + band.width : after.y + band.y + band.height) <= end + 0.5)
+        const shown = covered.map((band): Layer => ({
+            ...band,
+            name: `${band.name} Shown`,
+            x: round(after.x + band.x - before.x),
+            y: round(after.y + band.y - before.y),
+            children: []
+        }))
+        shown.forEach((copy, index) => {
+            const look = looks.get(covered[index].name)
+            if (look) {
+                looks.set(copy.name, look)
+            }
+        })
+        before.children.unshift(...shown)
+    }
+}
+
+/**
  * Siblings in the flow that overlap, e.g. a form field's addons over its input, as the browser draws them: the smaller
  * is placed on its own, so a stack doesn't lay it out beside the other, and it keeps to the edge it's at.
  */
@@ -684,10 +730,15 @@ function mergeMeetingLines(layer: Layer, looks: Draft['looks']) {
 
 /**
  * A child that grows takes the room its parent leaves; a parent that sizes to its content along its layout leaves none,
- * e.g. a card that's as tall as its header, body and footer, so its body's `flex: 1` does nothing there.
+ * e.g. a card that's as tall as its header, body and footer, so its body's `flex: 1` does nothing there. A row that
+ * stretches across its column, though, has the room its children grow into, e.g. a stepper's steps' connectors, which
+ * shrink with a narrower stepper.
  */
 function growOnlyWithRoom(layer: Layer) {
     const layout = layer.layout
+    if (layout?.direction === 'row' && layout.hug.width && layer.fill && layer.children.some((child) => child.grow && !child.absolute)) {
+        layout.hug.width = false
+    }
     const sized = layout && (layout.direction === 'row' ? layout.hug.width : layout.hug.height)
     for (const child of layer.children) {
         if (sized || !layout) {
@@ -701,12 +752,31 @@ function growOnlyWithRoom(layer: Layer) {
  * Makes the texts in a part wrap in the room the component gives it, as code wraps a longer text, e.g. a toast's
  * message: the part takes the room its row leaves, or its column's width, and its columns and texts their width.
  */
-function wrapIn(layer: Layer, part: string) {
-    const index = layer.children.findIndex((child) => child.name === part)
-    const found = layer.children[index]
-    if (!found) {
-        layer.children.forEach((child) => wrapIn(child, part))
+function wrapIn(layer: Layer, part: string, ancestors: Layer[] = []) {
+    // The part and each numbered copy of it, e.g. a list's `Item Title 2`.
+    const isPart = (name: string) => name === part || (name.startsWith(`${part} `) && /^\d+$/.test(name.slice(part.length + 1)))
+    const parts = layer.children.filter((child) => isPart(child.name))
+    if (!parts.length) {
+        layer.children.forEach((child) => wrapIn(child, part, [...ancestors, layer]))
         return
+    }
+    parts.forEach((found) => wrapPart(layer, found, ancestors))
+}
+
+/**
+ * Makes a part take the room its row leaves, or its column's width, and its texts wrap there; the frames it's in take
+ * their columns' widths, so it has a width to wrap at, e.g. a reply's bubble, which its column aligns to the end.
+ */
+function wrapPart(layer: Layer, found: Layer, ancestors: Layer[] = []) {
+    const chain = [...ancestors, layer]
+    for (let at = 0; at < chain.length - 1; at++) {
+        const [outer, inner] = [chain[at], chain[at + 1]]
+        if (outer.layout?.direction === 'column' && !inner.absolute && !inner.fill) {
+            inner.fill = true
+            if (inner.layout?.direction === 'column') {
+                inner.layout.hug.width = false
+            }
+        }
     }
     if (layer.layout?.direction === 'row') {
         found.grow = true
@@ -901,9 +971,9 @@ function spreadFluid(layer: Layer, inRow = false) {
         if (layout.align === 'start' && layer.children.some((child) => child.fill)) {
             layout.align = 'stretch'
         }
-    } else if (layout?.direction === 'row' && layout.hug.width && layer.fill) {
+    } else if (layout?.direction === 'row' && layout.hug.width && layer.fill && !inRow) {
         // A row as wide as its container, e.g. a layout's, takes its width; its parts that grow take the room left. A
-        // row inside another, e.g. a header's actions, keeps sizing to its parts.
+        // row inside another, e.g. a header's user, keeps sizing to its parts: it fills that row's height, not its width.
         layout.hug.width = false
     }
     layer.children.forEach((child) => spreadFluid(child, layout?.direction === 'row'))
@@ -1045,6 +1115,18 @@ function stacks(layer: Layer, retried = false): boolean {
             }
             layout.padding = padding
         }
+        // Room after the last child of a frame packed at its end, e.g. a reply's bubble kept from the chat's edge in a
+        // reversed row, as its padding there.
+        const lastChild = inFlow[inFlow.length - 1]
+        const tail = lastChild && layout.justify === 'end' ? (row ? layer.width - right - (lastChild.x + lastChild.width) : layer.height - bottom - (lastChild.y + lastChild.height)) : 0
+        if (tail > 0.6) {
+            const padding = [...layout.padding] as [number, number, number, number]
+            layout.padding[row ? 1 : 2] = round(layout.padding[row ? 1 : 2] + tail)
+            if (stacks(layer, retried)) {
+                return true
+            }
+            layout.padding = padding
+        }
         // Spacing from margins, e.g. a button's icon's, as a stack's gap, where it's even between the children.
         const spaces = inFlow.slice(1).map((child, index) => (row ? child.x - (inFlow[index].x + inFlow[index].width) : child.y - (inFlow[index].y + inFlow[index].height)))
         // Overlapping by a border at most, e.g. a button group's buttons, not laid over one another.
@@ -1130,6 +1212,11 @@ function stacks(layer: Layer, retried = false): boolean {
     if (inFlow.some((child) => child.grow) && trailing > 0.6) {
         layout.padding[row ? 1 : 2] = round(layout.padding[row ? 1 : 2] + trailing)
     }
+    // And room before the first of a frame packed at its end, e.g. a reply's bubble kept from the avatars' side.
+    const leading = inFlow[0] && layout.justify === 'end' ? (row ? inFlow[0].x - left : inFlow[0].y - top) : 0
+    if (inFlow.some((child) => child.grow) && leading > 0.6) {
+        layout.padding[row ? 3 : 0] = round(layout.padding[row ? 3 : 0] + leading)
+    }
     // A last child that reaches into the padding at the end, e.g. a removable tag's button with a negative margin: the
     // padding as far as it reaches, so the frame still sizes to its content.
     const end = row ? 1 : 2
@@ -1142,7 +1229,23 @@ function stacks(layer: Layer, retried = false): boolean {
     // A frame hugs its content where its size is its padding and its content's, unless children stretch to it.
     const along = mainSize + (row ? left : top) + (reached ? layout.padding[end] : row ? right : bottom)
     const across = Math.max(0, ...inFlow.map((child) => (row ? child.height : child.width))) + (row ? top + bottom : left + right)
-    const stretched = inFlow.some((child) => child.fill)
+    // A row whose one part is stretched to its own height, e.g. a tab's title, centres it instead, which the browser
+    // draws alike: as its text grows, e.g. with a taller line, it stays in the middle, as beside a tab's badge, rather
+    // than growing down from the top. The row keeps its size.
+    const only = inFlow.length === 1 ? inFlow[0] : undefined
+    const centresOnly = row && !!only?.fill && !only.grow && layout.align === 'stretch' && !!only.layout?.hug.height && Math.abs(only.height - (layer.height - top - bottom)) < 0.6
+    if (centresOnly && only) {
+        layout.align = 'center'
+        only.fill = false
+    }
+    // A part stretched across a row where it's the tallest, e.g. a chat message's bubble beside its avatar, is what sizes
+    // the row: it sizes to its content, and the row to it, as it grows, e.g. with a longer message. Not in a screen,
+    // whose frames take its height.
+    const fills = inFlow.filter((child) => child.fill)
+    if (row && !drafting.screen && !centresOnly && fills.length === 1 && fills[0].layout?.hug.height && Math.abs(fills[0].height - (layer.height - top - bottom)) < 0.6) {
+        fills[0].fill = false
+    }
+    const stretched = inFlow.some((child) => child.fill) || centresOnly
     if (layout.align === 'stretch' && (!stretched || inFlow.some((child) => !child.fill && child.kind !== 'text'))) {
         // Nothing stretches, e.g. a badge's text that sizes to its words: stretching it would wrap it at a rounding. Or
         // a part keeps its own size, e.g. a chat message's avatar: the parts that stretch fill across instead.
@@ -1247,7 +1350,7 @@ const INSETS = ['insetTop', 'insetRight', 'insetBottom', 'insetLeft'] as const
  * How a frame's corners, padding and gap follow theme variables. A corner follows only where the frame has the
  * radius the browser drew, not a percentage or a pill's radius capped at half its height.
  */
-function layerBindingsOf(node: CapturedNode, layer: Layer): LayerBindings | undefined {
+function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<string> = []): LayerBindings | undefined {
     const bound = node.bindings
     if (!bound) {
         return undefined
@@ -1261,7 +1364,8 @@ function layerBindingsOf(node: CapturedNode, layer: Layer): LayerBindings | unde
             bindings.radius = { ...bindings.radius, [index]: binding }
         }
     })
-    if (layer.absolute) {
+    // A layer placed on its own, or one whose size the theme sets where the layout places it, e.g. a progress bar's track.
+    if (layer.absolute || isSized(node, sized)) {
         if (bound.width) {
             bindings.width = bound.width
         }
@@ -1284,6 +1388,9 @@ function layerBindingsOf(node: CapturedNode, layer: Layer): LayerBindings | unde
     return Object.keys(bindings).length ? bindings : undefined
 }
 
+/** What the component being drafted is: a screen, whose frames take the screen's size rather than their content's. */
+const drafting = { screen: false }
+
 function draftOf(
     spec: ComponentSpec,
     node: CapturedNode,
@@ -1291,6 +1398,7 @@ function draftOf(
     drawingParts: ReadonlySet<string> = new Set(),
     inlineParts: ReadonlySet<string> = new Set()
 ): Draft {
+    drafting.screen = !!spec.fluid
     const looks: Draft['looks'] = new Map()
     const tints: Draft['tints'] = new Map()
     const sidesBanded = new Map<string, Set<string>>()
@@ -1537,6 +1645,7 @@ function draftOf(
         if (layer.layout && !stacks(layer)) {
             delete layer.layout
         }
+        showCoveredBands(layer, looks)
         // In a stack the order is the layout; else children are reordered as they're stacked, e.g. a form field's
         // addons over its input.
         if (!layer.layout) {
@@ -1545,7 +1654,7 @@ function draftOf(
         if (!layer.layout) {
             mergeMeetingLines(layer, looks)
         }
-        const layerBindings = layerBindingsOf(current, layer)
+        const layerBindings = layerBindingsOf(current, layer, spec.sized)
         if (layerBindings) {
             layer.bindings = layerBindings
         }
@@ -1573,7 +1682,8 @@ function draftOf(
                 band: true,
                 children: []
             })
-            const colour = current.colourVariables?.border
+            // Its own side's, e.g. a grouped button's divider, which can follow another variable than its other sides.
+            const colour = current.colourVariables?.[BAND_BORDERS[band.side]] ?? current.colourVariables?.border
             looks.set(bandName, {
                 kind: 'layer',
                 look: { fills: [band.paint], shadows: [] },
@@ -1745,23 +1855,28 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
     const symbolInputs = Object.keys(spec.symbol)
     // Drafted twice: a part gets a band on every side it has one in any combination, so its symbol has one structure,
     // and a style in every combination where it draws in any.
-    const draftAll = (inlineParts: ReadonlySet<string>) => {
+    // The parts drawn in place are each variant's own, e.g. a phone's compact steps, which a laptop's stepper doesn't
+    // share; the symbols of a variant share their structure, e.g. a form field's with an icon at either end.
+    const variantInputs = [...new Set((spec.variants ?? []).flatMap((variant) => variant.split('&').map((pair) => pair.split('=')[0])))]
+    const symbolOf = (capture: Captured) => keyOf(variantInputs.map((input) => capture.inputs[input]))
+    const draftAll = (inline: ReadonlyMap<string, ReadonlySet<string>>) => {
+        const inlineParts = (capture: Captured) => inline.get(symbolOf(capture)) ?? new Set<string>()
         const bandSides = new Map<string, Set<string>>()
         const drawingParts = new Set<string>()
         for (const capture of captured) {
-            const first = draftOf(spec, capture.node, new Map(), new Set(), inlineParts)
+            const first = draftOf(spec, capture.node, new Map(), new Set(), inlineParts(capture))
             for (const [part, sides] of first.bandSides) {
                 sides.forEach((side) => bandSides.set(part, (bandSides.get(part) ?? new Set()).add(side)))
             }
             first.looks.forEach(({ kind, part }) => kind === 'layer' && drawingParts.add(part))
         }
-        return captured.map((capture) => ({ capture, draft: draftOf(spec, capture.node, bandSides, drawingParts, inlineParts) }))
+        return captured.map((capture) => ({ capture, draft: draftOf(spec, capture.node, bandSides, drawingParts, inlineParts(capture)) }))
     }
     // Components of the kit inside this one are instances of their symbols, with the look they had, where the symbol
     // lays out as the component did; else they're drawn in place, e.g. an input a form field pads for its icons.
     const resolveAll = (drafts: ReturnType<typeof draftAll>) => {
-        const found = new Map<string, string>()
-        for (const { draft } of drafts) {
+        const found = new Map<string, Map<string, string>>()
+        for (const { capture, draft } of drafts) {
             for (const layer of refsOf(draft.layer)) {
                 const resolver = layer.ref && known.get(layer.ref.component)
                 const resolved = layer.ref && resolver?.(layer.ref.inputs, layer.ref.text, layer.ref.icon, layer.ref.texts)
@@ -1771,7 +1886,8 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
                 }
                 const inPlace = draftOf(COMPONENTS[layer.ref.component], source.node).layer
                 if (layoutDifferences(resolved.layer, inPlace, resolved.layer.name, true).length) {
-                    found.set(source.part, layer.ref.component)
+                    const symbol = symbolOf(capture)
+                    found.set(symbol, (found.get(symbol) ?? new Map<string, string>()).set(source.part, layer.ref.component))
                 }
                 layer.ref.symbol = resolved.symbol
                 if (resolved.layer.layout) {
@@ -1782,14 +1898,19 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
         }
         return found
     }
-    let entries = draftAll(new Set())
+    let entries = draftAll(new Map())
     const misfits = resolveAll(entries)
     if (misfits.size) {
-        entries = draftAll(new Set(misfits.keys()))
+        entries = draftAll(new Map([...misfits].map(([symbol, misfit]) => [symbol, new Set(misfit.keys())])))
         resolveAll(entries)
     }
+    // A part of the kit's with no symbol for its inputs would be drawn as no symbol at all: the kit's captures lack it.
+    const unresolved = entries.flatMap(({ draft }) => refsOf(draft.layer)).filter((layer) => layer.ref && known.has(layer.ref.component) && !layer.ref.symbol)
+    if (unresolved.length) {
+        throw new Error(`${component}: no ${unresolved[0].ref?.component} symbol for ${[...new Set(unresolved.map((layer) => `${layer.name} ${JSON.stringify(layer.ref?.inputs)}`))].join('; ')}; capture one`)
+    }
     // Components drawn in place keep their own styles where they look the same, e.g. a form field's input.
-    const owners = [...new Set([...misfits.values(), ...(spec.sharesStyles ? [spec.sharesStyles] : [])])].map((key) => COMPONENTS[key].name)
+    const owners = [...new Set([...[...misfits.values()].flatMap((misfit) => [...misfit.values()]), ...(spec.sharesStyles ? [spec.sharesStyles] : [])])].map((key) => COMPONENTS[key].name)
     const reuse = (kind: 'layer' | 'text', look: LayerStyle | TextStyle): string | undefined => {
         const store: Record<string, LayerStyle | TextStyle> = kind === 'layer' ? kit.layerStyles : kit.textStyles
         const wanted = keyOf(look)
@@ -1831,7 +1952,7 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
     const styleNames = new Map<string, (combination: Record<string, unknown>, look: LayerStyle | TextStyle) => string>()
     for (const [part, { kind, looks: allLooks }] of parts) {
         // Typography text styles have names of their own, so a part's own styles are named by what changes them alone.
-        const own = allLooks.filter(({ look }) => !(look as TextStyle).typography)
+        const own = allLooks.filter(({ look }) => !(look as TextStyle).typography && !(look as TextStyle).shared)
         const looks = own.length ? own : allLooks
         // A text's own styles are named by what changes its font and by its colour, as typography's are, so texts
         // that look alike share a style; a layer's by what changes its look, or the variables it follows, as a theme
@@ -1884,7 +2005,7 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
             return {}
         }
         const text = entry.look as TextStyle
-        const name = entry.kind === 'text' && text.typography ? text.typography : reuse(entry.kind, entry.look) ?? styleNames.get(entry.part)?.(combination, entry.look) ?? spec.name
+        const name = entry.kind === 'text' && (text.typography ?? text.shared) ? (text.typography ?? text.shared ?? '') : reuse(entry.kind, entry.look) ?? styleNames.get(entry.part)?.(combination, entry.look) ?? spec.name
         if (entry.kind === 'text' && !text.typography) {
             register('text', name, entry.look, combination, entry.bindings)
         } else if (entry.kind === 'text') {
@@ -2101,10 +2222,11 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
         layer.children.forEach(markRecolour)
     }
     symbols.forEach((symbol) => markRecolour(symbol.layer))
-    // Parts whose look a design chooses, e.g. a stepper's connectors, which follow its steps: their style is a parameter.
+    // Parts whose look a design chooses, e.g. a stepper's connectors, which follow its steps, or a table cell's text in
+    // another typography: their style is a parameter.
     const restyle = spec.restyle ?? []
     const markRestyle = (layer: Layer) => {
-        if (layer.layerStyle && restyle.some((name) => layer.name === name || new RegExp(`^${name} \\d+$`).test(layer.name))) {
+        if ((layer.layerStyle || layer.textStyle) && restyle.some((name) => layer.name === name || new RegExp(`^${name} \\d+$`).test(layer.name))) {
             layer.styled = true
         }
         layer.children.forEach(markRestyle)

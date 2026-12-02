@@ -932,9 +932,9 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer) {
         if (depth === 1 && override.property.startsWith('color:fill') && layer?.recolour) {
             editable = true
         }
-        // Inside a component of the kit: what its own symbol lets its users set, two levels deep at most, e.g. a phone
-        // bar's tabs' titles and icons.
-        if (depth === 2) {
+        // Inside a component of the kit: what its own symbol lets its users set, three levels deep at most, e.g. a phone
+        // layout's tab bar's tabs' titles and icons.
+        if (depth === 2 || depth === 3) {
             editable =
                 holdsKitSymbol &&
                 (['stringValue', 'layerStyle', 'textStyle', 'fillColor', 'textColor', 'image'].includes(override.property) ||

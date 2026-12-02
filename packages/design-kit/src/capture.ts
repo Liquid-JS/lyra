@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 import { chromium, type Page } from 'playwright'
 
 import { variableName } from '../../docs/src/design-kit-names.ts'
-import { COMPONENTS, type ComponentSpec } from './components.ts'
+import { COMPONENTS, type ComponentSpec, isSized } from './components.ts'
 import type { Binding } from './kit.ts'
 import { themeFormulas } from './theme-formulas.ts'
 
@@ -167,8 +167,9 @@ export interface CapturedNode {
     /**
      * The component colour variables the box's colours come from, e.g. `header-background-color`, where the theme's
      * colour variable they follow, e.g. `background-basic-color-1`, isn't the whole story: a theme can set them apart.
+     * Each side's border has its own too, e.g. a grouped button's start border, which divides it from the one before.
      */
-    colourVariables?: Partial<Record<'fill' | 'border' | 'text', string>>
+    colourVariables?: Partial<Record<'fill' | 'border' | 'text' | `border${'Top' | 'Right' | 'Bottom' | 'Left'}`, string>>
     children: CapturedNode[]
 }
 
@@ -438,6 +439,25 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
             copy.setAttribute('width', String(box.width))
             copy.setAttribute('height', String(box.height))
             node.picture = new XMLSerializer().serializeToString(copy)
+            return node
+        }
+        // A canvas that carries its drawing as SVG, e.g. a chart's, is drawn as that SVG's shapes and texts.
+        const recorded = element instanceof HTMLCanvasElement ? element.getAttribute('data-kit-svg') : null
+        if (recorded) {
+            const parsed = new DOMParser().parseFromString(recorded, 'image/svg+xml').documentElement
+            // A text's font by its first family, e.g. `Inter` of `Inter, sans-serif`, which a design tool finds.
+            for (const text of Array.from(parsed.querySelectorAll('text'))) {
+                const family = (text.getAttribute('font-family') ?? '').split(',')[0]?.replace(/["']/g, '').trim()
+                if (family) {
+                    text.setAttribute('font-family', family)
+                }
+                if (text.getAttribute('text-decoration') === 'undefined') {
+                    text.removeAttribute('text-decoration')
+                }
+            }
+            parsed.setAttribute('width', String(box.width))
+            parsed.setAttribute('height', String(box.height))
+            node.picture = new XMLSerializer().serializeToString(parsed)
             return node
         }
         if (element instanceof HTMLCanvasElement || element instanceof HTMLVideoElement) {
@@ -850,7 +870,7 @@ function nudgesOf(name: string, value: string): Nudge[] {
 }
 
 /** A box's measures, as design tools set them; a text's font is its element's. */
-function measuresOf(node: CapturedNode, parent: CapturedNode | undefined): Partial<Record<BoundMeasure, string>> {
+function measuresOf(node: CapturedNode, parent: CapturedNode | undefined, sized: ReadonlyArray<string>): Partial<Record<BoundMeasure, string>> {
     const style = node.style
     const text = node.tag === '#text' && parent ? { ...parent.style, ...style } : style
     const inset = (side: 'Top' | 'Right' | 'Bottom' | 'Left') =>
@@ -877,17 +897,18 @@ function measuresOf(node: CapturedNode, parent: CapturedNode | undefined): Parti
         textTransform: text.textTransform ?? 'none',
         fontFamily: text.fontFamily,
         boxShadow: style.boxShadow ?? 'none',
-        // A size the styles set rather than the layout, e.g. a selected menu item's indicator or an alert's accent.
-        ...(node.tag[0] === ':' || style.position === 'absolute' ? { width: String(node.width), height: String(node.height) } : {})
+        // A size the styles set rather than the layout, e.g. a selected menu item's indicator, an alert's accent or a
+        // progress bar's track.
+        ...(node.tag[0] === ':' || style.position === 'absolute' || isSized(node, sized) ? { width: String(node.width), height: String(node.height) } : {})
     }
 }
 
 const px = (value: string | undefined) => parseFloat(value ?? '') || 0
 
 /** Records in the real tree how its measures moved in the nudged one: by how much, or to which variable's value. */
-function bind(real: CapturedNode, nudged: CapturedNode, nudge: Nudge, parent?: CapturedNode, nudgedParent?: CapturedNode) {
-    const before = measuresOf(real, parent)
-    const after = measuresOf(nudged, nudgedParent)
+function bind(real: CapturedNode, nudged: CapturedNode, nudge: Nudge, sized: ReadonlyArray<string>, parent?: CapturedNode, nudgedParent?: CapturedNode) {
+    const before = measuresOf(real, parent, sized)
+    const after = measuresOf(nudged, nudgedParent, sized)
     for (const measure of BOUND_MEASURES) {
         if (before[measure] === after[measure]) {
             continue
@@ -908,7 +929,7 @@ function bind(real: CapturedNode, nudged: CapturedNode, nudge: Nudge, parent?: C
     }
     // Nudges don't change what's on the page; where they do, e.g. an overlay that closed, the rest isn't compared.
     if (real.children.length === nudged.children.length) {
-        real.children.forEach((child, index) => bind(child, nudged.children[index], nudge, real, nudged))
+        real.children.forEach((child, index) => bind(child, nudged.children[index], nudge, sized, real, nudged))
     }
 }
 
@@ -934,7 +955,7 @@ async function bindAll(page: Page, captured: Captured[], used: Array<{ name: str
             captured.forEach((entry, index) => {
                 const other = nudged[index]?.node
                 if (other) {
-                    bind(entry.node, other, nudge)
+                    bind(entry.node, other, nudge, COMPONENTS[entry.component]?.sized ?? [])
                 }
             })
         }
@@ -972,13 +993,16 @@ async function bindColours(page: Page, captured: Captured[], used: Array<{ name:
     const visit = (real: CapturedNode, other: CapturedNode) => {
         const fill = variableOf(other.style.backgroundColor)
         // A border's colour where it's drawn; one that isn't, e.g. with no style, has the text's colour.
-        const border = (['Top', 'Right', 'Bottom', 'Left'] as const)
+        const sides = (['Top', 'Right', 'Bottom', 'Left'] as const)
             .filter((side) => (other.style[`border${side}Style`] ?? 'none') !== 'none' && px(other.style[`border${side}Width`]) > 0)
-            .map((side) => variableOf(other.style[`border${side}Color`]))
-            .find(Boolean)
+            .flatMap((side) => {
+                const variable = variableOf(other.style[`border${side}Color`])
+                return variable ? [[`border${side}`, variable] as const] : []
+            })
+        const border = sides[0]?.[1]
         const text = variableOf(other.style.color)
         if (fill || border || text) {
-            real.colourVariables = { ...(fill ? { fill } : {}), ...(border ? { border } : {}), ...(text ? { text } : {}) }
+            real.colourVariables = { ...(fill ? { fill } : {}), ...(border ? { border, ...Object.fromEntries(sides) } : {}), ...(text ? { text } : {}) }
         }
         if (real.children.length === other.children.length) {
             real.children.forEach((child, index) => visit(child, other.children[index]))
