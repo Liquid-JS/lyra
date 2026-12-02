@@ -1,6 +1,8 @@
 @use "sass:list";
 @use "sass:map";
+@use "sass:math";
 @use "sass:meta";
+@use "sass:string";
 @use "../../theming-variables";
 @use "register";
 @use "scale";
@@ -60,6 +62,27 @@
     @return $shared;
 }
 
+/// A length a theme gives as a bare 0, e.g. `card-border-width: 0`, as `0px`: CSS takes a bare 0 for a border's width,
+/// but not in calc(), where Lyra subtracts widths from radii and sizes, e.g. a card's inner corners, which a bare 0
+/// makes invalid, so they'd lose their corners.
+@function -css-value($var, $value) {
+    @if meta.type-of($value) == "number" and $value == 0 and math.is-unitless($value) and
+        not string.index("#{$var}", "opacity") and
+        (-ends-with($var, "width") or -ends-with($var, "radius") or -ends-with($var, "padding") or
+        -ends-with($var, "margin") or -ends-with($var, "gap") or -ends-with($var, "height") or
+        -ends-with($var, "offset") or -ends-with($var, "size") or -ends-with($var, "spacing")) {
+        // A unit by multiplying, which writes 0px.
+        @return 0 * 1px;
+    }
+    @return $value;
+}
+
+@function -ends-with($name, $suffix) {
+    $name: "#{$name}";
+    $at: string.length($name) - string.length($suffix) + 1;
+    @return $at > 0 and string.slice($name, $at) == $suffix;
+}
+
 /// A theme's variables on its class, but the ones written for all themes at once (`$shared`).
 @mixin nb-install-css-properties($theme-name, $theme, $shared: ()) {
     .nb-theme-#{$theme-name} {
@@ -73,7 +96,7 @@
             } @else if meta.type-of($value) == "string" and map.get($theme, $value) {
                 --#{$var}: var(--#{$value});
             } @else {
-                --#{$var}: #{$value};
+                --#{$var}: #{-css-value($var, $value)};
             }
         }
     }

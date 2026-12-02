@@ -1,0 +1,12 @@
+// A theme whose borders are a bare 0, as a theme may give them, over the default theme's chat.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "chat.component.theme" as chat;
+
+$nb-themes: nb-register-theme((card-border-width: 0, card-border-radius: 1.5rem), borderless, default);
+$nb-enabled-themes: (borderless);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include chat.nb-chat-theme;
+}
