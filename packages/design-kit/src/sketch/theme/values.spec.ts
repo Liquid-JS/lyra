@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { colourIn, cssOf, derive, display, firstFamily, numberOf, partsOf, pixels, shadowsOf, sketchColour, valuesOf, weightOf, weightOfFace } from './values.ts'
+import { colourIn, cssOf, cssValue, derive, display, firstFamily, numberOf, partsOf, pixels, shadowsOf, sketchColour, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
 
 describe('the theme values', () => {
     it('works out variables as the browser does, with fallbacks', () => {
@@ -78,5 +78,22 @@ describe('the theme values', () => {
         expect(weightOfFace('InstrumentSans-Regular')).toBe(400)
         expect(weightOfFace('Inter-ExtraLight')).toBe(200)
         expect(weightOfFace('Helvetica')).toBe(400)
+    })
+
+    it('writes a length given as a bare 0 as 0px, which calc() takes, and leaves other zeros', () => {
+        expect(cssValue('card-border-width', '0')).toBe('0px')
+        expect(cssValue('chat-padding', '0')).toBe('0px')
+        expect(cssValue('card-border-width', '0.0625rem')).toBe('0.0625rem')
+        expect(cssValue('backdrop-opacity', '0')).toBe('0')
+        expect(cssValue('button-hero-shadow', '0')).toBe('0')
+    })
+
+    it('names the variables a theme gives that there aren\'t, with the one it likely meant', () => {
+        const known = { 'text-heading-1-font-size': '2.25rem', 'border-radius': '0.25rem', 'color-primary-500': '#3469d1' }
+        expect(unknownVariables({ 'heading-1-font-size': '3rem', 'border-raduis': '1px', 'color-primary-500': '#000', 'shape': 'x' }, known)).toEqual([
+            { name: 'heading-1-font-size', suggestion: 'text-heading-1-font-size' },
+            { name: 'border-raduis', suggestion: 'border-radius' },
+            { name: 'shape', suggestion: undefined }
+        ])
     })
 })

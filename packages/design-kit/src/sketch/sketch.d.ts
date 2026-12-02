@@ -25,12 +25,17 @@ declare module 'sketch' {
         name: string
         color: Colour
         getLibrary(): Library | null
+        /** Takes its library's colour; the layers that use it keep theirs until they're given it again. */
+        syncWithLibrary(): boolean
     }
 
     export interface Library {
         readonly id: string
         readonly name: string
         getImportableSymbolReferencesForDocument(document: Document): Array<{ readonly name: string, import(): SymbolMaster }>
+        getImportableLayerStyleReferencesForDocument(document: Document): Array<{ readonly name: string, import(): SharedStyle }>
+        getImportableTextStyleReferencesForDocument(document: Document): Array<{ readonly name: string, import(): SharedStyle }>
+        getImportableSwatchReferencesForDocument(document: Document): Array<{ readonly name: string, import(): Swatch }>
     }
 
     export interface GradientStop {
@@ -263,7 +268,8 @@ declare module 'sketch' {
     }
     export const Text: new (init: Parented & { text: string }) => Text
     export const Group: { Frame: new (init: Parented) => Group }
-    export const Image: new (init: { image: { base64: string } }) => Layer
+    /** An image layer, from a file's path or its data; its `image` is what an image override takes. */
+    export const Image: new (init: { image: string | { base64: string } }) => Layer & { image: unknown }
     export const SharedStyle: { fromStyle(init: { name: string, style: Style, document: Document }): SharedStyle }
 
     export const Style: {

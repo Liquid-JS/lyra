@@ -57,6 +57,8 @@ export interface FileLayer {
     sharedStyleID?: string
     /** A text's content. */
     attributedString?: { string: string }
+    /** A path's points, e.g. a line's two. */
+    points?: unknown[]
     /** Layer settings, by the plugin or script that wrote them. */
     userInfo?: Record<string, Record<string, unknown> | undefined>
 }

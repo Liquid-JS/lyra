@@ -1,7 +1,7 @@
 import sketch = require('sketch')
 
 import type { InspectOptions, InspectedLayer } from '../kit.ts'
-import { childrenOf, fileFormatOf, openDocument, unmirrored } from './document.ts'
+import { childrenOf, fileFormatOf, isLocal, openDocument, overridePathOf, unmirrored } from './document.ts'
 
 /**
  * A design's screens as JSON, for whoever builds them, e.g. an agent: each layer's place in its screen, its frame's
@@ -59,30 +59,6 @@ export function inspectDesign(components: string[], options: InspectOptions): st
             return override.swatchValue.name
         }
         return typeof override.value === 'object' ? undefined : override.value
-    }
-
-    /** The names of the layers on an override's way, e.g. `Input/Body`. */
-    const pathOf = (instance: sketch.SymbolInstance, override: sketch.Override) => {
-        const names: string[] = []
-        let master = instance.master
-        const ids = override.path.split('/')
-        for (let depth = 0; depth < ids.length && master; depth++) {
-            const find = (container: sketch.Layer): sketch.Layer | undefined => {
-                for (const child of childrenOf(container)) {
-                    const hit = child.id === ids[depth] ? child : find(child)
-                    if (hit) {
-                        return hit
-                    }
-                }
-                return undefined
-            }
-            const found = find(master)
-            names.push(found?.name ?? ids[depth])
-            const path = ids.slice(0, depth + 1).join('/')
-            const swap = instance.overrides.find((candidate) => candidate.property === 'symbolID' && candidate.path === path && !candidate.isDefault)
-            master = swap ? doc.getSymbolMasterWithID(String(swap.value)) : (found as sketch.SymbolInstance | undefined)?.master
-        }
-        return names.join('/')
     }
 
     /** Whether a layer is a drawing and nothing else: a shape or a picture, or a group of them, e.g. a logo. */
@@ -161,7 +137,7 @@ export function inspectDesign(components: string[], options: InspectOptions): st
                 }
                 const value = valueOf(override)
                 if (value !== undefined) {
-                    overrides[`${pathOf(instance, override)} ${override.property}`] = value
+                    overrides[`${overridePathOf(doc, instance, override)} ${override.property}`] = value
                 }
             }
             if (Object.keys(overrides).length) {
@@ -190,6 +166,29 @@ export function inspectDesign(components: string[], options: InspectOptions): st
             inspected.file = file
             return inspected
         }
+        // A drawing, e.g. a pattern of a hundred lines, is one layer unless its shapes are asked for.
+        const shapes = (candidate: sketch.Layer): number | undefined => {
+            if (candidate.type === 'ShapePath' || candidate.type === 'Shape') {
+                return 1
+            }
+            if (candidate.type !== 'Group') {
+                return undefined
+            }
+            let count = 0
+            for (const child of childrenOf(candidate)) {
+                const inner = shapes(child)
+                if (inner === undefined) {
+                    return undefined
+                }
+                count += inner
+            }
+            return count
+        }
+        const drawn = !options.shapes && depth > 0 && layer.type === 'Group' ? shapes(layer) : undefined
+        if (drawn !== undefined && drawn > 1) {
+            inspected.shapes = drawn
+            return inspected
+        }
         if (options.depth !== undefined && depth >= options.depth) {
             const count = childrenOf(layer).length
             if (count) {
@@ -198,7 +197,7 @@ export function inspectDesign(components: string[], options: InspectOptions): st
             return inspected
         }
         const children = childrenOf(layer)
-            .map((child) => visit(child, layer.type === 'Artboard' ? { x: 0, y: 0 } : frame, depth + 1))
+            .map((child) => visit(child, layer.type === 'Artboard' || layer.type === 'SymbolMaster' ? { x: 0, y: 0 } : frame, depth + 1))
             .filter((child): child is InspectedLayer => !!child)
         if (children.length) {
             inspected.layers = children
@@ -206,14 +205,14 @@ export function inspectDesign(components: string[], options: InspectOptions): st
         return inspected
     }
 
-    // A layer in a screen, in the screen's coordinates.
+    // A layer in a screen, in the screen's coordinates, or in a symbol, in the symbol's.
     if (options.layer) {
         const layer = doc.getLayerWithID(options.layer)
         if (!layer) {
             throw new Error(`No layer ${options.layer} in the document`)
         }
         let origin = { x: 0, y: 0 }
-        for (let at = layer.parent as sketch.Layer | sketch.Page; at.type !== 'Page' && at.type !== 'Artboard'; at = at.parent as sketch.Layer) {
+        for (let at = layer.parent as sketch.Layer | sketch.Page; at.type !== 'Page' && at.type !== 'Artboard' && at.type !== 'SymbolMaster'; at = at.parent as sketch.Layer) {
             origin = { x: origin.x + at.frame.x, y: origin.y + at.frame.y }
         }
         const inspected = visit(layer, origin, 1)
@@ -223,6 +222,13 @@ export function inspectDesign(components: string[], options: InspectOptions): st
     const boards = doc.pages
         .filter((page) => page.name !== 'Symbols' && page.name !== 'Theme' && page.name !== 'Check' && page.name !== 'Right to left')
         .flatMap((page) => page.layers.filter((layer) => layer.type === 'Artboard' && (!wanted || wanted.includes(layer.name) || wanted.includes(layer.id))).map((board) => ({ page: page.name, board })))
+    // The design's own symbols it names, e.g. its logo, as screens are read.
+    const symbols = wanted
+        ? doc.getSymbols()
+            .filter((master) => isLocal(master) && (wanted.includes(master.name) || wanted.includes(master.id)))
+            .map((board) => ({ page: (board.parent as sketch.Page | undefined)?.name ?? 'Symbols', board: board as sketch.Layer }))
+        : []
+    boards.push(...symbols)
     const read = boards.map(({ page, board }) => ({ page, ...visit(board, { x: 0, y: 0 }) }))
     return options.outline ? read.map((board) => outlineOf(board as InspectedLayer)).join('\n') : JSON.stringify(read)
 }
@@ -245,6 +251,7 @@ function outlineOf(layer: InspectedLayer, depth = 0): string {
         layer.stack?.css,
         layer.overrides ? Object.entries(layer.overrides).map(([key, value]) => `${key}=${String(value)}`).join('; ') : undefined,
         layer.more ? `${layer.more} more` : undefined,
+        layer.shapes ? `a drawing of ${layer.shapes} shapes` : undefined,
         layer.file
     ]
     const line = `${'  '.repeat(depth)}${parts.filter(Boolean).join(' · ')}`

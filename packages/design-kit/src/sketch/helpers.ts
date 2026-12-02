@@ -1,7 +1,7 @@
 import sketch = require('sketch')
 
-import type { CalendarMonthOptions, ResizeOptions } from '../kit.ts'
-import { childrenOf, openDocument } from './document.ts'
+import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, ResizeOptions } from '../kit.ts'
+import { childrenOf, openDocument, overridePathOf } from './document.ts'
 
 /**
  * Resizes a board or a frame without scaling what's in it, as Sketch does when a script sets its frame: its layers
@@ -37,7 +37,7 @@ const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 /**
  * Sets a calendar instance to a month: its title, its weekdays from `firstDay`, and each cell's day, the days of the
  * months before and after as `Other Month`, with the days given as `selected`, `today` and `disabled` in those looks,
- * as the kit's cell symbols draw them. The kit's calendars show five weeks: a month that needs six is said in
+ * and those `marked` with a dot, as the kit's cell symbols draw them. The kit's calendars show five weeks: a month that needs six is said in
  * `warnings`.
  */
 export function setCalendarMonth(options: CalendarMonthOptions): string {
@@ -60,7 +60,9 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
     if (!current) {
         throw new Error(`${instance.master.name} has no cells to set`)
     }
-    const prefix = current.name.slice(0, current.name.lastIndexOf('/') + 1)
+    // A cell's name without its look, e.g. `Calendar Cell/Single/Medium/` of `…/Today/Marked`.
+    const unmarked = current.name.replace(/\/Marked$/, '')
+    const prefix = unmarked.slice(0, unmarked.lastIndexOf('/') + 1)
     const library = current.getLibrary()
     const symbols = new Map<string, sketch.SymbolMaster | undefined>()
     const symbolOf = (state: string) => {
@@ -86,7 +88,8 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
         const inMonth = date.getMonth() === month - 1
         const day = date.getDate()
         const state = !inMonth ? 'Other Month' : options.selected?.includes(day) ? 'Selected' : options.today === day ? 'Today' : options.disabled?.includes(day) ? 'Disabled' : 'Default'
-        return { day, state }
+        const marked = inMonth && state !== 'Disabled' && !!options.marked?.includes(day)
+        return { day, state: marked ? `${state}/Marked` : state }
     })
     // The cells' looks first: swapping a cell's symbol changes the paths of the overrides inside it.
     cells.forEach((cell, index) => {
@@ -112,4 +115,200 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
             override.value = DAYS[(index + firstDay) % 7] ?? ''
         })
     return JSON.stringify({ calendar: instance.name, month: `${MONTHS[month - 1]} ${year}`, cells: days.length, warnings })
+}
+
+/** The layers whose looks make a tab the active one: its link's styles and its title's and icon's colours. */
+const TAB_LOOK_LAYERS = ['Link', 'Link Before', 'Title Text', 'Icon', 'Icon Glyph']
+const LOOK_PROPERTIES = ['layerStyle', 'textStyle', 'textColor', 'fillColor']
+
+/**
+ * Makes one of an instance's tabs the active one, e.g. in a header or a phone's tab bar: the active tab's look, its
+ * link's `…/Active` styles and its title's and icon's colours, swaps with the tab named, by its title or its number
+ * from the start. Each keeps its own title, icon and badge; tabs in another row, e.g. a drawer's, stay as they are.
+ */
+export function setActiveTab(options: ActiveTabOptions): string {
+    const doc = openDocument(options.document)
+    const instance = doc.getLayerWithID(options.layer) as sketch.SymbolInstance | undefined
+    if (instance?.type !== 'SymbolInstance') {
+        throw new Error(`${options.layer} isn't an instance`)
+    }
+    // Each tab's overrides, by the nested instance they're in, and its row, the instance that one is in.
+    const byTab = new Map<string, sketch.Override[]>()
+    for (const override of instance.overrides) {
+        const at = override.path.lastIndexOf('/')
+        if (at > 0) {
+            const tab = override.path.slice(0, at)
+            byTab.set(tab, [...(byTab.get(tab) ?? []), override])
+        }
+    }
+    const styleOf = (override: sketch.Override | undefined) => (override ? (doc.getSharedLayerStyleWithID(String(override.value))?.name ?? '') : '')
+    const tabs = [...byTab].flatMap(([path, overrides]) => {
+        const link = overrides.find((override) => override.property === 'layerStyle' && override.affectedLayer.name === 'Link')
+        if (!link) {
+            return []
+        }
+        const title = overrides.find((override) => override.property === 'stringValue' && override.affectedLayer.name === 'Title Text')
+        return [{ path, row: path.slice(0, Math.max(0, path.lastIndexOf('/'))), overrides, title: String(title?.value ?? ''), active: styleOf(link).endsWith('/Active') }]
+    })
+    const target = typeof options.tab === 'number' ? tabs[options.tab - 1] : tabs.find((tab) => tab.title === options.tab)
+    if (!target) {
+        throw new Error(`No tab ${String(options.tab)} in ${instance.name}: its tabs are ${tabs.map((tab) => tab.title).join(', ')}`)
+    }
+    const current = tabs.find((tab) => tab.active && tab.row === target.row)
+    if (!current || current === target) {
+        return JSON.stringify({ active: target.title, changed: 0 })
+    }
+    const set = (override: sketch.Override, value: unknown, swatch: sketch.Swatch | undefined) => {
+        if (swatch) {
+            override.swatchValue = swatch
+        } else {
+            override.value = value as string
+        }
+    }
+    let changed = 0
+    for (const from of current.overrides.filter((override) => LOOK_PROPERTIES.includes(override.property) && TAB_LOOK_LAYERS.includes(override.affectedLayer.name))) {
+        const to = target.overrides.find((override) => override.property === from.property && override.affectedLayer.name === from.affectedLayer.name)
+        if (to) {
+            const [value, swatch] = [from.value, from.swatchValue]
+            set(from, to.value, to.swatchValue)
+            set(to, value, swatch)
+            changed++
+        }
+    }
+    return JSON.stringify({ from: current.title, active: target.title, changed })
+}
+
+/**
+ * Sets an instance's overrides by the names of the layers they change, as `inspect.js` names them, e.g. `Tabs/Tab
+ * 2/Title Text stringValue`, rather than by the IDs Sketch keeps them by. A style, a symbol or a colour variable is
+ * given by its name; the kit's are imported from its library if the design hasn't one yet, and an image by its file's
+ * path. Swaps go first, as they change the overrides inside them. With `list`, it returns the instance's overrides by
+ * those names, with their values.
+ */
+export function setOverrides(options: OverridesOptions): string {
+    const doc = openDocument(options.document)
+    const instance = doc.getLayerWithID(options.layer) as sketch.SymbolInstance | undefined
+    if (instance?.type !== 'SymbolInstance') {
+        throw new Error(`${options.layer} isn't an instance`)
+    }
+    const library = instance.master?.getLibrary()
+    const byName = <T extends { name: string }>(local: T[], references: (() => Array<{ name: string, import(): T }>) | undefined, name: string) =>
+        local.find((item) => item.name === name) ?? references?.().find((reference) => reference.name === name)?.import()
+    const valueOf = (property: string, value: string): { value?: unknown, swatch?: sketch.Swatch } => {
+        switch (property) {
+            case 'layerStyle':
+                return { value: byName(doc.sharedLayerStyles, library ? () => library.getImportableLayerStyleReferencesForDocument(doc) : undefined, value)?.id ?? value }
+            case 'textStyle':
+                return { value: byName(doc.sharedTextStyles, library ? () => library.getImportableTextStyleReferencesForDocument(doc) : undefined, value)?.id ?? value }
+            case 'symbolID':
+                return { value: byName(doc.getSymbols(), library ? () => library.getImportableSymbolReferencesForDocument(doc) : undefined, value)?.symbolId ?? value }
+            case 'fillColor':
+            case 'textColor': {
+                const swatch = byName(doc.swatches, library ? () => library.getImportableSwatchReferencesForDocument(doc) : undefined, value)
+                return swatch ? { swatch } : { value }
+            }
+            case 'image':
+                // A file's path; Sketch takes an image's data, which a layer made from the file has.
+                return { value: new sketch.Image({ image: value }).image }
+            default:
+                return { value }
+        }
+    }
+    const nameOf = (override: sketch.Override) => `${overridePathOf(doc, instance, override)} ${override.property}`
+    if (options.list) {
+        return JSON.stringify({ overrides: Object.fromEntries(instance.overrides.filter((override) => override.editable).map((override) => [nameOf(override), describeValue(doc, override)])) })
+    }
+    const entries = Object.entries(options.overrides ?? {}).sort(([a], [b]) => Number(b.endsWith(' symbolID')) - Number(a.endsWith(' symbolID')))
+    const set: string[] = []
+    const missing: string[] = []
+    for (const [key, value] of entries) {
+        const at = key.lastIndexOf(' ')
+        const [path, property] = [key.slice(0, at), key.slice(at + 1)]
+        // The paths change as symbols are swapped, so each is found again.
+        const override = instance.overrides.find((candidate) => candidate.property === property && candidate.editable && overridePathOf(doc, instance, candidate) === path)
+        if (!override) {
+            missing.push(key)
+            continue
+        }
+        const resolved = valueOf(property, value)
+        if (resolved.swatch) {
+            override.swatchValue = resolved.swatch
+        } else {
+            override.value = resolved.value as string
+        }
+        set.push(key)
+    }
+    if (missing.length) {
+        const available = instance.overrides.filter((override) => override.editable).map(nameOf)
+        return JSON.stringify({ set, missing, available: available.slice(0, 80) })
+    }
+    return JSON.stringify({ set })
+}
+
+/** An override's value as it's set: a style's, a symbol's or a colour variable's name, a text, or `image`. */
+function describeValue(doc: sketch.Document, override: sketch.Override): string {
+    const value = override.value as unknown
+    switch (override.property) {
+        case 'layerStyle':
+            return doc.getSharedLayerStyleWithID(String(value))?.name ?? String(value)
+        case 'textStyle':
+            return doc.getSharedTextStyleWithID(String(value))?.name ?? String(value)
+        case 'symbolID':
+            return doc.getSymbolMasterWithID(String(value))?.name ?? String(value)
+        case 'fillColor':
+        case 'textColor':
+            return override.swatchValue?.name ?? String(value)
+        case 'image':
+            return 'image'
+        default:
+            return String(value)
+    }
+}
+
+/**
+ * Makes a logo's symbol from its layers, e.g. a mark and a wordmark, as `Adaptive Layout/Brand` is made: a stack sized
+ * to fit, holding one frame, also a stack sized to fit, with each layer in a frame of its own size, so the stacks
+ * don't squeeze a drawing. Swapped into a layout's `Brand`, it takes its own size there. Returns its `symbolId`.
+ */
+export function makeLogo(options: LogoOptions): string {
+    const doc = openDocument(options.document)
+    const layers = options.layers.map((id) => {
+        const layer = doc.getLayerWithID(id)
+        if (!layer) {
+            throw new Error(`No layer ${id} in the document`)
+        }
+        return layer
+    })
+    const width = layers.reduce((total, layer) => total + layer.frame.width, 0) + (options.gap ?? 8) * (layers.length - 1)
+    const height = Math.max(...layers.map((layer) => layer.frame.height))
+    const page = sketch.Page.getSymbolsPage(doc) ?? new sketch.Page({ name: 'Symbols', parent: doc })
+    const bottom = Math.max(0, ...page.layers.map((layer) => layer.frame.y + layer.frame.height))
+    const master = new sketch.SymbolMaster({ name: options.name, parent: page, frame: { x: 0, y: bottom + 48, width, height } })
+    // A new frame has a fill of its own, which a logo's frames don't.
+    const row = new sketch.Group.Frame({ name: 'Logo', parent: master, frame: { x: 0, y: 0, width, height } })
+    row.style.fills = []
+    // A stack lays out its top layer first, so the parts go in from the end, each under the one before it.
+    let x = width
+    for (const layer of [...layers].reverse()) {
+        x -= layer.frame.width
+        // Each part keeps its size, in a frame of its own: a stack sizes a drawing's frame, not what's drawn in it.
+        const box = new sketch.Group.Frame({ name: layer.name, parent: row, frame: { x, y: 0, width: layer.frame.width, height: layer.frame.height } })
+        box.style.fills = []
+        const copy = layer.duplicate()
+        copy.parent = box
+        copy.frame = { x: 0, y: 0, width: layer.frame.width, height: layer.frame.height }
+        box.horizontalSizing = sketch.FlexSizing.Fixed
+        box.verticalSizing = sketch.FlexSizing.Fixed
+        x -= options.gap ?? 8
+    }
+    // The stacks after their content, then their sizing, then they lay out, as the kit's symbols are built.
+    row.stackLayout = { direction: sketch.StackLayout.Direction.Row, alignItems: sketch.StackLayout.AlignItems.Center, padding: 0, gap: options.gap ?? 8 } as sketch.StackLayout
+    master.stackLayout = { direction: sketch.StackLayout.Direction.Column, alignItems: 0, padding: 0, gap: 0 } as sketch.StackLayout
+    row.horizontalSizing = sketch.FlexSizing.Fit
+    row.verticalSizing = sketch.FlexSizing.Fit
+    master.horizontalSizing = sketch.FlexSizing.Fit
+    master.verticalSizing = sketch.FlexSizing.Fit
+    row.stackLayout.apply()
+    master.stackLayout.apply()
+    return JSON.stringify({ name: master.name, symbolId: master.symbolId, width: master.frame.width, height: master.frame.height })
 }

@@ -1,13 +1,14 @@
 import sketch = require('sketch')
 
 import type { UnwrapOptions } from '../kit.ts'
-import { childrenOf, openDocument, restoreOverrides, savedOverrides, type SavedOverride } from './document.ts'
+import { childrenOf, openDocument, overrideKeyOf, restoreOverrides, savedOverrides, type SavedOverride } from './document.ts'
 
 /**
  * Turns a design's starters into the symbols they hold, with the starter's look set on the instance: a starter's look
  * is set inside it, so swapping its symbol for another size loses it, while an instance's own overrides carry over to
  * the symbol swapped in, by the names of the layers they change. With `symbol`, swaps each for it too, e.g.
- * `Tag/Small/Plain`; icons the symbol adds, e.g. a button's with an icon, take the label's colour.
+ * `Tag/Small/Plain`; icons the symbol adds, e.g. a button's with an icon, take the label's colour. An instance that
+ * isn't a starter is swapped for `symbol` with its overrides, e.g. a field for its Error symbol with its label.
  */
 export function unwrapStarters(components: string[], options: UnwrapOptions): string {
     const doc = openDocument(options.document)
@@ -26,11 +27,38 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         return only?.type === 'SymbolInstance' && isKits((only as sketch.SymbolInstance).master?.name ?? '') ? (only as sketch.SymbolInstance) : undefined
     }
 
+    /**
+     * Where the swapped instance goes: the instance's place, and its width if it was given one, else its new symbol's,
+     * e.g. a full-width button's; its symbol's height, e.g. another size's.
+     */
+    const frameFor = (instance: sketch.SymbolInstance, symbol: sketch.SymbolMaster) => {
+        const resized = Math.abs(instance.frame.width - (instance.master?.frame.width ?? instance.frame.width)) > 0.5
+        return { ...instance.frame, width: resized ? instance.frame.width : symbol.frame.width, height: symbol.frame.height }
+    }
+
     const unwrapped = new Array<{ from: string, to: string, id: string }>()
     const unwrap = (instance: sketch.SymbolInstance) => {
         const held = heldBy(instance.master)
         const parent = instance.parent as sketch.Group | undefined
-        if (!held?.master || !parent) {
+        if (!parent) {
+            return
+        }
+        // Not a starter, but a symbol to swap: the instance for it, with its overrides by the names of the layers they
+        // change, e.g. a field's label as it goes to its Error symbol.
+        if (!held?.master) {
+            importTarget(instance.master?.getLibrary() ?? null)
+            if (!target || !options.symbol) {
+                return
+            }
+            const swapped = target.createNewInstance()
+            swapped.parent = parent
+            swapped.index = instance.index
+            swapped.name = instance.name
+            swapped.frame = frameFor(instance, target)
+            restoreOverrides(doc, swapped, savedOverrides(doc, instance))
+            swapped.resizeWithSmartLayout()
+            unwrapped.push({ from: instance.master?.name ?? '', to: target.name, id: swapped.id })
+            instance.remove()
             return
         }
         importTarget(instance.master?.getLibrary() ?? null)
@@ -48,9 +76,15 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         made.parent = parent
         made.index = instance.index
         made.name = instance.name
-        // Its place and width; its symbol's height, e.g. another size's.
-        made.frame = { ...instance.frame, height: symbol.frame.height }
-        const looks = savedOverrides(doc, held)
+        made.frame = frameFor(instance, symbol)
+        // A nested symbol the starter names that its symbol has anyway, e.g. a medium field's medium input, isn't part of
+        // its look: swapped for another size, the symbol keeps its own, e.g. a large field's large input.
+        const ownSymbols = new Set(
+            held.overrides
+                .filter((override) => override.property === 'symbolID' && !override.isDefault && String(override.value) === (override.affectedLayer as sketch.SymbolInstance).symbolId)
+                .map((override) => overrideKeyOf(doc, held, override))
+        )
+        const looks = savedOverrides(doc, held).filter((saved) => saved.property !== 'symbolID' || !ownSymbols.has(saved.key))
         restoreOverrides(doc, made, looks)
         restoreOverrides(doc, made, outer)
         // A starter without an icon swapped for a symbol with one, e.g. a button's `Icon Start`: its icons take the

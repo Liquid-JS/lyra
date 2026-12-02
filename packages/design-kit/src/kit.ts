@@ -50,6 +50,8 @@ export interface TextStyle {
     shadows: Shadow[]
     /** The theme typography it is, if it's one of the typography text styles. */
     typography?: string
+    /** The name every component's part with this text shares, e.g. a card header's, wherever a card is drawn. */
+    shared?: string
 }
 
 export interface Layer {
@@ -313,13 +315,19 @@ export interface CheckOptions {
     document: string
     /** Whether to write the Check page, by default. */
     board?: boolean
-    /** How many findings the result lists, 200 by default. */
+    /** How many findings the result lists, 50 by default, so it fits a tool's reply; `next` in it is the next `offset`. */
     limit?: number
+    /** The first finding the result lists, 0 by default. */
+    offset?: number
+    /** Lists only the findings of this kind, e.g. `Own drawing`. */
+    kind?: string
+    /** `false` lists the last check's findings, from the document's `lyra-check` setting, without checking it again. */
+    again?: boolean
 }
 
 export interface InspectOptions {
     document: string
-    /** The screens to read, by name or ID: every screen of the design's pages by default. */
+    /** The screens to read, by name or ID, or the design's own symbols, e.g. its logo: every screen of the design's pages by default. */
     boards?: string[]
     /** A layer to read, by ID, with what's in it, rather than whole screens, e.g. a card. */
     layer?: string
@@ -335,6 +343,11 @@ export interface InspectOptions {
      * than JSON: a screen's structure at a glance.
      */
     outline?: boolean
+    /**
+     * Reads a drawing's shapes too, e.g. a pattern's hundred lines: otherwise a group or frame that holds only shapes is
+     * one layer, with their number in `shapes`, which `svg` exports as a whole.
+     */
+    shapes?: boolean
 }
 
 /** A layer of a design as `inspect.js` reads it: in its screen's coordinates, with its look by name. */
@@ -364,6 +377,8 @@ export interface InspectedLayer {
     layers?: InspectedLayer[]
     /** How many layers it holds that weren't read, beyond `depth`. */
     more?: number
+    /** A drawing's shapes, read as one layer: how many it holds. */
+    shapes?: number
     /** The file a drawing of the design's own was exported to, with `svg`. */
     file?: string
 }
@@ -406,6 +421,41 @@ export interface CalendarMonthOptions {
     selected?: number[]
     today?: number
     disabled?: number[]
+    /** The days with a dot, e.g. an event's: the default, selected or today cell's `…/Marked`. */
+    marked?: number[]
+}
+
+export interface LogoOptions {
+    document: string
+    /** The logo's layers, by ID, from the start: e.g. its mark and its wordmark. They're copied; they stay where they are. */
+    layers: string[]
+    /** The symbol's name, e.g. `Brand/Saltwake`. */
+    name: string
+    /** The room between them, in px; 8 by default. */
+    gap?: number
+}
+
+export interface OverridesOptions {
+    document: string
+    /** The instance, by ID. */
+    layer: string
+    /**
+     * The values, by the names of the layers on the override's way and its property, as `inspect.js` names them, e.g.
+     * `Tabs/Tab 2/Title Text stringValue` or `Input/Body layerStyle`. A style, a symbol or a colour variable is given
+     * by its name, e.g. `Tag/Filled/Warning/Default`, `Button/Large/Round` or `Text/Control/Warning`, and an image by
+     * its file's path, e.g. `{ 'Image image': '/path/to/photo.jpg' }`.
+     */
+    overrides?: Record<string, string>
+    /** Return the instance's overrides as they're named, with their values, e.g. to see what it has before setting any. */
+    list?: boolean
+}
+
+export interface ActiveTabOptions {
+    document: string
+    /** The instance with the tabs, by ID, e.g. an Adaptive Layout's or a Route Tabset's. */
+    layer: string
+    /** The tab to make active: its title, e.g. `Shed`, or its number from the start, from 1. */
+    tab: string | number
 }
 
 export interface TypographyOptions {

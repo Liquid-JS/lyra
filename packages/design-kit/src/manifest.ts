@@ -5,7 +5,7 @@ import { slug } from '../../docs/src/pages.ts'
 import { structure } from '../../docs/src/structure.ts'
 import { TYPOGRAPHY, TYPOGRAPHY_COLOURS, variableName } from '../../docs/src/design-kit-names.ts'
 import { COMPONENTS } from './components.ts'
-import type { Binding, Gradient, Kit, LayerStyle, Paint, TextStyle } from './kit.ts'
+import type { Binding, Gradient, Kit, Layer, LayerStyle, Paint, Starter, TextStyle } from './kit.ts'
 
 /**
  * The design kit's map to code, `lyra-kit.json`, for designers and agents turning a design made with the kit into an
@@ -60,6 +60,12 @@ const cssOf = (paint: Paint) => (paint.variable ? variables[paint.variable]?.css
 // ---- Angular classes: their selectors, from the sources ----
 
 const selectors = new Map<string, { selector: string, source: string }>()
+/** The NgModules, by their folders, with their files' text, to find which one brings a component to a template. */
+const modules = new Array<{ name: string, dir: string, text: string }>()
+/** Every exported class's file, e.g. a service's, which a component opened by a service is. */
+const classFiles = new Map<string, string>()
+/** The functions that provide a service to an app, e.g. `provideNbDialog`, by their folders. */
+const providers = new Array<{ name: string, dir: string, module: boolean }>()
 const scan = (dir: string) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const path = join(dir, entry.name)
@@ -69,8 +75,15 @@ const scan = (dir: string) => {
             }
         } else if (path.endsWith('.ts') && !path.endsWith('.spec.ts')) {
             const text = readFileSync(path, 'utf8')
+            for (const match of path.endsWith('.module.ts') ? text.matchAll(/@NgModule\([\s\S]*?\)\s*export class (\w+)/g) : []) {
+                modules.push({ name: match[1], dir: relative(root, dir), text })
+            }
+            for (const match of text.matchAll(/export function (provideNb\w+)/g)) {
+                providers.push({ name: match[1], dir: relative(root, dir), module: path.endsWith('.module.ts') })
+            }
             // A class's selector is in the decorator right above it.
             for (const match of text.matchAll(/export (?:abstract )?class (\w+)/g)) {
+                classFiles.set(match[1], relative(root, path))
                 const before = text.slice(0, match.index)
                 const decorator = before.slice(Math.max(before.lastIndexOf('@Component('), before.lastIndexOf('@Directive(')))
                 const selector = decorator.startsWith('@') && !/\bclass\s/.test(decorator) ? /selector:\s*(["'`])([\s\S]*?)\1/.exec(decorator) : undefined
@@ -83,6 +96,26 @@ const scan = (dir: string) => {
 }
 scan(join(root, 'packages', 'core', 'src'))
 scan(join(root, 'packages', 'extras'))
+
+/**
+ * What a template's component imports to use a class: its folder's NgModule that names it, which brings the parts it's
+ * used with too, e.g. a data table's rows, else the standalone class; from Lyra's core, or an extras entry point.
+ */
+function importOf(className: string, source: string): { name: string, from: string } {
+    const dir = source.slice(0, source.lastIndexOf('/'))
+    const module = modules.find((candidate) => (dir === candidate.dir || dir.startsWith(`${candidate.dir}/`)) && new RegExp(`\\b${className}\\b`).test(candidate.text))
+    const extras = /^packages\/extras\/([^/]+)\//.exec(source)
+    return { name: module?.name ?? className, from: extras ? `@liquid-js/lyr-extras/${extras[1]}` : '@liquid-js/lyr-core' }
+}
+
+/** What an app's providers take to use a component a service opens, e.g. `provideNbDialog()` for a dialog. */
+function provideOf(source: string): { name: string, from: string } | undefined {
+    const dir = source.slice(0, source.lastIndexOf('/'))
+    // The folder's module's, e.g. `provideNbDialog`, rather than one that sets a part's defaults, e.g. a confirm dialog's.
+    const inDir = providers.filter((candidate) => candidate.dir === dir)
+    const provider = inDir.find((candidate) => candidate.module) ?? inDir[0]
+    return provider ? { name: `${provider.name}()`, from: '@liquid-js/lyr-core' } : undefined
+}
 
 // ---- Docs pages: where each class is documented ----
 
@@ -122,6 +155,39 @@ const STATES: Record<string, string> = {
     'open': 'Its overlay open, e.g. a select\'s options.',
     'selected': 'Its `selected` input.',
     'drag-over': 'While files are dragged over it.'
+}
+
+/**
+ * The layers a design changes in a component's symbols, by the names its overrides have, with what it changes: its
+ * `text`, its look's `style`, its text's or icon's `colour`, its `icon` (the `… Glyph` layer), its `image`, or another
+ * of the kit's `symbol`s in its place.
+ */
+function partsOf(layers: Layer[]): Record<string, string[]> {
+    const parts: Record<string, Set<string>> = {}
+    const add = (name: string, change: string) => (parts[name] ??= new Set()).add(change)
+    const visit = (layer: Layer) => {
+        if (layer.kind === 'text') {
+            add(layer.name, 'text')
+        }
+        if (layer.styled) {
+            add(layer.name, 'style')
+        }
+        if (layer.tinted || layer.recolour) {
+            add(layer.name, 'colour')
+        }
+        if (layer.kind === 'icon') {
+            add(`${layer.name} Glyph`, 'icon')
+        }
+        if (layer.image) {
+            add(layer.name, 'image')
+        }
+        if (layer.kind === 'ref' && layer.ref?.symbol) {
+            add(layer.name, 'symbol')
+        }
+        layer.children.forEach(visit)
+    }
+    layers.forEach(visit)
+    return Object.fromEntries(Object.entries(parts).map(([name, changes]) => [name, [...changes]]))
 }
 
 const components: Record<string, unknown> = {}
@@ -186,13 +252,20 @@ for (const built of kit.components) {
     components[built.key] = {
         name: built.name,
         class: className,
-        ...(found ? { selector: found.selector, source: found.source } : {}),
+        ...(found ? { selector: found.selector, source: found.source, import: importOf(className, found.source) } : {}),
+        ...(!found && classFiles.has(className) ? { source: classFiles.get(className), provide: provideOf(classFiles.get(className) ?? '') } : {}),
         ...(pages.get(className) ? { docs: pages.get(className) } : {}),
         inputs,
         follows: built.follows,
         ...(spec.code?.notes ? { notes: spec.code.notes } : {}),
+        // The look a symbol has as placed, before a look's overrides choose another: its component's starting inputs.
+        // Inputs a symbol's name gives, e.g. a toggle's on or off, are its own.
+        ...(spec.style.length ? { look: Object.fromEntries(spec.style.filter((input) => spec.starter[input] !== undefined && !(input in spec.symbol)).map((input) => [input, spec.starter[input]])) } : {}),
+        parts: partsOf(built.symbols.map((symbol) => symbol.layer)),
         symbols: Object.fromEntries(built.symbols.map((symbol) => [symbol.name, symbol.inputs])),
-        starters: Object.fromEntries(built.starters.map((starter) => [starter.name, { symbol: starter.symbol, inputs: starter.inputs }]))
+        // Each starter's look on each of its layers: its style, and a text's or icon's colour, e.g. a filled warning tag's
+        // label in `Text/Control/Warning`, so a look a design gives a layer by hand goes with its colours.
+        starters: Object.fromEntries(built.starters.map((starter) => [starter.name, { symbol: starter.symbol, inputs: starter.inputs, looks: looksOf(starter.overrides) }]))
     }
 }
 if (problems.length) {
@@ -319,7 +392,7 @@ const icons = {
 
 const manifest = {
     $comment:
-        'The Lyra design kit\'s map to code. A symbol is a component, named by its layout inputs; a starter is a symbol with a look chosen: layer styles, and text and icon colours. A style, or a colour on a layer, stands for the inputs in usedBy; styles use the theme\'s CSS variables, and a colour variable is a CSS variable. A typography text style\'s class gives a text its typography and colour, e.g. h4 text-hint; one without a class, e.g. Display, is its css variables. follows lists the theme variables a component\'s own parts, or a style, follow: corners, padding, gaps, sizes, borders, fonts and colours. A component\'s notes say what its drawings take for granted that code does otherwise unless it\'s set, e.g. a badge\'s position.',
+        'The Lyra design kit\'s map to code. A symbol is a component, named by its layout inputs; a starter is a symbol with a look chosen: layer styles, and text and icon colours. A style, or a colour on a layer, stands for the inputs in usedBy; styles use the theme\'s CSS variables, and a colour variable is a CSS variable. A typography text style\'s class gives a text its typography and colour, e.g. h4 text-hint; one without a class, e.g. Display, is its css variables. follows lists the theme variables a component\'s own parts, or a style, follow: corners, padding, gaps, sizes, borders, fonts and colours. A component\'s import is what an Angular component imports to use it in its template, and from where; one a service opens, e.g. a dialog, has its source and provide, what the app\'s providers take for it. A component\'s notes say what its drawings take for granted that code does otherwise unless it\'s set, e.g. a badge\'s position. A component\'s look is the inputs a symbol\'s look stands for as it\'s placed, before an override chooses another style; its parts are the layers a design changes, by the names its overrides have, with what it changes there. A starter\'s looks are the style and colour it gives each layer, e.g. a filled warning tag\'s label in Text/Control/Warning: a look given by hand goes with those colours.',
     kit: 'Lyra design kit',
     version,
     theme: kit.theme,
@@ -336,3 +409,20 @@ writeFileSync(file, `${JSON.stringify(manifest, null, 1)}\n`)
 console.log(
     `${Object.keys(components).length} components, ${Object.keys(variables).length} variables, ${Object.keys(layerStyles).length + Object.keys(textStyles).length} styles, ${icons.outline.length + icons.fill.length} icons → ${file}`
 )
+
+/** A starter's look on each layer it changes: its style, its text style, and its colour's variable, with what it follows. */
+function looksOf(overrides: Starter['overrides']): Record<string, Record<string, string>> {
+    const looks: Record<string, Record<string, string>> = {}
+    for (const [layer, choice] of Object.entries(overrides)) {
+        const look = {
+            ...(choice.layerStyle ? { layerStyle: choice.layerStyle } : {}),
+            ...(choice.textStyle ? { textStyle: choice.textStyle } : {}),
+            ...(choice.tint ? { colour: choice.tint.variable ?? choice.tint.color } : {}),
+            ...(choice.follows ? { follows: choice.follows } : {})
+        }
+        if (Object.keys(look).length) {
+            looks[layer] = look
+        }
+    }
+    return looks
+}

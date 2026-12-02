@@ -5,7 +5,7 @@ import type { Binding, KitTheme, LayerBindings, StyleMeasure, ThemeOptions, Them
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
-import { colourIn, cssOf, derive, display, firstFamily, numberOf, partsOf, shadowKey, shadowsOf, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
+import { colourIn, cssOf, cssValue, derive, display, firstFamily, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
 
 /**
  * Applies a theme to a Sketch document made with the Lyra design kit, the way the app applies it: the theme's
@@ -115,6 +115,12 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     }
     // The base theme's formulas, which the theme's own values go over.
     const baseFormulas: Variables = { ...kit.formulas, ...kit.bases[baseTheme] }
+    // A name that isn't a variable, e.g. one without its group, would do nothing: say so before applying anything.
+    const unknown = unknownVariables(options.theme ?? {}, baseFormulas)
+    if (unknown.length) {
+        const names = unknown.map(({ name, suggestion }) => (suggestion ? `${name} (${suggestion}?)` : name))
+        throw new Error(`Nothing applied: there are no variables ${names.join(', ')}. A variable's name starts with its group, e.g. text-heading-1-font-size or button-filled-primary-background-color; tokens.json has them all.`)
+    }
 
     // ---- The theme's variables ----
 
@@ -202,7 +208,10 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             return true
         }
         const category = typographyOf(name)
-        return !!category && [...['font-size', 'line-height', 'font-weight', 'font-family'].map((suffix) => `text-${category}-${suffix}`), `text-${category.split('-')[0]}-font-family`].some(moved)
+        return (
+            !!category &&
+            [...['font-size', 'line-height', 'font-weight', 'font-family'].map((suffix) => `text-${category}-${suffix}`), `text-${category.split('-')[0]}-font-family`, ...(category.startsWith('button') ? ['button-filled-text-transform'] : [])].some(moved)
+        )
     }
 
     /**
@@ -479,6 +488,10 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
      */
     const TYPOGRAPHY_VARIABLES: Partial<Record<StyleMeasure, string>> = { size: 'font-size', lineHeight: 'line-height', weight: 'font-weight', family: 'font-family' }
     const typographyValue = (category: string, measure: StyleMeasure): number | string | undefined => {
+        // A button's case is its appearance's, which the Typography page shows a filled button's of.
+        if (measure === 'transform') {
+            return category.startsWith('button') ? themed('button-filled-text-transform') : undefined
+        }
         const suffix = TYPOGRAPHY_VARIABLES[measure]
         const value = suffix ? themed(`text-${category}-${suffix}`) ?? (measure === 'family' ? themed(`text-${category.split('-')[0]}-font-family`) : undefined) : undefined
         if (value === undefined || measure === 'family') {
@@ -606,11 +619,12 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             }
             const stack = layer.stackLayout
             if ((binding.padding || binding.gap) && stack && at.padding) {
+                // One the theme can't work out, e.g. a variable the kit's data doesn't have, stays as it is.
                 const padding = at.padding.map((side, index) => {
                     const one = binding.padding?.[index]
-                    return one ? followLength(side, one, layer.name) : side
+                    return one ? (followLength(side, one, layer.name) ?? side) : side
                 })
-                const gap = binding.gap ? followLength(at.gap, binding.gap, layer.name) : at.gap
+                const gap = binding.gap ? (followLength(at.gap, binding.gap, layer.name) ?? at.gap) : at.gap
                 const [top = 0, right = 0, bottom = 0, left = 0] = padding.map((side) => Math.max(0, side ?? 0))
                 // Sketch gives a padding that's the same all round as a number.
                 const now = typeof stack.padding === 'number' ? { top: stack.padding, right: stack.padding, bottom: stack.padding, left: stack.padding } : stack.padding
@@ -627,9 +641,11 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             // A size the styles set, e.g. an alert's accent band or a selected menu item's indicator, in the dimensions
             // it's bound in: one the theme takes to 0 hides it, as it shows nothing; one drawn at 0 is a mark whose
             // content runs past it, e.g. a slider's end label, and shows. A layer with a stack of its own, e.g. a
-            // badge, is as big as its content and padding make it.
+            // badge, is as big as its content and padding make it; an empty one, e.g. a chart's line, as its binding.
             if (binding.width || binding.height) {
-                const frame = layer.frame
+                // A symbol's root stretches to the symbol, which takes the size, e.g. a progress bar's track's height.
+                const sized = layer.parent?.id === master.id && master.stackLayout ? master : layer
+                const frame = sized.frame
                 const width = binding.width ? followLength(at.width, binding.width, layer.name) : frame.width
                 const height = binding.height ? followLength(at.height, binding.height, layer.name) : frame.height
                 if (width !== undefined && height !== undefined) {
@@ -639,13 +655,17 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                         changed = true
                         laidOut.add(master.name)
                     }
-                    if (!hidden && !stack && (Math.abs(frame.width - Math.max(0, width)) > 0.01 || Math.abs(frame.height - Math.max(0, height)) > 0.01)) {
+                    if (!hidden && (!stack || !childrenOf(layer).length) && (Math.abs(frame.width - Math.max(0, width)) > 0.01 || Math.abs(frame.height - Math.max(0, height)) > 0.01)) {
                         // One at its parent's far edge stays there, e.g. a band along a bottom border.
-                        const parent = layer.parent.type === 'Page' ? undefined : layer.parent.frame
+                        const parent = sized === master || layer.parent.type === 'Page' ? undefined : layer.parent.frame
                         const right = !!parent && Math.abs(frame.x + frame.width - parent.width) < 0.5 && frame.x > 0.5
                         const bottom = !!parent && Math.abs(frame.y + frame.height - parent.height) < 0.5 && frame.y > 0.5
                         const [w, h] = [Math.max(0, width), Math.max(0, height)]
-                        layer.frame = { x: parent && right ? parent.width - w : frame.x, y: parent && bottom ? parent.height - h : frame.y, width: w, height: h }
+                        sized.frame = { x: parent && right ? parent.width - w : frame.x, y: parent && bottom ? parent.height - h : frame.y, width: w, height: h }
+                        // The root takes it before its parts are sized, which it'd otherwise resize again.
+                        if (sized === master) {
+                            master.stackLayout?.apply()
+                        }
                         changed = true
                         laidOut.add(master.name)
                     }
@@ -673,13 +693,18 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const master = localByName.get(name)
         if (master && (symbol.layout?.some(moved) || symbol.corners?.some(moved))) {
             const data = fileFormatOf(master)
-            const children = master.layers
-            ;(data.layers ?? []).forEach((child, index) => {
-                const layer = children[index]
-                if (layer && holdsBindings(child)) {
-                    visit(layer, child, master)
-                }
-            })
+            // A symbol that's one shape, e.g. a chart's bar, holds its bindings itself; visiting it visits its layers too.
+            if (settingOf<FrameBindings>(data, 'lyra-bindings')) {
+                visit(master, data, master)
+            } else {
+                const children = master.layers
+                ;(data.layers ?? []).forEach((child, index) => {
+                    const layer = children[index]
+                    if (layer && holdsBindings(child)) {
+                        visit(layer, child, master)
+                    }
+                })
+            }
             master.stackLayout?.apply()
             await pace()
         }
@@ -881,7 +906,9 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             [`chat-${status}-text-color`, `chat-${status}-background-color`, `${status} chat messages' text`] as const,
             [`progress-bar-${status}-text-color`, `progress-bar-${status}-filled-background-color`, `${status} progress bars' value`] as const,
             [`user-initials-${status}-text-color`, `user-initials-${status}-background-color`, `${status} initials`] as const,
-            [`select-filled-${status}-text-color`, `select-filled-${status}-background-color`, `filled ${status} selects' text`] as const
+            [`select-filled-${status}-text-color`, `select-filled-${status}-background-color`, `filled ${status} selects' text`] as const,
+            // A status's text on cards, e.g. outline and ghost buttons' and outline tags', which `text-<status>-color` sets.
+            [`text-${status}-color`, 'background-basic-color-1', `${status} text on cards, e.g. outline and ghost buttons'`] as const
         ]),
         ['text-basic-color', 'background-basic-color-1', 'text on cards'] as const,
         ['text-hint-color', 'background-basic-color-1', 'hint text on cards'] as const,
@@ -908,7 +935,12 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     }
     for (const [colours, { ratio, whats, texts, background }] of unreadable) {
         const status = ['primary', 'success', 'info', 'warning', 'danger'].find((candidate) => texts.every((text) => text.includes(`-${candidate}-`)))
-        const fix = status ? `; text-control-${status}-color sets the text on ${status} fills` : `; ${texts[0]} or ${background}`
+        const onCards = status && texts.every((text) => text === `text-${status}-color`)
+        const fix = onCards
+            ? `; text-${status}-color sets ${status} text on cards and the page, apart from its fills`
+            : status
+                ? `; text-control-${status}-color sets the text on ${status} fills`
+                : `; ${texts[0]} or ${background}`
         warnings.push(`Contrast: ${colours} is ${ratio.toFixed(1)}:1, under ${MINIMUM_CONTRAST}:1, for ${whats.join(', ')}${fix}`)
     }
 
@@ -1070,7 +1102,7 @@ function themeCode(themeName: string, baseTheme: string, own: Variables): { css:
     const css = [
         `/* ${themeName} as CSS variables over Lyra's ${baseTheme} theme: after its prebuilt CSS, with provideNbTheme({ name: '${baseTheme}' }). */`,
         `.nb-theme-${baseTheme} {`,
-        ...entries.map(([key, value]) => `  --${key}: ${value};`),
+        ...entries.map(([key, value]) => `  --${key}: ${cssValue(key, value)};`),
         '}',
         ''
     ].join('\n')

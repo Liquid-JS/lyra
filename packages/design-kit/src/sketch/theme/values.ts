@@ -66,6 +66,14 @@ function bracketed(text: string): boolean {
 }
 
 /**
+ * A theme value as CSS writes it: a length given as a bare 0, e.g. `card-border-width: 0`, as `0px`, as Lyra's
+ * themes write it, since calc() can't take a bare 0 with lengths, e.g. a card's inner corners, its radius less its border.
+ */
+export function cssValue(key: string, value: string): string {
+    return value.trim() === '0' && !key.includes('opacity') && /-(width|radius|padding|margin|gap|height|offset|size|spacing)$/.test(key) ? '0px' : value
+}
+
+/**
  * A value as the Theme board shows it: the variables it follows by their names, and its sums as written, e.g.
  * `border-radius * 3` or `control-medium-inset - button-filled-border-width`.
  */
@@ -309,4 +317,44 @@ const UNNAMED_FONTS = new Set(['ui-monospace', 'ui-sans-serif', 'ui-serif', 'ui-
 export const firstFamily = (value: string): string => {
     const families = value.split(',').map((family) => family.replace(/["']/g, '').trim()).filter(Boolean)
     return families.find((family) => !UNNAMED_FONTS.has(family.toLowerCase())) ?? families[0] ?? ''
+}
+
+/**
+ * The variables a theme names that the base theme doesn't have, each with the name it likely meant: one that ends in
+ * it, e.g. `text-heading-1-font-size` for `heading-1-font-size`, else the nearest by spelling.
+ */
+export function unknownVariables(theme: Variables, known: Variables): Array<{ name: string, suggestion?: string }> {
+    const names = Object.keys(known)
+    return Object.keys(theme)
+        .filter((name) => !(name in known))
+        .map((name) => {
+            const ending = names.filter((candidate) => candidate.endsWith(`-${name}`)).sort((a, b) => a.length - b.length)[0]
+            if (ending) {
+                return { name, suggestion: ending }
+            }
+            let best: { name: string, distance: number } | undefined
+            for (const candidate of names) {
+                const distance = editDistance(name, candidate)
+                if (distance <= Math.max(2, Math.floor(name.length / 5)) && (!best || distance < best.distance)) {
+                    best = { name: candidate, distance }
+                }
+            }
+            return { name, suggestion: best?.name }
+        })
+}
+
+/** How many letters to add, remove or change to make one text another. */
+function editDistance(a: string, b: string): number {
+    if (Math.abs(a.length - b.length) > 8) {
+        return Infinity
+    }
+    let row = Array.from({ length: b.length + 1 }, (_, at) => at)
+    for (let i = 1; i <= a.length; i++) {
+        const next = [i]
+        for (let j = 1; j <= b.length; j++) {
+            next[j] = Math.min((row[j] ?? 0) + 1, (next[j - 1] ?? 0) + 1, (row[j - 1] ?? 0) + (a[i - 1] === b[j - 1] ? 0 : 1))
+        }
+        row = next
+    }
+    return row[b.length] ?? Infinity
 }

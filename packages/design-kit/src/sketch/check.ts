@@ -39,12 +39,16 @@ interface LooseColour {
  * and the developer to know what to build: colours that aren't the kit's colour variables, colour variables of the
  * design's own, texts without a text style, with one of the design's own or with the kit's changed, instances given
  * another component's look, symbols of the design's own, also swapped into the kit's, e.g. a logo, detached or changed
- * copies of the kit's symbols, the design's own drawings with their gradients and blend modes, and components composed
- * from the kit's parts and styles, e.g. a card. Each is
+ * copies of the kit's symbols, the design's own drawings with their gradients and blend modes, components composed
+ * from the kit's parts and styles, e.g. a card, and the charts a design draws, as nb-chart takes them. Each is
  * listed with where it is and what it takes in the app, on a Check page and in the result, as JSON.
  */
 export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     const doc = openDocument(options.document)
+    const last = sketch.Settings.documentSettingForKey(doc, 'lyra-check') as StoredCheck | undefined
+    if (options.again === false && last?.findings) {
+        return pageOf(last, options)
+    }
     const findings: CheckFinding[] = []
 
     // The colour variables the design can use, its own and the kit's, by their colours, for the nearest to a colour.
@@ -122,7 +126,9 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     const looseColours = (data: FileLayer, deep = false): LooseColour[] => {
         const style = data.style ?? {}
         const colours: LooseColour[] = []
-        const paints = [...(style.fills ?? []).map((paint) => ({ paint, role: 'fill' as const })), ...(style.borders ?? []).map((paint) => ({ paint, role: 'border' as const }))]
+        // A line, e.g. one of an SVG's, has nothing to fill: the black fill Sketch gives it on import doesn't show.
+        const line = data._class === 'shapePath' && (data.points?.length ?? 0) <= 2
+        const paints = [...(line ? [] : (style.fills ?? []).map((paint) => ({ paint, role: 'fill' as const }))), ...(style.borders ?? []).map((paint) => ({ paint, role: 'border' as const }))]
         for (const { paint, role } of paints) {
             if (paint.isEnabled !== false && paint.fillType === 0 && paint.color && !paint.color.swatchID && paint.color.alpha > 0) {
                 colours.push({ colour: hexOf(paint.color), role })
@@ -215,6 +221,12 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         return found
     }
 
+    // The component a kit style is of, `typography` for the theme's text styles, e.g. Code/Hint, which are named by
+    // their typography's prefix and colour.
+    const ownerOf = (name: string) => kit.styles[name] ?? (kit.typography.some((prefix) => name.startsWith(`${prefix}/`)) ? 'typography' : undefined)
+
+    // Frames that hold calendar days of their own, e.g. a strip of a fortnight, each found once.
+    const cellRows = new Set<string>()
     const visitInstance = (layer: sketch.SymbolInstance) => {
         const master = layer.master
         if (!master) {
@@ -226,13 +238,35 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             add('Own component', layer, `An instance of ${master.name}, which isn't the kit's${placementOf(layer)}`, 'The design\'s own component: build it with Lyra\'s components or as custom markup and CSS.')
             return
         }
+        // A calendar's days drawn on their own, e.g. a strip: code draws days in a calendar, whose weeks can be a strip.
+        const row = layer.parent as sketch.Group | undefined
+        if (component === 'Calendar Cell' && row && !cellRows.has(row.id)) {
+            cellRows.add(row.id)
+            const days = childrenOf(row).filter((child) => child.type === 'SymbolInstance' && kitSymbols[unmirrored((child as sketch.SymbolInstance).master?.name ?? '')] === 'Calendar Cell').length
+            add('Composed', row, `${days} calendar days drawn on their own, e.g. a strip`, 'Lyra\'s nb-calendar with weeks, e.g. [weeks]="2" for a fortnight: whole weeks, from the visible date\'s, with the days\' names over them.')
+        }
+        // A table drawn from its cells, whose rows are closer than their tallest cells: code makes each row as tall as
+        // its tallest cell, e.g. one with a taller line, so the rows come out further apart.
+        if (component === 'Table Cell' && row && !cellRows.has(row.id)) {
+            cellRows.add(row.id)
+            const cells = childrenOf(row).filter((child) => child.type === 'SymbolInstance' && kitSymbols[unmirrored((child as sketch.SymbolInstance).master?.name ?? '')] === 'Table Cell')
+            const heights = new Map<number, number>()
+            cells.forEach((cell) => heights.set(Math.round(cell.frame.y), Math.max(heights.get(Math.round(cell.frame.y)) ?? 0, cell.frame.height)))
+            const tops = [...heights.keys()].sort((a, b) => a - b)
+            const tight = tops.slice(0, -1).filter((top, index) => tops[index + 1] - top < (heights.get(top) ?? 0) - 0.5)
+            if (tight.length) {
+                const tallest = Math.round(Math.max(...tight.map((top) => heights.get(top) ?? 0)))
+                const apart = Math.round(Math.min(...tight.map((top) => tops[tops.indexOf(top) + 1] - top)))
+                add('Composed', row, `A table's rows ${apart} px apart, where their tallest cells are ${tallest} px tall`, `Lyra's table makes each row as tall as its tallest cell, ${tallest} px here: draw the rows that far apart, or give the cells text that fits ${apart} px, e.g. one line height for every column.`)
+            }
+        }
         // A look of another component, e.g. a card's style on a button, isn't one the component has in the app.
         for (const override of layer.overrides) {
             if (override.isDefault || (override.property !== 'layerStyle' && override.property !== 'textStyle')) {
                 continue
             }
             const shared = override.property === 'layerStyle' ? doc.getSharedLayerStyleWithID(override.value) : doc.getSharedTextStyleWithID(override.value)
-            const owner = shared ? kit.styles[shared.name] : undefined
+            const owner = shared ? ownerOf(shared.name) : undefined
             // A look of a component the instance holds is that component's, e.g. a select's value in a field, as is one
             // its symbols draw, e.g. a form field's input's.
             if (shared && owner !== component && owner !== 'typography' && !kit.usedBy[shared.name]?.includes(component) && !heldComponents(layer, override).includes(owner ?? '')) {
@@ -269,9 +303,302 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         }
     }
 
+    // Loose shapes side by side in a frame, e.g. a perforation's dashes or a row of dots, are one drawing of the design's
+    // own: found once, with the first, rather than a row each.
+    const shapeRuns = new Set<string>()
+    const isShape = (layer: sketch.Layer) => layer.type === 'ShapePath' || layer.type === 'Shape'
+    /** Parts a finding already stands for, e.g. a card header drawn on its own, whose layers aren't listed again. */
+    const covered = new Set<string>()
+    /**
+     * A header drawn on its own at a card's top, e.g. a title in a font of the design's own over a line: a group as wide
+     * as the card, with text, and a thin border, a line along its bottom or one just under it.
+     */
+    const cardHeaderOf = (card: sketch.Group): { header: sketch.Group, line?: sketch.Layer } | undefined => {
+        const [top, next] = childrenOf(card).filter((child) => child.hidden !== true).sort((a, b) => a.frame.y - b.frame.y)
+        if (top?.type !== 'Group' || top.frame.y > 1 || Math.abs(top.frame.width - card.frame.width) > 1) {
+            return undefined
+        }
+        const everyLayer = (layer: sketch.Layer): sketch.Layer[] => [layer, ...childrenOf(layer).flatMap(everyLayer)]
+        const inside = everyLayer(top).slice(1)
+        const isLine = (layer: sketch.Layer, bottom: number) => layer.type !== 'Text' && layer.frame.height <= 2 && layer.frame.width >= top.frame.width * 0.8 && Math.abs(layer.frame.y + layer.frame.height - bottom) <= 1
+        const below = next && isLine(next, top.frame.y + top.frame.height + next.frame.height) && Math.abs(next.frame.y - (top.frame.y + top.frame.height)) <= 1 ? next : undefined
+        // Its own thin border, e.g. along its bottom, a line in it, or one under it.
+        const bordered = (top.style?.borders ?? []).some((border) => border.enabled !== false && (border.thickness ?? 1) <= 2)
+        const lined = bordered || !!below || inside.some((layer) => layer.parent?.id === top.id && isLine(layer, top.frame.height))
+        return lined && inside.some((layer) => layer.type === 'Text') ? { header: top as sketch.Group, ...(below ? { line: below } : {}) } : undefined
+    }
+    // ---- Charts a design draws ----
+
+    /** A chart's mark in a kit style or symbol, e.g. `Chart Mark/Bar/Primary`: its mark and its series' status. */
+    const markOf = (layer: sketch.Layer): { mark: string, status: string } | undefined => {
+        if (layer.type === 'SymbolInstance') {
+            const instance = layer as sketch.SymbolInstance
+            if (kitSymbols[unmirrored(instance.master?.name ?? '')] !== 'Chart Mark') {
+                return undefined
+            }
+            const look = instance.overrides.find((override) => override.property === 'layerStyle' && !override.isDefault)
+            const style = look ? doc.getSharedLayerStyleWithID(look.value)?.name : undefined
+            return { mark: instance.master?.name.split('/')[1]?.toLowerCase() ?? '', status: style?.split('/')[2]?.toLowerCase() ?? 'primary' }
+        }
+        // A text in a chart's text style is one of its labels.
+        const name = layer.sharedStyle?.name ?? ''
+        if (layer.type === 'Text' || kit.styles[name] !== 'Chart Mark') {
+            return undefined
+        }
+        const [, mark = '', status = 'basic'] = name.split('/')
+        return { mark: mark.toLowerCase(), status: status.toLowerCase() }
+    }
+    const everyLayerIn = (layer: sketch.Layer): sketch.Layer[] => childrenOf(layer).flatMap((child) => [child, ...(child.type === 'SymbolInstance' ? [] : everyLayerIn(child))])
+    /**
+     * A frame a design draws a chart in: named `Chart`, e.g. `Chart: firing curve`, or holding the kit's chart marks,
+     * the innermost that holds them all.
+     */
+    const isChart = (layer: sketch.Layer) => {
+        if (layer.type !== 'Group') {
+            return false
+        }
+        const styled = layer.sharedStyle ? kit.styles[layer.sharedStyle.name] : undefined
+        if (styled && styled !== 'Chart Mark') {
+            return false
+        }
+        if (/^chart\b/i.test(layer.name)) {
+            return true
+        }
+        const marks = everyLayerIn(layer).filter((inner) => !!markOf(inner))
+        return marks.length >= 2 && !childrenOf(layer).some((child) => child.type === 'Group' && marks.every((mark) => everyLayerIn(child).includes(mark)))
+    }
+    /** The status a colour variable is of, e.g. `State/Primary/Default`'s primary, or the hint's basic. */
+    const statusOfSwatch = (name: string | undefined) =>
+        name === 'Text/Hint' ? 'basic' : /\b(Primary|Success|Info|Warning|Danger|Basic)\b/.exec(name ?? '')?.[1]?.toLowerCase()
+    /** The theme's value of a chart variable as the design last applied it, else nb-chart's default, in pixels. */
+    const chartDefaults: Record<string, number> = { 'chart-line-width': 3, 'chart-point-radius': 3, 'chart-grid-width': 1, 'chart-bar-border-radius': 0 }
+    const themeLength = (variable: string) => {
+        const value = String(applied?.values?.[variable] ?? '')
+        const length = parseFloat(value)
+        return value && Number.isFinite(length) ? length * (value.endsWith('rem') ? 16 : 1) : chartDefaults[variable] ?? 0
+    }
+    /** Describes a chart a design draws, as what nb-chart and Chart.js take for it. */
+    const describeChart = (chart: sketch.Group) => {
+        const layers = everyLayerIn(chart)
+        const series = new Map<string, Set<string>>()
+        const note = (kind: string, what: string) => series.set(kind, (series.get(kind) ?? new Set()).add(what))
+        let gradients = 0
+        // A gradient by its stops' colours, e.g. `gradient #d06a2e|#e9b44c`; its own colour is what it'd be without one.
+        const paintOf = (paint: sketch.Fill | undefined) => {
+            if (paint?.fillType === 'Gradient' && paint.gradient?.stops.length) {
+                // Stops of one colour in other opacities, e.g. fading out, name it once.
+                const colours = paint.gradient.stops.map((stop) => stop.swatch?.name ?? String(stop.color).toLowerCase().slice(0, 7))
+                return `gradient ${colours.filter((colour, index) => colour !== colours[index - 1]).join('|')}`
+            }
+            return paint ? (paint.swatch?.name ?? String(paint.color).toLowerCase()) : ''
+        }
+        const statusOrColour = (paint: string) => {
+            if (paint.startsWith('gradient ')) {
+                gradients++
+                const stops = paint.slice('gradient '.length).split('|')
+                return `a gradient from ${stops.slice(0, -1).join(', ')} to ${stops[stops.length - 1]}`
+            }
+            const status = statusOfSwatch(paint)
+            return status ? `${status}` : `color '${paint.slice(0, 7)}'`
+        }
+        const statuses = new Set<string>()
+        let lineWidth: number | undefined
+        let pointRadius: number | undefined
+        let barRadius: number | undefined
+        let grid = 0
+        let markers = 0
+        let gridColour: string | undefined
+        let dashed = 0
+        let labels = 0
+        const textStyles = new Set<string>()
+        // Where a layer is in the chart, through the groups it's in.
+        const spotOf = (layer: sketch.Layer) => {
+            let [x, y] = [layer.frame.x, layer.frame.y]
+            for (let parent = layer.parent as sketch.Layer | undefined; parent && parent.id !== chart.id; parent = parent.parent as sketch.Layer | undefined) {
+                x += parent.frame.x
+                y += parent.frame.y
+            }
+            return { x, y, width: layer.frame.width, height: layer.frame.height }
+        }
+        const texts = layers.filter((layer) => layer.type === 'Text').map(spotOf)
+        // A short line or swatch just before a text, e.g. a legend's sample of a series: the legend, not a series.
+        const isLegendSample = (layer: sketch.Layer) => {
+            if (layer.type === 'Text' || childrenOf(layer).length) {
+                return false
+            }
+            const place = spotOf(layer)
+            const middle = place.y + place.height / 2
+            return (
+                Math.max(place.width, place.height) <= 40 &&
+                texts.some((text) => text.x - (place.x + place.width) >= 0 && text.x - (place.x + place.width) <= 16 && Math.abs(text.y + text.height / 2 - middle) <= 6)
+            )
+        }
+        let legend = 0
+        let legendAt: string | undefined
+        for (const layer of layers) {
+            if (isLegendSample(layer)) {
+                legend++
+                // Where it is: below or above the plot, or beside it.
+                const place = spotOf(layer)
+                legendAt ??= place.y > chart.frame.height * 0.7 ? 'bottom' : place.y < chart.frame.height * 0.3 ? 'top' : place.x > chart.frame.width / 2 ? 'right' : 'left'
+                continue
+            }
+            const mark = markOf(layer)
+            if (mark) {
+                if (mark.mark === 'grid' || mark.mark === 'axis') {
+                    grid++
+                    continue
+                }
+                note(mark.mark, mark.status)
+                if (mark.mark !== 'point') {
+                    statuses.add(mark.status)
+                }
+                continue
+            }
+            if (layer.type === 'Text') {
+                labels++
+                if (layer.sharedStyle) {
+                    textStyles.add(layer.sharedStyle.name)
+                }
+                continue
+            }
+            // A shape made of paths, e.g. a grid's lines, is read by its paths.
+            if ((layer.type !== 'ShapePath' && layer.type !== 'Shape') || childrenOf(layer).length) {
+                continue
+            }
+            const style = layer.style
+            const fill = style.fills.find((one) => one.enabled !== false)
+            const border = style.borders.find((one) => one.enabled !== false)
+            const { width, height } = layer.frame
+            const shape = (layer as unknown as { shapeType?: string }).shapeType
+            // A thin line across most of the chart, e.g. a grid line or an axis, in a colour no series has.
+            const across = (height <= 2 && width >= chart.frame.width * 0.4) || (width <= 2 && height >= chart.frame.height * 0.4)
+            if (across && !statusOfSwatch(paintOf(fill ?? border))?.match(/primary|success|info|warning|danger/)) {
+                grid++
+                gridColour ??= paintOf(fill ?? border)
+                continue
+            }
+            // A thin line at a point, e.g. a "now" marker: drawn by a plugin, not a series.
+            if (Math.min(width, height) <= 3 && !across) {
+                markers++
+                continue
+            }
+            // A thin bar in a series' colour, e.g. a "now" line across the chart: a marker, not a series.
+            if (fill && !border && Math.min(width, height) <= 3 && /primary|success|info|warning|danger/.test(statusOfSwatch(paintOf(fill)) ?? '')) {
+                markers++
+                continue
+            }
+            if (border && !fill) {
+                const paint = paintOf(border)
+                note('line', statusOrColour(paint))
+                statuses.add(statusOrColour(paint))
+                lineWidth ??= border.thickness ?? 1
+                if (style.borderOptions.dashPattern.length) {
+                    dashed++
+                }
+            } else if (fill && shape === 'Oval' && width <= 12) {
+                note('point', statusOrColour(paintOf(fill)))
+                pointRadius ??= width / 2
+            } else if (fill && shape === 'Rectangle') {
+                note('bar', statusOrColour(paintOf(fill)))
+                statuses.add(statusOrColour(paintOf(fill)))
+                barRadius ??= Math.max(0, ...style.corners.radii)
+            } else if (fill) {
+                note('area or slice', statusOrColour(paintOf(fill)))
+            }
+        }
+        // A filled shape is the area under a line where the chart has lines, else a pie's slice.
+        const filled = series.get('area or slice')
+        if (filled) {
+            series.delete('area or slice')
+            filled.forEach((value) => note(series.has('line') ? 'area' : 'slice', value))
+        }
+        const kinds = [...series].map(([kind, values]) => `${kind}s in ${[...values].join(', ')}`)
+        const settings = [
+            lineWidth !== undefined && Math.abs(lineWidth - themeLength('chart-line-width')) > 0.25 ? `chart-line-width: ${lineWidth}px` : '',
+            pointRadius !== undefined && Math.abs(pointRadius - themeLength('chart-point-radius')) > 0.25 ? `chart-point-radius: ${pointRadius}px` : '',
+            barRadius !== undefined && Math.abs(barRadius - themeLength('chart-bar-border-radius')) > 0.25 ? `chart-bar-border-radius: ${barRadius}px` : '',
+            gridColour && gridColour !== 'Effect/Divider' ? `chart-grid-color: ${cssVariable(gridColour) ?? gridColour}` : ''
+        ].filter(Boolean)
+        const lines = series.has('line') && !series.has('bar')
+        const area = lines && series.has('area')
+        add(
+            'Chart',
+            chart,
+            `${sizeOf(chart)}: ${kinds.join('; ') || 'no series'}${gridColour ? `, grid in ${gridColour}` : ''}${dashed ? `, ${dashed} dashed (\`dashed: true\`)` : ''}${lines && !series.has('point') ? ', without points' : ''}, ${grid ? `${grid} grid or axis line${grid > 1 ? 's' : ''}` : 'no grid'}${markers ? `, ${markers} marker line${markers > 1 ? 's' : ''}` : ''}${legend ? `, a legend of ${legend}` : ''}, ${labels} texts${textStyles.size ? ` in ${[...textStyles].join(', ')}` : ''}`,
+            `Lyra's ${lines && gradients ? 'nb-chart type="line" (nb-line-chart takes no gradient)' : lines ? 'nb-line-chart' : series.has('bar') && !series.has('line') ? 'nb-bar-chart' : series.has('slice') || series.has('area or slice') ? 'nb-pie-chart, or nb-chart' : 'nb-chart'}, series in ${[...statuses].join(', ') || 'the palette'}${area ? ', area' : ''}${lines && !series.has('point') ? ', [points]="false"' : ''}${grid ? '' : ', [grid]="false"'}${legendAt ? `, legend="${legendAt}"` : statuses.size > 1 ? ', legend="none"' : ''}${settings.length ? `, and the theme's ${settings.join(', ')}` : ''}. Anything else it draws, e.g. a second scale, a band${markers ? ', a marker line' : ''} or a label at a point, is Chart.js's options and plugins on nb-chart.${gradients ? " A gradient is a dataset's scriptable backgroundColor, made with the canvas's createLinearGradient; its line still takes the palette's colour, or its own borderColor." : ''}`
+        )
+    }
+
     const visit = (layer: sketch.Layer) => {
+        if (covered.has(layer.id)) {
+            return
+        }
+        if (isChart(layer)) {
+            describeChart(layer as sketch.Group)
+            // What it draws is the chart's; a component in it, e.g. a button, is checked as usual.
+            for (const inner of everyLayerIn(layer)) {
+                if (inner.type === 'SymbolInstance' && !markOf(inner)) {
+                    visitInstance(inner as sketch.SymbolInstance)
+                }
+                covered.add(inner.id)
+            }
+            return
+        }
         if (layer.type === 'SymbolInstance') {
             visitInstance(layer as sketch.SymbolInstance)
+            return
+        }
+        // Steps in a frame of their own, with connectors between them, e.g. a piece's five stages: a stepper.
+        const steps = layer.type === 'Group' ? (childrenOf(layer).filter((child) => child.type === 'SymbolInstance' && kitSymbols[unmirrored((child as sketch.SymbolInstance).master?.name ?? '')] === 'Stepper Step') as sketch.SymbolInstance[]) : []
+        if (steps.length >= 2) {
+            // Named by orientation, then state, e.g. Stepper Step/Horizontal/Completed.
+            const vertical = steps[0].master?.name.split('/')[1] === 'Vertical'
+            const states = steps.sort((a, b) => (vertical ? a.frame.y - b.frame.y : a.frame.x - b.frame.x)).map((step) => step.master?.name.split('/')[2] ?? '')
+            const current = states.indexOf('Current')
+            const completed = states.flatMap((state, index) => (state === 'Completed' ? [index + 1] : []))
+            add(
+                'Composed',
+                layer,
+                `A ${vertical ? 'vertical' : 'horizontal'} stepper of ${steps.length} steps${completed.length ? `, ${completed.length > 1 ? `steps ${completed.slice(0, -1).join(', ')} and ${completed[completed.length - 1]}` : `step ${completed[0]}`} completed` : ''}${current >= 0 ? `, step ${current + 1} current` : ''}`,
+                `Lyra's nb-stepper${vertical ? ' orientation="vertical"' : ''} with an nb-step for each, [selectedIndex]="${Math.max(0, current)}"${completed.length ? ' and [completed]="true" on the completed ones' : ''}. Its connectors are the stepper's; one that only shows how far along something is needs no content in its steps.`
+            )
+            childrenOf(layer)
+                .filter((child) => child.type !== 'SymbolInstance' && child.sharedStyle && kit.styles[child.sharedStyle.name] === 'Stepper')
+                .forEach((child) => covered.add(child.id))
+        }
+        // Messages in a frame of their own, one below another: a chat's conversation.
+        const messages = layer.type === 'Group' ? (childrenOf(layer).filter((child) => child.type === 'SymbolInstance' && kitSymbols[unmirrored((child as sketch.SymbolInstance).master?.name ?? '')] === 'Chat Message') as sketch.SymbolInstance[]) : []
+        if (messages.length >= 2) {
+            const replies = messages.filter((message) => message.master?.name.endsWith('/Reply')).length
+            add(
+                'Composed',
+                layer,
+                `A conversation of ${messages.length} messages, ${replies} of them replies`,
+                'Lyra\'s nb-chat with an nb-chat-message for each, in their order from the top, [reply]="true" on the replies; the chat\'s header and form are its own, e.g. its title and nb-chat-form.'
+            )
+        }
+        const holder = isShape(layer) ? (layer.parent as sketch.Group | undefined) : undefined
+        const siblings = holder && holder.type !== 'Page' ? childrenOf(holder).filter(isShape) : []
+        // Shapes laid over one another, e.g. a photo, a gradient over it and a wave along its edge, are each described.
+        const overlap = (a: sketch.Layer, b: sketch.Layer) => {
+            const width = Math.min(a.frame.x + a.frame.width, b.frame.x + b.frame.width) - Math.max(a.frame.x, b.frame.x)
+            const height = Math.min(a.frame.y + a.frame.height, b.frame.y + b.frame.height) - Math.max(a.frame.y, b.frame.y)
+            return width > 1 && height > 1 && width * height > 0.25 * Math.min(a.frame.width * a.frame.height, b.frame.width * b.frame.height)
+        }
+        const sideBySide = siblings.every((one, index) => siblings.slice(index + 1).every((other) => !overlap(one, other)))
+        if (holder && siblings.length >= 3 && sideBySide) {
+            if (!shapeRuns.has(holder.id)) {
+                shapeRuns.add(holder.id)
+                const colours = [...new Set(siblings.flatMap((shape) => {
+                    const paint = shape.style as sketch.Style
+                    return [
+                        ...paint.fills.filter((fill) => fill.enabled !== false && fill.fillType === 'Color').map((fill) => fill.swatch?.name ?? String(fill.color).toLowerCase()),
+                        ...paint.borders.filter((border) => border.enabled !== false).map((border) => border.swatch?.name ?? String(border.color).toLowerCase())
+                    ]
+                }))]
+                add('Own drawing', holder, `${siblings.length} shapes side by side${colours.length ? `, in ${colours.slice(0, 3).join(', ')}` : ''}`, 'The design\'s own element, e.g. an SVG or a CSS pattern, with the theme\'s variables for colours that follow the theme.')
+            }
             return
         }
         // A group or frame named like a kit symbol, with its parts, is a copy of it, detached from the kit; one of the
@@ -291,7 +618,44 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         // component in the app.
         const styled = layer.type === 'Group' && !copied && layer.sharedStyle ? kit.styles[layer.sharedStyle.name] : undefined
         if (styled && styled !== 'typography' && styled !== 'the kit' && layer.sharedStyle) {
-            add('Composed', layer, `${styled} composed from its parts, with ${layer.sharedStyle.name}`, `Lyra's ${styled}, with the inputs lyra-kit.json's layerStyles give for ${layer.sharedStyle.name}, holding the design's content.`)
+            // What the frame changes of its style, e.g. a chosen card's thicker border: custom CSS on that one.
+            const own = layer.style as sketch.Style
+            const changed = own.isOutOfSyncWithSharedStyle(layer.sharedStyle)
+                ? [
+                    ...own.borders.filter((border) => border.enabled !== false).map((border) => `${border.thickness ?? 1} px border ${border.swatch?.name ?? String(border.color).toLowerCase()}`),
+                    ...own.fills.filter((fill) => fill.enabled !== false && fill.fillType === 'Color').map((fill) => `fill ${fill.swatch?.name ?? String(fill.color).toLowerCase()}`)
+                ]
+                : []
+            // Its parts drawn in its own styles, e.g. a card's accent along its top: inputs of the component, not drawings.
+            const ownParts = childrenOf(layer).filter((child) => child.type !== 'Text' && child.type !== 'SymbolInstance' && child.sharedStyle && kit.styles[child.sharedStyle.name] === styled)
+            const styles = [layer.sharedStyle.name, ...new Set(ownParts.map((part) => part.sharedStyle?.name ?? ''))]
+            add(
+                'Composed',
+                layer,
+                `${styled} composed from its parts, with ${styles.join(' and ')}${changed.length ? `, changed to ${changed.join(', ')}` : ''}`,
+                `Lyra's ${styled}, with the inputs lyra-kit.json's layerStyles give for ${styles.join(' and ')}, holding the design's content${changed.length ? ', and custom CSS for what the frame changes' : ''}.`
+            )
+            ownParts.forEach((part) => covered.add(part.id))
+            const { header, line } = (styled === 'Card' ? cardHeaderOf(layer as sketch.Group) : undefined) ?? {}
+            if (header) {
+                // Its texts from the top, e.g. a title over its subtitle.
+                const placed = (child: sketch.Layer, top: number): Array<{ text: string, y: number }> =>
+                    child.type === 'Text' ? [{ text: (child as sketch.Text).text, y: top + child.frame.y }] : childrenOf(child).flatMap((inner) => placed(inner, top + child.frame.y))
+                const texts = childrenOf(header)
+                    .flatMap((child) => placed(child, 0))
+                    .sort((a, b) => a.y - b.y)
+                    .map((entry) => entry.text)
+                add(
+                    'Composed',
+                    header,
+                    `A card header drawn on its own, "${texts[0] ?? ''}"${texts.length > 1 ? ` over "${texts[1]}"` : ''}`,
+                    'Lyra\'s nb-card-header at the top of that nb-card, holding these texts: the theme\'s card-header-text-* variables set its font, as the kit\'s Card Header shows it, and its divider is the card\'s.'
+                )
+                covered.add(header.id)
+                if (line) {
+                    covered.add(line.id)
+                }
+            }
             childrenOf(layer).forEach(visit)
             return
         }
@@ -343,7 +707,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             add('Own drawing', layer, `An image, ${sizeOf(layer)}${blendText(fileFormatOf(layer))}${placementOf(layer)}`, 'An image in the app.')
         }
         // A text style of the design's own, e.g. a display size or a third typeface: a typography class of the app's own.
-        const kitTextStyle = (name: string) => !!kit.styles[name] || kit.typography.some((prefix) => name.startsWith(`${prefix}/`))
+        const kitTextStyle = (name: string) => !!ownerOf(name)
         const ownTextStyle = layer.type === 'Text' && layer.sharedStyle && !kitTextStyle(layer.sharedStyle.name) ? layer.sharedStyle : undefined
         if (ownTextStyle) {
             const attributes = fileFormatOf(layer).style?.textStyle?.encodedAttributes
@@ -355,7 +719,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 attributes?.kerning ? `spacing ${Math.round(attributes.kerning * 100) / 100} px` : undefined,
                 transform || undefined
             ]
-            add('Own text style', layer, `${ownTextStyle.name}: ${textLook.filter(Boolean).join(', ')}`, 'A typography class of the app\'s own, with this font, size, line height and spacing; its colour as the design gives it.')
+            add('Own text style', layer, `${ownTextStyle.name}: ${textLook.filter(Boolean).join(', ')}`, 'A typography class of the app\'s own, which theme-files.mjs writes with the theme, over its variables: .' + ownTextStyle.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.')
         }
         // A kit text style with its font, size, line height or spacing changed on the text: a size of the design's own.
         // A library's style doesn't give its values, so they're read from a text that has it unchanged, where one does.
@@ -392,8 +756,15 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             const attributes = fileFormatOf(layer).style?.textStyle?.encodedAttributes
             const font = attributes?.MSAttributedStringFontAttribute?.attributes
             const colour = attributes?.MSAttributedStringColorAttribute
-            const textLook = [font ? `${font.name} ${Math.round(font.size * 100) / 100} px` : undefined, attributes?.paragraphStyle?.minimumLineHeight ? `line ${attributes.paragraphStyle.minimumLineHeight} px` : undefined, colour ? hexOf(colour) : undefined]
-            add('Text without a style', layer, textLook.filter(Boolean).join(', '), `A text style, or a typography class and custom CSS, e.g. for "${String((layer as sketch.Text).text).slice(0, 30)}".`)
+            const transform = ['', 'uppercase', 'lowercase'][attributes?.MSAttributedStringTextTransformAttribute ?? 0]
+            const textLook = [
+                font ? `${font.name} ${Math.round(font.size * 100) / 100} px` : undefined,
+                attributes?.paragraphStyle?.minimumLineHeight ? `line ${attributes.paragraphStyle.minimumLineHeight} px` : undefined,
+                attributes?.kerning ? `spacing ${Math.round(attributes.kerning * 100) / 100} px` : undefined,
+                transform || undefined,
+                colour ? hexOf(colour) : undefined
+            ]
+            add('Text without a style', layer, textLook.filter(Boolean).join(', '), `A text style of the design\'s own, which theme-files.mjs writes as a class for the app, or custom CSS, e.g. for "${String((layer as sketch.Text).text).slice(0, 30)}".`)
         }
         if (layer.type !== 'Artboard') {
             for (const loose of looseColours(fileFormatOf(layer))) {
@@ -405,10 +776,79 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         childrenOf(layer).forEach(visit)
     }
 
+    /**
+     * The texts' dates with weekdays, e.g. `Tue 2 Dec` or `Tuesday, December 2`, checked against the year most of them,
+     * and the years the design names, have: the dates that year has on another weekday are listed, once each.
+     */
+    function checkWeekdays() {
+        const texts: Array<{ text: string, layer: sketch.Layer }> = []
+        const collectTexts = (layer: sketch.Layer) => {
+            if (layer.type === 'Text') {
+                texts.push({ text: (layer as sketch.Text).text, layer })
+            } else if (layer.type === 'SymbolInstance') {
+                ;(layer as sketch.SymbolInstance).overrides
+                    .filter((override) => override.property === 'stringValue' && !override.isDefault)
+                    .forEach((override) => texts.push({ text: String(override.value), layer }))
+            }
+            childrenOf(layer).forEach(collectTexts)
+        }
+        for (const page of doc.pages.filter((candidate) => !kit.pages.includes(candidate.name))) {
+            page.layers.filter((layer) => layer.name !== 'Theme' && layer.name !== 'Check' && !isMirroredBoard(layer)).forEach(collectTexts)
+        }
+        const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+        const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']
+        const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+        const day = '(mon|tue|wed|thu|fri|sat|sun)[a-z]*\\.?,?'
+        const month = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?'
+        const patterns = [new RegExp(`\\b${day}\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s+${month}(?:\\s+(\\d{4}))?`, 'gi'), new RegExp(`\\b${day}\\s+${month}\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?`, 'gi')]
+        const dates: Array<{ phrase: string, weekday: number, month: number, date: number, year?: number, layer: sketch.Layer }> = []
+        for (const { text, layer } of texts) {
+            for (const [index, pattern] of patterns.entries()) {
+                for (const match of text.matchAll(pattern)) {
+                    const [weekday, first, second, year] = [match[1], match[2], match[3], match[4]]
+                    const [date, monthName] = index === 0 ? [first, second] : [second, first]
+                    dates.push({ phrase: match[0], weekday: DAYS.indexOf(weekday.slice(0, 3).toLowerCase()), month: MONTHS.indexOf(monthName.slice(0, 3).toLowerCase()), date: Number(date), ...(year ? { year: Number(year) } : {}), layer })
+                }
+            }
+        }
+        if (!dates.length) {
+            return
+        }
+        const weekdayIn = (year: number, entry: (typeof dates)[number]) => new Date(Date.UTC(year, entry.month, entry.date)).getUTCDay()
+        // The years the design names, e.g. a calendar's `December 2026`, and the years around today.
+        const named = [...new Set(texts.flatMap(({ text }) => [...text.matchAll(/\b(20\d\d)\b/g)].map((match) => Number(match[1]))))]
+        const now = new Date().getFullYear()
+        const candidates = [...new Set([...named, now - 1, now, now + 1])]
+        const fits = (year: number) => dates.filter((entry) => (entry.year ?? year) === year && weekdayIn(year, entry) === entry.weekday).length
+        // The year the design names, e.g. on its calendar, that the most dates fit; else the one around today they fit.
+        const designYear = (named.length ? named : candidates).sort((a, b) => fits(b) - fits(a))[0]
+        const reported = new Set<string>()
+        for (const entry of dates) {
+            const inYear = entry.year ?? designYear
+            const actual = weekdayIn(inYear, entry)
+            if (actual !== entry.weekday && !reported.has(entry.phrase)) {
+                reported.add(entry.phrase)
+                const other = [inYear - 1, inYear + 1].find((candidate) => weekdayIn(candidate, entry) === entry.weekday)
+                add(
+                    'Dates',
+                    entry.layer,
+                    `"${entry.phrase}" is a ${DAY_NAMES[actual]} in ${inYear}${named.includes(inYear) ? ', the year the design names' : ''}${other ? `; a ${DAY_NAMES[entry.weekday]} in ${other}` : ''}`,
+                    'An app works out a date\'s weekday: give the text the weekday its date has, or its sample data the year that has it.'
+                )
+            }
+        }
+    }
+
     // The kit's own pages, and its boards elsewhere, e.g. a design's Theme board, aren't the design, nor are the
     // screens mirrored for right to left, copies of the design's.
     for (const page of doc.pages.filter((candidate) => !kit.pages.includes(candidate.name))) {
         page.layers.filter((layer) => layer.name !== 'Theme' && layer.name !== 'Check' && !isMirroredBoard(layer)).forEach(visit)
+    }
+
+    // Dates with their weekdays, e.g. "Tuesday 2 December": an app works them out, so one the design's year doesn't have
+    // on that weekday can't be shown as drawn.
+    if (!isKitDocument) {
+        checkWeekdays()
     }
 
     // Colour variables of the design's own, e.g. a palette of categories: colours the app defines, as theme variables or
@@ -444,8 +884,36 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     // Every finding, for whoever builds the design, e.g. an agent, in the document's settings, and the rows the Check
     // page lists them in, the same thing on several boards once.
     const rows = [...new Set(findings.map((finding) => finding.kind))].flatMap((kind) => rowsOf(findings.filter((finding) => finding.kind === kind)))
-    sketch.Settings.setDocumentSettingForKey(doc, 'lyra-check', { counts, total: findings.length, rows, findings, checked: new Date().toISOString() })
-    return JSON.stringify({ counts, findings: findings.slice(0, options.limit ?? 200), total: findings.length })
+    const stored: StoredCheck = { counts, total: findings.length, rows, findings, checked: new Date().toISOString() }
+    sketch.Settings.setDocumentSettingForKey(doc, 'lyra-check', stored)
+    return pageOf(stored, options)
+}
+
+/** A check's findings as the document keeps them, with the rows its Check page lists them in. */
+interface StoredCheck {
+    counts: Record<string, number>
+    total: number
+    rows: CheckRow[]
+    findings: CheckFinding[]
+    checked: string
+}
+
+/**
+ * The counts and a page of the findings, of one kind with `kind`, small enough for a tool's reply; `next` is the
+ * `offset` of the page after it, where there's one.
+ */
+function pageOf(stored: StoredCheck, options: CheckOptions): string {
+    const listed = options.kind ? stored.findings.filter((finding) => finding.kind === options.kind) : stored.findings
+    const offset = options.offset ?? 0
+    const end = offset + (options.limit ?? 50)
+    return JSON.stringify({
+        counts: stored.counts,
+        total: stored.total,
+        checked: stored.checked,
+        ...(options.kind ? { kind: options.kind, ofKind: listed.length } : {}),
+        findings: listed.slice(offset, end),
+        ...(end < listed.length ? { next: end } : {})
+    })
 }
 
 /**

@@ -143,7 +143,9 @@ const THEME_COLOURS = [
     'text-primary-color',
     // Fields' and cards' borders.
     'border-basic-color-3',
-    'border-basic-color-4'
+    'border-basic-color-4',
+    // The backdrop under a dialog or a drawer, `Effect/Backdrop`.
+    'overlay-backdrop-background-color'
 ]
 
 /** Variables' prefixes that aren't a component's key, by the group they go in on the Theme board. */
@@ -202,6 +204,11 @@ function knobsOf(formulas: Record<string, string>): ThemeKnob[] {
         }
     }
     bound.forEach(follow)
+    // And the fonts the typographies follow, e.g. `font-family-secondary` for headings and `font-family-mono` for code.
+    const typography = Object.keys(TYPOGRAPHY)
+        .flatMap((category) => ['font-family', 'font-size', 'font-weight', 'line-height'].map((suffix) => `text-${category}-${suffix}`))
+        .filter((variable) => formulas[variable] !== undefined)
+    typography.forEach(follow)
     // A component's own variable that others follow goes with the component, e.g. a slider's track height.
     for (const variable of [...foundations]) {
         if (Object.keys(PREFIXES).some((prefix) => variable.startsWith(`${prefix}-`)) || keys.some(({ key }) => variable.startsWith(`${key}-`))) {
@@ -210,10 +217,7 @@ function knobsOf(formulas: Record<string, string>): ThemeKnob[] {
         }
     }
     const sorted = (set: Set<string>) => [...set].sort()
-    // The typographies' fonts, sizes, weights and line heights, which the text styles follow.
-    const typography = Object.keys(TYPOGRAPHY)
-        .flatMap((category) => ['font-family', 'font-size', 'font-weight', 'line-height'].map((suffix) => `text-${category}-${suffix}`))
-        .filter((variable) => formulas[variable] !== undefined)
+    // The typographies' fonts, sizes, weights and line heights, which the text styles follow, have a section of their own.
     typography.forEach((variable) => foundations.delete(variable))
     // Every text case together, e.g. buttons' and tabs', which the Theme Editor sets at once.
     const textCases = Object.keys(formulas).filter((variable) => variable.endsWith('-text-transform')).sort()
@@ -425,7 +429,7 @@ function checkData(swatches: Record<string, string>): KitCheck {
  * theme, Lyra › Mirror for right to left makes right-to-left copies of the selected screens, and Lyra › Unwrap
  * starters turns the selected starters into their symbols with their looks, to swap for another size, and Lyra ›
  * Update from kit brings a design's symbols and styles up to date with the kit; double-click the
- * bundle to install it. Beside them, `helpers.js` has `resizeLayer` and `setCalendarMonth` for scripts that make a
+ * bundle to install it. Beside them, `helpers.js` has `resizeLayer`, `setCalendarMonth`, `setActiveTab`, `setOverrides` and `makeLogo` for scripts that make a
  * design, `inspect.js` reads a design's screens as JSON, for whoever builds them, and
  * `theme-files.mjs`, run with Node, writes the theme a saved design records to CSS, Sass and JSON files.
  */
@@ -492,8 +496,15 @@ function writePlugin(themeScript: string, checkScript: string, mirrorScript: str
     writeFileSync(join(scripts, 'inspect.js'), inspectScript)
     // For scripts that make a design: resizing a board without scaling it, and setting a calendar's month.
     writeFileSync(join(scripts, 'helpers.js'), helpersScript)
+    // The kit's colour variables by name, which the design's own text styles' colours name.
+    const { formulas: kitFormulas } = JSON.parse(readFileSync(join(kitDir, 'theme.json'), 'utf8')) as { formulas: Record<string, string> }
+    const kitSwatches = Object.fromEntries(Object.keys(kitFormulas).flatMap((key) => {
+        const name = variableName(key)
+        return name ? [[name, key]] : []
+    }))
     const themeFiles = buildSync({
         entryPoints: [join(import.meta.dirname, 'theme-files.ts')],
+        define: { KIT_SWATCHES: JSON.stringify(kitSwatches), KIT_FONTS: JSON.stringify(Object.fromEntries(Object.entries(kitFormulas).filter(([key]) => key.startsWith('font-family-')))) },
         bundle: true,
         write: false,
         format: 'esm',

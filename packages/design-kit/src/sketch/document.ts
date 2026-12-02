@@ -153,3 +153,30 @@ export function restoreOverrides(doc: sketch.Document, instance: sketch.SymbolIn
         }
     }
 }
+
+/**
+ * The names of the layers on an override's way, e.g. `Input/Body`, through the symbols it swaps: what `inspect.js`
+ * names an override by, with its property, e.g. `Input/Body layerStyle`, and what `setOverrides` takes.
+ */
+export function overridePathOf(doc: sketch.Document, instance: sketch.SymbolInstance, override: sketch.Override): string {
+    const names: string[] = []
+    let master = instance.master
+    const ids = override.path.split('/')
+    for (let depth = 0; depth < ids.length && master; depth++) {
+        const find = (container: sketch.Layer): sketch.Layer | undefined => {
+            for (const child of childrenOf(container)) {
+                const hit = child.id === ids[depth] ? child : find(child)
+                if (hit) {
+                    return hit
+                }
+            }
+            return undefined
+        }
+        const found = find(master)
+        names.push(found?.name ?? ids[depth])
+        const path = ids.slice(0, depth + 1).join('/')
+        const swap = instance.overrides.find((candidate) => candidate.property === 'symbolID' && candidate.path === path && !candidate.isDefault)
+        master = swap ? doc.getSymbolMasterWithID(String(swap.value)) : (found as sketch.SymbolInstance | undefined)?.master
+    }
+    return names.join('/')
+}
