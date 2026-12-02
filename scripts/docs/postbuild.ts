@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { join, resolve } from 'node:path'
 import { docsPages } from '../../packages/docs/src/pages.ts'
 import { structure } from '../../packages/docs/src/structure.ts'
+import { writeMarkdown } from './markdown.ts'
 
 /**
  * Runs after `ng build docs`, which prerenders the home page and every docs page into its own index.html:
@@ -10,7 +11,8 @@ import { structure } from '../../packages/docs/src/structure.ts'
  * - any other route without one gets the app as the browser renders it, so deep links work on GitHub Pages;
  * - 404.html is that app too, for the routes that are never prerendered, such as the live examples;
  * - sitemap.xml lists the prerendered pages, at the URLs their canonical links name; the paths that only redirect,
- *   e.g. to a component's first tab, are left out.
+ *   e.g. to a component's first tab, are left out;
+ * - each page is there as Markdown too, beside it, with llms.txt listing them (see markdown.ts).
  */
 
 const root = resolve(import.meta.dirname, '..', '..')
@@ -52,6 +54,9 @@ ${prerendered.map((page) => `  <url>\n    <loc>${siteUrl}${page}/</loc>\n  </url
 `
 )
 console.log(`${pages.length - shells} pages prerendered, ${shells} routes given the app, a sitemap with ${prerendered.length + 1} pages`)
+
+const markdown = writeMarkdown({ dist, publicDir: join(root, 'packages', 'docs', 'public'), structure, siteUrl })
+console.log(`${markdown} pages as Markdown, listed in llms.txt`)
 
 /** A page that sends its reader on to another, as Angular prerenders a route's redirect. */
 function redirect(url: string): string {
