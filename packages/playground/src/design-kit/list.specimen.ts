@@ -3,7 +3,7 @@ import { NbListComponent, NbListItemComponent, NbListItemDescriptionComponent, N
 
 import { kit } from './specimen'
 
-/** A list of people, each with a title and a description. */
+/** A list of people, each with a title and a description under it, as the list's docs write an item. */
 @Component({
     template: `
         <div class="specimens">
@@ -11,8 +11,10 @@ import { kit } from './specimen'
                 style="width: 20rem">
                 @for (person of people; track person.name) {
                 <nb-list-item>
-                    <nb-list-item-title>{{ person.name }}</nb-list-item-title>
-                    <nb-list-item-description>{{ person.role }}</nb-list-item-description>
+                    <nb-list-item-title>
+                        {{ person.name }}
+                        <nb-list-item-description>{{ person.role }}</nb-list-item-description>
+                    </nb-list-item-title>
                 </nb-list-item>
                 }
             </nb-list>

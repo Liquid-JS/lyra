@@ -15,7 +15,9 @@ import { combinations, kit, SIZES, STATUSES } from './specimen'
                 [size]="drop.size"
                 [shape]="drop.shape"
                 [status]="drop.status"
-                [disabled]="drop.state === 'disabled'" />
+                [disabled]="drop.state === 'disabled'"
+                [fullWidth]="drop.fullWidth"
+                [style.width]="drop.fullWidth ? '20rem' : null" />
             }
         </div>
     `,
@@ -23,10 +25,15 @@ import { combinations, kit, SIZES, STATUSES } from './specimen'
 })
 export class FileDropSpecimenComponent {
     readonly kit = kit
-    readonly drops = combinations({
-        size: SIZES,
-        shape: ['rectangle', 'semi-round', 'round'] as const,
-        status: STATUSES,
-        state: ['default', 'hover', 'focus', 'drag-over', 'disabled'] as const
-    })
+    readonly drops = [
+        ...combinations({
+            size: SIZES,
+            shape: ['rectangle', 'semi-round', 'round'] as const,
+            fullWidth: [false],
+            status: STATUSES,
+            state: ['default', 'hover', 'focus', 'drag-over', 'disabled'] as const
+        }),
+        // As wide as its container, as fullWidth makes it, in each size and shape; its looks are the others'.
+        ...combinations({ size: SIZES, shape: ['rectangle', 'semi-round', 'round'] as const, fullWidth: [true], status: ['basic'] as const, state: ['default', 'drag-over'] as const })
+    ]
 }

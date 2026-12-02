@@ -5,6 +5,10 @@
  * symbols show when placed; the starter set is made at its symbol inputs.
  */
 
+/** Whether an element is one a spec's `sized` names, by its tag or one of its classes. */
+export const isSized = (element: { tag: string, classes: string[] }, sized: ReadonlyArray<string> = []) =>
+    sized.includes(element.tag) || element.classes.some((name) => sized.includes(`.${name}`))
+
 export interface ComponentSpec {
     /** The component's name in the kits, e.g. `Alert`. */
     name: string
@@ -51,7 +55,10 @@ export interface ComponentSpec {
     slots?: string[]
     /** Parts whose fill colour a design sets, e.g. a swatch's: their fill's colour is an override. */
     recolour?: string[]
-    /** Parts whose look a design chooses from the component's styles, e.g. a stepper's connectors: their style is an override. */
+    /**
+     * Parts whose look a design chooses from the component's styles, e.g. a stepper's connectors, or whose text a design
+     * sets in another typography, e.g. a table cell's: their style is an override.
+     */
     restyle?: string[]
     /** Gives every element a part, and so a style, of its own, for content that repeats elements, e.g. markdown. */
     uniqueParts?: boolean
@@ -83,6 +90,11 @@ export interface ComponentSpec {
     grows?: string[]
     /** Parts as wide as a share of their parent, which scale with it, e.g. a progress bar's value. */
     relative?: string[]
+    /**
+     * Elements whose size the theme sets though the layout places them, by their tags or classes, e.g. a progress bar's
+     * track, as tall as `progress-bar-medium-height`: their sizes follow the theme as those placed on their own do.
+     */
+    sized?: string[]
     /** Parts that keep their place at a share of their parent's width as it scales, e.g. a slider's thumb. */
     floats?: string[]
     /** Rows whose parts share their width alike, as it's drawn narrower or wider, e.g. a calendar's weeks. */
@@ -114,7 +126,7 @@ const title = (word: string) => word.charAt(0).toUpperCase() + word.slice(1)
 export const COMPONENTS: Record<string, ComponentSpec> = {
     'button': {
         name: 'Button',
-        code: { inputs: { icon: 'An `<nb-icon>` before the text (`start`) or after it (`end`).' } },
+        code: { inputs: { icon: 'An `<nb-icon>` before the text (`start`) or after it (`end`).' }, notes: ['A ghost button whose label lines up with the content beside it, e.g. at a card\'s edge, is `edge="start"` or `edge="end"`: its box reaches past by its inset. At a phone page\'s own edge, 1rem from the window, a medium or larger one would reach past the window: make it small there, or leave `edge` off.'] },
         selector: '[nbButton]',
         refInputs: { fullWidth: { classes: { 'full-width': 'true' }, otherwise: 'false' } },
         page: 'Buttons',
@@ -162,7 +174,10 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'radio': {
         name: 'Radio',
-        code: { inputs: { value: 'Whether it is `checked`: the group\'s value is its `value`.' } },
+        code: {
+            inputs: { value: 'Whether it is `checked`: the group\'s value is its `value`.' },
+            notes: ['A `basic` radio is primary once checked, as `Radio/…/Basic/…/Checked` is drawn: a group whose checked radio is drawn `Primary` and the others `Basic` is `basic` throughout, its `status` on `nb-radio-group`.']
+        },
         selector: 'nb-radio',
         page: 'Form controls',
         board: 'Radios',
@@ -194,18 +209,20 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             inputs: {
                 kind: 'A cell of an `<nb-calendar-range>` (`range`) or an `<nb-calendar>`.',
                 size: 'The calendar\'s `size`.',
-                state: 'The calendar\'s value: its `date` (`selected`) or `range` (`range start`, `in range`, `range end`), with today from `NbDateService.today()`, days outside `min`, `max` or `filter` disabled, and the days of the months around it (`other month`).'
+                state: 'The calendar\'s value: its `date` (`selected`) or `range` (`range start`, `in range`, `range end`), with today from `NbDateService.today()`, days outside `min`, `max` or `filter` disabled, and the days of the months around it (`other month`).',
+                marked: 'The calendar\'s `marked` returns `true` for the day, e.g. one with an event; its `markedLabel` says what a mark means.'
             }
         },
         selector: 'nb-calendar-day-cell, nb-calendar-range-day-cell',
         page: 'Form controls',
         board: 'Calendar cells',
-        symbol: { kind: size, size, state: (value) => String(value).split(' ').map(title).join(' ') },
+        symbol: { kind: size, size, state: (value) => String(value).split(' ').map(title).join(' '), marked: (value) => (value === true || value === 'true' ? 'Marked' : '') },
         style: [],
-        starter: { kind: 'single', size: 'medium', state: 'default' },
+        starter: { kind: 'single', size: 'medium', state: 'default', marked: false },
         refInputs: {
             kind: { classes: { 'range-cell': 'range' }, otherwise: 'single' },
             size: { classes: { 'size-large': 'large' }, otherwise: 'medium' },
+            marked: { classes: { marked: 'true' }, otherwise: 'false' },
             state: {
                 classes: { 'start': 'range start', 'end': 'range end', 'in-range': 'in range', 'selected': 'selected', 'today': 'today', 'disabled': 'disabled', 'bounding-month': 'other month' },
                 otherwise: 'default'
@@ -218,7 +235,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Calendar',
         code: {
             inputs: { kind: '`range` is `<nb-calendar-range>`.', view: '`startView`.' },
-            notes: ['A calendar is as wide as `calendar-width`, or narrower where it has less room, whatever room it has more; one drawn wider sets `--calendar-width` on it.', 'A calendar is a form control: `formControl`, `ngModel` or `formField` gives it its selected date or range, as a form sets and restores it.']
+            notes: ['A calendar is as wide as `calendar-width`, a large one `calendar-large-width`, or narrower where it has less room, whatever room it has more; one drawn wider sets its size\'s variable on it, e.g. `--calendar-large-width` for `size="large"`.', 'A calendar is a form control: `formControl`, `ngModel` or `formField` gives it its selected date or range, as a form sets and restores it.', 'Its weeks start on the locale\'s first day, Sunday in `en-US`: one drawn from Monday, as its weekday names show, is `[firstDayOfWeek]="1"`, which keeps the app\'s locale and its date formats.']
         },
         page: 'Form controls',
         board: 'Calendars',
@@ -394,13 +411,15 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'alert': {
         name: 'Alert',
-        code: { notes: ['Its `size` gives it a fixed height, e.g. `alert-medium-height`, as the symbols are drawn; an alert drawn as tall as its text is one without a `size`.'] },
+        code: { notes: ['Its `size` gives it a fixed height, e.g. `alert-medium-height`, as the symbols are drawn; `Alert/Auto/…`, as tall as its text, is one without a `size`.'] },
         page: 'Feedback',
         board: 'Alerts',
         // Outline alerts have a border the filled ones don't, which moves their content.
-        symbol: { size, appearance: size, closable: (value) => (value ? 'Closable' : 'Plain') },
+        // Without a size, `Auto`, as tall as its text, which wraps at the width it's drawn at.
+        symbol: { size: (value) => (value ? size(value) : 'Auto'), appearance: size, closable: (value) => (value ? 'Closable' : 'Plain') },
         style: ['appearance', 'status'],
-        starter: { size: 'medium', closable: false, appearance: 'filled', status: 'primary' }
+        starter: { size: 'medium', closable: false, appearance: 'filled', status: 'primary' },
+        wraps: ['Text']
     },
     'badge': {
         name: 'Badge',
@@ -476,9 +495,14 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     'tag': {
         name: 'Tag',
         code: { notes: ['Tags side by side are an `<nb-tag-list>`\'s, which wraps them onto more lines; with `wrap="false"` they stay on one line that scrolls sideways, e.g. a phone\'s filters.'] },
+        selector: 'nb-tag',
         page: 'Form controls',
         board: 'Tags',
-        symbol: { size, removable: (value) => (value ? 'Removable' : 'Plain') },
+        // Inside another component, e.g. at a list item's end, it's an instance of its symbol, which a design swaps.
+        refInputs: { removable: { has: { '.nb-tag-remove': 'true' }, otherwise: 'false' } },
+        // Its text where another component holds it, e.g. a table cell's status.
+        refTexts: true,
+        symbol: { size, removable: (value) => (value === true || value === 'true' ? 'Removable' : 'Plain') },
         style: ['appearance', 'status', 'state'],
         starter: { size: 'medium', removable: false, appearance: 'filled', status: 'primary', state: 'default' },
         parts: { 'span': 'Label', '.nb-tag-remove': 'Remove' }
@@ -525,9 +549,9 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         page: 'Form controls',
         board: 'File drops',
         // Dragging over shows an overlay in place of the prompt.
-        symbol: { size, shape: size, state: (value) => (value === 'drag-over' ? 'Drag Over' : 'Prompt') },
+        symbol: { size, shape: size, state: (value) => (value === 'drag-over' ? 'Drag Over' : 'Prompt'), fullWidth: (value) => (value === true || value === 'true' ? 'Full Width' : '') },
         style: ['status', 'state'],
-        starter: { size: 'medium', shape: 'rectangle', status: 'basic', state: 'default' },
+        starter: { size: 'medium', shape: 'rectangle', status: 'basic', state: 'default', fullWidth: false },
         parts: { '.prompt': 'Prompt' }
     },
     'breadcrumbs': {
@@ -552,9 +576,11 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Page Indicator',
         page: 'Navigation',
         board: 'Page indicators',
-        symbol: {},
+        code: { inputs: { page: 'Its `page`, from 0: the current dot, of its `count`, five as drawn.' } },
+        // A current dot is wider than the others, so each page has a symbol of its own.
+        symbol: { page: (value) => `Page ${Number(value) + 1}` },
         style: ['status'],
-        starter: { status: 'primary' },
+        starter: { status: 'primary', page: 1 },
         parts: { 'root': 'Page Indicator', '.active': 'Current Dot', '.page-dot': 'Dot' }
     },
     'tabset': {
@@ -580,8 +606,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Tab',
         code: {
             class: 'NbTabComponent',
-            inputs: { content: 'A `tabTitle`, with a `tabIcon` (`icon`) or a `badgeText` (`badge`).', state: '`active` is the tab\'s `active`, `disabled` its `disabled`; `hover` comes with interaction.' },
-            notes: ['Tabs that switch content in the page are an `<nb-tabset>`\'s; tabs that link to pages, e.g. a header\'s navigation, are an `<nb-route-tabset [tabs]>` with `outlet="false"`, which looks the same by its own `route-tabset-*` variables.']
+            inputs: { content: 'A `tabTitle`, with a `tabIcon` (`icon`) or a `badgeText` (`badge`), whose colour is `badgeStatus`, or `badgeDot` for a dot alone.', state: '`active` is the tab\'s `active`, `disabled` its `disabled`; `hover` comes with interaction.' },
+            notes: ['Tabs that switch content in the page are an `<nb-tabset>`\'s; tabs that link to pages, e.g. a header\'s navigation, are an `<nb-route-tabset [tabs]>` with `outlet="false"`, which looks the same by its own `route-tabset-*` variables.', 'A tab\'s badge is drawn `danger`: another colour is a `Badge/<Status>` style on its `Badge`, e.g. `Badge/Primary`, its `badgeStatus` in code.']
         },
         // A tabset's tabs are these, so a design shows which is active by their looks.
         selector: 'nb-tabset li.tab',
@@ -595,6 +621,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: { content: size },
         style: ['state'],
         starter: { content: 'text', state: 'default' },
+        // A badge's colour is its status, which a design chooses.
+        restyle: ['Badge'],
         parts: { 'root': 'Tab', '.tab-link': 'Link', '.tab-text': 'Title', 'nb-icon': 'Icon', 'nb-badge': 'Badge' }
     },
     'actions': {
@@ -647,13 +675,16 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'stepper': {
         name: 'Stepper',
-        code: { notes: ['On a screen up to 576 px wide, a horizontal stepper shows the current step\'s label alone, under the steps\' indexes; a phone screen that shows every label is `compact="false"`.', 'A connector has the look of the step before it: after a completed step, `Stepper Past Connector`; give a connector that look where the design completes the step before it, as code does.'] },
+        code: { inputs: { device: 'The window\'s width: up to 576 px, a phone\'s, a horizontal stepper shows the current step\'s label alone, unless `compact="false"`.' }, notes: ['On a screen up to 576 px wide, a horizontal stepper shows the current step\'s label alone, under the steps\' indexes; a phone screen that shows every label is `compact="false"`.', 'A connector has the look of the step before it: after a completed step, `Stepper Past Connector`; give a connector that look where the design completes the step before it, as code does.', 'Its upcoming connectors are the page\'s colour, `background-basic-color-3`: on the page itself rather than a card, they need their own, e.g. `stepper-connector-background-color: var(--border-basic-color-4)`.'] },
         page: 'Navigation',
         board: 'Steppers',
-        symbol: { orientation: size },
+        // A phone's window shows a horizontal stepper's current label alone, which a resized symbol can't.
+        variants: ['device=laptop', 'device=phone'],
+        viewports: { 'device=phone': { width: 390, height: 844 } },
+        symbol: { orientation: size, device: (value) => (value === 'phone' ? 'Phone' : '') },
         style: [],
         restyle: ['Connector', 'Past Connector'],
-        starter: { orientation: 'horizontal' },
+        starter: { orientation: 'horizontal', device: 'laptop' },
         parts: {
             'root': 'Stepper',
             '.completed': 'Completed Step',
@@ -834,11 +865,11 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Route Tab',
         code: {
             class: 'NbRouteTabsetComponent',
-            notes: ['A tab of an `<nb-route-tabset [tabs]>`, which it draws for each of its `tabs`: an `NbRouteTab`.'],
+            notes: ['A tab of an `<nb-route-tabset [tabs]>`, which it draws for each of its `tabs`: an `NbRouteTab`.', 'A tab\'s badge is drawn `danger`: another colour is a `Badge/<Status>` style on its `Badge`, e.g. `Badge/Primary`, its `badgeStatus` in code.'],
             inputs: {
                 appearance: 'The route tabset\'s `appearance`.',
-                content: 'The tab\'s `title`, with an `icon` (`icon`) or a `badgeText` (`badge`); a `bar`\'s tabs have an icon over their title.',
-                state: 'The tab whose `route` is the page\'s is `active`, one with `disabled` is `disabled`; `hover` comes with interaction.'
+                content: 'The tab\'s `title`, with an `icon` (`icon`) or a `badgeText` (`badge`), whose colour is `badgeStatus`, or `badgeDot` for a dot alone; a `bar`\'s tabs have an icon over their title.',
+                state: 'The tab whose `route` is the page\'s is `active`, one with `disabled` is `disabled`; `hover` comes with interaction. A section\'s tab active on its sub-pages too, e.g. a piece\'s page under Pieces, takes `activeLinkOptions: { exact: false }`.'
             }
         },
         selector: 'nb-route-tabset .route-tab',
@@ -855,6 +886,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['appearance', 'state'],
         labels: { appearance: { tabs: 'Tabs', bar: 'Bar' } },
         starter: { appearance: 'tabs', content: 'text', state: 'default' },
+        // A badge's colour is its status, which a design chooses.
+        restyle: ['Badge'],
         parts: { 'root': 'Tab', '.tab-link': 'Link', '.tab-icon': 'Icon Box', '.tab-text': 'Title', 'nb-badge': 'Badge' }
     },
     // An app's screen that adapts to the device: on a laptop or a tablet, a header with its tabs, actions and user; on
@@ -872,6 +905,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
                 '`Adaptive Layout/Brand` is the app\'s own brand, e.g. its logo, in the header\'s markup: a design swaps it for a symbol of its own.',
                 'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px: for a block that runs edge to edge, e.g. a hero, set them to 0 and pad your own content.',
                 'A phone top bar that shows fewer actions than the laptop\'s header, without a menu for the others, shows each with `*nbShownAbove` or `*nbShownBelow` rather than `collapse`.',
+                'On a tablet, below `lg`, 992 px, the header\'s user is its picture alone, `[onlyPicture]` from `NbThemeService.breakpoint()`, so the tabs have room beside the actions; a header with more than four tabs, or long titles, folds them into a menu there too, `collapse="menu" below="lg"`.',
                 'One `<nb-layout>` at every size: an `<nb-layout-header fixed>` with the brand, an `<nb-route-tabset *nbShownAbove="\'md\'" outlet="false">` (with `showIcons="false"` where the header\'s tabs are text and the phone bar\'s have icons) and an `<nb-actions collapse="menu" below="md">` whose last action holds the `<nb-user>` above `md`; on a phone, a menu button before the brand that opens an `<nb-sidebar fixed drawer tag="drawer">` with `NbSidebarService.toggle(false, \'drawer\')`; an `<nb-layout-column>` with the page; and an `<nb-layout-footer fixed *nbShownBelow="\'md\'">` with an `<nb-route-tabset appearance="bar" outlet="false">`. The Layout, Sidebar, Actions and Tabs pages show each part.'
             ]
         },
@@ -925,6 +959,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['status'],
         starter: { shape: 'bar', size: 'medium', value: 60, status: 'primary' },
         relative: ['Value'],
+        sized: ['nb-progress-bar', '.progress-container', '.progress-value'],
         parts: { 'root': 'Progress Bar', '::before': 'Ring', '.progress-container': 'Track', '.progress-value': 'Value', '.progress-ring-content': 'Content' }
     },
     'spinner': {
@@ -952,15 +987,21 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: {},
         style: [],
         starter: {},
+        wraps: ['Item Title'],
         parts: { 'root': 'List', 'nb-list-item': 'Item', 'nb-list-item-title': '{parent} Title', 'nb-list-item-description': '{parent} Description' }
     },
     'list-item': {
         name: 'List Item',
+        code: { inputs: { end: 'An `<nb-list-item-actions>` after the title (`Actions`), with what\'s at the item\'s end, e.g. a tag, a badge or a button.' } },
         page: 'Content',
         board: 'List items',
-        symbol: {},
+        // With what's at its end, a tag a design swaps for another component, e.g. a badge or a button.
+        symbol: { end: (value) => (value === 'actions' ? 'Actions' : '') },
+        refInputs: { end: { has: { 'nb-list-item-actions': 'actions' }, otherwise: 'none' } },
         style: [],
         starter: {},
+        // Its title takes the row's room, and its texts wrap there, as drawn wider or narrower.
+        wraps: ['Title'],
         parts: { 'root': 'Item', 'nb-list-item-title': 'Title', 'nb-list-item-description': 'Description' }
     },
     'accordion': {
@@ -1049,7 +1090,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
                 'It\'s the dialog `NbDialogService.confirm()` opens: its `title`, `message`, `confirmText`, `cancelText` and the confirm button\'s `status`. For other content, `open()` a component of your own with a card, as the guide\'s Dialogs compose one.',
                 'A dialog opens in the middle of the window: place it as drawn with the `position` and `positionOffset` of its config, e.g. `top` and `150px`.',
                 'Its container clips what runs past it, e.g. the card\'s shadow from the theme\'s `shadow`: draw what\'s around a dialog, e.g. a shadow or a glow, on the overlay pane, with the config\'s `dialogClass`.',
-                'The confirm dialog is as wide as its content, up to 32rem; a narrower drawing is a `max-width` of your own on `nb-confirm-dialog`.'
+                'The confirm dialog is as wide as its content, up to 32rem; a narrower drawing is a `max-width` of your own on `nb-confirm-dialog` in the app\'s styles, e.g. `nb-confirm-dialog { max-width: 26rem; }`.'
             ]
         },
         page: 'Feedback',
@@ -1100,13 +1141,18 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'table-cell': {
         name: 'Table Cell',
-        code: { class: 'NbTableComponent' },
+        code: {
+            class: 'NbTableComponent',
+            notes: ['A column in another text style, e.g. `Code/Hint` for dates or weights, is its cells\' text set so in code, e.g. a class on the column\'s cells with that text style\'s `css` variables.', 'A row is as tall as its tallest cell: one holding a tag is taller than one of text.'],
+            inputs: { content: 'What the cell holds: its `text`, or a `tag`, e.g. a status, an `nb-tag size="small"` in the `td`, whose look the design swaps.' }
+        },
         page: 'Content',
         board: 'Table cells',
-        symbol: {},
+        symbol: { content: (value) => (value === 'tag' ? 'Tag' : '') },
         style: [],
-        starter: {},
-        parts: { root: 'Cell' }
+        starter: { content: 'text' },
+        parts: { root: 'Cell' },
+        restyle: ['Text']
     },
     'tree-grid': {
         name: 'Tree Grid',
@@ -1122,7 +1168,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         code: {
             inputs: { device: 'Its width: a chat takes its container\'s, and its messages wrap at it, as they do at a phone\'s.' },
             notes: [
-                'A message\'s text wraps at the width its bubble is drawn at; in code a bubble grows to the room beside the avatar before its text wraps, or as wide as the theme\'s `chat-message-max-width` lets it, e.g. `75%`: draw a long message\'s bubble that wide, or set it to the width drawn.',
+                'A message\'s text wraps at the width its bubble is drawn at; in code a bubble grows to the room beside the avatar before its text wraps, or as wide as the theme\'s `chat-message-max-width` lets it, e.g. `75%`: draw a long message\'s bubble that wide, or set it to the width drawn. A conversation of `Chat Message` symbols in a frame is the chat\'s messages, in their order.',
                 'Its height: a `size`, or its container\'s. Drawn shorter than its six messages, it shows those that fit, as code scrolls to the rest.'
             ]
         },
@@ -1145,6 +1191,29 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             '.sender': '{parent} Sender',
             '.text': '{parent} Text',
             'nb-chat-form': 'Form'
+        }
+    },
+    // A chat's message, for a design's own conversation: messages of their own widths, stacked in a frame.
+    'chat-message': {
+        name: 'Chat Message',
+        code: {
+            class: 'NbChatMessageComponent',
+            inputs: { reply: 'The message is `reply`, the user\'s own, on the other side.' },
+            notes: ['A `<nb-chat-message>` in an `<nb-chat>`, with its `message`, `sender` and `date`: messages composed in a frame are the chat\'s, in their order. Its bubble grows with its text up to `chat-message-max-width` of the chat\'s width, then wraps; a message drawn at the width its text wraps at matches that.']
+        },
+        page: 'Content',
+        board: 'Chat messages',
+        symbol: { reply: (value) => (value ? 'Reply' : 'Message') },
+        style: [],
+        starter: { reply: false },
+        wraps: ['Bubble Content Text'],
+        parts: {
+            'root': 'Message',
+            'nb-chat-avatar': 'Avatar',
+            '.message': 'Bubble',
+            'nb-chat-message-text': '{parent} Content',
+            '.sender': '{parent} Sender',
+            '.text': '{parent} Text'
         }
     },
     'markdown-viewer': {
@@ -1180,6 +1249,10 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'chart': {
         name: 'Chart',
+        code: {
+            class: 'NbChartComponent',
+            notes: ['Lyra\'s charts as Chart.js draws them in the kit\'s own theme, as shapes and texts, which a theme doesn\'t change: draw a design\'s charts with the `Chart Mark` styles, in a frame named `Chart`, and the check says what nb-chart takes for them.']
+        },
         page: 'Content',
         board: 'Charts',
         symbol: {},
@@ -1187,6 +1260,31 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         starter: {},
         uniqueParts: true,
         parts: { root: 'Chart' }
+    },
+    // The marks a design draws its own charts with, in the theme's chart variables and the series' statuses.
+    'chart-mark': {
+        name: 'Chart Mark',
+        code: {
+            class: 'NbChartComponent',
+            notes: [
+                'A chart a design draws with Sketch\'s tools and these styles, e.g. bars in `Chart Mark/Bar/Primary` and a line, straight or curved, as a path in `Chart Mark/Line/Primary`, a border `chart-line-width` wide: in code an `nb-chart`, or `nb-line-chart`, `nb-bar-chart` or `nb-pie-chart`, whose series take their styles\' statuses, e.g. `status: \'primary\'` or `palette`.',
+                'The styles follow the theme\'s `chart-*` variables, e.g. `chart-line-width`, `chart-point-radius`, `chart-bar-border-radius` and `chart-grid-width`, as nb-chart does: a design that draws a mark otherwise, e.g. a thinner line, sets that variable in the theme, or the chart\'s Chart.js options.',
+                'Everything else a chart draws, e.g. a second scale, a band or a label at a point, is Chart.js\'s: `nb-chart`\'s `options` and `plugins`.'
+            ],
+            inputs: {
+                mark: 'What it draws: a series\' `line`, a border for a path of any shape, the `area` under it (a line chart\'s `area`), a `bar`, a `point` (a line chart\'s `points`), a pie\'s `slice`, a `grid` line (`grid`), an `axis` line (`axes`), an axis\'s `label` or the legend\'s `text`.',
+                status: 'The series\' status, the colour Chart.js draws it in: `NbChartSeries.status`, or `palette`; basic draws in the hint colour.'
+            }
+        },
+        page: 'Content',
+        board: 'Chart marks',
+        symbol: { mark: (value) => title(String(value)) },
+        // Each mark in each status a style and a starter of its own, e.g. Chart Mark/Bar/Success.
+        style: ['mark', 'status'],
+        starter: { mark: 'line', status: 'primary' },
+        // Grid and axis lines, and points, as big as the theme draws them.
+        sized: ['.grid', '.axis', '.point'],
+        parts: { root: 'Mark' }
     },
     'audio': {
         name: 'Audio Player',

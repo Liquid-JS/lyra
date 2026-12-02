@@ -5,13 +5,17 @@ import {
     NbCardFooterComponent,
     NbCardHeaderComponent,
     NbCardMediaDirective,
+    NbDataTableModule,
     NbListComponent,
+    NbListItemActionsComponent,
     NbListItemComponent,
     NbListItemDescriptionComponent,
     NbListItemTitleComponent,
     NbMenuComponent,
     NbTabComponent,
     NbTabsetComponent,
+    NbTagComponent,
+    nbTableDataSource,
     type NbMenuItem
 } from '@liquid-js/lyr-core'
 
@@ -58,6 +62,17 @@ const MENU_KINDS: Record<string, string> = {
                     [tabIcon]="tab.content === 'icon' ? 'activity-outline' : ''">Activity content</nb-tab>
             </nb-tabset>
             }
+            <!-- A cell of text, in a table of text alone: as tall as its text and padding. -->
+            <nb-card style="width: 20rem">
+                <table nbTable [dataSource]="plainRows">
+                    <ng-container nbColumnDef="name">
+                        <th nbHeaderCell *nbHeaderCellDef>Name</th>
+                        <td nbCell *nbCellDef="let row; of: plainRows" [attr.data-kit]="row.first ? kit('table-cell', { content: 'text' }) : null">{{ row.name }}</td>
+                    </ng-container>
+                    <tr nbHeaderRow *nbHeaderRowDef="['name']"></tr>
+                    <tr nbRow *nbRowDef="let row; of: plainRows; columns: ['name']"></tr>
+                </table>
+            </nb-card>
             @for (sort of sorts; track sort) {
             <div class="kit-table"
                 [attr.data-sort]="sort"
@@ -66,9 +81,23 @@ const MENU_KINDS: Record<string, string> = {
             </div>
             }
             <nb-list style="width: 20rem">
-                <nb-list-item [attr.data-kit]="kit('list-item', {})">
-                    <nb-list-item-title>Jane Doe</nb-list-item-title>
-                    <nb-list-item-description>Designer</nb-list-item-description>
+                <!-- A title over its description, as the list's docs write an item. -->
+                <nb-list-item [attr.data-kit]="kit('list-item', { end: 'none' })">
+                    <nb-list-item-title>
+                        Jane Doe
+                        <nb-list-item-description>Designer</nb-list-item-description>
+                    </nb-list-item-title>
+                </nb-list-item>
+                <!-- With what's at its end, e.g. a status: a tag, which a design swaps for another component. -->
+                <nb-list-item [attr.data-kit]="kit('list-item', { end: 'actions' })">
+                    <nb-list-item-title>
+                        Jane Doe
+                        <nb-list-item-description>Designer</nb-list-item-description>
+                    </nb-list-item-title>
+                    <nb-list-item-actions>
+                        <nb-tag text="Tag"
+                            size="small" />
+                    </nb-list-item-actions>
                 </nb-list-item>
             </nb-list>
             <nb-card style="width: 20rem">
@@ -95,6 +124,7 @@ const MENU_KINDS: Record<string, string> = {
         NbTabComponent,
         NbListComponent,
         NbListItemComponent,
+        NbListItemActionsComponent,
         NbListItemTitleComponent,
         NbListItemDescriptionComponent,
         NbCardComponent,
@@ -102,6 +132,8 @@ const MENU_KINDS: Record<string, string> = {
         NbCardBodyComponent,
         NbCardFooterComponent,
         NbCardMediaDirective,
+        NbTagComponent,
+        NbDataTableModule,
         TableShowcaseComponent
     ]
 })
@@ -114,6 +146,7 @@ export class PartsSpecimenComponent {
     readonly tabs = combinations({ content: ['text', 'icon', 'badge'] as const, state: ['default', 'hover', 'active', 'disabled'] as const })
     readonly sorts = ['none', 'asc', 'desc'] as const
     readonly cardStatuses = ['', ...STATUSES]
+    readonly plainRows = nbTableDataSource({ data: [{ name: 'Jane Doe', first: true }, { name: 'John Smith', first: false }] })
 
     constructor() {
         afterNextRender(() => {
@@ -178,8 +211,9 @@ export class PartsSpecimenComponent {
         for (const table of Array.from(root.querySelectorAll<HTMLElement>('.kit-table'))) {
             const sort = table.dataset['sort'] ?? 'none'
             table.querySelector('th')?.setAttribute('data-kit', kit('table-header-cell', { sort }))
+            // A cell that holds a tag, e.g. a status: as tall as the tag and the cell's padding.
             if (sort === 'none') {
-                table.querySelector('td')?.setAttribute('data-kit', kit('table-cell', {}))
+                table.querySelector('td:has(nb-tag)')?.setAttribute('data-kit', kit('table-cell', { content: 'tag' }))
             }
         }
     }

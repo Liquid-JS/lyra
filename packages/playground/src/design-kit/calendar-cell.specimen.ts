@@ -23,17 +23,19 @@ const STATES: ReadonlyArray<[string, string]> = [
         <div class="specimens">
             @for (calendar of calendars; track $index) {
             @if (calendar.kind === 'range') {
-            <nb-calendar-range [attr.data-cells]="kit('calendar-cell', calendar)"
+            <nb-calendar-range [attr.data-cells]="kit('calendar-cell', { kind: calendar.kind, size: calendar.size })" [attr.data-marks]="calendar.marks"
                 [size]="calendar.size"
                 [visibleDate]="visible"
                 [range]="range"
-                [min]="min" />
+                [min]="min"
+                [marked]="calendar.marks ? marked : undefined" />
             } @else {
-            <nb-calendar [attr.data-cells]="kit('calendar-cell', calendar)"
+            <nb-calendar [attr.data-cells]="kit('calendar-cell', { kind: calendar.kind, size: calendar.size })" [attr.data-marks]="calendar.marks"
                 [size]="calendar.size"
                 [visibleDate]="visible"
                 [date]="chosen"
-                [min]="min" />
+                [min]="min"
+                [marked]="calendar.marks ? marked : undefined" />
             }
             }
         </div>
@@ -47,7 +49,13 @@ export class CalendarCellSpecimenComponent {
     readonly chosen = new Date(2026, 2, 12)
     readonly min = new Date(2026, 2, 5)
     readonly range = { start: new Date(2026, 2, 9), end: new Date(2026, 2, 13) }
-    readonly calendars = combinations({ kind: ['single', 'range'] as const, size: ['medium', 'large'] as const })
+    // Each without marks and with them, so every state is drawn plain and marked.
+    readonly calendars = combinations({ kind: ['single', 'range'] as const, size: ['medium', 'large'] as const }).flatMap((calendar) => [
+        { ...calendar, marks: false },
+        { ...calendar, marks: true }
+    ])
+    // Days marked in each state a mark shows on, e.g. an event on the chosen day or in the range.
+    readonly marked = (date: Date) => date.getMonth() === 2 && [9, 10, 12, 13, 18, 20, 26].includes(date.getDate())
 
     constructor() {
         const host: HTMLElement = inject(ElementRef).nativeElement
@@ -57,9 +65,14 @@ export class CalendarCellSpecimenComponent {
                 const tagged = new Set<string>()
                 for (const cell of Array.from(calendar.querySelectorAll('nb-calendar-day-cell, nb-calendar-range-day-cell'))) {
                     const state = STATES.find(([name]) => cell.classList.contains(name))?.[1] ?? 'default'
-                    if (!tagged.has(state)) {
-                        tagged.add(state)
-                        cell.setAttribute('data-kit', JSON.stringify({ ...inputs, state }))
+                    const marked = cell.classList.contains('marked')
+                    // A calendar with marks gives the marked cells; the one without, the plain ones.
+                    if (marked !== (calendar.getAttribute('data-marks') === 'true')) {
+                        continue
+                    }
+                    if (!tagged.has(`${state} ${marked}`)) {
+                        tagged.add(`${state} ${marked}`)
+                        cell.setAttribute('data-kit', JSON.stringify({ ...inputs, state, marked }))
                     }
                 }
             }

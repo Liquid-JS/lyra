@@ -73,6 +73,7 @@ export const DESIGN_KIT_ROUTES: Routes = [
                 loadComponent: () => import('./notification.specimen').then((m) => m.NotificationSpecimenComponent)
             })),
             ...['table', 'tree-grid', 'chat'].map((path) => ({ path, loadComponent: () => import('./data.specimen').then((m) => m.DataSpecimenComponent) })),
+            { path: 'chat-message', loadComponent: () => import('./chat-message.specimen').then((m) => m.ChatMessageSpecimenComponent) },
             ...['markdown-viewer', 'markdown-editor', 'qr-code', 'chart', 'audio', 'video'].map((path) => ({
                 path,
                 // The chart types the chart showcase draws.
@@ -81,6 +82,7 @@ export const DESIGN_KIT_ROUTES: Routes = [
             })),
             { path: 'select', loadComponent: () => import('./select.specimen').then((m) => m.SelectSpecimenComponent) },
             { path: 'swatch', loadComponent: () => import('./swatch.specimen').then((m) => m.SwatchSpecimenComponent) },
+            { path: 'chart-mark', loadComponent: () => import('./chart-mark.specimen').then((m) => m.ChartMarkSpecimenComponent) },
             { path: 'form-field', loadComponent: () => import('./form-field.specimen').then((m) => m.FormFieldSpecimenComponent) },
             { path: 'field', loadComponent: () => import('./field.specimen').then((m) => m.FieldSpecimenComponent) },
             { path: 'alert', loadComponent: () => import('./alert.specimen').then((m) => m.AlertSpecimenComponent) },

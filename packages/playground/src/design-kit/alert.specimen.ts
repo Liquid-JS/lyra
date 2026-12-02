@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { NbAlertComponent } from '@liquid-js/lyr-core'
+import { NbAlertComponent, NbComponentSize } from '@liquid-js/lyr-core'
 
 import { combinations, kit, SIZES, STATUSES } from './specimen'
 
@@ -20,10 +20,14 @@ import { combinations, kit, SIZES, STATUSES } from './specimen'
 })
 export class AlertSpecimenComponent {
     readonly kit = kit
-    readonly alerts = combinations({
-        size: SIZES,
-        closable: [false, true],
-        appearance: ['filled', 'outline', 'accent'] as const,
-        status: STATUSES
-    })
+    readonly alerts = [
+        ...combinations({
+            size: SIZES as ReadonlyArray<NbComponentSize | ''>,
+            closable: [false, true],
+            appearance: ['filled', 'outline', 'accent'] as const,
+            status: STATUSES
+        }),
+        // Without a size, as tall as its text, which wraps at its width.
+        ...combinations({ size: [''] as const, closable: [false, true], appearance: ['filled', 'outline', 'accent'] as const, status: ['primary'] as const })
+    ]
 }

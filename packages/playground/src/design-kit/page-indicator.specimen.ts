@@ -3,7 +3,7 @@ import { NbPageIndicatorComponent } from '@liquid-js/lyr-core'
 
 import { combinations, kit, STATUSES } from './specimen'
 
-/** Five pages, on the second, in each status. */
+/** Five pages, on each of them, in each status. */
 @Component({
     template: `
         <div class="specimens">
@@ -11,7 +11,7 @@ import { combinations, kit, STATUSES } from './specimen'
             <nb-page-indicator [attr.data-kit]="kit('page-indicator', indicator)"
                 [status]="indicator.status"
                 [count]="5"
-                [page]="1" />
+                [page]="indicator.page" />
             }
         </div>
     `,
@@ -19,5 +19,5 @@ import { combinations, kit, STATUSES } from './specimen'
 })
 export class PageIndicatorSpecimenComponent {
     readonly kit = kit
-    readonly indicators = combinations({ status: STATUSES })
+    readonly indicators = combinations({ page: [0, 1, 2, 3, 4], status: STATUSES })
 }

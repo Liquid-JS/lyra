@@ -1,10 +1,11 @@
-import { Component, inject, ViewEncapsulation } from '@angular/core'
+import { Component, computed, inject, ViewEncapsulation } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import {
     NbActionComponent,
     NbActionsComponent,
     NbButtonComponent,
     NbIconComponent,
+    NbMediaBreakpointsService,
     NbLayoutModule,
     NbMenuComponent,
     NbRouteTabsetComponent,
@@ -58,7 +59,8 @@ import { kit } from './specimen'
                     <nb-action *nbShownAbove="'md'">
                         <nb-user name="Jane Doe"
                             title="Designer"
-                            size="small" />
+                            size="small"
+                            [onlyPicture]="tablet()" />
                     </nb-action>
                 </nb-actions>
             </nb-layout-header>
@@ -126,6 +128,11 @@ export class AdaptiveLayoutSpecimenComponent {
     readonly themeLoaded = loadPlaygroundTheme()
     readonly device = inject(ActivatedRoute).snapshot.queryParamMap.get('device') ?? 'laptop'
     readonly drawer = inject(ActivatedRoute).snapshot.queryParamMap.get('drawer') ?? 'closed'
+
+    // Below `lg`, a tablet's header shows the user's picture alone, so its tabs have room.
+    protected readonly themeService = inject(NbThemeService)
+    protected readonly lg = inject(NbMediaBreakpointsService).getByName('lg').width
+    protected readonly tablet = computed(() => (this.themeService.breakpoint()?.width ?? Infinity) < this.lg)
 
     readonly sections: NbRouteTab[] = [
         { title: 'Today', icon: 'home-outline', route: '/design-kit/adaptive-layout' },

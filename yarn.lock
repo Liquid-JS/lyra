@@ -9609,6 +9609,7 @@ __metadata:
     remark-smartypants: "npm:^3.1.0"
     rxjs: "npm:^7.8.2"
     sortablejs: "npm:^1.15.7"
+    svgcanvas: "npm:^2.6.0"
     tslib: "npm:^2.9.1"
   languageName: unknown
   linkType: soft
@@ -10970,6 +10971,13 @@ __metadata:
   dependencies:
     has-flag: "npm:^4.0.0"
   checksum: 10/157b534df88e39c5518c5e78c35580c1eca848d7dbaf31bbe06cdfc048e22c7ff1a9d046ae17b25691128f631a51d9ec373c1b740c12ae4f0de6e292037e4282
+  languageName: node
+  linkType: hard
+
+"svgcanvas@npm:^2.6.0":
+  version: 2.6.0
+  resolution: "svgcanvas@npm:2.6.0"
+  checksum: 10/591a1e52ebf5268a3aadff930731e53ef9758d92150bf52d081ef9797d72b29fc9efc311e8daa93be1b8e75e56a616f678a39afe9e2bdbda8554a0877138ce28
   languageName: node
   linkType: hard
 
