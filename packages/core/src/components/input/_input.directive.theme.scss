@@ -52,6 +52,12 @@
         }
     }
 
+    // A placeholder reads in its own direction, as Lyra's other texts do, e.g. an English one in a right-to-left page from
+    // the left, with its ellipsis at its end.
+    [nbInput]::placeholder {
+        unicode-bidi: plaintext;
+    }
+
     // Phone numbers, emails and URLs read left to right, from the left, in any page. The field itself keeps the page's
     // direction (Chrome makes a tel field left to right), so a form field's padding for its prefix and suffix stays on
     // their side; `plaintext` lays the text out by its own direction.

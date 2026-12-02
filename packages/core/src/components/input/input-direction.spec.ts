@@ -10,7 +10,7 @@ import { NbInputModule, NbThemeModule } from '@liquid-js/lyr-core'
       <input nbInput type="email" class="email" />
       <input nbInput type="tel" class="tel" />
       <input nbInput type="url" class="url" />
-      <input nbInput type="text" class="text" />
+      <input nbInput type="text" class="text" placeholder="Reply to Ben…" />
     </div>
   `,
     styleUrl: './input-direction.spec.scss',
@@ -37,6 +37,8 @@ describe('NbInputDirective in a right-to-left page', () => {
         // Other text takes the page's direction and alignment.
         expect(styleOf('.text').unicodeBidi).not.toBe('plaintext')
         expect(styleOf('.text').textAlign).not.toBe('left')
+        // A placeholder reads in its own direction.
+        expect(getComputedStyle(fixture.nativeElement.querySelector('.text'), '::placeholder').unicodeBidi).toBe('plaintext')
         fixture.destroy()
     })
 })
