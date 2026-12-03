@@ -39,4 +39,14 @@ describe('A chat message\'s bubble', () => {
         // A short message keeps its own width.
         expect(bubble('narrow', 1).getBoundingClientRect().width).toBeLessThan(room('narrow') * 0.5)
     })
+
+    it('should be chat-message-gap from the next message', async () => {
+        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(ChatWidthHostComponent)
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        const messages = element.querySelectorAll<HTMLElement>('.narrow nb-chat-message')
+        expect(getComputedStyle(messages[0] as HTMLElement).marginBottom).toBe('24px')
+        ;(element.querySelector('.narrow') as HTMLElement).style.setProperty('--chat-message-gap', '0.5rem')
+        expect(getComputedStyle(messages[0] as HTMLElement).marginBottom).toBe('8px')
+    })
 })

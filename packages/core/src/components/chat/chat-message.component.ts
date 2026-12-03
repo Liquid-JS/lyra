@@ -55,6 +55,7 @@ import { NbChatMessageTextComponent } from './chat-message-text.component'
  * chat-message-file-text-color:
  * chat-message-file-background-color:
  * chat-message-max-width:
+ * chat-message-gap:
  */
 @Component({
     selector: 'nb-chat-message',

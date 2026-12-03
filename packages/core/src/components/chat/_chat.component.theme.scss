@@ -90,8 +90,9 @@
         }
     }
 
+    // Messages one below another, `chat-message-gap` apart.
     nb-chat-message {
-        margin-bottom: 1.5rem;
+        margin-bottom: nb-theme(chat-message-gap);
         display: flex;
         flex-direction: row;
 
