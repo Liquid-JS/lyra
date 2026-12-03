@@ -94,6 +94,19 @@ import { NbBaseCalendarComponent } from './base-calendar.component'
  * screen readers what a mark means. A custom day cell shows them by injecting `NB_CALENDAR_MARKS`:
  * @stacked-example(Marked days, calendar/calendar-marked.component)
  *
+ * Today, which the calendar marks, is the date service's `today()`. For sample data of a day of its own, e.g. a
+ * design's, extend the date service and provide it after `provideNbTheme`:
+ * ```ts
+ * @Injectable()
+ * export class DemoDateService extends NbNativeDateService {
+ *   override today(): Date {
+ *     return new Date(2027, 4, 11);
+ *   }
+ * }
+ *
+ * providers: [provideNbTheme(), { provide: NbDateService, useClass: DemoDateService }]
+ * ```
+ *
  * `showWeekNumber` adds a column with the week numbers:
  * @stacked-example(Week number, calendar/calendar-week-number.component)
  *

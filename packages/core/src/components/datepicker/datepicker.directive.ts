@@ -279,6 +279,19 @@ export const NB_DATE_SERVICE_OPTIONS = new InjectionToken<NbDateServiceOptions>(
  * Because date-fns is treeshakable, tiny and operates native date objects. If you want to use it you have to
  * install it: `npm i @liquid-js/lyr-date-fns date-fns`, and import `NbDateFnsDateModule` from this package.
  *
+ * Today, which the calendars mark, is the date service's `today()`. For sample data of a day of its own, e.g. a
+ * design's, extend the date service and provide it after `provideNbTheme`:
+ * ```ts
+ * @Injectable()
+ * export class DemoDateService extends NbNativeDateService {
+ *   override today(): Date {
+ *     return new Date(2027, 4, 11);
+ *   }
+ * }
+ *
+ * providers: [provideNbTheme(), { provide: NbDateService, useClass: DemoDateService }]
+ * ```
+ *
  * ### NbDateFnsDateModule
  *
  * Format is required when using `NbDateFnsDateModule`. You can set it via `format` input on datepicker component:

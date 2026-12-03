@@ -78,7 +78,15 @@ import { NbFocusMonitor } from '@liquid-js/lyr-core/cdk'
  * It works with reactive forms and `ngModel` as any input does:
  * @stacked-example(Input form binding, input/input-form.component)
  *
- * Add `nbValidation` to show the control's validation errors and status, see [Validation](components/forms/validation).
+ * Add `nbValidation` to show the control's validation errors and status, and label the field with `label[nbLabel]`,
+ * whose `for` takes the control's `nbValidation`; both are `NbValidationModule`'s, or `NbValidationDirective`,
+ * `NbLabelComponent` and `NbValidationErrorsComponent` on their own, see [Validation](components/forms/validation):
+ *
+ * ```html
+ * <label nbLabel [for]="email">Email</label>
+ * <input nbInput formControlName="email" nbValidation #email="nbValidation" />
+ * <nb-validation-errors [for]="email">We'll send the receipt here.</nb-validation-errors>
+ * ```
  *
  * `<nb-form-field>` adds content before (`nbPrefix`) or after (`nbSuffix`) the field, such as an icon or a button.
  * @stacked-example(Prefix and suffix, form-field/form-field-showcase.component)

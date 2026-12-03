@@ -60,6 +60,17 @@ function firstGrapheme(word: string): string {
  *
  * `shape` sets the avatar's corners:
  * @stacked-example(Shapes, user/user-shape.component)
+ *
+ * An avatar of a size or shape of its own sets its size's and shape's variables on the user, rather than styling its
+ * parts, e.g. a dome, `<nb-user class="dome" shape="rectangle">`:
+ *
+ * ```css
+ * nb-user.dome {
+ *   --user-medium-width: 2.75rem;
+ *   --user-medium-height: 2.125rem;
+ *   --user-rectangle-border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+ * }
+ * ```
  * @styles
  *
  * user-picture-box-background-color:

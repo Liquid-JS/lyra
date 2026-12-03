@@ -90,11 +90,10 @@ let nextDialogId = 0
  * <div id="native-parse-issue" class="note note-warning">
  * <div class="note-title">Note</div>
  * <div class="note-body">
- * By default the time picker uses the native `Date`, which can't parse a custom format: per the ECMAScript
- * specification it parses ISO 8601 only, which needs a date part, so a time alone typed in the input doesn't parse.
- * Use `provideNbDateFnsDate()` or `provideNbMomentDate()` (or `NbDateFnsDateModule` / `NbMomentDateModule`), which
- * parse a time on its own with date-fns or moment.
- * See "Formatting Issue" at
+ * The native date service, the default, reads a typed time in the picker's format: `14:30` in a 24-hour one, `HH:mm`,
+ * and `2:30 PM` in a 12-hour one, `hh:mm a`, which needs its AM or PM. Text in another format, e.g. `14.30`, doesn't
+ * parse. For other formats, `provideNbDateFnsDate()` or `provideNbMomentDate()` read times with date-fns or moment;
+ * see "Formatting Issue" at
  * <a href="https://liquid-js.github.io/lyra/components/forms/datepicker/overview#formatting-issue">Date picker docs</a>
  * for installation instructions.
  * </div>
