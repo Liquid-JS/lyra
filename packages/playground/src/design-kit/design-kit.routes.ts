@@ -74,6 +74,7 @@ export const DESIGN_KIT_ROUTES: Routes = [
             })),
             ...['table', 'tree-grid', 'chat'].map((path) => ({ path, loadComponent: () => import('./data.specimen').then((m) => m.DataSpecimenComponent) })),
             { path: 'chat-message', loadComponent: () => import('./chat-message.specimen').then((m) => m.ChatMessageSpecimenComponent) },
+            { path: 'chat-form', loadComponent: () => import('./chat-form.specimen').then((m) => m.ChatFormSpecimenComponent) },
             ...['markdown-viewer', 'markdown-editor', 'qr-code', 'chart', 'audio', 'video'].map((path) => ({
                 path,
                 // The chart types the chart showcase draws.

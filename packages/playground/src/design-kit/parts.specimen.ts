@@ -15,6 +15,7 @@ import {
     NbTabComponent,
     NbTabsetComponent,
     NbTagComponent,
+    NbUserComponent,
     nbTableDataSource,
     type NbMenuItem
 } from '@liquid-js/lyr-core'
@@ -36,7 +37,8 @@ const MENU_KINDS: Record<string, string> = {
 
 /**
  * The parts larger components are made of, for designs to compose their own: menu items of every kind, tabs, a table's
- * header cells in each sort and its cells, a list item, and a card's media, header in every status, body and footer. Each
+ * header cells in each sort and its cells, list items on their own, in a card and in its body, with something before the title or not,
+ * and a card's media, header in every status, body and footer. Each
  * part is tagged where its component renders it, after the components render.
  */
 @Component({
@@ -82,24 +84,147 @@ const MENU_KINDS: Record<string, string> = {
             }
             <nb-list style="width: 20rem">
                 <!-- A title over its description, as the list's docs write an item. -->
-                <nb-list-item [attr.data-kit]="kit('list-item', { end: 'none' })">
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'none', end: 'none' })">
                     <nb-list-item-title>
                         Jane Doe
                         <nb-list-item-description>Designer</nb-list-item-description>
                     </nb-list-item-title>
                 </nb-list-item>
                 <!-- With what's at its end, e.g. a status: a tag, which a design swaps for another component. -->
-                <nb-list-item [attr.data-kit]="kit('list-item', { end: 'actions' })">
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'none', end: 'actions' })">
                     <nb-list-item-title>
                         Jane Doe
                         <nb-list-item-description>Designer</nb-list-item-description>
                     </nb-list-item-title>
                     <nb-list-item-actions>
                         <nb-tag text="Tag"
-                            size="small" />
+                            size="small"
+                            status="primary" />
                     </nb-list-item-actions>
                 </nb-list-item>
             </nb-list>
+            <!-- In a card's body, its items and dividers line up with the body's text. -->
+            <nb-card style="width: 20rem">
+                <nb-card-body>
+                    <nb-list>
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'none', end: 'none' })">
+                            <nb-list-item-title>
+                                Jane Doe
+                                <nb-list-item-description>Designer</nb-list-item-description>
+                            </nb-list-item-title>
+                        </nb-list-item>
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'none', end: 'actions' })">
+                            <nb-list-item-title>
+                                Jane Doe
+                                <nb-list-item-description>Designer</nb-list-item-description>
+                            </nb-list-item-title>
+                            <nb-list-item-actions>
+                                <nb-tag text="Tag"
+                                    size="small"
+                                    status="primary" />
+                            </nb-list-item-actions>
+                        </nb-list-item>
+                    </nb-list>
+                </nb-card-body>
+            </nb-card>
+            <!-- With what comes before the title, e.g. a picture, which a design swaps for another symbol, in each place. -->
+            <nb-list style="width: 20rem">
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'start', end: 'none' })">
+                    <nb-user name="Jane Doe"
+                        onlyPicture />
+                    <nb-list-item-title>
+                        Jane Doe
+                        <nb-list-item-description>Designer</nb-list-item-description>
+                    </nb-list-item-title>
+                </nb-list-item>
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'start', end: 'actions' })">
+                    <nb-user name="Jane Doe"
+                        onlyPicture />
+                    <nb-list-item-title>
+                        Jane Doe
+                        <nb-list-item-description>Designer</nb-list-item-description>
+                    </nb-list-item-title>
+                    <nb-list-item-actions>
+                        <nb-tag text="Tag"
+                            size="small"
+                            status="primary" />
+                    </nb-list-item-actions>
+                </nb-list-item>
+            </nb-list>
+            <nb-card style="width: 20rem">
+                <nb-list>
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'start', end: 'none' })">
+                        <nb-user name="Jane Doe"
+                            onlyPicture />
+                        <nb-list-item-title>
+                            Jane Doe
+                            <nb-list-item-description>Designer</nb-list-item-description>
+                        </nb-list-item-title>
+                    </nb-list-item>
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'start', end: 'actions' })">
+                        <nb-user name="Jane Doe"
+                            onlyPicture />
+                        <nb-list-item-title>
+                            Jane Doe
+                            <nb-list-item-description>Designer</nb-list-item-description>
+                        </nb-list-item-title>
+                        <nb-list-item-actions>
+                            <nb-tag text="Tag"
+                                size="small"
+                                status="primary" />
+                        </nb-list-item-actions>
+                    </nb-list-item>
+                </nb-list>
+            </nb-card>
+            <nb-card style="width: 20rem">
+                <nb-card-body>
+                    <nb-list>
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'start', end: 'none' })">
+                            <nb-user name="Jane Doe"
+                                onlyPicture />
+                            <nb-list-item-title>
+                                Jane Doe
+                                <nb-list-item-description>Designer</nb-list-item-description>
+                            </nb-list-item-title>
+                        </nb-list-item>
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'start', end: 'actions' })">
+                            <nb-user name="Jane Doe"
+                                onlyPicture />
+                            <nb-list-item-title>
+                                Jane Doe
+                                <nb-list-item-description>Designer</nb-list-item-description>
+                            </nb-list-item-title>
+                            <nb-list-item-actions>
+                                <nb-tag text="Tag"
+                                    size="small"
+                                    status="primary" />
+                            </nb-list-item-actions>
+                        </nb-list-item>
+                    </nb-list>
+                </nb-card-body>
+            </nb-card>
+            <!-- In a card, its items line up with the card's header. -->
+            <nb-card style="width: 20rem">
+                <nb-list>
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'none', end: 'none' })">
+                        <nb-list-item-title>
+                            Jane Doe
+                            <nb-list-item-description>Designer</nb-list-item-description>
+                        </nb-list-item-title>
+                    </nb-list-item>
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'none', end: 'actions' })">
+                        <nb-list-item-title>
+                            Jane Doe
+                            <nb-list-item-description>Designer</nb-list-item-description>
+                        </nb-list-item-title>
+                        <nb-list-item-actions>
+                            <nb-tag text="Tag"
+                                size="small"
+                                status="primary" />
+                        </nb-list-item-actions>
+                    </nb-list-item>
+                </nb-list>
+            </nb-card>
             <nb-card style="width: 20rem">
                 <img nbCardMedia
                     [attr.data-kit]="kit('card-media', {})"
@@ -133,6 +258,7 @@ const MENU_KINDS: Record<string, string> = {
         NbCardFooterComponent,
         NbCardMediaDirective,
         NbTagComponent,
+        NbUserComponent,
         NbDataTableModule,
         TableShowcaseComponent
     ]

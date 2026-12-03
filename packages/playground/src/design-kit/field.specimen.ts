@@ -44,11 +44,6 @@ import { combinations, kit, SIZES } from './specimen'
         .kit-field {
             width: 16rem;
         }
-
-        .kit-field .label {
-            display: block;
-            margin-bottom: 0.25rem;
-        }
     `,
     imports: [ReactiveFormsModule, NbInputDirective, NbLabelComponent, NbValidationDirective, NbValidationErrorsComponent]
 })

@@ -27,7 +27,7 @@ export class AlertSpecimenComponent {
             appearance: ['filled', 'outline', 'accent'] as const,
             status: STATUSES
         }),
-        // Without a size, as tall as its text, which wraps at its width.
-        ...combinations({ size: [''] as const, closable: [false, true], appearance: ['filled', 'outline', 'accent'] as const, status: ['primary'] as const })
+        // Without a size, as tall as its text, which wraps at its width: code's default, so the starters' too.
+        ...combinations({ size: [''] as const, closable: [false, true], appearance: ['filled', 'outline', 'accent'] as const, status: STATUSES })
     ]
 }
