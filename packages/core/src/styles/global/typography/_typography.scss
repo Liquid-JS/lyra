@@ -171,8 +171,10 @@
         }
     }
 
-    // As paragraphs: in their container's colour. A list's own items, nb-list-item, take list-item-text-color.
-    li {
+    // As paragraphs: in their container's colour. A list's own items, nb-list-item, take list-item-text-color. Set on
+    // the list, so its items take a size the app gives the list, e.g. a chart's legend.
+    ul,
+    ol {
         color: inherit;
         font-family: nb-theme(list-item-font-family);
         font-size: nb-theme(list-item-font-size);
