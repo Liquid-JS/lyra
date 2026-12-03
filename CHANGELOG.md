@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
+
+### Bug Fixes
+
+* **core:** give a list's items the typography of their list ([53e88a8](https://github.com/Liquid-JS/lyra/commit/53e88a848330c6dc4b1a5ea31d502e25cd20e00d))
+* **core:** show all of a table's rows in the browser until a pagination pages them ([bc7826c](https://github.com/Liquid-JS/lyra/commit/bc7826c2a513ab077be000877700950f2dc8274a))
+* **core:** start a stepper with no current step, e.g. a plan not under way ([2eb1ac3](https://github.com/Liquid-JS/lyra/commit/2eb1ac34a25d99da31a38024e05dd01a5baf9fc2))
+* **design-kit:** lay out symbols as the browser does, and keep each part's own colours ([177617e](https://github.com/Liquid-JS/lyra/commit/177617e53be9b3eb9fab1d9f49735e57f4351e61))
+* **docs:** step a colour's shades by how light they look, keeping its hue ([4f5aa9c](https://github.com/Liquid-JS/lyra/commit/4f5aa9c9ffe703fd35fc6c7f4d2241bcc5d2865c))
+
+### Features
+
+* **core:** close an open drawer on Escape, giving the focus back to its toggle ([108a269](https://github.com/Liquid-JS/lyra/commit/108a269df61e78808e0112cc8ddbdb51aa829910))
+* **core:** let a search draw no button, opened by something else, e.g. an action that folds ([fbe37d8](https://github.com/Liquid-JS/lyra/commit/fbe37d8eeb9a8a73487410d6faa3490d72d96b18))
+* **core:** put an nbLabel above its control, label-margin from it ([e21aebb](https://github.com/Liquid-JS/lyra/commit/e21aebb0595661e0cfc16edfc2403609ae8929f7))
+* **core:** space a chat's messages by the theme's chat-message-gap ([3de9458](https://github.com/Liquid-JS/lyra/commit/3de9458cfbe2139c154f0c64f1ac15b463e8d72c))
+* **design-kit:** add chat, calendar, list, alert, user and field symbols that match code ([631c9db](https://github.com/Liquid-JS/lyra/commit/631c9db04940a0b305e0beab4e22a859e4cae152))
+* **design-kit:** check charts and composed lists, write own colours, merge themes, place symbols ([db7e8cf](https://github.com/Liquid-JS/lyra/commit/db7e8cfaf672ea34fe9b7cd029ffd002a381382a))
+* **extras:** size charts by CSS, take plugins on the basic charts, read the theme for plugins ([ea18aea](https://github.com/Liquid-JS/lyra/commit/ea18aea2e4c16be07f778593e4111514cb426247))
+
 # [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
 
 ### Bug Fixes

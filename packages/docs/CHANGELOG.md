@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
+
+### Bug Fixes
+
+* **docs:** step a colour's shades by how light they look, keeping its hue ([4f5aa9c](https://github.com/Liquid-JS/lyra/commit/4f5aa9c9ffe703fd35fc6c7f4d2241bcc5d2865c))
+
 # [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
 
 ### Bug Fixes

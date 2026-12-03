@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
+
+**Note:** Version bump only for package @liquid-js/lyr-date-fns
+
 # [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
 
 **Note:** Version bump only for package @liquid-js/lyr-date-fns

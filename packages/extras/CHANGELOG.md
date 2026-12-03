@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
+
+### Features
+
+* **extras:** size charts by CSS, take plugins on the basic charts, read the theme for plugins ([ea18aea](https://github.com/Liquid-JS/lyra/commit/ea18aea2e4c16be07f778593e4111514cb426247))
+
 # [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
 
 ### Bug Fixes

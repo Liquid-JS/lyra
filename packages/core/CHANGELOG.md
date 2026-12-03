@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
+
+### Bug Fixes
+
+* **core:** give a list's items the typography of their list ([53e88a8](https://github.com/Liquid-JS/lyra/commit/53e88a848330c6dc4b1a5ea31d502e25cd20e00d))
+* **core:** show all of a table's rows in the browser until a pagination pages them ([bc7826c](https://github.com/Liquid-JS/lyra/commit/bc7826c2a513ab077be000877700950f2dc8274a))
+* **core:** start a stepper with no current step, e.g. a plan not under way ([2eb1ac3](https://github.com/Liquid-JS/lyra/commit/2eb1ac34a25d99da31a38024e05dd01a5baf9fc2))
+
+### Features
+
+* **core:** close an open drawer on Escape, giving the focus back to its toggle ([108a269](https://github.com/Liquid-JS/lyra/commit/108a269df61e78808e0112cc8ddbdb51aa829910))
+* **core:** let a search draw no button, opened by something else, e.g. an action that folds ([fbe37d8](https://github.com/Liquid-JS/lyra/commit/fbe37d8eeb9a8a73487410d6faa3490d72d96b18))
+* **core:** put an nbLabel above its control, label-margin from it ([e21aebb](https://github.com/Liquid-JS/lyra/commit/e21aebb0595661e0cfc16edfc2403609ae8929f7))
+* **core:** space a chat's messages by the theme's chat-message-gap ([3de9458](https://github.com/Liquid-JS/lyra/commit/3de9458cfbe2139c154f0c64f1ac15b463e8d72c))
+
 # [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
 
 ### Bug Fixes

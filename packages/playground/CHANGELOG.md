@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
+
+### Bug Fixes
+
+* **core:** show all of a table's rows in the browser until a pagination pages them ([bc7826c](https://github.com/Liquid-JS/lyra/commit/bc7826c2a513ab077be000877700950f2dc8274a))
+
+### Features
+
+* **core:** close an open drawer on Escape, giving the focus back to its toggle ([108a269](https://github.com/Liquid-JS/lyra/commit/108a269df61e78808e0112cc8ddbdb51aa829910))
+* **core:** let a search draw no button, opened by something else, e.g. an action that folds ([fbe37d8](https://github.com/Liquid-JS/lyra/commit/fbe37d8eeb9a8a73487410d6faa3490d72d96b18))
+* **core:** put an nbLabel above its control, label-margin from it ([e21aebb](https://github.com/Liquid-JS/lyra/commit/e21aebb0595661e0cfc16edfc2403609ae8929f7))
+* **design-kit:** add chat, calendar, list, alert, user and field symbols that match code ([631c9db](https://github.com/Liquid-JS/lyra/commit/631c9db04940a0b305e0beab4e22a859e4cae152))
+* **extras:** size charts by CSS, take plugins on the basic charts, read the theme for plugins ([ea18aea](https://github.com/Liquid-JS/lyra/commit/ea18aea2e4c16be07f778593e4111514cb426247))
+
 # [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
 
 ### Features

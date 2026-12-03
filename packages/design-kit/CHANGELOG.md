@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
+
+### Bug Fixes
+
+* **design-kit:** lay out symbols as the browser does, and keep each part's own colours ([177617e](https://github.com/Liquid-JS/lyra/commit/177617e53be9b3eb9fab1d9f49735e57f4351e61))
+
+### Features
+
+* **design-kit:** add chat, calendar, list, alert, user and field symbols that match code ([631c9db](https://github.com/Liquid-JS/lyra/commit/631c9db04940a0b305e0beab4e22a859e4cae152))
+* **design-kit:** check charts and composed lists, write own colours, merge themes, place symbols ([db7e8cf](https://github.com/Liquid-JS/lyra/commit/db7e8cfaf672ea34fe9b7cd029ffd002a381382a))
+
 # [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
 
 ### Bug Fixes
