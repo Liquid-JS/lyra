@@ -99,6 +99,24 @@ describe('responsive navigation', () => {
         expect(fixture.componentInstance.picked()).toBe('Inbox')
     })
 
+    it('should run a folded action from its menu, with the focus back on the menu\'s button', async () => {
+        const fixture = TestBed.createComponent(NavigationHostComponent)
+        const element: HTMLElement = fixture.nativeElement
+        document.body.appendChild(element)
+        width(400)
+        fixture.detectChanges()
+        const more = element.querySelector('nb-actions .more-button') as HTMLElement
+        more.click()
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const item = [...document.querySelectorAll<HTMLElement>('nb-context-menu .menu-title')].find((title) => title.textContent?.trim() === 'Search')
+        ;(item?.closest('a') as HTMLElement).click()
+        fixture.detectChanges()
+        expect(fixture.componentInstance.searched()).toBe(true)
+        expect(document.activeElement).toBe(more)
+        element.remove()
+    })
+
     it('should show a bar with its tabs sharing the width and a badge on the icon', () => {
         const fixture = TestBed.createComponent(NavigationHostComponent)
         width(400)

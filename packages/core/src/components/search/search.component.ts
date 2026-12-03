@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common'
 import {
     AfterViewInit,
     ChangeDetectorRef,
@@ -176,6 +177,10 @@ const searchTypes: NbSearchType[] = [
  *
  * `onSearchInput()` emits as the user types, e.g. to suggest results before they submit:
  * @stacked-example(Search Input Event, search/search-with-input-event.component)
+ *
+ * A search opened from elsewhere, e.g. an action in `nb-actions` that folds into its menu on a phone, draws no button of
+ * its own, `[button]="false"`, and opens with `NbSearchService.activateSearch(undefined, tag)`; closing it returns the
+ * focus to what opened it.
  * @styles
  *
  * search-background-color:
@@ -234,8 +239,15 @@ export class NbSearchComponent implements OnInit, OnDestroy {
     /** The animation the field opens with; without one, the field shows without an animation. */
     readonly type = input<NbSearchType>()
 
+    /** Its own button, which opens it; without one, something else opens it, with `NbSearchService.activateSearch()`. */
+    readonly button = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
+
     readonly searchFieldPortal = viewChild.required(NbPortalDirective)
-    readonly searchButton = viewChild.required('searchButton', { read: ElementRef<HTMLElement> })
+    readonly searchButton = viewChild('searchButton', { read: ElementRef<HTMLElement> })
+
+    private readonly document = inject(DOCUMENT)
+    // What had the focus as it opened, e.g. an action opening it, which takes it back as it closes.
+    private opener?: HTMLElement
 
     ngOnInit() {
         this.router.events
@@ -268,6 +280,7 @@ export class NbSearchComponent implements OnInit, OnDestroy {
     }
 
     openSearch() {
+        this.opener = this.focused()
         if (!this.overlayRef) {
             this.overlayRef = this.overlayService.create()
             this.overlayRef.attach(this.searchFieldPortal())
@@ -278,6 +291,8 @@ export class NbSearchComponent implements OnInit, OnDestroy {
             this.themeService.appendLayoutClass(type)
         }
         observableOf(null).pipe(delay(0)).subscribe(() => {
+            // What has the focus as the field opens, e.g. a menu's button once the menu item that opened it has gone.
+            this.opener = this.focused() ?? this.opener
             this.themeService.appendLayoutClass('with-search')
             this.showSearchField.set(true)
             this.changeDetector.detectChanges()
@@ -291,9 +306,21 @@ export class NbSearchComponent implements OnInit, OnDestroy {
         }
         this.removeLayoutClasses()
         this.showSearchField.set(false)
-        // Render now, so the search field is closed before the button takes the focus back.
+        // Render now, so the search field is closed before the button, or what opened it, takes the focus back.
         this.changeDetector.detectChanges()
-        this.searchButton().nativeElement.focus()
+        const back = this.searchButton()?.nativeElement ?? (this.opener?.isConnected ? this.opener : undefined)
+        if (back) {
+            back.focus()
+        } else if (this.document.activeElement instanceof HTMLElement && this.document.activeElement.closest('nb-search-field')) {
+            // Nothing to give it back to: it leaves the closed field.
+            this.document.activeElement.blur()
+        }
+    }
+
+    /** The element that has the focus, other than the page itself. */
+    private focused(): HTMLElement | undefined {
+        const focused = this.document.activeElement
+        return focused instanceof HTMLElement && focused !== this.document.body ? focused : undefined
     }
 
     search(term: string) {

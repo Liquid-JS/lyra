@@ -1,3 +1,4 @@
+@if (button()) {
 <button type="button"
     #searchButton
     class="start-search"
@@ -9,6 +10,7 @@
     <nb-icon icon="search-outline"
         pack="essentials" />
 </button>
+}
 <nb-search-field *nbPortal
     [show]="showSearchField()"
     [type]="type()"

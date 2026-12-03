@@ -1,4 +1,4 @@
-import { Component, computed, contentChildren, ElementRef, forwardRef, inject, input } from '@angular/core'
+import { Component, computed, contentChildren, ElementRef, forwardRef, inject, input, viewChild } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { filter } from 'rxjs/operators'
 
@@ -192,7 +192,8 @@ export class NbActionComponent {
         <ng-content select="nb-action" />
         @if (collapsed() && menuItems().length) {
         <nb-action class="more">
-            <button type="button"
+            <button #more
+                type="button"
                 class="more-button"
                 [attr.aria-label]="texts().more"
                 [nbContextMenu]="menuItems()"
@@ -243,6 +244,8 @@ export class NbActionsComponent {
     }))
 
     protected readonly tag = `nb-actions-${actionsId++}`
+
+    private readonly moreButton = viewChild('more', { read: ElementRef<HTMLElement> })
     protected readonly narrow = belowBreakpoint(() => this.below())
     protected readonly actions = contentChildren(NbActionComponent)
 
@@ -270,6 +273,11 @@ export class NbActionsComponent {
                 filter(({ tag, item }) => tag === this.tag && !item.link && !item.url),
                 takeUntilDestroyed()
             )
-            .subscribe(({ item }) => (item.data as NbActionComponent | undefined)?.element.nativeElement.click())
+            .subscribe(({ item }) => {
+                // The menu's button has the focus back first, so what the action opens, e.g. a search, gives it back
+                // there as it closes, rather than to the menu's item, which is gone by then.
+                this.moreButton()?.nativeElement.focus()
+                ;(item.data as NbActionComponent | undefined)?.element.nativeElement.click()
+            })
     }
 }

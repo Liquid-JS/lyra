@@ -11,6 +11,8 @@ import {
     NbLayoutModule,
     NbMenuComponent,
     NbRouteTabsetComponent,
+    NbSearchComponent,
+    NbSearchService,
     NbSidebarModule,
     NbSidebarService,
     NbUserComponent,
@@ -21,7 +23,8 @@ import {
 /**
  * One layout for every screen: from `md` up, the header holds the brand, the sections as tabs, the actions and the
  * user; below it, a menu button opens a drawer with the account's links, the actions fold into a menu, and the
- * sections are a tab bar along the bottom.
+ * sections are a tab bar along the bottom. Search is an action, so it folds too: it opens a search that draws no button
+ * of its own. On a dark header, the menu button is `status="control"`, in the header's light text colour.
  */
 @Component({
     selector: 'nb-layout-adaptive',
@@ -35,12 +38,13 @@ import {
         <span class="brand">Acme</span>
         <nb-route-tabset *nbShownAbove="'md'" class="sections" [tabs]="headerSections" outlet="false" />
         <nb-actions size="small" collapse="menu" below="md" class="actions">
-          <nb-action icon="search-outline" title="Search" />
+          <nb-action icon="search-outline" title="Search" (click)="search.activateSearch(undefined, 'adaptive')" />
           <nb-action icon="bell-outline" title="Notifications" badgeDot badgeStatus="danger" />
           <nb-action *nbShownAbove="'md'">
             <nb-user name="Jane Doe" title="Designer" size="small" />
           </nb-action>
         </nb-actions>
+        <nb-search [button]="false" tag="adaptive" type="rotate-layout" />
       </nb-layout-header>
 
       <nb-sidebar *nbShownBelow="'md'" fixed drawer tag="drawer" state="collapsed">
@@ -90,11 +94,13 @@ import {
         NbIconComponent,
         NbUserComponent,
         NbRouteTabsetComponent,
+        NbSearchComponent,
         NbCardModule
     ]
 })
 export class LayoutAdaptiveComponent {
     readonly sidebar = inject(NbSidebarService)
+    readonly search = inject(NbSearchService)
 
     // The sections are this page with a query parameter here; an app's are its routes, e.g. `/inbox`.
     readonly sections: NbRouteTab[] = [
