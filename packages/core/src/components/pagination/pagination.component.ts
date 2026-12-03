@@ -1,12 +1,14 @@
 import {
     Component,
     computed,
+    effect,
     inject,
     input,
     linkedSignal,
     LOCALE_ID,
     model,
     Signal,
+    untracked,
     WritableSignal
 } from '@angular/core'
 
@@ -138,7 +140,8 @@ export class NbPaginationComponent {
 
     /**
      * What the pagination moves through, such as a table's data source, in place of its own `page`, `pageSize` and
-     * `length`; its page and size are set too, so `pageChange` and `pageSizeChange` still fire.
+     * `length`; its page and size are set too, so `pageChange` and `pageSizeChange` still fire. One that shows all its
+     * items, with a page size of `Infinity`, takes the pagination's `pageSize`.
      */
     readonly for = input<NbPageable | undefined>(undefined)
 
@@ -167,6 +170,16 @@ export class NbPaginationComponent {
         const options = this.pageSizeOptions()
         return options.includes(this.perPage()) ? options : [...options, this.perPage()].sort((a, b) => a - b)
     })
+
+    constructor() {
+        // A source showing all its items is paged once a pagination moves through it, e.g. rows in the browser.
+        effect(() => {
+            const source = this.for()
+            if (source && !Number.isFinite(source.pageSize())) {
+                source.pageSize.set(untracked(this.pageSize))
+            }
+        })
+    }
 
     /** Goes to a page, clamped to the existing ones; does nothing while loading. */
     goTo(page: number) {

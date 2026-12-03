@@ -253,4 +253,15 @@ describe('NbPaginationComponent for something with pages', () => {
         fixture.detectChanges()
         expect(element.getAttribute('aria-busy')).toBe('true')
     })
+
+    it('should page one that shows all its items by its own page size', async () => {
+        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), PaginationForHostComponent] })
+        const fixture = TestBed.createComponent(PaginationForHostComponent)
+        const host = fixture.componentInstance
+        host.pages.pageSize.set(Infinity)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        expect(host.pages.pageSize()).toBe(10)
+        expect((fixture.nativeElement as HTMLElement).textContent).toContain('1–10 of 23')
+    })
 })

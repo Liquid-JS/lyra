@@ -43,7 +43,7 @@ export interface NbTablePage<T> {
 }
 
 interface NbTableDataSourceCommonOptions<T> {
-    /** Rows on a page; 10 by default. */
+    /** Rows on a page: rows in the browser all of them, a server's 10, by default. */
     pageSize?: number
     /** The order it starts in, e.g. `{ column: 'name', direction: 'asc' }`; the rows' own by default. */
     sort?: NbTableSort
@@ -118,14 +118,17 @@ function defaultFilter<T>(row: T, filters: NbTableFilters) {
  *   `page`, from 0, `pageSize`, `sort`, `filters` and `params`. `params` is a signal of what the rows depend on, e.g. a customer's id, whose
  *   change loads the first page again.
  *
- * Both take `pageSize`, 10 by default; `sort`, the order it starts in, e.g. `{ column: 'name', direction: 'asc' }`; and
- * `rowId`, a row's identity, which keeps it selected and expanded when the rows load again.
+ * Both take `pageSize`, the rows on a page; `sort`, the order it starts in, e.g. `{ column: 'name', direction: 'asc' }`;
+ * and `rowId`, a row's identity, which keeps it selected and expanded when the rows load again. Without `pageSize`,
+ * rows in the browser are all shown, until a `nb-pagination [for]` pages them by its own `pageSize`; a server's come
+ * 10 at a time.
  */
 export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbPageable, NbSortState {
     /** The order; `undefined` for the rows' own. A change goes back to the first page. */
     readonly sort = signal<NbTableSort | undefined>(undefined)
     /** The filters; a change goes back to the first page. */
     readonly filters = signal<NbTableFilters>({})
+    /** Rows on a page; `Infinity` for all of them. */
     readonly pageSize: WritableSignal<number>
     /** The page, from 0; new filters, order or params go back to the first page. */
     readonly page: WritableSignal<number>
@@ -155,7 +158,7 @@ export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbP
     constructor(options: NbTableDataSourceOptions<T, P>, injector: Injector) {
         super()
         this.rowId = options.rowId ?? ((row) => row)
-        this.pageSize = signal(options.pageSize ?? 10)
+        this.pageSize = signal(options.pageSize ?? ('load' in options ? 10 : Infinity))
         if (options.sort) {
             this.sort.set(options.sort)
         }

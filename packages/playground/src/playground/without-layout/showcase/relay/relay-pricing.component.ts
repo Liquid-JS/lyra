@@ -45,7 +45,7 @@ export class RelayPricingComponent {
     /** Billed yearly, at the lower monthly price. */
     readonly yearly = signal(false)
     readonly columns = ['feature', 'free', 'pro', 'scale']
-    readonly comparison = nbTableDataSource({ data: COMPARISON, pageSize: COMPARISON.length })
+    readonly comparison = nbTableDataSource({ data: COMPARISON })
 
     /** A comparison cell's text, or whether it's included. */
     text(value: string | boolean): string | undefined {

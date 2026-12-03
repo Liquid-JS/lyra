@@ -37,6 +37,12 @@ describe('nbTableDataSource with rows in the browser', () => {
         expect(source.rows().map((user) => user.id)).toEqual([3])
     })
 
+    it('should show all the rows without a page size', () => {
+        const source = create(() => nbTableDataSource({ data: users }))
+        expect(source.rows().length).toBe(5)
+        expect(source.pageSize()).toBe(Infinity)
+    })
+
     it('should sort text in the user\'s order and numbers by value, with empty values last either way', () => {
         const source = create(() => nbTableDataSource({ data: users, pageSize: 10 }))
         source.sort.set({ column: 'name', direction: 'asc' })

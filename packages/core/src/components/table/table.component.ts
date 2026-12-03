@@ -103,7 +103,10 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  * `of: source` gives the row its type in the cell and row templates, so `user.name` is checked. The data source sorts
  * (`nbSort` with `nbSortHeader`), filters (`source.filters`) and pages (`nb-pagination [for]`) rows in the browser,
  * from `data`, or asks a server for a page with `load`, given its `params`, e.g. a customer's id. New filters, a new
- * order or new params go back to the first page. It can start in an order, and sort a column by a value of its own:
+ * order or new params go back to the first page. Rows in the browser are all shown until a pagination pages them, by
+ * its `pageSize`, or the source's own; a server's come 10 at a time. Create the source once, as a field: rows that
+ * change are a signal given as `data`, not a new source in a `computed`. It can start in an order, and sort a column by
+ * a value of its own:
  * ```ts
  * readonly source = nbTableDataSource({
  *   data: this.swims,
