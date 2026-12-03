@@ -131,6 +131,7 @@ export const STYLES = [
     'letterSpacing',
     'textTransform',
     'textAlign',
+    'verticalAlign',
     'textDecorationLine',
     'textShadow',
     'overflow',

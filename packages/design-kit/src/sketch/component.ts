@@ -94,7 +94,7 @@ class ComponentBuilder {
             // Before the overrides are locked, as which are locked is kept by layer ID too.
             this.keepIds(made)
             made.stackLayout.apply()
-            lockOverrides(made, symbol.layer)
+            lockOverrides(made, symbol.layer, this.kit.recolour)
             built.push(made)
         }
         this.newRow()
@@ -602,6 +602,13 @@ class ComponentBuilder {
             image.ignoresStackLayout = true
             image.horizontalPins = sketch.Pin.All
             image.verticalPins = sketch.Pin.All
+            // A background takes its frame's corners, e.g. a round avatar's picture.
+            const radius = layer.radius
+            if (raster && radius?.some(Boolean)) {
+                ;(image as unknown as { points: Array<{ cornerRadius: number }> }).points.forEach((point, index) => {
+                    point.cornerRadius = Math.min(radius[index] ?? 0, layer.width / 2, layer.height / 2)
+                })
+            }
             image.moveToBack()
         }
         // A stack lays out its top layer first, so the children go in back to front; the ones placed on their own go
@@ -896,8 +903,11 @@ function stretch(layer: Layer, made: sketch.Layer) {
     made.verticalSizing = hug.height ? sketch.FlexSizing.Fit : centredRow ? sketch.FlexSizing.Fixed : sketch.FlexSizing.Fill
 }
 
-/** Which overrides a symbol's users set: the styles that are its parameters, its texts and icons. */
-function lockOverrides(made: sketch.SymbolMaster, root: Layer) {
+/**
+ * Which overrides a symbol's users set: the styles that are its parameters, its texts and icons, and the fills of the
+ * parts named in `recolour`, also inside another component.
+ */
+function lockOverrides(made: sketch.SymbolMaster, root: Layer, recolour: string[]) {
     const layers = new Map<string, Layer>()
     const visit = (layer: Layer) => {
         layers.set(layer.name, layer)
@@ -938,7 +948,9 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer) {
             editable =
                 holdsKitSymbol &&
                 (['stringValue', 'layerStyle', 'textStyle', 'fillColor', 'textColor', 'image'].includes(override.property) ||
-                    (override.property === 'symbolID' && override.affectedLayer.name.endsWith(' Glyph')))
+                    (override.property === 'symbolID' && override.affectedLayer.name.endsWith(' Glyph')) ||
+                    // A fill its own symbol lets a design colour, e.g. a header's user's picture.
+                    (override.property.startsWith('color:fill') && recolour.includes(override.affectedLayer.name)))
         }
         override.editable = editable
     }

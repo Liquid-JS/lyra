@@ -178,8 +178,9 @@ function partsOf(layers: Layer[]): Record<string, string[]> {
         if (layer.kind === 'icon') {
             add(`${layer.name} Glyph`, 'icon')
         }
+        // A picture is a layer of its own in its frame, `Image`, whose override takes it.
         if (layer.image) {
-            add(layer.name, 'image')
+            add('Image', 'image')
         }
         if (layer.kind === 'ref' && layer.ref?.symbol) {
             add(layer.name, 'symbol')

@@ -544,6 +544,24 @@ function partName(spec: ComponentSpec, node: CapturedNode, parent: string | unde
 
 const round = (value: number) => Math.round(value * 100) / 100
 
+/**
+ * Whether a grid's parts are all on one row: each overlaps the first down the page. A part over another, e.g. a
+ * button in a field's corner, is placed on its own already.
+ */
+function oneGridRow(children: CapturedNode[]): boolean {
+    const parts = children.filter((child) => child.style.position !== 'absolute' && child.tag[0] !== ':' && child.tag !== '#text' && child.height > 0)
+    const [first] = parts
+    return !!first && parts.every((part) => part.y < first.y + first.height && part.y + part.height > first.y)
+}
+
+/**
+ * Whether an element is laid out in its parent's flow: not positioned, and a pseudo-element only where it's a flex item,
+ * e.g. a divider's lines either side of its label; another, e.g. an underline, is drawn on its own.
+ */
+function flows(child: CapturedNode, parent: CapturedNode | undefined): boolean {
+    return child.style.position !== 'absolute' && (child.tag[0] !== ':' || /flex/.test(parent?.style.display ?? ''))
+}
+
 function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout'] {
     // A field lays its value out as a row, centred across; so does a block of one line of text and inline elements,
     // e.g. a label and its required mark.
@@ -551,11 +569,14 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
     // A table cell lays its content out as a block does, e.g. a sortable header's button and arrow in a row.
     // So does a block that holds its floats, e.g. a validation error's.
     const shown = node.style.display === 'table-cell' || node.style.display === 'flow-root' ? 'block' : node.style.display
-    const display = field ? 'flex' : shown ?? 'block'
+    // A grid of one row, e.g. a chat form's field with its send button, lays its parts out as a row, its widest taking
+    // the room, as a `1fr` column does: a design tool's stack can't draw a grid's tracks.
+    const gridRow = shown === 'grid' && oneGridRow(children)
+    const display = field || gridRow ? 'flex' : shown ?? 'block'
     if (!['flex', 'block', 'inline-flex'].includes(display)) {
         return undefined
     }
-    const flowing = children.filter((child) => child.style.position !== 'absolute' && child.tag[0] !== ':')
+    const flowing = children.filter((child) => flows(child, node))
     const inline =
         display === 'block' &&
         flowing.length > 1 &&
@@ -569,7 +590,7 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
     const spaces = inline ? flowing.slice(1).map((child, index) => child.x - (flowing[index].x + flowing[index].width)) : []
     const evenSpace = spaces.length && spaces.every((space) => Math.abs(space - spaces[0]) < 0.5) ? Math.max(0, round(spaces[0])) : 0
     const gap = inline ? evenSpace : px(direction === 'row' ? node.style.columnGap : node.style.rowGap)
-    const inFlow = children.filter((child) => child.style.position !== 'absolute' && child.tag[0] !== ':')
+    const inFlow = children.filter((child) => flows(child, node))
     if (!inFlow.length) {
         return undefined
     }
@@ -578,7 +599,10 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
     // A reversed row or column is laid out from its end: its children are drafted in reverse, packed at the other end.
     const reversed = !field && !inline && display !== 'block' && !!node.style.flexDirection?.endsWith('-reverse')
     // Children that grow take the room the justification would spread, e.g. a stepper's connectors.
-    const justify = flowing.some((child) => Number(child.style.flexGrow) > 0) ? 'start' : flexValue(node.style.justifyContent, 'start')
+    // A table cell centres its content in a taller row, as a cell's `vertical-align: middle` does, e.g. a text beside a
+    // tag a row of tags makes taller.
+    const cellMiddle = node.style.display === 'table-cell' && node.style.verticalAlign === 'middle'
+    const justify = flowing.some((child) => Number(child.style.flexGrow) > 0) ? 'start' : cellMiddle && direction === 'column' ? 'center' : flexValue(node.style.justifyContent, 'start')
     const packed = reversed ? ({ start: 'end', end: 'start' } as Record<string, string>)[justify] ?? justify : justify
     // A block of centred (or end-aligned) text alone, e.g. an avatar's initials, centres it.
     const textAlign = node.style.textAlign ?? 'start'
@@ -610,7 +634,8 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
         align,
         justify: field || inline ? 'start' : packed,
         hug: { width: false, height: false },
-        ...(field ? { fixed: true } : {})
+        ...(field ? { fixed: true } : {}),
+        ...(cellMiddle ? { cell: true } : {})
     }
 }
 
@@ -695,7 +720,7 @@ function showCoveredBands(layer: Layer, looks: Draft['looks']) {
  * is placed on its own, so a stack doesn't lay it out beside the other, and it keeps to the edge it's at.
  */
 function placeOverlaps(node: CapturedNode) {
-    const flowing = node.children.filter((child) => child.style.position !== 'absolute' && child.tag[0] !== ':' && child.tag !== '#text' && child.width > 0 && child.height > 0)
+    const flowing = node.children.filter((child) => flows(child, node) && child.tag !== '#text' && child.width > 0 && child.height > 0)
     for (const a of flowing) {
         for (const b of flowing) {
             const across = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x)
@@ -738,6 +763,13 @@ function growOnlyWithRoom(layer: Layer) {
     const layout = layer.layout
     if (layout?.direction === 'row' && layout.hug.width && layer.fill && layer.children.some((child) => child.grow && !child.absolute)) {
         layout.hug.width = false
+    }
+    // A frame whose parts all grow along it, apart from empty ones, takes its size from where it's placed, e.g. a
+    // vertical divider's lines, as tall as the row it's in: grown parts only have a meaning there.
+    const along = layout?.direction === 'row' ? 'width' : 'height'
+    const parts = layer.children.filter((child) => !child.absolute && child.width > 0 && child.height > 0)
+    if (layout && layout.hug[along] && parts.length > 1 && parts.every((child) => child.grow)) {
+        layout.hug[along] = false
     }
     const sized = layout && (layout.direction === 'row' ? layout.hug.width : layout.hug.height)
     for (const child of layer.children) {
@@ -848,7 +880,7 @@ function wrapAsDrawn(layer: Layer, part: string, stop?: string, around: Layer[] 
  * The part named `name`, e.g. a chat's messages or a layout's column, takes the height the component is given, and each
  * frame around it with it, so an instance drawn taller grows that part, e.g. a layout's on a long screen.
  */
-function takeHeight(top: Layer, name: string) {
+function takeHeight(top: Layer, name: string, where = false) {
     const pathTo = (layer: Layer): Layer[] | undefined => {
         if (layer.name === name) {
             return [layer]
@@ -863,6 +895,9 @@ function takeHeight(top: Layer, name: string) {
     }
     const path = pathTo(top)
     if (!path) {
+        if (where) {
+            return
+        }
         throw new Error(`No part ${name} scrolls: it isn't in the component`)
     }
     // The part itself takes the height too, e.g. a chat's messages drawn as tall as they are.
@@ -1252,7 +1287,7 @@ function stacks(layer: Layer, retried = false): boolean {
         layout.align = 'start'
     }
     // Parts spread apart, e.g. a calendar's title and its arrows, keep to the ends of whatever width it's given.
-    const hugsMain = layout.justify !== 'between' && Math.abs(along - (row ? layer.width : layer.height)) < 0.6
+    const hugsMain = layout.justify !== 'between' && !(layout.cell && !row) && Math.abs(along - (row ? layer.width : layer.height)) < 0.6
     const hugsCross = !stretched && Math.abs(across - (row ? layer.height : layer.width)) < 0.6
     layout.hug = layout.fixed ? { width: false, height: false } : row ? { width: hugsMain, height: hugsCross } : { width: hugsCross, height: hugsMain }
     return true
@@ -1350,7 +1385,7 @@ const INSETS = ['insetTop', 'insetRight', 'insetBottom', 'insetLeft'] as const
  * How a frame's corners, padding and gap follow theme variables. A corner follows only where the frame has the
  * radius the browser drew, not a percentage or a pill's radius capped at half its height.
  */
-function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<string> = []): LayerBindings | undefined {
+function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<string> = [], along?: 'row' | 'column'): LayerBindings | undefined {
     const bound = node.bindings
     if (!bound) {
         return undefined
@@ -1364,12 +1399,16 @@ function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<
             bindings.radius = { ...bindings.radius, [index]: binding }
         }
     })
-    // A layer placed on its own, or one whose size the theme sets where the layout places it, e.g. a progress bar's track.
-    if (layer.absolute || isSized(node, sized)) {
-        if (bound.width) {
+    // A layer placed on its own, or one whose size the theme sets where the layout places it, e.g. a progress bar's track,
+    // or a pseudo-element's in a row, e.g. a page indicator's dot; one that grows, e.g. a divider's line, takes its length
+    // from the row or column it's in.
+    const drawnMark = node.tag[0] === ':' && !node.children.length
+    const grows = drawnMark && !layer.absolute && !!layer.grow
+    if (layer.absolute || isSized(node, sized) || drawnMark) {
+        if (bound.width && !(grows && along === 'row')) {
             bindings.width = bound.width
         }
-        if (bound.height) {
+        if (bound.height && !(grows && along === 'column')) {
             bindings.height = bound.height
         }
     }
@@ -1502,7 +1541,7 @@ function draftOf(
         }
         const shape = borderShapeOf(current, turn)
         if (shape) {
-            const placed = current.style.position === 'absolute' || current.tag[0] === ':' ? { absolute: true } : {}
+            const placed = !flows(current, parent) ? { absolute: true } : {}
             const look = { fills: [shape.paint], shadows: [] }
             if (!current.children.length) {
                 looks.set(name, { kind: 'layer', look, part })
@@ -1528,7 +1567,7 @@ function draftOf(
             ...base,
             kind: 'frame',
             ...(radius?.some(Boolean) ? { radius } : {}),
-            ...(current.style.position === 'absolute' || current.tag[0] === ':' ? { absolute: true } : {}),
+            ...(!flows(current, parent) ? { absolute: true } : {}),
             ...(current.style.overflow && current.style.overflow !== 'visible' ? { clip: true } : {})
         }
         const image = imageOf(current, result)
@@ -1556,6 +1595,15 @@ function draftOf(
         // A positioned child's z-index, kept by the layer it became, which may not be the one its visit started with.
         drafted.forEach((entry, index) => ['fixed', 'absolute'].includes(current.children[index]?.style.position ?? '') && entry.z && fixedZ.set(entry.layer, entry.z))
         layer.children = drafted.map((entry) => entry.layer)
+        // A grid of one row's widest part, where it spans the row, takes the room its `1fr` column leaves, e.g. a chat
+        // form's field; one centred in it, e.g. a play button's icon, keeps its size.
+        if (current.style.display === 'grid' && layer.layout?.direction === 'row') {
+            const widest = layer.children.filter((child) => !child.absolute).reduce<Layer | undefined>((most, child) => (!most || child.width > most.width ? child : most), undefined)
+            const inner = layer.width - layer.layout.padding[1] - layer.layout.padding[3]
+            if (widest && widest.width >= inner - 0.5) {
+                widest.grow = true
+            }
+        }
         // A fixed part that a child clipping its content let out goes beside that child, just before it, e.g. a
         // drawer's backdrop: over the page, under the drawer.
         for (const entry of [...drafted]) {
@@ -1654,7 +1702,7 @@ function draftOf(
         if (!layer.layout) {
             mergeMeetingLines(layer, looks)
         }
-        const layerBindings = layerBindingsOf(current, layer, spec.sized)
+        const layerBindings = layerBindingsOf(current, layer, spec.sized, parentLayer?.layout?.direction)
         if (layerBindings) {
             layer.bindings = layerBindings
         }
@@ -1727,6 +1775,9 @@ function draftOf(
     }
     if (spec.scrolls) {
         takeHeight(top, spec.scrolls)
+    }
+    if (spec.takesHeight) {
+        takeHeight(top, spec.takesHeight, true)
     }
     for (const part of spec.grows ?? []) {
         takeWidth(top, part)
@@ -1911,11 +1962,20 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
     }
     // Components drawn in place keep their own styles where they look the same, e.g. a form field's input.
     const owners = [...new Set([...[...misfits.values()].flatMap((misfit) => [...misfit.values()]), ...(spec.sharesStyles ? [spec.sharesStyles] : [])])].map((key) => COMPONENTS[key].name)
-    const reuse = (kind: 'layer' | 'text', look: LayerStyle | TextStyle): string | undefined => {
+    // One that follows other colour variables isn't the same, e.g. a header's actions' divider, which looks like a
+    // tabset's line but follows `actions-divider-color`: a theme can set them apart.
+    const sameColours = (name: string, bindings: StyleBindings | undefined) =>
+        (['fill', 'borderColor'] as const).every((measure) => {
+            const own = (bindings?.[measure] ?? []).map((binding) => binding.variable)
+            const theirs = new Set((kit.styleBindings[name]?.follows[measure] ?? []).map((binding) => binding.variable))
+            return own.every((variable) => theirs.has(variable))
+        })
+    const reuse = (kind: 'layer' | 'text', look: LayerStyle | TextStyle, bindings?: StyleBindings): string | undefined => {
         const store: Record<string, LayerStyle | TextStyle> = kind === 'layer' ? kit.layerStyles : kit.textStyles
         const wanted = keyOf(look)
         return Object.keys(store).find(
-            (name) => owners.some((owner) => name.startsWith(`${owner}/`) || name.startsWith(`${owner} `)) && keyOf(store[name]) === wanted
+            (name) =>
+                owners.some((owner) => name.startsWith(`${owner}/`) || name.startsWith(`${owner} `)) && keyOf(store[name]) === wanted && sameColours(name, bindings)
         )
     }
     // An empty label leaves its input out of the name, e.g. a closed select's state.
@@ -1977,7 +2037,7 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
         )
         // A text's styles are made as the symbols and looks use them: its colour in other looks is a tint.
         for (const { inputs: combination, look, bindings } of kind === 'layer' ? allLooks : []) {
-            register(kind, reuse(kind, look) ?? styleNames.get(part)?.(combination, look) ?? base, look, combination, bindings)
+            register(kind, reuse(kind, look, bindings) ?? styleNames.get(part)?.(combination, look) ?? base, look, combination, bindings)
         }
     }
     // Parts styled by the style inputs are the symbols' parameters: a text's font and shadow, as its colour is a tint.
@@ -2005,7 +2065,7 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
             return {}
         }
         const text = entry.look as TextStyle
-        const name = entry.kind === 'text' && (text.typography ?? text.shared) ? (text.typography ?? text.shared ?? '') : reuse(entry.kind, entry.look) ?? styleNames.get(entry.part)?.(combination, entry.look) ?? spec.name
+        const name = entry.kind === 'text' && (text.typography ?? text.shared) ? (text.typography ?? text.shared ?? '') : reuse(entry.kind, entry.look, entry.bindings) ?? styleNames.get(entry.part)?.(combination, entry.look) ?? spec.name
         if (entry.kind === 'text' && !text.typography) {
             register('text', name, entry.look, combination, entry.bindings)
         } else if (entry.kind === 'text') {
