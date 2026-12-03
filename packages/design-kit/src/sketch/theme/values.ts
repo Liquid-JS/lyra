@@ -1,4 +1,4 @@
-import { BASIC_SHADES, basicShades, SHADES, shades, TRANSPARENCIES, transparencies } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
+import { BASIC_SHADES, basicShades, parseHex, SHADES, shades, TRANSPARENCIES, transparencies } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 
 /**
  * A theme's variables worked out as the browser and the Theme Editor work them out, without Sketch: the shades a
@@ -19,7 +19,7 @@ export function derive(theme: Variables, base: Variables): Variables {
         if (!colour) {
             continue
         }
-        const palette = shades(colour)
+        const palette = following(shades(colour), SHADES.map((shade) => values[`color-${status}-${shade}`]))
         const transparent = transparencies(colour)
         SHADES.forEach((shade, index) => {
             if (palette[index] && values[`color-${status}-${shade}`] === undefined) {
@@ -34,7 +34,10 @@ export function derive(theme: Variables, base: Variables): Variables {
     }
     const grey = values['color-basic-600']
     if (grey) {
-        const greys = basicShades(grey, BASIC_SHADES.map((shade) => base[`color-basic-${shade}`] ?? ''))
+        const greys = following(
+            basicShades(grey, BASIC_SHADES.map((shade) => base[`color-basic-${shade}`] ?? '')),
+            BASIC_SHADES.map((shade) => values[`color-basic-${shade}`])
+        )
         BASIC_SHADES.forEach((shade, index) => {
             if (greys[index] && values[`color-basic-${shade}`] === undefined) {
                 values[`color-basic-${shade}`] = greys[index]
@@ -48,6 +51,41 @@ export function derive(theme: Variables, base: Variables): Variables {
         })
     }
     return values
+}
+
+/**
+ * A ramp's made shades moved to follow the shades a theme sets itself: each moves by how far the set shades on either
+ * side are from the made ones there, blended by how near it is to each, and past the last set shade by that one's. So a
+ * ramp stays in order around shades a designer picks, e.g. a darker 800 makes the 700 fall between it and the 600, and
+ * the 900 darker still. A set shade that isn't a plain colour, e.g. a `var()`, leaves the ramp as made.
+ */
+export function following(made: string[], set: ReadonlyArray<string | undefined>): string[] {
+    const madeRgb = made.map((shade) => parseHex(shade))
+    const offsets = set.map((shade, index) => {
+        const own = shade ? parseHex(shade) : undefined
+        const ramp = madeRgb[index]
+        return own && ramp ? own.map((channel, at) => channel - (ramp[at] ?? 0)) : undefined
+    })
+    // The set shades, the ramp's own colour among them (as made, so with no offset).
+    const anchors = offsets.flatMap((offset, index) => (offset ? [index] : []))
+    if (!offsets.some((offset) => offset?.some(Boolean))) {
+        return made
+    }
+    return made.map((shade, index) => {
+        const rgb = madeRgb[index]
+        if (!rgb || offsets[index]) {
+            return shade
+        }
+        const before = anchors.filter((anchor) => anchor < index).pop()
+        const after = anchors.find((anchor) => anchor > index)
+        const low = before === undefined ? undefined : offsets[before]
+        const high = after === undefined ? undefined : offsets[after]
+        const offset =
+            low && high && before !== undefined && after !== undefined
+                ? low.map((channel, at) => channel + ((high[at] ?? 0) - channel) * ((index - before) / (after - before)))
+                : (low ?? high ?? [0, 0, 0])
+        return `#${rgb.map((channel, at) => Math.round(Math.max(0, Math.min(255, channel + (offset[at] ?? 0)))).toString(16).padStart(2, '0')).join('')}`
+    })
 }
 
 /** Whether a text is one pair of brackets around the rest. */

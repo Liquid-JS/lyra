@@ -99,7 +99,8 @@ for (const component of kit.components.filter((candidate) => !only.length || onl
         layerStyles: Object.fromEntries([...layerStyles].map((name) => [name, kit.layerStyles[name]])),
         textStyles: Object.fromEntries([...textStyles].map((name) => [name, kit.textStyles[name]])),
         allStyles: [...Object.keys(kit.layerStyles), ...Object.keys(kit.textStyles)],
-        images: Object.fromEntries([...imagesOf(component)].map((key) => [key, kit.images[key]]))
+        images: Object.fromEntries([...imagesOf(component)].map((key) => [key, kit.images[key]])),
+        recolour: [...new Set(Object.values(COMPONENTS).flatMap((other) => other.recolour ?? []))]
     }
     const script = bundle(`const { buildComponent } = require('./component.ts')\nmodule.exports = () => buildComponent(${JSON.stringify(documentId)}, ${JSON.stringify(data)})\n`)
     const file = writeModule(component.key, script)
@@ -246,8 +247,14 @@ function themedSymbols(): Record<string, ThemedSymbol> {
             const layerStyles = new Set<string>()
             const layout = new Set<string>()
             const corners = new Set<string>()
-            const choose = (choices: Starter['overrides']) => {
-                for (const choice of Object.values(choices)) {
+            // The components it holds whose colours are overrides, e.g. a tabset's active tab's title, which follow
+            // their component's variables, e.g. `route-tabset-tab-active-text-color`.
+            const tints: NonNullable<ThemedSymbol['tints']> = {}
+            const choose = (choices: Starter['overrides'], instance: string) => {
+                for (const [inner, choice] of Object.entries(choices)) {
+                    if (choice.tint && choice.follows && !inner.includes('/')) {
+                        tints[`${instance}/${inner}`] = { variable: choice.follows, ...(choice.tint.variable ? { swatch: choice.tint.variable } : {}) }
+                    }
                     if (choice.textStyle) {
                         textStyles.add(choice.textStyle)
                     }
@@ -268,7 +275,7 @@ function themedSymbols(): Record<string, ThemedSymbol> {
                 }
                 if (layer.ref?.symbol) {
                     uses.add(layer.ref.symbol)
-                    choose(layer.ref.overrides ?? {})
+                    choose(layer.ref.overrides ?? {}, layer.name)
                 } else if (layer.ref) {
                     // A button placed by its inputs takes the size nearest to how tall it's drawn: any of them.
                     const prefix = layer.ref.component === 'icon-button' ? 'Icon Button' : 'Button'
@@ -285,7 +292,15 @@ function themedSymbols(): Record<string, ThemedSymbol> {
                 layer.children.forEach(visit)
             }
             visit(symbol.layer)
-            symbols[symbol.name] = { board, uses: listed(uses), textStyles: listed(textStyles), layerStyles: listed(layerStyles), layout: listed(layout), corners: listed(corners) }
+            symbols[symbol.name] = {
+                board,
+                uses: listed(uses),
+                textStyles: listed(textStyles),
+                layerStyles: listed(layerStyles),
+                layout: listed(layout),
+                corners: listed(corners),
+                ...(Object.keys(tints).length ? { tints } : {})
+            }
         }
         for (const starter of component.starters) {
             const textStyles = new Set<string>()
@@ -372,7 +387,7 @@ if (!only.length || only.includes('theme')) {
     const typographyScript = bundle(`const { addTypography } = require('./typography.ts')\nmodule.exports = (options) => addTypography(${JSON.stringify(typographyData)}, options)\n`)
     const typographyFile = writeModule('typography', typographyScript)
     console.log(`Typography (${Math.round(typographyScript.length / 1024)} kB): require(${JSON.stringify(typographyFile)})({ document: '<kit path>' })`)
-    const inspectScript = bundle(`const { inspectDesign } = require('./inspect.ts')\nmodule.exports = (options) => inspectDesign(${components}, options)\n`)
+    const inspectScript = bundle(`const { inspectDesign } = require('./inspect.ts')\nmodule.exports = (options) => inspectDesign(${components}, options, ${JSON.stringify(swatches)})\n`)
     const inspectFile = writeModule('inspect', inspectScript)
     console.log(`Inspect (${Math.round(inspectScript.length / 1024)} kB): require(${JSON.stringify(inspectFile)})({ document: '<path>' })`)
     const helpersScript = bundle('module.exports = require(\'./helpers.ts\')\n')

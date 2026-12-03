@@ -100,6 +100,8 @@ export interface Layer {
         hug: { width: boolean, height: boolean }
         /** Keeps its size whatever its content, as a field does. */
         fixed?: boolean
+        /** A table cell's, as tall as its row, which centres its content: it doesn't size to its content down the page. */
+        cell?: boolean
     }
     /** An image the layer shows, by its key in the kit's images, stretched over it: a background or a picture. */
     image?: string
@@ -215,6 +217,8 @@ export interface ComponentData {
     /** Every style the model has, of every component, so another component's aren't removed as unused. */
     allStyles: string[]
     images: Record<string, string>
+    /** The parts whose fill a design colours, of every component, e.g. a user's `Picture`, also where another holds it. */
+    recolour: string[]
 }
 
 /** A variable the Theme board shows, in its group. */
@@ -261,8 +265,9 @@ export interface ThemedSymbol {
     layout?: string[]
     corners?: string[]
     /**
-     * A starter's texts' and icons' colours, by layer: the component's colour variable each comes from, and the colour
-     * variable it's linked to in the kit.
+     * Its texts' and icons' colours that are overrides, by layer: the component's colour variable each comes from, and
+     * the colour variable it's linked to in the kit. A starter's are by the layer's name in its base symbol; a symbol's
+     * by the instance's name and the layer's, e.g. a tabset's active tab's title, `Active Tab/Title Text`.
      */
     tints?: Record<string, { variable: string, swatch?: string }>
 }
@@ -273,8 +278,13 @@ export interface ThemeOptions {
     /** The Lyra theme the theme goes over: the recorded one, or the kit's, without one. */
     base?: string
     name?: string
-    /** The theme's own variables: the recorded ones, with what was changed on the Theme board, without them. */
+    /**
+     * The theme's own variables, the whole theme: the recorded ones, with what was changed on the Theme board, without
+     * them. With `merge`, only those to change, over the recorded ones.
+     */
     theme?: Record<string, string>
+    /** Applies `theme` over the recorded theme, e.g. a few contrast fixes, rather than as the whole theme. */
+    merge?: boolean
     /** Whether to update the starters boards and the Theme board, by default. */
     boards?: boolean
     board?: boolean
@@ -335,7 +345,8 @@ export interface InspectOptions {
     depth?: number
     /**
      * A folder to export the design's own drawings to, e.g. a logo or an illustration, as SVG, and its pictures as PNG,
-     * each named by its layer's ID; each drawing's `file` names its file.
+     * each named by its layer's name, e.g. `river-ribbon.svg`; each drawing's `file` names its file, and its `colours`
+     * which of its colours are colour variables, as CSS, e.g. `#A8BAE8` → `var(--sodalite-wash)`.
      */
     svg?: string
     /**
@@ -381,6 +392,8 @@ export interface InspectedLayer {
     shapes?: number
     /** The file a drawing of the design's own was exported to, with `svg`. */
     file?: string
+    /** A drawing's colours that are colour variables, as its SVG writes them, e.g. `#A8BAE8`, and as CSS. */
+    colours?: Record<string, string>
 }
 
 export interface MirrorOptions {
@@ -448,6 +461,22 @@ export interface OverridesOptions {
     overrides?: Record<string, string>
     /** Return the instance's overrides as they're named, with their values, e.g. to see what it has before setting any. */
     list?: boolean
+}
+
+export interface PlaceOptions {
+    document: string
+    /** The symbol, by name, e.g. a starter, `Button/Filled/Primary/Default`, or a symbol, `Card Header/Plain`. */
+    symbol: string
+    /** The frame, group or board to place it in, by ID. */
+    parent: string
+    /** Where it goes in its parent, and its size: the symbol's own, without one. */
+    frame: { x: number, y: number, width?: number, height?: number }
+    /** Its overrides, as `setOverrides` takes them, e.g. `{ 'Label stringValue': 'Join' }`. */
+    overrides?: Record<string, string>
+    /** The kit's path, for a symbol the design doesn't use yet: found in the kit as a library. */
+    kit?: string
+    /** The layer's name; the symbol's, without one. */
+    name?: string
 }
 
 export interface ActiveTabOptions {

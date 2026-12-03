@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { parseHex } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 
-import { colourIn, cssOf, cssValue, derive, display, firstFamily, numberOf, partsOf, pixels, shadowsOf, sketchColour, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
+import { colourIn, cssOf, cssValue, derive, display, firstFamily, following, numberOf, partsOf, pixels, shadowsOf, sketchColour, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
 
 describe('the theme values', () => {
     it('works out variables as the browser does, with fallbacks', () => {
@@ -54,6 +55,27 @@ describe('the theme values', () => {
         expect(values['color-primary-transparent-100']).toBeDefined()
         expect(values['color-basic-1100']).toMatch(/^#[0-9a-f]{6}$/)
         expect(values['color-success-500']).toBeUndefined()
+    })
+
+    it('keeps a ramp in order around the shades a theme sets', () => {
+        // The default theme's greys, a warm grey 600 and a tarmac 800, as a theme set them.
+        const greys = ['#ffffff', '#f7f9fc', '#edf1f7', '#e4e9f2', '#c5cee0', '#8f9bb3', '#2e3a59', '#222b45', '#1a2138', '#151a30', '#101426']
+        const base = Object.fromEntries(greys.map((grey, index) => [`color-basic-${(index + 1) * 100}`, grey]))
+        const values = derive({ 'color-basic-600': '#7d8a8c', 'color-basic-800': '#16262b' }, base)
+        const light = (hex: string | undefined) => (parseHex(hex ?? '') ?? [0, 0, 0]).reduce((sum, channel) => sum + channel, 0)
+        const ramp = [500, 600, 700, 800, 900, 1000, 1100].map((shade) => light(values[`color-basic-${shade}`]))
+        expect(ramp).toEqual([...ramp].sort((a, b) => b - a))
+        expect(values['color-basic-800']).toBe('#16262b')
+        // A set shade that isn't a colour leaves the ramp as made.
+        expect(following(['#111111', '#222222'], [undefined, 'var(--x)'])).toEqual(['#111111', '#222222'])
+    })
+
+    it('makes a dark colour\'s light shades step as far as they look, not leap', () => {
+        const values = derive({ 'color-primary-500': '#0e8189' }, {})
+        // The 400 of a dark teal is a teal a little lighter, not a bright cyan (#19d2d7).
+        expect(values['color-primary-400']).toBe('#14a5a9')
+        // The design system's own colours still give back their ramps.
+        expect(derive({ 'color-primary-500': '#3469d1' }, {})['color-primary-400']).toBe('#5c89e4')
     })
 
     it('maps CSS weights to Sketch\'s index', () => {

@@ -53,6 +53,40 @@ function readZipEntries(archive: Buffer, wanted: (name: string) => boolean): Map
     return entries
 }
 
+interface FileColour {
+    red: number
+    green: number
+    blue: number
+    alpha: number
+}
+
+/** A colour as CSS has it, e.g. `#fff7e6`, or `#fff7e6a8` with its alpha. */
+function hexOf(colour: FileColour): string {
+    const channel = (value: number) => Math.round(value * 255).toString(16).padStart(2, '0')
+    return `#${channel(colour.red)}${channel(colour.green)}${channel(colour.blue)}${colour.alpha < 1 ? channel(colour.alpha) : ''}`
+}
+
+/** A name as a class or a custom property has it, e.g. `Eyebrow/Hint` → `eyebrow-hint`. */
+const cssNameOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+/** The design's own colour variables, not the kit's, e.g. `Scoreboard/Chalk` → `scoreboard-chalk`, with their colours. */
+function ownColours(document: FileDocument): Array<{ id: string, name: string, property: string, value: string }> {
+    return (document.sharedSwatches?.objects ?? [])
+        .filter((swatch) => swatch.value && !KIT_SWATCHES[swatch.name])
+        .map((swatch) => ({ id: swatch.do_objectID, name: swatch.name, property: cssNameOf(swatch.name), value: hexOf(swatch.value as FileColour) }))
+}
+
+/** The design's own colour variables as custom properties, for its own CSS and typography classes. */
+function coloursCss(theme: RecordedTheme, colours: ReturnType<typeof ownColours>): string {
+    return [
+        `/* ${theme.name}'s own colours, beside its theme's variables: use them in the app's CSS, e.g. color: var(--${colours[0].property}). */`,
+        ':root {',
+        ...colours.map((colour) => `  --${colour.property}: ${colour.value}; /* ${colour.name} */`),
+        '}',
+        ''
+    ].join('\n')
+}
+
 /** A text style as the file has it, the part of it a class needs. */
 interface FileTextStyle {
     name: string
@@ -72,7 +106,7 @@ interface FileTextStyle {
 interface FileDocument {
     userInfo?: Record<string, Record<string, unknown>>
     layerTextStyles?: { objects?: FileTextStyle[] }
-    sharedSwatches?: { objects?: Array<{ do_objectID: string, name: string }> }
+    sharedSwatches?: { objects?: Array<{ do_objectID: string, name: string, value?: FileColour }> }
     // A library's, e.g. the kit's, with the design's copy of it.
     foreignSwatches?: Array<{ localSwatch?: { do_objectID: string, name: string } }>
 }
@@ -142,10 +176,10 @@ const rem = (pixels: number) => `${Math.round((pixels / 16) * 10000) / 10000}rem
 
 /**
  * The design's own text styles, e.g. an eyebrow or a second display size, as CSS classes over the theme: its fonts as
- * the theme's font variables where they're its, its colour variables as theirs, sizes in rem. A class is the style's
- * name, e.g. `Eyebrow/Hint` → `.eyebrow-hint`.
+ * the theme's font variables where they're its, its colour variables as theirs, the design's own as the custom
+ * properties of the colours file, sizes in rem. A class is the style's name, e.g. `Eyebrow/Hint` → `.eyebrow-hint`.
  */
-function typographyCss(document: FileDocument, theme: RecordedTheme): string | undefined {
+function typographyCss(document: FileDocument, theme: RecordedTheme, colours: ReturnType<typeof ownColours>): string | undefined {
     const styles = document.layerTextStyles?.objects ?? []
     if (!styles.length) {
         return undefined
@@ -191,7 +225,9 @@ function typographyCss(document: FileDocument, theme: RecordedTheme): string | u
         }
         const colour = attributes?.MSAttributedStringColorAttribute
         if (colour) {
-            const variable = colour.swatchID ? KIT_SWATCHES[swatchNames.get(colour.swatchID) ?? ''] : undefined
+            const variable = colour.swatchID
+                ? (KIT_SWATCHES[swatchNames.get(colour.swatchID) ?? ''] ?? colours.find((own) => own.id === colour.swatchID)?.property)
+                : undefined
             const channel = (value: number) => Math.round(value * 255)
             declarations.push(`color: ${variable ? `var(--${variable})` : `rgba(${channel(colour.red)}, ${channel(colour.green)}, ${channel(colour.blue)}, ${Math.round(colour.alpha * 100) / 100})`};`)
         }
@@ -200,7 +236,6 @@ function typographyCss(document: FileDocument, theme: RecordedTheme): string | u
     // A style named for a size, e.g. `Greeting/Phone`: one class, `.greeting`, with each size's in its media query.
     const SIZES = ['laptop', 'tablet', 'phone'] as const
     const QUERIES: Record<(typeof SIZES)[number], string | undefined> = { laptop: undefined, tablet: '(width < 992px)', phone: '(width < 768px)' }
-    const classOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     const groups = new Map<string, Map<string, FileTextStyle>>()
     for (const style of styles) {
         const parts = style.name.split('/')
@@ -212,7 +247,7 @@ function typographyCss(document: FileDocument, theme: RecordedTheme): string | u
         groups.set(base, group)
     }
     for (const [base, group] of groups) {
-        const className = classOf(base)
+        const className = cssNameOf(base)
         const plain = group.get('')
         // The widest size's look is the class's own; the narrower ones' follow in their queries.
         const own = plain ?? SIZES.map((size) => group.get(size)).find(Boolean)
@@ -245,8 +280,9 @@ function recordedTheme(file: string, document = readDocument(file)): RecordedThe
 
 /**
  * Writes the theme a design records, as the kit's theme script applied it, to files: the CSS over Lyra's prebuilt
- * theme, the Sass theme of its own and the variables as JSON, named by the theme's ID, e.g. `acme-theme.css`, and the
- * design's own text styles as classes, `acme-typography.css`, where it has any; it names the fonts the app loads for
+ * theme, the Sass theme of its own and the variables as JSON, named by the theme's ID, e.g. `acme-theme.css`; the
+ * design's own colour variables as custom properties, `acme-colours.css`, and its own text styles as classes,
+ * `acme-typography.css`, where it has any; it names the fonts the app loads for
  * it, in the CSS and the JSON, and on the console. It reads the saved `.sketch` file, so Sketch needn't run, e.g. for a developer or an agent handed the design:
  *
  * ```sh
@@ -261,20 +297,27 @@ function main(file: string | undefined, outDir = '.') {
     const document = readDocument(file)
     const theme = recordedTheme(file, document)
     mkdirSync(outDir, { recursive: true })
-    const written: { json: string, css: string, scss: string, typography?: string } = {
+    const written: { json: string, css: string, scss: string, colours?: string, typography?: string } = {
         json: join(outDir, `${theme.id}-theme.json`),
         css: join(outDir, `${theme.id}-theme.css`),
         scss: join(outDir, `${theme.id}-theme.scss`)
     }
     const fonts = themeFonts(file, theme)
     const { line, googleFonts } = fontsText(fonts)
-    writeFileSync(written.json, `${JSON.stringify({ name: theme.name, id: theme.id, base: theme.base, variables: theme.variables, fonts }, null, 2)}\n`)
+    const colours = ownColours(document)
+    const ownVariables = Object.fromEntries(colours.map((colour) => [colour.property, colour.value]))
+    writeFileSync(written.json, `${JSON.stringify({ name: theme.name, id: theme.id, base: theme.base, variables: theme.variables, ...(colours.length ? { colours: ownVariables } : {}), fonts }, null, 2)}\n`)
     // Lyra ships no fonts: the app loads the theme's, e.g. from Google Fonts where they're there.
     const fontsComment = fonts.length ? `/* Load these fonts in the app, as Lyra ships none: ${line}. From Google Fonts, if they're there: ${googleFonts} */\n` : ''
     writeFileSync(written.css, `${fontsComment}${theme.css.endsWith('\n') ? theme.css : `${theme.css}\n`}`)
     writeFileSync(written.scss, theme.scss.endsWith('\n') ? theme.scss : `${theme.scss}\n`)
+    // The design's own colours, if it has any, as custom properties.
+    if (colours.length) {
+        written.colours = join(outDir, `${theme.id}-colours.css`)
+        writeFileSync(written.colours, coloursCss(theme, colours))
+    }
     // The design's own text styles, if it has any, as classes for its texts.
-    const typography = typographyCss(document, theme)
+    const typography = typographyCss(document, theme, colours)
     if (typography) {
         written.typography = join(outDir, `${theme.id}-typography.css`)
         writeFileSync(written.typography, typography)

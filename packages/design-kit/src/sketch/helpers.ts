@@ -1,6 +1,6 @@
 import sketch = require('sketch')
 
-import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, ResizeOptions } from '../kit.ts'
+import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PlaceOptions, ResizeOptions } from '../kit.ts'
 import { childrenOf, openDocument, overridePathOf } from './document.ts'
 
 /**
@@ -37,8 +37,8 @@ const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 /**
  * Sets a calendar instance to a month: its title, its weekdays from `firstDay`, and each cell's day, the days of the
  * months before and after as `Other Month`, with the days given as `selected`, `today` and `disabled` in those looks,
- * and those `marked` with a dot, as the kit's cell symbols draw them. The kit's calendars show five weeks: a month that needs six is said in
- * `warnings`.
+ * and those `marked` with a dot, as the kit's cell symbols draw them. A month whose days take six weeks gets the
+ * calendar's `…/6 Weeks` symbol, and one that takes five the calendar without it, as code shows each.
  */
 export function setCalendarMonth(options: CalendarMonthOptions): string {
     const doc = openDocument(options.document)
@@ -52,6 +52,22 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
     }
     const firstDay = options.firstDay ?? 0
     const warnings: string[] = []
+
+    // Five weeks or six, as the month takes: the calendar's symbol with them, at its height, keeping its width.
+    const first = new Date(year, month - 1, 1)
+    const offset = (first.getDay() - firstDay + 7) % 7
+    const length = new Date(year, month, 0).getDate()
+    const weeks = Math.ceil((offset + length) / 7)
+    const fiveWeeks = instance.master.name.replace(/\/6 Weeks$/, '')
+    const wantedName = weeks > 5 ? `${fiveWeeks}/6 Weeks` : fiveWeeks
+    if (wantedName !== instance.master.name) {
+        const masterLibrary = instance.master.getLibrary()
+        const wanted = doc.getSymbols().find((master) => master.name === wantedName) ?? masterLibrary?.getImportableSymbolReferencesForDocument(doc).find((reference) => reference.name === wantedName)?.import()
+        if (wanted) {
+            instance.symbolId = wanted.symbolId
+            instance.frame = { ...instance.frame, height: wanted.frame.height }
+        }
+    }
 
     // The cells, in order, each a swap of its symbol: their symbols' names, e.g. Calendar Cell/Single/Medium/Today.
     const isCell = (override: sketch.Override) => override.property === 'symbolID' && !override.path.includes('/') && /Cell( \d+)?$/.test(override.affectedLayer.name)
@@ -77,11 +93,8 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
         return symbols.get(state)
     }
 
-    const first = new Date(year, month - 1, 1)
-    const offset = (first.getDay() - firstDay + 7) % 7
-    const length = new Date(year, month, 0).getDate()
     if (offset + length > cells.length) {
-        warnings.push(`${MONTHS[month - 1]} ${year} takes ${Math.ceil((offset + length) / 7)} weeks; the calendar shows ${cells.length / 7}, so its last days are left out.`)
+        warnings.push(`${MONTHS[month - 1]} ${year} takes ${weeks} weeks; the calendar shows ${cells.length / 7}, so its last days are left out.`)
     }
     const days = cells.map((_, index) => {
         const date = new Date(year, month - 1, 1 - offset + index)
@@ -114,7 +127,7 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
         .forEach((override, index) => {
             override.value = DAYS[(index + firstDay) % 7] ?? ''
         })
-    return JSON.stringify({ calendar: instance.name, month: `${MONTHS[month - 1]} ${year}`, cells: days.length, warnings })
+    return JSON.stringify({ calendar: instance.name, symbol: instance.master.name, month: `${MONTHS[month - 1]} ${year}`, cells: days.length, warnings })
 }
 
 /** The layers whose looks make a tab the active one: its link's styles and its title's and icon's colours. */
@@ -179,6 +192,51 @@ export function setActiveTab(options: ActiveTabOptions): string {
 }
 
 /**
+ * Places a symbol, e.g. a starter, in a frame at a place and size, with its overrides by name, as `setOverrides` sets
+ * them, in one call: the design's copy of it, or the kit's from its library, which `kit`, the kit's path, names for a
+ * symbol the design doesn't use yet. Returns the instance's ID, and what `setOverrides` returns.
+ */
+export function placeSymbol(options: PlaceOptions): string {
+    const doc = openDocument(options.document)
+    const parent = doc.getLayerWithID(options.parent) as sketch.Group | undefined
+    if (!parent) {
+        throw new Error(`No layer ${options.parent} in the document to place it in`)
+    }
+    const libraries = new Map<string, sketch.Library>()
+    for (const item of [...doc.swatches, ...doc.sharedLayerStyles, ...doc.sharedTextStyles, ...doc.getSymbols()]) {
+        const library = item.getLibrary()
+        if (library && !libraries.has(library.id)) {
+            libraries.set(library.id, library)
+        }
+    }
+    if (options.kit) {
+        const kit = sketch.Library.getLibraryForDocumentAtPath(options.kit)
+        libraries.set(kit.id, kit)
+    }
+    const master =
+        doc.getSymbols().find((symbol) => symbol.name === options.symbol) ??
+        [...libraries.values()]
+            .map((library) => {
+                try {
+                    return library.getImportableSymbolReferencesForDocument(doc).find((reference) => reference.name === options.symbol)
+                } catch {
+                    return undefined
+                }
+            })
+            .find(Boolean)
+            ?.import()
+    if (!master) {
+        throw new Error(`No symbol ${options.symbol} in the design${options.kit ? ' or the kit' : ': name the kit\'s path as `kit` for one the design doesn\'t use yet'}`)
+    }
+    const instance = master.createNewInstance()
+    instance.parent = parent
+    instance.name = options.name ?? master.name
+    instance.frame = { x: options.frame.x, y: options.frame.y, width: options.frame.width ?? master.frame.width, height: options.frame.height ?? master.frame.height }
+    const set = options.overrides ? JSON.parse(setOverrides({ document: options.document, layer: instance.id, overrides: options.overrides })) as object : {}
+    return JSON.stringify({ id: instance.id, symbol: master.name, ...set })
+}
+
+/**
  * Sets an instance's overrides by the names of the layers they change, as `inspect.js` names them, e.g. `Tabs/Tab
  * 2/Title Text stringValue`, rather than by the IDs Sketch keeps them by. A style, a symbol or a colour variable is
  * given by its name; the kit's are imported from its library if the design hasn't one yet, and an image by its file's
@@ -191,21 +249,50 @@ export function setOverrides(options: OverridesOptions): string {
     if (instance?.type !== 'SymbolInstance') {
         throw new Error(`${options.layer} isn't an instance`)
     }
-    const library = instance.master?.getLibrary()
-    const byName = <T extends { name: string }>(local: T[], references: (() => Array<{ name: string, import(): T }>) | undefined, name: string) =>
-        local.find((item) => item.name === name) ?? references?.().find((reference) => reference.name === name)?.import()
-    const valueOf = (property: string, value: string): { value?: unknown, swatch?: sketch.Swatch } => {
+    // The instance's library, else those the design already uses, e.g. the kit for a symbol of the design's own: not
+    // every library the app has, whose names can be alike.
+    const master = instance.master?.getLibrary()
+    const used = new Map<string, sketch.Library>()
+    for (const item of [...doc.swatches, ...doc.sharedLayerStyles, ...doc.sharedTextStyles, ...doc.getSymbols()]) {
+        const library = item.getLibrary()
+        if (library && !used.has(library.id)) {
+            used.set(library.id, library)
+        }
+    }
+    const libraries = master ? [master] : [...used.values()]
+    // A library that can't list them, e.g. a stale one, has none.
+    const referencesIn = <T>(library: sketch.Library, references: (library: sketch.Library) => Array<{ name: string, import(): T }>) => {
+        try {
+            return references(library)
+        } catch {
+            return []
+        }
+    }
+    const byName = <T extends { name: string }>(local: T[], references: (library: sketch.Library) => Array<{ name: string, import(): T }>, name: string) =>
+        local.find((item) => item.name === name) ??
+        libraries.map((library) => referencesIn(library, references).find((reference) => reference.name === name)).find(Boolean)?.import()
+    const valueOf = (property: string, value: string): { value?: unknown, swatch?: sketch.Swatch, unknown?: true } => {
+        // A fill's or a border's colour, e.g. `color:fill-0`, is a colour variable, as a text's is.
+        if (property.startsWith('color:')) {
+            property = 'fillColor'
+        }
         switch (property) {
-            case 'layerStyle':
-                return { value: byName(doc.sharedLayerStyles, library ? () => library.getImportableLayerStyleReferencesForDocument(doc) : undefined, value)?.id ?? value }
-            case 'textStyle':
-                return { value: byName(doc.sharedTextStyles, library ? () => library.getImportableTextStyleReferencesForDocument(doc) : undefined, value)?.id ?? value }
-            case 'symbolID':
-                return { value: byName(doc.getSymbols(), library ? () => library.getImportableSymbolReferencesForDocument(doc) : undefined, value)?.symbolId ?? value }
+            case 'layerStyle': {
+                const style = byName(doc.sharedLayerStyles, (library) => library.getImportableLayerStyleReferencesForDocument(doc), value)
+                return style ? { value: style.id } : { unknown: true }
+            }
+            case 'textStyle': {
+                const style = byName(doc.sharedTextStyles, (library) => library.getImportableTextStyleReferencesForDocument(doc), value)
+                return style ? { value: style.id } : { unknown: true }
+            }
+            case 'symbolID': {
+                const symbol = byName(doc.getSymbols(), (library) => library.getImportableSymbolReferencesForDocument(doc), value)
+                return symbol ? { value: symbol.symbolId } : { unknown: true }
+            }
             case 'fillColor':
             case 'textColor': {
-                const swatch = byName(doc.swatches, library ? () => library.getImportableSwatchReferencesForDocument(doc) : undefined, value)
-                return swatch ? { swatch } : { value }
+                const swatch = byName(doc.swatches, (library) => library.getImportableSwatchReferencesForDocument(doc), value)
+                return swatch ? { swatch } : { unknown: true }
             }
             case 'image':
                 // A file's path; Sketch takes an image's data, which a layer made from the file has.
@@ -221,6 +308,8 @@ export function setOverrides(options: OverridesOptions): string {
     const entries = Object.entries(options.overrides ?? {}).sort(([a], [b]) => Number(b.endsWith(' symbolID')) - Number(a.endsWith(' symbolID')))
     const set: string[] = []
     const missing: string[] = []
+    // Values found nowhere, e.g. a colour variable's name mistyped, by their overrides.
+    const unknown: Record<string, string> = {}
     for (const [key, value] of entries) {
         const at = key.lastIndexOf(' ')
         const [path, property] = [key.slice(0, at), key.slice(at + 1)]
@@ -231,6 +320,10 @@ export function setOverrides(options: OverridesOptions): string {
             continue
         }
         const resolved = valueOf(property, value)
+        if (resolved.unknown) {
+            unknown[key] = value
+            continue
+        }
         if (resolved.swatch) {
             override.swatchValue = resolved.swatch
         } else {
@@ -238,16 +331,20 @@ export function setOverrides(options: OverridesOptions): string {
         }
         set.push(key)
     }
+    const notFound = Object.keys(unknown).length ? { unknown } : {}
     if (missing.length) {
         const available = instance.overrides.filter((override) => override.editable).map(nameOf)
-        return JSON.stringify({ set, missing, available: available.slice(0, 80) })
+        return JSON.stringify({ set, missing, ...notFound, available: available.slice(0, 80) })
     }
-    return JSON.stringify({ set })
+    return JSON.stringify({ set, ...notFound })
 }
 
 /** An override's value as it's set: a style's, a symbol's or a colour variable's name, a text, or `image`. */
 function describeValue(doc: sketch.Document, override: sketch.Override): string {
     const value = override.value as unknown
+    if (override.property.startsWith('color:')) {
+        return override.swatchValue?.name ?? String(value)
+    }
     switch (override.property) {
         case 'layerStyle':
             return doc.getSharedLayerStyleWithID(String(value))?.name ?? String(value)

@@ -16,7 +16,7 @@ const JUSTIFY = ['start', 'center', 'end', 'between', 'around', 'evenly']
 
 const round = (value: number) => Math.round(value * 100) / 100
 
-export function inspectDesign(components: string[], options: InspectOptions): string {
+export function inspectDesign(components: string[], options: InspectOptions, swatches: Record<string, string> = {}): string {
     const doc = openDocument(options.document)
     const componentOf = (name: string) => {
         const kitName = unmirrored(name)
@@ -64,15 +64,48 @@ export function inspectDesign(components: string[], options: InspectOptions): st
     /** Whether a layer is a drawing and nothing else: a shape or a picture, or a group of them, e.g. a logo. */
     const isDrawing = (layer: sketch.Layer): boolean =>
         layer.type === 'ShapePath' || layer.type === 'Shape' || layer.type === 'Image' || (layer.type === 'Group' && childrenOf(layer).length > 0 && childrenOf(layer).every(isDrawing))
-    /** A drawing of the design's own, written to the `svg` folder: a picture as PNG, the others as SVG. */
+    /** A name as a file, class or custom property has it, e.g. `Sodalite/Wash` → `sodalite-wash`. */
+    const cssNameOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    // The files written, so two drawings of one name, e.g. two screens' contours, get a file each.
+    const files = new Set<string>()
+    /** A drawing of the design's own, written to the `svg` folder by its name: a picture as PNG, the others as SVG. */
     const exported = (layer: sketch.Layer): string | undefined => {
         const folder = options.svg
         if (!folder || !isDrawing(layer)) {
             return undefined
         }
         const format = layer.type === 'Image' ? 'png' : 'svg'
-        sketch.export(layer, { 'formats': format, 'output': folder, 'use-id-for-name': true, 'overwriting': true, ...(format === 'png' ? { scales: '2' } : {}) })
-        return `${folder.replace(/\/$/, '')}/${layer.id}${format === 'png' ? '@2x' : ''}.${format}`
+        const base = cssNameOf(layer.name) || 'drawing'
+        let name = base
+        for (let count = 2; files.has(name); count++) {
+            name = `${base}-${count}`
+        }
+        files.add(name)
+        const filename = `${name}${format === 'png' ? '@2x' : ''}.${format}`
+        sketch.export(layer, { formats: format, output: folder, overwriting: true, filename, ...(format === 'png' ? { scales: '2' } : {}) })
+        return `${folder.replace(/\/$/, '')}/${filename}`
+    }
+    /**
+     * A drawing's colours that are colour variables, as its SVG writes them, e.g. `#A8BAE8`, with the variable as CSS:
+     * the theme's, e.g. `var(--color-primary-500)`, or the design's own, e.g. `var(--sodalite-wash)`.
+     */
+    const coloursOf = (layer: sketch.Layer): Record<string, string> => {
+        const colours: Record<string, string> = {}
+        const note = (paint: sketch.Fill) => {
+            const swatch = paint.swatch
+            if (!swatch || paint.fillType !== 'Color') {
+                return
+            }
+            const hex = String(paint.color).slice(0, 7).toUpperCase()
+            colours[hex] ??= `var(--${swatches[swatch.name] ?? cssNameOf(swatch.name)})`
+        }
+        const walk = (inner: sketch.Layer) => {
+            const look = inner.style as sketch.Style | undefined
+            ;[...(look?.fills ?? []), ...(look?.borders ?? [])].filter((paint) => paint.enabled !== false).forEach(note)
+            childrenOf(inner).forEach(walk)
+        }
+        walk(layer)
+        return colours
     }
 
     const visit = (layer: sketch.Layer, origin: { x: number, y: number }, depth = 0): InspectedLayer | undefined => {
@@ -164,6 +197,10 @@ export function inspectDesign(components: string[], options: InspectOptions): st
         const file = depth > 0 ? exported(layer) : undefined
         if (file) {
             inspected.file = file
+            const colours = coloursOf(layer)
+            if (Object.keys(colours).length) {
+                inspected.colours = colours
+            }
             return inspected
         }
         // A drawing, e.g. a pattern of a hundred lines, is one layer unless its shapes are asked for.
@@ -184,7 +221,8 @@ export function inspectDesign(components: string[], options: InspectOptions): st
             }
             return count
         }
-        const drawn = !options.shapes && depth > 0 && layer.type === 'Group' ? shapes(layer) : undefined
+        // A compound shape, e.g. a ring of a thousand ticks, is one layer too, with its number of paths.
+        const drawn = !options.shapes && depth > 0 && (layer.type === 'Group' || layer.type === 'Shape') ? (layer.type === 'Shape' ? childrenOf(layer).length : shapes(layer)) : undefined
         if (drawn !== undefined && drawn > 1) {
             inspected.shapes = drawn
             return inspected
@@ -252,7 +290,8 @@ function outlineOf(layer: InspectedLayer, depth = 0): string {
         layer.overrides ? Object.entries(layer.overrides).map(([key, value]) => `${key}=${String(value)}`).join('; ') : undefined,
         layer.more ? `${layer.more} more` : undefined,
         layer.shapes ? `a drawing of ${layer.shapes} shapes` : undefined,
-        layer.file
+        layer.file,
+        layer.colours ? `colours ${Object.entries(layer.colours).map(([hex, css]) => `${hex} ${css}`).join(', ')}` : undefined
     ]
     const line = `${'  '.repeat(depth)}${parts.filter(Boolean).join(' · ')}`
     return [line, ...(layer.layers ?? []).map((child) => outlineOf(child, depth + 1))].join('\n')

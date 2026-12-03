@@ -2,7 +2,7 @@ import sketch = require('sketch')
 
 import { contrast, MINIMUM_CONTRAST } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 import type { Binding, KitTheme, LayerBindings, StyleMeasure, ThemeOptions, ThemeOutcome } from '../../kit.ts'
-import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, settingOf } from '../document.ts'
+import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
 import { colourIn, cssOf, cssValue, derive, display, firstFamily, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
@@ -105,18 +105,20 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const changedSymbols = new Set<string>()
     const changedStyles = new Set<string>()
 
-    const recorded = (sketch.Settings.documentSettingForKey(doc, 'lyra-theme') ?? {}) as RecordedTheme
+    const recorded = readSetting<RecordedTheme>(doc, 'lyra-theme') ?? ({} as RecordedTheme)
+    // The theme to apply: the one given, whole, or with `merge`, the recorded one with the given variables over it.
+    const theme = options.theme && options.merge ? { ...recorded.variables, ...options.theme } : options.theme
     // The Lyra theme the theme is made over, as the Theme Editor starts from one: the kit's, or another, e.g. dark. The
     // kit is drawn in its own; a theme given without a base is made over the kit's, one recorded over the base it
     // recorded.
-    const baseTheme = options.base ?? (options.theme ? undefined : recorded.base) ?? kit.theme
+    const baseTheme = options.base ?? (theme && !options.merge ? undefined : recorded.base) ?? kit.theme
     if (baseTheme !== kit.theme && !kit.bases[baseTheme]) {
         throw new Error(`No base theme ${baseTheme}: the themes are ${[kit.theme, ...Object.keys(kit.bases)].join(', ')}`)
     }
     // The base theme's formulas, which the theme's own values go over.
     const baseFormulas: Variables = { ...kit.formulas, ...kit.bases[baseTheme] }
     // A name that isn't a variable, e.g. one without its group, would do nothing: say so before applying anything.
-    const unknown = unknownVariables(options.theme ?? {}, baseFormulas)
+    const unknown = unknownVariables(theme ?? {}, baseFormulas)
     if (unknown.length) {
         const names = unknown.map(({ name, suggestion }) => (suggestion ? `${name} (${suggestion}?)` : name))
         throw new Error(`Nothing applied: there are no variables ${names.join(', ')}. A variable's name starts with its group, e.g. text-heading-1-font-size or button-filled-primary-background-color; tokens.json has them all.`)
@@ -131,10 +133,16 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
 
     // The theme's own values: those given, or those the document recorded with what the designer changed on its Theme
     // board: a value's text, empty for the theme's own again, or a colour's chip.
-    const given: Variables = { ...(options.theme ?? recorded.variables ?? {}) }
+    const given: Variables = { ...(theme ?? recorded.variables ?? {}) }
+    // A whole theme given without some of the recorded one's variables takes them back to the base's: say so, as one
+    // given only the variables to change, e.g. contrast fixes, would undo the rest.
+    const dropped = theme && !options.merge ? Object.keys(recorded.variables ?? {}).filter((variable) => !(variable in theme)) : []
+    if (dropped.length) {
+        warnings.push(`Theme: ${dropped.length} of the recorded theme's variables aren't in this one and went back to the base's (${dropped.slice(0, 4).join(', ')}${dropped.length > 4 ? ', …' : ''}): \`theme\` is the whole theme. To change only some, pass them with \`merge: true\`; to undo this, apply the theme recorded before, or the full one again.`)
+    }
     // The values changed on the board, of those given.
     const fromBoard = new Set<string>()
-    if (boardData && !options.theme) {
+    if (boardData && !theme) {
         // Each value and chip counts where it's no longer what the board showed: a row's chip and text both stand for
         // its variable, and the one the designer changed wins.
         const shownGiven = { ...given }
@@ -190,7 +198,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     for (const variable of new Set([...Object.keys(baseFormulas), ...Object.keys(own)])) {
         current[variable] = themed(variable) ?? ''
     }
-    const applied = (sketch.Settings.documentSettingForKey(doc, 'lyra-theme-applied') ?? {}) as AppliedValues
+    const applied = readSetting<AppliedValues>(doc, 'lyra-theme-applied') ?? ({} as AppliedValues)
     const previous = !options.full && applied.stamp === kit.stamp ? applied.values : undefined
     const moved = (variable: string) => !previous || previous[variable] !== (current[variable] ?? '')
     const bindingMoved = (binding: Binding) => variablesOf(binding).some(moved)
@@ -219,15 +227,24 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
      * theme's values, or, for a keyword or a font, its variable's value. The first way a style follows the theme
      * counts; a theme that gives its others other values is noted, as the kit's style stands for all of them.
      */
-    function follow(at: number | string | undefined, bindings: Binding[], label: string): number | string | undefined {
+    function follow(at: number | string | undefined, bindings: Binding[], label: string, side?: number): number | string | undefined {
         const valueFor = (one: Binding): number | string | undefined => {
             if (one.variable) {
                 return themed(one.variable)
             }
             let value = Number(at)
             for (const term of one.terms ?? []) {
-                const now = numberOf(partsOf(themed(term.variable) ?? '')[term.part] ?? '')
-                const then = numberOf(partsOf(plain(term.variable) ?? '')[term.part] ?? '')
+                const partOf = (themeValue: string | undefined) => {
+                    const parts = partsOf(themeValue ?? '')
+                    const drawn = partsOf(plain(term.variable) ?? '')
+                    // A padding's side that is that side of its variable's padding, e.g. a header's right of
+                    // `header-padding`, as CSS reads one to four values: `1.25rem 2.25rem` is 2.25rem on the right,
+                    // though the kit's `1.25rem` was one value for every side.
+                    const sideOf = (count: number) => (side === undefined ? undefined : [[0, 0, 0, 0], [0, 1, 0, 1], [0, 1, 2, 1], [0, 1, 2, 3]][count - 1]?.[side])
+                    return sideOf(drawn.length) === term.part ? parts[sideOf(parts.length) ?? term.part] : parts[term.part]
+                }
+                const now = numberOf(partOf(themed(term.variable)) ?? '')
+                const then = numberOf(partOf(plain(term.variable)) ?? '')
                 if (now === undefined || then === undefined) {
                     return undefined
                 }
@@ -247,8 +264,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         return chosen
     }
     /** A bound length, in pixels. */
-    const followLength = (at: number | undefined, binding: Binding, label: string): number | undefined => {
-        const value = follow(at, [binding], label)
+    const followLength = (at: number | undefined, binding: Binding, label: string, side?: number): number | undefined => {
+        const value = follow(at, [binding], label, side)
         return typeof value === 'number' ? value : undefined
     }
 
@@ -439,10 +456,11 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     progress('starters')
 
     // A starter's texts and icons take the colour of the component's variable they come from, e.g. a success toast's
-    // text `toastr-success-text-color`: its colour variable, where the variable follows one with that colour, else the
-    // colour itself. Only those the theme gives another colour than the kit's change, and those a theme changed before,
+    // text `toastr-success-text-color`, as do those of the components a symbol holds, e.g. a header's tabs'
+    // `route-tabset-tab-active-text-color`: its colour variable, where the variable follows one with that colour, else
+    // the colour itself. Only those the theme gives another colour than the kit's change, and those a theme changed before,
     // which the document records, so they go back with the theme.
-    const tintedBefore = new Set((sketch.Settings.documentSettingForKey(doc, 'lyra-theme-tinted') ?? []) as string[])
+    const tintedBefore = new Set(readSetting<string[]>(doc, 'lyra-theme-tinted') ?? [])
     const tinted = new Set<string>()
     for (const symbol of localSymbols) {
         const tints = kit.symbols[symbol.name]?.tints
@@ -465,18 +483,29 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             continue
         }
         await pace()
-        const instance = symbol.layers.find((layer): layer is sketch.SymbolInstance => layer.type === 'SymbolInstance')
-        for (const override of instance?.overrides ?? []) {
-            const want = wanted.get(override.affectedLayer.name)
-            if (!want || override.path.includes('/') || (override.property !== 'textColor' && override.property !== 'fillColor')) {
-                continue
+        // A starter's base, whose tints are by layer, and the components a symbol holds, by their instance's name too.
+        const instances: sketch.SymbolInstance[] = []
+        const collect = (layer: sketch.Layer) => {
+            if (layer.type === 'SymbolInstance') {
+                instances.push(layer as sketch.SymbolInstance)
+            } else if (layer.type === 'Group' || layer.type === 'SymbolMaster') {
+                ;(layer as sketch.Group).layers.forEach(collect)
             }
-            if (want.swatch && override.swatchValue?.name !== want.swatch.name) {
-                override.swatchValue = want.swatch
-                changedSymbols.add(symbol.name)
-            } else if (!want.swatch && String(override.value ?? '').toLowerCase() !== want.colour) {
-                override.value = want.colour
-                changedSymbols.add(symbol.name)
+        }
+        symbol.layers.forEach(collect)
+        for (const instance of instances) {
+            for (const override of instance.overrides) {
+                const want = wanted.get(`${instance.name}/${override.affectedLayer.name}`) ?? (instance.parent?.id === symbol.id ? wanted.get(override.affectedLayer.name) : undefined)
+                if (!want || override.path.includes('/') || (override.property !== 'textColor' && override.property !== 'fillColor')) {
+                    continue
+                }
+                if (want.swatch && override.swatchValue?.name !== want.swatch.name) {
+                    override.swatchValue = want.swatch
+                    changedSymbols.add(symbol.name)
+                } else if (!want.swatch && String(override.value ?? '').toLowerCase() !== want.colour) {
+                    override.value = want.colour
+                    changedSymbols.add(symbol.name)
+                }
             }
         }
     }
@@ -513,8 +542,9 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
 
     // The text styles whose fonts changed, which lay out the symbols that use them.
     const changedTextStyles = new Set<string>()
-    // Faces a family lacks, by the weight wanted and the one shown, with the styles that want them.
-    const missingFaces = new Map<string, string[]>()
+    // Faces a family lacks, by the weight wanted and the one shown, with the styles that want them and the variables
+    // that give them that weight.
+    const missingFaces = new Map<string, { styles: string[], variables: Set<string> }>()
     for (const shared of doc.sharedTextStyles) {
         const binding = kit.styles[shared.name] ?? { at: {}, follows: {} }
         const category = typographyOf(shared.name)
@@ -573,7 +603,11 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             style.fontWeight = best.index
             if (best.weight !== wanted) {
                 const key = `${style.fontFamily} at ${wanted}, a face Sketch doesn't have; it shows ${best.weight}`
-                missingFaces.set(key, [...(missingFaces.get(key) ?? []), shared.name])
+                const missing = missingFaces.get(key) ?? { styles: [], variables: new Set<string>() }
+                missing.styles.push(shared.name)
+                const weightVariables = follows.weight?.flatMap(variablesOf) ?? (category ? [`text-${category}-font-weight`] : [])
+                weightVariables.forEach((variable) => missing.variables.add(variable))
+                missingFaces.set(key, missing)
             }
         }
         if (letterSpacing !== undefined) {
@@ -593,9 +627,10 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         text.remove()
     }
     // One warning for each face, with the styles that want it by their typography, e.g. Heading/H1 in every colour.
-    for (const [face, names] of missingFaces) {
+    for (const [face, { styles: names, variables }] of missingFaces) {
         const groups = [...new Set(names.map((name) => name.split('/').slice(0, -1).join('/') || name))]
-        warnings.push(`Font: ${groups.join(', ')} (${names.length} styles) want ${face}. Install that face, or set the weight to one the family has.`)
+        const setBy = variables.size ? ` They take their weight from ${[...variables].join(', ')}.` : ''
+        warnings.push(`Font: ${groups.join(', ')} (${names.length} styles) want ${face}.${setBy} Install that face, or set the weight to one the family has. A face installed as a family of its own, e.g. "IBM Plex Mono Medium" from static files, isn't one of the family's weights to Sketch: install files that Sketch lists under the family's own name, e.g. Google Fonts' static files.`)
     }
 
     // ---- Symbols ----
@@ -622,7 +657,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                 // One the theme can't work out, e.g. a variable the kit's data doesn't have, stays as it is.
                 const padding = at.padding.map((side, index) => {
                     const one = binding.padding?.[index]
-                    return one ? (followLength(side, one, layer.name) ?? side) : side
+                    return one ? (followLength(side, one, layer.name, index) ?? side) : side
                 })
                 const gap = binding.gap ? (followLength(at.gap, binding.gap, layer.name) ?? at.gap) : at.gap
                 const [top = 0, right = 0, bottom = 0, left = 0] = padding.map((side) => Math.max(0, side ?? 0))
@@ -908,7 +943,9 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             [`user-initials-${status}-text-color`, `user-initials-${status}-background-color`, `${status} initials`] as const,
             [`select-filled-${status}-text-color`, `select-filled-${status}-background-color`, `filled ${status} selects' text`] as const,
             // A status's text on cards, e.g. outline and ghost buttons' and outline tags', which `text-<status>-color` sets.
-            [`text-${status}-color`, 'background-basic-color-1', `${status} text on cards, e.g. outline and ghost buttons'`] as const
+            [`text-${status}-color`, 'background-basic-color-1', `${status} text on cards, e.g. outline and ghost buttons'`] as const,
+            // And hovered, e.g. a link's, which follows the status's 400 shade.
+            [`text-${status}-hover-color`, 'background-basic-color-1', `hovered ${status} text on cards, e.g. links'`] as const
         ]),
         ['text-basic-color', 'background-basic-color-1', 'text on cards'] as const,
         ['text-hint-color', 'background-basic-color-1', 'hint text on cards'] as const,
@@ -925,6 +962,12 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const front = colourIn(themed(text))?.slice(0, 7)
         const back = colourIn(themed(background))?.slice(0, 7)
         const ratio = front && back ? contrast(front, back) : undefined
+        // Hovered text is told apart only where the text itself reads, e.g. a primary link turning a bright cyan; a
+        // status's text that's already too light, e.g. warning's, is one warning.
+        const unhovered = text.endsWith('-hover-color') ? colourIn(themed(text.replace('-hover-color', '-color')))?.slice(0, 7) : undefined
+        if (unhovered && back && (contrast(unhovered, back) ?? 0) < MINIMUM_CONTRAST) {
+            continue
+        }
         if (ratio !== undefined && ratio < MINIMUM_CONTRAST) {
             const key = `${front} on ${back}`
             const entry = unreadable.get(key) ?? { ratio, whats: [], texts: [], background }
@@ -936,12 +979,24 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     for (const [colours, { ratio, whats, texts, background }] of unreadable) {
         const status = ['primary', 'success', 'info', 'warning', 'danger'].find((candidate) => texts.every((text) => text.includes(`-${candidate}-`)))
         const onCards = status && texts.every((text) => text === `text-${status}-color`)
+        const hovered = status && texts.every((text) => text === `text-${status}-hover-color`)
         const fix = onCards
             ? `; text-${status}-color sets ${status} text on cards and the page, apart from its fills`
-            : status
-                ? `; text-control-${status}-color sets the text on ${status} fills`
-                : `; ${texts[0]} or ${background}`
+            : hovered
+                ? `; text-${status}-hover-color sets it, or a darker color-${status}-400, which it follows`
+                : status
+                    ? `; text-control-${status}-color sets the text on ${status} fills`
+                    : `; ${texts[0]} or ${background}`
         warnings.push(`Contrast: ${colours} is ${ratio.toFixed(1)}:1, under ${MINIMUM_CONTRAST}:1, for ${whats.join(', ')}${fix}`)
+    }
+
+    // The page's padding by width: a theme that sets the widest alone leaves tablets and phones the base theme's, which
+    // a design drawing them with its own padding wouldn't show.
+    const narrower = (['layout-medium-padding', 'layout-small-padding'] as const).filter((variable) => given[variable] === undefined)
+    if (given['layout-padding'] !== undefined && narrower.length) {
+        warnings.push(
+            `Layout: layout-padding pads the page from 992 px wide; below it ${narrower.map((variable) => `${variable} (${variable === 'layout-medium-padding' ? 'tablets, from 768 px' : 'phones'}) stays ${plain(variable) ?? ''}`).join(', ')}. Set ${narrower.length > 1 ? 'them' : 'it'} for the padding the design draws there`
+        )
     }
 
     // The theme's code for the app, beside the Theme board, to copy: a script can't write files. Written again only

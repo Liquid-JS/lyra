@@ -246,6 +246,8 @@ declare module 'sketch' {
     }
 
     export function getDocuments(): Document[]
+    /** The libraries, e.g. one a document at a path is: added to the app's if it isn't yet. */
+    export const Library: { getLibraryForDocumentAtPath(path: string): Library }
     export function getSelectedDocument(): Document | undefined
     /** A layer as the file format keeps it, read in one call; see file-format.ts. */
     export function fromSketchJSON(json: unknown): Layer
@@ -253,7 +255,7 @@ declare module 'sketch' {
 
     function exportLayer(layer: Layer, options: { formats: 'json', output: false }): unknown
     /** Writes the layer to files in `output`, named by its ID with `use-id-for-name`. */
-    function exportLayer(layer: Layer, options: { 'formats': string, 'output': string, 'use-id-for-name'?: boolean, 'overwriting'?: boolean, 'scales'?: string }): void
+    function exportLayer(layer: Layer, options: { 'formats': string, 'output': string, 'use-id-for-name'?: boolean, 'overwriting'?: boolean, 'scales'?: string, 'filename'?: string }): void
     export { exportLayer as export }
 
     export const Page: {

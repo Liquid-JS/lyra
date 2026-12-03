@@ -180,3 +180,19 @@ export function overridePathOf(doc: sketch.Document, instance: sketch.SymbolInst
     }
     return names.join('/')
 }
+
+/**
+ * A document setting the kit's scripts record, e.g. `lyra-theme`: an object, which Sketch can give back as its JSON, or
+ * nothing.
+ */
+export function readSetting<T>(doc: sketch.Document, key: string): T | undefined {
+    const value = sketch.Settings.documentSettingForKey(doc, key)
+    if (typeof value === 'string') {
+        try {
+            return JSON.parse(value) as T
+        } catch {
+            return undefined
+        }
+    }
+    return (value ?? undefined) as T | undefined
+}
