@@ -69,18 +69,56 @@ function fromHsl({ h, s, l }: Hsl): [number, number, number] {
     return [f(0) * 255, f(8) * 255, f(4) * 255]
 }
 
-/** How a shade steps from its ramp's 500: hue offset, saturation ratio, and how much of the gap to white or black. */
+const linearChannel = (channel: number) => {
+    const c = channel / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+}
+
+/**
+ * How light a colour looks, from 0 (black) to 1 (white): OKLab's lightness. HSL's lightness isn't: a saturated teal at
+ * HSL 50% looks far lighter than a blue at 50%.
+ */
+function perceivedLightness([r, g, b]: [number, number, number]): number {
+    const [red, green, blue] = [r, g, b].map(linearChannel) as [number, number, number]
+    const l = Math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue)
+    const m = Math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue)
+    const s = Math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue)
+    return 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s
+}
+
+/** The HSL lightness at which a hue and saturation look as light as `target`. */
+function lightnessFor(h: number, s: number, target: number): number {
+    let [low, high] = [0, 1]
+    for (let step = 0; step < 40; step++) {
+        const middle = (low + high) / 2
+        if (perceivedLightness(fromHsl({ h, s, l: middle })) < target) {
+            low = middle
+        } else {
+            high = middle
+        }
+    }
+    return (low + high) / 2
+}
+
+/**
+ * How a shade steps from its ramp's 500: hue offset, saturation ratio, and how much of the gap to white or black, in how
+ * light it looks.
+ */
 interface Step {
     h: number
     s: number
     l: number
 }
 
-// A shade's step relative to its ramp's 500; lighter shades close the gap to white, darker ones to black.
-function stepOf(shade: Hsl, base: Hsl, index: number): Step {
-    const h = ((shade.h - base.h + 540) % 360) - 180
-    const s = base.s ? shade.s / base.s : 1
-    const l = index < BASE ? (shade.l - base.l) / (1 - base.l) : shade.l / base.l
+// A shade's step relative to its ramp's 500; lighter shades close the gap to white, darker ones to black. Lightness is
+// measured as it looks, so a dark colour's light shades step as far as the ramps' do, rather than leaping: a dark teal's
+// 400 isn't a bright cyan.
+function stepOf(shade: [number, number, number], base: [number, number, number], index: number): Step {
+    const [shadeHsl, baseHsl] = [toHsl(shade), toHsl(base)]
+    const [shadeLight, baseLight] = [perceivedLightness(shade), perceivedLightness(base)]
+    const h = ((shadeHsl.h - baseHsl.h + 540) % 360) - 180
+    const s = baseHsl.s ? shadeHsl.s / baseHsl.s : 1
+    const l = index < BASE ? (shadeLight - baseLight) / (1 - baseLight) : shadeLight / baseLight
     return { h, s, l }
 }
 
@@ -89,13 +127,11 @@ function hueDistance(a: number, b: number) {
     return Math.min(difference, 360 - difference)
 }
 
-const hslOf = (hex: string) => toHsl(parseHex(hex) as [number, number, number])
-
 // Each ramp's 500 and its steps.
 const references = REFERENCES.map((reference) => {
-    const ramp = reference.map(hslOf)
-    const base = ramp[BASE]
-    return { base, steps: ramp.map((shade, index) => stepOf(shade, base, index)) }
+    const ramp = reference.map((hex) => parseHex(hex) as [number, number, number])
+    const base = ramp[BASE] as [number, number, number]
+    return { base: toHsl(base), steps: ramp.map((shade, index) => stepOf(shade, base, index)) }
 })
 
 // How sharply nearer ramps lead the mix.
@@ -127,14 +163,15 @@ export function shades(hex: string): string[] {
         return []
     }
     const base = toHsl(rgb)
+    const baseLight = perceivedLightness(rgb)
     return stepsFor(base).map((step, index) => {
         if (index === BASE) {
             return toHex(rgb)
         }
-        const l = index < BASE ? base.l + (1 - base.l) * step.l : base.l * step.l
+        const light = index < BASE ? baseLight + (1 - baseLight) * step.l : baseLight * step.l
         const s = Math.min(1, base.s * step.s)
         const h = (base.h + step.h + 360) % 360
-        return toHex(fromHsl({ h, s, l: Math.max(0, Math.min(1, l)) }))
+        return toHex(fromHsl({ h, s, l: lightnessFor(h, s, Math.max(0, Math.min(1, light))) }))
     })
 }
 
