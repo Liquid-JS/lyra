@@ -1,0 +1,12 @@
+// The default theme's label and input styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "validation-errors.component.theme" as validation;
+@use "../input/input.directive.theme" as input;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include validation.nb-validation-errors-theme;
+    @include input.nb-input-theme;
+}

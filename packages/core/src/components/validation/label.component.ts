@@ -21,9 +21,17 @@ const LABELABLE = 'input, select, textarea, button, meter, output, progress'
  * control, in any kind of form, gets a `*` after the label, which assistive technologies skip, as the field is
  * `aria-required`.
  *
+ * It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it. A
+ * label beside its control, e.g. in a horizontal form, is the form's own CSS, `display: inline` or a grid.
+ *
+ * `for` takes the control's `nbValidation`, not an id: `nbValidation` works outside a form too, e.g. on a select bound
+ * to a signal, `<nb-select nbValidation #teamField="nbValidation" [selected]="team()">`. A label for a native field by its
+ * id alone, styled as Lyra's, is `<label class="label" for="email">`.
+ *
  * @styles
  *
  * label-required-text-color:
+ * label-margin:
  */
 @Component({
     selector: 'label[nbLabel]',

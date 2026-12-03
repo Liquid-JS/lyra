@@ -1,6 +1,13 @@
 @use "../../styles/theming" as *;
 
 @mixin nb-validation-errors-theme() {
+    // A control's `nbLabel` above it, `label-margin` from it, as its errors are `validation-errors-margin` below it.
+    // Weak, so a form's own layout, e.g. a label beside its control, takes over.
+    label:where([nbLabel]) {
+        display: block;
+        margin: nb-theme(label-margin);
+    }
+
     // The marker of a required control's `nbLabel`.
     label[nbLabel] .label-required {
         color: nb-theme(label-required-text-color);
