@@ -47,7 +47,7 @@ import {
         <nb-search [button]="false" tag="adaptive" type="rotate-layout" />
       </nb-layout-header>
 
-      <nb-sidebar *nbShownBelow="'md'" fixed drawer tag="drawer" state="collapsed">
+      <nb-sidebar *nbShownBelow="'md'" fixed drawer tag="drawer" state="collapsed" closeOnNavigation>
         <nb-sidebar-header>
           <nb-user name="Jane Doe" title="Designer" size="large" />
         </nb-sidebar-header>

@@ -20,6 +20,7 @@ import { combineLatest, fromEvent, Observable } from 'rxjs'
 import { filter, map } from 'rxjs/operators'
 
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbMediaBreakpoint, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵnbSwipeToDismiss as nbSwipeToDismiss } from '@liquid-js/lyr-core/base'
+import { NbEscapeStack } from '@liquid-js/lyr-core/cdk'
 import { ɵNB_MENU_PARENT as NB_MENU_PARENT, type NbMenuItem } from '@liquid-js/lyr-core/menu'
 import { NbSidebarService, getSidebarState$, getSidebarResponsiveState$ } from './sidebar.service'
 
@@ -116,7 +117,8 @@ export class NbSidebarFooterComponent {}
  * A `drawer` lies over the page and its header while it's expanded, from the top of the screen, with a backdrop that
  * closes it, as a phone's menu does: a `fixed`
  * one whenever it's expanded, e.g. a phone's alone, toggled from its header; a `responsive` one on its collapsed
- * breakpoints. On a touch screen it's swiped back toward its side to close too.
+ * breakpoints. Escape closes it too, giving the focus back to what had it as it opened, e.g. its toggle, and so does a
+ * swipe back toward its side on a touch screen.
  * ```html
  * <nb-sidebar *nbShownBelow="'md'" fixed drawer state="collapsed" tag="drawer" closeOnNavigation>
  *   <nb-sidebar-header><nb-user name="Jane Doe" title="Designer" /></nb-sidebar-header>
@@ -184,6 +186,7 @@ export class NbSidebarComponent {
     private readonly themeService = inject(NbThemeService)
     private readonly element = inject(ElementRef)
     private readonly document = inject(DOCUMENT)
+    private readonly escapeStack = inject(NbEscapeStack)
     private readonly router = inject(Router, { optional: true })
 
     protected readonly responsiveState = signal<NbSidebarResponsiveState>('pc')
@@ -328,6 +331,23 @@ export class NbSidebarComponent {
         })
 
         this.subscribeToMediaQueryChange()
+
+        // An open drawer closes on Escape, as overlays do, giving the focus back to where it was as the drawer opened.
+        afterRenderEffect((onCleanup) => {
+            if (!this.drawerOpen()) {
+                return
+            }
+            const host = this.element.nativeElement as HTMLElement
+            const opener = this.document.activeElement as HTMLElement | null
+            const escape = this.escapeStack.add(() => {
+                const focusInside = host.contains(this.document.activeElement)
+                this.collapse()
+                if (focusInside && opener?.isConnected && !host.contains(opener)) {
+                    opener.focus()
+                }
+            })
+            onCleanup(() => escape.remove())
+        })
 
         // An open drawer is swiped back toward its side to close, its backdrop fading as it goes.
         afterRenderEffect((onCleanup) => {
