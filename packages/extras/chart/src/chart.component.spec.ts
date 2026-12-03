@@ -27,14 +27,20 @@ import {
       <nb-pie-chart class="colours" style="--test-teal: #0e7490" [slices]="colourSlices" />
       <nb-pie-chart class="custom" style="--color-tertiary-default: rgb(10, 20, 30)" [slices]="customSlices" />
       <nb-line-chart class="spark" legend="bottom" [points]="false" [grid]="false" [axes]="false"
-        [options]="{ plugins: { tooltip: { enabled: false } } }" [labels]="['Jan', 'Feb']" [series]="series()" />
+        [options]="{ plugins: { tooltip: { enabled: false } } }" [plugins]="[marker]" [labels]="['Jan', 'Feb']" [series]="series()" />
       <nb-pie-chart class="legendless" legend="none" [slices]="customSlices" />
       <nb-chart class="scales" type="bar" [data]="scaledData" [options]="{ scales: { amount: { position: 'left' } } }" />
+      <nb-chart class="tall" style="height: 12rem" type="bar" [data]="scaledData" />
+      <nb-bar-chart class="short" style="height: 6rem" [labels]="['Jan', 'Feb']" [series]="series()" />
+      <nb-line-chart class="block" style="display: block; height: 5rem" [labels]="['Jan', 'Feb']" [series]="series()" />
+      <nb-chart class="wide" type="bar" [data]="scaledData" [options]="{ aspectRatio: 3 }" />
     </div>
   `,
     imports: [NbChartComponent, NbLineChartComponent, NbBarChartComponent, NbPieChartComponent]
 })
 class ChartHostComponent {
+    // A plugin of one chart's own, e.g. one that draws a marker line.
+    readonly marker = { id: 'marker', afterDraw: vi.fn() }
     // More slices than statuses: two with colours of their own, one a CSS variable where the chart is.
     readonly colourSlices: NbChartSlice[] = [
         { label: 'Groceries', value: 5, status: 'primary' },
@@ -157,18 +163,37 @@ describe('nb-chart', () => {
     })
 
     it('should grow and shrink with its container', async () => {
-        const canvas = () => fixture.nativeElement.querySelector('nb-chart.plain canvas') as HTMLCanvasElement
-        const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-        const narrow = canvas().getBoundingClientRect().width
-        // chart.js alone wouldn't grow it: it keeps a chart within its container's height, which is the chart's own.
+        const width = () =>
+            (fixture.nativeElement.querySelector('nb-chart.plain canvas') as HTMLCanvasElement).getBoundingClientRect().width
+        const narrow = width()
         host.width.set('40rem')
         await render()
-        await frames()
-        expect(canvas().getBoundingClientRect().width).toBeCloseTo((narrow * 40) / 30, -1)
+        await expect.poll(width).toBeCloseTo((narrow * 40) / 30, -1)
         host.width.set('30rem')
         await render()
+        await expect.poll(width).toBeCloseTo(narrow, -1)
+    })
+
+    it('should be as tall as its CSS makes it, or its width over the aspect ratio, 1 for a pie', async () => {
+        const height = (selector: string) => {
+            const element = fixture.nativeElement.querySelector(selector) as HTMLElement
+            const canvas = element.querySelector('canvas') as HTMLCanvasElement
+            return [element.getBoundingClientRect().height, canvas.getBoundingClientRect().height]
+        }
+        const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
         await frames()
-        expect(canvas().getBoundingClientRect().width).toBeCloseTo(narrow, -1)
+        const width = (fixture.nativeElement.querySelector('nb-chart.plain') as HTMLElement).getBoundingClientRect().width
+        expect(height('nb-chart.tall')).toEqual([192, 192])
+        expect(height('nb-bar-chart.short')).toEqual([96, 96])
+        // Also where the app makes it a block.
+        expect(height('nb-line-chart.block')).toEqual([80, 80])
+        expect(height('nb-chart.plain')[1]).toBeCloseTo(width / 2, 0)
+        expect(height('nb-chart.wide')[1]).toBeCloseTo(width / 3, 0)
+        expect(height('nb-pie-chart.pie')[1]).toBeCloseTo(width / 2, 0)
+        host.type.set('pie')
+        await render()
+        await frames()
+        expect(height('nb-chart.plain')[1]).toBeCloseTo(width, 0)
     })
 
     it('should draw series and slices in colours of their own, a CSS variable as its value where the chart is', () => {
@@ -284,6 +309,12 @@ describe('nb-chart', () => {
         expect(spark.plugins.tooltip.enabled).toBe(false)
         expect((chartOf('.legendless')?.options.plugins?.legend as { display: boolean }).display).toBe(false)
         expect((chartOf('.pie')?.options.plugins?.legend as { position: string }).position).toBe('right')
+    })
+
+    it('should run a basic chart\'s own chart.js plugins', () => {
+        const { marker } = fixture.componentInstance
+        expect(chartOf('.spark')?.config.plugins).toContain(marker)
+        expect(chartOf('.line')?.config.plugins).not.toContain(marker)
     })
 
     it('should draw the scales a chart has in the theme\'s colours, without chart.js\'s own beside them', () => {

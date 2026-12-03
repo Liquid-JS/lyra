@@ -2,6 +2,7 @@ import {
     afterNextRender,
     afterRenderEffect,
     Component,
+    computed,
     DestroyRef,
     ElementRef,
     EnvironmentProviders,
@@ -142,6 +143,8 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
         border: { color: theme.grid, width: theme.axisLineWidth, display: theme.axisLineWidth > 0 }
     }
     const defaults: Writable = {
+        // The chart fills its element, whose height is its width over the aspect ratio unless CSS gives it one.
+        maintainAspectRatio: false,
         color: theme.text,
         borderColor: theme.grid,
         font,
@@ -197,7 +200,10 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
  * It's all of Chart.js: `type`, `data`, `options` and `plugins` are Chart.js's, with its types, so every chart type,
  * scale, interaction, animation and plugin Chart.js has, or one of the app's own, draws here, and the chart updates
  * when they change. `chart()` is the Chart.js chart, e.g. to export it as an image. A data visualisation needn't fit
- * the common charts: mix datasets, add scales, write a plugin.
+ * the common charts: mix datasets, add scales, write a plugin. A plugin draws in the theme with `nbReadChartTheme`, the
+ * theme where the chart is, as the chart draws with it, e.g. `nbReadChartTheme(chart.canvas).colorOf('success').tint`:
+ * a canvas can't read CSS variables itself. The chart draws again as the theme or its fonts load or change, and its
+ * plugins with it.
  * @stacked-example(Chart.js options and plugins, chart/chart-chartjs.component)
  *
  * Datasets get the colours of the statuses in `palette` (primary, success, info, warning, danger), in the datasets'
@@ -223,6 +229,10 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
  *
  * A chart is drawn on a canvas, which assistive technologies see as an image: name it, or describe what it shows,
  * with `aria-label`.
+ *
+ * It's as wide as its element, and as tall as CSS makes it, e.g. `height: 12rem` on `nb-chart` or `nb-bar-chart`, or
+ * a grid row it stretches in; without a height, its width over Chart.js's `aspectRatio`, 2, or 1 for a pie, doughnut,
+ * polar area or radar chart.
  *
  * For common charts, `nb-line-chart`, `nb-bar-chart` and `nb-pie-chart` take labels and series instead, with inputs
  * for the legend, grid, axes and points; their `options` are Chart.js's too, over the ones the inputs give.
@@ -255,15 +265,26 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
 @Component({
     selector: 'nb-chart',
     template: '<canvas #canvas role="img" [attr.aria-label]="ariaLabel() ?? null"></canvas>',
+    host: {
+        '[style.--nb-chart-aspect-ratio]': 'aspectRatio()'
+    },
     styles: `
     :host {
       display: block;
       position: relative;
     }
 
-    canvas {
+    /* The height a chart has without one of its own: its width over the aspect ratio. */
+    :host::before {
+      content: '';
       display: block;
-      max-width: 100%;
+      aspect-ratio: var(--nb-chart-aspect-ratio);
+      max-height: 100%;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
     }
   `
 })
@@ -292,15 +313,38 @@ export class NbChartComponent<TType extends ChartType = ChartType> {
 
     protected readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas')
 
+    /** Width over height, without a height of its own: the options', or Chart.js's for the type, 1 for a pie, else 2. */
+    protected readonly aspectRatio: Signal<number> = computed(() => {
+        const type: string = this.type()
+        const overrides = Chart.overrides as Record<string, { aspectRatio?: number } | undefined>
+        return (this.options() as ChartOptions | undefined)?.aspectRatio ?? overrides[type]?.aspectRatio ?? 2
+    })
+
     constructor() {
         const host: HTMLElement = inject(ElementRef).nativeElement
         const themeService = inject(NbThemeService, { optional: true })
         const jsThemes = inject(NbJSThemesRegistry, { optional: true })
         // The theme's variables, which may change without another theme, e.g. as an app sets one.
         const themeStyle = inject(NbThemeStyleChanges).changes
+        const destroyRef = inject(DestroyRef)
+
+        // Text drawn before the theme's fonts load is in a fallback font, which a canvas keeps: it's drawn again as they
+        // load.
+        const fontsLoaded = signal(0)
+        afterNextRender(() => {
+            const fonts = host.ownerDocument.fonts as FontFaceSet | undefined
+            if (!fonts) {
+                return
+            }
+            const loaded = () => fontsLoaded.update((count) => count + 1)
+            fonts.addEventListener('loadingdone', loaded)
+            void fonts.ready.then(loaded)
+            destroyRef.onDestroy(() => fonts.removeEventListener('loadingdone', loaded))
+        })
 
         // Drawn in the browser only, once rendered with the theme in place, and again as the theme changes.
         afterRenderEffect(() => {
+            fontsLoaded()
             const themeName = themeService?.theme()
             themeService?.contentSize()
             themeStyle()
@@ -333,24 +377,6 @@ export class NbChartComponent<TType extends ChartType = ChartType> {
                     this.drawn.set(new Chart(this.canvas().nativeElement, config) as unknown as Chart<TType>)
                 }
             })
-        })
-
-        // chart.js fits a chart into its container's height, which is the chart's own, so a chart whose container widens,
-        // as when a sidebar collapses, would keep its size; it's sized to the container's width as that changes.
-        const destroyRef = inject(DestroyRef)
-        afterNextRender(() => {
-            if (typeof ResizeObserver === 'undefined') {
-                return
-            }
-            let width = host.clientWidth
-            const observer = new ResizeObserver(() => {
-                if (host.clientWidth !== width) {
-                    width = host.clientWidth
-                    this.chart()?.resize()
-                }
-            })
-            observer.observe(host)
-            destroyRef.onDestroy(() => observer.disconnect())
         })
 
         destroyRef.onDestroy(() => this.chart()?.destroy())

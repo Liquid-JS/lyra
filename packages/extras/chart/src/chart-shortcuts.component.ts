@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, computed, input, InputSignal, Signal } from '@angular/core'
-import { ChartData, ChartOptions } from 'chart.js'
+import { ChartData, ChartOptions, Plugin } from 'chart.js'
 import { merge } from 'chart.js/helpers'
 import { NbComponentOrCustomStatus } from '@liquid-js/lyr-core'
 
@@ -37,6 +37,21 @@ export interface NbChartSlice {
 /** Where a chart's legend is: `auto` shows it where it tells series apart, `none` hides it. */
 export type NbChartLegend = 'auto' | 'top' | 'bottom' | 'left' | 'right' | 'none'
 
+// A height of the shortcut's own, from CSS, is the chart's, also where the app makes the shortcut a block; a
+// max-height too, where it's the flex column it is by default.
+const SHORTCUT_STYLES = `
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+nb-chart {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+`
+
 /** The legend's options: at its position, or by default, where there's more than one series. */
 function legendOf(legend: NbChartLegend, auto: 'top' | 'right' | 'none') {
     const position = legend === 'auto' ? auto : legend
@@ -70,13 +85,16 @@ function colorsOf(items: ReadonlyArray<{ status?: NbComponentOrCustomStatus, col
  * <nb-line-chart [labels]="months" [series]="[{ name: 'Visits', data: visits() }]" aria-label="Visits per month" />
  * ```
  *
- * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
- * more, `nb-chart` takes Chart.js's data and plugins too.
+ * A series is `{ name, data }`, a value per label, with a `status` whose colour it takes or a `color` of its own; in a
+ * line chart, `area: false` leaves the area under it empty, e.g. a target's, and `dashed: true` draws it dashed without
+ * points. Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title,
+ * and its `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's
+ * data too.
  */
 @Component({
     selector: 'nb-line-chart',
-    template: '<nb-chart type="line" [data]="data()" [options]="chartOptions()" [palette]="palette()" [aria-label]="ariaLabel()" />',
-    styles: ':host { display: block; }',
+    template: '<nb-chart type="line" [data]="data()" [options]="chartOptions()" [plugins]="plugins()" [palette]="palette()" [aria-label]="ariaLabel()" />',
+    styles: SHORTCUT_STYLES,
     imports: [NbChartComponent]
 })
 export class NbLineChartComponent {
@@ -103,6 +121,9 @@ export class NbLineChartComponent {
 
     /** chart.js options of a line chart, over the ones the inputs give, for anything else chart.js draws. */
     readonly options: InputSignal<ChartOptions<'line'> | undefined> = input<ChartOptions<'line'>>()
+
+    /** chart.js plugins of this chart only, e.g. one that draws a marker line. */
+    readonly plugins: InputSignal<Array<Plugin<'line'>>> = input(new Array<Plugin<'line'>>())
 
     /** Names the chart, or tells what it shows, for assistive technologies. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
@@ -139,13 +160,14 @@ export class NbLineChartComponent {
  * <nb-bar-chart [labels]="months" [series]="[{ name: 'Orders', data: orders() }]" aria-label="Orders per month" />
  * ```
  *
- * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
- * more, `nb-chart` takes Chart.js's data and plugins too.
+ * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
+ * `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
+ * too.
  */
 @Component({
     selector: 'nb-bar-chart',
-    template: '<nb-chart type="bar" [data]="data()" [options]="chartOptions()" [palette]="palette()" [aria-label]="ariaLabel()" />',
-    styles: ':host { display: block; }',
+    template: '<nb-chart type="bar" [data]="data()" [options]="chartOptions()" [plugins]="plugins()" [palette]="palette()" [aria-label]="ariaLabel()" />',
+    styles: SHORTCUT_STYLES,
     imports: [NbChartComponent]
 })
 export class NbBarChartComponent {
@@ -169,6 +191,9 @@ export class NbBarChartComponent {
 
     /** chart.js options of a bar chart, over the ones the inputs give, for anything else chart.js draws. */
     readonly options: InputSignal<ChartOptions<'bar'> | undefined> = input<ChartOptions<'bar'>>()
+
+    /** chart.js plugins of this chart only, e.g. one that draws a marker line. */
+    readonly plugins: InputSignal<Array<Plugin<'bar'>>> = input(new Array<Plugin<'bar'>>())
 
     /** Names the chart, or tells what it shows, for assistive technologies. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
@@ -199,8 +224,9 @@ export class NbBarChartComponent {
  * <nb-pie-chart doughnut [slices]="[{ label: 'Paid', value: 42 }, { label: 'Due', value: 8 }]" aria-label="Invoices" />
  * ```
  *
- * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
- * more, `nb-chart` takes Chart.js's data and plugins too.
+ * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
+ * `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
+ * too.
  */
 @Component({
     selector: 'nb-pie-chart',
@@ -209,11 +235,12 @@ export class NbBarChartComponent {
       [type]="doughnut() ? 'doughnut' : 'pie'"
       [data]="data()"
       [options]="chartOptions()"
+      [plugins]="plugins()"
       [palette]="palette()"
       [aria-label]="ariaLabel()"
     />
   `,
-    styles: ':host { display: block; }',
+    styles: SHORTCUT_STYLES,
     imports: [NbChartComponent]
 })
 export class NbPieChartComponent {
@@ -227,6 +254,9 @@ export class NbPieChartComponent {
 
     /** chart.js options of a pie or doughnut, over the ones the inputs give, for anything else chart.js draws. */
     readonly options: InputSignal<ChartOptions<'pie' | 'doughnut'> | undefined> = input<ChartOptions<'pie' | 'doughnut'>>()
+
+    /** chart.js plugins of this chart only, e.g. one that writes the total in a doughnut's middle. */
+    readonly plugins: InputSignal<Array<Plugin<'pie' | 'doughnut'>>> = input(new Array<Plugin<'pie' | 'doughnut'>>())
 
     /** Names the chart, or tells what it shows, for assistive technologies. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
