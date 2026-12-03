@@ -308,3 +308,33 @@ describe('Stepper: finished', () => {
         expect(element.querySelectorAll('.connector-past')).toHaveLength(1)
     })
 })
+
+@Component({
+    template: `
+    <nb-stepper [selectedIndex]="index()" disableStepNavigation>
+      @for (label of labels; track label) {
+      <nb-step [label]="label" />
+      }
+    </nb-stepper>
+  `,
+    imports: [NbStepperModule]
+})
+class NbStepperPlanTestComponent {
+    readonly labels = ['Steps', 'Groyne', 'Gull Rock']
+    readonly index = signal(-1)
+}
+
+describe('Stepper: a plan not under way', () => {
+    it('should show every step as to come until one is current', () => {
+        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbStepperModule, NbStepperPlanTestComponent] })
+        const fixture = TestBed.createComponent(NbStepperPlanTestComponent)
+        fixture.detectChanges()
+        const headers = () => [...(fixture.nativeElement as HTMLElement).querySelectorAll('.step')]
+        expect(headers().length).toBe(3)
+        expect(headers().filter((header) => header.classList.contains('selected'))).toEqual([])
+
+        fixture.componentInstance.index.set(0)
+        fixture.detectChanges()
+        expect(headers().map((header) => header.classList.contains('selected'))).toEqual([true, false, false])
+    })
+})

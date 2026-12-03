@@ -55,7 +55,8 @@ export interface NbStepChangeEvent {
  * ```
  * ### Usage
  *
- * A step's `label` is text, or a template for anything else:
+ * A step's `label` is text, or a template for anything else, inside its `nb-step`, so steps made with `@for` are a step
+ * each:
  * ```html
  * <nb-stepper orientation="horizontal">
  *   <nb-step label="Step one">
@@ -117,6 +118,9 @@ export interface NbStepChangeEvent {
  *   <nb-step label="Shipped" />
  * </nb-stepper>
  * ```
+ *
+ * A plan not yet under way, e.g. a route before the swim starts, has no current step: `[selectedIndex]="-1"` shows every
+ * step as to come, until it's set to one.
  *
  * `stepChange` emits an `NbStepChangeEvent` with the step selected and the one left:
  * @stacked-example(Step change event, stepper/stepper-step-change-event.component)
@@ -339,7 +343,8 @@ export class NbStepperComponent {
             return true
         }
 
-        for (let i = currentIndex; i < indexToCheck; i++) {
+        // From the first step where none is current yet, e.g. a plan not under way.
+        for (let i = Math.max(0, currentIndex); i < indexToCheck; i++) {
             // A hidden step can't be completed, so it doesn't block the steps after it.
             if (!steps[i].hidden() && !this.isStepValid(i)) {
                 return false
