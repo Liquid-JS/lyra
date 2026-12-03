@@ -167,7 +167,8 @@ click that expands the sidebar, e.g. on a toggle button in the header, doesn't c
 A `drawer` lies over the page and its header while it's expanded, from the top of the screen, with a backdrop that
 closes it, as a phone's menu does: a `fixed`
 one whenever it's expanded, e.g. a phone's alone, toggled from its header; a `responsive` one on its collapsed
-breakpoints. On a touch screen it's swiped back toward its side to close too.
+breakpoints. Escape closes it too, giving the focus back to what had it as it opened, e.g. its toggle, and so does a
+swipe back toward its side on a touch screen.
 ```html
 <nb-sidebar *nbShownBelow="'md'" fixed drawer state="collapsed" tag="drawer" closeOnNavigation>
   <nb-sidebar-header><nb-user name="Jane Doe" title="Designer" /></nb-sidebar-header>

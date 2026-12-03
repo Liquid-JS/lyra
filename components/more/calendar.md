@@ -603,6 +603,19 @@ export class CalendarMarkedComponent {
 </nb-card>
 ```
 
+Today, which the calendar marks, is the date service's `today()`. For sample data of a day of its own, e.g. a
+design's, extend the date service and provide it after `provideNbTheme`:
+```ts
+@Injectable()
+export class DemoDateService extends NbNativeDateService {
+  override today(): Date {
+    return new Date(2027, 4, 11);
+  }
+}
+
+providers: [provideNbTheme(), { provide: NbDateService, useClass: DemoDateService }]
+```
+
 `showWeekNumber` adds a column with the week numbers:
 
 ### Example: Week number

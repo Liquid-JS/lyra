@@ -129,7 +129,10 @@ export class ChartShowcaseComponent {
 It's all of Chart.js: `type`, `data`, `options` and `plugins` are Chart.js's, with its types, so every chart type,
 scale, interaction, animation and plugin Chart.js has, or one of the app's own, draws here, and the chart updates
 when they change. `chart()` is the Chart.js chart, e.g. to export it as an image. A data visualisation needn't fit
-the common charts: mix datasets, add scales, write a plugin.
+the common charts: mix datasets, add scales, write a plugin. A plugin draws in the theme with `nbReadChartTheme`, the
+theme where the chart is, as the chart draws with it, e.g. `nbReadChartTheme(chart.canvas).colorOf('success').tint`:
+a canvas can't read CSS variables itself. The chart draws again as the theme or its fonts load or change, and its
+plugins with it.
 
 ### Example: Chart.js options and plugins
 
@@ -139,14 +142,14 @@ the common charts: mix datasets, add scales, write a plugin.
 import { Component } from '@angular/core'
 import { Chart, ChartData, ChartOptions, Plugin } from 'chart.js'
 import { NbCardModule } from '@liquid-js/lyr-core'
-import { NbChartComponent } from '@liquid-js/lyr-extras/chart'
+import { NbChartComponent, nbReadChartTheme } from '@liquid-js/lyr-extras/chart'
 
 /** The temperatures most people find comfortable, as a band behind the chart. */
 const COMFORT = { from: 15, to: 22 }
 
 /**
- * A plugin of the app's own: paints a band on the temperature scale, under the datasets, in a colour of the theme. It
- * reads the colour where the chart is, as a canvas can't read CSS variables itself.
+ * A plugin of the app's own: paints a band on the temperature scale, under the datasets, in a colour of the theme, which
+ * `nbReadChartTheme` reads where the chart is, as a canvas can't read CSS variables itself.
  */
 const comfortBand: Plugin<'bar' | 'line'> = {
     id: 'comfortBand',
@@ -159,7 +162,7 @@ const comfortBand: Plugin<'bar' | 'line'> = {
         const top = scale.getPixelForValue(COMFORT.to)
         const bottom = scale.getPixelForValue(COMFORT.from)
         ctx.save()
-        ctx.fillStyle = getComputedStyle(chart.canvas).getPropertyValue('--color-success-transparent-200').trim() || 'rgba(0, 0, 0, 0.06)'
+        ctx.fillStyle = nbReadChartTheme(chart.canvas).colorOf('success').tint
         ctx.fillRect(chartArea.left, top, chartArea.right - chartArea.left, bottom - top)
         ctx.restore()
     }
@@ -281,6 +284,10 @@ bootstrapApplication(AppComponent, {
 A chart is drawn on a canvas, which assistive technologies see as an image: name it, or describe what it shows,
 with `aria-label`.
 
+It's as wide as its element, and as tall as CSS makes it, e.g. `height: 12rem` on `nb-chart` or `nb-bar-chart`, or
+a grid row it stretches in; without a height, its width over Chart.js's `aspectRatio`, 2, or 1 for a pie, doughnut,
+polar area or radar chart.
+
 For common charts, `nb-line-chart`, `nb-bar-chart` and `nb-pie-chart` take labels and series instead, with inputs
 for the legend, grid, axes and points; their `options` are Chart.js's too, over the ones the inputs give.
 
@@ -331,8 +338,11 @@ A line chart of series over labels, in the theme's colours; register `NB_LINE_CH
 <nb-line-chart [labels]="months" [series]="[{ name: 'Visits', data: visits() }]" aria-label="Visits per month" />
 ```
 
-Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
-more, `nb-chart` takes Chart.js's data and plugins too.
+A series is `{ name, data }`, a value per label, with a `status` whose colour it takes or a `color` of its own; in a
+line chart, `area: false` leaves the area under it empty, e.g. a target's, and `dashed: true` draws it dashed without
+points. Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title,
+and its `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's
+data too.
 
 ### Inputs
 
@@ -342,6 +352,7 @@ more, `nb-chart` takes Chart.js's data and plugins too.
 - `grid`: `boolean` — Draws grid lines across the chart.
 - `legend`: `NbChartLegend` — Where the legend is; by default at the top, where there's more than one series.
 - `options`: `ChartOptions<'line'>` — chart.js options of a line chart, over the ones the inputs give, for anything else chart.js draws.
+- `plugins`: `Plugin<"line", AnyObject>[]` — chart.js plugins of this chart only, e.g. one that draws a marker line.
 - `points`: `boolean` — Draws the values' points; without, a point shows as it's hovered.
 - `smooth`: `boolean` — Curves the lines between points.
 
@@ -353,8 +364,9 @@ A bar chart of series over labels, in the theme's colours; register `NB_BAR_CHAR
 <nb-bar-chart [labels]="months" [series]="[{ name: 'Orders', data: orders() }]" aria-label="Orders per month" />
 ```
 
-Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
-more, `nb-chart` takes Chart.js's data and plugins too.
+Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
+`plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
+too.
 
 ### Inputs
 
@@ -364,6 +376,7 @@ more, `nb-chart` takes Chart.js's data and plugins too.
 - `horizontal`: `boolean` — Bars across, with the labels down the side.
 - `legend`: `NbChartLegend` — Where the legend is; by default at the top, where there's more than one series.
 - `options`: `ChartOptions<'bar'>` — chart.js options of a bar chart, over the ones the inputs give, for anything else chart.js draws.
+- `plugins`: `Plugin<"bar", AnyObject>[]` — chart.js plugins of this chart only, e.g. one that draws a marker line.
 - `stacked`: `boolean` — The series' bars on top of each other.
 
 ## NbPieChartComponent
@@ -374,8 +387,9 @@ A pie, or with `doughnut` a doughnut, of slices in the theme's colours; register
 <nb-pie-chart doughnut [slices]="[{ label: 'Paid', value: 42 }, { label: 'Due', value: 8 }]" aria-label="Invoices" />
 ```
 
-Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title; for
-more, `nb-chart` takes Chart.js's data and plugins too.
+Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
+`plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
+too.
 
 ### Inputs
 
@@ -383,5 +397,6 @@ more, `nb-chart` takes Chart.js's data and plugins too.
 - `doughnut`: `boolean` — A ring rather than a pie.
 - `legend`: `NbChartLegend` — Where the legend is; by default beside the pie.
 - `options`: `ChartOptions<'pie' | 'doughnut'>` — chart.js options of a pie or doughnut, over the ones the inputs give, for anything else chart.js draws.
+- `plugins`: `Plugin<"pie" | "doughnut", AnyObject>[]` — chart.js plugins of this chart only, e.g. one that writes the total in a doughnut's middle.
 
 This page on the web: https://liquid-js.github.io/lyra/extras/components/chart/

@@ -1160,6 +1160,7 @@ table {
 - `chat-message-file-text-color`: `#8f9bb3`, following `text-hint-color`
 - `chat-message-file-background-color`: `rgba(0, 0, 0, 0)`
 - `chat-message-max-width`: `100%`
+- `chat-message-gap`: `1.5rem`
 - `chat-form-input-max-height`: `8rem`
 
 ## NbChatMessageComponent
@@ -1309,6 +1310,7 @@ Map message:
 - `chat-message-file-text-color`: `#8f9bb3`, following `text-hint-color`
 - `chat-message-file-background-color`: `rgba(0, 0, 0, 0)`
 - `chat-message-max-width`: `100%`
+- `chat-message-gap`: `1.5rem`
 
 ## NbChatFormComponent
 

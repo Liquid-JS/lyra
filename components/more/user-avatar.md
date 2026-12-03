@@ -350,6 +350,17 @@ export class NbUserShapeComponent {}
 </nb-card>
 ```
 
+An avatar of a size or shape of its own sets its size's and shape's variables on the user, rather than styling its
+parts, e.g. a dome, `<nb-user class="dome" shape="rectangle">`:
+
+```css
+nb-user.dome {
+  --user-medium-width: 2.75rem;
+  --user-medium-height: 2.125rem;
+  --user-rectangle-border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+```
+
 ### Inputs
 
 - `badgePosition`: `NbBadgePosition` — Where the badge sits on the avatar: `top left`, `top right` (default), `bottom left`, `bottom right`, `top start`, `top end`, `bottom start` or `bottom end`.

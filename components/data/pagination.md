@@ -190,7 +190,7 @@ export class PaginationTreeGridComponent {
 ### Inputs
 
 - `edge`: `boolean | undefined` — Whether the last button lines up its icon with the end of the row, as text would, its box reaching past it when hovered (`edge="end"` on a button): for a pagination at the end of a card footer or a page. Turn it off where the pagination sits inside a row, e.g. with more content after it. By default, the app's default for pagination, or on.
-- `for`: `NbPageable | undefined` — What the pagination moves through, such as a table's data source, in place of its own `page`, `pageSize` and `length`; its page and size are set too, so `pageChange` and `pageSizeChange` still fire.
+- `for`: `NbPageable | undefined` — What the pagination moves through, such as a table's data source, in place of its own `page`, `pageSize` and `length`; its page and size are set too, so `pageChange` and `pageSizeChange` still fire. One that shows all its items, with a page size of `Infinity`, takes the pagination's `pageSize`.
 - `length`: `number` — How many items there are in all; ignored while `for` is set.
 - `loading`: `boolean` — Whether the page is loading: the controls are dimmed and ignore changes, but keep focus.
 - `page`: `number` — The page shown, counting from 0; ignored while `for` is set.

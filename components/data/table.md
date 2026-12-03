@@ -184,7 +184,10 @@ export const TABLE_USERS: TableUser[] = names.map((name, index) => ({
 `of: source` gives the row its type in the cell and row templates, so `user.name` is checked. The data source sorts
 (`nbSort` with `nbSortHeader`), filters (`source.filters`) and pages (`nb-pagination [for]`) rows in the browser,
 from `data`, or asks a server for a page with `load`, given its `params`, e.g. a customer's id. New filters, a new
-order or new params go back to the first page. It can start in an order, and sort a column by a value of its own:
+order or new params go back to the first page. Rows in the browser are all shown until a pagination pages them, by
+its `pageSize`, or the source's own; a server's come 10 at a time. Create the source once, as a field: rows that
+change are a signal given as `data`, not a new source in a `computed`. It can start in an order, and sort a column by
+a value of its own:
 ```ts
 readonly source = nbTableDataSource({
   data: this.swims,
@@ -489,8 +492,10 @@ Create it with `nbTableDataSource()` in an injection context, e.g. a component's
   `page`, from 0, `pageSize`, `sort`, `filters` and `params`. `params` is a signal of what the rows depend on, e.g. a customer's id, whose
   change loads the first page again.
 
-Both take `pageSize`, 10 by default; `sort`, the order it starts in, e.g. `{ column: 'name', direction: 'asc' }`; and
-`rowId`, a row's identity, which keeps it selected and expanded when the rows load again.
+Both take `pageSize`, the rows on a page; `sort`, the order it starts in, e.g. `{ column: 'name', direction: 'asc' }`;
+and `rowId`, a row's identity, which keeps it selected and expanded when the rows load again. Without `pageSize`,
+rows in the browser are all shown, until a `nb-pagination [for]` pages them by its own `pageSize`; a server's come
+10 at a time.
 
 ### Properties
 
@@ -499,6 +504,7 @@ Both take `pageSize`, 10 by default; `sort`, the order it starts in, e.g. `{ col
 - `filters`: `WritableSignal<NbTableFilters>` — The filters; a change goes back to the first page.
 - `loading`: `Signal<boolean>` — Whether a page is loading from the server.
 - `page`: `WritableSignal<number>` — The page, from 0; new filters, order or params go back to the first page.
+- `pageSize`: `WritableSignal<number>` — Rows on a page; `Infinity` for all of them.
 - `rows`: `Signal<ReadonlyArray<T>>` — The rows of the page.
 - `selection`: `Signal<ReadonlyArray<T>>` — The selected rows of the page; a new page, page size, order, filters or params clear them.
 - `sort`: `WritableSignal<NbTableSort | undefined>` — The order; `undefined` for the rows' own. A change goes back to the first page.

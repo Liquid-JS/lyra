@@ -93,8 +93,9 @@ width in a way a resized symbol can't, the kit has it at a phone's width too, e.
 they do there, and `Audio Player/Phone`, which keeps play, the position and mute, as a player narrower than 24rem does.
 An audio player's position lengthens as you widen it. A `Chat`'s messages keep the widths they're drawn at, as an
 instance can't widen them, and the chat grows down with them. For messages of your own lengths, compose the
-conversation: `Chat Message/Message` and `/Reply` one below another in a frame, each as wide as its text wraps at, its
-bubble wrapping and growing down as you resize it, as code's grows to its room, which the theme's
+conversation: `Chat Message/Message` and `/Reply` one below another in a frame, `chat-message-gap` apart (24 px; a theme
+can set it closer), with a `Chat Form` under them, `Chat Message/Message/Image` where the sender has a picture, which its
+`Image` takes as an override, each as wide as its text wraps at, its bubble wrapping and growing down as you resize it, as code's grows to its room, which the theme's
 `chat-message-max-width` sets, e.g. `75%`. A chat takes the height you give it, as its messages scroll in code:
 drawn shorter than its six messages, it shows those that fit. An alert as tall as its text is `Alert/Auto/…`, a file
 drop as wide as its container `File Drop/…/Full Width`, and a horizontal stepper on a phone `Stepper/Horizontal/Phone`,
@@ -108,7 +109,10 @@ and active looks show what a component looks like as people use it; in code they
 
 Type your design needs beyond the kit's, e.g. an eyebrow, a second display size or a serif for names, is best a text
 style of the design's own, its colour a colour variable: `theme-files.mjs` writes each as a class for the app, over the
-theme's variables, e.g. `Eyebrow/Hint` as `.eyebrow-hint`, and Lyra › Check design lists the texts that have none.
+theme's variables, its name's words and levels joined by hyphens, e.g. `Eyebrow/Hint` as `.eyebrow-hint` and `Water
+Small/Primary` as `.water-small-primary`, and Lyra › Check design lists the texts that have none. A
+colour variable of the design's own, e.g. `Scoreboard/Chalk`, is a CSS custom property for the app, `--scoreboard-chalk`,
+which its classes and its own CSS use.
 Styles named for a size, e.g. `Greeting/Laptop` and `Greeting/Phone`, are one class, `.greeting`, that changes at Lyra's
 breakpoints.
 
@@ -154,12 +158,16 @@ of. Stack them in a frame with auto layout to build your own:
   column in another typography, e.g. dates in `Code/Hint`, takes that text style on its cells' `Text`. A row is as
   tall as its tallest cell, e.g. one whose text takes a taller line: place the rows that far apart, as code does.
 - **Lists**: `List Item`, one below another, or `List Item/Actions` with what's at its end, a `Tag` you can swap for
-  another of the kit's symbols, e.g. a badge or a button.
+  another of the kit's symbols, e.g. a badge or a button; `List Item/Start/…` has a part before its title, a user's
+  picture you swap for anything, e.g. an icon or a symbol of your own. In a card, `List Item/In Card/…`, as wide as the card, line up with its
+  header and their dividers reach its edges, as a list straight in a card does in code; `List Item/In Card Body/…`, in
+  a frame padded as a `Card Body`, line up with its text, dividers too, as a list in a card's body does.
 - **Cards**: a frame with a card's layer style, such as `Card/Outline`, holding a `Card Header` starter for its
   status, whose text is `Card Header Text/…`, the card header's own font, e.g. a serif the theme gives it through
   `card-header-text-font-family`, a frame with your content, padded as a `Card Body` is, and a `Card Footer`. The card's corners come with the
-  theme, as a style can't hold them: until you apply the theme in the design, as [Your brand](#your-brand) says, the
-  frame's corners are square, so apply it early, or round the frame by `card-border-radius` yourself. An accent along
+  theme, as a style can't hold them: each time you apply the theme in the design, as [Your brand](#your-brand) says, it
+  rounds the cards composed since, which are square until then; apply it again after composing cards, a run of seconds
+  that changes only them, or round the frame by `card-border-radius` yourself. An accent along
   its top is a rectangle in it, as wide as the card and `card-accent-height` tall, with a `Card Accent Top/…` style, as
   `Card/Plain/Accent` draws it. In code, it's an `nb-card` with the inputs the styles stand for, e.g. `accent="info"`.
 - **Steppers**: `Stepper/Horizontal` has four steps, each a `Stepper Step` you swap for its state; it takes the width
@@ -185,6 +193,26 @@ of. Stack them in a frame with auto layout to build your own:
 Each part maps to code as the components do: `lyra-kit.json` says what each part is in its component, e.g. a menu
 item's kind is an `NbMenuItem` with `children` or a `badge`, and the table header cell's sort is its column's
 `nbSortHeader`.
+
+A screen shows one moment; what happens between screens isn't in it. Hand over with the design, e.g. on a page of its
+own, how each screen is reached from another, who's viewing it where that changes what it shows, e.g. a treasurer or
+a member, and what an element of your own does: its states and how it changes, e.g. a signature chart's past, current
+and coming parts. Draw every screen from one set of sample data, the same people, times and figures, as the app has one;
+screens that disagree, e.g. on who's in the water at 09:40, leave the developer to choose. An element of your own drawn on several screens is one component in the app: name it the same on
+each, e.g. `Range: Sunday Pot`, or make it a symbol of your own.
+
+### If something looks off
+
+- **A stepper's upcoming connectors vanish**: they're the page's colour, as on a card they show. Put the stepper in a
+  card, or set `stepper-connector-background-color` in your theme.
+- **An alert has room under its text**: it's a sized one, `Alert/Medium/…`; `Alert/Auto/…`, as the starters are,
+  grows with its text, as an alert without a `size` does in code.
+- **A card you composed has square corners**: apply the theme again; it rounds the cards composed since.
+- **What's in a frame scaled when a script resized it**: setting a frame's `frame` scales its layers; resize it with
+  `helpers.js`'s `resizeLayer`, which keeps them as they are.
+- **A text in a symbol of your own went back to a kit style's look**, e.g. centred initials, after the theme or an
+  update: kit styles sync; give it a text style of your own.
+- **The theme reset what you'd set**: `theme` is the whole theme each time; `merge: true` changes only what you pass.
 
 ### Right to left
 
@@ -250,7 +278,9 @@ theme two ways, for the app to use one:
   `provideNbTheme`.
 
 Install your theme's fonts first: Sketch draws text in the fonts installed on your Mac. Use the same fonts the app
-loads, e.g. from Google Fonts; their static files, one per weight, work best.
+loads, e.g. from Google Fonts; their static files, one per weight, work best. Each weight should show under the
+family's own name in Sketch's font menu: a weight listed as a family of its own, e.g. "IBM Plex Mono Medium", isn't
+one Sketch picks for the family, and the theme script warns of it.
 
 ### Kit changes in your designs
 
@@ -355,7 +385,9 @@ second display size, or a kit text style changed on a text, as typography classe
 design's own colour variables with their colours, its own symbols, also one swapped into a kit symbol, e.g. a logo in
 a layout's brand, and its drawings' gradients and blend modes, e.g. a picture in multiply. A frame with a component's style, e.g. a card composed as above, is that
 component, with your content, and a layer with `Effect/Backdrop` is the backdrop Lyra draws under a dialog. Its Check page puts alike things together, e.g. a logo's shapes as one drawing and texts
-that look alike as one style to make; the design's `lyra-check` setting has every finding, and the page's `rows`.
+that look alike as one style to make; the design's `lyra-check` setting has every finding, and the page's `rows`. The
+kit's document settings, e.g. `lyra-check` and `lyra-theme`, are objects, which Sketch can give a script back as their
+JSON: parse one that's a string.
 
 `tokens.json` has the theme's variables as design tokens, by group: `button` › `filled-primary-background-color` is
 `--button-filled-primary-background-color`. Values tokens can't hold, e.g. a padding with several sides or a text
@@ -382,15 +414,18 @@ glance. A frame's `stack` has its layout as CSS too, a text's `font` its size, l
 file has them, a fill its gradient as CSS, and a layer that blends with what's under it its `blend`, e.g.
 `multiply`. A drawing of the design's own, a group of shapes alone, is one layer with its number of `shapes`, unless
 `shapes: true` reads every one. With `svg: '<folder>'`, the design's own drawings, e.g. a
-logo, a map or a photo, go to that folder as SVG, or PNG for a picture, and each one's `file` names its file. A script
+logo, a map or a photo, go to that folder as SVG, or PNG for a picture, named by their layers, e.g. `river-ribbon.svg`;
+each one's `file` names its file, and its `colours` which of the SVG's colours are colour variables, e.g. `#A8BAE8` as
+`var(--sodalite-wash)`, the design's own or the theme's, to write in their place so the drawing follows the theme. A script
 can't write files, and a run-code tool returns at most what it can in time: a whole design can take longer than that,
 so read it a screen at a time. Your
 design tool's MCP server or plugin API reads the rest: the design's theme, in its document settings as `lyra-theme`
 (`name`, `id`, `base`, `variables`, `css`, `scss`) and on its **Theme** page: use its Sass with `provideNbTheme({ name:
 id })`, or its CSS over the base theme. To have them as files, run the plugin's `theme-files.mjs` with Node on the saved
 design, `node "…/Contents/Sketch/theme-files.mjs" Design.sketch src/theme`, without Sketch: it writes
-`<id>-theme.css`, `<id>-theme.scss` and `<id>-theme.json`, and `<id>-typography.css`, the design's own text styles as
-classes, if it has any. Lyra ships no fonts: it names the families the theme uses, with the weights and italics the
+`<id>-theme.css`, `<id>-theme.scss` and `<id>-theme.json`; `<id>-colours.css`, the design's own colour variables as
+custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any. A class changes a text's case only where its style does, with the style's own capitals or
+lower case: a text typed in capitals keeps them, as the app types them so too. Lyra ships no fonts: it names the families the theme uses, with the weights and italics the
 design's texts take, in the CSS, the JSON's `fonts` and on the console, with a Google Fonts address for them, for the
 app to load.
 
@@ -401,8 +436,10 @@ the theme its `id`, e.g. `drumroll`, which `provideNbTheme` takes. A variable's 
 `tokens.json` has it, e.g. `text-heading-1-font-size` or `button-filled-primary-background-color`: a name that isn't a
 variable stops the script before it applies anything, with the name it likely meant. Values are CSS, as in the app:
 another variable is `var(--text-basic-color)`. A status's `color-<status>-500` gives its other shades and transparencies, and
-`color-basic-600` the greys, as the Theme Editor makes them, unless the theme sets them too. Name the document by its
-path: copies of a file share its ID. The first theme applied to a document changes everything that follows it, which
+`color-basic-600` the greys, as the Theme Editor makes them, unless the theme sets them too. `theme` is the whole
+theme each time: a variable left out goes back to the base's, which the result warns of. To change a few, e.g. the
+contrast fixes its warnings name, pass them with `merge: true`, which applies them over the recorded theme. Name the
+document by its path: copies of a file share its ID. The first theme applied to a document changes everything that follows it, which
 takes several minutes for the whole kit; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
 changes everything again. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
 before it's done, and Sketch runs other scripts only after it, so they wait, or time out too. When it's done, the
@@ -420,13 +457,18 @@ left, for the screens you name: `require('…/mirror.js')({ document: '<path>', 
 icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label's colour. An instance that isn't a
 starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
 label. Its `update.js` is Lyra ›
-Update from kit: `require('…/update.js')({ document: '<path>' })`. Its `helpers.js` has `resizeLayer`, which resizes
+Update from kit: `require('…/update.js')({ document: '<path>' })`. Its `helpers.js` has `placeSymbol`, which places a
+symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
+document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
+{ 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet; it has
+`resizeLayer`, which resizes
 a board or frame without scaling what's in it, `require('…/helpers.js').resizeLayer({ document: '<path>', layer:
 '<ID>', height: 1800 })`, and `setCalendarMonth`, which sets a calendar instance to a month, with its title,
 weekdays and days, and the days in its other looks: `setCalendarMonth({ document: '<path>', layer: '<ID>', month:
 '2026-11', firstDay: 1, selected: [28], today: 27, disabled: [30] })`, and `setActiveTab`, which makes another of an
 instance's tabs the active one, e.g. a header's, by its title or its number from 1: `setActiveTab({ document:
-'<path>', layer: '<ID>', tab: 'Shed' })`. `setCalendarMonth`'s `marked` days get a dot, e.g. those with an event.
+'<path>', layer: '<ID>', tab: 'Shed' })`. `setCalendarMonth`'s `marked` days get a dot, e.g. those with an event,
+and a month whose days take six weeks the calendar's `…/6 Weeks` symbol, as code shows it.
 `setOverrides` sets an instance's overrides by the layers' names, as `inspect.js` names them, rather than by the IDs
 Sketch keeps: `setOverrides({ document: '<path>', layer: '<ID>', overrides: { 'Tabs/Tab 2/Title Text
 stringValue': 'Inbox', 'Tag/Body layerStyle': 'Tag/Filled/Warning/Default' } })`, with a style, symbol or colour
@@ -453,8 +495,12 @@ symbol from its layers, as the layouts' `Brand` slot takes it: `makeLogo({ docum
 
 Sketch's plugin API, as a run-code tool uses it, has a few traps:
 
-- Find a document by its path, never by what's selected. Sketch gives a file in `/tmp` as `/tmp/…` or
-  `/private/tmp/…`; the kit's scripts take either, and your own should compare paths so too.
+- Find a document by its path, never by what's selected or its ID: a copy of a file has the same ID, so with the
+  design and a copy of it open, an ID names either. Sketch gives a path encoded, e.g. a space as `%20`, so decode it,
+  `decodeURIComponent(String(doc.path))`, and a file in `/tmp` as `/tmp/…` or `/private/tmp/…`; the kit's scripts
+  take either, and your own should compare paths so too.
+- Set a layer's size as a whole frame, `layer.frame = { x, y, width: 358, height }`: setting `frame.width` alone
+  doesn't take on some layers, e.g. an instance just unwrapped.
 - A script can't read files: give it the theme's variables, or anything else it needs, in the script.
 - Resizing a frame scales what's in it, unless it's a stack or its layers are pinned: size a board before you place
   layers in it, or resize it after with `helpers.js`'s `resizeLayer`, which keeps its layers as they are.
@@ -496,13 +542,17 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
   application "Sketch" to activate'`, open the design last, and run `update.js` again; until then its result counts
   them in `stylesFromMenu`. Don't import a library style again to update it:
   Sketch adds another copy, and the layers stay on the old one.
+- Import a kit style where a layer takes it, not ahead of it: Sketch keeps a library's style in the design only while
+  a layer uses it, so one imported for later can be gone by the next script, and a lookup by its name then fails.
 - A text's `style.fontWeight` is on Sketch's scale, 0 to 12, not CSS's 100 to 900: 5 for 400, 6 for 500, 8 for 600 and 9 for 700. It
   may read `null` and not change the font, e.g. for a variable font, and a font's
   PostScript name as its `fontFamily` falls back to Helvetica: for a weight the API doesn't set, start from a text
   style that has it, e.g. a heading's, and change its size, line height and case.
 - A text with one of the kit's text styles goes back to the style's font, size, line height and spacing when Sketch
-  syncs the style, after the script: to change them on one text, take it off the style first, `text.sharedStyleId =
+  syncs the style, after the script: to change them on one text, take it off the style first, `text.sharedStyle =
   null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class.
+- A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
+  setting `shapeType` afterwards leaves it a rectangle.
 - Closing a document from a script saves it: to read a design without changing it, open a copy.
 - The kit has thousands of layers: read what you need into plain objects in one script, rather than the whole
   document, and save as you go.

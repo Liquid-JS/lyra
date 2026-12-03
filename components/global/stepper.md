@@ -118,7 +118,8 @@ export class PageModule { }
 ```
 ### Usage
 
-A step's `label` is text, or a template for anything else:
+A step's `label` is text, or a template for anything else, inside its `nb-step`, so steps made with `@for` are a step
+each:
 ```html
 <nb-stepper orientation="horizontal">
   <nb-step label="Step one">
@@ -668,6 +669,9 @@ Steps without content show how far along something is, e.g. an order's stages: t
   <nb-step label="Shipped" />
 </nb-stepper>
 ```
+
+A plan not yet under way, e.g. a route before the swim starts, has no current step: `[selectedIndex]="-1"` shows every
+step as to come, until it's set to one.
 
 `stepChange` emits an `NbStepChangeEvent` with the step selected and the one left:
 

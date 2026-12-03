@@ -225,8 +225,13 @@ export class SearchWithInputEventComponent {
 </nb-layout>
 ```
 
+A search opened from elsewhere, e.g. an action in `nb-actions` that folds into its menu on a phone, draws no button of
+its own, `[button]="false"`, and opens with `NbSearchService.activateSearch(undefined, tag)`; closing it returns the
+focus to what opened it.
+
 ### Inputs
 
+- `button`: `boolean` — Its own button, which opens it; without one, something else opens it, with `NbSearchService.activateSearch()`.
 - `hint`: `string` — A hint under the field; "Hit enter to search" by default, from the app's texts.
 - `placeholder`: `string` — The field's placeholder; "Search..." by default, from the app's texts.
 - `tag`: `string` — Tells the searches apart in `NbSearchService` when a page has several: the service's events carry it, and a call with a tag reaches only the search with that tag, or the searches without one.

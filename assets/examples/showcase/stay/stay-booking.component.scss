@@ -133,10 +133,10 @@ h1 {
     }
 }
 
+// A label above its control and its errors below it, each with the theme's own spacing.
 .field {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
 }
 
 .rules {

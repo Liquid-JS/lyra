@@ -213,6 +213,87 @@ export class ListItemLayoutComponent {
 <p class="result">Opened: {{ opened() }}. Paying: {{ paying() }}.</p>
 ```
 
+A row about a person is an `nb-user` in the item, its `name` and `title` the row's texts, before its actions:
+
+```html
+<nb-list-item>
+  <nb-user name="Jane Doe" title="Designer" />
+  <nb-list-item-actions><nb-tag text="Paid" status="success" size="small" /></nb-list-item-actions>
+</nb-list-item>
+```
+
+In a card, a list placed straight in `nb-card` lines its items up with the card's header, by
+`list-card-edge-padding`, and its dividers reach the card's edges, the card's own lines above and under it. In an
+`nb-card-body`, its items line up with the body's text, and so do its dividers, with a line above the first item and
+under the last, as a list on its own has:
+
+### Example: Lists in cards
+
+`card/card-without-body.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbCardComponent,
+    NbCardHeaderComponent,
+    NbCardBodyComponent,
+    NbListComponent,
+    NbListItemComponent
+} from '@liquid-js/lyr-core'
+import { fruits } from '../list/fruits-list'
+
+@Component({
+    templateUrl: './card-without-body.component.html',
+    styles: [
+        `
+      nb-card {
+        min-width: 18rem;
+      }
+    `
+    ],
+    host: { class: 'example-height-60 example-horizontal-spread' },
+    imports: [
+        NbCardComponent,
+        NbCardHeaderComponent,
+        NbCardBodyComponent,
+        NbListComponent,
+        NbListItemComponent
+    ]
+})
+export class CardWithoutBodyComponent {
+    fruits = fruits
+}
+```
+
+`card/card-without-body.component.html`:
+
+```html
+<nb-card [size]="'medium'">
+    <nb-card-header>List inside nb-card-body</nb-card-header>
+    <nb-card-body>
+        <nb-list>
+            @for (fruit of fruits; track fruit) {
+            <nb-list-item>
+                {{ fruit }}
+            </nb-list-item>
+            }
+        </nb-list>
+    </nb-card-body>
+</nb-card>
+<nb-card [size]="'medium'">
+    <nb-card-header>List inside nb-card</nb-card-header>
+    <nb-list>
+        @for (fruit of fruits; track fruit) {
+        <nb-list-item>
+            {{ fruit }}
+        </nb-list-item>
+        }
+    </nb-list>
+</nb-card>
+```
+
+`list/fruits-list.ts`, as above.
+
 A list that scrolls, e.g. one with a fixed height, takes the keyboard focus so it can be scrolled with the keys; a
 `tabindex` set on it is left alone.
 

@@ -1,14 +1,14 @@
 import { Component } from '@angular/core'
 import { Chart, ChartData, ChartOptions, Plugin } from 'chart.js'
 import { NbCardModule } from '@liquid-js/lyr-core'
-import { NbChartComponent } from '@liquid-js/lyr-extras/chart'
+import { NbChartComponent, nbReadChartTheme } from '@liquid-js/lyr-extras/chart'
 
 /** The temperatures most people find comfortable, as a band behind the chart. */
 const COMFORT = { from: 15, to: 22 }
 
 /**
- * A plugin of the app's own: paints a band on the temperature scale, under the datasets, in a colour of the theme. It
- * reads the colour where the chart is, as a canvas can't read CSS variables itself.
+ * A plugin of the app's own: paints a band on the temperature scale, under the datasets, in a colour of the theme, which
+ * `nbReadChartTheme` reads where the chart is, as a canvas can't read CSS variables itself.
  */
 const comfortBand: Plugin<'bar' | 'line'> = {
     id: 'comfortBand',
@@ -21,7 +21,7 @@ const comfortBand: Plugin<'bar' | 'line'> = {
         const top = scale.getPixelForValue(COMFORT.to)
         const bottom = scale.getPixelForValue(COMFORT.from)
         ctx.save()
-        ctx.fillStyle = getComputedStyle(chart.canvas).getPropertyValue('--color-success-transparent-200').trim() || 'rgba(0, 0, 0, 0.06)'
+        ctx.fillStyle = nbReadChartTheme(chart.canvas).colorOf('success').tint
         ctx.fillRect(chartArea.left, top, chartArea.right - chartArea.left, bottom - top)
         ctx.restore()
     }

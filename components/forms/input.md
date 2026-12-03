@@ -465,7 +465,15 @@ export class InputFormComponent {
 </nb-card>
 ```
 
-Add `nbValidation` to show the control's validation errors and status, see [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md).
+Add `nbValidation` to show the control's validation errors and status, and label the field with `label[nbLabel]`,
+whose `for` takes the control's `nbValidation`; both are `NbValidationModule`'s, or `NbValidationDirective`,
+`NbLabelComponent` and `NbValidationErrorsComponent` on their own, see [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md):
+
+```html
+<label nbLabel [for]="email">Email</label>
+<input nbInput formControlName="email" nbValidation #email="nbValidation" />
+<nb-validation-errors [for]="email">We'll send the receipt here.</nb-validation-errors>
+```
 
 `<nb-form-field>` adds content before (`nbPrefix`) or after (`nbSuffix`) the field, such as an icon or a button.
 

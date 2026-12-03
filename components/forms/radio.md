@@ -437,6 +437,15 @@ needs it, e.g. for a group shown in two places.
 </nb-radio-group>
 ```
 
+A label of the group is a `label[nbLabel]` whose `for` takes the group's `nbValidation`, as for any control of
+Lyra's: it labels the group for assistive technologies and marks it when it's required, also outside a form, where
+it validates nothing:
+
+```html
+<label nbLabel [for]="route">Route</label>
+<nb-radio-group nbValidation #route="nbValidation" [(value)]="chosen">…</nb-radio-group>
+```
+
 `status` colours the radios:
 
 ### Example: Statuses

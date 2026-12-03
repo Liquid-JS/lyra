@@ -1,7 +1,7 @@
 [
     {
         "checkoutTarget": "master",
-        "name": "22.0.0-alpha.10",
+        "name": "22.0.0-alpha.11",
         "path": "/lyra/",
         "isCurrent": true
     }
