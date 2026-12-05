@@ -44,4 +44,23 @@ describe('A dialog on a phone', () => {
         await new Promise((resolve) => setTimeout(resolve, 600))
         fixture.destroy()
     })
+
+    it('should fill the window when full screen, its content too', async () => {
+        await page.viewport(390, 844)
+        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbDialogModule.forRoot()] })
+        const fixture = TestBed.createComponent(PageHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const ref = TestBed.inject(NbDialogService).open(WideContentComponent, { fullScreen: true, position: 'top', positionOffset: '2rem' })
+        await new Promise((resolve) => setTimeout(resolve, 300))
+        const box = (document.querySelector('nb-dialog-container') as HTMLElement).getBoundingClientRect()
+        expect([box.left, box.top, box.width, box.height]).toEqual([0, 0, innerWidth, innerHeight])
+        const content = (document.querySelector('nb-dialog-container > *') as HTMLElement).getBoundingClientRect()
+        expect(content.height).toBeCloseTo(innerHeight, 0)
+        ref.close()
+        await new Promise((resolve) => setTimeout(resolve, 300))
+        fixture.destroy()
+    })
 })

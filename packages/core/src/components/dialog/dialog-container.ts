@@ -26,9 +26,12 @@ import { NbDialogConfig } from './dialog-config'
     // The overlay pane is capped to the viewport, and a dialog keeps 1rem from its edges, e.g. on a phone; dialogs taller
     // or wider than that scroll instead of overflowing it.
     // A sheet spans the screen up to 36rem, its content flush with the bottom and clear of a phone's home bar.
+    // A full-screen dialog fills the window, its content stretched as a flex item, whatever its own display.
     styles: `
         :host { display: block; max-width: 100%; max-height: 100%; overflow: auto; overscroll-behavior: contain; }
-        :host(:not(.sheet)) { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
+        :host(:not(.sheet):not(.full-screen)) { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
+        :host(.full-screen) { display: flex; flex-direction: column; width: 100vw; height: 100dvh; }
+        :host(.full-screen) ::ng-deep > * { flex: 1 0 auto; margin: 0; border-radius: 0; }
         :host(.sheet) { width: 100vw; max-width: 36rem; }
         :host(.sheet) ::ng-deep > * {
             margin: 0;
@@ -39,6 +42,7 @@ import { NbDialogConfig } from './dialog-config'
     `,
     host: {
         '[class.sheet]': 'config.sheet',
+        '[class.full-screen]': 'config.fullScreen && !config.sheet',
         // Without a backdrop the page stays usable, so the dialog isn't modal.
         '[attr.aria-modal]': 'config.hasBackdrop',
         '[attr.role]': 'config.role',

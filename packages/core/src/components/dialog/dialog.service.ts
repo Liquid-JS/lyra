@@ -138,6 +138,13 @@ import { animateDialog } from './dialog-animation'
  * this.dialogService.open(DetailsComponent, { sheet: true, closeOnBackdropClick: true })
  * ```
  *
+ * `fullScreen` - the dialog over the whole window, e.g. a step that takes a phone's whole attention, its content
+ * filling it with square corners. The content keeps clear of a phone's notch and home bar itself, e.g. with
+ * `padding-top: env(safe-area-inset-top)`.
+ * ```ts
+ * this.dialogService.open(RecordingComponent, { fullScreen: true, closeOnBackdropClick: false })
+ * ```
+ *
  * ### Confirm dialog
  *
  * `confirm` asks the user to confirm an action and resolves to whether they did. Pass `action` to run it from the
@@ -240,8 +247,8 @@ export class NbDialogService {
 
     protected createPositionStrategy(config?: NbDialogConfig): NbGlobalPositionStrategy {
         const strategy = this.positionBuilder.global()
-        const position = config?.sheet ? 'bottom' : config?.position ?? 'center'
-        const offset = config?.sheet ? '' : config?.positionOffset ?? ''
+        const position = config?.sheet ? 'bottom' : config?.fullScreen ? 'center' : config?.position ?? 'center'
+        const offset = config?.sheet || config?.fullScreen ? '' : config?.positionOffset ?? ''
         switch (position) {
             case 'center':
                 return strategy.centerVertically().centerHorizontally()

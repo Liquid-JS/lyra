@@ -83,6 +83,13 @@ export class NbDialogConfig<D = unknown> {
     sheet = false
 
     /**
+     * Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content filling it
+     * with square corners; `position` and `positionOffset` don't apply. The content keeps clear of a phone's notch and
+     * home bar itself, e.g. with `env(safe-area-inset-top)`.
+     */
+    fullScreen = false
+
+    /**
      * The dialog's ARIA role: `dialog`, or `alertdialog` for one that asks the user to confirm or acknowledge something.
      */
     role: 'dialog' | 'alertdialog' = 'dialog'
