@@ -946,7 +946,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@csstools/css-parser-algorithms@npm:^4.0.0, @csstools/css-parser-algorithms@npm:^4.0.2":
+"@csstools/css-parser-algorithms@npm:^4.0.0, @csstools/css-parser-algorithms@npm:^4.0.2, @csstools/css-parser-algorithms@npm:^4.0.3":
   version: 4.0.3
   resolution: "@csstools/css-parser-algorithms@npm:4.0.3"
   peerDependencies:
@@ -967,14 +967,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@csstools/css-tokenizer@npm:^4.0.0, @csstools/css-tokenizer@npm:^4.0.2":
+"@csstools/css-tokenizer@npm:^4.0.0, @csstools/css-tokenizer@npm:^4.0.2, @csstools/css-tokenizer@npm:^4.0.3":
   version: 4.0.3
   resolution: "@csstools/css-tokenizer@npm:4.0.3"
   checksum: 10/6bd8a3100cd7b71f356074cd1419fbf93ce5b397c76f8c4953888d2f3fb8a59186813f2e2638d530028ae7a05f17c22607c69b4e059cb09702eeac688f7ad5f0
   languageName: node
   linkType: hard
 
-"@csstools/media-query-list-parser@npm:^5.0.2, @csstools/media-query-list-parser@npm:^5.0.3":
+"@csstools/media-query-list-parser@npm:^5.0.3":
   version: 5.0.3
   resolution: "@csstools/media-query-list-parser@npm:5.0.3"
   peerDependencies:
@@ -1093,16 +1093,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@es-joy/jsdoccomment@npm:^1.1.0, @es-joy/jsdoccomment@npm:~1.2.4":
-  version: 1.2.4
-  resolution: "@es-joy/jsdoccomment@npm:1.2.4"
+"@es-joy/jsdoccomment@npm:^1.1.0, @es-joy/jsdoccomment@npm:~1.2.5":
+  version: 1.2.5
+  resolution: "@es-joy/jsdoccomment@npm:1.2.5"
   dependencies:
     "@types/estree": "npm:^1.0.11"
     "@typescript-eslint/types": "npm:^8.74.0"
     comment-parser: "npm:1.4.11"
     esquery: "npm:^1.7.0"
     jsdoc-type-pratt-parser: "npm:~9.5.0"
-  checksum: 10/b60acf47c6817848f6ed4d638c7bf6feb4445a0179a295a4e4fd2fc40686574c60080d2ca07f3344d353106f5a467be0e82a4b2d8330de197d0e6973b0cd1a39
+  checksum: 10/b46734cb9ace491c9337dfe262e7d7458a7a4f9083dbe8e64da2b864685f8feddf63b7ba47bbf18b189416bd90edf5f1ef734e5fb7e8effc2dd18be535fc9d18
   languageName: node
   linkType: hard
 
@@ -2140,7 +2140,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@inquirer/expand@npm:^5.2.0":
+"@inquirer/expand@npm:^5.2.0, @inquirer/expand@npm:^5.2.1":
   version: 5.2.1
   resolution: "@inquirer/expand@npm:5.2.1"
   dependencies:
@@ -2177,7 +2177,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@inquirer/input@npm:^5.2.0":
+"@inquirer/input@npm:^5.2.0, @inquirer/input@npm:^5.2.1":
   version: 5.2.1
   resolution: "@inquirer/input@npm:5.2.1"
   dependencies:
@@ -2277,7 +2277,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@inquirer/select@npm:^5.3.0":
+"@inquirer/select@npm:^5.3.0, @inquirer/select@npm:^5.3.1":
   version: 5.3.1
   resolution: "@inquirer/select@npm:5.3.1"
   dependencies:
@@ -2404,12 +2404,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lerna-lite/cli@npm:5.9.0, @lerna-lite/cli@npm:^5.9.0":
-  version: 5.9.0
-  resolution: "@lerna-lite/cli@npm:5.9.0"
+"@lerna-lite/cli@npm:5.9.1, @lerna-lite/cli@npm:^5.9.1":
+  version: 5.9.1
+  resolution: "@lerna-lite/cli@npm:5.9.1"
   dependencies:
-    "@lerna-lite/core": "npm:5.9.0"
-    "@lerna-lite/init": "npm:5.9.0"
+    "@lerna-lite/core": "npm:5.9.1"
+    "@lerna-lite/init": "npm:5.9.1"
     "@lerna-lite/npmlog": "npm:5.4.1"
     dotenv: "npm:^18.0.10"
     import-local: "npm:^3.2.0"
@@ -2429,40 +2429,40 @@ __metadata:
       optional: true
   bin:
     lerna: dist/cli.js
-  checksum: 10/de5233ccd728865a472e35a39b3d80f563cc5c79b19ebb0e10f9c46fc3eb56e5bf61b7878d58936df89968106c67d94369c5bc39b7e1caa70bc87a5d8defe366
+  checksum: 10/d52e5b2c3e2965d007b4247939a30460d55e05fc6256547ac977196af35e9bd92f8fafe9b734a8d1b733dae048ebab024bfafcc2b7f0a40ae910389aa49f0b03
   languageName: node
   linkType: hard
 
-"@lerna-lite/core@npm:5.9.0":
-  version: 5.9.0
-  resolution: "@lerna-lite/core@npm:5.9.0"
+"@lerna-lite/core@npm:5.9.1":
+  version: 5.9.1
+  resolution: "@lerna-lite/core@npm:5.9.1"
   dependencies:
-    "@inquirer/expand": "npm:^5.2.0"
-    "@inquirer/input": "npm:^5.2.0"
-    "@inquirer/select": "npm:^5.3.0"
+    "@inquirer/expand": "npm:^5.2.1"
+    "@inquirer/input": "npm:^5.2.1"
+    "@inquirer/select": "npm:^5.3.1"
     "@lerna-lite/npmlog": "npm:5.4.1"
     "@npmcli/run-script": "npm:^10.0.4"
     ci-info: "npm:^4.5.0"
     json5: "npm:^2.2.3"
     lilconfig: "npm:^3.1.5"
     npm-package-arg: "npm:^13.0.2"
-    tinyexec: "npm:^1.3.1"
+    tinyexec: "npm:^1.4.0"
     verkit: "npm:^0.5.0"
     write-file-atomic: "npm:^7.0.1"
     write-json-file: "npm:^7.0.0"
     yaml: "npm:^2.9.1"
     zeptomatch: "npm:^2.1.0"
-  checksum: 10/28873b3cfbb6e232ac90ad0220f5a644ad1fe07ce4f34ff4c62da5a2a47e7bb62ccc50ad8c61e9f40fa5b8bd7b2547e3b3d8b90c0f1cc5a71b5ae7328b23eb09
+  checksum: 10/deff8c5f050a1b68d0950d537050ac49f64c08b0ce33aa465ceab3a2ee6a7472e31bf1cf81e992f55f9c2108a21aa5b6c8847d17ef21ec738a95097f4294aa7e
   languageName: node
   linkType: hard
 
-"@lerna-lite/init@npm:5.9.0":
-  version: 5.9.0
-  resolution: "@lerna-lite/init@npm:5.9.0"
+"@lerna-lite/init@npm:5.9.1":
+  version: 5.9.1
+  resolution: "@lerna-lite/init@npm:5.9.1"
   dependencies:
-    "@lerna-lite/core": "npm:5.9.0"
+    "@lerna-lite/core": "npm:5.9.1"
     write-json-file: "npm:^7.0.0"
-  checksum: 10/8eedb1f117ce925493cd32ad65145bd561e15866d3234456101da5c0722899e74f8b2dd60806d43d2451a67f1d5e6235fa954c36f2b41e405e4c9653153e1c20
+  checksum: 10/39450ee86e260e51ca775d14667c9a57f476be2f93373b45b7f6029e4aea6290ee081a4aa061a5ba9279769c6c49abc4f4f97641038642ede8657313a8a47666
   languageName: node
   linkType: hard
 
@@ -2476,14 +2476,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lerna-lite/version@npm:^5.9.0":
-  version: 5.9.0
-  resolution: "@lerna-lite/version@npm:5.9.0"
+"@lerna-lite/version@npm:^5.9.1":
+  version: 5.9.1
+  resolution: "@lerna-lite/version@npm:5.9.1"
   dependencies:
     "@conventional-changelog/git-client": "npm:^3.2.0"
     "@conventional-changelog/template": "npm:^1.4.1"
-    "@lerna-lite/cli": "npm:5.9.0"
-    "@lerna-lite/core": "npm:5.9.0"
+    "@lerna-lite/cli": "npm:5.9.1"
+    "@lerna-lite/core": "npm:5.9.1"
     "@lerna-lite/npmlog": "npm:5.4.1"
     "@octokit/plugin-enterprise-rest": "npm:^6.0.1"
     "@octokit/rest": "npm:^22.0.1"
@@ -2498,7 +2498,7 @@ __metadata:
     verkit: "npm:^0.5.0"
     write-json-file: "npm:^7.0.0"
     zeptomatch: "npm:^2.1.0"
-  checksum: 10/f8a661f6d3fb2f8a688b03acd0857581cb25a67c1a9410c28697fc604d1fc2686d76266c90f5c7fc5d6ddecff9508442a311431c0fda77b5269c870d9d517083
+  checksum: 10/5bd2ef9b9fe300e8b0776b273736513d1301c3e2c90472bb42a3ea48f888d3a66411711d4499ed5c10e5c70c840a4cac975fecba9c6e5f4b4fe0601826b45a38
   languageName: node
   linkType: hard
 
@@ -2583,7 +2583,7 @@ __metadata:
     "@angular/forms": ^22.0.0
     "@angular/platform-browser": ^22.0.0
     "@liquid-js/lyr-core": ^22.0.0-alpha.0
-    "@liquid-js/qr-code-styling": ^5.7.0-3
+    "@liquid-js/qr-code-styling": ^5.7.0-4
     "@liquid-js/qrcode-generator": ^1.1.7
     "@liquid-js/underflow": ^4.0.0
     "@videojs/core": ^10.5.0
@@ -2694,7 +2694,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@liquid-js/qr-code-styling@npm:^5.7.0-3":
+"@liquid-js/qr-code-styling@npm:^5.7.0-4":
   version: 5.7.0-4
   resolution: "@liquid-js/qr-code-styling@npm:5.7.0-4"
   peerDependencies:
@@ -2748,7 +2748,7 @@ __metadata:
   peerDependenciesMeta:
     highlight.js:
       optional: true
-  checksum: 10/e65fbd42c7e0707064cb28673860e8e05463af43b9ef2b365b64075ed1dd7e2a29fdded01b918da2f8862d63f4d9eb54038828b42060e3540f7901aa093e9f2d
+  checksum: 10/25b7b5dbaa95475eae4a4b99b70fe7168731d3aec6c10c02e7f41bd7b79bebfbe67a6064bd1eb93e0318b70eb673d216fe45349f2d1af6df485454a05eba6cf8
   languageName: node
   linkType: hard
 
@@ -3363,7 +3363,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/core@npm:3.1.1, @opentelemetry/core@npm:^3.0.0, @opentelemetry/core@npm:^3.1.1":
+"@opentelemetry/core@npm:3.1.1":
   version: 3.1.1
   resolution: "@opentelemetry/core@npm:3.1.1"
   dependencies:
@@ -3371,6 +3371,17 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ">=1.10.0 <1.11.0"
   checksum: 10/ec3b7509e8cce68e753186366d9f2855c7bf528ae9ba0123ba4635fa23f93d480fcac9d751d15c1b13b2ef0d098a86b88dcbf1f41ce611e2943d9777ed64a158
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/core@npm:3.1.2, @opentelemetry/core@npm:^3.0.0, @opentelemetry/core@npm:^3.1.1":
+  version: 3.1.2
+  resolution: "@opentelemetry/core@npm:3.1.2"
+  dependencies:
+    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10/60cb7779ad97583f374730b8c58785ad79177466fdef238e0be61035826d92fe4dc83abde8d8ea989f3d72cbe8cd27fd507805314db5f3067701073260e3f873
   languageName: node
   linkType: hard
 
@@ -3481,7 +3492,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/resources@npm:3.1.1, @opentelemetry/resources@npm:^3.1.1":
+"@opentelemetry/resources@npm:3.1.1":
   version: 3.1.1
   resolution: "@opentelemetry/resources@npm:3.1.1"
   dependencies:
@@ -3493,7 +3504,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/sdk-logs@npm:3.1.1, @opentelemetry/sdk-logs@npm:^3.1.1":
+"@opentelemetry/resources@npm:3.1.2, @opentelemetry/resources@npm:^3.1.1":
+  version: 3.1.2
+  resolution: "@opentelemetry/resources@npm:3.1.2"
+  dependencies:
+    "@opentelemetry/core": "npm:3.1.2"
+    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10/52ac87feab81cb2f3ce4e791625410f6b86f316f7f164cc493d2a275c6a833cee73ea58af7537545a2389d608a0206d87bb05584a8e13e7410d92234845e0d14
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/sdk-logs@npm:3.1.1":
   version: 3.1.1
   resolution: "@opentelemetry/sdk-logs@npm:3.1.1"
   dependencies:
@@ -3503,6 +3526,19 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ">=1.10.0 <1.11.0"
   checksum: 10/19d6bafe511707bf032dcebed600ff779b5caf93cb1bb8d4ad24a15daef2dd3ea6efe60d3b84148e5fdb635cd69d20a5e49eab4b68f7f8ed0237e87a0fbcd279
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/sdk-logs@npm:^3.1.1":
+  version: 3.1.2
+  resolution: "@opentelemetry/sdk-logs@npm:3.1.2"
+  dependencies:
+    "@opentelemetry/core": "npm:3.1.2"
+    "@opentelemetry/resources": "npm:3.1.2"
+    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10/6346ddbd7819156672b9f1a17ea833d62af8081bcdb1797b4b101b881f8f85b9c0355a616f98fd79022041a8bc133c5f4d1bd0d96229946bfb7eec0dd24dae5e
   languageName: node
   linkType: hard
 
@@ -3518,7 +3554,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/sdk-trace@npm:3.1.1, @opentelemetry/sdk-trace@npm:^3.1.1":
+"@opentelemetry/sdk-trace@npm:3.1.1":
   version: 3.1.1
   resolution: "@opentelemetry/sdk-trace@npm:3.1.1"
   dependencies:
@@ -3528,6 +3564,19 @@ __metadata:
   peerDependencies:
     "@opentelemetry/api": ">=1.10.0 <1.11.0"
   checksum: 10/baa4628790c7cf21e66fdd16f87697abe688b33e5000b64b269da41f2b7125f088258f3da3b46702d5bac6ae6efcae2771979321d83b511995bef79655f9eda1
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/sdk-trace@npm:^3.1.1":
+  version: 3.1.2
+  resolution: "@opentelemetry/sdk-trace@npm:3.1.2"
+  dependencies:
+    "@opentelemetry/core": "npm:3.1.2"
+    "@opentelemetry/resources": "npm:3.1.2"
+    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.10.0 <1.11.0"
+  checksum: 10/00cedbb3a8f52f1cd706c69f04ca44e7edc3a356a958f75286022ed0714dc35e856329566e85e5157fd66e9643207edea3e234a6b6eca18dbeb6aec06afab34c
   languageName: node
   linkType: hard
 
@@ -4391,19 +4440,19 @@ __metadata:
   linkType: hard
 
 "@stylistic/stylelint-plugin@npm:^6.0.0":
-  version: 6.0.1
-  resolution: "@stylistic/stylelint-plugin@npm:6.0.1"
+  version: 6.0.2
+  resolution: "@stylistic/stylelint-plugin@npm:6.0.2"
   dependencies:
-    "@csstools/css-parser-algorithms": "npm:^4.0.2"
-    "@csstools/css-tokenizer": "npm:^4.0.2"
-    "@csstools/media-query-list-parser": "npm:^5.0.2"
-    postcss: "npm:^8.5.32"
-    postcss-selector-parser: "npm:^7.1.7"
+    "@csstools/css-parser-algorithms": "npm:^4.0.3"
+    "@csstools/css-tokenizer": "npm:^4.0.3"
+    "@csstools/media-query-list-parser": "npm:^5.0.3"
+    postcss: "npm:^8.5.33"
+    postcss-selector-parser: "npm:^7.2.1"
     postcss-value-parser: "npm:^4.2.0"
     style-search: "npm:^0.1.0"
   peerDependencies:
-    stylelint: ^18.0.0
-  checksum: 10/0b8fd80908c6ffd20d6503f9dd38d0c997ac0850d023f97fe71860855ec2b2f8d98b0f5ad4e2bb67e1837253e9d0631ab8733b6be42bc7f2db21158cc926025a
+    stylelint: ^18.1.0
+  checksum: 10/c2acacaa34f7e6a72d6b05a575a3ba031eca4277bf53671b7c6fd548d05ef6ddaf9b1e0bec3014bee699068007786a1197b4ae4dc2608d8269b5e187a0d6fa09
   languageName: node
   linkType: hard
 
@@ -4841,85 +4890,85 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@videojs/core@npm:^10.7.1":
-  version: 10.7.1
-  resolution: "@videojs/core@npm:10.7.1"
+"@videojs/core@npm:^10.8.0":
+  version: 10.8.0
+  resolution: "@videojs/core@npm:10.8.0"
   dependencies:
-    "@videojs/media": "npm:10.7.1"
-    "@videojs/store": "npm:10.7.1"
-    "@videojs/utils": "npm:10.7.1"
-    video.js: "npm:10.7.1"
-  checksum: 10/1a90978c6459e5c985e710ae1b191489b652a184d8cac817fe705871065b733c4e110bf70d00803e86e0e5c1f723828ae56baaac9816506ea32c6939b8a8de97
+    "@videojs/media": "npm:10.8.0"
+    "@videojs/store": "npm:10.8.0"
+    "@videojs/utils": "npm:10.8.0"
+    video.js: "npm:10.8.0"
+  checksum: 10/9e63ae287e352dd72c02daf9e0fdc46b58b5c78c261343a7fb91d381a17ab79879c5bee4a6ea61a7f3978b0b10ba13d8cba874a0fb096495d2f6492aba14aa50
   languageName: node
   linkType: hard
 
-"@videojs/hlsjs-video@npm:^10.7.1":
-  version: 10.7.1
-  resolution: "@videojs/hlsjs-video@npm:10.7.1"
+"@videojs/hlsjs-video@npm:^10.8.0":
+  version: 10.8.0
+  resolution: "@videojs/hlsjs-video@npm:10.8.0"
   dependencies:
-    "@videojs/media": "npm:10.7.1"
-    "@videojs/native-hls-video": "npm:10.7.1"
-    "@videojs/spf": "npm:10.7.1"
-    "@videojs/utils": "npm:10.7.1"
+    "@videojs/media": "npm:10.8.0"
+    "@videojs/native-hls-video": "npm:10.8.0"
+    "@videojs/spf": "npm:10.8.0"
+    "@videojs/utils": "npm:10.8.0"
     hls.js: "npm:1.7.4"
-  checksum: 10/89382a6737cdf2bc1d2bfbc582dc35377ebb15f744ff1efe285c243d055b20b7a455cdf0e65f2f39a7e8c35b5e147ddc4ac77fdd1605e848b285c65cac9be17f
+  checksum: 10/edc6ce479f732e3c1b502eec6a3ba6ef10fa4106a48a19f7bfd48b15e7eca44fb277bb7daa23691c279499b83e3f529b3bbff0d17078dcc9392897f1e22e875c
   languageName: node
   linkType: hard
 
-"@videojs/media@npm:10.7.1, @videojs/media@npm:^10.7.1":
-  version: 10.7.1
-  resolution: "@videojs/media@npm:10.7.1"
+"@videojs/media@npm:10.8.0, @videojs/media@npm:^10.8.0":
+  version: 10.8.0
+  resolution: "@videojs/media@npm:10.8.0"
   dependencies:
-    "@videojs/utils": "npm:10.7.1"
-  checksum: 10/502f85b28873d7b87f0e4825c091936ce302edb1e31413148234f2d59589548d0bf357e073f6c1004682f66294edac4d4a0cd7ba799705ef7a5ae7507f87fbe6
+    "@videojs/utils": "npm:10.8.0"
+  checksum: 10/1eaa2815a135362209d6613335b35363c8b70a3c56a8a4b5c46daad3aeb4a587a6e5fd0e496a8ef78f89b835433f719e04bb8470e4d64cc7d8cf5d91e9d9d55d
   languageName: node
   linkType: hard
 
-"@videojs/native-hls-video@npm:10.7.1":
-  version: 10.7.1
-  resolution: "@videojs/native-hls-video@npm:10.7.1"
+"@videojs/native-hls-video@npm:10.8.0":
+  version: 10.8.0
+  resolution: "@videojs/native-hls-video@npm:10.8.0"
   dependencies:
-    "@videojs/media": "npm:10.7.1"
-    "@videojs/spf": "npm:10.7.1"
-    "@videojs/utils": "npm:10.7.1"
-  checksum: 10/ede05e2233943fff168a69fe6a3c2c3ffa8304ddec12e8f72e3c971878398dc9679c37daad4301a0aa196281684237f2672b4920572f7932e20d28de0a9d72f6
+    "@videojs/media": "npm:10.8.0"
+    "@videojs/spf": "npm:10.8.0"
+    "@videojs/utils": "npm:10.8.0"
+  checksum: 10/e2e59fe039298f883a1099a829b8c261553b37805b897883675910fb48538e615e455077f414c538414eb73c72327628ce65ca4cf9d098970271fb21019b416e
   languageName: node
   linkType: hard
 
-"@videojs/spf@npm:10.7.1":
-  version: 10.7.1
-  resolution: "@videojs/spf@npm:10.7.1"
+"@videojs/spf@npm:10.8.0":
+  version: 10.8.0
+  resolution: "@videojs/spf@npm:10.8.0"
   dependencies:
     "@svta/cml-error-codes": "npm:^0.1.1"
     "@svta/cml-utils": "npm:^1.6.1"
-    "@videojs/media": "npm:10.7.1"
-    "@videojs/utils": "npm:10.7.1"
+    "@videojs/media": "npm:10.8.0"
+    "@videojs/utils": "npm:10.8.0"
     signal-polyfill: "npm:^0.2.2"
-  checksum: 10/8becac993e24cf5ec9c4965de15ea01b9c0099e0250e8f634a00c9c60352e58fc9bfbd39b90c37c4082d142ecf8101307340f235fa51d95453df0a7c111fa906
+  checksum: 10/50582be8cec7a20681cc4dc8750c1ef82ae2a8000efbaaeb94acd61279452e9d39b54ea99a55a5e12653b338dc7bbeb7fc076806952a8963ff6545725d64f504
   languageName: node
   linkType: hard
 
-"@videojs/store@npm:10.7.1, @videojs/store@npm:^10.7.1":
-  version: 10.7.1
-  resolution: "@videojs/store@npm:10.7.1"
+"@videojs/store@npm:10.8.0, @videojs/store@npm:^10.8.0":
+  version: 10.8.0
+  resolution: "@videojs/store@npm:10.8.0"
   dependencies:
-    "@videojs/utils": "npm:10.7.1"
+    "@videojs/utils": "npm:10.8.0"
   peerDependencies:
-    "@videojs/element": 10.7.1
+    "@videojs/element": 10.8.0
     react: ^18.0.0 || ^19.0.0
   peerDependenciesMeta:
     "@videojs/element":
       optional: true
     react:
       optional: true
-  checksum: 10/ac5920e7bf3ef5293f6db79b0af68de61a12209f34582d7b2b1db2e427b1e790e1eb850114a1d95fe371f7849ebc6eace6ba0d795dd839b55b7b4582c1860b79
+  checksum: 10/9f6c1c35247c4039fd281987e9ca9fb51b3dd6c126a67272ee6b4b9b520de0acc2415a3ba11f11eefc4d254fad89a2fd0605d412537994902b21e9d38ae730ca
   languageName: node
   linkType: hard
 
-"@videojs/utils@npm:10.7.1":
-  version: 10.7.1
-  resolution: "@videojs/utils@npm:10.7.1"
-  checksum: 10/3298c33a228eb0e4668b5837c06a29cf239b3d2e53c766ec819c39e2275740e5757cc7bab6c9b8163f6185a27f4d29dbc9ea952baef09ba7486fb3c2d8d5c3b4
+"@videojs/utils@npm:10.8.0":
+  version: 10.8.0
+  resolution: "@videojs/utils@npm:10.8.0"
+  checksum: 10/8660f26da3e493c749fedb9a315a0990585ba35c22131449b415dc2fe83f9ff7ab31d91b581a4db96ed94eff0610a274f62f98e6a2c33bc6029025cb26f1a6e2
   languageName: node
   linkType: hard
 
@@ -5369,11 +5418,11 @@ __metadata:
   linkType: hard
 
 "baseline-browser-mapping@npm:^2.11.37":
-  version: 2.11.41
-  resolution: "baseline-browser-mapping@npm:2.11.41"
+  version: 2.11.42
+  resolution: "baseline-browser-mapping@npm:2.11.42"
   bin:
     baseline-browser-mapping: dist/cli.cjs
-  checksum: 10/c15c0fb24285f5427c6c2fa3009ce31987efa97d03f6f90dc34cd4a56f5bc3798a22d7ec636ba118f0bb4e360b34cf917b9381b2fc393babfa1c5e504861f8c6
+  checksum: 10/46ec9ff31fbb5d4360dc0470e39a5f3d103d9121840588099feca7ed426b3f49cf6920b99bfb469a022dbf9ec8e72d9cf88ec1a88d29d36cc8aebec4bae1ed8e
   languageName: node
   linkType: hard
 
@@ -5470,9 +5519,9 @@ __metadata:
   linkType: hard
 
 "caniuse-lite@npm:^1.0.30001826":
-  version: 1.0.30001829
-  resolution: "caniuse-lite@npm:1.0.30001829"
-  checksum: 10/102183cc412ca790397dcd929f11c37b4b16d51dbaffee5e8d918dd72d6f3837146bbdb3835e249ff0f27c846cd986e37ad08d3fe8a61f3aa935bda165b9900d
+  version: 1.0.30001830
+  resolution: "caniuse-lite@npm:1.0.30001830"
+  checksum: 10/e5e5e002c58fe2d65b44c673db17f8178c8036ea58383f4a0aec18c7270a9c7d313aa30a6ff7d4f528464f41fc52a2e1cd643894623db31b06d01933c2612af5
   languageName: node
   linkType: hard
 
@@ -6046,7 +6095,7 @@ __metadata:
     "@liquid-js/lyr-firebase-auth": "workspace:*"
     "@liquid-js/lyr-icons": "workspace:*"
     "@liquid-js/lyr-security": "workspace:*"
-    "@liquid-js/qr-code-styling": "npm:^5.7.0-3"
+    "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
     "@liquid-js/qrcode-generator": "npm:^1.1.7"
     "@liquid-js/underflow": "npm:^4.0.0"
     chart.js: "npm:^4.6.2"
@@ -6055,17 +6104,17 @@ __metadata:
     firebase: "npm:^13.4.0"
     highlight.js: "npm:^11.12.0"
     ngx-remark: "npm:^0.2.2"
-    nxt-color-picker: "npm:^22.2.1"
+    nxt-color-picker: "npm:^22.3.0"
     nxt-highlightjs: "npm:^22.1.0"
     nxt-sortablejs: "npm:^22.0.0"
     prosemirror-commands: "npm:^1.7.2"
-    prosemirror-history: "npm:^1.5.2"
+    prosemirror-history: "npm:^1.5.3"
     prosemirror-inputrules: "npm:^1.7.0"
     prosemirror-keymap: "npm:^1.2.3"
     prosemirror-model: "npm:^1.25.13"
     prosemirror-state: "npm:^1.4.4"
-    prosemirror-transform: "npm:^1.12.7"
-    prosemirror-view: "npm:^1.44.0"
+    prosemirror-transform: "npm:^1.12.8"
+    prosemirror-view: "npm:^1.44.1"
     remark: "npm:^15.0.1"
     remark-frontmatter: "npm:^5.0.0"
     remark-gfm: "npm:^4.0.1"
@@ -6078,14 +6127,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"dom-serializer@npm:^3.0.0":
-  version: 3.1.1
-  resolution: "dom-serializer@npm:3.1.1"
+"dom-serializer@npm:^3.0.0, dom-serializer@npm:^3.2.0":
+  version: 3.2.0
+  resolution: "dom-serializer@npm:3.2.0"
   dependencies:
     domelementtype: "npm:^3.0.0"
     domhandler: "npm:^6.0.0"
-    entities: "npm:^8.0.0"
-  checksum: 10/16004bf603b85a2e0b15c4d4b5ca162c4356053eb7d9845ae05e0411a0b56449ddf76fb46e3ae954d6b720a8cc9d71ae30c22c83272eeac0102eedb218a64c80
+    entities: "npm:^9.0.0"
+  checksum: 10/6629cbb8403d53db2335af2d454505785c0ead61557016f5705ae0e33a19a608a67261968a117b6218fc43cb97d133e57e10b1ef24171e244ea9634fc52bb5f7
   languageName: node
   linkType: hard
 
@@ -6118,13 +6167,13 @@ __metadata:
   linkType: hard
 
 "domutils@npm:^4.0.2":
-  version: 4.0.2
-  resolution: "domutils@npm:4.0.2"
+  version: 4.1.2
+  resolution: "domutils@npm:4.1.2"
   dependencies:
-    dom-serializer: "npm:^3.0.0"
+    dom-serializer: "npm:^3.2.0"
     domelementtype: "npm:^3.0.0"
     domhandler: "npm:^6.0.0"
-  checksum: 10/cb1e270d046225654c4333b45e87a316ecad2721113e92d3f8842795d93418bb0269bee024aad4793b494361e93b7b5e62b773926a89e46748db49df42acb38b
+  checksum: 10/b1809f6f22b35f8972e62ea343aeb11b5ae4e341ae68b00353037380e03a0a88eee7ed2ba76f9fe383d7d2a3fce0db42fe9b26b8c32b6876b661e1c0ea63121e
   languageName: node
   linkType: hard
 
@@ -6164,9 +6213,9 @@ __metadata:
   linkType: hard
 
 "electron-to-chromium@npm:^1.5.486":
-  version: 1.5.497
-  resolution: "electron-to-chromium@npm:1.5.497"
-  checksum: 10/dbf368f9a15e4dc476860e2981c6b786ef2158f3695604e9be98639f6729bfb74f5aeda03d419adaf850b6404c33583f441bb9684e0e31decdffdcb079be102c
+  version: 1.5.501
+  resolution: "electron-to-chromium@npm:1.5.501"
+  checksum: 10/578bf664138ce35bcb5ce2e978a188b780db52c040d26d49482c0a5a57f22a7e062046493868f4fcfcf87af38586f89473987ae30fc5b47dc75a9ca680ecbc65
   languageName: node
   linkType: hard
 
@@ -6387,55 +6436,61 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-import-context@npm:^0.1.9":
-  version: 0.1.9
-  resolution: "eslint-import-context@npm:0.1.9"
+"eslint-import-context@npm:^0.1.9 || ^0.2.2":
+  version: 0.2.2
+  resolution: "eslint-import-context@npm:0.2.2"
   dependencies:
-    get-tsconfig: "npm:^4.10.1"
+    get-tsconfig: "npm:^4.14.3"
     stable-hash-x: "npm:^0.2.0"
   peerDependencies:
+    "@typescript-eslint/utils": ">=8.0.0"
     unrs-resolver: ^1.0.0
   peerDependenciesMeta:
+    "@typescript-eslint/utils":
+      optional: true
     unrs-resolver:
       optional: true
-  checksum: 10/f0778126bb3aae57c8c68946c71c4418927e9d39f72099b799d9c47a3b5712d6c9166b63ee8be58a020961dcc9216df09c856b825336af375ccbbdeedfc82a99
+  checksum: 10/4b1098d2cd8e8ddaca283506d26da5369cda4154c01d628846ba2ba2ffb313e40030a4eaa82c94e6b9aae536cbf27fabb7de21527c6ec1a0a4367132daf83ecb
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:^4.18.1":
-  version: 4.18.1
-  resolution: "eslint-plugin-import-x@npm:4.18.1"
+"eslint-plugin-import-x@npm:^4.19.0":
+  version: 4.19.0
+  resolution: "eslint-plugin-import-x@npm:4.19.0"
   dependencies:
     "@typescript-eslint/types": "npm:^8.56.0"
     cjs-module-lexer: "npm:^2.2.1"
     comment-parser: "npm:^1.4.1"
     debug: "npm:^4.4.1"
     es-module-lexer: "npm:^3.0.3"
-    eslint-import-context: "npm:^0.1.9"
+    eslint-import-context: "npm:^0.1.9 || ^0.2.2"
     is-glob: "npm:^4.0.3"
-    minimatch: "npm:^9.0.3 || ^10.1.2 || ^11.0.1"
+    minimatch: "npm:^9.0.3 || ^10.1.2 || ^11.0.8"
     semver: "npm:^7.7.2"
     stable-hash-x: "npm:^0.2.0"
-    unrs-resolver: "npm:^1.9.2"
+    unrs-resolver: "npm:^1.13.0"
   peerDependencies:
+    "@typescript-eslint/parser": "*"
     "@typescript-eslint/utils": ^8.56.0
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     eslint-import-resolver-node: "*"
   peerDependenciesMeta:
+    "@typescript-eslint/parser":
+      optional: true
     "@typescript-eslint/utils":
       optional: true
     eslint-import-resolver-node:
       optional: true
-  checksum: 10/ef9e0254bb18c609ad2f8c87d002ba8a470fc98099dd6bb1f76f8563f84feceeb299229c2c8b75ced419d8890c428282d4e9c99990049ec695137fc13f93197c
+  checksum: 10/5773843bf5a335c634578032d5beb00731c8dd24356fc482b4a14f9a6c60b4dacf7eab7a4b4abd3b25de6d2f3e4c22d1f33815dd4a000d080f69e5828bf19ecb
   languageName: node
   linkType: hard
 
-"eslint-plugin-jsdoc@npm:^65.6.3":
-  version: 65.6.3
-  resolution: "eslint-plugin-jsdoc@npm:65.6.3"
+"eslint-plugin-jsdoc@npm:^65.7.2":
+  version: 65.7.2
+  resolution: "eslint-plugin-jsdoc@npm:65.7.2"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
-    "@es-joy/jsdoccomment": "npm:~1.2.4"
+    "@es-joy/jsdoccomment": "npm:~1.2.5"
     "@es-joy/resolve.exports": "npm:1.2.0"
     "@typescript-eslint/utils": "npm:^8.74.0"
     are-docs-informative: "npm:^0.1.1"
@@ -6456,7 +6511,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/33dc973be60b13974355c7b355242f7cac561e4e251e2a250b2c54d9be81cb72f2a716ef883a857f94bcff70ee991e20dfa39a5ac62a301d0fdddf5e63e55712
+  checksum: 10/801c214beb8657b9853da068d28d84b8d8b0864d6859418cad17f6123218388e6f489efe6220aec178bd57b58374769733ba60eb576a287c944297753a04552f
   languageName: node
   linkType: hard
 
@@ -6705,11 +6760,11 @@ __metadata:
   linkType: hard
 
 "fast-wrap-ansi@npm:^0.2.0":
-  version: 0.2.2
-  resolution: "fast-wrap-ansi@npm:0.2.2"
+  version: 0.2.4
+  resolution: "fast-wrap-ansi@npm:0.2.4"
   dependencies:
     fast-string-width: "npm:^3.0.2"
-  checksum: 10/c72272e4ee9c047ec4609adea9beb779f058e0aaee37d9e99d2306c401b34ad2b158ba6969860e35f8be7a0b0ba7512b71315d403e58a45a9f0eba0dc5b4befd
+  checksum: 10/c96f320d133bd1c90c9119b66a7a2f6d4da746577bed3cc97dceb485ebee146729b2f45efeab7d2b53a2d6cbb6053f9b5674d3beb3e715cac8f6d43386bf0e4c
   languageName: node
   linkType: hard
 
@@ -6883,9 +6938,9 @@ __metadata:
   linkType: hard
 
 "flatted@npm:^3.4.2, flatted@npm:^3.4.4":
-  version: 3.5.1
-  resolution: "flatted@npm:3.5.1"
-  checksum: 10/a2bead23aa0eb55da016e8bd1fec5a5ea0c1ac225c9a53a62faa161ade89976aee0244325dc3605dcd00c3a9e497c666c3f13714904e4de28feb9947a83550de
+  version: 3.6.1
+  resolution: "flatted@npm:3.6.1"
+  checksum: 10/c3985a7dca7481b35533c2d76c78f21d2e79a5fa453b54af0511cd01bbf135adbc5a660952529fc5b4b18150cea8e3fd03124c6ba169c415d93780c7940d2a95
   languageName: node
   linkType: hard
 
@@ -6970,12 +7025,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-tsconfig@npm:^4.10.1":
-  version: 4.14.3
-  resolution: "get-tsconfig@npm:4.14.3"
+"get-tsconfig@npm:^4.14.3":
+  version: 4.14.6
+  resolution: "get-tsconfig@npm:4.14.6"
   dependencies:
     resolve-pkg-maps: "npm:^1.0.0"
-  checksum: 10/ac18243ffd5c2e7c0cbecc11d053599c73a4c534a626988fe545b686695bf2fa789ba47bc2af87e30d85c657dbcadc26b4e3e328096894fde6a9229615c67253
+  checksum: 10/574390f5f2a56e38812a75e739886c9f24916d511bd39955fd389209ea66fc744644cffa4ba813dbd26d76905c4483162bbb0f120c096b9334aeb4dc9215e38a
   languageName: node
   linkType: hard
 
@@ -6998,21 +7053,21 @@ __metadata:
   linkType: hard
 
 "git-up@npm:^8.1.0":
-  version: 8.1.1
-  resolution: "git-up@npm:8.1.1"
+  version: 8.1.2
+  resolution: "git-up@npm:8.1.2"
   dependencies:
     is-ssh: "npm:^1.4.0"
     parse-url: "npm:^9.2.0"
-  checksum: 10/475bfb816ee6003c505f25f2d6859148eedf684b2381f59774a8b4baf279d603710b888ecd1c5f5619fd7a582b131c2c52f8d247d59c7cc10bb7f7edffc704f7
+  checksum: 10/0be45737d4a080be7604780c5c36dfa5ef1de7dd27e2a09857b59691be299a4764ec55060e6456d32360737bbf988d1b3c41f94f19da23e9f8321dde6f99e744
   languageName: node
   linkType: hard
 
 "git-url-parse@npm:^16.1.0":
-  version: 16.1.0
-  resolution: "git-url-parse@npm:16.1.0"
+  version: 16.1.1
+  resolution: "git-url-parse@npm:16.1.1"
   dependencies:
     git-up: "npm:^8.1.0"
-  checksum: 10/1522e86ce89bb854ac5eaab13e71f9a72e93c4eb9897559d9731e03b700a7e2d38d16a77dddede9f79c8dac6f50633e2e420702bb1677580e797312e9b55379d
+  checksum: 10/798acb4c1e9b56a05da0d03c9a0bb2f98b00f04901fa162406d736b99fa9bd279e0234c08afd8b4ab46d1898c70c10cfad8b21a2d7161a15074e6210a17a9d16
   languageName: node
   linkType: hard
 
@@ -7445,11 +7500,11 @@ __metadata:
   linkType: hard
 
 "is-ssh@npm:^1.4.0":
-  version: 1.4.1
-  resolution: "is-ssh@npm:1.4.1"
+  version: 1.4.2
+  resolution: "is-ssh@npm:1.4.2"
   dependencies:
     protocols: "npm:^2.0.1"
-  checksum: 10/f60910cd83fa94e9874655a672c3849312c12af83c0fe3dbff9945755fe838a73985d8f94e32ebf5626ba4148ee10eef51b7240b0218dbb6e9a43a06899b0529
+  checksum: 10/cdf6748519dbb1ee0693c11e82d1d15366d67c530a1f13bfc65c2dbfa4ee1c3d0ff1297efd1ddb647e78735896248dd211e5ddeacf737845d01307cf1bdc3fe0
   languageName: node
   linkType: hard
 
@@ -7706,10 +7761,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"libphonenumber-js@npm:^1.13.17":
-  version: 1.13.17
-  resolution: "libphonenumber-js@npm:1.13.17"
-  checksum: 10/4d851bda9ef7fff084e4c1fcb6b0571dcc2937a4df3d86aafba366df333cd33c9294f7a0f970fbcd21b771dd7cad8ab83215644f164834386f6c1fee4146ffb6
+"libphonenumber-js@npm:^1.13.18":
+  version: 1.13.18
+  resolution: "libphonenumber-js@npm:1.13.18"
+  checksum: 10/5009fe4eb29835270dad7606c06eea46e1f79ed01951598c5baecd94660a1bf1540fef12c0e22e1e5a966a6e10f4e8f770bc0422df22897d23f15e60bfa41253
   languageName: node
   linkType: hard
 
@@ -8015,13 +8070,13 @@ __metadata:
     "@angular/ssr": "npm:^22.3.0"
     "@commitlint/cli": "npm:^21.3.0"
     "@commitlint/config-conventional": "npm:^21.3.0"
-    "@lerna-lite/cli": "npm:^5.9.0"
-    "@lerna-lite/version": "npm:^5.9.0"
+    "@lerna-lite/cli": "npm:^5.9.1"
+    "@lerna-lite/version": "npm:^5.9.1"
     "@liquid-js/angular-cli-ghpages": "npm:^2.0.4"
     "@liquid-js/commitlint-plugin-workspace-scopes": "npm:^2.1.1"
     "@liquid-js/lyr-auth": "workspace:*"
     "@liquid-js/lyr-core": "workspace:*"
-    "@liquid-js/qr-code-styling": "npm:^5.7.0-3"
+    "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
     "@liquid-js/qrcode-generator": "npm:^1.1.7"
     "@liquid-js/underflow": "npm:^4.0.0"
     "@playwright/test": "npm:^1.65.2"
@@ -8031,10 +8086,10 @@ __metadata:
     "@types/mdast": "npm:^4.0.4"
     "@types/node": "npm:^26.0.0"
     "@types/sortablejs": "npm:^1.15.9"
-    "@videojs/core": "npm:^10.7.1"
-    "@videojs/hlsjs-video": "npm:^10.7.1"
-    "@videojs/media": "npm:^10.7.1"
-    "@videojs/store": "npm:^10.7.1"
+    "@videojs/core": "npm:^10.8.0"
+    "@videojs/hlsjs-video": "npm:^10.8.0"
+    "@videojs/media": "npm:^10.8.0"
+    "@videojs/store": "npm:^10.8.0"
     "@vitest/browser-playwright": "npm:^5.1.2"
     "@yarnpkg/types": "npm:^4.0.1"
     angular-eslint: "npm:^22.8.0"
@@ -8043,8 +8098,8 @@ __metadata:
     date-fns: "npm:^4.4.0"
     dompurify: "npm:^3.5.1"
     eslint: "npm:^10.15.0"
-    eslint-plugin-import-x: "npm:^4.18.1"
-    eslint-plugin-jsdoc: "npm:^65.6.3"
+    eslint-plugin-import-x: "npm:^4.19.0"
+    eslint-plugin-jsdoc: "npm:^65.7.2"
     eslint-plugin-prefer-arrow-functions: "npm:^3.10.2"
     eslint-plugin-rxjs-x: "npm:^1.0.7"
     eslint-plugin-unused-imports: "npm:^4.4.1"
@@ -8054,27 +8109,27 @@ __metadata:
     husky: "npm:^9.1.7"
     i18n-iso-countries: "npm:^7.14.0"
     js-beautify: "npm:^2.0.3"
-    libphonenumber-js: "npm:^1.13.17"
+    libphonenumber-js: "npm:^1.13.18"
     lint-staged: "npm:^17.6.3"
     maska: "npm:^3.2.2"
     moment: "npm:^2.31.0"
     ng-packagr: "npm:^22.3.0"
     ngx-remark: "npm:^0.2.2"
     npm-check-updates: "npm:^23.1.1"
-    nxt-color-picker: "npm:^22.2.1"
+    nxt-color-picker: "npm:^22.3.0"
     nxt-flags: "npm:^22.2.0"
     nxt-highlightjs: "npm:^22.1.0"
     nxt-sortablejs: "npm:^22.0.0"
     playwright: "npm:^1.65.2"
     postcss: "npm:^8.5.34"
     prosemirror-commands: "npm:^1.7.2"
-    prosemirror-history: "npm:^1.5.2"
+    prosemirror-history: "npm:^1.5.3"
     prosemirror-inputrules: "npm:^1.7.0"
     prosemirror-keymap: "npm:^1.2.3"
     prosemirror-model: "npm:^1.25.13"
     prosemirror-state: "npm:^1.4.4"
-    prosemirror-transform: "npm:^1.12.7"
-    prosemirror-view: "npm:^1.44.0"
+    prosemirror-transform: "npm:^1.12.8"
+    prosemirror-view: "npm:^1.44.1"
     remark: "npm:^15.0.1"
     remark-frontmatter: "npm:^5.0.0"
     remark-gfm: "npm:^4.0.1"
@@ -8269,8 +8324,8 @@ __metadata:
   linkType: hard
 
 "mdast-util-to-markdown@npm:^2.0.0":
-  version: 2.2.5
-  resolution: "mdast-util-to-markdown@npm:2.2.5"
+  version: 2.2.6
+  resolution: "mdast-util-to-markdown@npm:2.2.6"
   dependencies:
     "@types/mdast": "npm:^4.0.0"
     "@types/unist": "npm:^3.0.0"
@@ -8283,7 +8338,7 @@ __metadata:
     micromark-util-html-tag-name: "npm:^2.0.0"
     unist-util-visit: "npm:^5.0.0"
     zwitch: "npm:^2.0.0"
-  checksum: 10/24b65e09ee9a6a288cd32dcad2866acbc9446a6652d64aca9abf4c2e21d97933a3fc95e89bd09d51d57bf1057ed4b0af8aa3d131f9cfd3e6574ea58e45a0b092
+  checksum: 10/5309aadaf7b87f21c43fcc490278a4e79ea65e2f3c0f277c59faf2b7f9e4e472dd21718b08e53c5f464743250d3fc52f36850de9a9babeb4e048ef11cb5d0d3d
   languageName: node
   linkType: hard
 
@@ -8687,7 +8742,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5, minimatch@npm:^9.0.3 || ^10.1.2 || ^11.0.1":
+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5, minimatch@npm:^9.0.3 || ^10.1.2 || ^11.0.8":
   version: 11.0.10
   resolution: "minimatch@npm:11.0.10"
   dependencies:
@@ -9101,9 +9156,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nxt-color-picker@npm:^22.2.1":
-  version: 22.2.1
-  resolution: "nxt-color-picker@npm:22.2.1"
+"nxt-color-picker@npm:^22.3.0":
+  version: 22.3.0
+  resolution: "nxt-color-picker@npm:22.3.0"
   dependencies:
     tslib: "npm:^2.3.0"
   peerDependencies:
@@ -9112,7 +9167,7 @@ __metadata:
     "@angular/core": ^22.0.0
     "@angular/forms": ^22.0.0
     "@angular/localize": ^22.0.0
-  checksum: 10/28ae873236afbfd10b7934db543b23250d49096b3ac319800ac339e495a63dd1e13f25c91b12deebcb80f2a05c9b154a80c9b766824e474390ab821d3e723582
+  checksum: 10/02f0d94b55131ad736069937a5bee33c6a80f6319ef3f35de55c870e413efc49a36509e29b0d9366b056b72335c82b04d913fd4ad36322b3937456b0a0d26fdc
   languageName: node
   linkType: hard
 
@@ -9402,11 +9457,11 @@ __metadata:
   linkType: hard
 
 "parse-path@npm:^7.0.0":
-  version: 7.1.0
-  resolution: "parse-path@npm:7.1.0"
+  version: 7.1.1
+  resolution: "parse-path@npm:7.1.1"
   dependencies:
     protocols: "npm:^2.0.0"
-  checksum: 10/6da6c6803fa73bacfee98e694c6c95fa55caae632c765369e4fd917f1043ef71f35ecaae420ef0e39e933bd1f939c4bc1e01522b62145191cdbe72e58d37a8ab
+  checksum: 10/37e5ce82f3d71f99b5de088d436f08ca6dbab3590fbdb8a0b8aedfd65fe1d9e0c1a8838d8623ee70d8ceb089cb9c14262d6088aa6541a05a19e4e091ec8c2560
   languageName: node
   linkType: hard
 
@@ -9582,7 +9637,7 @@ __metadata:
     "@liquid-js/lyr-firebase-auth": "workspace:*"
     "@liquid-js/lyr-icons": "workspace:*"
     "@liquid-js/lyr-security": "workspace:*"
-    "@liquid-js/qr-code-styling": "npm:^5.7.0-3"
+    "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
     "@liquid-js/qrcode-generator": "npm:^1.1.7"
     "@liquid-js/underflow": "npm:^4.0.0"
     "@videojs/hlsjs-video": "npm:^10.7.1"
@@ -9592,17 +9647,17 @@ __metadata:
     firebase: "npm:^13.4.0"
     highlight.js: "npm:^11.12.0"
     ngx-remark: "npm:^0.2.2"
-    nxt-color-picker: "npm:^22.2.1"
+    nxt-color-picker: "npm:^22.3.0"
     nxt-highlightjs: "npm:^22.1.0"
     nxt-sortablejs: "npm:^22.0.0"
     prosemirror-commands: "npm:^1.7.2"
-    prosemirror-history: "npm:^1.5.2"
+    prosemirror-history: "npm:^1.5.3"
     prosemirror-inputrules: "npm:^1.7.0"
     prosemirror-keymap: "npm:^1.2.3"
     prosemirror-model: "npm:^1.25.13"
     prosemirror-state: "npm:^1.4.4"
-    prosemirror-transform: "npm:^1.12.7"
-    prosemirror-view: "npm:^1.44.0"
+    prosemirror-transform: "npm:^1.12.8"
+    prosemirror-view: "npm:^1.44.1"
     remark: "npm:^15.0.1"
     remark-frontmatter: "npm:^5.0.0"
     remark-gfm: "npm:^4.0.1"
@@ -9673,7 +9728,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss-selector-parser@npm:^7.1.6, postcss-selector-parser@npm:^7.1.7, postcss-selector-parser@npm:^7.2.1":
+"postcss-selector-parser@npm:^7.1.6, postcss-selector-parser@npm:^7.2.1":
   version: 7.2.1
   resolution: "postcss-selector-parser@npm:7.2.1"
   dependencies:
@@ -9689,7 +9744,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.4.47, postcss@npm:^8.4.49, postcss@npm:^8.5.32, postcss@npm:^8.5.34":
+"postcss@npm:^8.4.47, postcss@npm:^8.4.49, postcss@npm:^8.5.33, postcss@npm:^8.5.34":
   version: 8.5.34
   resolution: "postcss@npm:8.5.34"
   dependencies:
@@ -9742,15 +9797,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prosemirror-history@npm:^1.5.2":
-  version: 1.5.2
-  resolution: "prosemirror-history@npm:1.5.2"
+"prosemirror-history@npm:^1.5.3":
+  version: 1.5.3
+  resolution: "prosemirror-history@npm:1.5.3"
   dependencies:
     prosemirror-state: "npm:^1.2.2"
     prosemirror-transform: "npm:^1.0.0"
     prosemirror-view: "npm:^1.31.0"
     rope-sequence: "npm:^1.3.0"
-  checksum: 10/06bfcc25f2b93fb4525ba2294bf5a8c48f4fd4738e95e4ae9c274a36c082771c9feea3ddbe7fc3993d529e58619a184968dbae8345740fb61b23a02c039fdc8d
+  checksum: 10/569bdaa5362af6327f59902acc9e63d588dfa908001778a0a1d48e7ead4354b87a6fe829bf8f2c350cbb14089c7977d4bdca4c16e48488c304058d150b1ffb55
   languageName: node
   linkType: hard
 
@@ -9794,23 +9849,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prosemirror-transform@npm:^1.0.0, prosemirror-transform@npm:^1.1.0, prosemirror-transform@npm:^1.10.2, prosemirror-transform@npm:^1.12.7":
-  version: 1.12.7
-  resolution: "prosemirror-transform@npm:1.12.7"
+"prosemirror-transform@npm:^1.0.0, prosemirror-transform@npm:^1.1.0, prosemirror-transform@npm:^1.10.2, prosemirror-transform@npm:^1.12.8":
+  version: 1.12.8
+  resolution: "prosemirror-transform@npm:1.12.8"
   dependencies:
     prosemirror-model: "npm:^1.21.0"
-  checksum: 10/b7e4ca063fcf8441de0fecef14b0e184336c0c1d5205d894384eff23707431a2d4f3d76806fc21671e6f24226eac83df9469d93e6991bb7ee2db8e00b46f8c6e
+  checksum: 10/62a4e8c00a458076e977ab3d63b5230c311c04d3c99b03a23ef4477547a1c8fc3c411bcbb1a4d94241a00cfbe8e857def10fe8ec9e670bfd0203f35821b396e7
   languageName: node
   linkType: hard
 
-"prosemirror-view@npm:^1.27.0, prosemirror-view@npm:^1.31.0, prosemirror-view@npm:^1.44.0":
-  version: 1.44.0
-  resolution: "prosemirror-view@npm:1.44.0"
+"prosemirror-view@npm:^1.27.0, prosemirror-view@npm:^1.31.0, prosemirror-view@npm:^1.44.1":
+  version: 1.44.1
+  resolution: "prosemirror-view@npm:1.44.1"
   dependencies:
     prosemirror-model: "npm:^1.25.12"
     prosemirror-state: "npm:^1.0.0"
     prosemirror-transform: "npm:^1.1.0"
-  checksum: 10/4fd130b708c538ab70d011689eb91b7cea30ae6978db6d03e6aa652597b2e9b69929b631d83a5b73e5160ca99ccd34f7f01b7323ce5c69c0429fdc1615e54582
+  checksum: 10/07ecd6f1deb05987527f611d013e6dc4ba2404bc18b77a1b560fdcb5ccfd948b80ca0c2cc29a1b1476b1fdcad04026ef9ea08ee5de198b4cc1619ba5434ac04f
   languageName: node
   linkType: hard
 
@@ -9841,9 +9896,9 @@ __metadata:
   linkType: hard
 
 "protocols@npm:^2.0.0, protocols@npm:^2.0.1":
-  version: 2.0.2
-  resolution: "protocols@npm:2.0.2"
-  checksum: 10/031cc068eb800468a50eb7c1e1c528bf142fb8314f5df9b9ea3c3f9df1697a19f97b9915b1229cef694d156812393172d9c3051ef7878d26eaa8c6faa5cccec4
+  version: 2.0.3
+  resolution: "protocols@npm:2.0.3"
+  checksum: 10/27e3de961a1536343e4e0bf43d4fabda4751b53340331593207a06046ef295f9620e658e85ee848db9172a53c9df05bb106f0ffcca2f27982e145b3723ad46ac
   languageName: node
   linkType: hard
 
@@ -11018,9 +11073,9 @@ __metadata:
   linkType: hard
 
 "tinyexec@npm:^1.0.0, tinyexec@npm:^1.3.1, tinyexec@npm:^1.4.0":
-  version: 1.4.0
-  resolution: "tinyexec@npm:1.4.0"
-  checksum: 10/2b926427589e5587bf106e0822742915ff98b193e6369403837b270a3df5dfc1859bbf5b3f34f408312219cf0a14a2bc099fabbd5215fb84a34e79a71d5e3667
+  version: 1.5.0
+  resolution: "tinyexec@npm:1.5.0"
+  checksum: 10/c191cf7a3db26e8b3c9c2ea9b983442b83c18c5fb2f1e08c2df06f83147cc349c2b776a7c4e5932503a9f7bc8438a371ce0b8a08491916147770d46a28714714
   languageName: node
   linkType: hard
 
@@ -11035,9 +11090,9 @@ __metadata:
   linkType: hard
 
 "tinyrainbow@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "tinyrainbow@npm:3.2.0"
-  checksum: 10/27089c12ad4b18439fbdd651bf9d076584aad9b2a36da36ba841d6bd31156f5489e15497b2377162478277cb89cf6ea6a323be401fd9d55794a6963b65fe55d4
+  version: 3.2.1
+  resolution: "tinyrainbow@npm:3.2.1"
+  checksum: 10/59639a462d627541e89f397054807420c8330d2be9eeaf24832a3cb20fbfa8954652b8e2a1ccd46073499f2f4b5df7d1e65156bb08970ac8f088b9a85c3b562a
   languageName: node
   linkType: hard
 
@@ -11151,16 +11206,16 @@ __metadata:
   linkType: hard
 
 "undici@npm:^6.25.0":
-  version: 6.29.1
-  resolution: "undici@npm:6.29.1"
-  checksum: 10/92acb64ec190fe3499dec69830fdfc48e28f6f19627bad7563cfd57c37b4e95379c12b8ac15a2e6a8739eaac358f17503a229c160d3dc8774141b1e270d8aa57
+  version: 6.29.2
+  resolution: "undici@npm:6.29.2"
+  checksum: 10/f52f546a5dda870e57f6a4b3a13701d047cac8a1fdd412ed47afdaeb35b7d56dc1e903c12b092d3fb433a088113b88b5904fd0e51921c80138598c2e371ff800
   languageName: node
   linkType: hard
 
 "undici@npm:^8.4.1":
-  version: 8.14.0
-  resolution: "undici@npm:8.14.0"
-  checksum: 10/f4b3f60470d43b80e6cf2006672dec42e1eecbacbc697a6092a0e3273cbbbaa15335f59eebdf77f417cb56f8e6bb8f9e4100fc8eff50b3e0531662f13abe32ff
+  version: 8.14.1
+  resolution: "undici@npm:8.14.1"
+  checksum: 10/1a45107ebb486f4ed6061952b16416c5c5a2f18f117a866af7e00fc1e4b6c2a18f20f1f19785c45bd6160ffa2ac63b52495eceb64f64528e1cb70982e704f513
   languageName: node
   linkType: hard
 
@@ -11251,7 +11306,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unrs-resolver@npm:^1.9.2":
+"unrs-resolver@npm:^1.13.0":
   version: 1.13.0
   resolution: "unrs-resolver@npm:1.13.0"
   dependencies:
@@ -11402,10 +11457,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"video.js@npm:10.7.1":
-  version: 10.7.1
-  resolution: "video.js@npm:10.7.1"
-  checksum: 10/52ac18f65f25921a089ff27111fc16cdd2081c01cbd3f711217d510264817c78f9706bdc01b727c3af868bfe11ba5b7f6456b7d7bf8f1c668f3ae3a505855f1d
+"video.js@npm:10.8.0":
+  version: 10.8.0
+  resolution: "video.js@npm:10.8.0"
+  checksum: 10/6f4a3d867274e9092cf5c8272f0a96ab2e39f93386bd695177b3eee17ee547053d31e02c03a5167585e098685f876f65201010079e67b1a0d980e54584ca1460
   languageName: node
   linkType: hard
 

@@ -27,7 +27,7 @@
         "@liquid-js/lyr-icons": "file:.lib/icons",
         "@liquid-js/lyr-moment": "file:.lib/moment",
         "@liquid-js/lyr-security": "file:.lib/security",
-        "@liquid-js/qr-code-styling": "^5.7.0-3",
+        "@liquid-js/qr-code-styling": "^5.7.0-4",
         "@liquid-js/qrcode-generator": "^1.1.7",
         "@liquid-js/underflow": "^4.0.0",
         "@xmldom/xmldom": "^0.9.12",
