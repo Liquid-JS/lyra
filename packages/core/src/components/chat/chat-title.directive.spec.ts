@@ -144,3 +144,24 @@ describe('NbChatComponent messages', () => {
         expect(scrollable?.getAttribute('aria-label')).toBe('Messages')
     })
 })
+
+@Component({
+    template: '<nb-chat><nb-chat-message message="Hi" sender="Alex Taylor" /></nb-chat>',
+    imports: [NbChatModule]
+})
+class NbChatUntitledTestComponent {}
+
+describe('NbChatComponent without a title', () => {
+    // A chat in a card whose header names it draws no empty header of its own.
+    it('should have no header', () => {
+        TestBed.configureTestingModule({
+            imports: [NbThemeModule.forRoot(), NbChatModule, NbChatUntitledTestComponent]
+        })
+        const fixture = TestBed.createComponent(NbChatUntitledTestComponent)
+        fixture.detectChanges()
+
+        const element: HTMLElement = fixture.nativeElement
+        expect(element.querySelector('.header')).toBeNull()
+        expect(element.querySelector('[role="log"]')?.getAttribute('aria-label')).toBeTruthy()
+    })
+})

@@ -1,11 +1,14 @@
+<!-- A header only with a title, e.g. none for a chat in a card whose header names it. -->
+@if (titleTemplate(); as titleTemplate) {
 <div class="header">
-    @if (titleTemplate(); as titleTemplate) {
     <ng-container [ngTemplateOutlet]="titleTemplate.templateRef"
         [ngTemplateOutletContext]="{ $implicit: titleTemplate.context() }" />
-    } @else {
-    <span dir="auto">{{ title() }}</span>
-    }
 </div>
+} @else if (title()) {
+<div class="header">
+    <span dir="auto">{{ title() }}</span>
+</div>
+}
 
 <!-- A Tab stop, so the messages scroll by keyboard in Safari too. -->
 <div class="scrollable"

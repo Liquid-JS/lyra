@@ -285,7 +285,8 @@ export class NbChatComponent {
     protected readonly statusService = inject(NbStatusService)
 
     /**
-     * The title in the header, which also names the list of messages; an `nbChatTitle` template replaces it.
+     * The title in the header, which also names the list of messages; an `nbChatTitle` template replaces it. Without
+     * either, the chat has no header, e.g. in a card whose header names it.
      */
     readonly title = input<string>()
 
