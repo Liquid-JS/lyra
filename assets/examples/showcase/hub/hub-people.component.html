@@ -138,29 +138,28 @@
 
     <nb-card class="org">
         <nb-card-header>Design team</nb-card-header>
-        <nb-card-body>
-            <table [nbTreeGrid]="tree">
-                <tr nbTreeGridRow
-                    *nbTreeGridRowDef="let row; columns: treeColumns"></tr>
-                <ng-container nbTreeGridColumnDef="name">
-                    <td nbTreeGridCell
-                        *nbTreeGridCellDef="let row">
-                        <span class="node">
-                            <nb-tree-grid-row-toggle [expanded]="row.expanded"
-                                [style.visibility]="row.hasChildren() ? null : 'hidden'" />
-                            <nb-user size="small"
-                                [name]="row.data.name"
-                                [title]="row.data.role"
-                                [picture]="row.data.photo" />
-                        </span>
-                    </td>
-                </ng-container>
-                <ng-container nbTreeGridColumnDef="office">
-                    <td nbTreeGridCell
-                        class="office"
-                        *nbTreeGridCellDef="let row">{{ row.data.office }}</td>
-                </ng-container>
-            </table>
-        </nb-card-body>
+        <!-- Straight in the card, which gives it its edges and dividers. -->
+        <table [nbTreeGrid]="tree">
+            <tr nbTreeGridRow
+                *nbTreeGridRowDef="let row; columns: treeColumns"></tr>
+            <ng-container nbTreeGridColumnDef="name">
+                <td nbTreeGridCell
+                    *nbTreeGridCellDef="let row">
+                    <span class="node">
+                        <nb-tree-grid-row-toggle [expanded]="row.expanded"
+                            [style.visibility]="row.hasChildren() ? null : 'hidden'" />
+                        <nb-user size="small"
+                            [name]="row.data.name"
+                            [title]="row.data.role"
+                            [picture]="row.data.photo" />
+                    </span>
+                </td>
+            </ng-container>
+            <ng-container nbTreeGridColumnDef="office">
+                <td nbTreeGridCell
+                    class="office"
+                    *nbTreeGridCellDef="let row">{{ row.data.office }}</td>
+            </ng-container>
+        </table>
     </nb-card>
 </div>

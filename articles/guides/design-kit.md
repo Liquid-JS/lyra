@@ -11,7 +11,8 @@ design into Angular.
 **A first screen, in short:**
 
 1. Apply your theme to your copy of the kit, as [Your brand](#your-brand) says, and add the kit as a library.
-2. Place the layout for the screen's size, e.g. `Adaptive Layout/Laptop`, and swap its `Brand` for your logo's symbol.
+2. Place the layout for the screen's size, e.g. `Adaptive Layout/Laptop`, or `Site Layout/Laptop` for a website, and
+   swap its `Brand` for your logo's symbol.
 3. Place starters for the controls, e.g. `Button/Filled/Primary/Default`, then unwrap them to the size and shape you
    need, as [Design with it](#design-with-it) says. `lyra-kit.json` names a component's starters and symbols, e.g.
    `jq -r '.components.alert | (.starters, .symbols) | keys[]' lyra-kit.json`.
@@ -71,7 +72,8 @@ change it in its overrides:
   them together: in a script, `unwrap.js` takes them all and the `symbol` for that size, e.g. primary and danger
   buttons to `Button/Large/Round` at once, each keeping its own look. A state is part of the look, so place the
   starter of the state you want: a toggle's `On` starter unwrapped to `Toggle/Medium/Off` still looks on.
-- **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol.
+- **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
+  phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists.
 - **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
   their own overrides.
 - **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -105,7 +107,7 @@ of their sample content, for how they look: draw your own content in the kit's t
 `Code`, which the viewer renders Markdown in, and an editor as a `Field/…/Textarea` under a row of ghost icon buttons
 for its toolbar, which code shows as `nb-markdown-editor` with a form control. An alert as tall as its text is `Alert/Auto/<Appearance>/Plain` or `/Closable`, as the starters,
 `Alert/<Appearance>/<Status>`, are, a file
-drop as wide as its container `File Drop/…/Full Width`, and a horizontal stepper on a phone `Stepper/Horizontal/Phone`,
+drop as wide as its container `File Drop/…/Full Width`, and a horizontal stepper on a phone `Stepper/Horizontal/Phone/Step <n>`,
 which shows the current step's label alone. An input with an icon before or after its text, e.g. a search's magnifier, is `Form Field/…/Prefix`, `/Suffix` or
 `/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A field with a textarea is `Field/…/Textarea`; a required field is
 `Field/…/Required` in every state, as the app marks its label throughout. Keep instances attached: a detached copy no
@@ -116,14 +118,16 @@ and active looks show what a component looks like as people use it; in code they
 
 Type your design needs beyond the kit's, e.g. an eyebrow, a second display size or a serif for names, is best a text
 style of the design's own, its colour a colour variable: `theme-files.mjs` writes each as a class for the app, over the
-theme's variables, its name's words and levels joined by hyphens, e.g. `Eyebrow/Hint` as `.eyebrow-hint` and `Water
-Small/Primary` as `.water-small-primary`, and Lyra › Check design lists the texts that have none. A component's text
+theme's variables, the theme's ID and the name's words and levels joined by hyphens, e.g. `Eyebrow/Hint` in a theme
+named Acme as `.acme-eyebrow-hint` and `Water Small/Primary` as `.acme-water-small-primary`, so the app's own classes keep
+their names, and Lyra › Check design lists the texts that have none. A component's text
 takes one as its `Text Style` override, e.g. a list item's description in a serif for names, which the app gives that
 part as its class. A
 colour variable of the design's own, e.g. `Scoreboard/Chalk`, is a CSS custom property for the app, `--scoreboard-chalk`,
 which its classes and its own CSS use.
-Styles named for a size, e.g. `Greeting/Laptop` and `Greeting/Phone`, are one class, `.greeting`, that changes at Lyra's
-breakpoints.
+Styles named for a size, e.g. `Greeting/Laptop` and `Greeting/Phone`, are one class, `.acme-greeting`, that changes at
+Lyra's breakpoints. The theme has one display size, `Display`: a headline bigger than it, e.g. a site's hero, is such a
+style of your own, `Hero/Laptop` to `Hero/Phone`, named apart from the kit's styles, which `Display/…` is.
 
 An instance of your own symbol drawn at another size scales its shapes but not their borders' widths, as Sketch does:
 draw a symbol you place at several sizes, e.g. a show's artwork at 48 and 240 px, with fills rather than borders.
@@ -155,6 +159,12 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
   The tabs' titles and their icons' `Glyph` are overrides too. A layout draws the page's colour over its board: a
   background of your own across the page, e.g. a texture, goes in a layer just above the layout and under your
   content, clear of its header and bar.
+- **Websites**: `Site Layout/Laptop`, `/Tablet` and `/Phone` show a website's screen at each size: a header with the
+  brand, the sections as links and the calls to action, which on a phone fold into a menu button; the page; and a
+  footer with the brand, columns of links and a copyright line, lined up with the page's sides. Swap both `Brand`s for
+  your logo's symbol; the sections' titles and the footer's texts are overrides, and a footer laid out otherwise is
+  your own, in place of the layout's. Its notes in `lyra-kit.json` show the markup and the gutter that lines the
+  header and the footer up with the page.
 - **Menus**: `Menu Item/…` for each item, by kind: `Icon`, `Collapsed` and `Expanded` for items with children,
   `Child`, `Badge` and `Group`, each also `Selected`. Starters show them at rest, hovered and selected.
 - **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
@@ -188,11 +198,14 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
   its top is a rectangle in it, as wide as the card and `card-accent-height` tall, with a `Card Accent Top/…` style, as
   `Card/Plain/Accent` draws it. A picture in it is a `Card Media`, whose `Image` takes yours, as a layer with a kit
   style loses a fill you add each time the style syncs. In code, it's an `nb-card` with the inputs the styles stand for, e.g. `accent="info"`.
-- **Steppers**: `Stepper/Horizontal` has four steps, each a `Stepper Step` you swap for its state; it takes the width
-  you give it, its connectors shorter or longer, as in code. For another number of steps, place `Stepper Step/…`
+- **Steppers**: `Stepper/Horizontal/Step 1` to `/Step 4` have four steps, the one they're named for current and those
+  before it completed, as `Stepper/Vertical/…` and `Stepper/Horizontal/Phone/…` do: swap the symbol to move along.
+  Each step is a `Stepper Step` you can swap for its state too, except on a phone; it takes the width you give it, its
+  connectors shorter or longer, as in code. For another number of steps, place `Stepper Step/…`
   symbols in a frame of their own, a row or a column, with rectangles in `Stepper Connector` between them, or `Stepper
   Past Connector` after a completed step, as far from each step as `stepper-horizontal-connector-margin`, 16 px in the
-  default theme. A step's room beside its index, which its label takes, is `stepper-horizontal-step-margin`, 16 px too.
+  default theme. A step's room beside its index, which its label takes, is `stepper-horizontal-step-margin`, 16 px too; a
+  `Stepper Step` keeps its symbol's width, so give one with a longer label the label's width, its index centred over it.
   Its upcoming connectors are the page's colour, `background-basic-color-3`, as a progress bar's track is: on the page
   itself rather than a card, give them a colour of their own, e.g. `stepper-connector-background-color`. In code, it's an `nb-stepper`; one that only shows how far along something is has
   steps without content, and is its steps alone.
@@ -314,6 +327,8 @@ family's own name in Sketch's font menu: a weight listed as a family of its own,
 one Sketch picks for the family, and the theme script warns of it. For a family with optical sizes or widths, e.g.
 Newsreader, install the static files named after the family alone, its default size: the Google Fonts address the
 theme files give asks for weights only, so the app draws that default size too, at every size, as Sketch does.
+Install them for every script your content is written in, e.g. a family with Greek or Arabic letters where a text
+has them: where a font lacks one, Sketch draws it in a font of the Mac's own, which the app doesn't have.
 
 ### Kit changes in your designs
 
@@ -460,7 +475,7 @@ design tool's MCP server or plugin API reads the rest: the design's theme, in it
 id })`, or its CSS over the base theme. To have them as files, run the plugin's `theme-files.mjs` with Node on the saved
 design, `node "…/Contents/Sketch/theme-files.mjs" Design.sketch src/theme`, without Sketch: it writes
 `<id>-theme.css`, `<id>-theme.scss` and `<id>-theme.json`; `<id>-colours.css`, the design's own colour variables as
-custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, which are global: the app's own classes take other names. A class changes a text's case only where its style does, with the style's own capitals or
+custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, each starting with the theme's ID. A class changes a text's case only where its style does, with the style's own capitals or
 lower case: a text typed in capitals keeps them, as the app types them so too. Lyra ships no fonts: it names the families the theme uses, with the weights and italics the
 design's texts take, in the CSS, the JSON's `fonts` and on the console, with a Google Fonts address for them, for the
 app to load.
@@ -496,7 +511,8 @@ left, for the screens you name: `require('…/mirror.js')({ document: '<path>', 
 `require('…/unwrap.js')({ document: '<path>', layers: ['<ID>'], symbol: 'Tag/Small/Plain' })`; a starter without an
 icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label's colour. An instance that isn't a
 starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
-label. Each is a new instance: its result lists each one's `id`, with the `was` of the one it replaced. Its `update.js` is Lyra ›
+label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to }] }`, each one's `id`, the `was` of
+the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
 Update from kit: `require('…/update.js')({ document: '<path>' })`. Its `helpers.js` has `placeSymbol`, which places a
 symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
 document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
@@ -517,11 +533,15 @@ Sketch keeps: `setOverrides({ document: '<path>', layer: '<ID>', overrides: { 'T
 stringValue': 'Inbox', 'Tag/Body layerStyle': 'Tag/Filled/Warning/Default' } })`, with a style, symbol or colour
 variable by its name, and a picture, e.g. a `Card Media`'s or a swatch's `Image image`, by its file's path. A name
 can be the end of the layers' way where one override alone ends so, e.g. `'Label Text stringValue'` for a checkbox
-starter's `Checkbox/Medium/Checked/Label Text`, whichever look it has. It lists what it couldn't find, and the
+starter's `Checkbox/Medium/Checked/Label Text`, whichever look it has. `text` sets the text of an instance with
+one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`. A component's
+layer names are its `parts` in `lyra-kit.json`. It lists what it couldn't find, and the
 overrides there are. With `list: true` and no `overrides`, it returns the instance's
 overrides by those names, with their values. `makeLogo` makes your logo's
 symbol from its layers, as the layouts' `Brand` slot takes it: `makeLogo({ document: '<path>', layers: ['<mark ID>',
-'<wordmark ID>'], name: 'Brand/Saltwake' })` returns its `symbolId`, to swap into `Brand`. Then, with
+'<wordmark ID>'], name: 'Brand/Saltwake' })` returns its `symbolId`, to swap into `Brand`. An instance of it takes its
+symbol's size, so a smaller logo, e.g. a tablet header's, is a symbol of its own at that `height`: `makeLogo({ …, name:
+'Brand/Saltwake Small', height: 24 })`. Then, with
 `lyra-kit.json`:
 
 - Use Lyra's component for every kit symbol in the design, with the inputs the steps above give; don't rebuild one
@@ -540,6 +560,8 @@ symbol from its layers, as the layouts' `Brand` slot takes it: `makeLogo({ docum
 
 Sketch's plugin API, as a run-code tool uses it, has a few traps:
 
+- Resizing a frame scales what's in it, unless it's a stack or its layers are pinned: size a board before you place
+  layers in it, or resize it after with `helpers.js`'s `resizeLayer`, which keeps its layers as they are.
 - Find a document by its path, never by what's selected or its ID: a copy of a file has the same ID, so with the
   design and a copy of it open, an ID names either. Sketch gives a path encoded, e.g. a space as `%20`, so decode it,
   `decodeURIComponent(String(doc.path))`, and a file in `/tmp` as `/tmp/…` or `/private/tmp/…`; the kit's scripts
@@ -551,12 +573,12 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
   doesn't take on some layers, e.g. an instance just unwrapped.
 - Open a document before the kit's scripts work on it, `sketch.Document.open(path, (error, doc) => …)`: they find
   the open one by its path.
-- A script can't read files: give it the theme's variables, or anything else it needs, in the script.
+- A script can't read files: give it the theme's variables, or anything else it needs, in the script. It can
+  `require()` a module of your own by its absolute path, as it does the plugin's, e.g. helpers you write for your
+  screens, which Sketch reads again each time, so you can change them between calls.
 - A text style's look changes through a text: setting its `style`'s properties, e.g. `textTransform`, doesn't take,
   and reading them gives nothing. Set them on a text in that style, and give the style that text's look,
   `shared.style = text.style`.
-- Resizing a frame scales what's in it, unless it's a stack or its layers are pinned: size a board before you place
-  layers in it, or resize it after with `helpers.js`'s `resizeLayer`, which keeps its layers as they are.
 - In a stack, a frame sizes to its content, so one whose layers are placed on their own collapses: set its
   `horizontalSizing` and `verticalSizing` to `sketch.FlexSizing.Fixed`; they read back `null`, whatever they are.
 - To see a layer as it is, export the board it's on: a frame or an instance exported alone loses what clips it, e.g.

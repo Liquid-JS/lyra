@@ -193,6 +193,7 @@ outline ones bind each tag's look to whether it's picked, `[appearance]="picked 
 ### Inputs
 
 - `addOnBlur`: `boolean` — Whether text left in the input becomes tags when the input loses focus.
+- `columns`: `number | undefined` — Lays its tags out in this many columns of one width, each tag filling its column, e.g. a booking's times; by default, they sit side by side as wide as their text.
 - `disabled`: `boolean` — Disables the list: its input, and removing its tags.
 - `multiple`: `boolean` — Lets several tags be selected at once; otherwise selecting a tag deselects the others.
 - `size`: `NbComponentSize | undefined` — The size of the tags and their spacing. With an `nbTagInput`, the input's `fieldSize` sizes the list and its tags instead, as its `status` and `shape` style it.

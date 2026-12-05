@@ -56,15 +56,17 @@ export class SiteShellComponent {
     readonly sections = computed(() => (this.phone() ? [...this.pages, this.signIn] : this.pages))
 
     /**
-     * Scrolls to a section of the home page once the link's navigation to it settles, also when it's the page shown, so a
-     * second click on the same link scrolls there again.
+     * Shows a section of the home page once the link's navigation to it settles: on the page shown, it scrolls there, also
+     * for a second click on the same link; from another page, the home page opens on it.
      */
     async scrollTo(section?: string) {
         if (!section) {
             return
         }
+        const from = this.router.url.split(/[?#]/)[0]
         await this.appRef.whenStable()
-        this.document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        const behavior = this.router.url.split(/[?#]/)[0] === from ? 'smooth' : 'instant'
+        this.document.getElementById(section)?.scrollIntoView({ behavior, block: 'start' })
     }
 
     // A page of this site, wherever it's mounted: in the playground, or in the docs' examples.

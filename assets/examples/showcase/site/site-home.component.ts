@@ -1,6 +1,7 @@
-import { Component, computed, signal } from '@angular/core'
+import { Component, computed, inject, signal } from '@angular/core'
 import { RouterLink } from '@angular/router'
 import {
+    NB_DOCUMENT,
     NbAccordionComponent,
     NbAccordionItemBodyComponent,
     NbAccordionItemComponent,
@@ -56,6 +57,8 @@ interface Plan {
     ]
 })
 export class SiteHomeComponent {
+    protected readonly document = inject(NB_DOCUMENT)
+
     readonly customers: Array<{ name: string, logo: ShowcaseLogoName }> = [
         { name: 'Orbit', logo: 'wordmark-orbit' },
         { name: 'Bloom', logo: 'wordmark-bloom' },
@@ -105,5 +108,9 @@ export class SiteHomeComponent {
 
     setBilling(value: unknown) {
         this.yearly.set(value === 'yearly')
+    }
+
+    scrollTo(section: string) {
+        this.document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
 }

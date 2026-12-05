@@ -134,7 +134,15 @@ its other sections as the column would have:
 nb-layout:has(app-home) { --nb-layout-column-padding: 0; }
 app-home .section { padding: var(--nb-layout-padding); }
 ```
-The header is `header-height` tall, padded by `header-padding` at every width.
+
+A section that runs edge to edge itself, e.g. a band of colour, pads its content at the sides alone with
+`--nb-layout-gutter`, the column's side padding at the window's width: `padding-inline: var(--nb-layout-gutter)`.
+It's `layout-gutter`, `layout-medium-gutter` and `layout-small-gutter`, the side of each padding by default.
+The header is `header-height` tall, padded by `header-padding` at every width, and the footer by `footer-padding`;
+a site whose header and footer line up with the page gives them the gutter at the sides:
+```css
+nb-layout { --header-padding: 0 var(--nb-layout-gutter); --footer-padding: 2.5rem var(--nb-layout-gutter) 1.5rem; }
+```
 
 One layout serves every screen. From `md` up, the header holds the sections as tabs (`nb-route-tabset
 outlet="false"`) and the actions; below it, `*nbShownBelow` shows a menu button that opens a drawer (`nb-sidebar
@@ -307,9 +315,9 @@ export class LayoutAdaptiveComponent {
 - `layout-window-mode-background-color`: `#edf1f7`, following `background-basic-color-3`
 - `layout-window-mode-padding-top`: `4.75rem`
 - `layout-window-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
-- `layout-padding`: `2.25rem,2.25rem,0.75rem`
-- `layout-medium-padding`: `1.5rem,1.5rem,0.5rem`
-- `layout-small-padding`: `1rem,1rem,0`
+- `layout-padding`: `2.25rem`
+- `layout-medium-padding`: `1.5rem`
+- `layout-small-padding`: `1rem`
 - `layout-scrollbar-background-color`: `#f7f9fc`, following `scrollbar-background-color`
 - `layout-scrollbar-color`: `#e4e9f2`, following `scrollbar-color`
 - `layout-scrollbar-width`: `0.3125rem`, following `scrollbar-width`

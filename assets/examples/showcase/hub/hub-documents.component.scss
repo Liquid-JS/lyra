@@ -77,10 +77,6 @@
 .folders {
     align-self: start;
 
-    nb-card-body {
-        padding: 0.5rem;
-    }
-
     table {
         width: 100%;
     }
@@ -117,10 +113,6 @@
         margin-inline-start: 0.5rem;
         font-weight: 400;
     }
-}
-
-.drop {
-    padding-bottom: 0;
 }
 
 // Scrolls sideways where it must.

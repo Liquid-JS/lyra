@@ -98,7 +98,7 @@ installs beside it:
 | Entry point                             | Component                               | Install                                                                                                 |
 | --------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `@liquid-js/lyr-extras/chart`           | `nb-chart` and line, bar and pie charts | `chart.js`                                                                                              |
-| `@liquid-js/lyr-extras/qr-code`         | `nb-qr-code`                            | `@liquid-js/qr-code-styling`                                                                            |
+| `@liquid-js/lyr-extras/qr-code`         | `nb-qr-code`                            | `@liquid-js/qr-code-styling`, `@liquid-js/qrcode-generator`                                             |
 | `@liquid-js/lyr-extras/markdown-editor` | `nb-markdown-editor`                    | `@liquid-js/underflow`, `remark`, `remark-gfm`, `remark-frontmatter`, `nxt-highlightjs`, `highlight.js` |
 | `@liquid-js/lyr-extras/markdown-viewer` | `nb-markdown-viewer`                    | `ngx-remark`, `remark`, `remark-gfm`, `remark-smartypants`, `nxt-highlightjs`, `highlight.js`           |
 | `@liquid-js/lyr-extras/phone-input`     | `nb-phone-input`                        | `libphonenumber-js`, `i18n-iso-countries`, `nxt-flags`                                                  |
