@@ -11,6 +11,9 @@
                 &.selected {
                     background-color: nb-theme(tag-filled-#{$status}-selected-background-color);
                     border-color: nb-theme(tag-filled-#{$status}-selected-border-color);
+
+                    // A custom status without its own keeps the tag's text colour.
+                    color: var(--tag-filled-#{$status}-selected-text-color, #{nb-theme(tag-filled-#{$status}-text-color)});
                 }
 
                 &.active {
