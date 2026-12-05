@@ -32,6 +32,16 @@
         flex: 1;
     }
 
+    // In columns of one width, e.g. a booking's times, each tag filling its column.
+    nb-tag-list.columns .nb-tag-list-tags-wrapper {
+        display: grid;
+        grid-template-columns: repeat(var(--nb-tag-list-columns), minmax(0, 1fr));
+
+        nb-tag {
+            justify-content: center;
+        }
+    }
+
     // On one line that scrolls sideways, e.g. a phone's filters.
     nb-tag-list.nowrap {
         max-width: 100%;

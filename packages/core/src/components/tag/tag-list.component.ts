@@ -93,6 +93,8 @@ const SEPARATOR_CHARACTERS: Record<number, string> = { [COMMA]: ',', [SEMICOLON]
         '[class.disabled]': 'isDisabled()',
         '[class.input-full-width]': '_isFullWidth()',
         '[class.nowrap]': '!wrap()',
+        '[class.columns]': '!!columns()',
+        '[style.--nb-tag-list-columns]': 'columns() || null',
         '[attr.tabindex]': 'tabIndex()',
         '[attr.role]': 'role()',
         '[attr.aria-multiselectable]': 'multiple()',
@@ -167,6 +169,12 @@ export class NbTagListComponent implements ControlValueAccessor {
      * e.g. a phone's filters, and the active one scrolls into view.
      */
     readonly wrap = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
+
+    /**
+     * Lays its tags out in this many columns of one width, each tag filling its column, e.g. a booking's times; by
+     * default, they sit side by side as wide as their text.
+     */
+    readonly columns = input<number | undefined, unknown>(undefined, { transform: (value: unknown) => (value === undefined || value === null || value === '' ? undefined : Number(value) || undefined) })
 
     /** Disables the list: its input, and removing its tags. */
     readonly disabled = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
