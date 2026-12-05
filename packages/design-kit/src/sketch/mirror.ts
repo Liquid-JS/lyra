@@ -48,6 +48,10 @@ export function mirrorDesign(components: string[], options: MirrorOptions): stri
 
     /** The symbol that shows a symbol right to left: an arrow's opposite, a mirrored copy, or the symbol itself. */
     const mirroredSymbol = (master: sketch.SymbolMaster): sketch.SymbolMaster => {
+        // A flag reads the same either way.
+        if (master.name.startsWith('Flag/')) {
+            return master
+        }
         if (master.name.startsWith('Icon/')) {
             return DIRECTIONAL.test(master.name) ? symbolNamed(opposite(master.name), master.getLibrary()) ?? master : master
         }

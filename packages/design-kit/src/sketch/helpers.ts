@@ -173,7 +173,10 @@ export function setActiveTab(options: ActiveTabOptions): string {
         throw new Error(`No tab ${String(options.tab)} in ${instance.name}: its tabs are ${tabs.map((tab) => tab.title).join(', ')}`)
     }
     const current = tabs.find((tab) => tab.active && tab.row === target.row)
-    if (!current || current === target) {
+    if (!current) {
+        throw new Error(`No tab beside ${target.title} has the active look to swap with: give one of them its link's …/Active style, e.g. as the symbol draws it`)
+    }
+    if (current === target) {
         return JSON.stringify({ active: target.title, changed: 0 })
     }
     const set = (override: sketch.Override, value: unknown, swatch: sketch.Swatch | undefined) => {
@@ -467,13 +470,14 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
     // Keys that name the end of several overrides' paths, with those overrides.
     const ambiguous: Record<string, string[]> = {}
     for (const [key, value] of entries) {
-        const at = key.lastIndexOf(' ')
-        const [path, property] = [key.slice(0, at), key.slice(at + 1)]
+        // `text` is the instance's one text, whatever its layer's name.
+        const at = key === 'text' ? -1 : key.lastIndexOf(' ')
+        const [path, property] = at < 0 ? ['', 'stringValue'] : [key.slice(0, at), key.slice(at + 1)]
         // The paths change as symbols are swapped, so each is found again. A path's end, e.g. `Label Text`, names the
         // one override whose path ends so, e.g. a starter's `Checkbox/Medium/Checked/Label Text`.
         const candidates = instance.overrides.filter((candidate) => candidate.property === property && candidate.editable)
-        const exact = candidates.find((candidate) => overridePathOf(doc, instance, candidate) === path)
-        const ending = exact ? [exact] : candidates.filter((candidate) => overridePathOf(doc, instance, candidate).endsWith(`/${path}`))
+        const exact = path ? candidates.find((candidate) => overridePathOf(doc, instance, candidate) === path) : undefined
+        const ending = exact ? [exact] : path ? candidates.filter((candidate) => overridePathOf(doc, instance, candidate).endsWith(`/${path}`)) : candidates
         const override = ending.length === 1 ? ending[0] : undefined
         if (!override) {
             if (ending.length > 1) {
@@ -494,6 +498,11 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
             override.value = resolved.value as string
         }
         set.push(key)
+    }
+    // As Sketch resizes an instance whose texts change in the app, so a script reads its new size, e.g. a list item's
+    // that grows with a longer description.
+    if (set.length && typeof instance.resizeWithSmartLayout === 'function') {
+        instance.resizeWithSmartLayout()
     }
     const notFound = { ...(Object.keys(unknown).length ? { unknown } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}) }
     if (missing.length) {
@@ -542,8 +551,11 @@ export function makeLogo(options: LogoOptions): string {
         }
         return layer
     })
-    const width = layers.reduce((total, layer) => total + layer.frame.width, 0) + (options.gap ?? 8) * (layers.length - 1)
-    const height = Math.max(...layers.map((layer) => layer.frame.height))
+    // The layers scaled to the height asked for, if any.
+    const scale = options.height ? options.height / Math.max(...layers.map((layer) => layer.frame.height)) : 1
+    const sizeOf = (layer: sketch.Layer) => ({ width: layer.frame.width * scale, height: layer.frame.height * scale })
+    const width = layers.reduce((total, layer) => total + sizeOf(layer).width, 0) + (options.gap ?? 8) * (layers.length - 1)
+    const height = Math.max(...layers.map((layer) => sizeOf(layer).height))
     const page = sketch.Page.getSymbolsPage(doc) ?? new sketch.Page({ name: 'Symbols', parent: doc })
     const bottom = Math.max(0, ...page.layers.map((layer) => layer.frame.y + layer.frame.height))
     const master = new sketch.SymbolMaster({ name: options.name, parent: page, frame: { x: 0, y: bottom + 48, width, height } })
@@ -553,13 +565,15 @@ export function makeLogo(options: LogoOptions): string {
     // A stack lays out its top layer first, so the parts go in from the end, each under the one before it.
     let x = width
     for (const layer of [...layers].reverse()) {
-        x -= layer.frame.width
+        const size = sizeOf(layer)
+        x -= size.width
         // Each part keeps its size, in a frame of its own: a stack sizes a drawing's frame, not what's drawn in it.
-        const box = new sketch.Group.Frame({ name: layer.name, parent: row, frame: { x, y: 0, width: layer.frame.width, height: layer.frame.height } })
+        const box = new sketch.Group.Frame({ name: layer.name, parent: row, frame: { x, y: 0, ...size } })
         box.style.fills = []
         const copy = layer.duplicate()
         copy.parent = box
-        copy.frame = { x: 0, y: 0, width: layer.frame.width, height: layer.frame.height }
+        // A drawing scales with its frame.
+        copy.frame = { x: 0, y: 0, ...size }
         box.horizontalSizing = sketch.FlexSizing.Fixed
         box.verticalSizing = sketch.FlexSizing.Fixed
         x -= options.gap ?? 8

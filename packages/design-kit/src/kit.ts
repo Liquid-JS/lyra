@@ -56,7 +56,7 @@ export interface TextStyle {
 
 export interface Layer {
     name: string
-    kind: 'frame' | 'text' | 'icon' | 'ref' | 'path'
+    kind: 'frame' | 'text' | 'icon' | 'flag' | 'ref' | 'path'
     x: number
     y: number
     width: number
@@ -80,6 +80,8 @@ export interface Layer {
     textSizing?: 'fixed' | 'auto'
     /** An icon's symbol and colour, and how far it's turned, in degrees clockwise, e.g. a tree grid's toggle. */
     icon?: { symbol: string, paint: Paint, turn?: number }
+    /** A flag's symbol, e.g. `Flag/US`, which a design swaps for another country's. */
+    flag?: string
     /** A shape's outline, as an SVG path in the layer's box, e.g. a tooltip's arrow. */
     path?: string
     ref?: {
@@ -247,6 +249,8 @@ export interface KitTheme {
     styles: Record<string, StyleBinding>
     /** The typography text styles' prefixes, e.g. `Heading/H1`, by their typography, e.g. `heading-1`. */
     typography: Record<string, string>
+    /** The colours a typography's text styles are in, after its prefix, e.g. `Hint` in `Heading/H1/Hint`. */
+    typographyColours: string[]
     /** What each symbol depends on, by its name. */
     symbols: Record<string, ThemedSymbol>
     knobs: ThemeKnob[]
@@ -326,6 +330,8 @@ export interface KitCheck {
     parts: Record<string, string[]>
     /** The typography's text styles' names begin with these, e.g. `Heading/H4`, then a colour: the theme's own. */
     typography: string[]
+    /** Those colours, e.g. `Hint` in `Heading/H4/Hint`: a design's own style of another name, e.g. `Display/Laptop`, is its own. */
+    typographyColours: string[]
 }
 
 export interface CheckOptions {
@@ -464,6 +470,11 @@ export interface LogoOptions {
     name: string
     /** The room between them, in px; 8 by default. */
     gap?: number
+    /**
+     * The logo's height, in px, its layers scaled to it, e.g. a smaller logo for a tablet's header, as an instance of a
+     * logo sizes itself to its symbol: by default, the height of its tallest layer.
+     */
+    height?: number
 }
 
 export interface OverridesOptions {
@@ -476,7 +487,9 @@ export interface OverridesOptions {
      * ends so, e.g. `Label Text stringValue` for a starter's `Checkbox/Medium/Checked/Label Text`; one that names the
      * end of several is left, in the result's `ambiguous`, with theirs. A style, a symbol or a colour variable is given
      * by its name, e.g. `Tag/Filled/Warning/Default`, `Button/Large/Round` or `Text/Control/Warning`, and an image by
-     * its file's path, e.g. `{ 'Image image': '/path/to/photo.jpg' }`.
+     * its file's path, e.g. `{ 'Image image': '/path/to/photo.jpg' }`. `text` sets the text of an instance with one,
+     * e.g. a button's, a tag's or a starter's label, whatever its layer's name; for one with several, it's left in
+     * `ambiguous` with their names.
      */
     overrides?: Record<string, string>
     /** Return the instance's overrides as they're named, with their values, e.g. to see what it has before setting any. */
@@ -531,6 +544,11 @@ export interface PressedOptions {
 }
 
 export interface TypographyOptions {
+    document: string
+}
+
+export interface FlagsOptions {
+    /** The kit, by its path, open in Sketch. */
     document: string
 }
 

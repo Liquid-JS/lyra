@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 
-import { cssNameOf } from './names.ts'
+import { cssNameOf, ownClassOf } from './names.ts'
 import { weightOfFace } from './sketch/theme/values.ts'
 
 /** The kit's colour variables' CSS variables, by name, e.g. `Text/Hint` → `text-hint-color`, given when it's built. */
@@ -201,7 +201,8 @@ const rem = (pixels: number) => `${Math.round((pixels / 16) * 10000) / 10000}rem
 /**
  * The design's own text styles, e.g. an eyebrow or a second display size, as CSS classes over the theme: its fonts as
  * the theme's font variables where they're its, its colour variables as theirs, the design's own as the custom
- * properties of the colours file, sizes in rem. A class is the style's name, e.g. `Eyebrow/Hint` → `.eyebrow-hint`.
+ * properties of the colours file, sizes in rem. A class is the theme's ID and the style's name, e.g. `Eyebrow/Hint` in
+ * `acme` → `.acme-eyebrow-hint`.
  */
 function typographyCss(document: FileDocument, theme: RecordedTheme, colours: ReturnType<typeof ownColours>): { css: string, notes: string[] } | undefined {
     const styles = document.layerTextStyles?.objects ?? []
@@ -217,8 +218,8 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         .filter(([key]) => key.startsWith('font-family-'))
         .map(([key, stack]) => ({ key, family: stack.split(',')[0].replace(/["']/g, '').trim() }))
     const lines = [
-        `/* ${theme.name}'s own text styles as classes, over its theme's variables: put one on a text, e.g. <span class="eyebrow">. */`,
-        '/* The classes are global: give the app\'s own, e.g. a page section\'s, other names, or what\'s in it takes the style. */',
+        `/* ${theme.name}'s own text styles as classes, over its theme's variables: put one on a text, e.g. <span class="${theme.id}-eyebrow">. */`,
+        `/* Each starts with the theme's ID, ${theme.id}, so the app's own classes keep their names. */`,
         '/* Styles named for a size, e.g. Greeting/Laptop and Greeting/Phone, are one class that changes at Lyra\'s breakpoints. */'
     ]
     const declarationsOf = (style: FileTextStyle): string[] => {
@@ -273,7 +274,7 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         }
         return declarations
     }
-    // A style named for a size, e.g. `Greeting/Phone`: one class, `.greeting`, with each size's in its media query.
+    // A style named for a size, e.g. `Greeting/Phone`: one class, `.acme-greeting`, with each size's in its media query.
     const SIZES = ['laptop', 'tablet', 'phone'] as const
     const QUERIES: Record<(typeof SIZES)[number], string | undefined> = { laptop: undefined, tablet: '(width < 992px)', phone: '(width < 768px)' }
     const groups = new Map<string, Map<string, FileTextStyle>>()
@@ -288,7 +289,7 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         groups.set(base, group)
     }
     for (const [base, group] of groups) {
-        const className = cssNameOf(base)
+        const className = ownClassOf(theme.id, base)
         const plain = group.get('')
         // The widest size's look is the class's own; the narrower ones' follow in their queries.
         const own = plain ?? SIZES.map((size) => group.get(size)).find(Boolean)

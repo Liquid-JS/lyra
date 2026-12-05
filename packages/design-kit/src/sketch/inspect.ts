@@ -21,7 +21,7 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
     const doc = openDocument(options.document)
     const componentOf = (name: string) => {
         const kitName = unmirrored(name)
-        return name.startsWith('Icon/') ? 'Icon' : components.filter((component) => kitName === component || kitName.startsWith(`${component}/`)).sort((a, b) => b.length - a.length)[0]
+        return name.startsWith('Icon/') ? 'Icon' : name.startsWith('Flag/') ? 'Flag' : components.filter((component) => kitName === component || kitName.startsWith(`${component}/`)).sort((a, b) => b.length - a.length)[0]
     }
 
     /** The colour variable a paint is linked to, else its colour; a gradient as CSS, an image fill as `image`. */

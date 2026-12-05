@@ -263,6 +263,8 @@ declare module 'sketch' {
     export function createLayerFromData(data: string, type: 'svg'): Layer
 
     function exportLayer(layer: Layer, options: { formats: 'json', output: false }): unknown
+    /** The layer as a picture, e.g. a PNG at `scales`, in memory. */
+    function exportLayer(layer: Layer, options: { formats: 'png', output: false, scales?: string }): { toString(encoding: 'base64'): string }
     /** Writes the layer to files in `output`, named by its ID with `use-id-for-name`. */
     function exportLayer(layer: Layer, options: { 'formats': string, 'output': string, 'use-id-for-name'?: boolean, 'overwriting'?: boolean, 'scales'?: string, 'filename'?: string }): void
     export { exportLayer as export }
@@ -280,7 +282,7 @@ declare module 'sketch' {
     export const Text: new (init: Parented & { text: string }) => Text
     export const Group: { Frame: new (init: Parented) => Group }
     /** An image layer, from a file's path or its data; its `image` is what an image override takes. */
-    export const Image: new (init: { image: string | { base64: string } }) => Layer & { image: unknown }
+    export const Image: new (init: { image: string | { base64: string }, name?: string, parent?: Group | Page, frame?: Partial<Rectangle> }) => Layer & { image: unknown }
     export const SharedStyle: { fromStyle(init: { name: string, style: Style, document: Document }): SharedStyle }
 
     export const Style: {

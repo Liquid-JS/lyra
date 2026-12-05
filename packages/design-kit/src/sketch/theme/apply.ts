@@ -204,11 +204,12 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const moved = (variable: string) => !previous || previous[variable] !== (current[variable] ?? '')
     const bindingMoved = (binding: Binding) => variablesOf(binding).some(moved)
 
-    // A typography text style, e.g. Heading/H1/Basic, by its typography's prefix, the longest that fits.
-    const prefixes = Object.keys(kit.typography).sort((a, b) => b.length - a.length)
+    // A typography text style, e.g. Heading/H1/Basic: its typography's prefix and one of its colours. A design's own style
+    // that starts so, e.g. `Display/Laptop`, isn't one, and keeps its look.
     const typographyOf = (name: string) => {
-        const prefix = prefixes.find((candidate) => name === candidate || name.startsWith(`${candidate}/`))
-        return prefix ? kit.typography[prefix] : undefined
+        const at = name.lastIndexOf('/')
+        const [prefix, colour] = [name.slice(0, at), name.slice(at + 1)]
+        return at > 0 && kit.typographyColours.includes(colour) ? kit.typography[prefix] : undefined
     }
     /** Whether a variable a style follows changed: one the kit recorded, or its typography's. */
     const styleMoved = (name: string) => {
@@ -601,12 +602,21 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         // What the kit recorded the style follows; else, for a typography style, its typography's variables.
         const value = (measure: StyleMeasure) => {
             const bindings = follows[measure]
-            return bindings ? follow(at[measure], bindings, shared.name) : category ? typographyValue(category, measure) : undefined
+            if (!bindings) {
+                return category ? typographyValue(category, measure) : undefined
+            }
+            const followed = follow(at[measure], bindings, shared.name)
+            // A case or a spacing left to inherit, e.g. `calendar-weekday-text-transform` by default, is what the kit drew.
+            return typeof followed === 'string' && /^(|inherit|initial|unset)$/.test(followed.trim()) ? at[measure] : followed
         }
         const size = value('size')
         const lineHeight = value('lineHeight')
         const weight = value('weight')
-        const letterSpacing = value('letterSpacing')
+        const spacing = value('letterSpacing')
+        // A spacing variable's value, in pixels: an `em` of the style's size.
+        const spacingEm = typeof spacing === 'string' ? /^(-?[\d.]+)em$/.exec(spacing.trim()) : null
+        const fontSize = Number(size ?? at.size)
+        const letterSpacing = typeof spacing === 'string' ? (spacing.trim() === 'normal' ? 0 : spacingEm ? Math.round(parseFloat(spacingEm[1]) * fontSize * 100) / 100 : numberOf(spacing)) : spacing
         const transform = value('transform')
         const family = value('family')
         // The family first: a weight is one of its faces, e.g. Inter's Bold, which a weight set before would look for in

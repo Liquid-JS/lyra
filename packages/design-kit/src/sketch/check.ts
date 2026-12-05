@@ -1,7 +1,7 @@
 import sketch = require('sketch')
 
 import type { CheckFinding, CheckOptions, CheckRow, KitCheck } from '../kit.ts'
-import { cssNameOf } from '../names.ts'
+import { cssNameOf, ownClassOf } from '../names.ts'
 import { childrenOf, fileFormatOf, hexOf, isLocal, isMirroredBoard, openDocument, readSetting, shownText, unmirrored } from './document.ts'
 import type { FileLayer } from './file-format.ts'
 
@@ -28,6 +28,9 @@ type ColourRole = 'text' | 'fill' | 'border'
 
 /** The colour variables' group for each role, e.g. a text's are `Text/…`. */
 const ROLE_GROUPS: Record<ColourRole, string> = { text: 'Text', fill: 'Background', border: 'Border' }
+
+/** A screen's layout, which makes a board a screen: an app's or a website's. */
+const SCREEN_LAYOUT = /^(Adaptive|Site) Layout\//
 
 /** A colour that isn't a colour variable, and what it's on. */
 interface LooseColour {
@@ -76,6 +79,8 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     // And every colour variable of the kit, in the theme the design last applied, e.g. `Text/Hint`, which it may not
     // have imported.
     const applied = readSetting<{ values?: Record<string, unknown> }>(doc, 'lyra-theme-applied')
+    // The theme's ID, which starts the classes of the design's own text styles, as theme-files.mjs writes them.
+    const themeId = readSetting<{ id?: string }>(doc, 'lyra-theme')?.id || 'custom'
     for (const [name, variable] of Object.entries(kit.swatches)) {
         const colour = hexColour(applied?.values?.[variable])
         if (colour && !swatchColours.has(name)) {
@@ -226,8 +231,10 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     }
 
     // The component a kit style is of, `typography` for the theme's text styles, e.g. Code/Hint, which are named by
-    // their typography's prefix and colour.
-    const ownerOf = (name: string) => kit.styles[name] ?? (kit.typography.some((prefix) => name.startsWith(`${prefix}/`)) ? 'typography' : undefined)
+    // their typography's prefix and one of its colours: a design's own style that starts so, e.g. `Display/Laptop`, is
+    // the design's own.
+    const ownerOf = (name: string) =>
+        kit.styles[name] ?? (kit.typography.some((prefix) => kit.typographyColours.some((colour) => name === `${prefix}/${colour}`)) ? 'typography' : undefined)
 
     // Frames that hold calendar days of their own, e.g. a strip of a fortnight, each found once.
     const cellRows = new Set<string>()
@@ -236,8 +243,9 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         if (!master) {
             return
         }
-        // The kit's icons are its own too, e.g. Icon/Outline/star; so are its symbols mirrored for right to left.
-        const component = kitSymbols[unmirrored(master.name)] ?? (master.name.startsWith('Icon/') ? 'Icon' : undefined)
+        // The kit's icons and flags are its own too, e.g. Icon/Outline/star and Flag/GB; so are its symbols mirrored
+        // for right to left.
+        const component = kitSymbols[unmirrored(master.name)] ?? (master.name.startsWith('Icon/') ? 'Icon' : master.name.startsWith('Flag/') ? 'Flag' : undefined)
         if (!component) {
             add('Own component', layer, `An instance of ${master.name}, which isn't the kit's${placementOf(layer)}`, 'The design\'s own component: build it with Lyra\'s components or as custom markup and CSS.')
             return
@@ -277,7 +285,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             const part = override.affectedLayer.name.replace(/ \d+$/, '')
             if (shared && owner !== component && owner !== 'typography' && owner !== part && !kit.usedBy[shared.name]?.includes(component) && !heldComponents(layer, override).includes(owner ?? '')) {
                 // A text style of the design's own, e.g. a list item's description in italics, is its class on that part.
-                const own = !owner && override.property === 'textStyle' ? `.${cssNameOf(shared.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, ''))}` : undefined
+                const own = !owner && override.property === 'textStyle' ? `.${ownClassOf(themeId, shared.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, ''))}` : undefined
                 add(
                     'Other look',
                     layer,
@@ -306,7 +314,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 continue
             }
             const swapped = override.value ? doc.getSymbolMasterWithID(String(override.value)) : undefined
-            if (swapped && !kitSymbols[unmirrored(swapped.name)] && !swapped.name.startsWith('Icon/')) {
+            if (swapped && !kitSymbols[unmirrored(swapped.name)] && !swapped.name.startsWith('Icon/') && !swapped.name.startsWith('Flag/')) {
                 add('Own component', layer, `${swapped.name} as ${master.name}'s ${override.affectedLayer.name}, which isn't the kit's`, `The design's own element in the ${component}'s ${override.affectedLayer.name}, e.g. a logo as an SVG in the header's markup.`)
             }
         }
@@ -720,7 +728,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 'Composed',
                 layer,
                 `${styled} composed from its parts, with ${styles.join(' and ')}${changed.length ? `, changed to ${changed.join(', ')}` : ''}`,
-                `Lyra's ${styled}, with the inputs lyra-kit.json's layerStyles give for ${styles.join(' and ')}, holding the design's content${changed.length ? ', and custom CSS for what the frame changes' : ''}.`
+                `Lyra's ${styled}, with the inputs lyra-kit.json's layerStyles give for ${styles.join(' and ')}, holding the design's content${changed.length ? ', and custom CSS for what the frame changes' : ''}.${styled === 'Popover' ? OVERLAY_LOOK : ''}`
             )
             ownParts.forEach((part) => covered.add(part.id))
             // A list's items in a card, drawn as a list's on its own: code lines them up with the card's header, or, in a
@@ -826,8 +834,23 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 transform || undefined
             ]
             // A style named for a size, e.g. `Greeting/Phone`, is the class of its name without it, as theme-files.mjs writes.
-            const className = cssNameOf(ownTextStyle.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, ''))
-            add('Own text style', layer, `${ownTextStyle.name}: ${textLook.filter(Boolean).join(', ')}`, `A typography class of the app's own, which theme-files.mjs writes with the theme, over its variables: .${className}.`)
+            const className = ownClassOf(themeId, ownTextStyle.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, ''))
+            // On a board of another size, the class gives that size's look, e.g. a phone's style on a laptop's screen.
+            const size = /\/\s*(laptop|tablet|phone)\s*$/i.exec(ownTextStyle.name)?.[1]?.toLowerCase()
+            let board: sketch.Layer = layer
+            while (board.parent.type !== 'Page') {
+                board = board.parent as sketch.Layer
+            }
+            const boardSize = board.frame.width >= 992 ? 'laptop' : board.frame.width >= 768 ? 'tablet' : 'phone'
+            // A screen, with a layout, rather than a board that shows the styles.
+            const screen = board.type === 'Artboard' && childrenOf(board).some((child) => child.type === 'SymbolInstance' && SCREEN_LAYOUT.test(unmirrored((child as sketch.SymbolInstance).master?.name ?? '')))
+            const elsewhere = size && screen && size !== boardSize ? ` on a ${boardSize}'s screen, where .${className} has the size it has at a ${boardSize}'s width` : ''
+            add(
+                'Own text style',
+                layer,
+                `${ownTextStyle.name}${elsewhere}: ${textLook.filter(Boolean).join(', ')}`,
+                `A typography class of the app's own, which theme-files.mjs writes with the theme, over its variables: .${className}${elsewhere ? ', with this text\'s size in custom CSS, as the style draws it here' : ''}.`
+            )
         }
         // A kit text style with its font, size, line height or spacing changed on the text: a size of the design's own.
         // A library's style doesn't give its values, so they're read from a text that has it unchanged, where one does.
@@ -960,42 +983,47 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         }
     }
 
+    /** What a frame in a popover's look is in code, when it isn't an overlay. */
+    const OVERLAY_LOOK = ' A popover is an overlay `nbPopover` opens beside what it points at, with an arrow, which `popover-arrow-size: 0` leaves out; a panel always shown in the page, e.g. a legend or a docked card, is markup of the app\'s own in the popover\'s look, `popover-background-color`, `popover-border-radius` and `popover-shadow`.'
+
     /** A layer with `Effect/Backdrop`, as the guide composes a dialog's or a drawer's backdrop. */
     function isBackdrop(layer: sketch.Layer) {
         return layer.sharedStyle?.name === 'Effect/Backdrop' || (layer.style?.fills ?? []).some((fill) => fill.swatch?.name === 'Effect/Backdrop')
     }
 
     /**
-     * A screen's padding, on a board with an Adaptive Layout: its content's inset from the board's sides, beside the
+     * A screen's padding, on a board with an Adaptive Layout or a Site Layout: its content's inset from the board's sides, beside the
      * theme's padding of nb-layout-column at its width, `layout-padding` from 992 px, `layout-medium-padding` from 768
      * and `layout-small-padding` below. What spans the board, e.g. a photo, is the page's edge to edge; a frame that
-     * does is looked into.
+     * does is looked into. Content closer under the layout's header than the padding's top sits lower in code, which
+     * pads the page there too.
      */
     function checkPagePadding(board: sketch.Layer) {
-        const layout = childrenOf(board).find((layer) => layer.type === 'SymbolInstance' && unmirrored((layer as sketch.SymbolInstance).master?.name ?? '').startsWith('Adaptive Layout/'))
+        const layout = childrenOf(board).find((layer) => layer.type === 'SymbolInstance' && SCREEN_LAYOUT.test(unmirrored((layer as sketch.SymbolInstance).master?.name ?? '')))
         if (!layout) {
             return
         }
         const width = board.frame.width
-        const boxes = new Array<{ left: number, right: number }>()
-        const insetsIn = (container: sketch.Layer, offset: number) => {
+        const boxes = new Array<{ left: number, right: number, top: number, name: string }>()
+        const insetsIn = (container: sketch.Layer, offset: number, offsetTop: number) => {
             // What's over a backdrop, e.g. a sheet, is a dialog's or a drawer's, which the page's padding doesn't inset.
             const children = childrenOf(container)
             const backdrop = children.findIndex(isBackdrop)
             for (const layer of backdrop < 0 ? children : children.slice(0, backdrop)) {
                 const fromLeft = offset + layer.frame.x
                 const fromRight = width - fromLeft - layer.frame.width
+                const fromTop = offsetTop + layer.frame.y
                 if (layer.id === layout.id || layer.hidden === true) {
                     continue
                 }
                 if (fromLeft > 0.5 && fromRight > 0.5) {
-                    boxes.push({ left: fromLeft, right: fromRight })
+                    boxes.push({ left: fromLeft, right: fromRight, top: fromTop, name: layer.name })
                 } else if (layer.type === 'Group' && !isDrawing(layer)) {
-                    insetsIn(layer, fromLeft)
+                    insetsIn(layer, fromLeft, fromTop)
                 }
             }
         }
-        insetsIn(board, 0)
+        insetsIn(board, 0, 0)
         const variable = width < 768 ? 'layout-small-padding' : width < 992 ? 'layout-medium-padding' : 'layout-padding'
         const lengths = String(applied?.values?.[variable] ?? '').trim().split(/\s+/).map((value) => parseFloat(value) * (value.endsWith('rem') ? 16 : 1))
         if (!boxes.length || !lengths.length || lengths.some((length) => !Number.isFinite(length))) {
@@ -1011,6 +1039,35 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 `Content ${inset.left} px from the left and ${inset.right} px from the right; the theme's ${variable} gives ${left} and ${right}`,
                 `${variable} in the theme, e.g. \`${[top, inset.right, bottom, inset.left].map((length) => (length ? `${length}px` : '0')).join(' ')}\`, which pads nb-layout-column at this width, or the app's own CSS for this page.`
             )
+        }
+        // The page starts under the header, as tall as the layout's symbol draws it with the theme.
+        const headerIn = (container: sketch.Layer, offsetTop: number): { bottom: number, height: number } | undefined => {
+            for (const layer of childrenOf(container)) {
+                if (layer.name === 'Header') {
+                    return { bottom: offsetTop + layer.frame.y + layer.frame.height, height: layer.frame.height }
+                }
+                const inner = layer.type === 'Group' ? headerIn(layer, offsetTop + layer.frame.y) : undefined
+                if (inner) {
+                    return inner
+                }
+            }
+            return undefined
+        }
+        const master = (layout as sketch.SymbolInstance).master
+        const header = master ? headerIn(master, 0) : undefined
+        const first = boxes.reduce<(typeof boxes)[number] | undefined>((highest, box) => (!highest || box.top < highest.top ? box : highest), undefined)
+        if (header && first) {
+            const below = Math.round(first.top - (layout.frame.y + header.bottom))
+            if (below < top - 1) {
+                const where = below < 0 ? `reaches ${-below} px into` : `starts ${below} px below`
+                const theme = below < 0 ? '' : `, or set ${variable}'s top, e.g. \`${[below, right, bottom, left].map((length) => (length ? `${length}px` : '0')).join(' ')}\``
+                add(
+                    'Page padding',
+                    board,
+                    `${first.name} ${where} the layout's ${header.height} px header; the theme's ${variable} pads the page ${top} px there, so in code it sits ${top - below} px lower`,
+                    `Move what's at the top down to ${top} px under the header${theme}; a header of another height is \`header-height\`, and a page that runs edge to edge its own CSS.`
+                )
+            }
         }
     }
 

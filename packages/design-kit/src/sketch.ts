@@ -353,7 +353,7 @@ if (!only.length || only.includes('theme')) {
     )
     // The typography text styles' prefixes, e.g. Heading/H1, by their typography, e.g. heading-1.
     const typography = Object.fromEntries(Object.entries(TYPOGRAPHY).map(([category, prefix]) => [prefix, category]))
-    const contents: Omit<KitTheme, 'stamp'> = { theme, formulas, bases, swatches, styles: kit.styleBindings, typography, symbols: themedSymbols(), knobs: knobsOf(formulas) }
+    const contents: Omit<KitTheme, 'stamp'> = { theme, formulas, bases, swatches, styles: kit.styleBindings, typography, typographyColours: Object.values(TYPOGRAPHY_COLOURS), symbols: themedSymbols(), knobs: knobsOf(formulas) }
     const data: KitTheme = { ...contents, stamp: createHash('sha256').update(JSON.stringify(contents)).digest('hex').slice(0, 12) }
     // The apply gives Sketch turns as it goes, so it returns a promise.
     const script = bundle(`const { applyTheme } = require('./theme/apply.ts')\nmodule.exports = (options) => applyTheme(${JSON.stringify(data)}, options)\n`)
@@ -392,6 +392,17 @@ if (!only.length || only.includes('theme')) {
     const typographyScript = bundle(`const { addTypography } = require('./typography.ts')\nmodule.exports = (options) => addTypography(${JSON.stringify(typographyData)}, options)\n`)
     const typographyFile = writeModule('typography', typographyScript)
     console.log(`Typography (${Math.round(typographyScript.length / 1024)} kB): require(${JSON.stringify(typographyFile)})({ document: '<kit path>' })`)
+    // The countries' flags, as nxt-flags draws them, for a phone input's flag.
+    const flagsDir = join(root, 'node_modules', 'nxt-flags', 'assets', 'flags')
+    const flags = Object.fromEntries(
+        readdirSync(flagsDir)
+            .filter((entry) => entry.endsWith('.svg'))
+            .sort()
+            .map((entry) => [entry.slice(0, -'.svg'.length).toUpperCase(), readFileSync(join(flagsDir, entry), 'utf8')])
+    )
+    const flagsScript = bundle(`const { addFlags } = require('./flags.ts')\nmodule.exports = (options) => addFlags(${JSON.stringify(flags)}, options)\n`)
+    const flagsFile = writeModule('flags', flagsScript)
+    console.log(`Flags (${Math.round(flagsScript.length / 1024)} kB): require(${JSON.stringify(flagsFile)})({ document: '<kit path>' })`)
     const inspectScript = bundle(`const { inspectDesign } = require('./inspect.ts')\nmodule.exports = (options) => inspectDesign(${components}, options, ${JSON.stringify(swatches)})\n`)
     const inspectFile = writeModule('inspect', inspectScript)
     console.log(`Inspect (${Math.round(inspectScript.length / 1024)} kB): require(${JSON.stringify(inspectFile)})({ document: '<path>' })`)
@@ -440,7 +451,7 @@ function checkData(swatches: Record<string, string>): KitCheck {
     // A design's symbols mirrored for right to left are on a page of their own, as the kit's.
     const pages = [...new Set(['Cover', 'Colors', 'Typography', 'Effects', 'Icons', 'Symbols', 'Theme', 'Check', 'Right to left', ...Object.values(COMPONENTS).map((spec) => spec.page)])]
     const parts = Object.fromEntries(kit.components.flatMap((component) => component.symbols.map((symbol) => [symbol.name, symbol.layer.children.map((child) => child.name)])))
-    return { symbols, styles, usedBy, swatches, pages, parts, typography: prefixes }
+    return { symbols, styles, usedBy, swatches, pages, parts, typography: prefixes, typographyColours: Object.values(TYPOGRAPHY_COLOURS) }
 }
 
 /**
