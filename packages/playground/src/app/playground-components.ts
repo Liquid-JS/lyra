@@ -1027,6 +1027,78 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                         ]
                     }
                 ]
+            },
+            {
+                path: 'menu-test.component',
+                link: '/menu/menu-test.component',
+                component: 'MenuTestComponent',
+                name: 'Menu Test',
+                children: [
+                    {
+                        path: '1',
+                        link: '/menu/menu-test.component/1',
+                        component: 'MenuItem1Component',
+                        name: 'Menu Item1'
+                    },
+                    {
+                        path: '2',
+                        link: '/menu/menu-test.component/2',
+                        component: 'MenuItem2Component',
+                        name: 'Menu Item2'
+                    },
+                    {
+                        path: '12',
+                        link: '/menu/menu-test.component/12',
+                        component: 'MenuItem1Component',
+                        name: 'Menu Item1'
+                    },
+                    {
+                        path: '3',
+                        link: '/menu/menu-test.component/3',
+                        component: 'MenuItem3Component',
+                        name: 'Menu Item3',
+                        children: [
+                            {
+                                path: '1',
+                                link: '/menu/menu-test.component/3/1',
+                                component: 'MenuItem31Component',
+                                name: 'Menu Item31'
+                            },
+                            {
+                                path: '2',
+                                link: '/menu/menu-test.component/3/2',
+                                component: 'MenuItem32Component',
+                                name: 'Menu Item32'
+                            },
+                            {
+                                path: '3',
+                                link: '/menu/menu-test.component/3/3',
+                                component: 'MenuItem33Component',
+                                name: 'Menu Item33',
+                                children: [
+                                    {
+                                        path: '1',
+                                        link: '/menu/menu-test.component/3/3/1',
+                                        component: 'MenuItem331Component',
+                                        name: 'Menu Item331'
+                                    },
+                                    {
+                                        path: '2',
+                                        link: '/menu/menu-test.component/3/3/2',
+                                        component: 'MenuItem332Component',
+                                        name: 'Menu Item332'
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        path: '4',
+                        link: '/menu/menu-test.component/4',
+                        component: 'MenuItem4Component',
+                        name: 'Menu Item4'
+                    }
+                ]
             }
         ]
     },
@@ -1706,6 +1778,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/user/user-shape.component',
                 component: 'NbUserShapeComponent',
                 name: 'Nb User Shape'
+            },
+            {
+                path: 'user-test.component',
+                link: '/user/user-test.component',
+                component: 'UserTestComponent',
+                name: 'User Test'
             }
         ]
     },
@@ -2919,6 +2997,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
         path: 'layout',
         children: [
             {
+                path: 'layout-adaptive.component',
+                link: '/layout/layout-adaptive.component',
+                component: 'LayoutAdaptiveComponent',
+                name: 'Layout Adaptive'
+            },
+            {
                 path: 'layout-column-left.component',
                 link: '/layout/layout-column-left.component',
                 component: 'LayoutColumnLeftComponent',
@@ -2941,12 +3025,6 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/layout/layout-header-test.component',
                 component: 'LayoutHeaderTestComponent',
                 name: 'Layout Header Test'
-            },
-            {
-                path: 'layout-adaptive.component',
-                link: '/layout/layout-adaptive.component',
-                component: 'LayoutAdaptiveComponent',
-                name: 'Layout Adaptive'
             },
             {
                 path: 'layout-showcase.component',
@@ -3100,94 +3178,6 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/sidebar/sidebar-two-test.component',
                 component: 'SidebarTwoTestComponent',
                 name: 'Sidebar Two Test'
-            }
-        ]
-    },
-    {
-        path: 'menu',
-        children: [
-            {
-                path: 'menu-test.component',
-                link: '/menu/menu-test.component',
-                component: 'MenuTestComponent',
-                name: 'Menu Test',
-                children: [
-                    {
-                        path: '1',
-                        link: '/menu/menu-test.component/1',
-                        component: 'MenuItem1Component',
-                        name: 'Menu Item1'
-                    },
-                    {
-                        path: '2',
-                        link: '/menu/menu-test.component/2',
-                        component: 'MenuItem2Component',
-                        name: 'Menu Item2'
-                    },
-                    {
-                        path: '12',
-                        link: '/menu/menu-test.component/12',
-                        component: 'MenuItem1Component',
-                        name: 'Menu Item1'
-                    },
-                    {
-                        path: '3',
-                        link: '/menu/menu-test.component/3',
-                        component: 'MenuItem3Component',
-                        name: 'Menu Item3',
-                        children: [
-                            {
-                                path: '1',
-                                link: '/menu/menu-test.component/3/1',
-                                component: 'MenuItem31Component',
-                                name: 'Menu Item31'
-                            },
-                            {
-                                path: '2',
-                                link: '/menu/menu-test.component/3/2',
-                                component: 'MenuItem32Component',
-                                name: 'Menu Item32'
-                            },
-                            {
-                                path: '3',
-                                link: '/menu/menu-test.component/3/3',
-                                component: 'MenuItem33Component',
-                                name: 'Menu Item33',
-                                children: [
-                                    {
-                                        path: '1',
-                                        link: '/menu/menu-test.component/3/3/1',
-                                        component: 'MenuItem331Component',
-                                        name: 'Menu Item331'
-                                    },
-                                    {
-                                        path: '2',
-                                        link: '/menu/menu-test.component/3/3/2',
-                                        component: 'MenuItem332Component',
-                                        name: 'Menu Item332'
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        path: '4',
-                        link: '/menu/menu-test.component/4',
-                        component: 'MenuItem4Component',
-                        name: 'Menu Item4'
-                    }
-                ]
-            }
-        ]
-    },
-    {
-        path: 'user',
-        children: [
-            {
-                path: 'user-test.component',
-                link: '/user/user-test.component',
-                component: 'UserTestComponent',
-                name: 'User Test'
             }
         ]
     },

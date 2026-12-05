@@ -121,7 +121,15 @@ function removeRoutesWithoutPath(routes: ComponentLink[], startPath: string = ''
             toAdd.push(...routeChildren)
         }
 
-        routesWithPath.push(...toAdd)
+        for (const route of toAdd) {
+            // Routes with and without the layout can share a group, e.g. 'user': one entry lists both.
+            const group = route.link ? undefined : routesWithPath.find((other) => !other.link && other.path === route.path)
+            if (group) {
+                group.children = [...(group.children ?? []), ...(route.children ?? [])]
+            } else {
+                routesWithPath.push(route)
+            }
+        }
     }
 
     return routesWithPath
