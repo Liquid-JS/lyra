@@ -1,5 +1,6 @@
 import { delay, filter, map } from 'rxjs/operators'
 import {
+    afterRenderEffect,
     AfterContentInit,
     Component,
     contentChild,
@@ -14,7 +15,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ActivatedRoute } from '@angular/router'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentOrCustomStatus } from '@liquid-js/lyr-core/base'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentOrCustomStatus, ɵnbSwipeAcross as nbSwipeAcross } from '@liquid-js/lyr-core/base'
 import { NbBadgePosition, NbBadgeComponent } from '@liquid-js/lyr-core/badge'
 import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NgTemplateOutlet } from '@angular/common'
@@ -173,6 +174,9 @@ export class NbTabComponent {
  * A `disabled` tab can't be selected:
  * @stacked-example(Disabled Tab, tabset/tabset-disabled.component)
  *
+ * With `swipe`, a touch swiping the content sideways selects the next or the previous tab, as a phone's tabs often
+ * do; what scrolls sideways in a tab, e.g. a wide table, scrolls instead.
+ *
  * A tab's content is created with the tabset. Content in an `nbTabContent` template is created when the tab is
  * first selected, and kept from then on:
  * ```html
@@ -269,8 +273,32 @@ export class NbTabsetComponent implements AfterContentInit {
     /** A route param the tabset selects the tab by: the tab whose `route` is its value. */
     readonly routeParam = input<string>()
 
+    /**
+     * Whether a touch swiping its content sideways selects the next or the previous tab, as a phone's tabs often do,
+     * by the page's direction; what scrolls sideways in a tab, e.g. a table, scrolls instead.
+     */
+    readonly swipe = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     /** Emits the tab selected by the user, the route or at the start. */
     readonly tabChange = output<NbTabComponent>()
+
+    constructor() {
+        // Swiping the content, not the tabs, which scroll sideways on one line.
+        afterRenderEffect((onCleanup) => {
+            if (!this.swipe()) {
+                return
+            }
+            const host = this.hostElement.nativeElement
+            const list = host.querySelector(':scope > .tabset')
+            onCleanup(
+                nbSwipeAcross(host, {
+                    next: () => this.selectBeside(1),
+                    previous: () => this.selectBeside(-1),
+                    ignore: (target) => !!list?.contains(target)
+                })
+            )
+        })
+    }
 
     ngAfterContentInit() {
         this.route.params
@@ -297,6 +325,19 @@ export class NbTabsetComponent implements AfterContentInit {
             if (!this.wrap()) {
                 this.hostElement.nativeElement.querySelector(`[id="${selectedTab.labelId}"]`)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
             }
+        }
+    }
+
+    /** Selects the tab `step` away from the selected one, skipping disabled ones, if there's one that way. */
+    private selectBeside(step: 1 | -1) {
+        const tabs = this.tabs()
+        let index = tabs.findIndex((tab) => tab.isActive())
+        do {
+            index += step
+        } while (tabs[index]?.disabled())
+        const beside = tabs[index]
+        if (beside) {
+            this.selectTab(beside)
         }
     }
 

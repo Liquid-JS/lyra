@@ -19,7 +19,7 @@ import { NavigationEnd, Router } from '@angular/router'
 import { combineLatest, fromEvent, merge, Observable } from 'rxjs'
 import { filter, map } from 'rxjs/operators'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbMediaBreakpoint, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵnbSwipeToDismiss as nbSwipeToDismiss } from '@liquid-js/lyr-core/base'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbMediaBreakpoint, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵnbSwipeToDismiss as nbSwipeToDismiss, ɵnbSwipeFromEdge as nbSwipeFromEdge } from '@liquid-js/lyr-core/base'
 import { NbEscapeStack } from '@liquid-js/lyr-core/cdk'
 import { ɵNB_MENU_PARENT as NB_MENU_PARENT, type NbMenuItem } from '@liquid-js/lyr-core/menu'
 import { NbSidebarService, getSidebarState$, getSidebarResponsiveState$ } from './sidebar.service'
@@ -119,7 +119,8 @@ export class NbSidebarFooterComponent {}
  * closes it, as a phone's menu does: a `fixed`
  * one whenever it's expanded, e.g. a phone's alone, toggled from its header; a `responsive` one on its collapsed
  * breakpoints. Escape closes it too, giving the focus back to what had it as it opened, e.g. its toggle, and so does a
- * swipe back toward its side on a touch screen.
+ * swipe back toward its side on a touch screen. With `swipeToOpen`, a swipe in from the screen's edge on its side opens
+ * it, too.
  * ```html
  * <nb-sidebar *nbShownBelow="'md'" fixed drawer state="collapsed" tag="drawer" closeOnNavigation>
  *   <nb-sidebar-header><nb-user name="Jane Doe" title="Designer" /></nb-sidebar-header>
@@ -280,6 +281,13 @@ export class NbSidebarComponent {
      */
     readonly drawer = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
+    /**
+     * Whether a touch that starts at the screen's edge on the drawer's side and swipes inward opens a collapsed drawer,
+     * as many phone apps' menus open. In Safari, a swipe in from the left edge also goes back a page, so a drawer on the
+     * left opens this way best in an app added to the home screen.
+     */
+    readonly swipeToOpen = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     /** Whether it's open as a drawer now. */
     readonly drawerOpen = computed(
         () => this.drawer() && this.expanded() && (this.responsive() ? this.responsiveState() === 'mobile' : this.isFixed())
@@ -348,6 +356,20 @@ export class NbSidebarComponent {
                 }
             })
             onCleanup(() => escape.remove())
+        })
+
+        // A collapsed drawer opens with a swipe in from its edge, while it'd open as a drawer, over the page.
+        afterRenderEffect((onCleanup) => {
+            if (!this.swipeToOpen() || !this.drawer() || this.expanded() || (this.responsive() ? this.responsiveState() !== 'mobile' : !this.isFixed())) {
+                return
+            }
+            const host = this.element.nativeElement as HTMLElement
+            const edge = () => {
+                const side = this.side()
+                const rtl = getComputedStyle(host).direction === 'rtl'
+                return side === 'left' || side === 'right' ? side : (side === 'start') !== rtl ? 'left' : 'right'
+            }
+            onCleanup(nbSwipeFromEdge(this.document, edge, () => this.expand()))
         })
 
         // An open drawer is swiped back toward its side to close, its backdrop fading as it goes.
