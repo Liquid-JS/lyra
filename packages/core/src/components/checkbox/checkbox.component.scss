@@ -1,7 +1,7 @@
 @use "../../styles/theming" as *;
 
 :host {
-    .label {
+    .checkbox-label {
         position: relative;
         display: inline-flex;
         align-items: center;
@@ -11,6 +11,20 @@
 
     .custom-checkbox {
         flex-shrink: 0;
+    }
+}
+
+// Full width: the checkbox and its label span the row, and the text the room beside the box.
+:host(.full-width) {
+    display: block;
+
+    .checkbox-label {
+        display: flex;
+    }
+
+    .text {
+        flex: 1 1 auto;
+        min-width: 0;
     }
 }
 

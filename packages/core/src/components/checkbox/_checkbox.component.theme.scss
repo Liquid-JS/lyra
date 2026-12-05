@@ -2,7 +2,7 @@
 
 @mixin nb-checkbox-theme() {
     nb-checkbox {
-        .label {
+        .checkbox-label {
             padding: nb-theme(checkbox-padding);
         }
 
