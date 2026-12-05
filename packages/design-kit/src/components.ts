@@ -310,6 +310,12 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'phone-input': {
         name: 'Phone Input',
+        code: {
+            notes: [
+                'The flag is the number\'s country\'s, from its calling code or the input\'s `country`, e.g. `country="GB"`: its `Flag` layer takes another country\'s symbol, e.g. `Flag/GB`, as the number the design shows has.',
+                'Code checks the number, so a sample number must be one its country gives out, e.g. +44 7400 123456: one set aside for films, e.g. 07700 900xxx in the UK, is refused as invalid, and some UK-looking numbers are another country\'s, e.g. 07911 123456, Guernsey\'s.'
+            ]
+        },
         selector: 'nb-phone-input',
         page: 'Form controls',
         board: 'Phone inputs',
@@ -707,16 +713,16 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'stepper': {
         name: 'Stepper',
-        code: { inputs: { device: 'The window\'s width: up to 576 px, a phone\'s, a horizontal stepper shows the current step\'s label alone, unless `compact="false"`.' }, notes: ['On a screen up to 576 px wide, a horizontal stepper shows the current step\'s label alone, under the steps\' indexes; a phone screen that shows every label is `compact="false"`.', 'A connector has the look of the step before it: after a completed step, `Stepper Past Connector`; give a connector that look where the design completes the step before it, as code does.', 'Its upcoming connectors are the page\'s colour, `background-basic-color-3`: on the page itself rather than a card, they need their own, e.g. `stepper-connector-background-color: var(--border-basic-color-4)`.'] },
+        code: { inputs: { device: 'The window\'s width: up to 576 px, a phone\'s, a horizontal stepper shows the current step\'s label alone, unless `compact="false"`.', current: 'The current step, `…/Step 1` to `…/Step 4`: the stepper\'s `selectedIndex` is one less, and the steps before it are `completed`, or were visited with their `stepControl` valid.' }, notes: ['On a screen up to 576 px wide, a horizontal stepper shows the current step\'s label alone, under the steps\' indexes; a phone screen that shows every label is `compact="false"`.', 'A connector has the look of the step before it: after a completed step, `Stepper Past Connector`; give a connector that look where the design completes the step before it, as code does.', 'Its upcoming connectors are the page\'s colour, `background-basic-color-3`: on the page itself rather than a card, they need their own, e.g. `stepper-connector-background-color: var(--border-basic-color-4)`.'] },
         page: 'Navigation',
         board: 'Steppers',
         // A phone's window shows a horizontal stepper's current label alone, which a resized symbol can't.
         variants: ['device=laptop', 'device=phone'],
         viewports: { 'device=phone': { width: 390, height: 844 } },
-        symbol: { orientation: size, device: (value) => (value === 'phone' ? 'Phone' : '') },
+        symbol: { orientation: size, device: (value) => (value === 'phone' ? 'Phone' : ''), current: (value) => `Step ${String(value)}` },
         style: [],
         restyle: ['Connector', 'Past Connector'],
-        starter: { orientation: 'horizontal', device: 'laptop' },
+        starter: { orientation: 'horizontal', device: 'laptop', current: 2 },
         parts: {
             'root': 'Stepper',
             '.completed': 'Completed Step',
@@ -795,7 +801,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             inputs: { sidebar: 'The `<nb-sidebar>`\'s `state`.' },
             notes: [
                 '`Layout/Brand` is the app\'s own brand, e.g. its logo, in the header\'s markup: a design swaps it for a symbol of its own.',
-                'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px, which the column has as `--nb-layout-padding` at the window\'s width. For a page whose blocks run edge to edge, e.g. a hero, set `--nb-layout-column-padding` on the layout for that page, e.g. `nb-layout:has(app-home) { --nb-layout-column-padding: 0 }`, and pad its other sections with `padding: var(--nb-layout-padding)`.'
+                'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px, which the column has as `--nb-layout-padding` at the window\'s width. For a page whose blocks run edge to edge, e.g. a hero, set `--nb-layout-column-padding` on the layout for that page, e.g. `nb-layout:has(app-home) { --nb-layout-column-padding: 0 }`, and pad its other sections with `padding: var(--nb-layout-padding)`, or a band that runs edge to edge its content with `padding-inline: var(--nb-layout-gutter)`, the column\'s side padding.'
             ]
         },
         page: 'Navigation',
@@ -937,7 +943,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             notes: [
                 'What changes with the width, at Lyra\'s breakpoints: from 992 px (`lg`, a laptop) the header has the tabs, the actions and the user with their name, and the page `layout-padding`; from 768 px (`md`, a tablet) the user is its picture alone and the page `layout-medium-padding`; below 768 px (a phone) the header is a menu button, the brand and the actions folded into a menu, the tabs a bar in the footer, the user in the drawer, and the page `layout-small-padding`; up to 576 px, tabs and tab content take their `…-small-padding`. A design\'s own text styles named for a size, e.g. `Greeting/Tablet`, change at the same widths; its own elements change where the design draws them changing.',
                 '`Adaptive Layout/Brand` is the app\'s own brand, e.g. its logo, in the header\'s markup: a design swaps it for a symbol of its own.',
-                'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px, which the column has as `--nb-layout-padding` at the window\'s width. For a page whose blocks run edge to edge, e.g. a hero, set `--nb-layout-column-padding` on the layout for that page, e.g. `nb-layout:has(app-home) { --nb-layout-column-padding: 0 }`, and pad its other sections with `padding: var(--nb-layout-padding)`.',
+                'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px, which the column has as `--nb-layout-padding` at the window\'s width. For a page whose blocks run edge to edge, e.g. a hero, set `--nb-layout-column-padding` on the layout for that page, e.g. `nb-layout:has(app-home) { --nb-layout-column-padding: 0 }`, and pad its other sections with `padding: var(--nb-layout-padding)`, or a band that runs edge to edge its content with `padding-inline: var(--nb-layout-gutter)`, the column\'s side padding.',
                 'A phone top bar drawn otherwise on some pages, e.g. a back button in place of the menu button on a page inside a section, or a page\'s own action, is the layout\'s one header reading the page\'s route: its `data` says what it shows, e.g. `{ back: \'/studio\', actions: [\'add\'] }`, which the layout reads from the deepest active route as the router navigates, showing the menu button where there\'s no `back`; the section\'s tab stays active on its pages, as their routes are its children, with `activeLinkOptions: { exact: false }`.',
                 'A bar a page fixes above the phone\'s tab bar, e.g. its main action, sits at `bottom: var(--nb-layout-footer-height)`: the fixed footer sets it on the layout and keeps it to its height.',
                 'A phone top bar that shows fewer actions than the laptop\'s header, without a menu for the others, shows each with `*nbShownAbove` or `*nbShownBelow` rather than `collapse`. A search action is an `<nb-action>` that opens an `<nb-search [button]="false">` with `NbSearchService.activateSearch()`, so it folds into the menu with the others.',
@@ -979,6 +985,54 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             '.menu-icon': '{parent} Icon',
             '.menu-title': '{parent} Title',
             '.menu-item': 'Row'
+        }
+    },
+    // A website's screen: a header with the sections as links and its calls to action, a column for the page's own
+    // sections and a footer with the site's links, lined up with the page's sides at every width.
+    'site-layout': {
+        name: 'Site Layout',
+        code: {
+            class: 'NbLayoutComponent',
+            inputs: {
+                device: 'The window\'s width: below `md`, 768 px, the header\'s sections fold into a menu button, `collapse="menu" below="md"`, and `*nbShownAbove` hides the secondary call to action.'
+            },
+            notes: [
+                'One `<nb-layout>` at every size: an `<nb-layout-header>` with the brand, an `<nb-route-tabset outlet="false" showIcons="false" collapse="menu" below="md">` of the sections, here with `--route-tabset-divider-width: 0`, and the calls to action as buttons; an `<nb-layout-column>` with the page; and an `<nb-layout-footer>` with the site\'s own markup, e.g. the brand, columns of links and a copyright line.',
+                'The header, the footer and the page line up at the sides: `nb-layout { --header-padding: 0 var(--nb-layout-gutter); --footer-padding: 2.5rem var(--nb-layout-gutter) 1.5rem }`, as `--nb-layout-gutter` is the column\'s side padding at the window\'s width, `layout-gutter`, `layout-medium-gutter` below 992 px and `layout-small-gutter` below 768 px. A page whose sections run edge to edge, e.g. a hero, sets `--nb-layout-column-padding: 0` on the layout and pads them with `padding-inline: var(--nb-layout-gutter)`.',
+                '`Site Layout/Brand` is the site\'s own brand, e.g. its logo, in the header and the footer: a design swaps it for a symbol of its own. The footer\'s links and texts are the design\'s own, in as many columns as it needs.',
+                'The sections\' look is the route tabset\'s, `route-tabset-tab-*`, which a theme gives a site\'s links, e.g. their case, `route-tabset-tab-text-transform`, or no underline, `route-tabset-tab-underline-width: 0`.'
+            ]
+        },
+        page: 'Navigation',
+        board: 'Site layouts',
+        viewport: { width: 1440, height: 900 },
+        variants: ['device=laptop', 'device=tablet', 'device=phone'],
+        viewports: {
+            'device=tablet': { width: 834, height: 1112 },
+            'device=phone': { width: 390, height: 844 }
+        },
+        symbol: { device: size },
+        style: [],
+        fluid: true,
+        // The column takes the screen's height, so a layout drawn on a longer screen keeps its footer at the bottom.
+        scrolls: 'Column',
+        slots: ['Brand'],
+        starter: { device: 'laptop' },
+        parts: {
+            'root': 'Layout',
+            '.kit-brand': 'Brand',
+            'nb-layout-header': 'Header',
+            'nb-layout-column': 'Column',
+            'nb-layout-footer': 'Footer',
+            'nav': '{parent} Bar',
+            'nb-route-tabset': 'Sections',
+            '.kit-actions': 'Actions',
+            '.kit-footer': 'Columns',
+            '.kit-about': 'About',
+            '.kit-links': 'Links',
+            '.kit-copyright': 'Copyright',
+            'a': 'Link',
+            'p': 'Tagline'
         }
     },
     'toc': {
@@ -1040,7 +1094,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             inputs: {
                 place: 'An item of an `<nb-list>` placed directly in an `<nb-card>` (`In Card`), whose items line up with the card\'s header by `list-card-edge-padding` and whose dividers reach the card\'s edges; or in an `<nb-card-body>` (`In Card Body`), drawn in a frame padded as a `Card Body`, whose items and dividers line up with the body\'s text.',
                 start: 'What comes before the title (`Start`): an `<nb-user onlyPicture>` as drawn, or what the design swaps it for, e.g. an `<nb-icon>` or an element of its own, first in the `<nb-list-item>`.',
-                end: 'An `<nb-list-item-actions>` after the title (`Actions`), with what\'s at the item\'s end, e.g. a tag, a badge or a button.'
+                end: 'An `<nb-list-item-actions>` after the title (`Actions`), with what\'s at the item\'s end, e.g. a tag, a badge or a button; the tag it draws is `size="small"`.'
             },
             notes: ['An item\'s description is inside its title: `<nb-list-item-title>Jane Doe <nb-list-item-description>Designer</nb-list-item-description></nb-list-item-title>`.']
         },

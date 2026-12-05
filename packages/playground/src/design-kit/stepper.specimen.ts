@@ -5,8 +5,8 @@ import { NbStepComponent, NbStepperComponent } from '@liquid-js/lyr-core'
 import { combinations, kit } from './specimen'
 
 /**
- * Four steps, the first completed and the second current, across and down; with `device=phone`, across in a phone's
- * window, where a horizontal stepper shows the current step's label alone.
+ * Four steps, each in turn the current one with those before it completed, across and down; with `device=phone`, across
+ * in a phone's window, where a horizontal stepper shows the current step's label alone.
  */
 @Component({
     template: `
@@ -14,13 +14,15 @@ import { combinations, kit } from './specimen'
             @for (stepper of steppers; track $index) {
             <nb-stepper [attr.data-kit]="kit('stepper', stepper)"
                 [orientation]="stepper.orientation"
-                [selectedIndex]="1"
+                [selectedIndex]="stepper.current - 1"
                 [linear]="false"
                 [style.width]="device === 'phone' ? '21.375rem' : '36rem'">
                 <nb-step label="Account"
-                    [completed]="true">Account details</nb-step>
-                <nb-step label="Profile">Profile details</nb-step>
-                <nb-step label="Payment">Payment details</nb-step>
+                    [completed]="stepper.current > 1">Account details</nb-step>
+                <nb-step label="Profile"
+                    [completed]="stepper.current > 2">Profile details</nb-step>
+                <nb-step label="Payment"
+                    [completed]="stepper.current > 3">Payment details</nb-step>
                 <nb-step label="Confirm">Confirm details</nb-step>
             </nb-stepper>
             }
@@ -33,6 +35,6 @@ export class StepperSpecimenComponent {
     readonly device = inject(ActivatedRoute).snapshot.queryParamMap.get('device') ?? 'laptop'
     readonly steppers =
         this.device === 'phone'
-            ? [{ orientation: 'horizontal' as const, device: 'phone' }]
-            : combinations({ orientation: ['horizontal', 'vertical'] as const, device: ['laptop'] })
+            ? combinations({ orientation: ['horizontal'] as const, device: ['phone'], current: [1, 2, 3, 4] })
+            : combinations({ orientation: ['horizontal', 'vertical'] as const, device: ['laptop'], current: [1, 2, 3, 4] })
 }

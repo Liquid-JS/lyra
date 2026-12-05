@@ -14,6 +14,7 @@ export const DESIGN_KIT_ROUTES: Routes = [
     { path: 'sidebar', loadComponent: () => import('./layout.specimen').then((m) => m.LayoutSpecimenComponent) },
     { path: 'layout-footer', loadComponent: () => import('./layout.specimen').then((m) => m.LayoutSpecimenComponent) },
     { path: 'adaptive-layout', loadComponent: () => import('./adaptive-layout.specimen').then((m) => m.AdaptiveLayoutSpecimenComponent) },
+    { path: 'site-layout', loadComponent: () => import('./site-layout.specimen').then((m) => m.SiteLayoutSpecimenComponent) },
     {
         path: '',
         component: DesignKitShellComponent,
