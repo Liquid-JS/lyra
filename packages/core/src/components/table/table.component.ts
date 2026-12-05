@@ -100,7 +100,9 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  *
  * @stacked-example(Showcase, table/table-showcase.component)
  *
- * `of: source` gives the row its type in the cell and row templates, so `user.name` is checked. The data source sorts
+ * `of: source` gives the row its type in the cell and row templates, so `user.name` is checked; without it, a row is
+ * `unknown` in a strict template. A few rows that don't change can be an array, as `dataSource` and `of:` alike,
+ * e.g. `[dataSource]="steps"` and `*nbCellDef="let step; of: steps"`. The data source sorts
  * (`nbSort` with `nbSortHeader`), filters (`source.filters`) and pages (`nb-pagination [for]`) rows in the browser,
  * from `data`, or asks a server for a page with `load`, given its `params`, e.g. a customer's id. New filters, a new
  * order or new params go back to the first page. Rows in the browser are all shown until a pagination pages them, by
@@ -125,6 +127,9 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  * `compact` takes less padding in the cells, `striped` gives every other row a background, and `rules="rows"` draws
  * lines only between the rows, not between the columns. Like the tree grid, a table placed directly in `nb-card`
  * lines up with the card, with lines between its rows. A `*nbNoDataRow` shows while there are no rows.
+ *
+ * Each cell has its column's class, `nb-column-<name>` from its `nbColumnDef`, e.g. `nb-column-name`, for a column's
+ * own CSS, e.g. its width or alignment: `.nb-column-price { width: 8rem; text-align: end }`.
  * @styles
  *
  * table-cell-border-width:
