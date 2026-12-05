@@ -205,13 +205,15 @@ function valueIn(draft: NgdThemeDraft, theme: NgdThemeValues, key: string): stri
     return themeValue(draft.variables ?? {}, theme, key)
 }
 
+/** A theme's name as an ID, e.g. `Blåne` → `blane`, as the design kit's theme script gives it. */
 const slug = (name: string) =>
     name
+        .normalize('NFKD')
+        .replace(/\p{M}/gu, '')
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '') || 'custom'
 
-/** The draft as a theme to register in an app's `themes.scss`. */
 /** The Google Fonts stylesheet that serves the given families, as the API's family specs. */
 export function googleFontsUrl(fonts: string[]): string {
     return `https://fonts.googleapis.com/css2?${fonts.map((font) => `family=${font.replace(/ /g, '+')}`).join('&')}&display=swap`
@@ -237,6 +239,7 @@ function hasTopLevelComma(text: string): boolean {
     return false
 }
 
+/** The draft as a theme to register in an app's `themes.scss`. */
 export function themeScss(draft: NgdThemeDraft, variables: Record<string, string>): string {
     const entries = Object.entries(variables).map(([key, entry]) =>
         // A font's name, or a list, e.g. a font stack or several shadows, which a Sass map would read as its own
