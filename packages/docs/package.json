@@ -6,7 +6,7 @@
     "type": "module",
     "scripts": {
         "serve": "run -T ng serve docs",
-        "build": "run -T ng build docs --configuration production",
+        "build": "run -T ng build docs",
         "lint": "run -T ng lint docs",
         "lint:fix": "yarn lint --fix",
         "lint:html": "run -T js-beautify --type html -r -f ./src/**/*.html --config ./js-beautify.json",

@@ -6,7 +6,7 @@
     "type": "module",
     "scripts": {
         "serve": "run -T ng serve playground",
-        "build": "run -T ng build playground --configuration production",
+        "build": "run -T ng build playground",
         "lint": "run -T ng lint playground",
         "lint:fix": "yarn lint --fix",
         "lint:html": "run -T js-beautify --type html -r -f ./src/**/*.html --config ./js-beautify.json",
