@@ -24,9 +24,21 @@ ${paddNotEmpty(layoutEnd, 4)}
 
 export function wrapHtmlFileTemplateInLayout(template: string): string {
     return `${layoutStart}
-${padd(template, 4)}
+${paddNotEmpty(withoutPlaceholder(template), 4)}
 ${layoutEnd}
 `
+}
+
+/**
+ * A new app's template without the page Angular puts in it as a placeholder, which it says can be replaced: what
+ * follows it, e.g. the `router-outlet`, stays.
+ */
+export function withoutPlaceholder(template: string): string {
+    const end = /<!--[ *]*End of Placeholder[ *]*-->\s*(<!--[ *]*-->\s*)?/.exec(template)
+    if (!end || !template.includes('is only a placeholder')) {
+        return template
+    }
+    return template.slice(end.index + end[0].length).trimEnd()
 }
 
 /** Indents each line of the text. */

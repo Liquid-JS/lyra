@@ -326,6 +326,15 @@ bootstrapApplication(App)
             expect(template).toContain('<nb-layout-footer fixed>')
         })
 
+        it('should drop the placeholder page Angular puts in a new app, keeping what follows it', async () => {
+            appTree = await createTestWorkspace(runner, { standalone: true, routing: true })
+            const tree = await runSetupSchematic()
+            const template = tree.readContent('/projects/app/src/app/app.html')
+
+            expect(template).not.toContain('placeholder')
+            expect(template).toMatch(/<nb-layout-column>\n {4}<router-outlet \/>\n {2}<\/nb-layout-column>/)
+        })
+
         it('should wrap an inline template in nb-layout', async () => {
             appTree = await createTestWorkspace(runner, { standalone: true, inlineTemplate: true })
             const tree = await runSetupSchematic()
