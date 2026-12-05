@@ -3,6 +3,7 @@
 @use "calendar.component.theme" as calendar;
 @use "../calendar-kit/components/calendar-cell.theme" as cell;
 @use "../calendar-kit/components/calendar-day-picker/calendar-day-picker.component.theme" as day-picker;
+@use "../calendar-kit/components/calendar-days-names/calendar-days-names.component.theme" as days-names;
 @use "../card/card.component.theme" as card;
 
 $nb-enabled-themes: (default);
@@ -12,4 +13,5 @@ $nb-enabled-themes: (default);
     @include calendar.nb-calendar-theme;
     @include cell.nb-calendar-cell-theme;
     @include day-picker.nb-calendar-day-picker-theme;
+    @include days-names.nb-calendar-days-names-theme;
 }

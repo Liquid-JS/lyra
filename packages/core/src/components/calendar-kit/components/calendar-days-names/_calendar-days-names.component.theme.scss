@@ -24,6 +24,9 @@
             font-size: nb-theme(calendar-weekday-text-font-size);
             font-weight: nb-theme(calendar-weekday-text-font-weight);
             line-height: nb-theme(calendar-weekday-text-line-height);
+            font-family: nb-theme(calendar-weekday-text-font-family);
+            text-transform: nb-theme(calendar-weekday-text-transform);
+            letter-spacing: nb-theme(calendar-weekday-text-letter-spacing);
 
             &.holiday {
                 color: nb-theme(calendar-weekday-holiday-text-color);
