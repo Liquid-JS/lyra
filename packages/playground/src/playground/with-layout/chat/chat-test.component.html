@@ -1,6 +1,8 @@
 @for (chat of chats; track chat) {
+<!-- A title, as a chat draws its header, in the status's colour, only with one. -->
 <nb-chat [size]="chat.size"
-    [status]="chat.status">
+    [status]="chat.status"
+    [title]="chat.status + ' ' + chat.size">
     @for (msg of messages; track msg) {
     <nb-chat-message [type]="msg.type"
         [message]="msg.text"
