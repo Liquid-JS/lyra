@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
+
+### Bug Fixes
+
+* **design-kit:** draw flags as symbols and follow a text's inherited case and spacing ([054d08e](https://github.com/Liquid-JS/lyra/commit/054d08e98d41b85b3f8e42c807de9d46f55a4c90))
+
+### Features
+
+* **design-kit:** add flags.js and logo heights, and check sizes, padding and own typography ([819586c](https://github.com/Liquid-JS/lyra/commit/819586cfd5834cdf12da55211a31ff69ab01fdbd))
+* **design-kit:** add Site Layout and steppers at each step, with notes on flags and the gutter ([eeb1eec](https://github.com/Liquid-JS/lyra/commit/eeb1eec084edbd0d55196ee8592ec1a84964090a))
+
 # [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
 
 ### Bug Fixes

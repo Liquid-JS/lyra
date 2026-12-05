@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
+
+### Bug Fixes
+
+* **playground:** import svgcanvas's ES module build ([7c32f7a](https://github.com/Liquid-JS/lyra/commit/7c32f7a4eb3e827df850aeac69844844dfcf5f01))
+* **playground:** open sections, line up choices and give tables their cards' edges in the examples ([c4dfe61](https://github.com/Liquid-JS/lyra/commit/c4dfe6133dd2b409abee26252ff34f281523fc49))
+
+### Features
+
+* **design-kit:** add Site Layout and steppers at each step, with notes on flags and the gutter ([eeb1eec](https://github.com/Liquid-JS/lyra/commit/eeb1eec084edbd0d55196ee8592ec1a84964090a))
+
 # [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
 
 ### Bug Fixes

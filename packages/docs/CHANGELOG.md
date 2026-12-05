@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
+
+### Bug Fixes
+
+* **docs:** show Slate's focused sidebar items and Relay's surfaces in their own colours ([1de4ee6](https://github.com/Liquid-JS/lyra/commit/1de4ee6dbbd632ed8a5210cc806b1fa52f9dd7f5))
+
 # [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
 
 ### Bug Fixes

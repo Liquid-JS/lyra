@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
+
+### Bug Fixes
+
+* **core:** give a table or a tree grid alone in a card's frame the card's edges ([cd75b50](https://github.com/Liquid-JS/lyra/commit/cd75b50b3f38b25400d78b44ebdb3657d31af1cf))
+* **core:** keep a layout made after the first navigation from scrolling up on a fragment ([5e3686a](https://github.com/Liquid-JS/lyra/commit/5e3686af6a60bca0fb04fbbfcf7f6b79dba63c6e))
+* **core:** keep a phone stepper's connectors, and end a horizontal stepper's content at its edge ([384e135](https://github.com/Liquid-JS/lyra/commit/384e13594641601756b2e2301f4e574a9b052c07))
+* **core:** keep a reply's bubble a share of the chat's room, not of its own text ([2919916](https://github.com/Liquid-JS/lyra/commit/29199169601fced06f89a5a3685c5801a03d01b4))
+* **core:** set breadcrumbs and a table of contents in their own font again ([5271629](https://github.com/Liquid-JS/lyra/commit/5271629fb4f086a4112a59dd6c6ce2c9a6651458))
+* **core:** slide a tree grid's rows to their places as a toggle shows or hides rows ([e2e422f](https://github.com/Liquid-JS/lyra/commit/e2e422fbd36f96676b107eaf0bf56f985d7d3297))
+
+### Features
+
+* **core:** give a selected filled tag a text colour of its own ([4bb9ac7](https://github.com/Liquid-JS/lyra/commit/4bb9ac70fa25c0d51d3801e0f048fbec6abf65e5))
+* **core:** lay a tag list's tags out in columns with columns ([d8acef6](https://github.com/Liquid-JS/lyra/commit/d8acef69a7e7bc0add2cd0618928079ec95ca401))
+* **core:** let a theme set a calendar's weekday names' font, case and letter spacing ([10ad459](https://github.com/Liquid-JS/lyra/commit/10ad4592372931820138679923517bf0af1e00d1))
+* **core:** pad a page evenly, and give its sections, header and footer its side padding ([14c00cd](https://github.com/Liquid-JS/lyra/commit/14c00cd86332f63b82702a730af7079ed0fb34e8))
+
 # [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
 
 ### Bug Fixes
