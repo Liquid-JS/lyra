@@ -2,7 +2,7 @@ import { Component, DestroyRef, inject } from '@angular/core'
 import { NbAudioComponent } from '@liquid-js/lyr-extras/media'
 import { NbQrCodeComponent } from '@liquid-js/lyr-extras/qr-code'
 import { Chart } from 'chart.js'
-import { Context } from 'svgcanvas'
+import { Context } from 'svgcanvas/dist/svgcanvas.esm.js'
 
 import { ChartShowcaseComponent } from '../playground/with-layout/chart/chart-showcase.component'
 import { MarkdownEditorShowcaseComponent } from '../playground/with-layout/markdown/markdown-editor-showcase.component'
