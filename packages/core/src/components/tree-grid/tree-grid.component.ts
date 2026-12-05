@@ -5,6 +5,7 @@ import {
     ChangeDetectionStrategy,
     Component,
     DestroyRef,
+    ElementRef,
     EmbeddedViewRef,
     inject,
     Injector,
@@ -191,6 +192,7 @@ export class NbTreeGridComponent<T>
     protected readonly destroyRef = inject(DestroyRef)
     private readonly dataSourceBuilder = inject<NbTreeGridDataSourceBuilder<T>>(NbTreeGridDataSourceBuilder)
     private readonly window = inject(NB_WINDOW)
+    private readonly host = inject<ElementRef<HTMLElement>>(ElementRef)
     private readonly platform = inject(NbPlatform)
     private readonly injector = inject(Injector)
 
@@ -300,10 +302,52 @@ export class NbTreeGridComponent<T>
         this._source?.toggle(this.getCellNode(cell).data)
     }
 
-    /** Until the rows the toggle shows or hides are rendered. */
+    /**
+     * Until the rows the toggle shows or hides are rendered. The rows under them slide to their new places, as a menu's
+     * items do when a submenu opens: down as the shown rows come in, and up once the hidden ones have faded out.
+     */
     private markToggling() {
+        const before = this.rowTops()
         this.toggling = true
-        afterNextRender(() => (this.toggling = false), { injector: this.injector })
+        afterNextRender(
+            () => {
+                this.toggling = false
+                const leaving = this.rows().filter((row) => row.classList.contains('nb-tree-grid-row-leave'))
+                if (!leaving.length) {
+                    this.slideRows(before)
+                    return
+                }
+                const atLeave = this.rowTops()
+                void Promise.all(leaving.flatMap((row) => row.getAnimations().map((animation) => animation.finished)))
+                    .catch(() => undefined)
+                    .then(() => this.window?.requestAnimationFrame(() => this.slideRows(atLeave)))
+            },
+            { injector: this.injector }
+        )
+    }
+
+    /** The grid's rows, as rendered. */
+    private rows(): HTMLElement[] {
+        return Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('tr.nb-tree-grid-row'))
+    }
+
+    /** Where each row is, from the top of the window. */
+    private rowTops(): Map<HTMLElement, number> {
+        return new Map(this.platform.isBrowser ? this.rows().map((row) => [row, row.getBoundingClientRect().top]) : [])
+    }
+
+    /** Moves the rows that moved from where they were to where they are; not with reduced motion. */
+    private slideRows(before: Map<HTMLElement, number>) {
+        if (!this.window || this.window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            return
+        }
+        for (const row of this.rows()) {
+            const top = before.get(row)
+            const moved = top === undefined ? 0 : top - row.getBoundingClientRect().top
+            if (Math.abs(moved) > 0.5 && typeof row.animate === 'function') {
+                row.animate([{ transform: `translateY(${moved}px)` }, { transform: 'none' }], { duration: 150, easing: 'ease-out' })
+            }
+        }
     }
 
     getColumnWidth(): string {

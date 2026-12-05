@@ -68,4 +68,22 @@ describe('NbTreeGridRowToggleDirective', () => {
         expect(shown.classList.contains('nb-tree-grid-row-leave')).toBe(true)
         await expect.poll(() => shown.isConnected).toBe(false)
     })
+
+    it('should slide the rows under the ones it shows to their new places', async () => {
+        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], animationsEnabled: true })
+        const fixture = TestBed.createComponent(RowToggleHostComponent)
+        fixture.componentInstance.rows.push({ data: { name: 'Archive' }, children: [] })
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        document.body.appendChild(element)
+        const archive = () => Array.from(element.querySelectorAll<HTMLElement>('tr[nbTreeGridRow]')).find((row) => row.textContent?.includes('Archive')) as HTMLElement
+
+        ;(element.querySelector('button') as HTMLButtonElement).click()
+        fixture.detectChanges()
+        await fixture.whenStable()
+        await new Promise((resolve) => requestAnimationFrame(resolve))
+        expect(archive().getAnimations().length).toBeGreaterThan(0)
+        fixture.destroy()
+    })
 })
