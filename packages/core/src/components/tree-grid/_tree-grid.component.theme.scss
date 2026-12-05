@@ -1,6 +1,10 @@
 @use "tree-grid-sort.component.theme" as tree-grid-sort-theme;
 @use "../../styles/theming" as *;
 
+// A grid in a card, which takes the card's edges: placed directly in it, or alone in a frame that is, e.g. one that
+// scrolls it sideways on a narrow screen; not in its body, which pads it.
+$-in-card: "nb-card > .nb-tree-grid, nb-card > :not(nb-card-header, nb-card-body, nb-card-footer) > .nb-tree-grid:only-child";
+
 @mixin nb-tree-grid-theme() {
     $border-width: nb-theme(tree-grid-cell-border-width);
     $border-style: nb-theme(tree-grid-cell-border-style);
@@ -90,19 +94,22 @@
         }
     }
 
-    nb-card > .nb-tree-grid > tr > :is(.nb-tree-grid-header-cell, .nb-tree-grid-cell, .nb-tree-grid-footer-cell) {
-        &:first-child {
-            padding-inline-start: nb-theme(tree-grid-card-edge-padding);
-        }
+    // Each its own selector, not in :is(), which would give the simpler one the other's specificity.
+    #{$-in-card} {
+        > tr > :is(.nb-tree-grid-header-cell, .nb-tree-grid-cell, .nb-tree-grid-footer-cell) {
+            &:first-child {
+                padding-inline-start: nb-theme(tree-grid-card-edge-padding);
+            }
 
-        &:last-child {
-            padding-inline-end: nb-theme(tree-grid-card-edge-padding);
+            &:last-child {
+                padding-inline-end: nb-theme(tree-grid-card-edge-padding);
+            }
         }
     }
 
     // On its own, a floating grid has a shadow in place of its outer borders, over the page; in a card, it has
     // the card's appearance.
-    .nb-tree-grid.appearance-floating:not(nb-card > .nb-tree-grid) {
+    .nb-tree-grid.appearance-floating:not(#{$-in-card}) {
         box-shadow: nb-theme(tree-grid-floating-shadow);
 
         > tr:first-child > * {
@@ -126,9 +133,8 @@
 
     // A grid placed directly in a card lines up with the card's header and footer, inside its border. Its borders
     // are kept apart, so the cells at the card's corners can be rounded with it.
-    nb-card > .nb-tree-grid {
+    #{$-in-card} {
         $divider: nb-theme(card-divider-width) nb-theme(card-divider-style) nb-theme(card-divider-color);
-        $inner-radius: max(0px, calc(#{nb-theme(card-border-radius)} - #{nb-theme(card-border-width)}));
 
         border-collapse: separate;
         border-spacing: 0;
@@ -138,6 +144,11 @@
             border: none;
             border-top: $divider;
         }
+    }
+
+    // Placed directly in the card, the cells at its corners are rounded with it.
+    nb-card > .nb-tree-grid {
+        $inner-radius: max(0px, calc(#{nb-theme(card-border-radius)} - #{nb-theme(card-border-width)}));
 
         &:first-child > tr:first-child > {
             :first-child {
@@ -162,7 +173,9 @@
 
     // The first row has the card's edge or its header's divider above it.
     nb-card > .nb-tree-grid:first-child,
-    nb-card > nb-card-header + .nb-tree-grid {
+    nb-card > nb-card-header + .nb-tree-grid,
+    nb-card > :first-child:not(nb-card-header, nb-card-body, nb-card-footer) > .nb-tree-grid:only-child,
+    nb-card > nb-card-header + :not(nb-card-body, nb-card-footer) > .nb-tree-grid:only-child {
         > tr:first-of-type > * {
             border-top: none;
         }

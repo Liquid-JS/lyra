@@ -47,6 +47,11 @@ const template = `
       <nb-card-header>Card</nb-card-header>
       <table class="in-card" [nbTreeGrid]="data()">${columns}</table>
     </nb-card>
+    <!-- In a frame that scrolls it sideways on a narrow screen. -->
+    <nb-card>
+      <nb-card-header>Card</nb-card-header>
+      <div style="overflow-x: auto"><table class="wrapped" [nbTreeGrid]="data()">${columns}</table></div>
+    </nb-card>
   </div>
 `
 
@@ -169,17 +174,19 @@ describe('NbTreeGridComponent no-data row and variants', () => {
             expect(rows()[1]).not.toBe(rows()[0])
         })
 
-        it('should leave its border to the card, and line up with the card header', () => {
+        it('should leave its border to the card, and line up with the card header, also in a frame that scrolls it', () => {
             const card = fixture.nativeElement.querySelector('nb-card-header') as HTMLElement
-            const first = cell('in-card', 'th')
-            const last = grid('in-card').querySelector('tr[nbTreeGridRow] td:last-child') as HTMLElement
+            for (const name of ['in-card', 'wrapped']) {
+                const first = cell(name, 'th')
+                const last = grid(name).querySelector('tr[nbTreeGridRow] td:last-child') as HTMLElement
 
-            expect(style(first).borderTopStyle).toBe('none')
-            expect(style(first).borderLeftStyle).toBe('none')
-            expect(style(last).borderRightStyle).toBe('none')
-            expect(style(last).borderTopStyle).toBe('solid')
-            expect(style(first).paddingLeft).toBe(style(card).paddingLeft)
-            expect(style(last).paddingRight).toBe(style(card).paddingRight)
+                expect(style(first).borderTopStyle).toBe('none')
+                expect(style(first).borderLeftStyle).toBe('none')
+                expect(style(last).borderRightStyle).toBe('none')
+                expect(style(last).borderTopStyle).toBe('solid')
+                expect(style(first).paddingLeft).toBe(style(card).paddingLeft)
+                expect(style(last).paddingRight).toBe(style(card).paddingRight)
+            }
             // On its own, a grid keeps its lines, and its text starts as a list's items do.
             const plain = cell('plain')
             expect(style(plain).borderLeftStyle).toBe('solid')
