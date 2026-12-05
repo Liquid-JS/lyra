@@ -78,8 +78,8 @@ function lengthOr(length: string, fallback: number, rootFontSize: number) {
 /**
  * Reads the theme where an element is, as a chart draws with it: its CSS custom properties, or with a theme built
  * without them, the theme's JS variables. A plugin of the app's own draws in the theme with it, as a canvas can't read
- * CSS variables itself, e.g. `nbReadChartTheme(chart.canvas).colorOf('success').tint` for a band, or `.hint` and
- * `.fontFamily` for a label.
+ * CSS variables itself, e.g. `nbReadChartTheme(chart.canvas).colorOf('success').tint` for a band, `colorOf` also
+ * taking a CSS colour or a theme variable, e.g. `var(--color-info-300)`, or `.hint` and `.fontFamily` for a label.
  */
 export function nbReadChartTheme(element: HTMLElement, jsTheme?: NbJSThemeOptions): NbChartTheme {
     const style = getComputedStyle(element)

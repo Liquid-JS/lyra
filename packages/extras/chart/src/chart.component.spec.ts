@@ -25,6 +25,7 @@ import {
       <nb-bar-chart class="bar" horizontal stacked [labels]="['Jan', 'Feb']" [series]="series()" />
       <nb-pie-chart class="pie" doughnut [slices]="[{ label: 'Paid', value: 3, status: 'success' }, { label: 'Due', value: 1 }]" />
       <nb-pie-chart class="colours" style="--test-teal: #0e7490" [slices]="colourSlices" />
+      <nb-bar-chart class="spot" style="--test-spot: #e4572e" [labels]="['Oct', 'Nov', 'Dec']" [series]="spotSeries" />
       <nb-pie-chart class="custom" style="--color-tertiary-default: rgb(10, 20, 30)" [slices]="customSlices" />
       <nb-line-chart class="spark" legend="bottom" [points]="false" [grid]="false" [axes]="false"
         [options]="{ plugins: { tooltip: { enabled: false } } }" [plugins]="[marker]" [labels]="['Jan', 'Feb']" [series]="series()" />
@@ -48,6 +49,8 @@ class ChartHostComponent {
         { label: 'Transport', value: 3, color: 'var(--test-teal)' },
         { label: 'Utilities', value: 2 }
     ]
+    // One bar in a colour of its own, e.g. the current month's.
+    readonly spotSeries: NbChartSeries[] = [{ name: 'Sales', data: [3, 4, 2], colors: [undefined, undefined, 'var(--test-spot)'] }]
     // A custom status, whose colour the app's theme has.
     readonly customSlices: NbChartSlice[] = [{ label: 'Other', value: 1, status: 'tertiary' }]
     // A target to reach, as a dashed line without an area in a chart that has areas.
@@ -200,6 +203,8 @@ describe('nb-chart', () => {
         const pie = chartOf('.colours')
         // The first free status after the ones taken, primary here, is success.
         expect(pie?.data.datasets[0].backgroundColor).toEqual(['#3469d1', '#7c3aed', '#0e7490', '#03ce86'])
+        // A bar of its own colour, the others the series'.
+        expect(chartOf('.spot')?.data.datasets[0].backgroundColor).toEqual(['#3469d1', '#3469d1', '#e4572e'])
     })
 
     it('should follow the theme as it changes', async () => {

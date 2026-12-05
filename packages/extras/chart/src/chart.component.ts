@@ -103,8 +103,13 @@ type Writable = Record<string, unknown>
  * and its points' fill. One it gives, e.g. a gradient area, stays, and the others follow its own where they'd match it,
  * e.g. a line's points its line.
  */
-function themedData(type: string, data: ChartData, theme: NbChartTheme, palette: ReadonlyArray<NbChartColor>): ChartData {
-    const color = (index: number) => theme.colorOf(palette[index % palette.length] ?? 'primary')
+function themedData(type: string, data: ChartData, theme: NbChartTheme, palette: ReadonlyArray<NbChartColor | ReadonlyArray<NbChartColor>>): ChartData {
+    // A dataset's colour; one given a colour per value, e.g. a bar's, has its first as its own, e.g. for a line.
+    const entry = (index: number) => palette[index % palette.length] ?? 'primary'
+    const color = (index: number) => {
+        const own = entry(index)
+        return theme.colorOf(typeof own === 'string' ? own : (own[0] ?? 'primary'))
+    }
     const datasets = data.datasets.map((dataset, index) => {
         const own = dataset as unknown as Writable
         const themed: Writable = {}
@@ -120,7 +125,9 @@ function themedData(type: string, data: ChartData, theme: NbChartTheme, palette:
             }
             themed['pointBackgroundColor'] = own['borderColor'] ?? main
         } else {
-            const main = color(index).color
+            const given = entry(index)
+            // A colour per value, e.g. a month that stands out among the bars.
+            const main = typeof given === 'string' ? color(index).color : given.map((value) => theme.colorOf(value).color)
             themed['borderColor'] = own['backgroundColor'] ?? main
             themed['backgroundColor'] = own['borderColor'] ?? main
         }
@@ -301,8 +308,11 @@ export class NbChartComponent<TType extends ChartType = ChartType> {
     /** chart.js plugins of this chart only. */
     readonly plugins: InputSignal<Array<Plugin<TType>>> = input(new Array<Plugin<TType>>())
 
-    /** The colours datasets without their own take, in order: statuses, or CSS colours (`NbChartColor`). */
-    readonly palette = input<ReadonlyArray<NbChartColor>>(NB_CHART_PALETTE)
+    /**
+     * The colours datasets without their own take, in order: statuses, or CSS colours (`NbChartColor`); for a dataset
+     * of bars, a colour per value too, e.g. one bar that stands out.
+     */
+    readonly palette = input<ReadonlyArray<NbChartColor | ReadonlyArray<NbChartColor>>>(NB_CHART_PALETTE)
 
     /** Names the chart, or tells what it shows, for assistive technologies. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })

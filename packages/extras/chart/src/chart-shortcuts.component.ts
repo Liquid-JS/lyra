@@ -17,6 +17,11 @@ export interface NbChartSeries {
     status?: NbComponentOrCustomStatus
     /** A colour of its own, over its status's, e.g. for more series than there are statuses. */
     color?: NbChartColor
+    /**
+     * In a bar chart, a colour per value, over the series' own, e.g. the current month's bar in another; a value
+     * without one, `undefined`, takes the series'.
+     */
+    colors?: ReadonlyArray<NbChartColor | undefined>
     /** In a line chart, whether the area under this line is filled, over the chart's `area`, e.g. not for a target. */
     area?: boolean
     /** In a line chart, draws this line dashed and without points, e.g. for a target or a budget. */
@@ -24,7 +29,8 @@ export interface NbChartSeries {
 }
 
 /**
- * A slice of a pie chart: its label, value, and optionally the status whose colour it takes, or a colour of its own.
+ * A slice of a pie chart: its label, value, and optionally the status whose colour it takes, or a colour of its own,
+ * e.g. a theme variable, `var(--color-info-300)`.
  */
 export interface NbChartSlice {
     label: string
@@ -85,11 +91,12 @@ function colorsOf(items: ReadonlyArray<{ status?: NbComponentOrCustomStatus, col
  * <nb-line-chart [labels]="months" [series]="[{ name: 'Visits', data: visits() }]" aria-label="Visits per month" />
  * ```
  *
- * A series is `{ name, data }`, a value per label, with a `status` whose colour it takes or a `color` of its own; in a
- * line chart, `area: false` leaves the area under it empty, e.g. a target's, and `dashed: true` draws it dashed without
- * points. Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title,
- * and its `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's
- * data too.
+ * A series is `{ name, data }`, a value per label, with a `status` whose colour it takes or a `color` of its own, a
+ * CSS colour or a theme variable, e.g. `var(--color-info-300)`, which the chart reads where it is; in a line chart,
+ * `area: false` leaves the area under it empty, e.g. a target's, and `dashed: true` draws it dashed without points.
+ * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
+ * `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
+ * too.
  */
 @Component({
     selector: 'nb-line-chart',
@@ -160,9 +167,10 @@ export class NbLineChartComponent {
  * <nb-bar-chart [labels]="months" [series]="[{ name: 'Orders', data: orders() }]" aria-label="Orders per month" />
  * ```
  *
- * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
- * `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
- * too.
+ * A series' `colors` give bars colours of their own, over its own, e.g. the current month's: `colors: [undefined,
+ * undefined, 'var(--color-warning-500)']`. Its `options` are Chart.js's, over the ones its inputs give, for anything
+ * else Chart.js draws, e.g. a title, and its `plugins` Chart.js's for this chart, e.g. one that draws a marker line or
+ * a label on a bar; for more, `nb-chart` takes Chart.js's data too.
  */
 @Component({
     selector: 'nb-bar-chart',
@@ -198,7 +206,14 @@ export class NbBarChartComponent {
     /** Names the chart, or tells what it shows, for assistive technologies. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
 
-    protected readonly palette = computed(() => colorsOf(this.series()))
+    // A series with a colour per bar has its own where it gives none.
+    protected readonly palette = computed(() => {
+        const series = this.series()
+        return colorsOf(series).map((color, index) => {
+            const colors = series[index]?.colors
+            return colors ? series[index].data.map((_, value) => colors[value] ?? color) : color
+        })
+    })
 
     protected readonly data: Signal<ChartData<'bar'>> = computed(() => ({
         labels: [...this.labels()],
