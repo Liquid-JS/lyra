@@ -4,8 +4,8 @@ import { NbProgressBarComponent } from '@liquid-js/lyr-core'
 import { combinations, kit, SIZES, STATUSES } from './specimen'
 
 /**
- * Progress with its value shown, as a bar and a ring, in each size: at 60% in each status, and bars from 0 to 100% in
- * steps of 10 in the primary one.
+ * Progress as a bar and a ring, in each size, without its value, as code draws it, and with it: at 60% in each status,
+ * and from 0 to 100% in steps of 10 in the primary one.
  */
 @Component({
     template: `
@@ -16,7 +16,7 @@ import { combinations, kit, SIZES, STATUSES } from './specimen'
                 [size]="bar.size"
                 [status]="bar.status"
                 [value]="bar.value"
-                displayValue
+                [displayValue]="bar.displayValue"
                 aria-label="Progress"
                 [style.width]="bar.shape === 'bar' ? '16rem' : null" />
             }
@@ -27,8 +27,8 @@ import { combinations, kit, SIZES, STATUSES } from './specimen'
 export class ProgressBarSpecimenComponent {
     readonly kit = kit
     readonly bars = [
-        ...combinations({ shape: ['bar', 'ring'] as const, size: SIZES, value: [60], status: STATUSES }),
-        // A ring's arc is a gradient its status's style holds, which a swap would keep: rings show 60% alone.
-        ...combinations({ shape: ['bar'] as const, size: SIZES, value: [0, 10, 20, 30, 40, 50, 70, 80, 90, 100], status: ['primary'] as const })
+        ...combinations({ shape: ['bar', 'ring'] as const, size: SIZES, value: [60], displayValue: [false, true], status: STATUSES }),
+        // A ring's arc is a shape of its value, which its status's style colours.
+        ...combinations({ shape: ['bar', 'ring'] as const, size: SIZES, value: [0, 10, 20, 30, 40, 50, 70, 80, 90, 100], displayValue: [false, true], status: ['primary'] as const })
     ]
 }

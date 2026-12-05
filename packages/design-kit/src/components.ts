@@ -128,10 +128,13 @@ export interface ComponentSpec {
 const size = (value: unknown) => title(String(value))
 const title = (word: string) => word.charAt(0).toUpperCase() + word.slice(1)
 
+/** What a table's cells drawn on the page, not on a card as the kit draws them, take in code. */
+const PAGE_TABLE_NOTE = 'Cells drawn straight on the page, not on a card, are a table outside an `<nb-card>`, which code draws on its own: the kit\'s cells are a table placed directly in a card, which has the card\'s fill under them and its dividers between the rows. For cells over the page, set the table\'s `--table-header-background-color`, `--table-row-background-color`, `--table-row-even-background-color` and `--table-row-hover-background-color`, e.g. to `transparent`, and give it `rules="rows"`; its outer cells then start their text at `table-edge-padding`, not `table-card-edge-padding`.'
+
 export const COMPONENTS: Record<string, ComponentSpec> = {
     'button': {
         name: 'Button',
-        code: { inputs: { icon: 'An `<nb-icon>` before the text (`start`) or after it (`end`).' }, notes: ['A ghost button whose label lines up with the content beside it, e.g. at a card\'s edge, is `edge="start"` or `edge="end"`: its box reaches past by its inset. At a phone page\'s own edge, 1rem from the window, a medium or larger one would reach past the window: make it small there, or leave `edge` off.'] },
+        code: { inputs: { icon: 'An `<nb-icon>` before the text (`start`) or after it (`end`).' }, notes: ['A ghost button whose label lines up with the content beside it, e.g. at a card\'s edge, is `edge="start"` or `edge="end"`: its box reaches past by its inset. At a phone page\'s own edge, 1rem from the window, a medium or larger one would reach past the window: make it small there, or leave `edge` off.', 'An outline or ghost button is see-through, e.g. `button-outline-basic-background-color` a transparent basic: over a picture or a map it shows what\'s under it, where a `filled` one, or a `control` one on a dark picture, doesn\'t. The theme\'s outline background sets every outline button\'s, e.g. `var(--background-basic-color-1)`; a backing drawn under one is the app\'s own CSS.'] },
         selector: '[nbButton]',
         refInputs: { fullWidth: { classes: { 'full-width': 'true' }, otherwise: 'false' } },
         page: 'Buttons',
@@ -166,7 +169,10 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'checkbox': {
         name: 'Checkbox',
-        code: { inputs: { value: '`checked`, or `indeterminate`.' } },
+        code: {
+            inputs: { value: '`checked`, or `indeterminate`.' },
+            notes: ['A checkbox drawn as a row with content of its own at the row\'s end, e.g. a price, is `fullWidth`, holding that content: it spans the row, its text the room beside the box.']
+        },
         selector: 'nb-checkbox',
         page: 'Form controls',
         board: 'Checkboxes',
@@ -175,13 +181,13 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['status', 'state', 'value'],
         starter: { size: 'medium', status: 'basic', state: 'default', value: 'unchecked' },
         main: 'Box',
-        parts: { 'root': 'Checkbox', '.label': 'Row', '.custom-checkbox': 'Box', '.custom-checkbox-icon': 'Mark', '.text': 'Label' }
+        parts: { 'root': 'Checkbox', '.checkbox-label': 'Row', '.custom-checkbox': 'Box', '.custom-checkbox-icon': 'Mark', '.text': 'Label' }
     },
     'radio': {
         name: 'Radio',
         code: {
             inputs: { value: 'Whether it is `checked`: the group\'s value is its `value`.' },
-            notes: ['A `basic` radio is primary once checked, as `Radio/…/Basic/…/Checked` is drawn: a group whose checked radio is drawn `Primary` and the others `Basic` is `basic` throughout, its `status` on `nb-radio-group`.']
+            notes: ['A `basic` radio is primary once checked, as `Radio/…/Basic/…/Checked` is drawn: a group whose checked radio is drawn `Primary` and the others `Basic` is `basic` throughout, its `status` on `nb-radio-group`.', 'A radio drawn as a row with content of its own at the row\'s end, e.g. a time, is `fullWidth`, holding that content: it spans the row, its text the room beside the circle.']
         },
         selector: 'nb-radio',
         page: 'Form controls',
@@ -608,12 +614,15 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'tabset': {
         name: 'Tabset',
-        code: { notes: ['An `<nb-tab>` pads its content by `tabset-content-padding` (`--tabset-content-padding`), and on screens up to 576 px wide by `tabset-content-small-padding`, which the drawings don\'t show around a design\'s own content; in an `<nb-card>`, by the card\'s `card-padding` instead, to line up with its header.', 'Tabs short of room shrink in code, their titles wrapping onto more lines; drawn narrower, the kit\'s run past the end. Tabs drawn on one line running past the end, e.g. a phone\'s days, are `wrap="false"`, which scrolls them sideways.'] },
+        code: {
+            inputs: { tabs: 'How many `<nb-tab>`s it has, 2 to 5, to swap for as many as a design needs.' },
+            notes: ['An `<nb-tab>` pads its content by `tabset-content-padding` (`--tabset-content-padding`), and on screens up to 576 px wide by `tabset-content-small-padding`, which the drawings don\'t show around a design\'s own content; in an `<nb-card>`, both are the card\'s `card-padding`, to line up with its header: set `--tabset-content-padding` on the `<nb-tabset>` for other padding, e.g. `0` for a table reaching the card\'s edges.', 'Tabs short of room shrink in code, their titles wrapping onto more lines; drawn narrower, the kit\'s run past the end. Tabs drawn on one line running past the end, e.g. a phone\'s days, are `wrap="false"`, which scrolls them sideways.', 'Each tab is a `Tab/…` symbol: swap any of them for another, e.g. `Tab/Badge` for a badge on that tab, and give it its title again.']
+        },
         page: 'Navigation',
         board: 'Tabsets',
-        symbol: { fullWidth: (value) => (value ? 'Full Width' : '') },
+        symbol: { fullWidth: (value) => (value ? 'Full Width' : ''), tabs: (value) => (value ? `${String(value)} Tabs` : '') },
         style: [],
-        starter: { fullWidth: false },
+        starter: { fullWidth: false, tabs: 4 },
         parts: {
             'root': 'Tabset',
             '.tabset': 'Tabs',
@@ -786,7 +795,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             inputs: { sidebar: 'The `<nb-sidebar>`\'s `state`.' },
             notes: [
                 '`Layout/Brand` is the app\'s own brand, e.g. its logo, in the header\'s markup: a design swaps it for a symbol of its own.',
-                'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px: for a block that runs edge to edge, e.g. a hero, set them to 0 and pad your own content.'
+                'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px, which the column has as `--nb-layout-padding` at the window\'s width. For a page whose blocks run edge to edge, e.g. a hero, set `--nb-layout-column-padding` on the layout for that page, e.g. `nb-layout:has(app-home) { --nb-layout-column-padding: 0 }`, and pad its other sections with `padding: var(--nb-layout-padding)`.'
             ]
         },
         page: 'Navigation',
@@ -861,7 +870,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
                 'Tabs short of room shrink in code, their titles wrapping onto more lines, e.g. a header\'s at a tablet\'s width; drawn narrower, the kit\'s run past the end: shorten their titles, or show fewer, where they don\'t fit, or set `wrap="false"`, which scrolls them sideways.',
                 'A line runs along the tabs\' width, `route-tabset-divider-*`, which tabs in a header may not show: `--route-tabset-divider-width: 0`.'
             ],
-            inputs: { tabs: 'How many `tabs` it has: a `bar` has 3 to 5, the others 4, to swap for as many as a design needs.' }
+            inputs: { tabs: 'How many `tabs` it has: a `bar` has 3 to 5, the others 2 to 5, or 4 at full width, to swap for as many as a design needs.' }
         },
         selector: 'nb-route-tabset',
         refInputs: {
@@ -922,29 +931,40 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             class: 'NbLayoutComponent',
             inputs: {
                 device: 'The window\'s width: a phone\'s is below `md`, 768 px, where `*nbShownBelow` and `*nbShownAbove` show the phone\'s parts or the others, and the header\'s actions `collapse` into a menu.',
-                drawer: 'The phone\'s `fixed` `drawer` sidebar expanded, e.g. by the top bar\'s menu button with `NbSidebarService.toggle()`.'
+                drawer: 'The phone\'s `fixed` `drawer` sidebar expanded, e.g. by the top bar\'s menu button with `NbSidebarService.toggle()`.',
+                tabs: 'How many sections the header\'s tabs have, 3 to 5, `…/3 Tabs` and `…/5 Tabs` beside the four of `Adaptive Layout/Laptop` and `/Tablet`; on a phone, swap its bar for `Route Tabset/Bar/3 Tabs` to `/5 Tabs`.'
             },
             notes: [
+                'What changes with the width, at Lyra\'s breakpoints: from 992 px (`lg`, a laptop) the header has the tabs, the actions and the user with their name, and the page `layout-padding`; from 768 px (`md`, a tablet) the user is its picture alone and the page `layout-medium-padding`; below 768 px (a phone) the header is a menu button, the brand and the actions folded into a menu, the tabs a bar in the footer, the user in the drawer, and the page `layout-small-padding`; up to 576 px, tabs and tab content take their `…-small-padding`. A design\'s own text styles named for a size, e.g. `Greeting/Tablet`, change at the same widths; its own elements change where the design draws them changing.',
                 '`Adaptive Layout/Brand` is the app\'s own brand, e.g. its logo, in the header\'s markup: a design swaps it for a symbol of its own.',
-                'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px: for a block that runs edge to edge, e.g. a hero, set them to 0 and pad your own content.',
+                'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px, which the column has as `--nb-layout-padding` at the window\'s width. For a page whose blocks run edge to edge, e.g. a hero, set `--nb-layout-column-padding` on the layout for that page, e.g. `nb-layout:has(app-home) { --nb-layout-column-padding: 0 }`, and pad its other sections with `padding: var(--nb-layout-padding)`.',
+                'A phone top bar drawn otherwise on some pages, e.g. a back button in place of the menu button on a page inside a section, or a page\'s own action, is the layout\'s one header reading the page\'s route: its `data` says what it shows, e.g. `{ back: \'/studio\', actions: [\'add\'] }`, which the layout reads from the deepest active route as the router navigates, showing the menu button where there\'s no `back`; the section\'s tab stays active on its pages, as their routes are its children, with `activeLinkOptions: { exact: false }`.',
+                'A bar a page fixes above the phone\'s tab bar, e.g. its main action, sits at `bottom: var(--nb-layout-footer-height)`: the fixed footer sets it on the layout and keeps it to its height.',
                 'A phone top bar that shows fewer actions than the laptop\'s header, without a menu for the others, shows each with `*nbShownAbove` or `*nbShownBelow` rather than `collapse`. A search action is an `<nb-action>` that opens an `<nb-search [button]="false">` with `NbSearchService.activateSearch()`, so it folds into the menu with the others.',
                 'On a dark header, `header-background-color`, the theme\'s `header-text-color`, `route-tabset-tab-*-text-color`, `actions-icon-color` and `actions-divider-color` colour its parts, and the kit\'s with them; the phone\'s menu button drawn light is a ghost `status="control"` button, and a user\'s name and title follow `user-name-text-color` and `user-title-text-color`, which colour users everywhere, so a header\'s user is often its picture alone, `onlyPicture`.',
-                'On a tablet, below `lg`, 992 px, the header\'s user is its picture alone, `[onlyPicture]` from `NbThemeService.breakpoint()`, so the tabs have room beside the actions; a header with more than four tabs, or long titles, folds them into a menu there too, `collapse="menu" below="lg"`.',
+                'On a tablet, below `lg`, 992 px, the header\'s user is its picture alone, `[onlyPicture]` from `NbThemeService.breakpoint()`, so the tabs have room beside the actions, five of them with short titles; a header whose tabs don\'t fit there, e.g. with long titles, folds them into a menu, `collapse="menu" below="lg"`.',
                 'One `<nb-layout>` at every size: an `<nb-layout-header fixed>` with the brand, an `<nb-route-tabset *nbShownAbove="\'md\'" outlet="false">` (with `showIcons="false"` where the header\'s tabs are text and the phone bar\'s have icons) and an `<nb-actions collapse="menu" below="md">` whose last action holds the `<nb-user>` above `md`; on a phone, a menu button before the brand that opens an `<nb-sidebar fixed drawer tag="drawer" closeOnNavigation>` with `NbSidebarService.toggle(false, \'drawer\')`; an `<nb-layout-column>` with the page; and an `<nb-layout-footer fixed *nbShownBelow="\'md\'">` with an `<nb-route-tabset appearance="bar" outlet="false">`. The Layout, Sidebar, Actions and Tabs pages show each part.'
             ]
         },
         page: 'Navigation',
         board: 'Adaptive layouts',
         viewport: { width: 1440, height: 900 },
-        variants: ['device=laptop', 'device=tablet', 'device=phone', 'device=phone&drawer=open'],
-        viewports: { 'device=tablet': { width: 834, height: 1112 }, 'device=phone': { width: 390, height: 844 }, 'device=phone&drawer=open': { width: 390, height: 844 } },
-        symbol: { device: size, drawer: (value) => (value === 'open' ? 'Drawer' : '') },
+        variants: ['device=laptop', 'device=laptop&tabs=3', 'device=laptop&tabs=5', 'device=tablet', 'device=tablet&tabs=3', 'device=tablet&tabs=5', 'device=phone', 'device=phone&drawer=open'],
+        viewports: {
+            'device=tablet': { width: 834, height: 1112 },
+            'device=tablet&tabs=3': { width: 834, height: 1112 },
+            'device=tablet&tabs=5': { width: 834, height: 1112 },
+            'device=phone': { width: 390, height: 844 },
+            'device=phone&drawer=open': { width: 390, height: 844 }
+        },
+        // Four tabs are the layout's own, so the designs made with it keep their symbols' names.
+        symbol: { device: size, drawer: (value) => (value === 'open' ? 'Drawer' : ''), tabs: (value) => (Number(value) === 4 ? '' : `${String(value)} Tabs`) },
         style: [],
         fluid: true,
         // The column takes the screen's height, so a layout drawn on a longer screen keeps its footer at the bottom.
         scrolls: 'Column',
         slots: ['Brand'],
-        starter: { device: 'laptop', drawer: 'closed' },
+        starter: { device: 'laptop', drawer: 'closed', tabs: 4 },
         parts: {
             'root': 'Layout',
             '.kit-brand': 'Brand',
@@ -975,13 +995,13 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         page: 'Feedback',
         board: 'Progress bars',
         code: {
-            inputs: { value: '`value`, shown by `displayValue`; the kit has bars in steps of 10, and rings at 60%.' },
+            inputs: { value: '`value`; the kit has bars and rings in steps of 10.', displayValue: '`displayValue`, the value shown in the bar or the ring, `…/Value`; without it, as code draws by default, none.' },
             notes: ['Its track is the page\'s colour, `background-basic-color-3`: on the page itself rather than a card, it needs its own, e.g. `progress-bar-primary-background-color`.']
         },
         // How full it is changes its layout, so each value is a symbol; swapping one for another keeps the overrides.
-        symbol: { shape: size, size, value: (value) => `${String(value)}%` },
+        symbol: { shape: size, size, value: (value) => `${String(value)}%`, displayValue: (value) => (value ? 'Value' : '') },
         style: ['status'],
-        starter: { shape: 'bar', size: 'medium', value: 60, status: 'primary' },
+        starter: { shape: 'bar', size: 'medium', value: 60, displayValue: false, status: 'primary' },
         relative: ['Value'],
         sized: ['nb-progress-bar', '.progress-container', '.progress-value'],
         parts: { 'root': 'Progress Bar', '::before': 'Ring', '.progress-container': 'Track', '.progress-value': 'Value', '.progress-ring-content': 'Content' }
@@ -1060,7 +1080,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'User',
         code: {
             inputs: { content: '`onlyPicture` (`picture`).', avatar: 'A `picture` URL (`image`), or the `name`\'s initials.' },
-            notes: ['A picture filled in another colour, its `Picture`\'s fill set on the instance, is the initials\' `color`, e.g. a CSS variable, or a status\'s `status`.', 'A picture of another size or shape is its size\'s and shape\'s variables on the user, e.g. `--user-medium-width`, `--user-medium-height` and `--user-rectangle-border-radius` with `shape="rectangle"`.']
+            notes: ['A picture filled in another colour, its `Picture`\'s fill set on the instance, is the initials\' `color`, e.g. a CSS variable, or a status\'s `status`.', 'Initials in another colour, its `Picture Text`\'s colour set on the instance, are `--user-initials-text-color` on the user, e.g. `style="--user-initials-text-color: var(--color-basic-100)"`.', 'A picture of another size or shape is its size\'s and shape\'s variables on the user, e.g. `--user-medium-width`, `--user-medium-height` and `--user-rectangle-border-radius` with `shape="rectangle"`.']
         },
         selector: 'nb-user',
         page: 'Content',
@@ -1069,8 +1089,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: { content: (value) => (value === 'picture' ? 'Picture' : 'Full'), size, shape: size, avatar: (value) => (value === 'image' ? 'Image' : '') },
         style: [],
         starter: { content: 'full', size: 'medium', shape: 'round', avatar: 'initials' },
-        // A picture's colour, e.g. a member's, is the initials' `color`.
-        recolour: ['Picture'],
+        // A picture's colour, e.g. a member's, is the initials' `color`, and its initials' colour their own variable.
+        recolour: ['Picture', 'Picture Text'],
         // Inside another component, e.g. before a list item's title: a picture alone, or with the name, of a photo or
         // initials, as it renders.
         refInputs: {
@@ -1135,7 +1155,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             class: 'NbDialogService',
             notes: [
                 'It\'s the dialog `NbDialogService.confirm()` opens: its `title`, `message`, `confirmText`, `cancelText` and the confirm button\'s `status`. For other content, `open()` a component of your own with a card, as the guide\'s Dialogs compose one.',
-                'A dialog opens in the middle of the window: place it as drawn with the `position` and `positionOffset` of its config, e.g. `top` and `150px`.',
+                'A dialog opens in the middle of the window: place it as drawn with the `position` and `positionOffset` of its config, e.g. `top` and `150px`. One drawn over the whole screen, e.g. a phone board without the layout that a page opens, is `fullScreen: true`, and one along a phone\'s bottom `sheet: true`.',
                 'Its container clips what runs past it, e.g. the card\'s shadow from the theme\'s `shadow`: draw what\'s around a dialog, e.g. a shadow or a glow, on the overlay pane, with the config\'s `dialogClass`.',
                 'The confirm dialog is as wide as its content, up to 32rem; a narrower drawing is a `max-width` of your own on `nb-confirm-dialog` in the app\'s styles, e.g. `nb-confirm-dialog { max-width: 26rem; }`.'
             ]
@@ -1178,7 +1198,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'table-header-cell': {
         name: 'Table Header Cell',
-        code: { class: 'NbTableComponent', inputs: { sort: 'A column\'s header with `nbSortHeader`, in a table with `[nbSort]`: `asc` or `desc` while it sorts by the column.' } },
+        code: { class: 'NbTableComponent', notes: [PAGE_TABLE_NOTE], inputs: { sort: 'A column\'s header with `nbSortHeader`, in a table with `[nbSort]`: `asc` or `desc` while it sorts by the column.' } },
         page: 'Content',
         board: 'Table header cells',
         symbol: { sort: (value) => ({ none: 'Unsorted', asc: 'Ascending', desc: 'Descending' })[String(value)] ?? String(value) },
@@ -1190,7 +1210,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Table Cell',
         code: {
             class: 'NbTableComponent',
-            notes: ['A column in another text style, e.g. `Code/Hint` for dates or weights, is its cells\' text set so in code, e.g. a class on the column\'s cells with that text style\'s `css` variables.', 'A row is as tall as its tallest cell: one holding a tag is taller than one of text.'],
+            notes: ['A column in another text style, e.g. `Code/Hint` for dates or weights, is its cells\' text set so in code, e.g. a class on the column\'s cells with that text style\'s `css` variables.', 'A row is as tall as its tallest cell: one holding a tag is taller than one of text.', PAGE_TABLE_NOTE],
             inputs: { content: 'What the cell holds: its `text`, or a `tag`, e.g. a status, an `nb-tag size="small"` in the `td`, whose look the design swaps.' }
         },
         page: 'Content',
@@ -1247,7 +1267,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             class: 'NbChatMessageComponent',
             inputs: {
                 reply: 'The message is `reply`, the user\'s own, on the other side.',
-                avatar: 'An `avatar` picture URL (`image`), or the `sender`\'s initials.'
+                avatar: 'An `avatar` picture URL (`image`), or the `sender`\'s initials, its first two words\' first letters; other initials, e.g. for a name with a title, are `initials`.'
             },
             notes: [
                 'A `<nb-chat-message>` in an `<nb-chat>`, with its `message`, `sender` and `date`: messages composed in a frame are the chat\'s, in their order, and a `Chat Form` under them is its `<nb-chat-form>`. Its bubble grows with its text up to `chat-message-max-width` of the chat\'s width, then wraps; a message drawn at the width its text wraps at matches that.'
@@ -1285,7 +1305,10 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'markdown-viewer': {
         name: 'Markdown Viewer',
-        code: { class: 'NbMarkdownViewerComponent' },
+        code: {
+            class: 'NbMarkdownViewerComponent',
+            notes: ['A picture of its sample content, for how it looks: a design draws its own content in the kit\'s text styles, which `nb-markdown-viewer` renders Markdown in, headings, paragraphs and code as the theme\'s typography.']
+        },
         page: 'Content',
         board: 'Markdown viewers',
         symbol: {},
@@ -1296,6 +1319,10 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'markdown-editor': {
         name: 'Markdown Editor',
+        code: {
+            class: 'NbMarkdownEditorComponent',
+            notes: ['A picture of its sample content, for how it looks: a design draws an editor of its own content as a `Field/…/Textarea` under a row of ghost icon buttons for its toolbar, which code shows as `nb-markdown-editor`, its Markdown a form control\'s value, e.g. `[formControl]`.']
+        },
         page: 'Content',
         board: 'Markdown editors',
         symbol: {},

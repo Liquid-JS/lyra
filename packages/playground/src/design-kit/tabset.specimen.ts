@@ -4,8 +4,8 @@ import { NbTabComponent, NbTabsetComponent } from '@liquid-js/lyr-core'
 import { combinations, kit } from './specimen'
 
 /**
- * Tabs: the active one, one with a badge, one with an icon and a plain one, as wide as their titles or the set; a
- * disabled one is the Tab symbol's look.
+ * Tabs: the active one, one with a badge, one with an icon and plain ones, two to five, as wide as their titles or the
+ * set; a disabled one is the Tab symbol's look.
  */
 @Component({
     template: `
@@ -19,9 +19,16 @@ import { combinations, kit } from './specimen'
                 <nb-tab tabTitle="Activity"
                     badgeText="3"
                     badgeStatus="danger">Activity content</nb-tab>
+                @if (tabset.tabs > 2) {
                 <nb-tab tabTitle="Files"
                     tabIcon="folder-outline">Files content</nb-tab>
+                }
+                @if (tabset.tabs > 3) {
                 <nb-tab tabTitle="Archive">Archive content</nb-tab>
+                }
+                @if (tabset.tabs > 4) {
+                <nb-tab tabTitle="Shared">Shared content</nb-tab>
+                }
             </nb-tabset>
             }
         </div>
@@ -30,5 +37,5 @@ import { combinations, kit } from './specimen'
 })
 export class TabsetSpecimenComponent {
     readonly kit = kit
-    readonly tabsets = combinations({ fullWidth: [false, true] })
+    readonly tabsets = combinations({ fullWidth: [false, true], tabs: [2, 3, 4, 5] })
 }

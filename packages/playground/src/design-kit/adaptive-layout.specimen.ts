@@ -24,12 +24,13 @@ import { kit } from './specimen'
  * An app's screen that adapts to the device, in one markup: from `md` up, a header with the brand, the sections as
  * tabs, the actions and the user; below it, a phone's top bar, whose menu button opens a drawer with the user and the
  * account's links and whose actions fold into a menu, and the sections along the bottom. The `device` query parameter
- * names the size the capture opens it at, and `drawer=open` opens the phone's drawer.
+ * names the size the capture opens it at, `tabs` how many sections it has, 3 to 5, and `drawer=open` opens the phone's
+ * drawer.
  */
 @Component({
     template: `
         @if (themeLoaded()) {
-        <nb-layout [attr.data-kit]="kit('adaptive-layout', { device, drawer })">
+        <nb-layout [attr.data-kit]="kit('adaptive-layout', { device, drawer, tabs: sections.length })">
             <nb-layout-header fixed>
                 <button *nbShownBelow="'md'"
                     nbButton
@@ -138,8 +139,9 @@ export class AdaptiveLayoutSpecimenComponent {
         { title: 'Today', icon: 'home-outline', route: '/design-kit/adaptive-layout' },
         { title: 'Inbox', icon: 'email-outline', route: '/design-kit/adaptive-layout/inbox', badgeText: '3', badgeStatus: 'danger' },
         { title: 'Projects', icon: 'folder-outline', route: '/design-kit/adaptive-layout/projects' },
-        { title: 'Reports', icon: 'bar-chart-outline', route: '/design-kit/adaptive-layout/reports' }
-    ]
+        { title: 'Reports', icon: 'bar-chart-outline', route: '/design-kit/adaptive-layout/reports' },
+        { title: 'Team', icon: 'people-outline', route: '/design-kit/adaptive-layout/team' }
+    ].slice(0, Number(inject(ActivatedRoute).snapshot.queryParamMap.get('tabs') ?? 4))
 
     // The header's are titles alone, so they fit beside the actions on a tablet; the phone's bar has the icons.
     readonly headerSections = this.sections.map(({ icon: _icon, ...tab }) => tab)

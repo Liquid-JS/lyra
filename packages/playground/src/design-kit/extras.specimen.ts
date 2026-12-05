@@ -1,5 +1,6 @@
 import { Component, DestroyRef, inject } from '@angular/core'
 import { NbAudioComponent } from '@liquid-js/lyr-extras/media'
+import { NbQrCodeComponent } from '@liquid-js/lyr-extras/qr-code'
 import { Chart } from 'chart.js'
 import { Context } from 'svgcanvas'
 
@@ -7,10 +8,10 @@ import { ChartShowcaseComponent } from '../playground/with-layout/chart/chart-sh
 import { MarkdownEditorShowcaseComponent } from '../playground/with-layout/markdown/markdown-editor-showcase.component'
 import { MarkdownViewerShowcaseComponent } from '../playground/with-layout/markdown/markdown-viewer-showcase.component'
 import { VideoShowcaseComponent } from '../playground/with-layout/media/video-showcase.component'
-import { QrCodeShowcaseComponent } from '../playground/with-layout/qr-code/qr-code-showcase.component'
 
 /**
- * The extras as the playground shows them, each tagged whole, and an audio player, also as wide as a phone. Each
+ * The extras as the playground shows them, each tagged whole, a QR code on its own, and an audio player, also as wide
+ * as a phone. Each
  * chart's canvas carries its drawing as SVG too, `data-kit-svg`, for the kit to draw it as shapes and texts.
  */
 @Component({
@@ -24,10 +25,9 @@ import { QrCodeShowcaseComponent } from '../playground/with-layout/qr-code/qr-co
                 style="width: 40rem">
                 <nb-markdown-editor-showcase />
             </div>
-            <div [attr.data-kit]="kit('qr-code')"
-                style="width: 24rem">
-                <nb-qr-code-showcase />
-            </div>
+            <nb-qr-code [attr.data-kit]="kit('qr-code')"
+                data="https://example.com"
+                aria-label="Example" />
             <div [attr.data-kit]="kit('chart')"
                 style="width: 40rem">
                 <nb-chart-showcase />
@@ -47,7 +47,7 @@ import { QrCodeShowcaseComponent } from '../playground/with-layout/qr-code/qr-co
     imports: [
         MarkdownViewerShowcaseComponent,
         MarkdownEditorShowcaseComponent,
-        QrCodeShowcaseComponent,
+        NbQrCodeComponent,
         ChartShowcaseComponent,
         NbAudioComponent,
         VideoShowcaseComponent

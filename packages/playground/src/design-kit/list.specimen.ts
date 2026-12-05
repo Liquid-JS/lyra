@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { NbListComponent, NbListItemComponent, NbListItemDescriptionComponent, NbListItemTitleComponent, NbUserComponent } from '@liquid-js/lyr-core'
+import { NbListComponent, NbListItemComponent, NbListItemDescriptionComponent, NbListItemTitleComponent } from '@liquid-js/lyr-core'
 
 import { kit } from './specimen'
 
@@ -20,7 +20,7 @@ import { kit } from './specimen'
             </nb-list>
         </div>
     `,
-    imports: [NbListComponent, NbListItemComponent, NbListItemTitleComponent, NbListItemDescriptionComponent, NbUserComponent]
+    imports: [NbListComponent, NbListItemComponent, NbListItemTitleComponent, NbListItemDescriptionComponent]
 })
 export class ListSpecimenComponent {
     readonly kit = kit

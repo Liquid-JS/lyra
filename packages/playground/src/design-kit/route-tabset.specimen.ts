@@ -4,15 +4,15 @@ import { NbRouteTabsetComponent, type NbRouteTab } from '@liquid-js/lyr-core'
 import { combinations, kit } from './specimen'
 
 /**
- * Route tabs: the page's own active, one with an icon and two plain ones, as wide as their titles or the set; and a
- * phone's bar along the bottom with three to five tabs, icons over titles, one with a badge.
+ * Route tabs: the page's own active, one with an icon and plain ones, two to five as wide as their titles, or four
+ * as wide as the set; and a phone's bar along the bottom with three to five tabs, icons over titles, one with a badge.
  */
 @Component({
     template: `
         <div class="specimens">
             @for (tabset of tabsets; track $index) {
             <nb-route-tabset [attr.data-kit]="kit('route-tabset', tabset)"
-                [tabs]="tabset.appearance === 'bar' ? barTabs.slice(0, tabset.tabs) : tabs"
+                [tabs]="(tabset.appearance === 'bar' ? barTabs : tabs).slice(0, tabset.tabs)"
                 [activeLinkOptions]="activeLinkOptions"
                 [fullWidth]="tabset.fullWidth"
                 [appearance]="tabset.appearance"
@@ -29,7 +29,8 @@ export class RouteTabsetSpecimenComponent {
         { title: 'Overview', route: '/design-kit/route-tabset' },
         { title: 'Files', icon: 'folder-outline', route: '/design-kit/route-tabset/files' },
         { title: 'Settings', route: '/design-kit/route-tabset/settings' },
-        { title: 'Archive', route: '/design-kit/route-tabset/archive' }
+        { title: 'Archive', route: '/design-kit/route-tabset/archive' },
+        { title: 'Members', route: '/design-kit/route-tabset/members' }
     ]
 
     // The capture adds query parameters, which don't make another tab active.
@@ -44,7 +45,8 @@ export class RouteTabsetSpecimenComponent {
     ]
 
     readonly tabsets = [
-        ...combinations({ appearance: ['tabs'] as const, fullWidth: [false, true], tabs: [4] }),
+        ...combinations({ appearance: ['tabs'] as const, fullWidth: [false], tabs: [2, 3, 4, 5] }),
+        ...combinations({ appearance: ['tabs'] as const, fullWidth: [true], tabs: [4] }),
         ...combinations({ appearance: ['bar'] as const, fullWidth: [false], tabs: [3, 4, 5] })
     ]
 }
