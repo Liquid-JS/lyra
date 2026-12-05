@@ -9,6 +9,7 @@ import { NbThemeModule } from '@liquid-js/lyr-core'
     <div class="nb-theme-default">
       <p>Run <code>yarn build</code> first.</p>
       <pre>const answer = 42</pre>
+      <span class="code">09:30</span>
     </div>
   `,
     styleUrl: './typography.spec.scss',
@@ -31,5 +32,9 @@ describe('Code', () => {
         expect(style('pre').fontFamily.replace(/\s/g, '')).toBe(mono.replace(/\s/g, ''))
         expect(style('pre').fontSize).toBe('14px')
         expect(style('pre').lineHeight).toBe('20px')
+        // A text with the class, e.g. a time, in the code typography.
+        expect(style('.code').fontFamily.replace(/\s/g, '')).toBe(mono.replace(/\s/g, ''))
+        expect(style('.code').fontSize).toBe('14px')
+        expect(style('.code').lineHeight).toBe('20px')
     })
 })

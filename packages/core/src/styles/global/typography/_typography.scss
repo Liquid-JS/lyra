@@ -43,15 +43,17 @@
     }
 
     // Code in the theme's third typeface: inline, in its text's size, as the browser sizes it; a block in the code
-    // typography's.
+    // typography's, as is any text with `.code`, e.g. a time in a mono face.
     code,
     kbd,
     samp,
-    pre {
+    pre,
+    .code {
         font-family: nb-theme(text-code-font-family);
     }
 
-    pre {
+    pre,
+    .code {
         font-size: nb-theme(text-code-font-size);
         font-weight: nb-theme(text-code-font-weight);
         line-height: nb-theme(text-code-line-height);
