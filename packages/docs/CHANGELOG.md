@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
+
+### Bug Fixes
+
+* **docs:** give a theme named with accents an ID without them ([28f8bd0](https://github.com/Liquid-JS/lyra/commit/28f8bd0e3e31643d2c43d7f4bdaad82e67d756c3))
+* **extras:** name the markdown editor's texts and scroll switch as UnderFlow 4.1 does ([cebbe05](https://github.com/Liquid-JS/lyra/commit/cebbe05e42498dbffbb208b0ef57ac95e8f5cc7e))
+
+### Features
+
+* **core:** give the code typography a class, `.code` ([852b413](https://github.com/Liquid-JS/lyra/commit/852b4137e4d02fcd19ae2b13a9772b10ced862f2))
+
 # [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
 
 ### Bug Fixes

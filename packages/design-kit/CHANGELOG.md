@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
+
+### Bug Fixes
+
+* **design-kit:** colour and style symbols' texts as their components do ([f804533](https://github.com/Liquid-JS/lyra/commit/f8045338d64da2088b50b6f2b1f27ffc0cac0ce2))
+
+### Features
+
+* **design-kit:** add tabsets of 2 to 5 tabs, progress rings at every 10 %, and notes for new inputs ([aaa170d](https://github.com/Liquid-JS/lyra/commit/aaa170dc204a1665c235e6aeb68baad30ef2fc4d))
+* **design-kit:** check padding and alike drawings, place many symbols, press button group toggles ([2880cb1](https://github.com/Liquid-JS/lyra/commit/2880cb1368500d8e4f28e41f92e7f72f22841d3b))
+
 # [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
 
 ### Bug Fixes

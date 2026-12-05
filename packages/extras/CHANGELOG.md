@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
+
+### Bug Fixes
+
+* **extras:** close the colour picker with Enter in its fields ([04f6f00](https://github.com/Liquid-JS/lyra/commit/04f6f0079ff478832bbeab57ec551d461b35e194))
+* **extras:** draw a chart anew for new plugins ([3992438](https://github.com/Liquid-JS/lyra/commit/3992438869785afb1a5ea12ebdc34e5b5ecb6779))
+* **extras:** name the markdown editor's texts and scroll switch as UnderFlow 4.1 does ([cebbe05](https://github.com/Liquid-JS/lyra/commit/cebbe05e42498dbffbb208b0ef57ac95e8f5cc7e))
+
+### Features
+
+* **extras:** give a bar chart's bars colours of their own ([647c9d6](https://github.com/Liquid-JS/lyra/commit/647c9d6c555c2afde8c11b7ebf74a9a885b20025))
+
 # [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
 
 ### Features

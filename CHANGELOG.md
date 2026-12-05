@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
+
+### Bug Fixes
+
+* **core:** bring the search's motion in line with the rest ([22afba3](https://github.com/Liquid-JS/lyra/commit/22afba3bd224297def6d254440803dab7777e682))
+* **core:** close a drawer when an action in it is picked ([999acad](https://github.com/Liquid-JS/lyra/commit/999acad1d766e5966efea1041b6e889322594057))
+* **core:** draw a chat's header only when it has a title ([207e6d5](https://github.com/Liquid-JS/lyra/commit/207e6d5e8651238177309e2b6c0c99aaac54bc6d))
+* **core:** fade tree grid rows in and out as a toggle shows and hides them ([be0acd3](https://github.com/Liquid-JS/lyra/commit/be0acd30e03b57257bf064dac72521e153933138))
+* **core:** keep a checkbox's text out of the label typography ([556200c](https://github.com/Liquid-JS/lyra/commit/556200c31da9bed9de7c8e468c213bbe2c84f7d6))
+* **core:** leave Angular's placeholder page out of the layout ng add wraps ([51e754e](https://github.com/Liquid-JS/lyra/commit/51e754e5cd4387fabd7caa7f3c21cd02b0c4571a))
+* **core:** show chat messages that control flow chooses ([4a062b9](https://github.com/Liquid-JS/lyra/commit/4a062b96f9373059de8fc8907640188f98bf49de))
+* **design-kit:** colour and style symbols' texts as their components do ([f804533](https://github.com/Liquid-JS/lyra/commit/f8045338d64da2088b50b6f2b1f27ffc0cac0ce2))
+* **docs:** give a theme named with accents an ID without them ([28f8bd0](https://github.com/Liquid-JS/lyra/commit/28f8bd0e3e31643d2c43d7f4bdaad82e67d756c3))
+* **extras:** close the colour picker with Enter in its fields ([04f6f00](https://github.com/Liquid-JS/lyra/commit/04f6f0079ff478832bbeab57ec551d461b35e194))
+* **extras:** draw a chart anew for new plugins ([3992438](https://github.com/Liquid-JS/lyra/commit/3992438869785afb1a5ea12ebdc34e5b5ecb6779))
+* **extras:** name the markdown editor's texts and scroll switch as UnderFlow 4.1 does ([cebbe05](https://github.com/Liquid-JS/lyra/commit/cebbe05e42498dbffbb208b0ef57ac95e8f5cc7e))
+* **playground:** list each component group once ([92c9101](https://github.com/Liquid-JS/lyra/commit/92c9101c08b7a065ec7f47843bb6d9ac50b1281b))
+
+### Features
+
+* **core:** give a chat message initials of its own ([de5f40d](https://github.com/Liquid-JS/lyra/commit/de5f40d285df7e335458da8046cc6fed553b25a0))
+* **core:** give each typography a case and letter spacing of its own ([fe5b583](https://github.com/Liquid-JS/lyra/commit/fe5b58316a7099beae33557fba9116df58fae708))
+* **core:** give the code typography a class, `.code` ([852b413](https://github.com/Liquid-JS/lyra/commit/852b4137e4d02fcd19ae2b13a9772b10ced862f2))
+* **core:** let a page run edge to edge with --nb-layout-column-padding ([ea6b967](https://github.com/Liquid-JS/lyra/commit/ea6b9676185aabb05797722035e1b8a362a62104))
+* **core:** let a radio or a checkbox span its row with fullWidth ([7ce3981](https://github.com/Liquid-JS/lyra/commit/7ce3981afd5d0afc431a8c8d558239fbf854e8ce))
+* **core:** let a tabset in a card take its own content padding ([df35e6b](https://github.com/Liquid-JS/lyra/commit/df35e6b71b1b5ce778920db6f54463427c2ee4c1))
+* **core:** show a dialog over the whole window with fullScreen ([9b6a007](https://github.com/Liquid-JS/lyra/commit/9b6a007db2a3f89d81cbb0ee78bf7065270134d5))
+* **core:** swipe between tabs, and swipe a drawer open from the edge ([7c903c1](https://github.com/Liquid-JS/lyra/commit/7c903c118ce83d8045c33d0fdac7cdde5e91a197))
+* **design-kit:** add tabsets of 2 to 5 tabs, progress rings at every 10 %, and notes for new inputs ([aaa170d](https://github.com/Liquid-JS/lyra/commit/aaa170dc204a1665c235e6aeb68baad30ef2fc4d))
+* **design-kit:** check padding and alike drawings, place many symbols, press button group toggles ([2880cb1](https://github.com/Liquid-JS/lyra/commit/2880cb1368500d8e4f28e41f92e7f72f22841d3b))
+* **extras:** give a bar chart's bars colours of their own ([647c9d6](https://github.com/Liquid-JS/lyra/commit/647c9d6c555c2afde8c11b7ebf74a9a885b20025))
+
 # [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
 
 ### Bug Fixes

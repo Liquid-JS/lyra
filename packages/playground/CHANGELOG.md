@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
+
+### Bug Fixes
+
+* **extras:** name the markdown editor's texts and scroll switch as UnderFlow 4.1 does ([cebbe05](https://github.com/Liquid-JS/lyra/commit/cebbe05e42498dbffbb208b0ef57ac95e8f5cc7e))
+* **playground:** list each component group once ([92c9101](https://github.com/Liquid-JS/lyra/commit/92c9101c08b7a065ec7f47843bb6d9ac50b1281b))
+
+### Features
+
+* **design-kit:** add tabsets of 2 to 5 tabs, progress rings at every 10 %, and notes for new inputs ([aaa170d](https://github.com/Liquid-JS/lyra/commit/aaa170dc204a1665c235e6aeb68baad30ef2fc4d))
+
 # [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
 
 ### Bug Fixes
