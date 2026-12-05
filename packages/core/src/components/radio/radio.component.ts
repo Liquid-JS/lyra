@@ -46,6 +46,14 @@ import { NB_RADIO_GROUP } from './radio-group-token'
  *
  * `disabled` disables single radios in a group:
  * @stacked-example(Disabled, radio/radio-disabled.component)
+ *
+ * A `fullWidth` radio spans its row, and its text the room beside the circle, so what it holds can lay out across
+ * the row, e.g. a time at its end, the whole row selecting it:
+ * ```html
+ * <nb-radio fullWidth value="morning">
+ *   <span style="display: flex; justify-content: space-between">Morning <span>9:00–12:00</span></span>
+ * </nb-radio>
+ * ```
  * @styles
  *
  * radio-tiny-width:
@@ -302,6 +310,9 @@ export class NbRadioComponent<T = unknown> {
     /** Disables the radio. Inside `nb-radio-group`, the group's `disabled` takes precedence once it's set. */
     readonly disabled = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
+    /** Spans its row, its text the room beside the circle, e.g. for content at the row's end. */
+    readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     /** `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`; in a group, the group's. */
     readonly status = input<NbComponentOrCustomStatus>('basic')
 
@@ -327,7 +338,8 @@ export class NbRadioComponent<T = unknown> {
 
     protected readonly hostClasses = computed(() => [
         this.statusService.getStatusClass(this.resolvedStatus()),
-        `size-${this.resolvedSize()}`
+        `size-${this.resolvedSize()}`,
+        ...(this.fullWidth() ? ['full-width'] : [])
     ])
 
     constructor() {

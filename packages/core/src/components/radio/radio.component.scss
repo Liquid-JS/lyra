@@ -11,6 +11,16 @@
         align-items: center;
     }
 
+    // Full width: the label spans the row and the text the room beside the circle.
+    &.full-width label {
+        display: flex;
+    }
+
+    &.full-width .text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
     // The circle in the label's flow, before the text, so it keeps to padding on the radio or its label.
     .outer-circle {
         position: relative;

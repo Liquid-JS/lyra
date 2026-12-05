@@ -57,6 +57,14 @@ let lastCheckboxId = 0
  *
  * `disabled` disables the checkbox, as does its form control:
  * @stacked-example(Disabled Checkbox, checkbox/checkbox-disabled.component)
+ *
+ * A `fullWidth` checkbox spans its row, and its text the room beside the box, so what it holds can lay out across the
+ * row, e.g. a price at its end, the whole row checking it:
+ * ```html
+ * <nb-checkbox fullWidth>
+ *   <span style="display: flex; justify-content: space-between">Breakfast <span>$12</span></span>
+ * </nb-checkbox>
+ * ```
  * @styles
  *
  * checkbox-tiny-height:
@@ -343,6 +351,9 @@ export class NbCheckboxComponent implements ControlValueAccessor {
     /** The size in use: the input's, the app's default, or 'medium'. */
     readonly size = linkedSignal<NbComponentSize>(() => this.sizeInput() ?? this.nbDefaults().size ?? 'medium')
 
+    /** Spans its row, its text the room beside the box, e.g. for content at the row's end. */
+    readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     /**
      * Shows the checkbox as indeterminate, neither checked nor unchecked, until a user clicks it.
      */
@@ -370,7 +381,8 @@ export class NbCheckboxComponent implements ControlValueAccessor {
 
     protected readonly hostClasses = computed(() => [
         this.statusService.getStatusClass(this.resolvedStatus()),
-        `size-${this.size()}`
+        `size-${this.size()}`,
+        ...(this.fullWidth() ? ['full-width'] : [])
     ])
 
     constructor() {
