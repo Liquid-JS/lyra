@@ -72,103 +72,102 @@
         </nb-form-field>
     </nb-card-header>
 
-    <!-- A wrapper of its own, so the card still finds its footer in either state. -->
+    <!-- A wrapper of its own, so the card still finds its footer in either state, which scrolls the table sideways where
+        it must. -->
     <div class="rows">
         @if (source.total() > 0) {
-        <div class="table">
-            <table nbTable
-                [dataSource]="source"
-                [nbSort]="source">
-                <ng-container nbColumnDef="date">
-                    <th nbHeaderCell
-                        nbSortHeader
-                        *nbHeaderCellDef>Date</th>
-                    <td nbCell
-                        class="date-cell"
-                        *nbCellDef="let transaction; of: source">
-                        <span>{{ transaction.date | date: 'd MMM' }}</span>
-                        <span class="caption hint">{{ transaction.date | date: 'h:mm a' }}</span>
-                    </td>
-                </ng-container>
-                <ng-container nbColumnDef="merchant">
-                    <th nbHeaderCell
-                        nbSortHeader
-                        *nbHeaderCellDef>Merchant</th>
-                    <td nbCell
-                        *nbCellDef="let transaction; of: source">
-                        <span class="merchant">
-                            <span class="initial"
-                                aria-hidden="true">{{ transaction.merchant[0] }}</span>
-                            <span class="merchant-name">
-                                {{ transaction.merchant }}
-                                @if (transaction.pending) {
-                                <nb-tag appearance="outline"
-                                    size="tiny"
-                                    status="basic"
-                                    text="Pending" />
-                                }
-                            </span>
+        <table nbTable
+            [dataSource]="source"
+            [nbSort]="source">
+            <ng-container nbColumnDef="date">
+                <th nbHeaderCell
+                    nbSortHeader
+                    *nbHeaderCellDef>Date</th>
+                <td nbCell
+                    class="date-cell"
+                    *nbCellDef="let transaction; of: source">
+                    <span>{{ transaction.date | date: 'd MMM' }}</span>
+                    <span class="caption hint">{{ transaction.date | date: 'h:mm a' }}</span>
+                </td>
+            </ng-container>
+            <ng-container nbColumnDef="merchant">
+                <th nbHeaderCell
+                    nbSortHeader
+                    *nbHeaderCellDef>Merchant</th>
+                <td nbCell
+                    *nbCellDef="let transaction; of: source">
+                    <span class="merchant">
+                        <span class="initial"
+                            aria-hidden="true">{{ transaction.merchant[0] }}</span>
+                        <span class="merchant-name">
+                            {{ transaction.merchant }}
+                            @if (transaction.pending) {
+                            <nb-tag appearance="outline"
+                                size="tiny"
+                                status="basic"
+                                text="Pending" />
+                            }
                         </span>
-                    </td>
-                </ng-container>
-                <ng-container nbColumnDef="category">
-                    <th nbHeaderCell
-                        nbSortHeader
-                        *nbHeaderCellDef>Category</th>
-                    <td nbCell
-                        *nbCellDef="let transaction; of: source">
-                        @let category = categoryOf(transaction.category);
-                        <nb-tag appearance="filled"
-                            size="tiny"
-                            [status]="category.status"
-                            [text]="category.name" />
-                    </td>
-                </ng-container>
-                <ng-container nbColumnDef="account">
-                    <th nbHeaderCell
-                        nbSortHeader
-                        *nbHeaderCellDef>Account</th>
-                    <td nbCell
-                        *nbCellDef="let transaction; of: source">
-                        <span class="account">{{ accountOf(transaction.account).name }}</span>
-                        <span class="caption hint">••••&nbsp;{{ accountOf(transaction.account).number }}</span>
-                    </td>
-                </ng-container>
-                <ng-container nbColumnDef="amount">
-                    <th nbHeaderCell
-                        nbSortHeader
-                        class="number"
-                        *nbHeaderCellDef>Amount</th>
-                    <td nbCell
-                        class="number amount"
-                        [class.credit]="transaction.amount > 0"
-                        *nbCellDef="let transaction; of: source">
-                        {{ transaction.amount > 0 ? '+' : '' }}{{ transaction.amount | currency: 'USD' : 'symbol' : '1.2-2' }}
-                    </td>
-                </ng-container>
-                <ng-container nbColumnDef="actions">
-                    <th nbHeaderCell
-                        *nbHeaderCellDef><span class="visually-hidden">Actions</span></th>
-                    <td nbCell
-                        class="actions"
-                        *nbCellDef="let transaction; of: source">
-                        <button nbButton
-                            ghost
-                            size="small"
-                            type="button"
-                            [attr.aria-label]="'More for ' + transaction.merchant"
-                            [nbContextMenu]="actions">
-                            <nb-icon icon="more-horizontal-outline" />
-                        </button>
-                    </td>
-                </ng-container>
+                    </span>
+                </td>
+            </ng-container>
+            <ng-container nbColumnDef="category">
+                <th nbHeaderCell
+                    nbSortHeader
+                    *nbHeaderCellDef>Category</th>
+                <td nbCell
+                    *nbCellDef="let transaction; of: source">
+                    @let category = categoryOf(transaction.category);
+                    <nb-tag appearance="filled"
+                        size="tiny"
+                        [status]="category.status"
+                        [text]="category.name" />
+                </td>
+            </ng-container>
+            <ng-container nbColumnDef="account">
+                <th nbHeaderCell
+                    nbSortHeader
+                    *nbHeaderCellDef>Account</th>
+                <td nbCell
+                    *nbCellDef="let transaction; of: source">
+                    <span class="account">{{ accountOf(transaction.account).name }}</span>
+                    <span class="caption hint">••••&nbsp;{{ accountOf(transaction.account).number }}</span>
+                </td>
+            </ng-container>
+            <ng-container nbColumnDef="amount">
+                <th nbHeaderCell
+                    nbSortHeader
+                    class="number"
+                    *nbHeaderCellDef>Amount</th>
+                <td nbCell
+                    class="number amount"
+                    [class.credit]="transaction.amount > 0"
+                    *nbCellDef="let transaction; of: source">
+                    {{ transaction.amount > 0 ? '+' : '' }}{{ transaction.amount | currency: 'USD' : 'symbol' : '1.2-2' }}
+                </td>
+            </ng-container>
+            <ng-container nbColumnDef="actions">
+                <th nbHeaderCell
+                    *nbHeaderCellDef><span class="visually-hidden">Actions</span></th>
+                <td nbCell
+                    class="actions"
+                    *nbCellDef="let transaction; of: source">
+                    <button nbButton
+                        ghost
+                        size="small"
+                        type="button"
+                        [attr.aria-label]="'More for ' + transaction.merchant"
+                        [nbContextMenu]="actions">
+                        <nb-icon icon="more-horizontal-outline" />
+                    </button>
+                </td>
+            </ng-container>
 
-                <tr nbHeaderRow
-                    *nbHeaderRowDef="columns()"></tr>
-                <tr nbRow
-                    *nbRowDef="let transaction; of: source; columns: columns()"></tr>
-            </table>
-        </div>
+            <tr nbHeaderRow
+                *nbHeaderRowDef="columns()"></tr>
+            <tr nbRow
+                *nbRowDef="let transaction; of: source; columns: columns()"></tr>
+        </table>
         } @else {
         <div class="empty">
             <nb-icon icon="search-outline" />

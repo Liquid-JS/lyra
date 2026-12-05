@@ -89,10 +89,6 @@ nb-card-footer {
 .org {
     align-self: start;
 
-    nb-card-body {
-        padding: 0.5rem;
-    }
-
     // The tree's rows are the people; the level shows as an indent.
     table {
         width: 100%;
@@ -105,7 +101,9 @@ nb-card-footer {
         gap: 0.25rem;
     }
 
+    // As wide as its text, as the grid lays its columns out fixed, so the people's names and titles have the room.
     .office {
+        width: 6.5rem;
         color: nb-theme(text-hint-color);
         font-size: 0.8125rem;
         text-align: end;

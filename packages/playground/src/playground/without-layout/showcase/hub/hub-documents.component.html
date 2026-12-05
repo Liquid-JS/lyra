@@ -32,24 +32,23 @@
 <div class="grid">
     <nb-card class="folders">
         <nb-card-header>Folders</nb-card-header>
-        <nb-card-body>
-            <table [nbTreeGrid]="folders">
-                <tr nbTreeGridRow
-                    *nbTreeGridRowDef="let row; columns: folderColumns"
-                    [class.open]="row.data.name === folder()"
-                    (click)="open(row.data)"></tr>
-                <ng-container nbTreeGridColumnDef="name">
-                    <td nbTreeGridCell
-                        *nbTreeGridCellDef="let row">
-                        <nb-tree-grid-row-toggle [expanded]="row.expanded"
-                            [style.visibility]="row.hasChildren() ? null : 'hidden'" />
-                        <nb-icon class="folder-icon"
-                            [icon]="row.data.icon ?? 'folder-outline'" />
-                        {{ row.data.name }}
-                    </td>
-                </ng-container>
-            </table>
-        </nb-card-body>
+        <!-- Straight in the card, which gives it its edges and dividers. -->
+        <table [nbTreeGrid]="folders">
+            <tr nbTreeGridRow
+                *nbTreeGridRowDef="let row; columns: folderColumns"
+                [class.open]="row.data.name === folder()"
+                (click)="open(row.data)"></tr>
+            <ng-container nbTreeGridColumnDef="name">
+                <td nbTreeGridCell
+                    *nbTreeGridCellDef="let row">
+                    <nb-tree-grid-row-toggle [expanded]="row.expanded"
+                        [style.visibility]="row.hasChildren() ? null : 'hidden'" />
+                    <nb-icon class="folder-icon"
+                        [icon]="row.data.icon ?? 'folder-outline'" />
+                    {{ row.data.name }}
+                </td>
+            </ng-container>
+        </table>
     </nb-card>
 
     <nb-card class="listing">
@@ -65,7 +64,7 @@
                 Share folder
             </button>
         </nb-card-header>
-        <nb-card-body class="drop">
+        <nb-card-body>
             <nb-file-drop fullWidth
                 multiple
                 size="small"

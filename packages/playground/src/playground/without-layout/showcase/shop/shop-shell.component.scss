@@ -46,6 +46,14 @@ nb-layout-header ::ng-deep nav {
 .cart {
     position: relative;
     overflow: visible;
+
+    // With its icon alone, the count overlaps the icon's corner.
+    @media (width <= 767.98px) {
+        nb-badge {
+            inset-inline-end: 1rem;
+            inset-block-start: 0.125rem;
+        }
+    }
 }
 
 // Phones: icons only, and no search in the header.

@@ -41,11 +41,14 @@ h1 {
 // The choices as a grid of cards, each a radio: the card lights up with the choice.
 .choices {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
     gap: 0.75rem;
 
     // The radio's own layout, so the card holds the button and the content side by side.
+    // As tall as the row's tallest, so the cards in a row line up.
     ::ng-deep .choice label {
+        box-sizing: border-box;
+        height: 100%;
         display: flex;
         align-items: center;
         gap: 0.5rem;
@@ -141,6 +144,13 @@ h1 {
 .slot-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+
+    // The time picked, filled as the calendar's day picked is.
+    button[aria-pressed=true] {
+        border-color: nb-theme(color-primary-default);
+        background-color: nb-theme(color-primary-default);
+        color: nb-theme(text-control-color);
+    }
 }
 
 .form .fields {

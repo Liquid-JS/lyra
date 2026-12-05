@@ -30,11 +30,13 @@ h1 {
     margin: 0;
     overflow: hidden;
 
+    // Down the side, not over the top, so not rounded as a card's first row is: the card clips its corners.
     img {
         grid-row: 1 / 3;
         width: 100%;
         height: 100%;
         object-fit: cover;
+        border-radius: 0;
     }
 
     @media (width <= 639.98px) {
