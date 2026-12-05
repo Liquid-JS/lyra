@@ -111,7 +111,14 @@ describe('NbMarkdownEditorComponent', () => {
     beforeEach(async () => {
         TestBed.configureTestingModule({
             imports: [NbThemeModule.forRoot()],
-            providers: [provideNbTexts({ markdownEditor: { bold: 'Fett', headingLevel: (level) => `Ebene ${level}` } })]
+            providers: [provideNbTexts({
+                markdownEditor: {
+                    bold: 'Fett',
+                    headingLevel: (level) => `Ebene ${level}`,
+                    scroll: 'Scrollen',
+                    autoScroll: 'Automatisch scrollen'
+                }
+            })]
         })
         fixture = TestBed.createComponent(EditorHostComponent)
         host = fixture.componentInstance
@@ -214,6 +221,13 @@ describe('NbMarkdownEditorComponent', () => {
         // The level where the text puts it.
         query('button.heading').click()
         expect(queryAll('.uf-popup [role="menuitem"]').map((item) => item.textContent?.trim())).toContain('Ebene 2')
+    })
+
+    it('should give the scroll sync switch its text and name', async () => {
+        host.previewStyle.set('vertical')
+        await render(fixture)
+        expect(query('.scroll-sync-text').textContent).toBe('Scrollen')
+        expect(query('.scroll-sync input').getAttribute('aria-label')).toBe('Automatisch scrollen')
     })
 
     it('should name the text areas', async () => {

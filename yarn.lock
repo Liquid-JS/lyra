@@ -2585,7 +2585,7 @@ __metadata:
     "@liquid-js/lyr-core": ^22.0.0-alpha.0
     "@liquid-js/qr-code-styling": ^5.7.0-4
     "@liquid-js/qrcode-generator": ^1.1.7
-    "@liquid-js/underflow": ^4.0.0
+    "@liquid-js/underflow": ^4.1.0
     "@videojs/core": ^10.5.0
     "@videojs/media": ^10.5.0
     "@videojs/store": ^10.5.0
@@ -2729,9 +2729,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@liquid-js/underflow@npm:^4.0.0":
-  version: 4.0.0
-  resolution: "@liquid-js/underflow@npm:4.0.0"
+"@liquid-js/underflow@npm:^4.1.1":
+  version: 4.1.1
+  resolution: "@liquid-js/underflow@npm:4.1.1"
   dependencies:
     entities: "npm:^9.0.0"
   peerDependencies:
@@ -6097,7 +6097,7 @@ __metadata:
     "@liquid-js/lyr-security": "workspace:*"
     "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
     "@liquid-js/qrcode-generator": "npm:^1.1.7"
-    "@liquid-js/underflow": "npm:^4.0.0"
+    "@liquid-js/underflow": "npm:^4.1.1"
     chart.js: "npm:^4.6.2"
     date-fns: "npm:^4.4.0"
     dompurify: "npm:^3.5.1"
@@ -8078,7 +8078,7 @@ __metadata:
     "@liquid-js/lyr-core": "workspace:*"
     "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
     "@liquid-js/qrcode-generator": "npm:^1.1.7"
-    "@liquid-js/underflow": "npm:^4.0.0"
+    "@liquid-js/underflow": "npm:^4.1.1"
     "@playwright/test": "npm:^1.65.2"
     "@schematics/angular": "npm:^22.3.0"
     "@stylistic/eslint-plugin": "npm:^6.0.1"
@@ -9639,8 +9639,8 @@ __metadata:
     "@liquid-js/lyr-security": "workspace:*"
     "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
     "@liquid-js/qrcode-generator": "npm:^1.1.7"
-    "@liquid-js/underflow": "npm:^4.0.0"
-    "@videojs/hlsjs-video": "npm:^10.7.1"
+    "@liquid-js/underflow": "npm:^4.1.1"
+    "@videojs/hlsjs-video": "npm:^10.8.0"
     chart.js: "npm:^4.6.2"
     date-fns: "npm:^4.4.0"
     dompurify: "npm:^3.5.1"

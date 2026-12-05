@@ -48,6 +48,13 @@ nb-markdown-editor {
     --uf-selection-bg-color: var(--color-primary-transparent-default);
     --uf-tooltip-bg-color: var(--tooltip-background-color);
     --uf-scroll-sync-color: var(--text-hint-color);
+
+    // Focused from the keyboard, a toolbar button has the frame it has under the pointer, and the switch its border;
+    // both have the halo below instead of an outline.
+    --uf-toolbar-button-focus-border-color: var(--uf-toolbar-button-hover-border-color);
+    --uf-toolbar-button-focus-bg-color: var(--uf-toolbar-button-hover-bg-color);
+    --uf-toolbar-button-focus-outline: none;
+    --uf-scroll-sync-focus-outline: none;
     --uf-switch-bg-color: var(--toggle-basic-background-color);
     --uf-switch-checked-bg-color: var(--color-primary-default);
     --uf-switch-knob-color: var(--background-basic-color-1);
@@ -130,20 +137,23 @@ nb-markdown-editor {
         display: inline-flex;
         align-items: center;
         gap: 0.6875rem;
+        top: auto;
+        vertical-align: middle;
         width: auto;
+        min-width: 0;
         height: auto;
         line-height: var(--toggle-small-text-line-height);
         color: var(--toggle-basic-text-color);
         cursor: var(--toggle-cursor);
 
-        &:before {
-            position: static;
+        .scroll-sync-text {
+            margin: 0;
             font-family: var(--toggle-text-font-family);
             font-size: var(--toggle-small-text-font-size);
             font-weight: var(--toggle-small-text-font-weight);
         }
 
-        &.active:before {
+        &.active .scroll-sync-text {
             color: inherit;
         }
 
@@ -236,12 +246,8 @@ nb-markdown-editor {
         }
     }
 
-    // Focused from the keyboard, a toolbar button has the frame it has under the pointer, and the focus ring a ghost
-    // button has.
+    // The focus ring a ghost button has.
     .uf-toolbar button:not(:disabled):focus-visible {
-        outline: none;
-        border: 1px solid var(--uf-toolbar-button-hover-border-color);
-        background-color: var(--uf-toolbar-button-hover-bg-color);
         box-shadow: 0 0 0 var(--button-outline-width) var(--button-outline-color);
     }
 

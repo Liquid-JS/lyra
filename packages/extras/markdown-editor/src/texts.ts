@@ -44,8 +44,10 @@ export interface NbMarkdownEditorTexts {
     textFormatting: string
     /** Describes the toolbar button whose format the text at the cursor has. */
     activeButton: string
-    autoScrollEnabled: string
-    autoScrollDisabled: string
+    /** The text beside the switch that scrolls the preview with the markdown. */
+    scroll: string
+    /** Names that switch. */
+    autoScroll: string
 
     imageUrl: string
     selectImageFile: string
@@ -115,8 +117,8 @@ const keys: Record<Exclude<keyof NbMarkdownEditorTexts, 'format'>, string> = {
     more: 'More',
     textFormatting: 'Text Formatting',
     activeButton: 'Active Button',
-    autoScrollEnabled: 'Auto scroll enabled',
-    autoScrollDisabled: 'Auto scroll disabled',
+    scroll: 'Scroll',
+    autoScroll: 'Auto scroll',
     imageUrl: 'Image URL',
     selectImageFile: 'Select image file',
     chooseFile: 'Choose a file',
@@ -189,8 +191,8 @@ export function injectNbMarkdownEditorTexts() {
         more: $localize`:@@nb.markdownEditor.more:More`,
         textFormatting: $localize`:@@nb.markdownEditor.textFormatting:Text formatting`,
         activeButton: $localize`:@@nb.markdownEditor.activeButton:Active`,
-        autoScrollEnabled: $localize`:@@nb.markdownEditor.autoScrollEnabled:Auto scroll enabled`,
-        autoScrollDisabled: $localize`:@@nb.markdownEditor.autoScrollDisabled:Auto scroll disabled`,
+        scroll: $localize`:@@nb.markdownEditor.scroll:Scroll`,
+        autoScroll: $localize`:@@nb.markdownEditor.autoScroll:Auto scroll`,
 
         imageUrl: $localize`:@@nb.markdownEditor.imageUrl:Image URL`,
         selectImageFile: $localize`:@@nb.markdownEditor.selectImageFile:Select image file`,

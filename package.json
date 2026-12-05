@@ -96,7 +96,7 @@
         "@liquid-js/lyr-core": "workspace:*",
         "@liquid-js/qr-code-styling": "^5.7.0-4",
         "@liquid-js/qrcode-generator": "^1.1.7",
-        "@liquid-js/underflow": "^4.0.0",
+        "@liquid-js/underflow": "^4.1.1",
         "@playwright/test": "^1.65.2",
         "@schematics/angular": "^22.3.0",
         "@stylistic/eslint-plugin": "^6.0.1",

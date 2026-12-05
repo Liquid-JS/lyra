@@ -385,16 +385,14 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
             const editor = this.editor()
             const validation = this.validation
             const labelledBy = [this.ariaLabelledBy(), validation?.labelledBy()].filter(Boolean).join(' ') || undefined
-            const attributes = {
+            // Names and describes the texts, the markdown and the WYSIWYG one.
+            editor?.setContentAttributes({
                 'aria-label': labelledBy ? undefined : this.ariaLabel(),
                 'aria-labelledby': labelledBy,
-                'aria-invalid': validation?.ariaInvalid() ?? undefined,
+                'aria-invalid': !!validation?.ariaInvalid(),
                 'aria-describedby': validation?.describedBy() ?? undefined,
-                'aria-required': validation?.ariaRequired() ?? undefined
-            }
-            if (editor) {
-                this.label(editor, attributes)
-            }
+                'aria-required': !!validation?.ariaRequired()
+            })
         })
         inject(DestroyRef).onDestroy(() => {
             this.destroyed = true
@@ -566,19 +564,5 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
         checkmark.innerHTML =
             this.iconLibraries.getSvgIcon(SWITCH_CHECKMARK.icon, SWITCH_CHECKMARK.pack)?.icon.getContent() ?? ''
         toggle.append(checkmark)
-    }
-
-    /** Names the texts, the markdown and the WYSIWYG one, leaving out the attributes without a value. */
-    protected label(editor: Editor, attributes: Record<string, string | undefined>) {
-        const { mdEditor, wwEditor } = editor.getEditorElements()
-        for (const text of [mdEditor, wwEditor].map((element) => element.querySelector('.ProseMirror'))) {
-            for (const [name, value] of Object.entries(attributes)) {
-                if (value) {
-                    text?.setAttribute(name, value)
-                } else {
-                    text?.removeAttribute(name)
-                }
-            }
-        }
     }
 }
