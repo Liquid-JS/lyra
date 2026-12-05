@@ -85,6 +85,15 @@ describe('NbTocComponent', () => {
         ])
     })
 
+    it('should set its links in its own font, not a list\'s of the page\'s typography', () => {
+        const toc = fixture.nativeElement.querySelector('nb-toc') as HTMLElement
+        const link = toc.querySelector('a') as HTMLElement
+        // Paragraph 2's 13 px, where a list's items are paragraph 1's 15 px.
+        expect(getComputedStyle(toc).fontSize).toBe('13px')
+        expect(getComputedStyle(link).fontSize).toBe('13px')
+        expect(getComputedStyle(link).lineHeight).toBe(getComputedStyle(toc).lineHeight)
+    })
+
     it('should give headings without an id a unique one from their text, and keep the ids they have', () => {
         expect(headings().map((heading) => heading.id)).toEqual([
             'getting-started',

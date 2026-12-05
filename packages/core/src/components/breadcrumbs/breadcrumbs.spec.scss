@@ -1,10 +1,14 @@
-// The default theme's breadcrumbs styles, which specs don't load otherwise.
+// The default theme's breadcrumbs styles and the page's typography, which specs don't load otherwise.
 @use "@liquid-js/lyr-core/styles/all" as *;
 @use "breadcrumbs.component.theme" as breadcrumbs;
+@use "../../styles/global/overrides";
 
 $nb-enabled-themes: (default);
 
 @include nb-install {
     @include nb-theme-base;
+
+    // The page's typography, whose lists' font the component's own list doesn't take.
+    @include overrides.nb-theme-overrides;
     @include breadcrumbs.nb-breadcrumbs-theme;
 }

@@ -89,6 +89,15 @@ describe('NbBreadcrumbsComponent', () => {
         expect(all('.separator .arrow').length).toBe(2)
     })
 
+    it('should set its breadcrumbs in its own font, not a list\'s of the page\'s typography', () => {
+        const nav = fixture.nativeElement.querySelector('nb-breadcrumbs') as HTMLElement
+        const [link] = all('nb-breadcrumb a')
+        // Paragraph 2's 13 px, where a list's items are paragraph 1's 15 px.
+        expect(getComputedStyle(nav).fontSize).toBe('13px')
+        expect(getComputedStyle(link).fontSize).toBe('13px')
+        expect(getComputedStyle(link).lineHeight).toBe(getComputedStyle(nav).lineHeight)
+    })
+
     it('should show the current page in the basic text colour and the links in the hint colour', () => {
         const [link] = all('nb-breadcrumb a')
         const current = all('nb-breadcrumb').at(-1) as HTMLElement

@@ -8,8 +8,10 @@
         font-weight: nb-theme(breadcrumbs-text-font-weight);
         line-height: nb-theme(breadcrumbs-text-line-height);
 
+        // Its list is its own, in its font, not a list's of the page's typography.
         ol {
             gap: 0 nb-theme(breadcrumbs-gap);
+            font: inherit;
         }
     }
 

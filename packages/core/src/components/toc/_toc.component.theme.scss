@@ -7,6 +7,11 @@
         font-weight: nb-theme(toc-text-font-weight);
         line-height: nb-theme(toc-text-line-height);
 
+        // Its lists are its own, in its font, not a list's of the page's typography.
+        ul {
+            font: inherit;
+        }
+
         a {
             color: nb-theme(toc-text-color);
             padding: nb-theme(toc-item-padding);

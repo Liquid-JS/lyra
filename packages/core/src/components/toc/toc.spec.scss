@@ -1,11 +1,15 @@
-// The default theme's table of contents styles, which specs don't load otherwise.
+// The default theme's table of contents styles and the page's typography, which specs don't load otherwise.
 @use "@liquid-js/lyr-core/styles/all" as *;
 @use "toc.component.theme" as toc;
+@use "../../styles/global/overrides";
 
 $nb-enabled-themes: (default);
 
 @include nb-install {
     @include nb-theme-base;
+
+    // The page's typography, whose lists' font the component's own list doesn't take.
+    @include overrides.nb-theme-overrides;
     @include toc.nb-toc-theme;
 }
 
