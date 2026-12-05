@@ -151,6 +151,12 @@ export class NbChatMessageComponent {
      */
     readonly avatar = input<string>()
 
+    /**
+     * The initials to show without an `avatar`, in place of the ones from the `sender`'s name, e.g. for a name with a
+     * title, as `nb-user`'s `initials`.
+     */
+    readonly initials = input<string>()
+
     readonly avatarStyle = computed<SafeStyle | undefined>(() => {
         const avatar = this.avatar()
         return avatar ? this.domSanitizer.bypassSecurityTrustStyle(`url(${avatar})`) : undefined
@@ -167,6 +173,10 @@ export class NbChatMessageComponent {
     readonly customMessageData = input<unknown>()
 
     getInitials(): string {
+        const initials = this.initials()
+        if (initials) {
+            return initials
+        }
         const sender = this.sender()
         if (sender) {
             const names = sender.split(' ')
