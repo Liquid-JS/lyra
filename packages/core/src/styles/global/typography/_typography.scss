@@ -37,6 +37,8 @@
             font-family: nb-theme(text-heading-#{$size}-font-family);
             font-weight: nb-theme(text-heading-#{$size}-font-weight);
             line-height: nb-theme(text-heading-#{$size}-line-height);
+            text-transform: nb-theme(text-heading-#{$size}-text-transform);
+            letter-spacing: nb-theme(text-heading-#{$size}-letter-spacing);
         }
     }
 
@@ -53,6 +55,8 @@
         font-size: nb-theme(text-code-font-size);
         font-weight: nb-theme(text-code-font-weight);
         line-height: nb-theme(text-code-line-height);
+        text-transform: nb-theme(text-code-text-transform);
+        letter-spacing: nb-theme(text-code-letter-spacing);
     }
 
     .subtitle,
@@ -65,6 +69,8 @@
         font-size: nb-theme(text-subtitle-font-size);
         font-weight: nb-theme(text-subtitle-font-weight);
         line-height: nb-theme(text-subtitle-line-height);
+        text-transform: nb-theme(text-subtitle-text-transform);
+        letter-spacing: nb-theme(text-subtitle-letter-spacing);
     }
 
     .subtitle-2 {
@@ -72,6 +78,8 @@
         font-size: nb-theme(text-subtitle-2-font-size);
         font-weight: nb-theme(text-subtitle-2-font-weight);
         line-height: nb-theme(text-subtitle-2-line-height);
+        text-transform: nb-theme(text-subtitle-2-text-transform);
+        letter-spacing: nb-theme(text-subtitle-2-letter-spacing);
     }
 
     // Paragraphs take their container's text colour, the basic one unless a container has its own, e.g. a dark card,
@@ -83,6 +91,8 @@
         font-size: nb-theme(text-paragraph-font-size);
         font-weight: nb-theme(text-paragraph-font-weight);
         line-height: nb-theme(text-paragraph-line-height);
+        text-transform: nb-theme(text-paragraph-text-transform);
+        letter-spacing: nb-theme(text-paragraph-letter-spacing);
     }
 
     .paragraph-2 {
@@ -91,6 +101,8 @@
         font-size: nb-theme(text-paragraph-2-font-size);
         font-weight: nb-theme(text-paragraph-2-font-weight);
         line-height: nb-theme(text-paragraph-2-line-height);
+        text-transform: nb-theme(text-paragraph-2-text-transform);
+        letter-spacing: nb-theme(text-paragraph-2-letter-spacing);
     }
 
     // A link that covers a card or a list item, e.g. its title, is that text, which the card or item shows the states
@@ -144,6 +156,8 @@
         font-size: nb-theme(text-label-font-size);
         font-weight: nb-theme(text-label-font-weight);
         line-height: nb-theme(text-label-line-height);
+        text-transform: nb-theme(text-label-text-transform);
+        letter-spacing: nb-theme(text-label-letter-spacing);
     }
 
     .caption {
@@ -151,6 +165,8 @@
         font-size: nb-theme(text-caption-font-size);
         font-weight: nb-theme(text-caption-font-weight);
         line-height: nb-theme(text-caption-line-height);
+        text-transform: nb-theme(text-caption-text-transform);
+        letter-spacing: nb-theme(text-caption-letter-spacing);
     }
 
     .caption-2 {
@@ -158,6 +174,8 @@
         font-size: nb-theme(text-caption-2-font-size);
         font-weight: nb-theme(text-caption-2-font-weight);
         line-height: nb-theme(text-caption-2-line-height);
+        text-transform: nb-theme(text-caption-2-text-transform);
+        letter-spacing: nb-theme(text-caption-2-letter-spacing);
     }
 
     .caption,
