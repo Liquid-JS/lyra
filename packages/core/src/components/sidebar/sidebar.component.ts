@@ -16,7 +16,7 @@ import {
 } from '@angular/core'
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop'
 import { NavigationEnd, Router } from '@angular/router'
-import { combineLatest, fromEvent, Observable } from 'rxjs'
+import { combineLatest, fromEvent, merge, Observable } from 'rxjs'
 import { filter, map } from 'rxjs/operators'
 
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbMediaBreakpoint, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵnbSwipeToDismiss as nbSwipeToDismiss } from '@liquid-js/lyr-core/base'
@@ -110,7 +110,8 @@ export class NbSidebarFooterComponent {}
  * The sidebar then has no shadow, and the header can't be `fixed`.
  *
  * A sidebar that overlays the content, as a `fixed` or a responsive one does on smaller screens, can close itself
- * when it's expanded: `closeOnNavigation` closes it when the router navigates or a link in it is picked, and
+ * when it's expanded: `closeOnNavigation` closes it when the router navigates or a link or an action in it is picked,
+ * e.g. a menu item that opens a dialog, and
  * `closeOnOutsideClick` when the user clicks outside it. It then compacts on tablets and collapses otherwise. A
  * click that expands the sidebar, e.g. on a toggle button in the header, doesn't close it.
  *
@@ -401,16 +402,18 @@ export class NbSidebarComponent {
             )
             .subscribe(() => this.closeOverlay())
 
-        // Picking the page that's already open doesn't navigate, so a picked link closes the sidebar too; a menu item
-        // that opens a submenu isn't a pick.
-        fromEvent<MouseEvent>(this.element.nativeElement, 'click')
-            .pipe(
-                filter((event) => {
-                    const link = (event.target as HTMLElement).closest('a[href]')
-                    return this.closeOnNavigation() && !!link && !link.hasAttribute('aria-expanded')
-                }),
-                takeUntilDestroyed()
-            )
+        // Picking the page that's already open doesn't navigate, so a picked link closes the sidebar too, as does an
+        // action, e.g. a menu item that opens a dialog, which Enter and Space pick as well; a menu item that opens a
+        // submenu isn't a pick.
+        const picked = (event: Event) => {
+            const link = (event.target as HTMLElement).closest('a[href], a[role]')
+            return this.closeOnNavigation() && !!link && !link.hasAttribute('aria-expanded')
+        }
+        merge(
+            fromEvent<MouseEvent>(this.element.nativeElement, 'click'),
+            fromEvent<KeyboardEvent>(this.element.nativeElement, 'keydown').pipe(filter((event) => (event.key === 'Enter' || event.key === ' ') && !(event.target as HTMLElement).hasAttribute('href')))
+        )
+            .pipe(filter(picked), takeUntilDestroyed())
             .subscribe(() => this.closeOverlay())
 
         // Whether the sidebar was expanded before the click, so a click that expands it doesn't close it again.

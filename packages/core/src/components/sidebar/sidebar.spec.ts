@@ -320,7 +320,8 @@ class SidebarCloseTestComponent {
 
     readonly menuItems: NbMenuItem[] = [
         { title: 'Page', link: '/page' },
-        { title: 'Section', children: [{ title: 'Child', link: '/child' }] }
+        { title: 'Section', children: [{ title: 'Child', link: '/child' }] },
+        { title: 'Credits' }
     ]
 }
 
@@ -383,6 +384,17 @@ describe('NbSidebarComponent closing', () => {
         expect(sidebar().state()).toBe('expanded')
 
         await click('a[title="Page"]')
+        expect(sidebar().state()).toBe('collapsed')
+    })
+
+    it('should close when an action in it is picked, by a click or by Enter', async () => {
+        await click('a[title="Credits"]')
+        expect(sidebar().state()).toBe('collapsed')
+
+        sidebar().expand()
+        fixture.detectChanges()
+        ;(fixture.nativeElement.querySelector('a[title="Credits"]') as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+        fixture.detectChanges()
         expect(sidebar().state()).toBe('collapsed')
     })
 
