@@ -305,7 +305,7 @@ export class NbChartComponent<TType extends ChartType = ChartType> {
     /** chart.js options, over the theme's. */
     readonly options: InputSignal<ChartOptions<TType> | undefined> = input<ChartOptions<TType>>()
 
-    /** chart.js plugins of this chart only. */
+    /** chart.js plugins of this chart only. Another array makes the chart anew, as chart.js takes them only then. */
     readonly plugins: InputSignal<Array<Plugin<TType>>> = input(new Array<Plugin<TType>>())
 
     /**
@@ -352,6 +352,8 @@ export class NbChartComponent<TType extends ChartType = ChartType> {
             destroyRef.onDestroy(() => fonts.removeEventListener('loadingdone', loaded))
         })
 
+        // The plugins the chart was made with: chart.js takes them only as it makes a chart.
+        let drawnPlugins: Plugin[] | undefined
         // Drawn in the browser only, once rendered with the theme in place, and again as the theme changes.
         afterRenderEffect(() => {
             fontsLoaded()
@@ -374,8 +376,8 @@ export class NbChartComponent<TType extends ChartType = ChartType> {
 
             untracked(() => {
                 let chart = this.chart() as Chart | undefined
-                // chart.js can't change a chart's type in place.
-                if (chart && (chart.config as ChartConfiguration).type !== type) {
+                // chart.js can't change a chart's type or plugins in place.
+                if (chart && ((chart.config as ChartConfiguration).type !== type || plugins !== drawnPlugins)) {
                     chart.destroy()
                     chart = undefined
                 }
@@ -384,6 +386,7 @@ export class NbChartComponent<TType extends ChartType = ChartType> {
                     chart.options = config.options ?? {}
                     chart.update()
                 } else {
+                    drawnPlugins = plugins
                     this.drawn.set(new Chart(this.canvas().nativeElement, config) as unknown as Chart<TType>)
                 }
             })

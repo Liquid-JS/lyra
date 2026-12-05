@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { ChartData, ChartType } from 'chart.js'
+import { ChartData, ChartType, Plugin } from 'chart.js'
 
 import { NbThemeModule, NbThemeService } from '@liquid-js/lyr-core'
 import {
@@ -19,7 +19,7 @@ import {
 @Component({
     template: `
     <div [style.width]="width()">
-      <nb-chart class="plain" [type]="type()" [data]="data()" aria-label="Orders per month" />
+      <nb-chart class="plain" [type]="type()" [data]="data()" [plugins]="plainPlugins()" aria-label="Orders per month" />
       <nb-line-chart class="line" area [labels]="['Jan', 'Feb']" [series]="series()" aria-label="Visits" />
       <nb-line-chart class="target" area [labels]="['Jan', 'Feb']" [series]="targetSeries" />
       <nb-bar-chart class="bar" horizontal stacked [labels]="['Jan', 'Feb']" [series]="series()" />
@@ -60,6 +60,7 @@ class ChartHostComponent {
     ]
     // A dataset on a scale of the chart's own.
     readonly scaledData: ChartData = { labels: ['Jan'], datasets: [{ label: 'Amount', data: [1], yAxisID: 'amount' }] }
+    readonly plainPlugins = signal<Plugin[]>([])
     readonly width = signal('30rem')
     readonly type = signal<ChartType>('bar')
     readonly data = signal<ChartData>({
@@ -137,6 +138,20 @@ describe('nb-chart', () => {
         // A line takes the colour, with a tint under it.
         expect(chartOf('.plain')?.data.datasets[0].borderColor).toBe('#3469d1')
         expect(chartOf('.plain')?.data.datasets[0].backgroundColor).toBe('rgba(52, 105, 209, 0.16)')
+    })
+
+    it('should draw a new chart for new plugins, which chart.js takes only as it makes one', async () => {
+        const first = chartOf('.plain')
+        const line = { id: 'line', afterDraw: () => undefined }
+        host.plainPlugins.set([line])
+        await render()
+        expect(chartOf('.plain')).not.toBe(first)
+        expect(chartOf('.plain')?.config.plugins).toContain(line)
+
+        const second = chartOf('.plain')
+        host.data.update((data) => ({ ...data, labels: ['Mar', 'Apr'] }))
+        await render()
+        expect(chartOf('.plain')).toBe(second)
     })
 
     it('should fill in only the colours a dataset leaves out', async () => {
