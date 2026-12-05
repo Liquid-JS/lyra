@@ -2,6 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join } from 'node:path'
 import type { NgdAreaEntry, NgdDocClass, NgdDocs, NgdExampleContent, NgdOverviewNode } from '../../packages/docs/src/app/docs.model.ts'
 import { slug } from '../../packages/docs/src/pages.ts'
+import { NGD_ICON_CATEGORIES } from '../../packages/docs/src/app/blocks/components/icons-block/icon-categories.ts'
+import { NB_ICONS } from '../../packages/icons/src/generated/icons.ts'
 
 /**
  * The docs as Markdown, for agents and other tools that read text: a `.md` file beside each page, `llms.txt` listing
@@ -13,6 +15,7 @@ import { slug } from '../../packages/docs/src/pages.ts'
 interface Entry {
     type: string
     name: string
+    description?: string
     source?: string | string[]
     block?: string
     children?: Entry[]
@@ -123,6 +126,15 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
                                 .join('\n')}`
                             : ''
                     }
+                    case 'theme-editor':
+                        return THEME_EDITOR
+                    case 'icons':
+                        return iconsText()
+                    case 'example-gallery':
+                        return exampleAppsText(publicDir)
+                    case 'components-overview':
+                        // Listed once every page is known.
+                        return COMPONENTS_LIST
                     default:
                         return `This part of the page is interactive: ${siteUrl}${route}/`
                 }
@@ -148,15 +160,25 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
                     text: sources.map((docClass) => classText(docClass, shown)).join('\n\n')
                 })
             } else if (entry.type === 'page') {
-                const text = blocksText(entry, route)
-                // Its first sentence of text, not a heading or a rule; an interactive page has none to give.
-                const prose = text.replace(/^(#.*|-{3,}|This part of the page is interactive: .*)$/gm, '').trim()
-                pages.push({ route, title: entry.name, area, section, summary: firstSentence(prose), text })
+                // A page that's one interactive block says what it's for, as its description does.
+                const prose = (entry.children ?? []).some((block) => block.block === 'markdown' || block.block === 'component')
+                const text = [prose ? '' : (entry.description ?? ''), blocksText(entry, route)].filter(Boolean).join('\n\n')
+                // Its first sentence of text, not a heading or a rule.
+                const first = text.replace(/^(#.*|-{3,}|This part of the page is interactive: .*)$/gm, '').trim()
+                pages.push({ route, title: entry.name, area, section, summary: firstSentence(first), text })
             }
         }
     }
     for (const area of structure) {
         visit(area.children as Entry[], area.path, area.name)
+    }
+    // The components' pages, by their sections, for the page that lists them; services aren't components.
+    const components = pages.filter((page) => page.route.startsWith('components/') && page.section && page.section !== 'Services' && !page.text.includes(COMPONENTS_LIST))
+    const componentsList = [...new Set(components.map((page) => page.section))]
+        .map((section) => `## ${section}\n\n${components.filter((page) => page.section === section).map((page) => `- [${page.title}](/${page.route})${page.summary ? `: ${page.summary}` : ''}`).join('\n')}`)
+        .join('\n\n')
+    for (const page of pages) {
+        page.text = page.text.replace(COMPONENTS_LIST, componentsList)
     }
 
     // Links between pages lead to their Markdown: a page's route, or one of a component's tabs, e.g. `…/chart/api`.
@@ -207,6 +229,44 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
     }
     writeFileSync(join(dist, 'llms.txt'), lines.join('\n'))
     return pages.length
+}
+
+/** Where the All Components page lists them, once every page is known. */
+const COMPONENTS_LIST = '<!-- components -->'
+
+/** What the Theme Editor makes, for a tool that can't use it. */
+const THEME_EDITOR = [
+    'The editor starts from one of Lyra\'s themes and changes its colours (the primary, each status and the greys), its fonts, its corners and its text sizes, showing them on Lyra\'s components and on the example apps as you go. It names a status whose text reads poorly on its backgrounds, and can give it shades that read.',
+    'It gives the theme as a Sass theme to register and as plain CSS, the component defaults it uses as TypeScript, a Google Fonts link for its fonts, and a script that gives it to the design kit in Sketch.',
+    'To write a theme by hand instead, see [Create custom theme](/theme/customization/create-custom-theme), [Enable customizable theme](/theme/customization/enable-customizable-theme) and [Component defaults](/theme/customization/component-defaults).'
+].join('\n\n')
+
+/** The icons Lyra comes with, by the icons page's categories: each in two looks, filled and with `-outline`. */
+function iconsText(): string {
+    const bases = [...new Set(Object.keys(NB_ICONS).map((name) => name.replace(/-outline$/, '')))]
+    const listed = new Set(NGD_ICON_CATEGORIES.flatMap(({ icons }) => icons))
+    const categories = [...NGD_ICON_CATEGORIES, { name: 'More', icons: bases.filter((base) => !listed.has(base)) }]
+    return [
+        `Lyra comes with ${bases.length} icons. Each is \`<nb-icon icon="name" />\` filled and \`<nb-icon icon="name-outline" />\` outlined, where it has both.`,
+        ...categories
+            .map(({ name, icons }) => ({ name, icons: icons.filter((icon) => icon in NB_ICONS || `${icon}-outline` in NB_ICONS) }))
+            .filter(({ icons }) => icons.length)
+            .map(({ name, icons }) => `## ${name}\n\n${icons.map((icon) => `\`${icon}\``).join(', ')}`)
+    ].join('\n\n')
+}
+
+/** The example apps, by their names and summaries in the gallery's sources, in the order the gallery has them. */
+function exampleAppsText(publicDir: string): string {
+    const gallery = join(publicDir, '..', 'src', 'app', 'blocks', 'components', 'example-gallery-block')
+    const sources = [join(gallery, 'example-apps.ts'), ...['portfolio', 'pulse', 'book', 'summit', 'relay', 'hub', 'learn', 'wallet', 'stay'].map((name) => join(gallery, 'showcases', `${name}.ts`))]
+    const apps = sources
+        .filter((file) => existsSync(file))
+        .flatMap((file) => [...readFileSync(file, 'utf8').matchAll(/\bname: '([^']+)',\s*(?:brand: '[^']*',\s*)?summary:\s*(['"])((?:(?!\2)[^\\]|\\.)*)\2/g)])
+        .map(([, name, , summary]) => `- **${name}**: ${summary.replace(/\\(['"])/g, '$1')}`)
+    return [
+        'Apps made with Lyra, each with its screens, its code and the theme it looks best in, for a phone, a laptop or both. Their code is in the playground: https://github.com/Liquid-JS/lyra/tree/master/packages/playground/src/playground.',
+        apps.join('\n')
+    ].join('\n\n')
 }
 
 /** A class's description, from its overview's text. */
