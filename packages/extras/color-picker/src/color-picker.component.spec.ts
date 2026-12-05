@@ -336,6 +336,23 @@ describe('NbColorPickerComponent', () => {
         expect(host.color.value).toBe('#00d68f')
     })
 
+    it('should keep a colour typed in the dialog with Enter, and return to the field', async () => {
+        await create()
+        await render()
+        field.focus()
+        await userEvent.keyboard('{ArrowDown}')
+        await expect.poll(() => dialog()?.contains(document.activeElement)).toBe(true)
+
+        // The shown one of the picker's fields, the hex value's.
+        const hex = [...(dialog()?.querySelectorAll<HTMLInputElement>('input') ?? [])].find((input) => input.offsetParent) as HTMLInputElement
+        hex.focus()
+        hex.select()
+        await userEvent.keyboard('#00d68f{Enter}')
+        await expect.poll(() => dialog()).toBeNull()
+        expect(document.activeElement).toBe(field)
+        expect(host.color.value).toBe('#00d68f')
+    })
+
     it('should show a colour picked in the colours in the field, which keeps focus', async () => {
         await create()
         await openDialog()
