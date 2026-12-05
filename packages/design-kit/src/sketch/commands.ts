@@ -12,7 +12,7 @@ const applyKitTheme = require('./theme.js') as (options: ThemeOptions) => Promis
 const checkKitDesign = require('./check.js') as (options: CheckOptions) => string
 const mirrorKitDesign = require('./mirror.js') as (options: MirrorOptions) => string
 const unwrapKitStarters = require('./unwrap.js') as (options: UnwrapOptions) => string
-const updateDesignFromKit = require('./update.js') as (options: UpdateOptions) => string
+const updateDesignFromKit = require('./update.js') as (options: UpdateOptions) => Promise<string>
 
 /** Applies the theme on the document's Theme board, or the one it recorded, and says what changed. */
 function applyTheme() {
@@ -98,23 +98,20 @@ function unwrapStarters() {
     }
 }
 
-/** Brings the design's symbols and styles up to date with the kit it uses as a library, and says how many. */
+/** Brings the design's symbols and styles up to date with the kit it uses as a library, and says how many changed. */
 function updateFromKit() {
     const doc = sketch.getSelectedDocument()
     if (!doc) {
         sketch.UI.message('Open a design made with the Lyra design kit first.')
         return
     }
-    try {
-        const { symbols, layerStyles, textStyles, stylesFromMenu } = JSON.parse(updateDesignFromKit({ document: documentName(doc) })) as Record<string, number>
-        sketch.UI.message(`Updated from the kit: ${symbols} symbols, ${layerStyles + textStyles} styles.`)
-        // From the menu the design is in front, where Sketch syncs styles; one it didn't is left to Library Updates.
-        if (stylesFromMenu) {
-            sketch.UI.message(`Updated from the kit: ${symbols} symbols, ${layerStyles + textStyles} styles; ${stylesFromMenu} styles follow with Sketch's Library Updates.`)
-        }
-    } catch (error) {
-        sketch.UI.alert('Lyra update', `The design couldn't be updated: ${String(error)}`)
-    }
+    updateDesignFromKit({ document: documentName(doc) })
+        .then((result) => {
+            const { symbols, layerStyles, textStyles, stylesWithoutLibrary } = JSON.parse(result) as Record<string, number>
+            // A style whose library Sketch doesn't have is left as it is, until the kit is a library again.
+            sketch.UI.message(`Updated from the kit: ${symbols} symbols and ${layerStyles + textStyles} styles changed${stylesWithoutLibrary ? `; ${stylesWithoutLibrary} styles' library is missing: add the kit as a library again` : ''}.`)
+        })
+        .catch((error: unknown) => sketch.UI.alert('Lyra update', `The design couldn't be updated: ${String(error)}`))
 }
 
 // Sketch finds a command's handler among the script's globals, or its exports.

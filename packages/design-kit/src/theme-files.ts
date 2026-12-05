@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 
+import { cssNameOf } from './names.ts'
 import { weightOfFace } from './sketch/theme/values.ts'
 
 /** The kit's colour variables' CSS variables, by name, e.g. `Text/Hint` → `text-hint-color`, given when it's built. */
@@ -66,9 +67,6 @@ function hexOf(colour: FileColour): string {
     return `#${channel(colour.red)}${channel(colour.green)}${channel(colour.blue)}${colour.alpha < 1 ? channel(colour.alpha) : ''}`
 }
 
-/** A name as a class or a custom property has it, e.g. `Eyebrow/Hint` → `eyebrow-hint`. */
-const cssNameOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-
 /** The design's own colour variables, not the kit's, e.g. `Scoreboard/Chalk` → `scoreboard-chalk`, with their colours. */
 function ownColours(document: FileDocument): Array<{ id: string, name: string, property: string, value: string }> {
     return (document.sharedSwatches?.objects ?? [])
@@ -100,6 +98,8 @@ interface FileTextStyle {
                 paragraphStyle?: { maximumLineHeight?: number, alignment?: number }
             }
         }
+        /** Its shadows, inner ones too, e.g. a letterpress's light edge under the letters. */
+        shadows?: Array<{ isEnabled?: boolean, isInnerShadow?: boolean, offsetX: number, offsetY: number, blurRadius: number, color: FileColour & { swatchID?: string } }>
     }
 }
 
@@ -119,6 +119,23 @@ function readDocument(file: string): FileDocument {
     return JSON.parse(document.toString('utf8')) as FileDocument
 }
 
+/**
+ * A face's family as its PostScript name spells it, e.g. `DMMono-Italic` → `DM Mono`, for a family the theme doesn't
+ * name. A variable font's instances may name their upright and italic as families of their own, e.g. `BesleyRoman-Regular`
+ * and `BesleyItalic-Italic`, which are Besley's.
+ */
+const familyOfFace = (face: string) =>
+    face
+        .replace(/-.*/, '')
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+        .replace(/(.) (Roman|Italic)$/, '$1')
+
+const squeezed = (name: string) => name.replace(/[\s_-]/g, '').toLowerCase()
+
+/** Whether a face is of a family, e.g. `BesleyRoman-SemiBold` of Besley, or `DMMono-Italic` of DM Mono. */
+const isOfFamily = (face: string, family: string) => [squeezed(face.split('-')[0]), squeezed(familyOfFace(face))].includes(squeezed(family))
+
 /** A family the app loads: its name, and the weights the design uses it in, upright and italic. */
 interface ThemeFont {
     family: string
@@ -128,10 +145,11 @@ interface ThemeFont {
 
 /**
  * The fonts the app loads for the theme, as Lyra ships none: the families its font variables name, e.g. `font-family-
- * secondary`, unless a stack starts with the system's, e.g. the default monospace one, each with the weights and italics
- * the design's texts use it in, by their faces' names, e.g. `HankenGrotesk-SemiBold` for 600.
+ * secondary`, unless a stack starts with the system's, e.g. the default monospace one, and those of the design's own text
+ * styles, each with the weights and italics the design's texts use it in, by their faces' names, e.g.
+ * `HankenGrotesk-SemiBold` for 600.
  */
-function themeFonts(file: string, theme: RecordedTheme): ThemeFont[] {
+function themeFonts(file: string, theme: RecordedTheme, document: FileDocument): ThemeFont[] {
     const variables: Record<string, string> = { ...KIT_FONTS, ...theme.variables }
     const resolve = (value: string, depth = 0): string => (depth > 5 ? value : value.replace(/var\(--([\w-]+)\)/g, (whole, name: string) => (variables[name] ? resolve(variables[name], depth + 1) : whole)))
     const families = new Set<string>()
@@ -141,6 +159,13 @@ function themeFonts(file: string, theme: RecordedTheme): ThemeFont[] {
             families.add(first)
         }
     }
+    // The families of the design's own text styles that aren't the theme's, e.g. an italic serif for titles.
+    for (const style of document.layerTextStyles?.objects ?? []) {
+        const face = style.value.textStyle?.encodedAttributes?.MSAttributedStringFontAttribute?.attributes?.name
+        if (face && ![...families].some((family) => isOfFamily(face, family))) {
+            families.add(familyOfFace(face))
+        }
+    }
     // The faces the design's texts are in, from its document and pages.
     const faces = new Set<string>()
     for (const data of readZipEntries(readFileSync(file), (name) => name === 'document.json' || name.startsWith('pages/')).values()) {
@@ -148,9 +173,8 @@ function themeFonts(file: string, theme: RecordedTheme): ThemeFont[] {
             faces.add(match[1])
         }
     }
-    const squeezed = (name: string) => name.replace(/[\s_-]/g, '').toLowerCase()
     return [...families].map((family) => {
-        const own = [...faces].filter((face) => squeezed(face.split('-')[0]) === squeezed(family))
+        const own = [...faces].filter((face) => isOfFamily(face, family))
         const weightsOf = (italic: boolean) => [...new Set(own.filter((face) => /italic|oblique/i.test(face) === italic).map(weightOfFace))].sort((a, b) => a - b)
         return { family, weights: weightsOf(false), italic: weightsOf(true) }
     })
@@ -179,7 +203,7 @@ const rem = (pixels: number) => `${Math.round((pixels / 16) * 10000) / 10000}rem
  * the theme's font variables where they're its, its colour variables as theirs, the design's own as the custom
  * properties of the colours file, sizes in rem. A class is the style's name, e.g. `Eyebrow/Hint` → `.eyebrow-hint`.
  */
-function typographyCss(document: FileDocument, theme: RecordedTheme, colours: ReturnType<typeof ownColours>): string | undefined {
+function typographyCss(document: FileDocument, theme: RecordedTheme, colours: ReturnType<typeof ownColours>): { css: string, notes: string[] } | undefined {
     const styles = document.layerTextStyles?.objects ?? []
     if (!styles.length) {
         return undefined
@@ -194,6 +218,7 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         .map(([key, stack]) => ({ key, family: stack.split(',')[0].replace(/["']/g, '').trim() }))
     const lines = [
         `/* ${theme.name}'s own text styles as classes, over its theme's variables: put one on a text, e.g. <span class="eyebrow">. */`,
+        '/* The classes are global: give the app\'s own, e.g. a page section\'s, other names, or what\'s in it takes the style. */',
         '/* Styles named for a size, e.g. Greeting/Laptop and Greeting/Phone, are one class that changes at Lyra\'s breakpoints. */'
     ]
     const declarationsOf = (style: FileTextStyle): string[] => {
@@ -202,8 +227,8 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         const declarations = new Array<string>()
         if (font?.name) {
             const face = font.name
-            const match = families.find((typeface) => face.replace(/-.*/, '').toLowerCase() === typeface.family.replace(/\s/g, '').toLowerCase())
-            const named = match ? `var(--${match.key})` : `"${face.replace(/-.*/, '').replace(/([a-z])([A-Z])/g, '$1 $2')}"`
+            const match = families.find((typeface) => isOfFamily(face, typeface.family))
+            const named = match ? `var(--${match.key})` : `"${familyOfFace(face)}"`
             declarations.push(`font-family: ${named};`, `font-weight: ${weightOfFace(face)};`)
             if (/italic|oblique/i.test(face)) {
                 declarations.push('font-style: italic;')
@@ -223,13 +248,28 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         if (transform === 1 || transform === 2) {
             declarations.push(`text-transform: ${transform === 1 ? 'uppercase' : 'lowercase'};`)
         }
-        const colour = attributes?.MSAttributedStringColorAttribute
-        if (colour) {
-            const variable = colour.swatchID
-                ? (KIT_SWATCHES[swatchNames.get(colour.swatchID) ?? ''] ?? colours.find((own) => own.id === colour.swatchID)?.property)
+        const cssColour = (paint: FileColour & { swatchID?: string }) => {
+            const variable = paint.swatchID
+                ? (KIT_SWATCHES[swatchNames.get(paint.swatchID) ?? ''] ?? colours.find((own) => own.id === paint.swatchID)?.property)
                 : undefined
             const channel = (value: number) => Math.round(value * 255)
-            declarations.push(`color: ${variable ? `var(--${variable})` : `rgba(${channel(colour.red)}, ${channel(colour.green)}, ${channel(colour.blue)}, ${Math.round(colour.alpha * 100) / 100})`};`)
+            return variable ? `var(--${variable})` : `rgba(${channel(paint.red)}, ${channel(paint.green)}, ${channel(paint.blue)}, ${Math.round(paint.alpha * 100) / 100})`
+        }
+        const colour = attributes?.MSAttributedStringColorAttribute
+        if (colour) {
+            declarations.push(`color: ${cssColour(colour)};`)
+        }
+        // Shadows: text-shadow has no inset, so an inner one is noted for the app to draw as it sees fit.
+        const shadows = (style.value.shadows ?? []).filter((shadow) => shadow.isEnabled !== false)
+        const px = (value: number) => (value ? `${value}px` : '0')
+        const shadowText = (shadow: (typeof shadows)[number]) => `${px(shadow.offsetX)} ${px(shadow.offsetY)} ${px(shadow.blurRadius)} ${cssColour(shadow.color)}`
+        const outer = shadows.filter((shadow) => !shadow.isInnerShadow)
+        if (outer.length) {
+            declarations.push(`text-shadow: ${outer.map(shadowText).join(', ')};`)
+        }
+        const inner = shadows.filter((shadow) => shadow.isInnerShadow)
+        if (inner.length) {
+            declarations.push(`/* inner shadow ${inner.map(shadowText).join(', ')}: CSS has none for text */`)
         }
         return declarations
     }
@@ -237,6 +277,7 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
     const SIZES = ['laptop', 'tablet', 'phone'] as const
     const QUERIES: Record<(typeof SIZES)[number], string | undefined> = { laptop: undefined, tablet: '(width < 992px)', phone: '(width < 768px)' }
     const groups = new Map<string, Map<string, FileTextStyle>>()
+    const notes = new Array<string>()
     for (const style of styles) {
         const parts = style.name.split('/')
         const size = parts.length > 1 ? parts[parts.length - 1].trim().toLowerCase() : ''
@@ -254,7 +295,13 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         if (!own) {
             continue
         }
-        lines.push('', `/* ${base}${plain ? '' : `: ${SIZES.filter((size) => group.has(size)).join(', ')}`} */`, `.${className} {`, ...declarationsOf(own).map((declaration) => `  ${declaration}`), '}')
+        // A size the design has no style for, e.g. a phone's, keeps the next wider one's.
+        const missing = plain ? [] : SIZES.filter((size, index) => !group.has(size) && SIZES.slice(0, index).some((wider) => group.has(wider)))
+        const kept = missing.map((size) => `on a ${size}, the ${SIZES.slice(0, SIZES.indexOf(size)).filter((wider) => group.has(wider)).pop() ?? ''}'s`)
+        if (missing.length) {
+            notes.push(`${base} has no ${missing.join(' or ')} size: .${className} is, ${kept.join(', ')}. Add ${missing.map((size) => `${base}/${size[0].toUpperCase()}${size.slice(1)}`).join(' and ')} to the design for its own.`)
+        }
+        lines.push('', `/* ${base}${plain ? '' : `: ${SIZES.filter((size) => group.has(size)).join(', ')}${kept.length ? `; ${kept.join(', ')}` : ''}`} */`, `.${className} {`, ...declarationsOf(own).map((declaration) => `  ${declaration}`), '}')
         for (const size of SIZES) {
             const style = group.get(size)
             const query = QUERIES[size]
@@ -263,7 +310,7 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
             }
         }
     }
-    return `${lines.join('\n')}\n`
+    return { css: `${lines.join('\n')}\n`, notes }
 }
 
 /** The theme a design records: its document's settings hold it under the plugin's identifier, or a script runner's. */
@@ -302,13 +349,13 @@ function main(file: string | undefined, outDir = '.') {
         css: join(outDir, `${theme.id}-theme.css`),
         scss: join(outDir, `${theme.id}-theme.scss`)
     }
-    const fonts = themeFonts(file, theme)
+    const fonts = themeFonts(file, theme, document)
     const { line, googleFonts } = fontsText(fonts)
     const colours = ownColours(document)
     const ownVariables = Object.fromEntries(colours.map((colour) => [colour.property, colour.value]))
     writeFileSync(written.json, `${JSON.stringify({ name: theme.name, id: theme.id, base: theme.base, variables: theme.variables, ...(colours.length ? { colours: ownVariables } : {}), fonts }, null, 2)}\n`)
     // Lyra ships no fonts: the app loads the theme's, e.g. from Google Fonts where they're there.
-    const fontsComment = fonts.length ? `/* Load these fonts in the app, as Lyra ships none: ${line}. From Google Fonts, if they're there: ${googleFonts} */\n` : ''
+    const fontsComment = fonts.length ? `/* Load these fonts in the app, as Lyra ships none: ${line}. From Google Fonts, if they're there: ${googleFonts}, which serves each family's weights at its default optical size and width, as its static files named after the family alone are */\n` : ''
     writeFileSync(written.css, `${fontsComment}${theme.css.endsWith('\n') ? theme.css : `${theme.css}\n`}`)
     writeFileSync(written.scss, theme.scss.endsWith('\n') ? theme.scss : `${theme.scss}\n`)
     // The design's own colours, if it has any, as custom properties.
@@ -320,12 +367,13 @@ function main(file: string | undefined, outDir = '.') {
     const typography = typographyCss(document, theme, colours)
     if (typography) {
         written.typography = join(outDir, `${theme.id}-typography.css`)
-        writeFileSync(written.typography, typography)
+        writeFileSync(written.typography, typography.css)
     }
     console.log(`${theme.name} from ${basename(file)}: ${Object.keys(theme.variables).length} variables → ${Object.values(written).join(', ')}`)
     if (fonts.length) {
         console.log(`Load these fonts in the app, as Lyra ships none: ${line}\nFrom Google Fonts, if they're there: ${googleFonts}`)
     }
+    typography?.notes.forEach((note) => console.log(note))
 }
 
 main(process.argv[2], process.argv[3])

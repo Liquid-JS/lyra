@@ -36,7 +36,8 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         return { ...instance.frame, width: resized ? instance.frame.width : symbol.frame.width, height: symbol.frame.height }
     }
 
-    const unwrapped = new Array<{ from: string, to: string, id: string }>()
+    // Each instance is swapped for a new one: `id` is the new one's, `was` the one it replaced.
+    const unwrapped = new Array<{ from: string, to: string, id: string, was: string }>()
     const unwrap = (instance: sketch.SymbolInstance) => {
         const held = heldBy(instance.master)
         const parent = instance.parent as sketch.Group | undefined
@@ -57,7 +58,7 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
             swapped.frame = frameFor(instance, target)
             restoreOverrides(doc, swapped, savedOverrides(doc, instance))
             swapped.resizeWithSmartLayout()
-            unwrapped.push({ from: instance.master?.name ?? '', to: target.name, id: swapped.id })
+            unwrapped.push({ from: instance.master?.name ?? '', to: target.name, id: swapped.id, was: instance.id })
             instance.remove()
             return
         }
@@ -101,7 +102,7 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         }
         // Sized to its texts, where its symbol grows with them.
         made.resizeWithSmartLayout()
-        unwrapped.push({ from: instance.master?.name ?? '', to: symbol.name, id: made.id })
+        unwrapped.push({ from: instance.master?.name ?? '', to: symbol.name, id: made.id, was: instance.id })
         instance.remove()
     }
     // The starters selected, or in the frames and groups selected.

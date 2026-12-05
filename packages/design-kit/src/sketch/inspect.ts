@@ -1,7 +1,8 @@
 import sketch = require('sketch')
 
 import type { InspectOptions, InspectedLayer } from '../kit.ts'
-import { childrenOf, fileFormatOf, isLocal, openDocument, overridePathOf, unmirrored } from './document.ts'
+import { cssNameOf } from '../names.ts'
+import { childrenOf, fileFormatOf, isLocal, openDocument, overridePathOf, shownText, unmirrored } from './document.ts'
 
 /**
  * A design's screens as JSON, for whoever builds them, e.g. an agent: each layer's place in its screen, its frame's
@@ -58,14 +59,15 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         if (override.swatchValue) {
             return override.swatchValue.name
         }
+        if (override.property === 'stringValue') {
+            return shownText(String(override.value))
+        }
         return typeof override.value === 'object' ? undefined : override.value
     }
 
     /** Whether a layer is a drawing and nothing else: a shape or a picture, or a group of them, e.g. a logo. */
     const isDrawing = (layer: sketch.Layer): boolean =>
         layer.type === 'ShapePath' || layer.type === 'Shape' || layer.type === 'Image' || (layer.type === 'Group' && childrenOf(layer).length > 0 && childrenOf(layer).every(isDrawing))
-    /** A name as a file, class or custom property has it, e.g. `Sodalite/Wash` → `sodalite-wash`. */
-    const cssNameOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     // The files written, so two drawings of one name, e.g. two screens' contours, get a file each.
     const files = new Set<string>()
     /** A drawing of the design's own, written to the `svg` folder by its name: a picture as PNG, the others as SVG. */
@@ -164,8 +166,16 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
                 inspected.component = component
             }
             const overrides: NonNullable<InspectedLayer['overrides']> = {}
+            const looks: NonNullable<InspectedLayer['looks']> = {}
             for (const override of instance.overrides) {
                 if (override.isDefault) {
+                    // Its look as the symbol gives it, e.g. an alert's status, two levels deep at most.
+                    if (override.property === 'layerStyle' && override.path.split('/').length <= 2 && Object.keys(looks).length < 4) {
+                        const style = valueOf(override)
+                        if (typeof style === 'string') {
+                            looks[`${overridePathOf(doc, instance, override)} layerStyle`] = style
+                        }
+                    }
                     continue
                 }
                 const value = valueOf(override)
@@ -175,6 +185,9 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
             }
             if (Object.keys(overrides).length) {
                 inspected.overrides = overrides
+            }
+            if (Object.keys(looks).length) {
+                inspected.looks = looks
             }
             return inspected
         }
@@ -276,6 +289,11 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
  * overrides, its text and font, and its stack as CSS, e.g. `Card · Group · 24,120 384×260 · Card/Outline`.
  */
 function outlineOf(layer: InspectedLayer, depth = 0): string {
+    // A text's first words, e.g. a paragraph's: the JSON has it whole.
+    const shortText = (text: string) => {
+        const flat = text.replace(/\s+/g, ' ')
+        return flat.length > 60 ? `${flat.slice(0, 60)}…` : flat
+    }
     const parts = [
         `${layer.name} · ${layer.type}`,
         `${layer.frame.x},${layer.frame.y} ${layer.frame.width}×${layer.frame.height}`,
@@ -283,11 +301,12 @@ function outlineOf(layer: InspectedLayer, depth = 0): string {
         layer.style,
         layer.fills?.length ? `fills ${layer.fills.join(', ')}` : undefined,
         layer.blend ? `blend ${layer.blend}` : undefined,
-        layer.text !== undefined ? `"${layer.text.replace(/\s+/g, ' ').slice(0, 60)}"` : undefined,
+        layer.text !== undefined ? `"${shortText(layer.text)}"` : undefined,
         layer.font ? [layer.font.postscript ?? layer.font.family, layer.font.size && `${layer.font.size}px`, layer.font.lineHeight && `/${layer.font.lineHeight}`, layer.font.transform].filter(Boolean).join(' ') : undefined,
         layer.color,
         layer.stack?.css,
         layer.overrides ? Object.entries(layer.overrides).map(([key, value]) => `${key}=${String(value)}`).join('; ') : undefined,
+        layer.looks ? `as drawn: ${Object.entries(layer.looks).map(([key, value]) => `${key}=${value}`).join('; ')}` : undefined,
         layer.more ? `${layer.more} more` : undefined,
         layer.shapes ? `a drawing of ${layer.shapes} shapes` : undefined,
         layer.file,

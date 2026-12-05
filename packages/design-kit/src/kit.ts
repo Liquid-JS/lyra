@@ -68,6 +68,11 @@ export interface Layer {
     styled?: boolean
     /** Whether a text's colour is a parameter of the symbol: a look's colour, kept when the symbol is swapped. */
     tinted?: boolean
+    /**
+     * A text's colour where a component's colour variable sets it, e.g. a chat message's `chat-message-text-color`,
+     * which its text style's colour stands for at the kit's theme, e.g. `Text/Control`: the theme colours the text so.
+     */
+    colour?: { variable: string, swatch?: string }
     /** Whether a design sets the layer's fill colour, e.g. a swatch's: an override. */
     recolour?: boolean
     text?: string
@@ -270,6 +275,8 @@ export interface ThemedSymbol {
      * by the instance's name and the layer's, e.g. a tabset's active tab's title, `Active Tab/Title Text`.
      */
     tints?: Record<string, { variable: string, swatch?: string }>
+    /** Its own texts' colours a component's colour variable sets, by layer name, as `tints`, e.g. a chat message's text. */
+    texts?: Record<string, { variable: string, swatch?: string }>
 }
 
 export interface ThemeOptions {
@@ -325,10 +332,15 @@ export interface CheckOptions {
     document: string
     /** Whether to write the Check page, by default. */
     board?: boolean
-    /** How many findings the result lists, 50 by default, so it fits a tool's reply; `next` in it is the next `offset`. */
+    /**
+     * How many rows the result lists, as the Check page has them, e.g. a symbol's instances as one, 50 by default, so it
+     * fits a tool's reply; `next` in it is the next `offset`.
+     */
     limit?: number
-    /** The first finding the result lists, 0 by default. */
+    /** The first row the result lists, 0 by default. */
     offset?: number
+    /** Lists the findings one by one, each with its layer's ID, rather than as rows. */
+    each?: boolean
     /** Lists only the findings of this kind, e.g. `Own drawing`. */
     kind?: string
     /** `false` lists the last check's findings, from the document's `lyra-check` setting, without checking it again. */
@@ -351,7 +363,8 @@ export interface InspectOptions {
     svg?: string
     /**
      * Reads the screens as an outline, a line a layer, indented by depth, with its frame, style, symbol and text, rather
-     * than JSON: a screen's structure at a glance.
+     * than JSON: a screen's structure at a glance, with a text's first 60 characters, `…` where it goes on, as the JSON has
+     * it whole, e.g. for a `layer`.
      */
     outline?: boolean
     /**
@@ -383,6 +396,11 @@ export interface InspectedLayer {
     symbol?: string
     component?: string
     overrides?: Record<string, unknown>
+    /**
+     * The layer styles an instance has from its symbol, where no override changes them, e.g. `Body layerStyle` →
+     * `Alert/Accent/Primary` for an alert placed as it is: its look, which its overrides don't show.
+     */
+    looks?: Record<string, string>
     /** A frame's stack layout, and the same as CSS, e.g. `display: flex; flex-direction: column; gap: 16px`. */
     stack?: { direction: string, gap: number, padding: unknown, align: string, justify: string, css: string }
     layers?: InspectedLayer[]
@@ -416,7 +434,7 @@ export interface UpdateOptions {
 
 export interface ResizeOptions {
     document: string
-    /** The board or frame to resize, by ID. */
+    /** The layer to resize, by ID, e.g. a board, a frame or an instance. */
     layer: string
     width?: number
     height?: number
@@ -454,13 +472,20 @@ export interface OverridesOptions {
     layer: string
     /**
      * The values, by the names of the layers on the override's way and its property, as `inspect.js` names them, e.g.
-     * `Tabs/Tab 2/Title Text stringValue` or `Input/Body layerStyle`. A style, a symbol or a colour variable is given
+     * `Tabs/Tab 2/Title Text stringValue` or `Input/Body layerStyle`, or by the end of that way where only one override
+     * ends so, e.g. `Label Text stringValue` for a starter's `Checkbox/Medium/Checked/Label Text`; one that names the
+     * end of several is left, in the result's `ambiguous`, with theirs. A style, a symbol or a colour variable is given
      * by its name, e.g. `Tag/Filled/Warning/Default`, `Button/Large/Round` or `Text/Control/Warning`, and an image by
      * its file's path, e.g. `{ 'Image image': '/path/to/photo.jpg' }`.
      */
     overrides?: Record<string, string>
     /** Return the instance's overrides as they're named, with their values, e.g. to see what it has before setting any. */
     list?: boolean
+    /**
+     * Keeps texts' `*`, `_`, `[` and `]` as Markdown, which Sketch reads in an override as emphasis and links, e.g. for
+     * a word in italics; by default they're shown as they are, e.g. a transcription's `CHOL[ERA]`.
+     */
+    markdown?: boolean
 }
 
 export interface PlaceOptions {
@@ -473,10 +498,20 @@ export interface PlaceOptions {
     frame: { x: number, y: number, width?: number, height?: number }
     /** Its overrides, as `setOverrides` takes them, e.g. `{ 'Label stringValue': 'Join' }`. */
     overrides?: Record<string, string>
+    /** Keeps texts' Markdown, as `setOverrides`'s `markdown` does. */
+    markdown?: boolean
     /** The kit's path, for a symbol the design doesn't use yet: found in the kit as a library. */
     kit?: string
     /** The layer's name; the symbol's, without one. */
     name?: string
+}
+
+export interface PlaceManyOptions {
+    document: string
+    /** The symbols to place, each as `placeSymbol` takes it, without the document and the kit. */
+    items: Array<Omit<PlaceOptions, 'document' | 'kit'>>
+    /** The kit's path, for symbols the design doesn't use yet. */
+    kit?: string
 }
 
 export interface ActiveTabOptions {
@@ -485,6 +520,14 @@ export interface ActiveTabOptions {
     layer: string
     /** The tab to make active: its title, e.g. `Shed`, or its number from the start, from 1. */
     tab: string | number
+}
+
+export interface PressedOptions {
+    document: string
+    /** The button group's instance, by ID. */
+    layer: string
+    /** The toggle to press: its text, e.g. `60 min`, or its number from the start, from 1. */
+    toggle: string | number
 }
 
 export interface TypographyOptions {
@@ -509,6 +552,8 @@ export interface CheckRow {
     app: string
     boards: string[]
     count: number
+    /** The first few of its layers, by ID, e.g. to inspect one. */
+    ids: string[]
 }
 
 export interface CheckFinding {

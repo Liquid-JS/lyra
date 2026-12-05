@@ -36,6 +36,8 @@ declare module 'sketch' {
         getImportableLayerStyleReferencesForDocument(document: Document): Array<{ readonly name: string, import(): SharedStyle }>
         getImportableTextStyleReferencesForDocument(document: Document): Array<{ readonly name: string, import(): SharedStyle }>
         getImportableSwatchReferencesForDocument(document: Document): Array<{ readonly name: string, import(): Swatch }>
+        /** The library's document, as Sketch has read it, e.g. to compare a copy of its style with its own. */
+        getDocument(): Document
     }
 
     export interface GradientStop {
@@ -112,7 +114,10 @@ declare module 'sketch' {
         style: Style
         getLibrary(): Library | null
         getAllInstancesLayers(): Layer[]
-        /** Updates a library's style from its library; throws where there's no front document, e.g. in an MCP script. */
+        /**
+         * Updates a library's style from its library, in the document whose window is Sketch's main one; throws
+         * where there's none, e.g. while Sketch is behind another app.
+         */
         syncWithLibrary(): boolean
     }
 
@@ -246,9 +251,13 @@ declare module 'sketch' {
     }
 
     export function getDocuments(): Document[]
+    /** The app's libraries, each named after its document's file. */
+    export function getLibraries(): Library[]
     /** The libraries, e.g. one a document at a path is: added to the app's if it isn't yet. */
     export const Library: { getLibraryForDocumentAtPath(path: string): Library }
     export function getSelectedDocument(): Document | undefined
+    /** Opens a file, or brings an open one's window forward, and calls back with it. */
+    export const Document: { open(path: string, callback: (error: unknown, document: Document) => void): void }
     /** A layer as the file format keeps it, read in one call; see file-format.ts. */
     export function fromSketchJSON(json: unknown): Layer
     export function createLayerFromData(data: string, type: 'svg'): Layer

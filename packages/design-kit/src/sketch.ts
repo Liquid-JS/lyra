@@ -207,7 +207,7 @@ function knobsOf(formulas: Record<string, string>): ThemeKnob[] {
     bound.forEach(follow)
     // And the fonts the typographies follow, e.g. `font-family-secondary` for headings and `font-family-mono` for code.
     const typography = Object.keys(TYPOGRAPHY)
-        .flatMap((category) => ['font-family', 'font-size', 'font-weight', 'line-height'].map((suffix) => `text-${category}-${suffix}`))
+        .flatMap((category) => ['font-family', 'font-size', 'font-weight', 'line-height', 'text-transform', 'letter-spacing'].map((suffix) => `text-${category}-${suffix}`))
         .filter((variable) => formulas[variable] !== undefined)
     typography.forEach(follow)
     // A component's own variable that others follow goes with the component, e.g. a slider's track height.
@@ -250,6 +250,7 @@ function themedSymbols(): Record<string, ThemedSymbol> {
             // The components it holds whose colours are overrides, e.g. a tabset's active tab's title, which follow
             // their component's variables, e.g. `route-tabset-tab-active-text-color`.
             const tints: NonNullable<ThemedSymbol['tints']> = {}
+            const texts: NonNullable<ThemedSymbol['texts']> = {}
             const choose = (choices: Starter['overrides'], instance: string) => {
                 for (const [inner, choice] of Object.entries(choices)) {
                     if (choice.tint && choice.follows && !inner.includes('/')) {
@@ -269,6 +270,9 @@ function themedSymbols(): Record<string, ThemedSymbol> {
             const visit = (layer: Layer) => {
                 if (layer.textStyle) {
                     textStyles.add(layer.textStyle)
+                }
+                if (layer.colour) {
+                    texts[layer.name] = layer.colour
                 }
                 if (layer.layerStyle) {
                     layerStyles.add(layer.layerStyle)
@@ -299,7 +303,8 @@ function themedSymbols(): Record<string, ThemedSymbol> {
                 layerStyles: listed(layerStyles),
                 layout: listed(layout),
                 corners: listed(corners),
-                ...(Object.keys(tints).length ? { tints } : {})
+                ...(Object.keys(tints).length ? { tints } : {}),
+                ...(Object.keys(texts).length ? { texts } : {})
             }
         }
         for (const starter of component.starters) {
@@ -444,7 +449,7 @@ function checkData(swatches: Record<string, string>): KitCheck {
  * theme, Lyra › Mirror for right to left makes right-to-left copies of the selected screens, and Lyra › Unwrap
  * starters turns the selected starters into their symbols with their looks, to swap for another size, and Lyra ›
  * Update from kit brings a design's symbols and styles up to date with the kit; double-click the
- * bundle to install it. Beside them, `helpers.js` has `resizeLayer`, `setCalendarMonth`, `setActiveTab`, `setOverrides` and `makeLogo` for scripts that make a
+ * bundle to install it. Beside them, `helpers.js` has `placeSymbol`, `placeSymbols`, `resizeLayer`, `setCalendarMonth`, `setActiveTab`, `setPressed`, `setOverrides` and `makeLogo` for scripts that make a
  * design, `inspect.js` reads a design's screens as JSON, for whoever builds them, and
  * `theme-files.mjs`, run with Node, writes the theme a saved design records to CSS, Sass and JSON files.
  */

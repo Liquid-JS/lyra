@@ -1,6 +1,7 @@
 import sketch = require('sketch')
 
 import { contrast, MINIMUM_CONTRAST } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
+import { cssNameOf } from '../../names.ts'
 import type { Binding, KitTheme, LayerBindings, StyleMeasure, ThemeOptions, ThemeOutcome } from '../../kit.ts'
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
@@ -218,7 +219,11 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const category = typographyOf(name)
         return (
             !!category &&
-            [...['font-size', 'line-height', 'font-weight', 'font-family'].map((suffix) => `text-${category}-${suffix}`), `text-${category.split('-')[0]}-font-family`, ...(category.startsWith('button') ? ['button-filled-text-transform'] : [])].some(moved)
+            [
+                ...['font-size', 'line-height', 'font-weight', 'font-family', 'text-transform', 'letter-spacing'].map((suffix) => `text-${category}-${suffix}`),
+                `text-${category.split('-')[0]}-font-family`,
+                ...(category.startsWith('button') ? ['button-filled-text-transform'] : [])
+            ].some(moved)
         )
     }
 
@@ -460,25 +465,31 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // `route-tabset-tab-active-text-color`: its colour variable, where the variable follows one with that colour, else
     // the colour itself. Only those the theme gives another colour than the kit's change, and those a theme changed before,
     // which the document records, so they go back with the theme.
+    // A symbol's own texts a component's colour sets, e.g. a chat message's, are coloured in the symbol itself.
     const tintedBefore = new Set(readSetting<string[]>(doc, 'lyra-theme-tinted') ?? [])
     const tinted = new Set<string>()
     for (const symbol of localSymbols) {
-        const tints = kit.symbols[symbol.name]?.tints
-        if (!tints) {
+        const { tints = {}, texts = {} } = kit.symbols[symbol.name] ?? {}
+        if (!Object.keys(tints).length && !Object.keys(texts).length) {
             continue
         }
-        const wanted = new Map<string, { colour: string, swatch?: sketch.Swatch }>()
-        for (const [layer, { variable, swatch: kitSwatch }] of Object.entries(tints)) {
-            const colour = colourIn(themed(variable))
-            if (!colour) {
-                continue
+        const wantedOf = (colours: typeof tints) => {
+            const wants = new Map<string, { colour: string, swatch?: sketch.Swatch }>()
+            for (const [layer, { variable, swatch: kitSwatch }] of Object.entries(colours)) {
+                const colour = colourIn(themed(variable))
+                if (!colour) {
+                    continue
+                }
+                const swatch = swatchFor(variable, colour)
+                wants.set(layer, { colour, swatch })
+                if (swatch?.name !== kitSwatch) {
+                    tinted.add(symbol.name)
+                }
             }
-            const swatch = swatchFor(variable, colour)
-            wanted.set(layer, { colour, swatch })
-            if (swatch?.name !== kitSwatch) {
-                tinted.add(symbol.name)
-            }
+            return wants
         }
+        const wanted = wantedOf(tints)
+        const wantedTexts = wantedOf(texts)
         if (!tinted.has(symbol.name) && !tintedBefore.has(symbol.name)) {
             continue
         }
@@ -508,6 +519,23 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                 }
             }
         }
+        const ownTexts = (layer: sketch.Layer): sketch.Text[] =>
+            layer.type === 'Text' ? [layer as sketch.Text] : layer.type === 'Group' || layer.type === 'SymbolMaster' ? (layer as sketch.Group).layers.flatMap(ownTexts) : []
+        for (const text of wantedTexts.size ? ownTexts(symbol) : []) {
+            const want = wantedTexts.get(text.name)
+            if (!want) {
+                continue
+            }
+            const style = text.style
+            if (want.swatch && style.textSwatch?.name !== want.swatch.name) {
+                style.textColor = want.colour
+                style.textSwatch = want.swatch
+                changedSymbols.add(symbol.name)
+            } else if (!want.swatch && String(style.textColor).toLowerCase() !== want.colour) {
+                style.textColor = want.colour
+                changedSymbols.add(symbol.name)
+            }
+        }
     }
     sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme-tinted', [...tinted])
 
@@ -517,9 +545,21 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
      */
     const TYPOGRAPHY_VARIABLES: Partial<Record<StyleMeasure, string>> = { size: 'font-size', lineHeight: 'line-height', weight: 'font-weight', family: 'font-family' }
     const typographyValue = (category: string, measure: StyleMeasure): number | string | undefined => {
-        // A button's case is its appearance's, which the Typography page shows a filled button's of.
+        // A button's case is its appearance's, which the Typography page shows a filled button's of; another
+        // typography's its own, `inherit`, its container's, being none in a text style.
         if (measure === 'transform') {
-            return category.startsWith('button') ? themed('button-filled-text-transform') : undefined
+            const transform = themed(category.startsWith('button') ? 'button-filled-text-transform' : `text-${category}-text-transform`)
+            return transform === 'inherit' ? 'none' : transform
+        }
+        // Letter spacing in pixels, an `em` of the typography's size; `normal` or `inherit` is none.
+        if (measure === 'letterSpacing') {
+            const spacing = category.startsWith('button') ? undefined : themed(`text-${category}-letter-spacing`)
+            if (spacing === undefined) {
+                return undefined
+            }
+            const em = /^(-?[\d.]+)em$/.exec(spacing.trim())
+            const size = numberOf(themed(`text-${category}-font-size`) ?? '')
+            return /^(normal|inherit)$/.test(spacing.trim()) ? 0 : em && size !== undefined ? parseFloat(em[1]) * size : numberOf(spacing)
         }
         const suffix = TYPOGRAPHY_VARIABLES[measure]
         const value = suffix ? themed(`text-${category}-${suffix}`) ?? (measure === 'family' ? themed(`text-${category.split('-')[0]}-font-family`) : undefined) : undefined
@@ -610,7 +650,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                 missingFaces.set(key, missing)
             }
         }
-        if (letterSpacing !== undefined) {
+        // None where the style has none stays as it is, not 0, which looks the same.
+        if (letterSpacing !== undefined && (letterSpacing !== 0 || style.kerning)) {
             style.kerning = letterSpacing as number
         }
         if (transform === 'none' || transform === 'uppercase' || transform === 'lowercase') {
@@ -897,6 +938,27 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                 description.text = shown
             }
         })
+        // A sample wider than its column, e.g. a display size in spaced capitals, loses words from its end until it
+        // fits. It starts from its whole text, kept on it, each time, so a smaller size shows all of it again.
+        const column = Math.min(...texts.filter((text) => text.text.includes(' · ')).map((text) => text.frame.x)) - 24
+        for (const sample of Number.isFinite(column) ? texts.filter((text) => Math.abs(text.frame.x - 280) < 1) : []) {
+            const kept = sketch.Settings.layerSettingForKey(sample, 'lyra-sample')
+            const whole = typeof kept === 'string' ? kept : sample.text
+            const words = whole.split(' ')
+            const show = (count: number) => {
+                if (sample.text !== words.slice(0, count).join(' ')) {
+                    sample.text = words.slice(0, count).join(' ')
+                    sample.adjustToFit()
+                }
+            }
+            show(words.length)
+            for (let count = words.length - 1; count > 0 && sample.frame.x + sample.frame.width > column; count--) {
+                show(count)
+            }
+            if (sample.text !== whole) {
+                sketch.Settings.setLayerSettingForKey(sample, 'lyra-sample', whole)
+            }
+        }
         const introduction = texts.find((text) => /^[^.]{1,60}\. Each style/.test(text.text))
         const primary = firstFamily(themed('font-family-primary') ?? '')
         if (introduction && primary && !introduction.text.startsWith(`${primary}.`)) {
@@ -988,6 +1050,16 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                     ? `; text-control-${status}-color sets the text on ${status} fills`
                     : `; ${texts[0]} or ${background}`
         warnings.push(`Contrast: ${colours} is ${ratio.toFixed(1)}:1, under ${MINIMUM_CONTRAST}:1, for ${whats.join(', ')}${fix}`)
+    }
+
+    // A see-through card, e.g. glass over a picture, is a dialog's and a window's too, which then show the page
+    // through them; a design rarely draws one to show it.
+    const card = colourIn(themed('card-background-color'))
+    if (card && parseInt(card.slice(7, 9), 16) < 255) {
+        const windowColour = colourIn(themed('window-background-color'))
+        warnings.push(
+            `Cards: card-background-color is see-through, and so are dialogs, which are cards${windowColour && parseInt(windowColour.slice(7, 9), 16) < 255 ? ', and windows' : ''}: in code, give cards over the page a colour of their own, e.g. \`.cdk-overlay-container nb-card { --card-background-color: … }\`${windowColour && parseInt(windowColour.slice(7, 9), 16) < 255 ? ', and windows window-background-color' : ''}, as the Card page says`
+        )
     }
 
     // The page's padding by width: a theme that sets the widest alone leaves tablets and phones the base theme's, which
@@ -1147,8 +1219,11 @@ function hasTopLevelComma(value: string): boolean {
     return false
 }
 
-/** The name the Sass registers a theme by, which the app provides: its name in lower case, words joined by hyphens. */
-export const themeId = (themeName: string): string => themeName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'custom'
+/**
+ * The name the Sass registers a theme by, which the app provides: its name in lower case without accents, words joined
+ * by hyphens, e.g. `Blåne` → `blane`.
+ */
+export const themeId = (themeName: string): string => cssNameOf(themeName) || 'custom'
 
 /** The theme as the Theme Editor gives it to an app: CSS variables over the base theme, and the Sass that registers it. */
 function themeCode(themeName: string, baseTheme: string, own: Variables): { css: string, scss: string } {

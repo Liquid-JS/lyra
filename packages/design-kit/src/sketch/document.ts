@@ -3,10 +3,11 @@ import sketch = require('sketch')
 import type { FileColour, FileLayer } from './file-format.ts'
 
 /**
- * A path as the same file has it however it's reached: Sketch gives a path encoded, e.g. spaces as `%20`, and macOS's
- * `/tmp`, `/var` and `/etc` are links to `/private/…`, which Sketch gives either way.
+ * A path as the same file has it however it's reached: Sketch gives a path encoded, e.g. spaces as `%20`, with accented
+ * letters, e.g. `å`, as a letter and its accent, and macOS's `/tmp`, `/var` and `/etc` are links to `/private/…`, which
+ * Sketch gives either way.
  */
-export const samePath = (path: string): string => decodeURIComponent(path).replace(/^\/private\/(tmp|var|etc)\//, '/$1/')
+export const samePath = (path: string): string => decodeURIComponent(path).normalize('NFC').replace(/^\/private\/(tmp|var|etc)\//, '/$1/')
 
 /** An open document by its path, or by its ID: copies of a file share its ID, so a path finds the right one. */
 export function openDocument(pathOrId: string): sketch.Document {
@@ -16,10 +17,19 @@ export function openDocument(pathOrId: string): sketch.Document {
         opened.find((candidate) => candidate.path && samePath(String(candidate.path)) === wanted) ??
         opened.find((candidate) => candidate.id === pathOrId)
     if (!found) {
-        throw new Error(`No open document ${pathOrId}`)
+        throw new Error(`No open document ${pathOrId}: open it first, with sketch.Document.open(path, callback)`)
     }
     return found
 }
+
+/**
+ * A text override's text as Sketch keeps it: Sketch reads an override as Markdown, its emphasis with `*` and `_` and
+ * its links with `[` and `]`, e.g. a transcription's `CHOL[ERA]`, which a backslash before them keeps as they are.
+ */
+export const overrideText = (text: string): string => text.replace(/[*_[\]]/g, '\\$&')
+
+/** An override's text as it shows, without the backslashes `overrideText` gives it. */
+export const shownText = (text: string): string => text.replace(/\\([*_[\]])/g, '$1')
 
 /** How the scripts name a document: by its path, as copies of a file share its ID; by its ID before it's saved. */
 export const documentName = (doc: sketch.Document): string => (doc.path ? decodeURIComponent(String(doc.path)) : doc.id)

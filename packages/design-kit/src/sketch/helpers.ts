@@ -1,17 +1,22 @@
 import sketch = require('sketch')
 
-import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PlaceOptions, ResizeOptions } from '../kit.ts'
-import { childrenOf, openDocument, overridePathOf } from './document.ts'
+import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ResizeOptions } from '../kit.ts'
+import { childrenOf, openDocument, overridePathOf, overrideText, samePath, shownText, unmirrored } from './document.ts'
 
 /**
  * Resizes a board or a frame without scaling what's in it, as Sketch does when a script sets its frame: its layers
- * keep their places and sizes, e.g. a screen made taller for a longer page.
+ * keep their places and sizes, e.g. a screen made taller for a longer page. Any other layer, e.g. an instance, takes
+ * the size as setting its frame gives it, an instance's laid out as its symbol lays it out.
  */
 export function resizeLayer(options: ResizeOptions): string {
     const doc = openDocument(options.document)
     const layer = doc.getLayerWithID(options.layer)
-    if (!layer || (layer.type !== 'Artboard' && layer.type !== 'Group')) {
-        throw new Error(`No board or frame ${options.layer} in the document`)
+    if (!layer) {
+        throw new Error(`No layer ${options.layer} in the document`)
+    }
+    if (layer.type !== 'Artboard' && layer.type !== 'Group') {
+        layer.frame = { ...layer.frame, width: options.width ?? layer.frame.width, height: options.height ?? layer.frame.height }
+        return JSON.stringify({ layer: layer.name, width: layer.frame.width, height: layer.frame.height, kept: 0 })
     }
     // Everything in it, outermost first, but inside instances, which their symbols lay out.
     const kept = new Array<{ layer: sketch.Layer, frame: sketch.Rectangle }>()
@@ -191,6 +196,166 @@ export function setActiveTab(options: ActiveTabOptions): string {
     return JSON.stringify({ from: current.title, active: target.title, changed })
 }
 
+/** A button group's toggle by its layer's name, e.g. `Pressed Toggle` or `Toggle 2`, and its text's. */
+const TOGGLE = /^(?:Pressed )?Toggle(?: \d+)?$/
+const toggleTextOf = (toggle: string) => toggle.replace(/Toggle( \d+)?$/, 'Toggle Text$1')
+
+/**
+ * Presses another of a button group instance's toggles, by its text or its number from the start: the pressed
+ * toggle's look, its style and its text's style and colour, swaps with the toggle named, as code presses any of them.
+ * Each keeps its own text.
+ */
+export function setPressed(options: PressedOptions): string {
+    const doc = openDocument(options.document)
+    const instance = doc.getLayerWithID(options.layer) as sketch.SymbolInstance | undefined
+    if (instance?.type !== 'SymbolInstance' || !unmirrored(instance.master?.name ?? '').startsWith('Button Group/')) {
+        throw new Error(`${options.layer} isn't a button group's instance`)
+    }
+    const styleOf = (override: sketch.Override | undefined) => (override ? (doc.getSharedLayerStyleWithID(String(override.value))?.name ?? '') : '')
+    // Read once: each read gives new overrides, which aren't the same objects.
+    const overrides = instance.overrides
+    // Each of the symbol's layers' place from its start, also in a starter's group; an override's layer has no parent
+    // to work it out from.
+    const xs = new Map<string, number>()
+    const measure = (container: sketch.Layer, offset: number) => {
+        for (const child of childrenOf(container)) {
+            xs.set(child.id, offset + child.frame.x)
+            const master = child.type === 'SymbolInstance' ? (child as sketch.SymbolInstance).master : undefined
+            measure(master ?? child, offset + child.frame.x)
+        }
+    }
+    if (instance.master) {
+        measure(instance.master, 0)
+    }
+    const xOf = (layer: sketch.Layer) => xs.get(layer.id) ?? layer.frame.x
+    // Its toggles from the start, each with its overrides and its text's, and whether it has the pressed look now.
+    const toggles = overrides
+        .filter((override) => override.property === 'layerStyle' && TOGGLE.test(override.affectedLayer.name))
+        .map((body) => {
+            const text = toggleTextOf(body.affectedLayer.name)
+            const looks = overrides.filter((override) => LOOK_PROPERTIES.includes(override.property) && (override === body || override.affectedLayer.name === text))
+            const title = overrides.find((override) => override.property === 'stringValue' && override.affectedLayer.name === text)
+            return { body, looks, title: String(title?.value ?? ''), pressed: styleOf(body).startsWith('Button Group Pressed Toggle/') }
+        })
+        .sort((a, b) => xOf(a.body.affectedLayer) - xOf(b.body.affectedLayer))
+    // A mirrored symbol's, right to left, start at the right.
+    if (unmirrored(instance.master?.name ?? '') !== instance.master?.name) {
+        toggles.reverse()
+    }
+    const target = typeof options.toggle === 'number' ? toggles[options.toggle - 1] : toggles.find((toggle) => toggle.title === options.toggle)
+    if (!target) {
+        throw new Error(`No toggle ${String(options.toggle)} in ${instance.name}: its toggles are ${toggles.map((toggle) => toggle.title).join(', ')}`)
+    }
+    const current = toggles.find((toggle) => toggle.pressed)
+    if (!current) {
+        throw new Error(`No toggle in ${instance.name} has the pressed look: give one its Button Group Pressed Toggle style`)
+    }
+    let changed = 0
+    for (const from of current === target ? [] : current.looks) {
+        const to = target.looks.find((override) => override.property === from.property && (override === target.body) === (from === current.body))
+        if (to) {
+            const value = from.value
+            from.value = to.value
+            to.value = value
+            changed++
+        }
+    }
+    // The dividers at the pressed toggle's sides take its divider's look, as its border goes over its neighbours' in
+    // code, and the others a plain divider's, by where each is in the group.
+    const dividers = overrides.filter((override) => override.property === 'layerStyle' && /^Button Group (?:Pressed Toggle Right|Toggle Left)\//.test(styleOf(override)))
+    const pressedLook = dividers.find((override) => styleOf(override).startsWith('Button Group Pressed Toggle Right/'))?.value
+    const plainLook = dividers.find((override) => styleOf(override).startsWith('Button Group Toggle Left/'))?.value
+    const sides = [xOf(target.body.affectedLayer), xOf(target.body.affectedLayer) + target.body.affectedLayer.frame.width - 1]
+    if (pressedLook && plainLook) {
+        for (const divider of dividers) {
+            const look = sides.some((side) => Math.abs(xOf(divider.affectedLayer) - side) <= 1.5) ? pressedLook : plainLook
+            if (divider.value !== look) {
+                divider.value = look
+                changed++
+            }
+        }
+    }
+    return JSON.stringify({ from: current.title, pressed: target.title, changed })
+}
+
+/**
+ * The kit's library by its file's path: added to the libraries if it isn't one yet, else the one already added, which
+ * Sketch names after the file, as it won't add a library twice.
+ */
+function kitLibrary(path: string): sketch.Library {
+    try {
+        return sketch.Library.getLibraryForDocumentAtPath(path)
+    } catch (error) {
+        const name = samePath(path).replace(/^.*\//, '').replace(/\.sketch$/, '')
+        const added = sketch.getLibraries().find((library) => library.name.normalize('NFC') === name)
+        if (!added) {
+            throw error
+        }
+        return added
+    }
+}
+
+/** A kind of item a library has, by the reference list it gives a document. */
+type LibraryKind = 'symbols' | 'layerStyles' | 'textStyles' | 'swatches'
+
+/**
+ * What a call finds in the design's libraries by name, looked up once: the libraries the design uses, collected only
+ * when a name isn't the design's own, with `kit` among them, and each library's items of a kind, listed once and kept
+ * by name. A table's cells placed in one call, e.g., list the kit's symbols once rather than for each.
+ */
+function lookupIn(doc: sketch.Document, kit?: string) {
+    let libraries: sketch.Library[] | undefined
+    const listed = new Map<string, Map<string, { import(): unknown }>>()
+    const used = () => {
+        if (!libraries) {
+            const found = new Map<string, sketch.Library>()
+            for (const item of [...doc.swatches, ...doc.sharedLayerStyles, ...doc.sharedTextStyles, ...doc.getSymbols()]) {
+                const library = item.getLibrary()
+                if (library && !found.has(library.id)) {
+                    found.set(library.id, library)
+                }
+            }
+            if (kit) {
+                const library = kitLibrary(kit)
+                found.set(library.id, library)
+            }
+            libraries = [...found.values()]
+        }
+        return libraries
+    }
+    const referencesOf = (library: sketch.Library, kind: LibraryKind) => {
+        const key = `${library.id} ${kind}`
+        let byName = listed.get(key)
+        if (!byName) {
+            byName = new Map()
+            // A library that can't list them, e.g. a stale one, has none.
+            try {
+                const references =
+                    kind === 'symbols'
+                        ? library.getImportableSymbolReferencesForDocument(doc)
+                        : kind === 'layerStyles'
+                            ? library.getImportableLayerStyleReferencesForDocument(doc)
+                            : kind === 'textStyles'
+                                ? library.getImportableTextStyleReferencesForDocument(doc)
+                                : library.getImportableSwatchReferencesForDocument(doc)
+                for (const reference of references) {
+                    if (!byName.has(reference.name)) {
+                        byName.set(reference.name, reference)
+                    }
+                }
+            } catch {
+                // None.
+            }
+            listed.set(key, byName)
+        }
+        return byName
+    }
+    /** The design's own item of the name, else the first of `from`'s, the libraries it uses by default, imported. */
+    return <T extends { name: string }>(kind: LibraryKind, local: T[], name: string, from?: sketch.Library[]): T | undefined =>
+        local.find((item) => item.name === name) ??
+        ((from ?? used()).map((library) => referencesOf(library, kind).get(name)).find(Boolean)?.import() as T | undefined)
+}
+
 /**
  * Places a symbol, e.g. a starter, in a frame at a place and size, with its overrides by name, as `setOverrides` sets
  * them, in one call: the design's copy of it, or the kit's from its library, which `kit`, the kit's path, names for a
@@ -198,33 +363,34 @@ export function setActiveTab(options: ActiveTabOptions): string {
  */
 export function placeSymbol(options: PlaceOptions): string {
     const doc = openDocument(options.document)
+    return JSON.stringify(place(doc, options, lookupIn(doc, options.kit)))
+}
+
+/**
+ * Places several symbols, e.g. a table's cells, as `placeSymbol` places each, in one call that looks the kit up once:
+ * each item has its `symbol`, `parent`, `frame`, and its `overrides` and `name` if any. Returns each one's result in
+ * order; an item that fails has its `error`, and the others are placed.
+ */
+export function placeSymbols(options: PlaceManyOptions): string {
+    const doc = openDocument(options.document)
+    const find = lookupIn(doc, options.kit)
+    return JSON.stringify({
+        placed: options.items.map((item) => {
+            try {
+                return place(doc, { ...item, document: options.document, kit: options.kit }, find)
+            } catch (error) {
+                return { symbol: item.symbol, error: String(error) }
+            }
+        })
+    })
+}
+
+function place(doc: sketch.Document, options: PlaceOptions, find: ReturnType<typeof lookupIn>): object {
     const parent = doc.getLayerWithID(options.parent) as sketch.Group | undefined
     if (!parent) {
         throw new Error(`No layer ${options.parent} in the document to place it in`)
     }
-    const libraries = new Map<string, sketch.Library>()
-    for (const item of [...doc.swatches, ...doc.sharedLayerStyles, ...doc.sharedTextStyles, ...doc.getSymbols()]) {
-        const library = item.getLibrary()
-        if (library && !libraries.has(library.id)) {
-            libraries.set(library.id, library)
-        }
-    }
-    if (options.kit) {
-        const kit = sketch.Library.getLibraryForDocumentAtPath(options.kit)
-        libraries.set(kit.id, kit)
-    }
-    const master =
-        doc.getSymbols().find((symbol) => symbol.name === options.symbol) ??
-        [...libraries.values()]
-            .map((library) => {
-                try {
-                    return library.getImportableSymbolReferencesForDocument(doc).find((reference) => reference.name === options.symbol)
-                } catch {
-                    return undefined
-                }
-            })
-            .find(Boolean)
-            ?.import()
+    const master = find('symbols', doc.getSymbols(), options.symbol)
     if (!master) {
         throw new Error(`No symbol ${options.symbol} in the design${options.kit ? ' or the kit' : ': name the kit\'s path as `kit` for one the design doesn\'t use yet'}`)
     }
@@ -232,8 +398,8 @@ export function placeSymbol(options: PlaceOptions): string {
     instance.parent = parent
     instance.name = options.name ?? master.name
     instance.frame = { x: options.frame.x, y: options.frame.y, width: options.frame.width ?? master.frame.width, height: options.frame.height ?? master.frame.height }
-    const set = options.overrides ? JSON.parse(setOverrides({ document: options.document, layer: instance.id, overrides: options.overrides })) as object : {}
-    return JSON.stringify({ id: instance.id, symbol: master.name, ...set })
+    const set = options.overrides ? overridesOf(doc, instance, { document: options.document, layer: instance.id, overrides: options.overrides, markdown: options.markdown }, find) : {}
+    return { id: instance.id, symbol: master.name, ...set }
 }
 
 /**
@@ -249,28 +415,14 @@ export function setOverrides(options: OverridesOptions): string {
     if (instance?.type !== 'SymbolInstance') {
         throw new Error(`${options.layer} isn't an instance`)
     }
+    return JSON.stringify(overridesOf(doc, instance, options, lookupIn(doc)))
+}
+
+function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, options: OverridesOptions, find: ReturnType<typeof lookupIn>): object {
     // The instance's library, else those the design already uses, e.g. the kit for a symbol of the design's own: not
     // every library the app has, whose names can be alike.
     const master = instance.master?.getLibrary()
-    const used = new Map<string, sketch.Library>()
-    for (const item of [...doc.swatches, ...doc.sharedLayerStyles, ...doc.sharedTextStyles, ...doc.getSymbols()]) {
-        const library = item.getLibrary()
-        if (library && !used.has(library.id)) {
-            used.set(library.id, library)
-        }
-    }
-    const libraries = master ? [master] : [...used.values()]
-    // A library that can't list them, e.g. a stale one, has none.
-    const referencesIn = <T>(library: sketch.Library, references: (library: sketch.Library) => Array<{ name: string, import(): T }>) => {
-        try {
-            return references(library)
-        } catch {
-            return []
-        }
-    }
-    const byName = <T extends { name: string }>(local: T[], references: (library: sketch.Library) => Array<{ name: string, import(): T }>, name: string) =>
-        local.find((item) => item.name === name) ??
-        libraries.map((library) => referencesIn(library, references).find((reference) => reference.name === name)).find(Boolean)?.import()
+    const from = master ? [master] : undefined
     const valueOf = (property: string, value: string): { value?: unknown, swatch?: sketch.Swatch, unknown?: true } => {
         // A fill's or a border's colour, e.g. `color:fill-0`, is a colour variable, as a text's is.
         if (property.startsWith('color:')) {
@@ -278,45 +430,57 @@ export function setOverrides(options: OverridesOptions): string {
         }
         switch (property) {
             case 'layerStyle': {
-                const style = byName(doc.sharedLayerStyles, (library) => library.getImportableLayerStyleReferencesForDocument(doc), value)
+                const style = find('layerStyles', doc.sharedLayerStyles, value, from)
                 return style ? { value: style.id } : { unknown: true }
             }
             case 'textStyle': {
-                const style = byName(doc.sharedTextStyles, (library) => library.getImportableTextStyleReferencesForDocument(doc), value)
+                const style = find('textStyles', doc.sharedTextStyles, value, from)
                 return style ? { value: style.id } : { unknown: true }
             }
             case 'symbolID': {
-                const symbol = byName(doc.getSymbols(), (library) => library.getImportableSymbolReferencesForDocument(doc), value)
+                const symbol = find('symbols', doc.getSymbols(), value, from)
                 return symbol ? { value: symbol.symbolId } : { unknown: true }
             }
             case 'fillColor':
             case 'textColor': {
-                const swatch = byName(doc.swatches, (library) => library.getImportableSwatchReferencesForDocument(doc), value)
+                const swatch = find('swatches', doc.swatches, value, from)
                 return swatch ? { swatch } : { unknown: true }
             }
             case 'image':
                 // A file's path; Sketch takes an image's data, which a layer made from the file has.
                 return { value: new sketch.Image({ image: value }).image }
+            case 'stringValue':
+                return { value: options.markdown ? value : overrideText(value) }
             default:
                 return { value }
         }
     }
     const nameOf = (override: sketch.Override) => `${overridePathOf(doc, instance, override)} ${override.property}`
     if (options.list) {
-        return JSON.stringify({ overrides: Object.fromEntries(instance.overrides.filter((override) => override.editable).map((override) => [nameOf(override), describeValue(doc, override)])) })
+        return { overrides: Object.fromEntries(instance.overrides.filter((override) => override.editable).map((override) => [nameOf(override), describeValue(doc, override)])) }
     }
     const entries = Object.entries(options.overrides ?? {}).sort(([a], [b]) => Number(b.endsWith(' symbolID')) - Number(a.endsWith(' symbolID')))
     const set: string[] = []
     const missing: string[] = []
     // Values found nowhere, e.g. a colour variable's name mistyped, by their overrides.
     const unknown: Record<string, string> = {}
+    // Keys that name the end of several overrides' paths, with those overrides.
+    const ambiguous: Record<string, string[]> = {}
     for (const [key, value] of entries) {
         const at = key.lastIndexOf(' ')
         const [path, property] = [key.slice(0, at), key.slice(at + 1)]
-        // The paths change as symbols are swapped, so each is found again.
-        const override = instance.overrides.find((candidate) => candidate.property === property && candidate.editable && overridePathOf(doc, instance, candidate) === path)
+        // The paths change as symbols are swapped, so each is found again. A path's end, e.g. `Label Text`, names the
+        // one override whose path ends so, e.g. a starter's `Checkbox/Medium/Checked/Label Text`.
+        const candidates = instance.overrides.filter((candidate) => candidate.property === property && candidate.editable)
+        const exact = candidates.find((candidate) => overridePathOf(doc, instance, candidate) === path)
+        const ending = exact ? [exact] : candidates.filter((candidate) => overridePathOf(doc, instance, candidate).endsWith(`/${path}`))
+        const override = ending.length === 1 ? ending[0] : undefined
         if (!override) {
-            missing.push(key)
+            if (ending.length > 1) {
+                ambiguous[key] = ending.map(nameOf)
+            } else {
+                missing.push(key)
+            }
             continue
         }
         const resolved = valueOf(property, value)
@@ -331,12 +495,12 @@ export function setOverrides(options: OverridesOptions): string {
         }
         set.push(key)
     }
-    const notFound = Object.keys(unknown).length ? { unknown } : {}
+    const notFound = { ...(Object.keys(unknown).length ? { unknown } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}) }
     if (missing.length) {
         const available = instance.overrides.filter((override) => override.editable).map(nameOf)
-        return JSON.stringify({ set, missing, ...notFound, available: available.slice(0, 80) })
+        return { set, missing, ...notFound, available: available.slice(0, 80) }
     }
-    return JSON.stringify({ set, ...notFound })
+    return { set, ...notFound }
 }
 
 /** An override's value as it's set: a style's, a symbol's or a colour variable's name, a text, or `image`. */
@@ -357,6 +521,8 @@ function describeValue(doc: sketch.Document, override: sketch.Override): string 
             return override.swatchValue?.name ?? String(value)
         case 'image':
             return 'image'
+        case 'stringValue':
+            return shownText(String(value))
         default:
             return String(value)
     }

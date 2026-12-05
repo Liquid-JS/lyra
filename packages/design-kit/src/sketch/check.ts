@@ -1,7 +1,8 @@
 import sketch = require('sketch')
 
 import type { CheckFinding, CheckOptions, CheckRow, KitCheck } from '../kit.ts'
-import { childrenOf, fileFormatOf, hexOf, isLocal, isMirroredBoard, openDocument, readSetting, unmirrored } from './document.ts'
+import { cssNameOf } from '../names.ts'
+import { childrenOf, fileFormatOf, hexOf, isLocal, isMirroredBoard, openDocument, readSetting, shownText, unmirrored } from './document.ts'
 import type { FileLayer } from './file-format.ts'
 
 /** A CSS colour, `#rgb`, `#rrggbb`, `#rrggbbaa` or `rgb(…)`, as `#rrggbbaa`, as the API gives colours. */
@@ -32,6 +33,8 @@ const ROLE_GROUPS: Record<ColourRole, string> = { text: 'Text', fill: 'Backgroun
 interface LooseColour {
     colour: string
     role: ColourRole
+    /** The layer it's on, in a drawing, e.g. `Still dots`. */
+    layer?: string
 }
 
 /**
@@ -131,14 +134,15 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         const paints = [...(line ? [] : (style.fills ?? []).map((paint) => ({ paint, role: 'fill' as const }))), ...(style.borders ?? []).map((paint) => ({ paint, role: 'border' as const }))]
         for (const { paint, role } of paints) {
             if (paint.isEnabled !== false && paint.fillType === 0 && paint.color && !paint.color.swatchID && paint.color.alpha > 0) {
-                colours.push({ colour: hexOf(paint.color), role })
+                colours.push({ colour: hexOf(paint.color), role, ...(deep ? { layer: data.name } : {}) })
             }
         }
         const text = style.textStyle?.encodedAttributes.MSAttributedStringColorAttribute
         if (data._class === 'text' && text && !text.swatchID) {
-            colours.push({ colour: hexOf(text), role: 'text' })
+            colours.push({ colour: hexOf(text), role: 'text', ...(deep ? { layer: data.name } : {}) })
         }
-        if (!deep) {
+        // A combined shape's paths take its fill: theirs don't show.
+        if (!deep || data._class === 'shapeGroup') {
             return colours
         }
         const all = [...colours, ...(data.layers ?? []).flatMap((child) => looseColours(child, true))]
@@ -169,9 +173,9 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         return `${rotation ? `, rotated ${-rotation}°` : ''}${shadows.length ? `, ${shadows.join(', ')}` : ''}`
     }
     /** A colour with the colour variable nearest to it, e.g. `#141110ff, nearest Background/Basic/3 (#151211ff)`. */
-    const colourText = ({ colour, role }: LooseColour) => {
+    const colourText = ({ colour, role, layer }: LooseColour) => {
         const close = nearest(colour, role)
-        return `${colour}${close ? `, nearest ${close.name} (${close.color})` : ', no colour variable near it'}`
+        return `${colour}${layer ? ` in ${layer}` : ''}${close ? `, nearest ${close.name} (${close.color})` : ', no colour variable near it'}`
     }
     /** Whether two `#rrggbbaa` colours are the same, but for the rounding of a channel. */
     const sameColour = (a: string, b: string | undefined) => !!b && [1, 3, 5, 7].every((at) => Math.abs(parseInt(a.slice(at, at + 2), 16) - parseInt(b.slice(at, at + 2), 16)) <= 1)
@@ -272,7 +276,14 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             // `Badge`, its `badgeStatus`.
             const part = override.affectedLayer.name.replace(/ \d+$/, '')
             if (shared && owner !== component && owner !== 'typography' && owner !== part && !kit.usedBy[shared.name]?.includes(component) && !heldComponents(layer, override).includes(owner ?? '')) {
-                add('Other look', layer, `${master.name}'s ${override.affectedLayer.name} has ${shared.name}, ${owner ? `a look of ${owner}` : 'a style of the design\'s own'}`, `Custom CSS for the ${component}'s ${override.affectedLayer.name}.`)
+                // A text style of the design's own, e.g. a list item's description in italics, is its class on that part.
+                const own = !owner && override.property === 'textStyle' ? `.${cssNameOf(shared.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, ''))}` : undefined
+                add(
+                    'Other look',
+                    layer,
+                    `${master.name}'s ${override.affectedLayer.name} has ${shared.name}, ${owner ? `a look of ${owner}` : 'a style of the design\'s own'}`,
+                    own ? `The class theme-files.mjs writes for ${shared.name}, ${own}, on the ${component}'s ${override.affectedLayer.name}.` : `Custom CSS for the ${component}'s ${override.affectedLayer.name}.`
+                )
             }
         }
         // A colour of its own on a part, e.g. a star's straw, isn't one of the component's looks.
@@ -314,11 +325,17 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     const covered = new Set<string>()
     /**
      * A header drawn on its own at a card's top, e.g. a title in a font of the design's own over a line: a group as wide
-     * as the card, with text, and a thin border, a line along its bottom or one just under it.
+     * as the card, with text, and a thin border, a line along its bottom or one just under it, and no group of its size
+     * under it, as a list's rows have.
      */
     const cardHeaderOf = (card: sketch.Group): { header: sketch.Group, line?: sketch.Layer } | undefined => {
-        const [top, next] = childrenOf(card).filter((child) => child.hidden !== true).sort((a, b) => a.frame.y - b.frame.y)
+        const [top, next, ...rest] = childrenOf(card).filter((child) => child.hidden !== true).sort((a, b) => a.frame.y - b.frame.y)
         if (top?.type !== 'Group' || top.frame.y > 1 || Math.abs(top.frame.width - card.frame.width) > 1) {
+            return undefined
+        }
+        // A list's first row, with rows like it under it, e.g. a room's over the next rooms'.
+        const alike = (layer: sketch.Layer) => layer.type === 'Group' && Math.abs(layer.frame.width - top.frame.width) <= 1 && Math.abs(layer.frame.height - top.frame.height) <= 1
+        if ([next, ...rest].some((layer) => layer && alike(layer))) {
             return undefined
         }
         const everyLayer = (layer: sketch.Layer): sketch.Layer[] => [layer, ...childrenOf(layer).flatMap(everyLayer)]
@@ -415,6 +432,8 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             return status ? `${status}` : paint.startsWith('#') ? `color '${paint.slice(0, 7)}'` : `colour variable ${paint}`
         }
         const statuses = new Set<string>()
+        // The bars' colours: several are a series each, or one series' own colour per bar, e.g. the current month's.
+        const barColours = new Set<string>()
         let lineWidth: number | undefined
         let pointRadius: number | undefined
         let barRadius: number | undefined
@@ -483,6 +502,9 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 if (mark.mark !== 'point') {
                     statuses.add(mark.status)
                 }
+                if (mark.mark === 'bar') {
+                    barColours.add(mark.status)
+                }
                 continue
             }
             if (layer.type === 'Text') {
@@ -546,6 +568,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             } else if (fill && shape === 'Rectangle') {
                 note('bar', statusOrColour(paintOf(fill)))
                 statuses.add(statusOrColour(paintOf(fill)))
+                barColours.add(statusOrColour(paintOf(fill)))
                 barRadius ??= Math.max(0, ...style.corners.radii)
             } else if (fill) {
                 note('area or slice', statusOrColour(paintOf(fill)))
@@ -581,7 +604,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             'Chart',
             chart,
             `${sizeOf(chart)}: ${kinds.join('; ') || 'no series'}${gridColour ? `, grid in ${gridColour}` : ''}${dashed ? `, ${dashed} dashed (\`dashed: true\`)` : ''}${curved ? ', curved' : ''}${lines && !series.has('point') ? ', without points' : ''}, ${grid ? `${grid} grid or axis line${grid > 1 ? 's' : ''}` : 'no grid'}${markers ? `, ${markers} marker line${markers > 1 ? 's' : ''}` : ''}${bandText}${ticks ? `, ${ticks} axis ticks` : ''}${legend ? `, a legend of ${legend}` : ''}, ${labels} texts${textStyles.size ? ` in ${[...textStyles].join(', ')}` : ''}`,
-            `Lyra's ${lines && gradients ? 'nb-chart type="line" (nb-line-chart takes no gradient)' : lines ? 'nb-line-chart' : series.has('bar') && !series.has('line') ? 'nb-bar-chart' : series.has('slice') || series.has('area or slice') ? 'nb-pie-chart, or nb-chart' : 'nb-chart'}, series in ${[...statuses].join(', ') || 'the palette'}${area ? ', area' : ''}${lines && curved ? ', smooth (Chart.js\'s tension 0.4, which curves through every point; another tension is its options)' : ''}${lines && !series.has('point') ? ', [points]="false"' : ''}${grid ? '' : ', [grid]="false"'}${legendAt ? `, legend="${legendAt}"` : statuses.size > 1 ? ', legend="none"' : ''}${settings.length ? `, and the theme's ${settings.join(', ')}` : ''}. Anything else it draws, e.g. a second scale, a band${markers ? ', a marker line' : ''} or a label at a point, is Chart.js's options and plugins, which the basic charts take as nb-chart does${bands.length ? ': its bands a plugin that fills between two values of the y scale before the datasets draw (beforeDatasetsDraw, with scales.y.getPixelForValue)' : ''}.${gradients ? " A gradient is a dataset's scriptable backgroundColor, made with the canvas's createLinearGradient; its line still takes the palette's colour, or its own borderColor." : ''}`
+            `Lyra's ${lines && gradients ? 'nb-chart type="line" (nb-line-chart takes no gradient)' : lines ? 'nb-line-chart' : series.has('bar') && !series.has('line') ? 'nb-bar-chart' : series.has('slice') || series.has('area or slice') ? 'nb-pie-chart, or nb-chart' : 'nb-chart'}, series in ${[...statuses].join(', ') || 'the palette'}${area ? ', area' : ''}${lines && curved ? ', smooth (Chart.js\'s tension 0.4, which curves through every point; another tension is its options)' : ''}${lines && !series.has('point') ? ', [points]="false"' : ''}${grid ? '' : ', [grid]="false"'}${legendAt ? `, legend="${legendAt}"` : statuses.size > 1 ? ', legend="none"' : ''}${settings.length ? `, and the theme's ${settings.join(', ')}` : ''}. Anything else it draws, e.g. a second scale, a band${markers ? ', a marker line' : ''} or a label at a point, is Chart.js's options and plugins, which the basic charts take as nb-chart does${bands.length ? ': its bands a plugin that fills between two values of the y scale before the datasets draw (beforeDatasetsDraw, with scales.y.getPixelForValue)' : ''}.${barColours.size > 1 ? ' Bars in several colours are a series each, or, as values of one series, its `colors`, a colour per bar, e.g. one that stands out.' : ''}${gradients ? " A gradient is a dataset's scriptable backgroundColor, made with the canvas's createLinearGradient; its line still takes the palette's colour, or its own borderColor." : ''}`
         )
     }
 
@@ -674,7 +697,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             add('Detached', layer, `A detached copy of ${layer.name}`, `Lyra's ${copied} with the inputs the kit's map gives, and custom CSS for what was changed.`)
         }
         // The theme's backdrop under a dialog, as the guide composes one: the dialog's own in the app.
-        if (layer.sharedStyle?.name === 'Effect/Backdrop' || (layer.style?.fills ?? []).some((fill) => fill.swatch?.name === 'Effect/Backdrop')) {
+        if (isBackdrop(layer)) {
             add('Composed', layer, 'A backdrop with Effect/Backdrop', 'The backdrop a dialog or a drawer opens over: Lyra draws it, `overlay-backdrop-background-color`.')
             return
         }
@@ -739,14 +762,20 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         // A drawing made of shapes, e.g. a logo, is one element of the design's own, with the colours it uses.
         if (layer.type === 'Group' && !copied && isDrawing(layer)) {
             const data = fileFormatOf(layer)
-            const count = (part: FileLayer): number => (part.layers?.length ? part.layers.reduce((total, child) => total + count(child), 0) : 1)
+            // A combined shape is one, as an SVG path is.
+            const count = (part: FileLayer): number => (part.layers?.length && part._class !== 'shapeGroup' ? part.layers.reduce((total, child) => total + count(child), 0) : 1)
             const colours = looseColours(data, true)
             const gradients = gradientsOf(data)
+            // A colour that is a colour variable's, e.g. a fill picked by its hex code, follows the theme once linked.
+            const linkable = colours.flatMap((loose) => {
+                const close = nearest(loose.colour, loose.role)
+                return close?.color === loose.colour ? [`${loose.layer ?? 'its colour'} to ${close.name}`] : []
+            })
             add(
                 'Own drawing',
                 layer,
-                `${sizeOf(layer)}, ${count(data)} shapes${colours.length ? `, in ${colours.slice(0, 4).map(colourText).join('; ')}${colours.length > 4 ? ` and ${colours.length - 4} more` : ''}` : ''}${gradients.length ? `, with ${gradients.slice(0, 2).join('; ')}` : ''}${blendText(data)}${placementOf(layer)}`,
-                'The design\'s own element, e.g. an SVG or an image in the app, with the theme\'s variables for colours that follow the theme.'
+                `${sizeOf(layer)}, ${count(data)} shapes${colours.length ? `, in colours not linked to a colour variable: ${colours.slice(0, 4).map(colourText).join('; ')}${colours.length > 4 ? ` and ${colours.length - 4} more` : ''}` : ''}${gradients.length ? `, with ${gradients.slice(0, 2).join('; ')}` : ''}${blendText(data)}${placementOf(layer)}`,
+                `The design's own element, e.g. an SVG or an image in the app, with the theme's variables for colours that follow the theme.${linkable.length ? ` Link ${linkable.slice(0, 3).join(', ')}, for it to follow the theme in the design too.` : ''}`
             )
             return
         }
@@ -797,7 +826,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 transform || undefined
             ]
             // A style named for a size, e.g. `Greeting/Phone`, is the class of its name without it, as theme-files.mjs writes.
-            const className = ownTextStyle.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+            const className = cssNameOf(ownTextStyle.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, ''))
             add('Own text style', layer, `${ownTextStyle.name}: ${textLook.filter(Boolean).join(', ')}`, `A typography class of the app's own, which theme-files.mjs writes with the theme, over its variables: .${className}.`)
         }
         // A kit text style with its font, size, line height or spacing changed on the text: a size of the design's own.
@@ -857,7 +886,10 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
 
     /**
      * The texts' dates with weekdays, e.g. `Tue 2 Dec` or `Tuesday, December 2`, checked against the year most of them,
-     * and the years the design names, have: the dates that year has on another weekday are listed, once each.
+     * and the years the design names, have: the dates that year has on another weekday are listed, once each. A year
+     * beside a month, e.g. `December 2026`, names the design's; one alone, e.g. in a title, only if none is. Where the
+     * dates cross a new year, e.g. December's and January's, those without a year on the design's other side are in
+     * the year beside it.
      */
     function checkWeekdays() {
         const texts: Array<{ text: string, layer: sketch.Layer }> = []
@@ -867,7 +899,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             } else if (layer.type === 'SymbolInstance') {
                 ;(layer as sketch.SymbolInstance).overrides
                     .filter((override) => override.property === 'stringValue' && !override.isDefault)
-                    .forEach((override) => texts.push({ text: String(override.value), layer }))
+                    .forEach((override) => texts.push({ text: shownText(String(override.value)), layer }))
             }
             childrenOf(layer).forEach(collectTexts)
         }
@@ -895,16 +927,25 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             return
         }
         const weekdayIn = (year: number, entry: (typeof dates)[number]) => new Date(Date.UTC(year, entry.month, entry.date)).getUTCDay()
-        // The years the design names, e.g. a calendar's `December 2026`, and the years around today.
-        const named = [...new Set(texts.flatMap(({ text }) => [...text.matchAll(/\b(20\d\d)\b/g)].map((match) => Number(match[1]))))]
+        // The years the design names, e.g. a calendar's `December 2026`, else any it writes, and the years around today.
+        const MONTH_YEAR = new RegExp(`\\b${month}\\s+(?:\\d{1,2}(?:st|nd|rd|th)?,?\\s+)?(20\\d\\d)\\b`, 'gi')
+        const besideMonth = texts.flatMap(({ text }) => [...text.matchAll(MONTH_YEAR)].map((match) => ({ month: MONTHS.indexOf(match[1].slice(0, 3).toLowerCase()), year: Number(match[2]) })))
+        const named = [...new Set(besideMonth.length ? besideMonth.map((entry) => entry.year) : texts.flatMap(({ text }) => [...text.matchAll(/\b(20\d\d)\b/g)].map((match) => Number(match[1]))))]
         const now = new Date().getFullYear()
         const candidates = [...new Set([...named, now - 1, now, now + 1])]
-        const fits = (year: number) => dates.filter((entry) => (entry.year ?? year) === year && weekdayIn(year, entry) === entry.weekday).length
+        // Dates in January or February and in November or December cross a new year: the design is on the side its
+        // `December 2026` names, else the side most of them are, and those on the other side are in the year beside it.
+        const early = dates.filter((entry) => entry.month <= 1).length
+        const late = dates.filter((entry) => entry.month >= 10).length
+        const lateDesign = besideMonth.length ? besideMonth[0].month >= 6 : late >= early
+        const yearOf = (year: number, entry: (typeof dates)[number]) =>
+            entry.year ?? (!early || !late ? year : lateDesign && entry.month <= 1 ? year + 1 : !lateDesign && entry.month >= 10 ? year - 1 : year)
+        const fits = (year: number) => dates.filter((entry) => (entry.year ?? year) === year && weekdayIn(yearOf(year, entry), entry) === entry.weekday).length
         // The year the design names, e.g. on its calendar, that the most dates fit; else the one around today they fit.
         const designYear = (named.length ? named : candidates).sort((a, b) => fits(b) - fits(a))[0]
         const reported = new Set<string>()
         for (const entry of dates) {
-            const inYear = entry.year ?? designYear
+            const inYear = yearOf(designYear, entry)
             const actual = weekdayIn(inYear, entry)
             if (actual !== entry.weekday && !reported.has(entry.phrase)) {
                 reported.add(entry.phrase)
@@ -919,11 +960,67 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         }
     }
 
+    /** A layer with `Effect/Backdrop`, as the guide composes a dialog's or a drawer's backdrop. */
+    function isBackdrop(layer: sketch.Layer) {
+        return layer.sharedStyle?.name === 'Effect/Backdrop' || (layer.style?.fills ?? []).some((fill) => fill.swatch?.name === 'Effect/Backdrop')
+    }
+
+    /**
+     * A screen's padding, on a board with an Adaptive Layout: its content's inset from the board's sides, beside the
+     * theme's padding of nb-layout-column at its width, `layout-padding` from 992 px, `layout-medium-padding` from 768
+     * and `layout-small-padding` below. What spans the board, e.g. a photo, is the page's edge to edge; a frame that
+     * does is looked into.
+     */
+    function checkPagePadding(board: sketch.Layer) {
+        const layout = childrenOf(board).find((layer) => layer.type === 'SymbolInstance' && unmirrored((layer as sketch.SymbolInstance).master?.name ?? '').startsWith('Adaptive Layout/'))
+        if (!layout) {
+            return
+        }
+        const width = board.frame.width
+        const boxes = new Array<{ left: number, right: number }>()
+        const insetsIn = (container: sketch.Layer, offset: number) => {
+            // What's over a backdrop, e.g. a sheet, is a dialog's or a drawer's, which the page's padding doesn't inset.
+            const children = childrenOf(container)
+            const backdrop = children.findIndex(isBackdrop)
+            for (const layer of backdrop < 0 ? children : children.slice(0, backdrop)) {
+                const fromLeft = offset + layer.frame.x
+                const fromRight = width - fromLeft - layer.frame.width
+                if (layer.id === layout.id || layer.hidden === true) {
+                    continue
+                }
+                if (fromLeft > 0.5 && fromRight > 0.5) {
+                    boxes.push({ left: fromLeft, right: fromRight })
+                } else if (layer.type === 'Group' && !isDrawing(layer)) {
+                    insetsIn(layer, fromLeft)
+                }
+            }
+        }
+        insetsIn(board, 0)
+        const variable = width < 768 ? 'layout-small-padding' : width < 992 ? 'layout-medium-padding' : 'layout-padding'
+        const lengths = String(applied?.values?.[variable] ?? '').trim().split(/\s+/).map((value) => parseFloat(value) * (value.endsWith('rem') ? 16 : 1))
+        if (!boxes.length || !lengths.length || lengths.some((length) => !Number.isFinite(length))) {
+            return
+        }
+        // CSS's sides from one to four values: top, right, bottom, left.
+        const [top, right = top, bottom = top, left = right] = lengths
+        const inset = { left: Math.round(Math.min(...boxes.map((box) => box.left))), right: Math.round(Math.min(...boxes.map((box) => box.right))) }
+        if (Math.abs(inset.left - left) > 1 || Math.abs(inset.right - right) > 1) {
+            add(
+                'Page padding',
+                board,
+                `Content ${inset.left} px from the left and ${inset.right} px from the right; the theme's ${variable} gives ${left} and ${right}`,
+                `${variable} in the theme, e.g. \`${[top, inset.right, bottom, inset.left].map((length) => (length ? `${length}px` : '0')).join(' ')}\`, which pads nb-layout-column at this width, or the app's own CSS for this page.`
+            )
+        }
+    }
+
     // The kit's own pages, and its boards elsewhere, e.g. a design's Theme board, aren't the design, nor are the
     // screens mirrored for right to left, copies of the design's.
     // Nor are pages of notes, e.g. a hand-over's.
     for (const page of doc.pages.filter((candidate) => !kit.pages.includes(candidate.name) && !isNotes(candidate.name))) {
-        page.layers.filter((layer) => layer.name !== 'Theme' && layer.name !== 'Check' && !isMirroredBoard(layer)).forEach(visit)
+        const boards = page.layers.filter((layer) => layer.name !== 'Theme' && layer.name !== 'Check' && !isMirroredBoard(layer))
+        boards.forEach(visit)
+        boards.filter((board) => board.type === 'Artboard').forEach(checkPagePadding)
     }
 
     // Dates with their weekdays, e.g. "Tuesday 2 December": an app works them out, so one the design's year doesn't have
@@ -942,7 +1039,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 id: swatch.id,
                 place: 'Colour variables',
                 detail: `${swatch.name}: ${String(swatch.color).toLowerCase()}`,
-                app: `A colour of the app's own, a CSS custom property beside the theme's, --${swatch.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}, which theme-files.mjs writes in the theme's colours file.`
+                app: `A colour of the app's own, a CSS custom property beside the theme's, --${cssNameOf(swatch.name)}, which theme-files.mjs writes in the theme's colours file.`
             })
         }
     }
@@ -980,41 +1077,78 @@ interface StoredCheck {
 }
 
 /**
- * The counts and a page of the findings, of one kind with `kind`, small enough for a tool's reply; `next` is the
- * `offset` of the page after it, where there's one.
+ * The counts and a page of the rows, as the Check page lists them, e.g. a symbol's instances on every board as one, of
+ * one kind with `kind`, small enough for a tool's reply; with `each`, the findings one by one. `next` is the `offset`
+ * of the page after it, where there's one.
  */
 function pageOf(stored: StoredCheck, options: CheckOptions): string {
-    const listed = options.kind ? stored.findings.filter((finding) => finding.kind === options.kind) : stored.findings
+    const ofKind = <T extends { kind: string }>(items: T[]) => (options.kind ? items.filter((item) => item.kind === options.kind) : items)
+    // A check kept before rows were, has its findings alone.
+    const rows = stored.rows ?? [...new Set(stored.findings.map((finding) => finding.kind))].flatMap((kind) => rowsOf(stored.findings.filter((finding) => finding.kind === kind)))
+    const rowCounts: Record<string, number> = {}
+    for (const row of rows) {
+        rowCounts[row.kind] = (rowCounts[row.kind] ?? 0) + 1
+    }
+    const listed = options.each ? ofKind(stored.findings) : ofKind(rows)
     const offset = options.offset ?? 0
     const end = offset + (options.limit ?? 50)
     return JSON.stringify({
         counts: stored.counts,
+        rowCounts,
         total: stored.total,
         checked: stored.checked,
         ...(options.kind ? { kind: options.kind, ofKind: listed.length } : {}),
-        findings: listed.slice(offset, end),
+        [options.each ? 'findings' : 'rows']: listed.slice(offset, end),
         ...(end < listed.length ? { next: end } : {})
     })
 }
 
 /**
  * The findings of a kind as the Check page lists them: the same thing in the same place on several boards, e.g. a logo
- * on every screen, once, with the boards it's on.
+ * on every screen, once, with the boards it's on. Drawings that differ only in their size or a numbered group they're
+ * in, e.g. a chart's bars in `Station 01` to `Station 12`, are one row too, with the sizes they come in.
  */
 function rowsOf(items: CheckFinding[]): CheckRow[] {
     const rows = new Map<string, CheckRow>()
+    const sizes = new Map<CheckRow, Set<string>>()
+    const SIZE = /\d+ × \d+/
+    const unnumbered = (where: string) =>
+        where
+            .split(' › ')
+            .map((part) => part.replace(/\s+\d+$/, ' …'))
+            .join(' › ')
     for (const item of items) {
         const [board, ...rest] = item.place.split(' › ')
         // Instances of one symbol, e.g. ten book covers, are one row wherever they are, as are texts that look alike.
         const where = ['Own component', 'Text without a style', 'Own text style'].includes(item.kind) ? item.detail : [...rest, item.layer].join(' › ')
-        const key = `${where}\n${item.detail}`
-        const row = rows.get(key) ?? { kind: item.kind, where, detail: item.detail, app: item.app, boards: [], count: 0 }
+        const drawing = item.kind === 'Own drawing'
+        const key = drawing ? `${unnumbered(where)}\n${item.detail.replace(SIZE, '')}` : `${where}\n${item.detail}`
+        const row = rows.get(key) ?? { kind: item.kind, where, detail: item.detail, app: item.app, boards: [], count: 0, ids: [] }
+        if (drawing) {
+            if (row.where !== where) {
+                row.where = unnumbered(where)
+            }
+            const size = SIZE.exec(item.detail)?.[0]
+            if (size) {
+                sizes.set(row, (sizes.get(row) ?? new Set()).add(size))
+            }
+        }
         row.count++
+        if (row.ids.length < 5) {
+            row.ids.push(item.id)
+        }
         const on = board || item.layer
         if (!row.boards.includes(on)) {
             row.boards.push(on)
         }
         rows.set(key, row)
+    }
+    for (const [row, found] of sizes) {
+        if (found.size > 1) {
+            const area = (size: string) => size.split(' × ').reduce((total, side) => total * Number(side), 1)
+            const sorted = [...found].sort((a, b) => area(a) - area(b))
+            row.detail = row.detail.replace(SIZE, `${found.size} sizes, ${sorted[0]} to ${sorted[sorted.length - 1]}`)
+        }
     }
     return [...rows.values()]
 }
