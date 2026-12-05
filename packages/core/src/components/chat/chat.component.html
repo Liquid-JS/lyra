@@ -18,6 +18,8 @@
     #scrollable>
     <div class="messages">
         <ng-content select="nb-chat-message" />
+        <!-- Messages control flow chooses, e.g. an @if/@else in an @for, which Angular can't match to a slot. -->
+        <ng-content />
         @if (!messages().length) {
         <p class="no-messages"
             dir="auto">{{ noMessagesPlaceholder() ?? texts().noMessages }}</p>
