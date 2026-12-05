@@ -30,7 +30,7 @@ Start with the install guide and the components' pages. A component's page has i
 
 ## Components
 
-- [All Components](https://liquid-js.github.io/lyra/components/all-components.md)
+- [All Components](https://liquid-js.github.io/lyra/components/all-components.md): Every Lyra component, grouped as the menu groups them, each with its overview, API, theme and examples.
 
 ## Components: Global
 
@@ -115,16 +115,16 @@ Start with the install guide and the components' pages. A component's page has i
 
 ## Examples
 
-- [Example Apps](https://liquid-js.github.io/lyra/examples/example-apps.md)
+- [Example Apps](https://liquid-js.github.io/lyra/examples/example-apps.md): Example apps built with Lyra, each in a theme of its own, with their code:
 
 ## Icons
 
-- [Browse Icons](https://liquid-js.github.io/lyra/icons/browse-icons.md)
+- [Browse Icons](https://liquid-js.github.io/lyra/icons/browse-icons.md): Browse the icons Lyra comes with by category, in outline and fill, and download them or copy how to use them.
 - [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md): `<nb-icon>` shows an `icon="icon-name"` from a `pack="icon-pack"`, or from the default pack without `pack`.
 
 ## Theme
 
-- [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md)
+- [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md): Make a Lyra theme of your own:
 
 ## Theme: Design System
 

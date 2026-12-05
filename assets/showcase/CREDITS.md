@@ -56,3 +56,8 @@ as placeholders, and repackaging them into components, open source included.
   [Test Videos](https://test-videos.co.uk/bigbuckbunny/mp4-h264). `media/meadow.webp` is a frame of it, and
   `media/meadow.en.vtt` captions of our own.
 - `media/melody.m4a`: a melody synthesised for these examples, free to use without conditions.
+
+## Chat
+
+- `chat/sunny.gif`, a sun over hills, and `chat/bot.svg`, a robot's face, drawn for these examples, free to use without
+  conditions.

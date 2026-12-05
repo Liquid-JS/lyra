@@ -160,7 +160,8 @@ export class LayoutSidebarSubheaderComponent {
 The sidebar then has no shadow, and the header can't be `fixed`.
 
 A sidebar that overlays the content, as a `fixed` or a responsive one does on smaller screens, can close itself
-when it's expanded: `closeOnNavigation` closes it when the router navigates or a link in it is picked, and
+when it's expanded: `closeOnNavigation` closes it when the router navigates or a link or an action in it is picked,
+e.g. a menu item that opens a dialog, and
 `closeOnOutsideClick` when the user clicks outside it. It then compacts on tablets and collapses otherwise. A
 click that expands the sidebar, e.g. on a toggle button in the header, doesn't close it.
 
@@ -168,7 +169,8 @@ A `drawer` lies over the page and its header while it's expanded, from the top o
 closes it, as a phone's menu does: a `fixed`
 one whenever it's expanded, e.g. a phone's alone, toggled from its header; a `responsive` one on its collapsed
 breakpoints. Escape closes it too, giving the focus back to what had it as it opened, e.g. its toggle, and so does a
-swipe back toward its side on a touch screen.
+swipe back toward its side on a touch screen. With `swipeToOpen`, a swipe in from the screen's edge on its side opens
+it, too.
 ```html
 <nb-sidebar *nbShownBelow="'md'" fixed drawer state="collapsed" tag="drawer" closeOnNavigation>
   <nb-sidebar-header><nb-user name="Jane Doe" title="Designer" /></nb-sidebar-header>
@@ -265,6 +267,7 @@ export class SidebarCloseComponent {
 - `right`: `boolean` — Places the sidebar on the right, whatever the direction of the page.
 - `start`: `boolean` — Places the sidebar on the start edge of the layout, as it is by default; takes precedence over the others.
 - `state`: `NbSidebarState` — The state; `expanded` by default. The sidebar changes it too, on toggles, breakpoints and closing.
+- `swipeToOpen`: `boolean` — Whether a touch that starts at the screen's edge on the drawer's side and swipes inward opens a collapsed drawer, as many phone apps' menus open. In Safari, a swipe in from the left edge also goes back a page, so a drawer on the left opens this way best in an app added to the home screen.
 - `tag`: `string` — Tells the sidebars apart in `NbSidebarService` when a page has several: a call with a tag reaches the sidebar with that tag, and the sidebars without one.
 
 ### Outputs

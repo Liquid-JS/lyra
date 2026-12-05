@@ -271,7 +271,9 @@ export class ChartStyledComponent {
 Two things Chart.js does that surprise: a legend with `usePointStyle` draws each marker as the dataset's points, so
 `pointStyle: 'line'` is as thick as `pointBorderWidth`, and none where the points have no border; and a scale's
 `stepSize` gives way where `max` isn't a whole number of steps from `min`, e.g. ticks every 315 for a `max` of 1260
-and a `stepSize` of 300: ticks at values of your own are the scale's `afterBuildTicks`.
+and a `stepSize` of 300: ticks at values of your own are the scale's `afterBuildTicks`. Chart.js also animates a
+chart as it's drawn and as its data or size change, for about a second, so a screenshot taken at once has its bars
+flat or its lines low: `options: { animation: false }` draws it at once.
 
 Register the Chart.js parts the app's charts use with `provideNbCharts`, e.g. `NB_LINE_CHART_PARTS`, or Chart.js's
 own, e.g. `ScatterController` or `RadialLinearScale`, in the app's providers or a route's:
@@ -305,8 +307,8 @@ npm install chart.js
 - `aria-label`: `string | undefined` — Names the chart, or tells what it shows, for assistive technologies.
 - `data`: `ChartData<TType>` — The chart's labels and datasets.
 - `options`: `ChartOptions<TType>` — chart.js options, over the theme's.
-- `palette`: `ReadonlyArray<NbChartColor>` — The colours datasets without their own take, in order: statuses, or CSS colours (`NbChartColor`).
-- `plugins`: `Plugin<TType, AnyObject>[]` — chart.js plugins of this chart only.
+- `palette`: `ReadonlyArray<NbChartColor | ReadonlyArray<NbChartColor>>` — The colours datasets without their own take, in order: statuses, or CSS colours (`NbChartColor`); for a dataset of bars, a colour per value too, e.g. one bar that stands out.
+- `plugins`: `Plugin<TType, AnyObject>[]` — chart.js plugins of this chart only. Another array makes the chart anew, as chart.js takes them only then.
 - `type`: `ChartType` — The chart's type, e.g. `line`, `bar` or `pie`.
 
 ### Properties
@@ -338,11 +340,12 @@ A line chart of series over labels, in the theme's colours; register `NB_LINE_CH
 <nb-line-chart [labels]="months" [series]="[{ name: 'Visits', data: visits() }]" aria-label="Visits per month" />
 ```
 
-A series is `{ name, data }`, a value per label, with a `status` whose colour it takes or a `color` of its own; in a
-line chart, `area: false` leaves the area under it empty, e.g. a target's, and `dashed: true` draws it dashed without
-points. Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title,
-and its `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's
-data too.
+A series is `{ name, data }`, a value per label, with a `status` whose colour it takes or a `color` of its own, a
+CSS colour or a theme variable, e.g. `var(--color-info-300)`, which the chart reads where it is; in a line chart,
+`area: false` leaves the area under it empty, e.g. a target's, and `dashed: true` draws it dashed without points.
+Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
+`plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
+too.
 
 ### Inputs
 
@@ -364,9 +367,10 @@ A bar chart of series over labels, in the theme's colours; register `NB_BAR_CHAR
 <nb-bar-chart [labels]="months" [series]="[{ name: 'Orders', data: orders() }]" aria-label="Orders per month" />
 ```
 
-Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
-`plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
-too.
+A series' `colors` give bars colours of their own, over its own, e.g. the current month's: `colors: [undefined,
+undefined, 'var(--color-warning-500)']`. Its `options` are Chart.js's, over the ones its inputs give, for anything
+else Chart.js draws, e.g. a title, and its `plugins` Chart.js's for this chart, e.g. one that draws a marker line or
+a label on a bar; for more, `nb-chart` takes Chart.js's data too.
 
 ### Inputs
 

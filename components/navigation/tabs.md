@@ -189,7 +189,9 @@ export class TabsetWidthComponent {
 
 Tabs short of room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that
 scrolls sideways, keeping the selected tab in view, e.g. a phone's days of the week. In a card, a tab's content is
-padded by the card's `card-padding`, to line up with its header, rather than `tabset-content-padding`.
+padded by the card's `card-padding`, to line up with its header: the tabset's `tabset-content-padding` and
+`tabset-content-small-padding` are the card's, unless set on the tabset itself, e.g. `--tabset-content-padding: 0`
+for a table reaching the card's edges.
 
 `tabIcon` adds an icon to a tab, with or without a title. A `responsive` tab hides its title on screens narrower
 than the theme's `$tabset-tab-text-hide-breakpoint`, keeping the icon: make the window narrower, and the titles
@@ -339,6 +341,9 @@ export class TabsetDisabledComponent {
 </nb-card>
 ```
 
+With `swipe`, a touch swiping the content sideways selects the next or the previous tab, as a phone's tabs often
+do; what scrolls sideways in a tab, e.g. a wide table, scrolls instead.
+
 A tab's content is created with the tabset. Content in an `nbTabContent` template is created when the tab is
 first selected, and kept from then on:
 ```html
@@ -419,6 +424,7 @@ the app navigates in `tabChange`.
 
 - `fullWidth`: `boolean` — The tabs share the tabset's width.
 - `routeParam`: `string` — A route param the tabset selects the tab by: the tab whose `route` is its value.
+- `swipe`: `boolean` — Whether a touch swiping its content sideways selects the next or the previous tab, as a phone's tabs often do, by the page's direction; what scrolls sideways in a tab, e.g. a table, scrolls instead.
 - `wrap`: `boolean` — Whether its tabs wrap their titles onto more lines when they don't fit; without, they stay on one line that scrolls sideways.
 
 ### Outputs

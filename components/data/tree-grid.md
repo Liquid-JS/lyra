@@ -1718,6 +1718,7 @@ export class TreeGridVariantsComponent {
 ### Properties
 
 - `appearance`: `WritableSignal<NbContainerAppearance>` — The appearance in use: the input's, the app's default, or 'outline'.
+- `toggling`: `boolean` — Whether the rows rendered now are shown or hidden by a toggle, so they fade in or out, unlike those a sort, a filter or new data renders.
 
 ### Methods
 

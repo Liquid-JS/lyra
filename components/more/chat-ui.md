@@ -59,7 +59,7 @@ export class ChatShowcaseComponent {
             files,
             user: {
                 name: 'John Doe',
-                avatar: 'https://i.gifer.com/no.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         }
         this.messages.update((messages) => [...messages, message])
@@ -265,7 +265,7 @@ export class ChatTemplateTitleComponent {
             reply: false,
             user: {
                 name: 'Bot',
-                avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                avatar: 'assets/showcase/chat/bot.svg'
             }
         }
     ]
@@ -277,7 +277,7 @@ export class ChatTemplateTitleComponent {
             reply: true,
             user: {
                 name: 'John Doe',
-                avatar: 'https://techcrunch.com/wp-content/uploads/2015/08/safe_image.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         })
     }
@@ -388,7 +388,7 @@ export class ChatConversationShowcaseComponent {
         [longitude]="message.longitude"
         [avatar]="message.user.avatar" />
     }
-    <nb-chat-form (send)="sendMessage($event, 'Jake', 'http://www.reactiongifs.com/r/wnd1.gif', true)"
+    <nb-chat-form (send)="sendMessage($event, 'Jake', 'assets/showcase/people/john-smith.webp', true)"
         [showButton]="false"
         dropFiles />
 </nb-chat>
@@ -407,7 +407,7 @@ export class ChatConversationShowcaseComponent {
         [longitude]="message.longitude"
         [avatar]="message.user.avatar" />
     }
-    <nb-chat-form (send)="sendMessage($event, 'John', 'https://i.gifer.com/no.gif', false)"
+    <nb-chat-form (send)="sendMessage($event, 'John', 'assets/showcase/people/noah-davis.webp', false)"
         [showButton]="false"
         dropFiles />
 </nb-chat>
@@ -473,7 +473,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -488,7 +488,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -503,7 +503,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -518,7 +518,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -533,7 +533,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -547,7 +547,7 @@ export class ChatColorsComponent {
             reply: true,
             user: {
                 name: 'John Doe',
-                avatar: 'https://techcrunch.com/wp-content/uploads/2015/08/safe_image.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         })
     }
@@ -634,7 +634,7 @@ export class ChatSizesComponent {
                     reply: true,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://i.gifer.com/no.gif'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ],
@@ -649,7 +649,7 @@ export class ChatSizesComponent {
                     reply: true,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ],
@@ -664,7 +664,7 @@ export class ChatSizesComponent {
             reply: true,
             user: {
                 name: 'John Doe',
-                avatar: 'https://techcrunch.com/wp-content/uploads/2015/08/safe_image.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         })
     }
@@ -881,7 +881,7 @@ export class ChatCustomMessageComponent implements OnInit {
             type: 'text',
             user: {
                 name: 'John Smith',
-                avatar: 'https://i.gifer.com/no.gif'
+                avatar: 'assets/showcase/people/john-smith.webp'
             }
         })
     }
@@ -899,7 +899,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 date: new Date(),
                 user: {
                     name: 'Jane Doe',
-                    avatar: 'https://i.gifer.com/no.gif'
+                    avatar: 'assets/showcase/people/jane-doe.webp'
                 }
             },
             {
@@ -912,7 +912,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 date: new Date(),
                 user: {
                     name: 'Richard Roe',
-                    avatar: 'https://i.gifer.com/no.gif'
+                    avatar: 'assets/showcase/people/noah-davis.webp'
                 }
             },
             {
@@ -933,7 +933,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 date: new Date(),
                 user: {
                     name: 'Sam Taylor',
-                    avatar: 'https://i.gifer.com/no.gif'
+                    avatar: 'assets/showcase/people/sophie-taylor.webp'
                 }
             },
             {
@@ -944,7 +944,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 date: new Date(),
                 user: {
                     name: 'Sam Taylor',
-                    avatar: 'https://i.gifer.com/no.gif'
+                    avatar: 'assets/showcase/people/sophie-taylor.webp'
                 }
             }
         ]
@@ -1094,7 +1094,7 @@ table {
 - `scrollBottom`: `boolean` — Scrolls to the latest message as messages arrive (default).
 - `size`: `NbComponentSize` — A fixed height: `tiny`, `small`, `medium`, `large` or `giant`. Unset by default.
 - `status`: `NbComponentOrCustomStatus` — Colours the header and the form: `basic` (default), `primary`, `success`, `info`, `warning`, `danger`, `control` or a custom status.
-- `title`: `string` — The title in the header, which also names the list of messages; an `nbChatTitle` template replaces it.
+- `title`: `string` — The title in the header, which also names the list of messages; an `nbChatTitle` template replaces it. Without either, the chat has no header, e.g. in a card whose header names it.
 
 ### Properties
 
@@ -1210,15 +1210,15 @@ export class ChatMessageTypesShowcaseComponent {
         sender="John Doe"
         [reply]="true"
         [date]="date"
-        [files]="[{ url: 'http://www.reactiongifs.com/r/wnd1.gif', type: 'image/gif' }]"
-        avatar="https://i.gifer.com/no.gif" />
+        [files]="[{ url: 'assets/showcase/chat/sunny.gif', type: 'image/gif' }]"
+        avatar="assets/showcase/people/noah-davis.webp" />
     <nb-chat-message message="Image message"
         type="file"
         sender="John Doe"
         [reply]="true"
         [date]="date"
-        [files]="[{ url: 'https://picsum.photos/320/240/?image=387', type: 'image/jpeg' }]"
-        avatar="https://i.gifer.com/no.gif" />
+        [files]="[{ url: 'assets/showcase/stay/cabin-deck.webp', type: 'image/webp' }]"
+        avatar="assets/showcase/people/noah-davis.webp" />
     <nb-chat-message message="Map message"
         type="map"
         sender="John Doe"
@@ -1226,21 +1226,21 @@ export class ChatMessageTypesShowcaseComponent {
         [date]="date"
         [latitude]="53.914321"
         [longitude]="27.5998355"
-        avatar="https://i.gifer.com/no.gif" />
+        avatar="assets/showcase/people/noah-davis.webp" />
     <nb-chat-message message="File message"
         type="file"
         sender="John Doe"
         [reply]="true"
         [date]="date"
         [files]="[{ url: 'http://google.com', icon: 'file-text-outline' }]"
-        [avatar]="'https://i.gifer.com/no.gif'" />
+        [avatar]="'assets/showcase/people/noah-davis.webp'" />
     <nb-chat-message message="Quote message"
         type="quote"
         sender="John Doe"
         [reply]="true"
         quote="Quooted message here"
         [date]="date"
-        avatar="https://i.gifer.com/no.gif" />
+        avatar="assets/showcase/people/noah-davis.webp" />
     <nb-chat-message message="Group of files message"
         type="file"
         sender="John Doe"
@@ -1248,10 +1248,10 @@ export class ChatMessageTypesShowcaseComponent {
         [date]="date"
         [files]="[
       { url: 'http://google.com', icon: 'file-text-outline' },
-      { url: 'https://picsum.photos/320/240/?image=387', type: 'image/jpeg' },
-      { url: 'http://www.reactiongifs.com/r/wnd1.gif', type: 'image/gif' }
+      { url: 'assets/showcase/stay/cabin-deck.webp', type: 'image/webp' },
+      { url: 'assets/showcase/chat/sunny.gif', type: 'image/gif' }
     ]"
-        avatar="https://i.gifer.com/no.gif" />
+        avatar="assets/showcase/people/noah-davis.webp" />
 </nb-chat>
 ```
 
@@ -1281,6 +1281,7 @@ Map message:
 - `date`: `Date` — When the message was sent.
 - `dateFormat`: `string` — `DatePipe` format of the date; `shortTime` by default.
 - `files`: `NbChatMessageFile[]` — The files of a `file` message: `{ url, type }` for an image shown as a preview, `{ url, icon }` for another file.
+- `initials`: `string` — The initials to show without an `avatar`, in place of the ones from the `sender`'s name, e.g. for a name with a title, as `nb-user`'s `initials`.
 - `latitude`: `number` — Latitude of a `map` message.
 - `longitude`: `number` — Longitude of a `map` message.
 - `message`: `string` — The message text.
@@ -1362,7 +1363,7 @@ export class ChatDropComponent {
             reply: true,
             user: {
                 name: 'Bot',
-                avatar: 'https://i.gifer.com/no.gif'
+                avatar: 'assets/showcase/chat/bot.svg'
             }
         }
     ]
@@ -1384,7 +1385,7 @@ export class ChatDropComponent {
             reply: true,
             user: {
                 name: 'John Doe',
-                avatar: 'https://i.gifer.com/no.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         })
     }

@@ -28,7 +28,7 @@ export class ChatTestComponent {
             reply: true,
             user: {
                 name: 'John Doe',
-                avatar: 'https://techcrunch.com/wp-content/uploads/2015/08/safe_image.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         })
     }

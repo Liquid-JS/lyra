@@ -1,0 +1,1 @@
+var o=[{path:`skeleton-showcase.component`,loadComponent:()=>import(`./chunk-BV0nw9E6.js`).then(e=>e.SkeletonShowcaseComponent)}];export{o as SKELETON_ROUTES};

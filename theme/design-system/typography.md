@@ -40,8 +40,8 @@ There are 16 text styles, each a combination of `font-size`, `font-weight`, `lin
 - **2 paragraph** styles for regular text and `<p>`, `.paragraph` and `.paragraph-2`
 - **2 caption** styles for smaller text like tooltips and input captions, `.caption` and `.caption-2`
 - **label** style, used by `<label>`, `.label`
-- **code** style, in the third typeface, used by `<pre>`; `<code>`, `<kbd>` and `<samp>` take its font in their text's
-  size
+- **code** style, in the third typeface, used by `<pre>`, also available as `.code`, e.g. for times in a mono face;
+  `<code>`, `<kbd>` and `<samp>` take its font in their text's size
 - **button** text style, used by buttons
 
 ---

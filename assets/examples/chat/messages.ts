@@ -5,7 +5,7 @@ export const messages = [
         date: new Date(),
         user: {
             name: 'John Doe',
-            avatar: 'https://i.gifer.com/no.gif'
+            avatar: 'assets/showcase/people/noah-davis.webp'
         }
     },
     {
@@ -14,7 +14,7 @@ export const messages = [
         date: new Date(),
         user: {
             name: 'John Doe',
-            avatar: 'https://i.gifer.com/no.gif'
+            avatar: 'assets/showcase/people/noah-davis.webp'
         }
     },
     {
@@ -33,8 +33,8 @@ export const messages = [
         type: 'file',
         files: [
             {
-                url: 'https://i.gifer.com/no.gif',
-                type: 'image/jpeg',
+                url: 'assets/showcase/stay/cabin-deck.webp',
+                type: 'image/webp',
                 icon: false
             }
         ],
@@ -61,7 +61,7 @@ export const messages = [
         type: 'file',
         files: [
             {
-                url: 'https://i.gifer.com/no.gif',
+                url: '#',
                 icon: 'file-text-outline'
             }
         ],

@@ -72,8 +72,39 @@ bootstrapApplication(AppComponent, {
 Lyra's components use the router, so the providers also need `provideRouter(routes)`.
 
 Then import the components you use into your standalone components, for example `imports: [NbLayoutComponent, NbButtonComponent]`.
-Services that need configuration have a provide function, such as `provideNbDialog()`, `provideNbToastr()` or `provideNbMenu()`;
-each component's Installation section lists what it needs.
+Services that need configuration have a provide function, which each component's Installation section names; these are
+all of them:
+
+| Provider                | For                                                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `provideNbTheme()`      | Every app: the theme, its breakpoints and the layout's direction                                               |
+| `provideNbIcons()`      | Icons, from `@liquid-js/lyr-icons`; `ng add` adds it                                                           |
+| `provideNbMenu()`       | `nb-menu`, `nbContextMenu`, e.g. a user's menu, and `nb-actions` and `nb-route-tabset`, which fold into a menu |
+| `provideNbSidebar()`    | `nb-sidebar`, e.g. a phone's drawer                                                                            |
+| `provideNbDialog()`     | `NbDialogService`, its dialogs and `confirm()`                                                                 |
+| `provideNbToastr()`     | `NbToastrService`                                                                                              |
+| `provideNbWindow()`     | `NbWindowService`                                                                                              |
+| `provideNbDatepicker()` | Date and date-time pickers                                                                                     |
+| `provideNbTimepicker()` | Optional: one time format for every time picker, else the locale's                                             |
+| `provideNbChat()`       | Optional: a chat's options, e.g. the Google Maps key for map messages                                          |
+| `provideNbCharts(...)`  | Charts, from `@liquid-js/lyr-extras/chart`: the Chart.js parts they draw with                                  |
+
+Other providers set the app's defaults, e.g. `provideNbComponentDefaults()`, `provideNbTexts()` and
+`provideNbValidation()`.
+
+`@liquid-js/lyr-extras` has each component in an entry point of its own, built on another library, which the app
+installs beside it:
+
+| Entry point                             | Component                               | Install                                                                                                 |
+| --------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `@liquid-js/lyr-extras/chart`           | `nb-chart` and line, bar and pie charts | `chart.js`                                                                                              |
+| `@liquid-js/lyr-extras/qr-code`         | `nb-qr-code`                            | `@liquid-js/qr-code-styling`                                                                            |
+| `@liquid-js/lyr-extras/markdown-editor` | `nb-markdown-editor`                    | `@liquid-js/underflow`, `remark`, `remark-gfm`, `remark-frontmatter`, `nxt-highlightjs`, `highlight.js` |
+| `@liquid-js/lyr-extras/markdown-viewer` | `nb-markdown-viewer`                    | `ngx-remark`, `remark`, `remark-gfm`, `remark-smartypants`, `nxt-highlightjs`, `highlight.js`           |
+| `@liquid-js/lyr-extras/phone-input`     | `nb-phone-input`                        | `libphonenumber-js`, `i18n-iso-countries`, `nxt-flags`                                                  |
+| `@liquid-js/lyr-extras/mask`            | `nbMask`                                | `maska`                                                                                                 |
+| `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                                      |
+| `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                                     |
 
 With NgModules, import `NbThemeModule.forRoot()` in the app module and the component modules in your feature modules:
 

@@ -920,6 +920,13 @@ One that `closeOnBackdropClick` closes is swiped down to close too, once its con
 this.dialogService.open(DetailsComponent, { sheet: true, closeOnBackdropClick: true })
 ```
 
+`fullScreen` - the dialog over the whole window, e.g. a step that takes a phone's whole attention, its content
+filling it with square corners. The content keeps clear of a phone's notch and home bar itself, e.g. with
+`padding-top: env(safe-area-inset-top)`.
+```ts
+this.dialogService.open(RecordingComponent, { fullScreen: true, closeOnBackdropClick: false })
+```
+
 ### Confirm dialog
 
 `confirm` asks the user to confirm an action and resolves to whether they did. Pass `action` to run it from the
@@ -1035,6 +1042,7 @@ The options of `NbDialogService.open`, and the defaults given to `provideNbDialo
 - `closeOnNavigation`: `boolean` — Closes the dialog when a navigation leaves its page, e.g. with the browser's back button; `false` by default. A navigation that only changes the query or fragment, as apps do to keep state in the URL, leaves it open.
 - `context`: `NbComponentContext<D>` — Data for the content: a component's inputs, or what a template gets as `$implicit`.
 - `dialogClass`: `string` — Class of the overlay pane around the dialog.
+- `fullScreen`: `boolean` — Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content filling it with square corners; `position` and `positionOffset` don't apply. The content keeps clear of a phone's notch and home bar itself, e.g. with `env(safe-area-inset-top)`.
 - `hasBackdrop`: `boolean` — Shows a backdrop under the dialog, which makes it modal; `true` by default.
 - `hasScroll`: `boolean` — Lets the page scroll under the dialog; by default it can't.
 - `position`: `NbDialogPosition` — Where the dialog appears: `center` (default), `top`, `bottom`, or a corner such as `bottom-start`; `start` and `end` follow the layout direction.

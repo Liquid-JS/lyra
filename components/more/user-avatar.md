@@ -253,7 +253,7 @@ export class UserAvatarSettingsComponent {
         <nb-user size="large"
             name="John Doe"
             title="Engineer"
-            picture="https://via.placeholder.com/50/4479e7/ffffff?Text=IMG" />
+            picture="assets/showcase/people/olivia-wilson.webp" />
 
     </nb-card-body>
 </nb-card>

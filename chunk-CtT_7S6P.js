@@ -1,1 +1,0 @@
-import{Q as Ar,_i as Fy,jo as qC}from"./main-OWXYHBOS.js";var r=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=qC({type:n,selectors:[[`nb-playground-auth`]],decls:1,vars:0,template:function(e,m){e&1&&Fy(0,`router-outlet`)},dependencies:[Ar],encapsulation:2})}};export{r as AuthPlaygroundComponent};

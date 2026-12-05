@@ -158,10 +158,19 @@ export class RadioDisabledComponent {
 </nb-card>
 ```
 
+A `fullWidth` radio spans its row, and its text the room beside the circle, so what it holds can lay out across
+the row, e.g. a time at its end, the whole row selecting it:
+```html
+<nb-radio fullWidth value="morning">
+  <span style="display: flex; justify-content: space-between">Morning <span>9:00–12:00</span></span>
+</nb-radio>
+```
+
 ### Inputs
 
 - `checked`: `boolean` — Whether the radio is checked. Inside `nb-radio-group`, the group's value decides; a checked radio sets the group's value when the group has none.
 - `disabled`: `boolean` — Disables the radio. Inside `nb-radio-group`, the group's `disabled` takes precedence once it's set.
+- `fullWidth`: `boolean` — Spans its row, its text the room beside the circle, e.g. for content at the row's end.
 - `name`: `string` — The native input's name; inside `nb-radio-group`, the group's name is used.
 - `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium` (default), `large` or `giant`; in a group, the group's.
 - `status`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`; in a group, the group's.

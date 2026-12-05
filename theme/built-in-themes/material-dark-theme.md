@@ -346,62 +346,92 @@
 - `text-display-font-size`: `3rem`, following `text-display-font-size`
 - `text-display-font-weight`: `400`
 - `text-display-line-height`: `3.5rem`, following `text-display-line-height`
+- `text-display-text-transform`: `inherit`, following `text-display-text-transform`
+- `text-display-letter-spacing`: `inherit`, following `text-display-letter-spacing`
 - `text-heading-1-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
 - `text-heading-1-font-size`: `2.25rem`, following `text-heading-1-font-size`
 - `text-heading-1-font-weight`: `400`
 - `text-heading-1-line-height`: `3rem`, following `text-heading-1-line-height`
+- `text-heading-1-text-transform`: `inherit`, following `text-heading-1-text-transform`
+- `text-heading-1-letter-spacing`: `inherit`, following `text-heading-1-letter-spacing`
 - `text-heading-2-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
 - `text-heading-2-font-size`: `2rem`, following `text-heading-2-font-size`
 - `text-heading-2-font-weight`: `400`
 - `text-heading-2-line-height`: `2.5rem`, following `text-heading-2-line-height`
+- `text-heading-2-text-transform`: `inherit`, following `text-heading-2-text-transform`
+- `text-heading-2-letter-spacing`: `inherit`, following `text-heading-2-letter-spacing`
 - `text-heading-3-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
 - `text-heading-3-font-size`: `1.875rem`, following `text-heading-3-font-size`
 - `text-heading-3-font-weight`: `400`
 - `text-heading-3-line-height`: `2.5rem`, following `text-heading-3-line-height`
+- `text-heading-3-text-transform`: `inherit`, following `text-heading-3-text-transform`
+- `text-heading-3-letter-spacing`: `inherit`, following `text-heading-3-letter-spacing`
 - `text-heading-4-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
 - `text-heading-4-font-size`: `1.625rem`, following `text-heading-4-font-size`
 - `text-heading-4-font-weight`: `400`
 - `text-heading-4-line-height`: `2rem`, following `text-heading-4-line-height`
+- `text-heading-4-text-transform`: `inherit`, following `text-heading-4-text-transform`
+- `text-heading-4-letter-spacing`: `inherit`, following `text-heading-4-letter-spacing`
 - `text-heading-5-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
 - `text-heading-5-font-size`: `1.375rem`, following `text-heading-5-font-size`
 - `text-heading-5-font-weight`: `400`
 - `text-heading-5-line-height`: `2rem`, following `text-heading-5-line-height`
+- `text-heading-5-text-transform`: `inherit`, following `text-heading-5-text-transform`
+- `text-heading-5-letter-spacing`: `inherit`, following `text-heading-5-letter-spacing`
 - `text-heading-6-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-secondary`
 - `text-heading-6-font-size`: `1.125rem`, following `text-heading-6-font-size`
 - `text-heading-6-font-weight`: `500`
 - `text-heading-6-line-height`: `1.5rem`, following `text-heading-6-line-height`
+- `text-heading-6-text-transform`: `inherit`, following `text-heading-6-text-transform`
+- `text-heading-6-letter-spacing`: `inherit`, following `text-heading-6-letter-spacing`
 - `text-subtitle-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
 - `text-subtitle-font-size`: `0.9375rem`, following `text-subtitle-font-size`
 - `text-subtitle-font-weight`: `500`
 - `text-subtitle-line-height`: `1.5rem`, following `text-subtitle-line-height`
+- `text-subtitle-text-transform`: `inherit`, following `text-subtitle-text-transform`
+- `text-subtitle-letter-spacing`: `inherit`, following `text-subtitle-letter-spacing`
 - `text-subtitle-2-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
 - `text-subtitle-2-font-size`: `0.8125rem`, following `text-subtitle-2-font-size`
 - `text-subtitle-2-font-weight`: `500`
 - `text-subtitle-2-line-height`: `1.5rem`, following `text-subtitle-2-line-height`
+- `text-subtitle-2-text-transform`: `inherit`, following `text-subtitle-2-text-transform`
+- `text-subtitle-2-letter-spacing`: `inherit`, following `text-subtitle-2-letter-spacing`
 - `text-paragraph-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
 - `text-paragraph-font-size`: `0.9375rem`, following `text-paragraph-font-size`
 - `text-paragraph-font-weight`: `400`, following `text-paragraph-font-weight`
 - `text-paragraph-line-height`: `1.25rem`, following `text-paragraph-line-height`
+- `text-paragraph-text-transform`: `inherit`, following `text-paragraph-text-transform`
+- `text-paragraph-letter-spacing`: `inherit`, following `text-paragraph-letter-spacing`
 - `text-paragraph-2-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
 - `text-paragraph-2-font-size`: `0.8125rem`, following `text-paragraph-2-font-size`
 - `text-paragraph-2-font-weight`: `400`, following `text-paragraph-2-font-weight`
 - `text-paragraph-2-line-height`: `1.125rem`, following `text-paragraph-2-line-height`
+- `text-paragraph-2-text-transform`: `inherit`, following `text-paragraph-2-text-transform`
+- `text-paragraph-2-letter-spacing`: `inherit`, following `text-paragraph-2-letter-spacing`
 - `text-label-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
 - `text-label-font-size`: `0.75rem`, following `text-label-font-size`
 - `text-label-font-weight`: `500`
 - `text-label-line-height`: `1rem`, following `text-label-line-height`
+- `text-label-text-transform`: `inherit`, following `text-label-text-transform`
+- `text-label-letter-spacing`: `inherit`, following `text-label-letter-spacing`
 - `text-caption-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
 - `text-caption-font-size`: `0.75rem`, following `text-caption-font-size`
 - `text-caption-font-weight`: `400`, following `text-caption-font-weight`
 - `text-caption-line-height`: `1rem`, following `text-caption-line-height`
+- `text-caption-text-transform`: `inherit`, following `text-caption-text-transform`
+- `text-caption-letter-spacing`: `inherit`, following `text-caption-letter-spacing`
 - `text-caption-2-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
 - `text-caption-2-font-size`: `0.75rem`, following `text-caption-2-font-size`
 - `text-caption-2-font-weight`: `500`
 - `text-caption-2-line-height`: `1rem`, following `text-caption-2-line-height`
+- `text-caption-2-text-transform`: `inherit`, following `text-caption-2-text-transform`
+- `text-caption-2-letter-spacing`: `inherit`, following `text-caption-2-letter-spacing`
 - `text-code-font-family`: `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`, following `font-family-mono`
 - `text-code-font-size`: `0.875rem`, following `text-code-font-size`
 - `text-code-font-weight`: `400`, following `text-code-font-weight`
 - `text-code-line-height`: `1.25rem`, following `text-code-line-height`
+- `text-code-text-transform`: `inherit`, following `text-code-text-transform`
+- `text-code-letter-spacing`: `inherit`, following `text-code-letter-spacing`
 - `text-button-font-family`: `Roboto, "Helvetica Neue", Arial, sans-serif`, following `font-family-primary`
 - `text-button-font-weight`: `500`
 - `text-button-tiny-font-size`: `0.625rem`, following `text-button-tiny-font-size`

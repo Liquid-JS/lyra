@@ -226,10 +226,19 @@ export class CheckboxDisabledComponent {}
 </nb-card>
 ```
 
+A `fullWidth` checkbox spans its row, and its text the room beside the box, so what it holds can lay out across the
+row, e.g. a price at its end, the whole row checking it:
+```html
+<nb-checkbox fullWidth>
+  <span style="display: flex; justify-content: space-between">Breakfast <span>$12</span></span>
+</nb-checkbox>
+```
+
 ### Inputs
 
 - `checked`: `boolean` — Whether the checkbox is checked; a user or a form control changes it from there.
 - `disabled`: `boolean` — Disables the checkbox; a form control's disabled state does too.
+- `fullWidth`: `boolean` — Spans its row, its text the room beside the box, e.g. for content at the row's end.
 - `indeterminate`: `boolean` — Shows the checkbox as indeterminate, neither checked nor unchecked, until a user clicks it.
 - `size`: `NbComponentSize | undefined` — Checkbox size: `tiny`, `small`, `medium` (default), `large` or `giant`.
 - `status`: `NbComponentOrCustomStatus` — Checkbox status: `basic` (default), `primary`, `success`, `warning`, `danger`, `info`, `control` or a custom one. With `nbValidation`, its error or success status takes over.

@@ -346,62 +346,92 @@
 - `text-display-font-size`: `3rem`
 - `text-display-font-weight`: `700`
 - `text-display-line-height`: `3.5rem`
+- `text-display-text-transform`: `inherit`
+- `text-display-letter-spacing`: `inherit`
 - `text-heading-1-font-family`: `Inter, sans-serif`, following `font-family-secondary`
 - `text-heading-1-font-size`: `2.25rem`
 - `text-heading-1-font-weight`: `700`
 - `text-heading-1-line-height`: `3rem`
+- `text-heading-1-text-transform`: `inherit`
+- `text-heading-1-letter-spacing`: `inherit`
 - `text-heading-2-font-family`: `Inter, sans-serif`, following `font-family-secondary`
 - `text-heading-2-font-size`: `2rem`
 - `text-heading-2-font-weight`: `700`
 - `text-heading-2-line-height`: `2.5rem`
+- `text-heading-2-text-transform`: `inherit`
+- `text-heading-2-letter-spacing`: `inherit`
 - `text-heading-3-font-family`: `Inter, sans-serif`, following `font-family-secondary`
 - `text-heading-3-font-size`: `1.875rem`
 - `text-heading-3-font-weight`: `700`
 - `text-heading-3-line-height`: `2.5rem`
+- `text-heading-3-text-transform`: `inherit`
+- `text-heading-3-letter-spacing`: `inherit`
 - `text-heading-4-font-family`: `Inter, sans-serif`, following `font-family-secondary`
 - `text-heading-4-font-size`: `1.625rem`
 - `text-heading-4-font-weight`: `700`
 - `text-heading-4-line-height`: `2rem`
+- `text-heading-4-text-transform`: `inherit`
+- `text-heading-4-letter-spacing`: `inherit`
 - `text-heading-5-font-family`: `Inter, sans-serif`, following `font-family-secondary`
 - `text-heading-5-font-size`: `1.375rem`
 - `text-heading-5-font-weight`: `700`
 - `text-heading-5-line-height`: `2rem`
+- `text-heading-5-text-transform`: `inherit`
+- `text-heading-5-letter-spacing`: `inherit`
 - `text-heading-6-font-family`: `Inter, sans-serif`, following `font-family-secondary`
 - `text-heading-6-font-size`: `1.125rem`
 - `text-heading-6-font-weight`: `700`
 - `text-heading-6-line-height`: `1.5rem`
+- `text-heading-6-text-transform`: `inherit`
+- `text-heading-6-letter-spacing`: `inherit`
 - `text-subtitle-font-family`: `Inter, sans-serif`, following `font-family-primary`
 - `text-subtitle-font-size`: `0.9375rem`
 - `text-subtitle-font-weight`: `600`
 - `text-subtitle-line-height`: `1.5rem`
+- `text-subtitle-text-transform`: `inherit`
+- `text-subtitle-letter-spacing`: `inherit`
 - `text-subtitle-2-font-family`: `Inter, sans-serif`, following `font-family-primary`
 - `text-subtitle-2-font-size`: `0.8125rem`
 - `text-subtitle-2-font-weight`: `600`
 - `text-subtitle-2-line-height`: `1.5rem`
+- `text-subtitle-2-text-transform`: `inherit`
+- `text-subtitle-2-letter-spacing`: `inherit`
 - `text-paragraph-font-family`: `Inter, sans-serif`, following `font-family-primary`
 - `text-paragraph-font-size`: `0.9375rem`
 - `text-paragraph-font-weight`: `400`
 - `text-paragraph-line-height`: `1.25rem`
+- `text-paragraph-text-transform`: `inherit`
+- `text-paragraph-letter-spacing`: `inherit`
 - `text-paragraph-2-font-family`: `Inter, sans-serif`, following `font-family-primary`
 - `text-paragraph-2-font-size`: `0.8125rem`
 - `text-paragraph-2-font-weight`: `400`
 - `text-paragraph-2-line-height`: `1.125rem`
+- `text-paragraph-2-text-transform`: `inherit`
+- `text-paragraph-2-letter-spacing`: `inherit`
 - `text-label-font-family`: `Inter, sans-serif`, following `font-family-primary`
 - `text-label-font-size`: `0.75rem`
 - `text-label-font-weight`: `700`
 - `text-label-line-height`: `1rem`
+- `text-label-text-transform`: `inherit`
+- `text-label-letter-spacing`: `inherit`
 - `text-caption-font-family`: `Inter, sans-serif`, following `font-family-primary`
 - `text-caption-font-size`: `0.75rem`
 - `text-caption-font-weight`: `400`
 - `text-caption-line-height`: `1rem`
+- `text-caption-text-transform`: `inherit`
+- `text-caption-letter-spacing`: `inherit`
 - `text-caption-2-font-family`: `Inter, sans-serif`, following `font-family-primary`
 - `text-caption-2-font-size`: `0.75rem`
 - `text-caption-2-font-weight`: `600`
 - `text-caption-2-line-height`: `1rem`
+- `text-caption-2-text-transform`: `inherit`
+- `text-caption-2-letter-spacing`: `inherit`
 - `text-code-font-family`: `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`, following `font-family-mono`
 - `text-code-font-size`: `0.875rem`
 - `text-code-font-weight`: `400`
 - `text-code-line-height`: `1.25rem`
+- `text-code-text-transform`: `inherit`
+- `text-code-letter-spacing`: `inherit`
 - `text-button-font-family`: `Inter, sans-serif`, following `font-family-primary`
 - `text-button-font-weight`: `700`
 - `text-button-tiny-font-size`: `0.625rem`

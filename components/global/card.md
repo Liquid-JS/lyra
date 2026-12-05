@@ -621,6 +621,10 @@ export class CardInteractiveComponent {
 <p class="result">Chosen: {{ chosen() ?? 'none' }}. Comparing: {{ compared() ?? 'none' }}.</p>
 ```
 
+A card's background, `card-background-color`, is a dialog's and a window's too, as they're cards. A see-through
+one, e.g. glass over a picture, shows the page through them as well: give the cards over the page one of their own,
+e.g. `.cdk-overlay-container nb-card { --card-background-color: #fff }`, and a window `window-background-color`.
+
 A card has no margin of its own: space cards with the layout around them, e.g. a grid's `gap`, or the theme's
 `card-margin-bottom` for cards stacked without one.
 
