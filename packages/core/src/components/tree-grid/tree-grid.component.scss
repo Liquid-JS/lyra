@@ -12,3 +12,32 @@
 ::ng-deep .nb-tree-grid-footer-cell {
     overflow: hidden;
 }
+
+// A row a toggle shows fades in as it settles into place, and one it hides fades out.
+::ng-deep .nb-tree-grid-row-enter {
+    animation: nb-tree-grid-row-in 150ms ease-out;
+}
+
+::ng-deep .nb-tree-grid-row-leave {
+    animation: nb-tree-grid-row-out 100ms ease-in forwards;
+}
+
+@keyframes nb-tree-grid-row-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.25rem);
+    }
+}
+
+@keyframes nb-tree-grid-row-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::ng-deep .nb-tree-grid-row-enter,
+    ::ng-deep .nb-tree-grid-row-leave {
+        animation: none;
+    }
+}

@@ -46,4 +46,26 @@ describe('NbTreeGridRowToggleDirective', () => {
         const toggles = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('button'))
         expect(toggles.map((button) => button.getAttribute('tabindex'))).toEqual(['-1', '-1'])
     })
+
+    it('should fade in the rows it shows and out those it hides, unlike the first ones', async () => {
+        // Animations run, as TestBed turns them off by default.
+        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], animationsEnabled: true })
+        const fixture = TestBed.createComponent(RowToggleHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        expect(element.querySelector('tr[nbTreeGridRow]')?.classList.contains('nb-tree-grid-row-enter')).toBe(false)
+
+        ;(element.querySelector('button') as HTMLButtonElement).click()
+        fixture.detectChanges()
+        const shown = element.querySelectorAll('tr[nbTreeGridRow]')[1] as HTMLElement
+        expect(shown.classList.contains('nb-tree-grid-row-enter')).toBe(true)
+        expect(getComputedStyle(shown).animationName).not.toBe('none')
+        await fixture.whenStable()
+
+        ;(element.querySelector('button') as HTMLButtonElement).click()
+        fixture.detectChanges()
+        expect(shown.classList.contains('nb-tree-grid-row-leave')).toBe(true)
+        await expect.poll(() => shown.isConnected).toBe(false)
+    })
 })

@@ -18,7 +18,9 @@ export const NB_ROW_DOUBLE_CLICK_DELAY: number = 200
         'class': 'nb-tree-grid-row',
         'role': 'row',
         '(click)': 'toggleIfEnabledNode()',
-        '(dblclick)': 'toggleIfEnabledNodeDeep()'
+        '(dblclick)': 'toggleIfEnabledNodeDeep()',
+        '[animate.enter]': 'enterAnimation',
+        '[animate.leave]': 'leaveAnimation()'
     },
     providers: [{ provide: NbCdkRow, useExisting: NbTreeGridRowComponent }],
     // As in the CDK table, rows and the cells rendered into them are checked on every change detection.
@@ -30,6 +32,14 @@ export class NbTreeGridRowComponent extends NbRowComponent implements OnDestroy 
 
     private readonly doubleClick$ = new Subject<void>()
     private readonly tree = inject(NB_TREE_GRID)
+
+    /** A row a toggle shows fades in; one a sort, a filter or new data renders doesn't. */
+    protected readonly enterAnimation = this.tree.toggling ? 'nb-tree-grid-row-enter' : ''
+
+    /** A row a toggle hides fades out. */
+    protected leaveAnimation() {
+        return this.tree.toggling ? 'nb-tree-grid-row-leave' : ''
+    }
 
     /**
      * How long a click waits for a second one, in ms, before it toggles the row; a double click within that time

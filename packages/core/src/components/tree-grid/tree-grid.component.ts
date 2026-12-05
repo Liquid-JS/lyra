@@ -1,4 +1,5 @@
 import {
+    afterNextRender,
     AfterContentInit,
     AfterViewInit,
     ChangeDetectionStrategy,
@@ -6,6 +7,7 @@ import {
     DestroyRef,
     EmbeddedViewRef,
     inject,
+    Injector,
     input,
     linkedSignal,
     OnChanges,
@@ -190,6 +192,7 @@ export class NbTreeGridComponent<T>
     private readonly dataSourceBuilder = inject<NbTreeGridDataSourceBuilder<T>>(NbTreeGridDataSourceBuilder)
     private readonly window = inject(NB_WINDOW)
     private readonly platform = inject(NbPlatform)
+    private readonly injector = inject(Injector)
 
     private _source?: NbTreeGridDataSource<T>
 
@@ -279,12 +282,28 @@ export class NbTreeGridComponent<T>
         super.ngOnDestroy()
     }
 
+    /**
+     * Whether the rows rendered now are shown or hidden by a toggle, so they fade in or out, unlike those a sort, a
+     * filter or new data renders.
+     *
+     * @internal
+     */
+    toggling = false
+
     toggleRow(row: NbTreeGridRowComponent, options?: NbToggleOptions) {
+        this.markToggling()
         this._source?.toggle(this.getRowNode(row).data, options)
     }
 
     toggleCellRow(cell: NbTreeGridCellDirective) {
+        this.markToggling()
         this._source?.toggle(this.getCellNode(cell).data)
+    }
+
+    /** Until the rows the toggle shows or hides are rendered. */
+    private markToggling() {
+        this.toggling = true
+        afterNextRender(() => (this.toggling = false), { injector: this.injector })
     }
 
     getColumnWidth(): string {
