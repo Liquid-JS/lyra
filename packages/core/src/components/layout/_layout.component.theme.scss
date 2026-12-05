@@ -52,6 +52,21 @@
 }
 
 @mixin nb-layout-theme() {
+    // The column's sides alone at the window's width, as `--nb-layout-gutter`, on the layout, so a section that runs
+    // edge to edge pads its content with it, and a site's header and footer line up with the page, e.g.
+    // `nb-layout { --header-padding: 0 var(--nb-layout-gutter) }`.
+    nb-layout {
+        --nb-layout-gutter: #{nb-theme(layout-gutter)};
+
+        @include media-breakpoint-down(md) {
+            --nb-layout-gutter: #{nb-theme(layout-medium-gutter)};
+        }
+
+        @include media-breakpoint-down(sm) {
+            --nb-layout-gutter: #{nb-theme(layout-small-gutter)};
+        }
+    }
+
     nb-layout > .scrollable-container {
         @include nb-scrollbars(
             nb-theme(layout-scrollbar-color),

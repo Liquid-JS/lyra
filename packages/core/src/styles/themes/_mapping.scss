@@ -100,9 +100,15 @@ $nb-mapping: (
     layout-window-mode-background-color: background-basic-color-3,
     layout-window-mode-padding-top: 4.75rem,
     layout-window-shadow: shadow,
-    layout-padding: 2.25rem 2.25rem 0.75rem,
-    layout-medium-padding: 1.5rem 1.5rem 0.5rem,
-    layout-small-padding: 1rem 1rem 0,
+    // As far from the page's end as from its top: cards have no margin of their own, so the last one keeps its space.
+    layout-padding: 2.25rem,
+    layout-medium-padding: 1.5rem,
+    layout-small-padding: 1rem,
+    // The side of each, for a page's sections that run edge to edge and pad their content as the column would; a
+    // theme whose padding gives its sides apart sets these to the sides.
+    layout-gutter: layout-padding,
+    layout-medium-gutter: layout-medium-padding,
+    layout-small-gutter: layout-small-padding,
     layout-scrollbar-background-color: scrollbar-background-color,
     layout-scrollbar-color: scrollbar-color,
     layout-scrollbar-width: scrollbar-width,

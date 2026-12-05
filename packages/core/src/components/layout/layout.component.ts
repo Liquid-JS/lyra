@@ -101,7 +101,15 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * nb-layout:has(app-home) { --nb-layout-column-padding: 0; }
  * app-home .section { padding: var(--nb-layout-padding); }
  * ```
- * The header is `header-height` tall, padded by `header-padding` at every width.
+ *
+ * A section that runs edge to edge itself, e.g. a band of colour, pads its content at the sides alone with
+ * `--nb-layout-gutter`, the column's side padding at the window's width: `padding-inline: var(--nb-layout-gutter)`.
+ * It's `layout-gutter`, `layout-medium-gutter` and `layout-small-gutter`, the side of each padding by default.
+ * The header is `header-height` tall, padded by `header-padding` at every width, and the footer by `footer-padding`;
+ * a site whose header and footer line up with the page gives them the gutter at the sides:
+ * ```css
+ * nb-layout { --header-padding: 0 var(--nb-layout-gutter); --footer-padding: 2.5rem var(--nb-layout-gutter) 1.5rem; }
+ * ```
  *
  * One layout serves every screen. From `md` up, the header holds the sections as tabs (`nb-route-tabset
  * outlet="false"`) and the actions; below it, `*nbShownBelow` shows a menu button that opens a drawer (`nb-sidebar
