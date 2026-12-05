@@ -387,6 +387,16 @@ const iconNames = (style: 'fill' | 'outline') =>
         .filter((entry) => entry.endsWith('.svg'))
         .map((entry) => entry.slice(0, -'.svg'.length))
         .sort()
+// The kit's flags, `Flag/{CC}`, as nxt-flags has them.
+const flags = {
+    $comment:
+        'Each country\'s flag is a symbol, Flag/{code}, e.g. Flag/GB, as a phone input draws it: its layer named Flag takes another country\'s by its symbol override. In code the flag is the number\'s country\'s.',
+    countries: readdirSync(join(root, 'node_modules', 'nxt-flags', 'assets', 'flags'))
+        .filter((entry) => entry.endsWith('.svg'))
+        .map((entry) => entry.slice(0, -'.svg'.length).toUpperCase())
+        .sort()
+}
+
 const icons = {
     $comment:
         'Each icon is a symbol, Icon/Outline/{name} or Icon/Fill/{name}, and in code <nb-icon icon="{name}-outline" /> or <nb-icon icon="{name}" />. A component\'s icon is swapped by the symbol override of its layer named … Glyph.',
@@ -406,7 +416,8 @@ const manifest = {
     components,
     layerStyles,
     textStyles,
-    icons
+    icons,
+    flags
 }
 const file = join(kitDir, 'lyra-kit.json')
 writeFileSync(file, `${JSON.stringify(manifest, null, 1)}\n`)

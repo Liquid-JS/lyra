@@ -443,7 +443,14 @@ function typographyOf(font: TextStyle['font']): string | undefined {
 }
 
 /** The typography variable each text measure has, by its suffix, e.g. `text-heading-6-font-size`. */
-const TYPOGRAPHY_SUFFIXES: Partial<Record<BoundMeasure, string>> = { fontSize: 'font-size', lineHeight: 'line-height', fontWeight: 'font-weight', fontFamily: 'font-family' }
+const TYPOGRAPHY_SUFFIXES: Partial<Record<BoundMeasure, string>> = {
+    fontSize: 'font-size',
+    lineHeight: 'line-height',
+    fontWeight: 'font-weight',
+    fontFamily: 'font-family',
+    letterSpacing: 'letter-spacing',
+    textTransform: 'text-transform'
+}
 
 /**
  * Whether a text's font follows a typography's variables, through its component's, e.g. a card's text through
@@ -497,7 +504,9 @@ function textStyleOf(node: CapturedNode): TextStyle {
     // A form control's text, e.g. an input's value or a select's option, has styles of its own too: a theme often sets
     // its controls apart, e.g. lighter, and the typography's style would change every text in it.
     const formControl = TEXT_MEASURES.some(([, measure]) => /^(input|select|option)-/.test(node.bindings?.[measure]?.variable ?? ''))
-    const category = matching && !cardHeader && !formControl && followsTypography(node, matching) ? matching : undefined
+    // A calendar's weekdays too, which a theme sets apart with `calendar-weekday-text-*`, e.g. in capitals.
+    const weekday = node.bindings?.fontFamily?.variable === 'calendar-weekday-text-font-family'
+    const category = matching && !cardHeader && !formControl && !weekday && followsTypography(node, matching) ? matching : undefined
     const colour = paint.variable ? TYPOGRAPHY_COLOURS[paint.variable] : undefined
     const shadows = shadowsOf(node.style.textShadow)
     return {
@@ -1542,6 +1551,9 @@ function draftOf(
             }
             return textLayer
         }
+        if (current.flag && !current.ref) {
+            return { ...base, kind: 'flag', flag: `Flag/${current.flag.toUpperCase()}` }
+        }
         if (current.icon && !current.ref) {
             const paint = paintOf(current.style.color) ?? { color: '#000000' }
             const symbol = iconSymbol(current.icon.name)
@@ -2358,8 +2370,10 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
             }
         }
         visit(narrowest)
+        // Each place it's in, e.g. a site's brand in its header and its footer, as `Brand` and `Brand 2`.
+        const isSlot = (layer: Layer) => layer.name === slot || new RegExp(`^${slot} \\d+$`).test(layer.name)
         const replace = (layer: Layer): Layer => {
-            if (layer.name !== slot) {
+            if (!isSlot(layer)) {
                 return { ...layer, children: layer.children.map(replace) }
             }
             const { x, y, width, height, absolute, fill } = layer

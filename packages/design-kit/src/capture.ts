@@ -155,6 +155,8 @@ export interface CapturedNode {
     /** How many lines the text takes. */
     lines?: number
     icon?: { name: string, pack?: string }
+    /** A flag's country, by its code, e.g. `us`: the kit's `Flag/US` symbol. */
+    flag?: string
     /** What a picture element shows, e.g. a QR code's SVG or a chart's canvas: SVG markup or a PNG data URL. */
     picture?: string
     /** The URL an image shows, fetched with the page's images. */
@@ -422,6 +424,12 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
             node.icon = iconOf(element)
             return node
         }
+        // A flag, e.g. a phone input's, is its country's symbol, by the picture it shows.
+        const flag = node.tag === 'nxt-flag' ? /\/([a-z]{2}(?:-[a-z]+)?)\.svg/i.exec(node.style.backgroundImage ?? '')?.[1] : undefined
+        if (flag) {
+            node.flag = flag.toLowerCase()
+            return node
+        }
         // A picture is drawn as it shows: an SVG with its computed colours written in, a canvas's or a video's
         // frame as a PNG, an image by its URL.
         if (element instanceof SVGSVGElement) {
@@ -602,6 +610,16 @@ async function open(page: Page, component: string, variant: string) {
     )
     // Values forms write a moment after the first render, e.g. a colour picker's, show before anything is read.
     await page.waitForTimeout(1000)
+    // Animations still running end first, e.g. a stepper's step fading in, whose class goes as it ends: stopped below,
+    // it would stay. Endless ones, e.g. a spinner's, are stopped as they are.
+    await page.evaluate(() =>
+        Promise.all(
+            document
+                .getAnimations()
+                .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+                .map((animation) => animation.finished.catch(() => undefined))
+        )
+    )
     // No transitions, so a state or the probe colours show at once.
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' })
     // Nor the playground's toolbar, above the page: fixed parts, e.g. a layout's header, are placed against the window.
@@ -830,6 +848,8 @@ const TEXT_CASES = ['none', 'uppercase', 'lowercase', 'capitalize']
 const SHADOW_PROBE = '0 0 0 7px rgb(1, 2, 3)'
 /** The probe shadow as the browser reports it, alone: a box with another shadow too, e.g. a focus ring, isn't bound. */
 const SHADOW_PROBED = 'rgb(1, 2, 3) 0px 0px 0px 7px'
+/** A letter spacing the theme's texts don't have, for a spacing variable left to inherit. */
+const SPACING_PROBE = '0.37px'
 
 /**
  * The nudges that show what a variable sets: each length part moved by a few pixels; a number, e.g. a font weight,
@@ -841,14 +861,19 @@ function nudgesOf(name: string, value: string): Nudge[] {
     if (name.endsWith('shadow') && value) {
         return [{ variable: name, part: 0, value: SHADOW_PROBE }]
     }
+    // A case or a spacing left to inherit, e.g. `text-caption-text-transform`'s, reads as none, as the variable is
+    // left unset: it's swapped for a case or a spacing a text is unlikely to inherit, rather than moved.
+    if (name.endsWith('text-transform')) {
+        return [{ variable: name, part: 0, value: TEXT_CASES.includes(value) ? TEXT_CASES.find((textCase) => textCase !== value) ?? 'none' : 'capitalize' }]
+    }
+    if (name.endsWith('letter-spacing') && /^(|inherit|normal)$/.test(value)) {
+        return [{ variable: name, part: 0, value: SPACING_PROBE }]
+    }
     if (/color|shadow|cursor|background/.test(name) || !value) {
         return []
     }
     if (name.endsWith('font-family')) {
         return [{ variable: name, part: 0, value: '"Lyra Probe"' }]
-    }
-    if (name.endsWith('text-transform')) {
-        return [{ variable: name, part: 0, value: TEXT_CASES.find((textCase) => textCase !== value) ?? 'none' }]
     }
     // A bare 0 is a length, e.g. a menu item's radius; numbers are weights and the like.
     if (/^-?[\d.]+$/.test(value) && value !== '0') {
@@ -917,7 +942,12 @@ function bind(real: CapturedNode, nudged: CapturedNode, nudge: Nudge, sized: Rea
         const bindings = (real.bindings ??= {})
         if (nudge.by === undefined) {
             // A font swapped can move other measures, e.g. a line height of `normal`; it sets only the font.
-            if (measure === 'textTransform' || measure === 'fontFamily' || (measure === 'boxShadow' && after[measure] === SHADOW_PROBED)) {
+            if (
+                measure === 'textTransform'
+                || measure === 'fontFamily'
+                || (measure === 'boxShadow' && after[measure] === SHADOW_PROBED)
+                || (measure === 'letterSpacing' && after[measure] === SPACING_PROBE)
+            ) {
                 bindings[measure] = { variable: nudge.variable }
             }
             continue

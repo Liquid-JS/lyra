@@ -479,6 +479,20 @@ class ComponentBuilder {
             placed.frame = frame
             size(placed, layer, parentLayer)
             made = placed
+        } else if (layer.kind === 'flag' && layer.flag) {
+            // A country's flag, its symbol at the flag's size, which a design swaps for another country's.
+            const master = this.masters.get(layer.flag)
+            if (master) {
+                const instance = master.createNewInstance()
+                instance.parent = parent
+                instance.name = layer.name
+                instance.frame = frame
+                size(instance, layer, parentLayer)
+                made = instance
+            } else {
+                this.warnings.push(`No flag ${layer.flag}`)
+                return undefined
+            }
         } else if (layer.kind === 'icon' && layer.icon) {
             const icon = layer.icon
             const box = new sketch.Group.Frame({ parent, name: layer.name, frame })
@@ -934,8 +948,8 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer, recolour: string[
                 // A component of the kit inside this one can be swapped, e.g. for another size or shape.
                 (override.property === 'symbolID' && layer.kind === 'ref' && !!layer.ref?.symbol)
         }
-        // An icon's glyph can be swapped for another icon.
-        if (depth === 1 && override.property === 'symbolID' && override.affectedLayer.name.endsWith(' Glyph')) {
+        // An icon's glyph can be swapped for another icon, and a flag for another country's.
+        if (depth === 1 && override.property === 'symbolID' && (override.affectedLayer.name.endsWith(' Glyph') || layer?.kind === 'flag')) {
             editable = true
         }
         // A picture, e.g. a user's, can be the design's own.
@@ -952,7 +966,7 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer, recolour: string[
             editable =
                 holdsKitSymbol &&
                 (['stringValue', 'layerStyle', 'textStyle', 'fillColor', 'textColor', 'image'].includes(override.property) ||
-                    (override.property === 'symbolID' && override.affectedLayer.name.endsWith(' Glyph')) ||
+                    (override.property === 'symbolID' && (override.affectedLayer.name.endsWith(' Glyph') || override.affectedLayer.name === 'Flag')) ||
                     (override.property === 'symbolID' && swappableInside(made, override)) ||
                     // A fill its own symbol lets a design colour, e.g. a header's user's picture.
                     (override.property.startsWith('color:fill') && recolour.includes(override.affectedLayer.name)))
