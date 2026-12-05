@@ -41,7 +41,7 @@ export class ChatShowcaseComponent {
             files,
             user: {
                 name: 'John Doe',
-                avatar: 'https://i.gifer.com/no.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         }
         this.messages.update((messages) => [...messages, message])

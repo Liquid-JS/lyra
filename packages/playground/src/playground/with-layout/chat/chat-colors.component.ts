@@ -51,7 +51,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -66,7 +66,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -81,7 +81,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -96,7 +96,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -111,7 +111,7 @@ export class ChatColorsComponent {
                     reply: false,
                     user: {
                         name: 'Bot',
-                        avatar: 'https://s3.amazonaws.com/pix.iemoji.com/images/emoji/apple/ios-12/256/robot-face.png'
+                        avatar: 'assets/showcase/chat/bot.svg'
                     }
                 }
             ]
@@ -125,7 +125,7 @@ export class ChatColorsComponent {
             reply: true,
             user: {
                 name: 'John Doe',
-                avatar: 'https://techcrunch.com/wp-content/uploads/2015/08/safe_image.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         })
     }

@@ -26,7 +26,7 @@ export class ChatDropComponent {
             reply: true,
             user: {
                 name: 'Bot',
-                avatar: 'https://i.gifer.com/no.gif'
+                avatar: 'assets/showcase/chat/bot.svg'
             }
         }
     ]
@@ -48,7 +48,7 @@ export class ChatDropComponent {
             reply: true,
             user: {
                 name: 'John Doe',
-                avatar: 'https://i.gifer.com/no.gif'
+                avatar: 'assets/showcase/people/noah-davis.webp'
             }
         })
     }

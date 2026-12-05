@@ -44,7 +44,7 @@ export class ChatCustomMessageComponent implements OnInit {
             type: 'text',
             user: {
                 name: 'John Smith',
-                avatar: 'https://i.gifer.com/no.gif'
+                avatar: 'assets/showcase/people/john-smith.webp'
             }
         })
     }
@@ -62,7 +62,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 date: new Date(),
                 user: {
                     name: 'Jane Doe',
-                    avatar: 'https://i.gifer.com/no.gif'
+                    avatar: 'assets/showcase/people/jane-doe.webp'
                 }
             },
             {
@@ -75,7 +75,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 date: new Date(),
                 user: {
                     name: 'Richard Roe',
-                    avatar: 'https://i.gifer.com/no.gif'
+                    avatar: 'assets/showcase/people/noah-davis.webp'
                 }
             },
             {
@@ -96,7 +96,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 date: new Date(),
                 user: {
                     name: 'Sam Taylor',
-                    avatar: 'https://i.gifer.com/no.gif'
+                    avatar: 'assets/showcase/people/sophie-taylor.webp'
                 }
             },
             {
@@ -107,7 +107,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 date: new Date(),
                 user: {
                     name: 'Sam Taylor',
-                    avatar: 'https://i.gifer.com/no.gif'
+                    avatar: 'assets/showcase/people/sophie-taylor.webp'
                 }
             }
         ]
