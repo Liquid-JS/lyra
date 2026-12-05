@@ -99,9 +99,11 @@
         }
 
         // Under the steps, the content starts where the first step does, at the stepper's edge, as the text around the
-        // stepper does; beside them, it keeps its padding from them.
+        // stepper does, and ends at its edge too, e.g. a step's buttons at a card's padding; beside them, it keeps its
+        // padding from them.
         &.horizontal .step-content {
             padding-inline: 0;
+            padding-bottom: 0;
         }
 
         // On a narrow screen, a compact horizontal stepper's steps are their indexes, side by side, and only the current
@@ -111,6 +113,12 @@
             // The content starts where the first step's index does, at the stepper's edge.
             &.horizontal .step-content {
                 padding: nb-theme(stepper-step-content-small-padding);
+                padding-bottom: 0;
+            }
+
+            // Every label beside its index leaves the connectors little room: they keep it with a narrower gap.
+            &.horizontal:not(.compact) .header {
+                column-gap: calc(#{nb-theme(stepper-horizontal-connector-margin)} / 4);
             }
 
             &.horizontal.compact .header {

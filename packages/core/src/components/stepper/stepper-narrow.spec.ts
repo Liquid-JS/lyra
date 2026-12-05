@@ -1,0 +1,42 @@
+import { Component, ViewEncapsulation } from '@angular/core'
+import { TestBed } from '@angular/core/testing'
+import { page } from 'vitest/browser'
+
+import { NbStepperModule, NbThemeModule } from '@liquid-js/lyr-core'
+
+@Component({
+    // The theme applies in an element with its class.
+    template: `
+    <div class="nb-theme-default" style="width: 350px">
+      <nb-stepper [compact]="false">
+        <nb-step label="Photo">One</nb-step>
+        <nb-step label="Place">Two</nb-step>
+        <nb-step label="Read">Three</nb-step>
+        <nb-step label="Send">Four</nb-step>
+      </nb-stepper>
+    </div>
+  `,
+    styleUrl: './stepper-compact.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbStepperModule]
+})
+class NarrowHostComponent {}
+
+describe('A stepper that shows every label on a phone', () => {
+    afterEach(() => page.viewport(1280, 800))
+
+    it('should keep its connectors, within its width', async () => {
+        await page.viewport(390, 844)
+        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(NarrowHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        const connectors = Array.from(element.querySelectorAll<HTMLElement>('.header .connector'))
+        const header = element.querySelector('.header') as HTMLElement
+
+        expect(connectors.length).toBe(3)
+        connectors.forEach((connector) => expect(connector.getBoundingClientRect().width).toBeGreaterThanOrEqual(8))
+        expect(header.scrollWidth).toBeLessThanOrEqual(header.clientWidth)
+        fixture.destroy()
+    })
+})

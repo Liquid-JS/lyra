@@ -67,4 +67,13 @@ describe('A horizontal stepper\'s layout', () => {
         expect(stepper('progress').getBoundingClientRect().height).toBe(header('progress').getBoundingClientRect().height)
         fixture.destroy()
     })
+
+    it('should end its content at its edge, as it starts it at its sides, e.g. a step\'s buttons at a card\'s padding', async () => {
+        const { fixture, stepper } = await render()
+        const content = getComputedStyle(stepper('with-content').querySelector('.step-content') as HTMLElement)
+        expect(content.paddingBottom).toBe('0px')
+        expect(content.paddingInlineStart).toBe('0px')
+        expect(content.paddingTop).not.toBe('0px')
+        fixture.destroy()
+    })
 })
