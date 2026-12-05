@@ -138,14 +138,14 @@
         }
     }
 
-    // A tabset placed directly in a card lines up with the card's header and footer.
-    nb-card > nb-tabset {
-        .tabset {
-            border-bottom: nb-theme(card-divider-width) nb-theme(card-divider-style) nb-theme(card-divider-color);
-        }
+    // A tabset placed directly in a card lines up with the card's header and footer: its content's padding is the
+    // card's, unless the tabset is given its own, e.g. 0 for a table reaching the card's edges.
+    nb-card > nb-tabset .tabset {
+        border-bottom: nb-theme(card-divider-width) nb-theme(card-divider-style) nb-theme(card-divider-color);
+    }
 
-        nb-tab {
-            padding: nb-theme(card-padding);
-        }
+    :where(nb-card > nb-tabset) {
+        --tabset-content-padding: #{nb-theme(card-padding)};
+        --tabset-content-small-padding: #{nb-theme(card-padding)};
     }
 }

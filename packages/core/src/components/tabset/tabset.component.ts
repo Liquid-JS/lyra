@@ -161,7 +161,9 @@ export class NbTabComponent {
  *
  * Tabs short of room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that
  * scrolls sideways, keeping the selected tab in view, e.g. a phone's days of the week. In a card, a tab's content is
- * padded by the card's `card-padding`, to line up with its header, rather than `tabset-content-padding`.
+ * padded by the card's `card-padding`, to line up with its header: the tabset's `tabset-content-padding` and
+ * `tabset-content-small-padding` are the card's, unless set on the tabset itself, e.g. `--tabset-content-padding: 0`
+ * for a table reaching the card's edges.
  *
  * `tabIcon` adds an icon to a tab, with or without a title. A `responsive` tab hides its title on screens narrower
  * than the theme's `$tabset-tab-text-hide-breakpoint`, keeping the icon: make the window narrower, and the titles
