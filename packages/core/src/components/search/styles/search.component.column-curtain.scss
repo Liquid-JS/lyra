@@ -28,7 +28,7 @@
         transform-origin: 0 50%;
         @include nb-rtl(transform-origin, 100% 50%);
 
-        transition: transform 0.3s;
+        transition: transform 0.18s;
         transition-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
     }
 
@@ -45,7 +45,7 @@
 
             font-size: 2.5rem;
             opacity: 0;
-            transition: opacity 0.5s;
+            transition: opacity 0.3s;
         }
 
         form {
@@ -53,7 +53,7 @@
             transform: translate3d(-150%, 0, 0);
             @include nb-rtl(transform, translate3d(150%, 0, 0));
 
-            transition: transform 0.3s;
+            transition: transform 0.18s;
         }
 
         input {
@@ -76,7 +76,7 @@
         .search {
             form {
                 transform: translate3d(0, 0, 0);
-                transition-delay: 0.15s;
+                transition-delay: 0.09s;
                 transition-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
             }
 

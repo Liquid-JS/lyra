@@ -2,7 +2,7 @@
 
 ::ng-deep nb-layout.modal-move {
     .layout {
-        transition: transform 0.5s;
+        transition: transform 0.3s;
     }
 }
 
@@ -28,7 +28,7 @@
         height: 100dvh;
         pointer-events: none;
         opacity: 0;
-        transition: opacity 0.5s;
+        transition: opacity 0.3s;
 
         button {
             position: absolute;
@@ -38,14 +38,14 @@
 
             font-size: 2.5rem;
             opacity: 0;
-            transition: opacity 0.5s;
+            transition: opacity 0.3s;
         }
 
         form {
             margin: 5rem 0;
             opacity: 0;
             transform: scale3d(0.8, 0.8, 1);
-            transition: opacity 0.5s, transform 0.5s;
+            transition: opacity 0.3s, transform 0.3s;
         }
 
         input {
@@ -55,7 +55,7 @@
             transform-origin: 0 50%;
             @include nb-rtl(transform-origin, 100% 50%);
 
-            transition: transform 0.3s;
+            transition: transform 0.18s;
         }
     }
 
@@ -75,7 +75,7 @@
 
             input {
                 transform: scale3d(1, 1, 1);
-                transition-duration: 0.5s;
+                transition-duration: 0.3s;
             }
         }
     }

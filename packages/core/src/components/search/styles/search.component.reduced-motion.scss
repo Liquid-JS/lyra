@@ -1,0 +1,12 @@
+// With reduced motion the search opens and closes at once, and so does the page's layout around it.
+@media (prefers-reduced-motion: reduce) {
+    :host,
+    :host *,
+    :host *:before,
+    :host *:after,
+    ::ng-deep nb-layout:is(.rotate-layout, .modal-zoomin, .modal-move, .curtain, .column-curtain, .modal-drop, .modal-half),
+    ::ng-deep nb-layout:is(.rotate-layout, .modal-zoomin, .modal-move, .curtain, .column-curtain, .modal-drop, .modal-half) :is(.layout, .scrollable-container) {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -46,7 +46,8 @@ let lastSearchHintId = 0
         'styles/search.component.curtain.scss',
         'styles/search.component.column-curtain.scss',
         'styles/search.component.modal-drop.scss',
-        'styles/search.component.modal-half.scss'
+        'styles/search.component.modal-half.scss',
+        'styles/search.component.reduced-motion.scss'
     ],
     templateUrl: './search-field.component.html',
     imports: [NbButtonComponent, NbIconComponent, FormsModule],
@@ -342,7 +343,8 @@ export class NbSearchComponent implements OnInit, OnDestroy {
 
     private removeLayoutClasses() {
         this.themeService.removeLayoutClass('with-search')
-        observableOf(null).pipe(delay(500)).subscribe(() => {
+        // Once the layout's closing transition is over.
+        observableOf(null).pipe(delay(300)).subscribe(() => {
             const type = this.type()
             if (type) {
                 this.themeService.removeLayoutClass(type)
