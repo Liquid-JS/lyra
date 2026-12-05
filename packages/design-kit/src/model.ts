@@ -362,6 +362,38 @@ function drawingOf(node: CapturedNode, bandSides: ReadonlySet<string> = new Set(
     }
 }
 
+/**
+ * A ring whose border is two colours split at a share of it, e.g. a progress ring's value: its arc, as a shape from
+ * the top round clockwise that far, `width` thick, and the colour it's in; the ring's border keeps the track's colour
+ * all round. A shape's outline holds the value, so a style of the status's colours it at any value, as code does,
+ * where a gradient in the style would hold its value too. Undefined for a ring of another kind, or an empty one.
+ */
+function arcOf(node: CapturedNode, style: LayerStyle): { path: string, paint: Paint } | undefined {
+    const border = style.border
+    const stops = border?.gradient?.angular ? border.gradient.stops : undefined
+    if (!border || !stops?.length || !node.style.maskImage || Math.abs(node.width - node.height) > 0.5) {
+        return undefined
+    }
+    const paints = [...new Map(stops.map((stop) => [keyOf(stop.paint), stop.paint])).values()]
+    if (paints.length !== 2) {
+        return undefined
+    }
+    const [fill, track] = paints
+    // Where the track's colour starts.
+    const share = Math.min(0.9999, stops.find((stop) => keyOf(stop.paint) === keyOf(track))?.position ?? 0)
+    style.border = { width: border.width, paint: track }
+    if (share <= 0) {
+        return undefined
+    }
+    const outer = node.width / 2
+    const inner = outer - border.width
+    const angle = share * 2 * Math.PI
+    const at = (radius: number, turn: number) => `${round(outer + radius * Math.sin(turn))} ${round(outer - radius * Math.cos(turn))}`
+    const large = share > 0.5 ? 1 : 0
+    const path = `M ${at(outer, 0)} A ${outer} ${outer} 0 ${large} 1 ${at(outer, angle)} L ${at(inner, angle)} A ${inner} ${inner} 0 ${large} 0 ${at(inner, 0)} Z`
+    return { path, paint: fill }
+}
+
 /** A corner's radius in pixels, a percentage of the element's size worked out. */
 function radiusOf(node: CapturedNode, corner: 'TopLeft' | 'TopRight' | 'BottomRight' | 'BottomLeft'): number {
     const value = node.style[`border${corner}Radius`] ?? '0'
@@ -462,7 +494,10 @@ function textStyleOf(node: CapturedNode): TextStyle {
     // header's font variables, as a brand often sets its headers in a font of its own, e.g. a serif: a typography's style
     // stands for every part with that font, so the kit couldn't show it.
     const cardHeader = node.bindings?.fontFamily?.variable === 'card-header-text-font-family'
-    const category = matching && !cardHeader && followsTypography(node, matching) ? matching : undefined
+    // A form control's text, e.g. an input's value or a select's option, has styles of its own too: a theme often sets
+    // its controls apart, e.g. lighter, and the typography's style would change every text in it.
+    const formControl = TEXT_MEASURES.some(([, measure]) => /^(input|select|option)-/.test(node.bindings?.[measure]?.variable ?? ''))
+    const category = matching && !cardHeader && !formControl && followsTypography(node, matching) ? matching : undefined
     const colour = paint.variable ? TYPOGRAPHY_COLOURS[paint.variable] : undefined
     const shadows = shadowsOf(node.style.textShadow)
     return {
@@ -1559,6 +1594,7 @@ function draftOf(
             return holder
         }
         const { style, bands } = drawingOf(current, bandSides.get(part))
+        const arc = arcOf(current, style)
         for (const band of bands) {
             sidesBanded.set(part, (sidesBanded.get(part) ?? new Set()).add(band.side))
         }
@@ -1595,6 +1631,14 @@ function draftOf(
         // A positioned child's z-index, kept by the layer it became, which may not be the one its visit started with.
         drafted.forEach((entry, index) => ['fixed', 'absolute'].includes(current.children[index]?.style.position ?? '') && entry.z && fixedZ.set(entry.layer, entry.z))
         layer.children = drafted.map((entry) => entry.layer)
+        // A ring's arc over its track, e.g. a progress ring's value.
+        if (arc) {
+            const arcName = unique(`${named} Arc`)
+            looks.set(arcName, { kind: 'layer', look: { fills: [arc.paint], shadows: [] }, part: `${part} Arc` })
+            const arcLayer: Layer = { name: arcName, kind: 'path', path: arc.path, x: 0, y: 0, width: layer.width, height: layer.height, absolute: true, children: [] }
+            layer.children.unshift(arcLayer)
+            drafted.unshift({ z: 0, index: -1, layer: arcLayer })
+        }
         // A grid of one row's widest part, where it spans the row, takes the room its `1fr` column leaves, e.g. a chat
         // form's field; one centred in it, e.g. a play button's icon, keeps its size.
         if (current.style.display === 'grid' && layer.layout?.direction === 'row') {
@@ -2097,6 +2141,10 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
             }
             if (tint && tinted.has(tint.part)) {
                 layer.tinted = true
+            } else if (tint?.follows && !/^text-/.test(tint.follows)) {
+                // A component's colour that no input changes, e.g. a chat message's, which its text style's colour
+                // stands for only at the kit's theme: the theme colours the text so.
+                layer.colour = { variable: tint.follows, ...(tint.paint.variable ? { swatch: tint.paint.variable } : {}) }
             }
         } else if ((entry && styled.has(entry.part)) || (tint && (tinted.has(tint.part) || followers.has(layer.name)))) {
             layer.styled = true
@@ -2258,12 +2306,11 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
         if (text !== undefined && textLayer) {
             overrides[textLayer] = { ...overrides[textLayer], text }
         }
-        // All its texts, where it shows as many as its symbol, e.g. a calendar cell's day.
+        // All its texts, where it shows as many as its symbol, e.g. a calendar cell's day, also those its symbol shows
+        // too: a symbol swapped for another state, e.g. a stepper's step for the current one, keeps them, as overrides.
         if (texts?.length === textLayers.length) {
-            textLayers.forEach(([layerName, shown], index) => {
-                if (texts[index] !== shown) {
-                    overrides[layerName] = { ...overrides[layerName], text: texts[index] }
-                }
+            textLayers.forEach(([layerName], index) => {
+                overrides[layerName] = { ...overrides[layerName], text: texts[index] }
             })
         }
         const iconLayer = [...iconsOf(shape.draft.layer).keys()][0]

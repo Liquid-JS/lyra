@@ -975,7 +975,8 @@ const componentProbe = (index: number) => `rgba(19, ${(index + 1) >> 8}, ${(inde
  * they follow by default are named by their own probes.
  */
 async function bindColours(page: Page, captured: Captured[], used: Array<{ name: string, value: string }>, readArgs: Parameters<typeof read>[0]) {
-    const colours = used.filter(({ name, value }) => /color/.test(name) && !variableName(name) && /^(#|rgba?\(|hsla?\(|transparent)/.test(value)).map(({ name }) => name)
+    // Colour variables are named `…-color`, or `…-background`, e.g. `chat-message-background`.
+    const colours = used.filter(({ name, value }) => /color|-background$/.test(name) && !variableName(name) && /^(#|rgba?\(|hsla?\(|transparent)/.test(value)).map(({ name }) => name)
     if (!colours.length) {
         return
     }

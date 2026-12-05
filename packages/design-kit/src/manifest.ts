@@ -28,6 +28,8 @@ interface ApiClass {
 
 const kit = JSON.parse(readFileSync(join(kitDir, 'kit.json'), 'utf8')) as Kit
 const tokens = JSON.parse(readFileSync(join(kitDir, 'tokens.json'), 'utf8')) as Record<string, Record<string, { $type?: string, $value?: unknown }>>
+/** The text group's values tokens can't hold, by their CSS variables, e.g. a typography's `text-transform`. */
+const textExtensions = ((tokens['text']?.['$extensions'] as { 'io.github.liquid-js.lyra'?: { css?: Record<string, string> } } | undefined)?.['io.github.liquid-js.lyra']?.css ?? {})
 const api = JSON.parse(readFileSync(join(root, 'packages', 'docs', 'public', 'output.json'), 'utf8')) as { classes: ApiClass[] }
 const classes = new Map(api.classes.map((entry) => [entry.name, entry]))
 const version = (JSON.parse(readFileSync(join(root, 'packages', 'core', 'package.json'), 'utf8')) as { version: string }).version
@@ -320,7 +322,7 @@ const layerStyles = Object.fromEntries(
         .map(([name, style]) => [name, { variables: [...new Set(paintsOf(style).map(cssOf).filter(Boolean))], ...followsOf(name), ...usesOf(name) }])
 )
 /** The typographies Lyra has a global class for, by the class's name; the others, e.g. display, are CSS variables. */
-const CLASSED = new Set(['subtitle', 'subtitle-2', 'paragraph', 'paragraph-2', 'caption', 'caption-2', 'label'])
+const CLASSED = new Set(['subtitle', 'subtitle-2', 'paragraph', 'paragraph-2', 'caption', 'caption-2', 'label', 'code'])
 /** Lyra's global class for a typography, e.g. `h4`; buttons' typography is the buttons' own. */
 const typographyClass = (category: string) => (category.startsWith('heading-') ? `h${category.slice('heading-'.length)}` : CLASSED.has(category) ? category : undefined)
 /**
@@ -336,8 +338,9 @@ const typographyStyle = (category: string, colour: Paint | undefined, name: stri
     typography: category,
     ...(typographyClass(category) ? { class: [typographyClass(category), colourClass(category, name.split('/').pop() ?? '')].filter(Boolean).join(' ') } : {}),
     css: Object.fromEntries(
-        ['font-family', 'font-size', 'font-weight', 'line-height']
-            .filter((property) => tokens['text']?.[`${category}-${property}`])
+        ['font-family', 'font-size', 'font-weight', 'line-height', 'text-transform', 'letter-spacing']
+            // A token, or a value tokens can't hold, e.g. `inherit`, in the group's extensions.
+            .filter((property) => tokens['text']?.[`${category}-${property}`] ?? textExtensions[`--text-${category}-${property}`])
             .map((property) => [property, `--text-${category}-${property}`])
     ),
     ...(colour ? (cssOf(colour) ? { color: cssOf(colour) } : { colorValue: colour.color }) : {}),

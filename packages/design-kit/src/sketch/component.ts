@@ -1,7 +1,7 @@
 import sketch = require('sketch')
 
 import type { ComponentData, Gradient, Layer, LayerStyle, Paint, Starter, TextStyle } from '../kit.ts'
-import { childrenOf, fileFormatOf, isLocal, openDocument } from './document.ts'
+import { childrenOf, fileFormatOf, isLocal, openDocument, overrideText } from './document.ts'
 import type { FileLayer } from './file-format.ts'
 import { WEIGHT_INDEX } from './theme/values.ts'
 
@@ -399,7 +399,7 @@ class ComponentBuilder {
                     override.value = choice.tint.color
                 }
             } else if (override.property === 'stringValue' && choice.text !== undefined) {
-                override.value = choice.text
+                override.value = overrideText(choice.text)
             } else if (override.property === 'symbolID' && symbol) {
                 override.value = symbol.symbolId
             }
@@ -924,9 +924,13 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer, recolour: string[
             editable =
                 (override.property === 'stringValue' && layer.kind === 'text') ||
                 ((override.property === 'layerStyle' || override.property === 'textStyle') && !!layer.styled) ||
+                // A text's font comes with the symbol's size, or a text style of the design's own, e.g. a name in italics,
+                // which the check lists as the app's class on that part.
+                (override.property === 'textStyle' && layer.kind === 'text') ||
                 (override.property === 'fillColor' && layer.kind === 'icon' && !!layer.styled) ||
-                // A text's colour is its look; its font comes with the symbol's size.
-                (override.property === 'textColor' && layer.kind === 'text' && !!layer.tinted) ||
+                // A text's colour is its look, or the design's to set, e.g. a user's initials; its font comes with the
+                // symbol's size.
+                (override.property === 'textColor' && layer.kind === 'text' && (!!layer.tinted || !!layer.recolour)) ||
                 // A component of the kit inside this one can be swapped, e.g. for another size or shape.
                 (override.property === 'symbolID' && layer.kind === 'ref' && !!layer.ref?.symbol)
         }
@@ -943,17 +947,28 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer, recolour: string[
             editable = true
         }
         // Inside a component of the kit: what its own symbol lets its users set, three levels deep at most, e.g. a phone
-        // layout's tab bar's tabs' titles and icons.
+        // layout's tab bar's tabs' titles and icons, and the tabs themselves, e.g. one with a badge.
         if (depth === 2 || depth === 3) {
             editable =
                 holdsKitSymbol &&
                 (['stringValue', 'layerStyle', 'textStyle', 'fillColor', 'textColor', 'image'].includes(override.property) ||
                     (override.property === 'symbolID' && override.affectedLayer.name.endsWith(' Glyph')) ||
+                    (override.property === 'symbolID' && swappableInside(made, override)) ||
                     // A fill its own symbol lets a design colour, e.g. a header's user's picture.
                     (override.property.startsWith('color:fill') && recolour.includes(override.affectedLayer.name)))
         }
         override.editable = editable
     }
+}
+
+/** Whether the symbol a nested override goes through lets its own users swap that layer's symbol, e.g. a bar's tab. */
+function swappableInside(made: sketch.SymbolMaster, override: sketch.Override): boolean {
+    const [outer, ...rest] = override.path.split('/')
+    const find = (layer: sketch.Layer): sketch.Layer | undefined =>
+        layer.id === outer ? layer : ((layer as sketch.Group).layers ?? []).map(find).find(Boolean)
+    const instance = made.layers.map(find).find(Boolean)
+    const inner = instance?.type === 'SymbolInstance' ? (instance as sketch.SymbolInstance).master : undefined
+    return !!inner?.overrides.some((candidate) => candidate.property === 'symbolID' && candidate.path === rest.join('/') && candidate.editable)
 }
 
 function idsOf(made: sketch.SymbolMaster): Record<string, string> {
