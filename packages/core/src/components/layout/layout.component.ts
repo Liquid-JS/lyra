@@ -94,8 +94,14 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * ```
  *
  * The columns pad the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and
- * `layout-small-padding` below 768 px; a block that runs edge to edge, e.g. a hero, needs them at 0, and its own
- * padding. The header is `header-height` tall, padded by `header-padding` at every width.
+ * `layout-small-padding` below 768 px, which a column has as `--nb-layout-padding` at the window's width. A page
+ * whose blocks run edge to edge, e.g. a hero, gives its column `--nb-layout-column-padding` from the layout, and pads
+ * its other sections as the column would have:
+ * ```css
+ * nb-layout:has(app-home) { --nb-layout-column-padding: 0; }
+ * app-home .section { padding: var(--nb-layout-padding); }
+ * ```
+ * The header is `header-height` tall, padded by `header-padding` at every width.
  *
  * One layout serves every screen. From `md` up, the header holds the sections as tabs (`nb-route-tabset
  * outlet="false"`) and the actions; below it, `*nbShownBelow` shows a menu button that opens a drawer (`nb-sidebar

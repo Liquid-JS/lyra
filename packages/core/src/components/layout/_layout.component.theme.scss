@@ -218,15 +218,20 @@
                     flex: 0 100 nb-theme(layout-content-width) !important;
                 }
 
+                // The column's padding at the window's width, as `--nb-layout-padding`, for a page that pads its own
+                // sections, e.g. under a hero that runs edge to edge, which `--nb-layout-column-padding` on the layout
+                // gives the column instead, e.g. `nb-layout:has(app-home) { --nb-layout-column-padding: 0 }`.
                 > .columns > nb-layout-column {
-                    padding: nb-theme(layout-padding);
+                    --nb-layout-padding: #{nb-theme(layout-padding)};
+
+                    padding: var(--nb-layout-column-padding, var(--nb-layout-padding));
 
                     @include media-breakpoint-down(md) {
-                        padding: nb-theme(layout-medium-padding);
+                        --nb-layout-padding: #{nb-theme(layout-medium-padding)};
                     }
 
                     @include media-breakpoint-down(sm) {
-                        padding: nb-theme(layout-small-padding);
+                        --nb-layout-padding: #{nb-theme(layout-small-padding)};
                     }
                 }
             }
