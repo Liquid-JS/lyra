@@ -89,4 +89,15 @@ describe('NbRestoreScrollTopHelper', () => {
 
         expect(spy).toHaveBeenCalledTimes(1)
     })
+
+    it('should not trigger for a fragment alone when it starts listening after a navigation, e.g. a layout made later', async () => {
+        await router.navigate(['about'])
+        const spy = vi.fn()
+        restoreHelper.shouldRestore().subscribe(spy)
+
+        await router.navigate(['about'], { fragment: 'pricing' })
+        expect(spy).not.toHaveBeenCalled()
+        await router.navigate(['/'])
+        expect(spy).toHaveBeenCalledTimes(1)
+    })
 })

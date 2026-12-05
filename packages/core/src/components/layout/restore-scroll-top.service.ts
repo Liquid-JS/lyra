@@ -16,19 +16,23 @@ import { ɵgetPathPartOfUrl as getPathPartOfUrl } from '@liquid-js/lyr-core/menu
 export class NbRestoreScrollTopHelper {
     private readonly router = inject(Router)
 
-    /** Emits when a navigation ends on another path than the previous one, the first navigation included. */
+    /**
+     * Emits when a navigation ends on another path than the previous one: the app's first navigation included, and for
+     * one that starts listening later, e.g. a layout on a page the router loads, the page it starts on.
+     */
     shouldRestore(): Observable<boolean> {
         return this.router.events
             .pipe(
-                startWith(null),
-                filter((event) => event === null || event instanceof NavigationEnd),
+                filter((event) => event instanceof NavigationEnd),
+                map((event) => event.url),
+                startWith(this.router.navigated ? this.router.url : undefined),
                 pairwise(),
-                map(([prev, current]) => this.pageChanged(prev as NavigationEnd, current as NavigationEnd)),
+                map(([prev, current]) => this.pageChanged(prev, current ?? '')),
                 filter((res) => !!res)
             )
     }
 
-    private pageChanged(prev: NavigationEnd, current: NavigationEnd) {
-        return !prev || getPathPartOfUrl(prev.url) !== getPathPartOfUrl(current.url)
+    private pageChanged(prev: string | undefined, current: string) {
+        return prev === undefined || getPathPartOfUrl(prev) !== getPathPartOfUrl(current)
     }
 }
