@@ -258,7 +258,9 @@
                 @include nb-rtl(margin-right, 3rem);
             }
 
+            // As wide as the message, so a bubble's max-width is a share of the room, not of its own text's width.
             nb-chat-message-text {
+                align-self: stretch;
                 align-items: flex-end;
 
                 .sender {
