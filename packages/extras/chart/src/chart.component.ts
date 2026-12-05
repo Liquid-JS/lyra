@@ -224,7 +224,9 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
  * Two things Chart.js does that surprise: a legend with `usePointStyle` draws each marker as the dataset's points, so
  * `pointStyle: 'line'` is as thick as `pointBorderWidth`, and none where the points have no border; and a scale's
  * `stepSize` gives way where `max` isn't a whole number of steps from `min`, e.g. ticks every 315 for a `max` of 1260
- * and a `stepSize` of 300: ticks at values of your own are the scale's `afterBuildTicks`.
+ * and a `stepSize` of 300: ticks at values of your own are the scale's `afterBuildTicks`. Chart.js also animates a
+ * chart as it's drawn and as its data or size change, for about a second, so a screenshot taken at once has its bars
+ * flat or its lines low: `options: { animation: false }` draws it at once.
  *
  * Register the Chart.js parts the app's charts use with `provideNbCharts`, e.g. `NB_LINE_CHART_PARTS`, or Chart.js's
  * own, e.g. `ScatterController` or `RadialLinearScale`, in the app's providers or a route's:
