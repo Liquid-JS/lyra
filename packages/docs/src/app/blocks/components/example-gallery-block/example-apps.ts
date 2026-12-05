@@ -306,6 +306,7 @@ EXAMPLE_APPS.push(
                 'sidebar-menu-item-icon-color': 'var(--color-basic-600)',
                 'sidebar-menu-item-hover-background-color': 'rgba(255, 255, 255, 0.06)',
                 'sidebar-menu-item-hover-text-color': '#ffffff',
+                'sidebar-menu-item-focus-background-color': 'rgba(255, 255, 255, 0.1)',
                 'sidebar-menu-item-active-background-color': 'rgba(45, 212, 191, 0.14)',
                 'sidebar-menu-item-active-text-color': '#5eead4',
                 'sidebar-menu-item-divider-color': 'rgba(255, 255, 255, 0.06)',

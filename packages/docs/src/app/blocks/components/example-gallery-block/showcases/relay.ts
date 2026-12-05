@@ -21,6 +21,24 @@ export const RELAY_APP: NgdExampleApp = {
         fonts: ['Inter:wght@400;500;600;700', 'JetBrains Mono:wght@400;500'],
         radius: 0.5,
         variables: {
+            // Neutral greys for the theme's basic shades, which the dark theme gives a blue tint, e.g. a hovered row's veil.
+            'color-basic-100': '#ffffff',
+            'color-basic-200': '#f5f5f5',
+            'color-basic-300': '#ededed',
+            'color-basic-400': '#e0e0e0',
+            'color-basic-500': '#c2c2c2',
+            'color-basic-600': '#8f8f8f',
+            'color-basic-700': '#303030',
+            'color-basic-800': '#1c1c1c',
+            'color-basic-900': '#141414',
+            'color-basic-1000': '#0f0f0f',
+            'color-basic-1100': '#0a0a0a',
+            'color-basic-transparent-100': 'rgb(143, 143, 143, 0.08)',
+            'color-basic-transparent-200': 'rgb(143, 143, 143, 0.16)',
+            'color-basic-transparent-300': 'rgb(143, 143, 143, 0.24)',
+            'color-basic-transparent-400': 'rgb(143, 143, 143, 0.32)',
+            'color-basic-transparent-500': 'rgb(143, 143, 143, 0.4)',
+            'color-basic-transparent-600': 'rgb(143, 143, 143, 0.48)',
             // Neutral near-blacks, from the cards down to the canvas, with hairlines between them.
             'background-basic-color-1': '#141414',
             'background-basic-color-2': '#101010',
@@ -32,6 +50,8 @@ export const RELAY_APP: NgdExampleApp = {
             'border-basic-color-4': '#303030',
             'border-basic-color-5': '#3a3a3a',
             'divider-color': '#262626',
+            // The focus halo in the same neutral greys, not the dark theme's blue-grey.
+            'outline-color': '#3a3a3a',
             'text-basic-color': '#ededed',
             'text-hint-color': '#9a9a9a',
             'text-disabled-color': 'rgba(237, 237, 237, 0.4)',
