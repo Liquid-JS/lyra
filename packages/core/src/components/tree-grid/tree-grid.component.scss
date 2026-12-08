@@ -41,3 +41,9 @@
         animation: none;
     }
 }
+
+// The spinner of the row that shows while more rows load, in the row's place, without its overlay.
+.nb-tree-grid-loading-cell nb-spinner {
+    position: static;
+    background-color: transparent;
+}

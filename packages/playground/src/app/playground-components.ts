@@ -822,6 +822,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
         path: 'infinite-list',
         children: [
             {
+                path: 'infinite-list-loading.component',
+                link: '/infinite-list/infinite-list-loading.component',
+                component: 'InfiniteListLoadingComponent',
+                name: 'Infinite List Loading'
+            },
+            {
                 path: 'infinite-list-placeholders.component',
                 link: '/infinite-list/infinite-list-placeholders.component',
                 component: 'InfiniteListPlaceholdersComponent',
@@ -2385,6 +2391,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/table/table-showcase.component',
                 component: 'TableShowcaseComponent',
                 name: 'Table Showcase'
+            },
+            {
+                path: 'table-infinite.component',
+                link: '/table/table-infinite.component',
+                component: 'TableInfiniteComponent',
+                name: 'Table Infinite'
             },
             {
                 path: 'table-server.component',

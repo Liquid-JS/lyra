@@ -4,7 +4,7 @@ import { NbListItemComponent } from './list.component'
 /**
  * Tells which page of a list's items is in view, given the page size: the page whose items are the most visible,
  * counting the items that are at least half in view. Items are pages of `pageSize` in the order they're in the
- * list, from `startPage`.
+ * list, from `startPage`; the list's loading items aren't counted.
  */
 @Directive({ selector: '[nbListPageTracker]' })
 export class NbListPageTrackerDirective {
@@ -12,6 +12,7 @@ export class NbListPageTrackerDirective {
         threshold: 0.5
     })
     private currentPage?: number
+    private observed = new Array<Element>()
 
     readonly pageSize = input.required<number>()
 
@@ -24,8 +25,14 @@ export class NbListPageTrackerDirective {
     protected readonly listItems = contentChildren(NbListItemComponent, { read: ElementRef })
 
     constructor() {
-    // Observing an item that is already observed does nothing, so all current items are observed on every change.
-        effect(() => this.listItems().forEach((item) => this.observer.observe(item.nativeElement)))
+        // Observing an item that is already observed does nothing, so all current items are observed on every
+        // change, and the ones that are gone, e.g. placeholders, no longer are.
+        effect(() => {
+            const items: Element[] = this.listItems().map((item) => item.nativeElement)
+            this.observed.filter((item) => !items.includes(item)).forEach((item) => this.observer.unobserve(item))
+            items.forEach((item) => this.observer.observe(item))
+            this.observed = items
+        })
         inject(DestroyRef).onDestroy(() => this.observer.disconnect())
     }
 
@@ -73,8 +80,7 @@ export class NbListPageTrackerDirective {
     }
 
     private elementIndex(element: Element): number {
-        return element.parentElement && element.parentElement.children
-            ? Array.from(element.parentElement.children).indexOf(element)
-            : -1
+        const siblings = Array.from(element.parentElement?.children ?? [])
+        return siblings.filter((sibling) => !sibling.classList.contains('nb-list-loading')).indexOf(element)
     }
 }

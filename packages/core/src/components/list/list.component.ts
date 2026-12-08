@@ -5,9 +5,13 @@ import {
     ElementRef,
     NgZone,
     OnDestroy,
+    forwardRef,
     inject,
     input
 } from '@angular/core'
+
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
 
 /**
  * A list of `nb-list-item`s, each holding any content, with dividers between them.
@@ -113,11 +117,17 @@ import {
 @Component({
     selector: 'nb-list',
     // Everything is projected: items rendered inside an <ng-container> don't match a `nb-list-item` selector.
-    template: '<ng-content />',
+    template: `
+      @if (loadingPrevious()) {<nb-list-item class="nb-list-loading"><nb-spinner size="small" /></nb-list-item>}
+      <ng-content />
+      @if (loading()) {<nb-list-item class="nb-list-loading"><nb-spinner size="small" /></nb-list-item>}
+    `,
     styleUrls: ['./list.component.scss'],
     host: {
-        '[attr.role]': 'role()'
-    }
+        '[attr.role]': 'role()',
+        '[attr.aria-busy]': 'loading() || loadingPrevious() || null'
+    },
+    imports: [forwardRef(() => NbListItemComponent), NbSpinnerComponent]
 })
 export class NbListComponent implements AfterViewInit, OnDestroy {
     protected readonly hostRef = inject<ElementRef<HTMLElement>>(ElementRef)
@@ -125,6 +135,12 @@ export class NbListComponent implements AfterViewInit, OnDestroy {
 
     /** The ARIA role; `list` by default. */
     readonly role = input('list')
+
+    /** Shows a spinner as the last item, e.g. while more items load as an infinite list is scrolled to its end. */
+    readonly loading = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    /** Shows a spinner as the first item, e.g. while earlier items load as an infinite list is scrolled to its start. */
+    readonly loadingPrevious = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     protected resizeObserver?: ResizeObserver
     protected mutationObserver?: MutationObserver

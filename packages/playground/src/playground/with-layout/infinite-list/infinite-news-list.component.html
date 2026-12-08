@@ -1,23 +1,25 @@
 <nb-card>
-    <div [nbSpinner]="loadingPrevious()"></div>
     <nb-list nbInfiniteList
         listenWindowScroll
         [threshold]="500"
-        (topThreshold)="loadPrevious()"
-        (bottomThreshold)="loadNext()"
+        [loadingPrevious]="news.loadingPrevious()"
+        (topThreshold)="news.loadPrevious()"
+        (bottomThreshold)="news.loadMore()"
         nbListPageTracker
         [pageSize]="pageSize"
-        [startPage]="startPage()"
+        [startPage]="news.firstPage() + 1"
         (pageChange)="updateUrl($event)">
-        @for (newsPost of news(); track newsPost) {
+        @for (newsPost of news.items(); track newsPost) {
         <nb-list-item>
             <nb-news-post [post]="newsPost" />
         </nb-list-item>
         }
-        @for (_ of placeholders(); track $index) {
+        @if (news.loading()) {
+        @for (_ of placeholders; track $index) {
         <nb-list-item>
             <nb-news-post-placeholder />
         </nb-list-item>
+        }
         }
     </nb-list>
 </nb-card>

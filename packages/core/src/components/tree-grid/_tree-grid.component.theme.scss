@@ -86,6 +86,12 @@ $-in-card: "nb-card > .nb-tree-grid, nb-card > :not(nb-card-header, nb-card-body
         background: nb-theme(tree-grid-row-background-color);
     }
 
+    // The row that shows while more rows load: not a row of data either.
+    .nb-tree-grid-loading-row,
+    .nb-tree-grid-loading-row:hover {
+        background: nb-theme(tree-grid-row-background-color);
+    }
+
     .nb-tree-grid .nb-tree-grid-no-data-cell {
         padding: nb-theme(tree-grid-no-data-padding);
         color: nb-theme(tree-grid-no-data-text-color);

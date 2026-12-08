@@ -35,6 +35,7 @@ let initialItemsCount = 100
       [pageSize]="pageSize()"
       [startPage]="startPage()"
       (pageChange)="pageChanged($event)"
+      [loadingPrevious]="loadingPrevious()"
       class="list"
     >
       @for (_ of items(); track $index) {
@@ -69,6 +70,7 @@ class PagerTestComponent {
     readonly items = signal(new Array(initialItemsCount))
     readonly pageSize = signal(ITEMS_PER_PAGE)
     readonly startPage = signal(1)
+    readonly loadingPrevious = signal(false)
 
     pageChanged(_page?: number) {}
 }
@@ -177,6 +179,21 @@ describe('Directive: NbListPageTrackerDirective', () => {
                 expect(pageChangedSpy).toHaveBeenCalledTimes(timesPageShouldBeChanged)
                 expect(pageChangedSpy).toHaveBeenCalledWith(startPage + nPagesToScroll)
             }
+        })
+    })
+
+    describe('loading item', () => {
+        it('should not count the list\'s loading item', async () => {
+            await waitForSpyCall(pageChangedSpy)
+            pageChangedSpy.mockClear()
+            testComponent.loadingPrevious.set(true)
+            fixture.detectChanges()
+            const { listElement } = testComponent
+            const spinnerHeight = listElement.firstElementChild?.getBoundingClientRect().height ?? 0
+            // Items 17 to 21 in view: three of the second page, two of the third.
+            listElement.scrollTop = 17 * ITEM_HEIGHT + spinnerHeight
+            await waitForSpyCall(pageChangedSpy)
+            expect(pageChangedSpy).toHaveBeenLastCalledWith(2)
         })
     })
 

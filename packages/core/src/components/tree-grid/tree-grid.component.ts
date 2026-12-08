@@ -20,9 +20,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { injectNbDefaults, NbContainerAppearance, NB_WINDOW, NbPlatform, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { CDK_TABLE } from '@angular/cdk/table'
+import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
 import { fromEvent, merge } from 'rxjs'
 import { debounceTime } from 'rxjs/operators'
-import { NB_TABLE_TEMPLATE, NbTable, NB_TABLE_PROVIDERS, ɵNbRowContext as NbRowContext, NbHeaderRowOutletDirective, NbDataRowOutletDirective, NbNoDataRowOutletDirective, NbFooterRowOutletDirective } from '@liquid-js/lyr-core/cdk-table'
+import { NbTable, NB_TABLE_PROVIDERS, ɵNbRowContext as NbRowContext, NbHeaderRowOutletDirective, NbDataRowOutletDirective, NbNoDataRowOutletDirective, NbFooterRowOutletDirective } from '@liquid-js/lyr-core/cdk-table'
 import { NbTreeGridDataSource, NbTreeGridDataSourceBuilder } from './data-source/tree-grid-data-source'
 import { NB_DEFAULT_ROW_LEVEL, NbTreeGridPresentationNode } from './data-source/tree-grid.model'
 import { NbToggleOptions } from './data-source/tree-grid.service'
@@ -163,7 +164,31 @@ import { NbColumnsService } from './tree-grid-columns.service'
  */
 @Component({
     selector: 'table[nbTreeGrid]',
-    template: NB_TABLE_TEMPLATE,
+    // The CDK table's for a native table, with a spinner row after the rows while more load.
+    template: `
+  <ng-content select="caption" />
+  <ng-content select="colgroup, col" />
+  @if (_isServer) {
+    <caption hidden><ng-content /></caption>
+  }
+  <thead role="rowgroup">
+    <ng-container nbHeaderRowOutlet />
+  </thead>
+  <tbody role="rowgroup">
+    <ng-container nbRowOutlet />
+    <ng-container nbNoDataRowOutlet />
+    @if (loading()) {
+      <tr class="nb-tree-grid-loading-row" role="row">
+        <td class="nb-tree-grid-cell nb-tree-grid-loading-cell" role="gridcell" [attr.colspan]="getColumnsCount()">
+          <nb-spinner size="small" />
+        </td>
+      </tr>
+    }
+  </tbody>
+  <tfoot role="rowgroup">
+    <ng-container nbFooterRowOutlet />
+  </tfoot>
+`,
     styleUrls: ['./tree-grid.component.scss'],
     providers: [
         { provide: NB_TREE_GRID, useExisting: NbTreeGridComponent },
@@ -177,10 +202,12 @@ import { NbColumnsService } from './tree-grid-columns.service'
         NbHeaderRowOutletDirective,
         NbDataRowOutletDirective,
         NbNoDataRowOutletDirective,
-        NbFooterRowOutletDirective
+        NbFooterRowOutletDirective,
+        NbSpinnerComponent
     ],
     host: {
         'class': 'nb-tree-grid',
+        '[attr.aria-busy]': 'loading() || null',
         '[class.nb-tree-grid-compact]': 'compact()',
         '[class.nb-tree-grid-striped]': 'striped()',
         '[class]': '"appearance-" + appearance()'
@@ -243,6 +270,12 @@ export class NbTreeGridComponent<T>
      * A background on every other row.
      */
     readonly striped = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    /**
+     * Shows a spinner row after the rows, e.g. while more rows load as the grid is scrolled to its end with
+     * `nbInfiniteList`.
+     */
+    readonly loading = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     // Applied in ngOnChanges, as the setter did, so the CDK table has the data source before it renders rows.
     ngOnChanges({ source }: SimpleChanges) {

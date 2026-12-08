@@ -264,7 +264,7 @@ export const structure: NgdAreaEntry[] = [
                         type: 'tabs',
                         name: 'Infinite List',
                         icon: 'infinite-scroll.svg',
-                        source: ['NbInfiniteListDirective', 'NbListPageTrackerDirective']
+                        source: ['NbInfiniteListDirective', 'NbInfiniteItems', 'NbListPageTrackerDirective']
                     }
                 ]
             },

@@ -4,3 +4,13 @@
     flex: 1 1 auto;
     overflow: auto;
 }
+
+// The item that shows while more items load: the spinner in its place, without its overlay.
+.nb-list-loading {
+    justify-content: center;
+
+    nb-spinner {
+        position: static;
+        background-color: transparent;
+    }
+}
