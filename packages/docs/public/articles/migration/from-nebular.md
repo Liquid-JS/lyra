@@ -211,6 +211,9 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
 - A table or tree grid on its own starts its outer cells' text where a list's items start theirs
   (`table-edge-padding`, `tree-grid-edge-padding`), and its lines are in the list's divider colour; in a card, its text
   starts where the card's does, as before.
+- A table's or tree grid's rows are in its `<thead>`, `<tbody>` and `<tfoot>`, where the browser keeps a table's rows,
+  so a page rendered on the server hydrates; a style of the app's for `table > tr` selects
+  `table > :is(thead, tbody, tfoot) > tr`. A `<caption>` or `<colgroup>` in it shows.
 - One Escape closes one overlay: the dialog, window, popover, context menu or tooltip opened, or brought to the front,
   last (`NbEscapeStack`). Stacked dialogs close one at a time, a confirmation cancels without its dialog, only the
   window in front closes (not a minimized one), and a dialog that doesn't close on Escape keeps it from what's under

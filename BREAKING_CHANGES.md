@@ -11,6 +11,8 @@ lists every change in detail.
 - **all**: inject dependencies with `inject()`; subclasses call `super()` without arguments
 - **all**: type public APIs without `any`, and with `strictNullChecks`; unset values are `undefined` instead of `null`
 - **lyr-core**: remove `nb-select-with-autocomplete`; use `nb-select searchable`
+- **lyr-core**: a table's and a tree grid's rows are in its `<thead>`, `<tbody>` and `<tfoot>`; a style for `table > tr`
+  selects `table > :is(thead, tbody, tfoot) > tr`
 - **lyr-core**: remove the `ng2-smart-table` styles and the theme variables that styled nothing
 - **lyr-core**: `nb-alert` shows its status with `appearance`; `<nb-alert outline="danger">` becomes
   `<nb-alert status="danger" outline>`

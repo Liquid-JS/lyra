@@ -32,11 +32,35 @@ import {
     NbNoDataRowOutletDirective
 } from './row'
 
+/**
+ * The rows of a table, in a `<table>` in its header, body and footer, as the browser puts a table's rows: a page
+ * rendered on the server then has the rows where the browser keeps them, which hydration needs. The content that isn't
+ * a row, e.g. the column definitions or an `nb-select-column`, is kept in the server's markup too, in a hidden caption,
+ * where the browser leaves an element as it is rather than move it out of the table; it's gone once the page runs.
+ */
 export const NB_TABLE_TEMPLATE = `
-  <ng-container nbHeaderRowOutlet></ng-container>
-  <ng-container nbRowOutlet></ng-container>
-  <ng-container nbNoDataRowOutlet></ng-container>
-  <ng-container nbFooterRowOutlet></ng-container>
+  <ng-content select="caption" />
+  <ng-content select="colgroup, col" />
+  @if (_isServer) {
+    <caption hidden><ng-content /></caption>
+  }
+  @if (_isNativeHtmlTable) {
+    <thead role="rowgroup">
+      <ng-container nbHeaderRowOutlet />
+    </thead>
+    <tbody role="rowgroup">
+      <ng-container nbRowOutlet />
+      <ng-container nbNoDataRowOutlet />
+    </tbody>
+    <tfoot role="rowgroup">
+      <ng-container nbFooterRowOutlet />
+    </tfoot>
+  } @else {
+    <ng-container nbHeaderRowOutlet />
+    <ng-container nbRowOutlet />
+    <ng-container nbNoDataRowOutlet />
+    <ng-container nbFooterRowOutlet />
+  }
 `
 
 export const NB_VIEW_REPEATER_STRATEGY = new InjectionToken('NB_VIEW_REPEATER_STRATEGY')

@@ -1,4 +1,5 @@
 @use "../../styles/theming" as *;
+@use "../cdk/table/rows";
 
 // A table in a card, which takes the card's edges: placed directly in it, or alone in a frame that is, e.g. one that
 // scrolls it sideways on a narrow screen; not in its body, which pads it.
@@ -18,7 +19,7 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
         }
 
         // Lines only between the rows, not between the columns or at the sides.
-        &.nb-table-rules-rows > tr > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
+        &.nb-table-rules-rows #{rows.$row} > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
             border-inline-width: 0;
         }
 
@@ -91,17 +92,25 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
     }
 
     // Even rows, as in the tree grid; not a selected one, which keeps its own background.
-    .nb-table .nb-row:not(.nb-detail-row):nth-child(2n):not(:hover, :has(> .nb-select-cell input:checked)) {
-        background-color: nb-theme(table-row-even-background-color);
+    .nb-table {
+        #{rows.$even-body-row} {
+            &.nb-row:not(.nb-detail-row, :hover, :has(> .nb-select-cell input:checked)) {
+                background-color: nb-theme(table-row-even-background-color);
+            }
+        }
     }
 
-    .nb-table-striped .nb-row:not(.nb-detail-row):nth-child(2n):not(:hover) {
-        background-color: nb-theme(table-striped-row-background-color);
+    .nb-table-striped {
+        #{rows.$even-body-row} {
+            &.nb-row:not(.nb-detail-row, :hover) {
+                background-color: nb-theme(table-striped-row-background-color);
+            }
+        }
     }
 
     // On its own, the outer cells start their text as a list's items do, where a field's does; in a card, where the
     // card's does: tables, lists and cards in a page line up.
-    .nb-table > tr > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
+    .nb-table #{rows.$row} > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
         &:first-child {
             padding-inline-start: nb-theme(table-edge-padding);
         }
@@ -113,7 +122,7 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
 
     // Each its own selector, not in :is(), which would give the simpler one the other's specificity.
     #{$-in-card} {
-        > tr > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
+        #{rows.$row} > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
             &:first-child {
                 padding-inline-start: nb-theme(table-card-edge-padding);
             }
@@ -129,15 +138,19 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
     .nb-table.appearance-floating:not(#{$-in-card}) {
         box-shadow: nb-theme(table-floating-shadow);
 
-        > tr:first-child > * {
-            border-top-color: transparent;
+        #{rows.$first-row} {
+            > * {
+                border-top-color: transparent;
+            }
         }
 
-        > tr:last-child > * {
-            border-bottom-color: transparent;
+        #{rows.$last-row} {
+            > * {
+                border-bottom-color: transparent;
+            }
         }
 
-        > tr > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
+        #{rows.$row} > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
             &:first-child {
                 border-inline-start-color: transparent;
             }
@@ -157,7 +170,7 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
         border-spacing: 0;
 
         // Named cells, to win over the cells' own border.
-        > tr > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
+        #{rows.$row} > :is(.nb-header-cell, .nb-cell, .nb-footer-cell) {
             border: none;
             border-top: $divider;
         }
@@ -167,23 +180,27 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
     nb-card > .nb-table {
         $inner-radius: max(0px, calc(#{nb-theme(card-border-radius)} - #{nb-theme(card-border-width)}));
 
-        &:first-child > tr:first-child > {
-            :first-child {
-                border-start-start-radius: $inner-radius;
-            }
+        &:first-child {
+            #{rows.$first-row} {
+                > :first-child {
+                    border-start-start-radius: $inner-radius;
+                }
 
-            :last-child {
-                border-start-end-radius: $inner-radius;
+                > :last-child {
+                    border-start-end-radius: $inner-radius;
+                }
             }
         }
 
-        &:last-child > tr:last-child > {
-            :first-child {
-                border-end-start-radius: $inner-radius;
-            }
+        &:last-child {
+            #{rows.$last-row} {
+                > :first-child {
+                    border-end-start-radius: $inner-radius;
+                }
 
-            :last-child {
-                border-end-end-radius: $inner-radius;
+                > :last-child {
+                    border-end-end-radius: $inner-radius;
+                }
             }
         }
     }
@@ -193,8 +210,10 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
     nb-card > nb-card-header + .nb-table,
     nb-card > :first-child:not(nb-card-header, nb-card-body, nb-card-footer) > .nb-table:only-child,
     nb-card > nb-card-header + :not(nb-card-body, nb-card-footer) > .nb-table:only-child {
-        > tr:first-of-type > * {
-            border-top: none;
+        #{rows.$first-row} {
+            > * {
+                border-top: none;
+            }
         }
     }
 }

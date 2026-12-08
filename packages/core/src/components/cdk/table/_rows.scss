@@ -1,0 +1,15 @@
+// A table's rows, as selectors from the table: they are in its header, body and footer. The sections are in `:where()`,
+// so a rule is as specific as it would be with the rows directly in the table.
+
+/// Any of its rows.
+$row: "> :where(thead, tbody, tfoot) > tr";
+
+/// Its first row: the header's first, or the body's where there's no header.
+$first-row: "> :where(thead) > tr:first-child, > :where(thead:empty + tbody) > tr:first-child";
+
+/// Its last row: the footer's last, or the body's where there's no footer.
+$last-row: "> :where(tfoot) > tr:last-child, > :where(tbody:has(+ tfoot:empty)) > tr:last-child";
+
+/// Its body's rows that are every other one of the table's, counted from its first row: the body's even ones, or its
+/// odd ones after a header row.
+$even-body-row: "> :where(thead:empty + tbody) > :nth-child(2n), > :where(thead:not(:empty) + tbody) > :nth-child(2n + 1)";
