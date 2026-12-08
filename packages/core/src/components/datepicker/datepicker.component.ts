@@ -247,11 +247,10 @@ export abstract class NbBasePicker<D, T, P> extends NbDatepicker<T, D> {
         this.ref?.detach()
         this.expanded.set(false)
 
-        // The value is kept for the next time the calendar opens.
-        const pickerRef = this.pickerRef
-        if (pickerRef) {
+        // The value is kept for the next time the calendar opens. Detaching the container destroyed the calendar, which
+        // stays in it while it fades out.
+        if (this.pickerRef) {
             this.queue = this.value
-            pickerRef.destroy()
             this.pickerRef = undefined
             this.container = undefined
         }

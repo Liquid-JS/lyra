@@ -5,7 +5,9 @@ import {
     input as signalInput,
     createComponent,
     createEnvironmentInjector,
+    DestroyRef,
     EnvironmentInjector,
+    getDebugNode,
     importProvidersFrom,
     output,
     signal,
@@ -148,6 +150,17 @@ describe('nb-datepicker', () => {
         showDatepicker()
         const calendar = overlay.querySelector('nb-calendar')
         expect(calendar).toBeTruthy()
+    })
+
+    it('should destroy the calendar as it closes', () => {
+        showDatepicker()
+        let destroyed = false
+        getDebugNode(query(overlay, 'nb-calendar'))?.injector.get(DestroyRef).onDestroy(() => (destroyed = true))
+
+        datepicker.hide()
+        appRef.tick()
+
+        expect(destroyed).toBe(true)
     })
 
     it('should not render overlay on load', () => {

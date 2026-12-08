@@ -1,4 +1,14 @@
-import { Directive, ModuleWithProviders, NgModule, TemplateRef, ViewContainerRef, Service } from '@angular/core'
+import {
+    ComponentRef,
+    Directive,
+    EmbeddedViewRef,
+    inject,
+    ModuleWithProviders,
+    NgModule,
+    Service,
+    TemplateRef,
+    ViewContainerRef
+} from '@angular/core'
 import {
     CdkPortal,
     CdkPortalOutlet,
@@ -27,8 +37,24 @@ import { NbScrollStrategyOptions } from '../adapter/block-scroll-strategy-adapte
 @Directive({ selector: '[nbPortal]' })
 export class NbPortalDirective extends CdkPortal {}
 
+/**
+ * The CDK's portal outlet, but what it shows in its own view container stays while the view around it leaves, e.g. an
+ * overlay's content while the overlay fades out: destroying the outlet's view destroyed it already, and its elements
+ * go with the outlet's. What it shows in another view container is removed, as the CDK's outlet does.
+ */
 @Directive({ selector: '[nbPortalOutlet]' })
-export class NbPortalOutletDirective extends CdkPortalOutlet {}
+export class NbPortalOutletDirective extends CdkPortalOutlet {
+    private readonly ownContainer = inject(ViewContainerRef)
+
+    override ngOnDestroy() {
+        const ref = this.attachedRef
+        const view = ref instanceof ComponentRef ? ref.hostView : ref instanceof EmbeddedViewRef ? ref : undefined
+        if (view && this.ownContainer.indexOf(view) >= 0) {
+            return
+        }
+        super.ngOnDestroy()
+    }
+}
 
 export class NbComponentPortal<T = unknown> extends ComponentPortal<T> {}
 
