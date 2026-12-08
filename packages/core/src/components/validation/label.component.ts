@@ -1,6 +1,7 @@
-import { Component, computed, effect, input } from '@angular/core'
+import { Component, computed, effect, inject, input } from '@angular/core'
 
 import { NbValidationDirective } from './validation.directive'
+import { NB_VALIDATION_OPTIONS } from './validation-options'
 
 let lastLabelId = 0
 
@@ -19,7 +20,7 @@ const LABELABLE = 'input, select, textarea, button, meter, output, progress'
  * It labels a native field with `for`, giving the field an id when it has none, and a control whose field is inside
  * it, such as `nb-select`, with `aria-labelledby`; clicking the label focuses the field either way. A required
  * control, in any kind of form, gets a `*` after the label, which assistive technologies skip, as the field is
- * `aria-required`.
+ * `aria-required`; `provideNbValidation({ requiredMarker: false })` leaves it out.
  *
  * It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it. A
  * label beside its control, e.g. in a horizontal form, is the form's own CSS, `display: inline` or a grid.
@@ -35,7 +36,7 @@ const LABELABLE = 'input, select, textarea, button, meter, output, progress'
  */
 @Component({
     selector: 'label[nbLabel]',
-    template: '<ng-content />@if (target().required()) {<span class="label-required" aria-hidden="true">*</span>}',
+    template: '<ng-content />@if (marker && target().required()) {<span class="label-required" aria-hidden="true">*</span>}',
     host: {
         'class': 'label',
         '[id]': 'id',
@@ -45,6 +46,7 @@ const LABELABLE = 'input, select, textarea, button, meter, output, progress'
 })
 export class NbLabelComponent {
     protected readonly id = `nb-label-${lastLabelId++}`
+    protected readonly marker = inject(NB_VALIDATION_OPTIONS).requiredMarker
 
     /** The control it labels: its `nbValidation` directive. */
     readonly target = input.required<NbValidationDirective>({ alias: 'for' })

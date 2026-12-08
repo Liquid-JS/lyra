@@ -34,6 +34,12 @@ export interface NbValidationOptions {
      */
     success: boolean
     /**
+     * Whether a required control's `label[nbLabel]` shows a `*` after its text. `true` by default; `false` suits a form
+     * whose fields are all required, or one that marks its optional fields in their labels instead. The field stays
+     * `aria-required` either way.
+     */
+    requiredMarker: boolean
+    /**
      * Messages by error kind.
      */
     messages: Record<string, NbValidationMessage>
@@ -42,6 +48,7 @@ export interface NbValidationOptions {
 const defaultOptions = (): NbValidationOptions => ({
     trigger: 'touched',
     success: false,
+    requiredMarker: true,
     messages: {}
 })
 
@@ -51,8 +58,8 @@ export const NB_VALIDATION_OPTIONS = new InjectionToken<NbValidationOptions>('Ly
 })
 
 /**
- * Sets when controls show their errors, whether they show success, and the messages for error kinds, over the
- * `validation` texts of `NbTextsService`.
+ * Sets when controls show their errors, whether they show success, whether labels mark required controls, and the
+ * messages for error kinds, over the `validation` texts of `NbTextsService`.
  * Works in the application providers and in a component's, where it overrides the options from above it;
  * `messages` are added to the ones from above.
  *

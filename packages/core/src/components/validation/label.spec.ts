@@ -11,7 +11,8 @@ import {
     NbTagModule,
     NbThemeModule,
     NbToggleModule,
-    NbValidationModule
+    NbValidationModule,
+    provideNbValidation
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -124,6 +125,16 @@ describe('nbLabel', () => {
         fixture.detectChanges()
         expect(marker(label)).toBeNull()
         expect(input.hasAttribute('aria-required')).toBe(false)
+    })
+
+    it('should leave the marker out where the app says so, keeping the field aria-required', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbValidation({ requiredMarker: false })] })
+        const fixture = await create(ReactiveHostComponent)
+        const label = fixture.nativeElement.querySelector('.email-label') as HTMLLabelElement
+        const input = fixture.nativeElement.querySelector('input[formcontrolname="email"]') as HTMLInputElement
+
+        expect(marker(label)).toBeNull()
+        expect(input.getAttribute('aria-required')).toBe('true')
     })
 
     it('should keep a field\'s own id, and not mark an optional one', async () => {
