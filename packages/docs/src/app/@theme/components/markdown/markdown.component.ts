@@ -1,6 +1,6 @@
 import { Location } from '@angular/common'
 import { booleanAttribute, Component, inject, input } from '@angular/core'
-import { RouterLink } from '@angular/router'
+import { Router, RouterLink } from '@angular/router'
 import { RemarkModule } from 'ngx-remark'
 import { HighlightDirective } from 'nxt-highlightjs'
 import remarkGfm from 'remark-gfm'
@@ -50,10 +50,14 @@ const blockParents = new Set(['root', 'blockquote', 'listItem'])
       overflow-x: auto;
     }
   `,
-    imports: [RemarkModule, RouterLink, HighlightDirective]
+    imports: [RemarkModule, RouterLink, HighlightDirective],
+    host: {
+        '(click)': 'follow($event)'
+    }
 })
 export class NgdMarkdownComponent {
     private readonly location = inject(Location)
+    private readonly router = inject(Router)
 
     readonly markdown = input('')
     /** Shows HTML as text, as in doc comments, where it's part of the description. */
@@ -71,6 +75,30 @@ export class NgdMarkdownComponent {
     protected route(url: string) {
         const [path, fragment] = url.split('#', 2)
         return { path: path ? `/${path.replace(/^\//, '')}` : undefined, fragment }
+    }
+
+    /**
+     * HTML written in the markdown, e.g. a note's, with its links in the docs as whole paths, as the router's are: a
+     * reader that doesn't apply the page's base href, e.g. a script, then finds them too.
+     */
+    protected html(value: string) {
+        return value.replace(/(<a\s[^>]*?href=")([^"]*)"/gi, (whole, start: string, url: string) =>
+            this.isExternal(url) || url.startsWith('/') || url.startsWith('#') ? whole : `${start}${this.location.prepareExternalUrl(url)}"`
+        )
+    }
+
+    /** A click on a link of that HTML stays in the app, as the router's links do. */
+    protected follow(event: MouseEvent) {
+        const link = event.target instanceof Element ? event.target.closest('a') : null
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target) {
+            return
+        }
+        const url = new URL(link.href)
+        if (url.origin !== new URL(link.ownerDocument.baseURI).origin || !url.pathname.startsWith(this.location.prepareExternalUrl('/'))) {
+            return
+        }
+        event.preventDefault()
+        void this.router.navigateByUrl(this.location.normalize(url.pathname) + url.search + url.hash)
     }
 
     /** An image's address, relative to the base href. */

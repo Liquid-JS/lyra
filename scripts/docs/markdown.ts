@@ -189,6 +189,11 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
             const route = target.replace(/^lyra\//, '').replace(/\/$/, '')
             const page = routes.get(route) ?? routes.get(route.split('/').slice(0, -1).join('/'))
             return page ? `](${mdUrl(page)}${hash})` : whole
+        }).replace(/(<a\s[^>]*?href=")(?!https?:|#|mailto:)\/?([^"#\s]+)(#[^"\s]*)?"/g, (whole, start: string, target: string, hash = '') => {
+            // A link in HTML, e.g. a note's, the same way.
+            const route = target.replace(/^lyra\//, '').replace(/\/$/, '')
+            const page = routes.get(route) ?? routes.get(route.split('/').slice(0, -1).join('/'))
+            return page ? `${start}${mdUrl(page)}${hash}"` : whole
         })
 
     for (const page of pages) {

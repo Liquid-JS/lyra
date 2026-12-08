@@ -64,10 +64,10 @@
         @if (description()) {
         {{ node.value }}
         } @else if (blockParents.has(parent.type)) {
-        <div [innerHTML]="node.value"></div>
+        <div [innerHTML]="html(node.value)"></div>
         } @else {
         <!-- A tag in a line of text, e.g. a line break or an anchor. -->
-        <span [innerHTML]="node.value"></span>
+        <span [innerHTML]="html(node.value)"></span>
         }
     </ng-template>
 </remark>
