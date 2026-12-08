@@ -182,7 +182,8 @@
     // A card with an `nbCardLink` responds as one: the link covers it, and the card shows the link's states.
     @include nb-stretched-link(nb-card, ".card-link");
 
-    nb-card:has(.card-link) {
+    // Not a card around one with its own link, e.g. a card in another card's body.
+    nb-card:has(.card-link):where(:not(:has(nb-card .card-link))) {
         @include nb-component-animation(background-color, border-color, box-shadow);
 
         &:has(.card-link:hover) {
@@ -218,7 +219,7 @@
     }
 
     // The card is the link's containing block, so it covers the card from inside the body too.
-    nb-card-body:has(.card-link) {
+    nb-card-body:has(.card-link):where(:not(:has(nb-card .card-link))) {
         position: static;
     }
 

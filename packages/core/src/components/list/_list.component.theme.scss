@@ -29,14 +29,15 @@
         }
     }
 
-    // In a card, items start where its header's text does; in a card's body, which is in already, where the body's text
-    // does. As specific as an item, so an item's own padding still wins.
-    :where(nb-card > nb-list) nb-list-item {
-        padding-inline: nb-theme(list-card-edge-padding);
-    }
-
+    // In a card's body, which is in already, items start where the body's text does; directly in a card, where its
+    // header's text does, also in a card that is itself in another card's body, so that rule comes second. As specific
+    // as an item, so an item's own padding still wins.
     :where(nb-card-body nb-list) nb-list-item {
         padding-inline: 0;
+    }
+
+    :where(nb-card > nb-list) nb-list-item {
+        padding-inline: nb-theme(list-card-edge-padding);
     }
 
     // Directly in a card, the card's border, or its header's or footer's divider, is above the first item and under the

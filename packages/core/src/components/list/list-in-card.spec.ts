@@ -20,6 +20,20 @@ import { NbCardModule, NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
           <nb-list-item>Three</nb-list-item>
         </nb-list>
       </nb-card>
+      <nb-card>
+        <nb-card-header>Orders</nb-card-header>
+        <nb-card-body>
+          <nb-list class="in-body">
+            <nb-list-item>One</nb-list-item>
+          </nb-list>
+          <nb-card>
+            <nb-card-header>Vegetables</nb-card-header>
+            <nb-list class="in-nested-card">
+              <nb-list-item>One</nb-list-item>
+            </nb-list>
+          </nb-card>
+        </nb-card-body>
+      </nb-card>
     </div>
   `,
     styleUrl: './list-item-layout.spec.scss',
@@ -56,5 +70,20 @@ describe('nb-list in a card', () => {
             ['0px', '1px'],
             ['0px', '1px']
         ])
+    })
+
+    it('should start its items where the card\'s header text does, also in a card in another card\'s body', async () => {
+        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(
+            ListInCardHostComponent
+        )
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const padding = (list: string) =>
+            getComputedStyle((fixture.nativeElement as HTMLElement).querySelector(`.${list} nb-list-item`) as HTMLElement)
+                .paddingLeft
+        expect(padding('in-card')).not.toBe('0px')
+        expect(padding('in-nested-card')).toBe(padding('in-card'))
+        // In a body, where the body's text starts.
+        expect(padding('in-body')).toBe('0px')
     })
 })

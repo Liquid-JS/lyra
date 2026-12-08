@@ -130,8 +130,12 @@
 
 /// A link inside `$container` (matched by `$link`) that covers it, so a click anywhere follows it, while the
 /// container's other controls stay above it and work on their own. The container shows the link's states itself.
+// A container with a link that covers it, e.g. a card with an `nbCardLink`. A container holding another one, e.g. a
+// card around a card, isn't covered by the inner one's link; the `:where()` keeps the rules' specificity.
 @mixin nb-stretched-link($container, $link) {
-    #{$container}:has(#{$link}) {
+    $own-link: ":has(#{$link}):where(:not(:has(#{$container} #{$link})))";
+
+    #{$container}#{$own-link} {
         position: relative;
 
         // Its own stacking context, so the link covers the content but nothing outside it.
@@ -173,7 +177,7 @@
     }
 
     // With as little specificity as can be, so controls positioned on their own keep it.
-    :where(#{$container}:has(#{$link})) {
+    :where(#{$container}#{$own-link}) {
         :where(a[href], button, input, select, textarea, label, [tabindex]:not([tabindex='-1'])):where(:not(#{$link})) {
             position: relative;
             z-index: 2;

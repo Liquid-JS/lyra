@@ -26,6 +26,16 @@ import { NbButtonModule, NbCardModule, NbThemeModule } from '@liquid-js/lyr-core
         <nb-card-header>Business</nb-card-header>
         <nb-card-body><a nbCardLink class="inner-link" href="#business">Business plan</a></nb-card-body>
       </nb-card>
+      <nb-card class="outer">
+        <nb-card-header>Plans</nb-card-header>
+        <nb-card-body class="outer-body">
+          <button nbButton size="small" class="outer-button">All plans</button>
+          <nb-card class="nested">
+            <nb-card-header><a nbCardLink class="nested-link" href="#starter">Starter plan</a></nb-card-header>
+            <nb-card-body>For one person.</nb-card-body>
+          </nb-card>
+        </nb-card-body>
+      </nb-card>
     </div>
   `,
     styleUrl: './card-actions.spec.scss',
@@ -80,5 +90,20 @@ describe('nb-card appearance and nbCardLink', () => {
         await expect.poll(() => style('.interactive').backgroundColor).not.toBe(resting)
         await userEvent.hover(element('.compare'))
         await expect.poll(() => style('.interactive').backgroundColor).toBe(resting)
+    })
+
+    it('should leave a card around one with a link as it is, and the inner card its link', async () => {
+        // The inner card's link covers the inner card only.
+        expect(hitAt('.nested nb-card-body')).toBe(element('.nested-link'))
+        expect(hitAt('.outer-button')).toBe(element('.outer-button'))
+        // The outer card's controls and body keep their own positioning.
+        expect(style('.outer-button').zIndex).toBe('auto')
+        expect(style('.outer-body').position).toBe(style('.outline nb-card-body').position)
+        // Only the inner card shows the link's hover.
+        const outer = style('.outer').backgroundColor
+        const nested = style('.nested').backgroundColor
+        await userEvent.hover(element('.nested-link'))
+        await expect.poll(() => style('.nested').backgroundColor).not.toBe(nested)
+        expect(style('.outer').backgroundColor).toBe(outer)
     })
 })
