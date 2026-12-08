@@ -43,7 +43,8 @@ export class NbChatTitleTemplateTestComponent {
             date: new Date(),
             user: {
                 name: 'Frodo Baggins',
-                avatar: 'https://i.gifer.com/no.gif'
+                // A one-pixel picture, so the test fetches nothing.
+                avatar: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
             }
         },
         {
