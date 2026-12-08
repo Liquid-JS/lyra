@@ -1,4 +1,5 @@
 import { assert } from 'vitest'
+import { ApplicationRef, ErrorHandler, makeStateKey, PLATFORM_ID, TransferState } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { NbIconLibraries, NbSvgIcon } from '@liquid-js/lyr-core'
 
@@ -179,5 +180,80 @@ describe('icons-library', () => {
         expect(() => iconsLibrary.registerSvgIcons('unknown-pack', { home: '<svg></svg>' })).toThrow(
             "Icon Pack 'unknown-pack' is not registered"
         )
+    })
+
+    describe('loaders', () => {
+        it('should load an icon the first time it is looked up, and the app should wait for it', async () => {
+            const loader = vi.fn(() => Promise.resolve({ default: '<svg><rect></rect></svg>' }))
+            iconsLibrary.registerSvgPack('lazy-pack', { home: loader })
+
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')).toBeUndefined()
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')).toBeUndefined()
+            await TestBed.inject(ApplicationRef).whenStable()
+
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg><rect></rect></svg>')
+            expect(loader).toHaveBeenCalledTimes(1)
+        })
+
+        it('should take a loaded icon or markup as well as a module', async () => {
+            iconsLibrary.registerSvgPack('lazy-pack', {
+                home: () => Promise.resolve('<svg></svg>'),
+                gear: () => Promise.resolve(new NbSvgIcon('gear', '<svg><circle></circle></svg>'))
+            })
+            iconsLibrary.getSvgIcon('home', 'lazy-pack')
+            iconsLibrary.getSvgIcon('gear', 'lazy-pack')
+            await TestBed.inject(ApplicationRef).whenStable()
+
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg></svg>')
+            expect(iconsLibrary.getSvgIcon('gear', 'lazy-pack')?.icon.getContent()).toEqual('<svg><circle></circle></svg>')
+        })
+
+        it('should report a loader that fails, and try again on the next look-up', async () => {
+            const handleError = vi.spyOn(TestBed.inject(ErrorHandler), 'handleError').mockImplementation(() => undefined)
+            const loader = vi.fn()
+                .mockReturnValueOnce(Promise.reject(new Error('offline')))
+                .mockReturnValueOnce(Promise.resolve('<svg></svg>'))
+            iconsLibrary.registerSvgPack('lazy-pack', { home: loader })
+
+            iconsLibrary.getSvgIcon('home', 'lazy-pack')
+            await TestBed.inject(ApplicationRef).whenStable()
+            expect(handleError).toHaveBeenCalledWith(new Error('offline'))
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')).toBeUndefined()
+            await TestBed.inject(ApplicationRef).whenStable()
+
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg></svg>')
+        })
+
+        it('should keep an icon registered while its loader was loading', async () => {
+            iconsLibrary.registerSvgPack('lazy-pack', { home: () => Promise.resolve('<svg>loaded</svg>') })
+            iconsLibrary.getSvgIcon('home', 'lazy-pack')
+            iconsLibrary.registerSvgIcons('lazy-pack', { home: '<svg>registered</svg>' })
+            await TestBed.inject(ApplicationRef).whenStable()
+
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg>registered</svg>')
+        })
+
+        it('should hand the icons a server loads to the browser with the page', async () => {
+            TestBed.resetTestingModule()
+            TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] })
+            const server = TestBed.inject(NbIconLibraries)
+            server.registerSvgPack('lazy-pack', { home: () => Promise.resolve('<svg></svg>') })
+            server.getSvgIcon('home', 'lazy-pack')
+            await TestBed.inject(ApplicationRef).whenStable()
+            const page = TestBed.inject(TransferState).toJson()
+
+            TestBed.resetTestingModule()
+            TestBed.configureTestingModule({})
+            TestBed.inject(TransferState).set(
+                makeStateKey<string>('nb-icon:lazy-pack:home'),
+                JSON.parse(page)['nb-icon:lazy-pack:home']
+            )
+            const loader = vi.fn(() => Promise.resolve('<svg></svg>'))
+            const browser = TestBed.inject(NbIconLibraries)
+            browser.registerSvgPack('lazy-pack', { home: loader })
+
+            expect(browser.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg></svg>')
+            expect(loader).not.toHaveBeenCalled()
+        })
     })
 })

@@ -1,7 +1,18 @@
-import { Service } from '@angular/core'
+import { isPlatformServer } from '@angular/common'
+import {
+    ErrorHandler,
+    inject,
+    makeStateKey,
+    PendingTasks,
+    PLATFORM_ID,
+    Service,
+    signal,
+    TransferState,
+    WritableSignal
+} from '@angular/core'
 
 import type { NbIconStyle } from '@liquid-js/lyr-core/base'
-import { NbFontIconPackParams, NbIconPack, NbIconPackParams, NbIconPackType, NbIcons } from './icon-pack'
+import { NbFontIconPackParams, NbIconLoader, NbIconPack, NbIconPackParams, NbIconPackType, NbIcons } from './icon-pack'
 import { NbFontIcon, NbIcon, NbSvgIcon } from './icon'
 import { NB_ESSENTIAL_ICONS, NB_ESSENTIAL_ICONS_PACK } from './essential-icons'
 
@@ -29,11 +40,25 @@ function throwWrongPackTypeError(name: string, type: string, desiredType: string
  *
  * The `essentials` pack, with the icons Lyra's components use, is registered from the start; an app's own packs need
  * registering, and `setDefaultPack` names the one `nb-icon` uses when `pack` is unset.
+ *
+ * An SVG pack's icon may be a loader (`() => import('./icons/vegan')`), which loads it the first time it's looked up:
+ * until then the look-up finds nothing, and `nb-icon` shows it once it arrives. A server-rendered page waits for the
+ * icons it shows, and hands them to the browser with the page, so they show there without loading again.
  */
 @Service()
 export class NbIconLibraries {
     protected packs = new Map<string, NbIconPack>()
     protected defaultPack?: NbIconPack
+
+    protected readonly pendingTasks = inject(PendingTasks)
+    protected readonly errorHandler = inject(ErrorHandler)
+    protected readonly transferState = inject(TransferState)
+    protected readonly server = isPlatformServer(inject(PLATFORM_ID))
+    // Changes when an icon arrives or is registered, so look-ups made in a reactive context run again: by pack, then name.
+    protected readonly revisions = new Map<string, Map<string, WritableSignal<number>>>()
+    protected readonly defaultRevision = signal(0)
+    // The icons of each pack being loaded.
+    protected readonly loading = new WeakMap<NbIconPack, Set<string>>()
 
     constructor() {
     // The icons Lyra components use themselves, so they render wherever NbIconComponent is imported.
@@ -48,6 +73,7 @@ export class NbIconLibraries {
             params,
             type: NbIconPackType.SVG
         })
+        this.changed(name)
     }
 
     /**
@@ -66,6 +92,7 @@ export class NbIconLibraries {
         }
         for (const [iconName, icon] of Object.entries(icons)) {
             pack.icons.set(iconName, icon)
+            this.changed(name, iconName)
         }
     }
 
@@ -80,6 +107,7 @@ export class NbIconLibraries {
             icons: new Map(),
             type: NbIconPackType.FONT
         })
+        this.changed(name)
     }
 
     getPack(name: string): NbIconPack | undefined {
@@ -89,6 +117,7 @@ export class NbIconLibraries {
     /** Makes a registered pack the one icons are taken from when no pack is named; throws when it isn't registered. */
     setDefaultPack(name: string) {
         this.defaultPack = this.getPackOrThrow(name)
+        this.defaultRevision.update((revision) => revision + 1)
     }
 
     /**
@@ -190,13 +219,71 @@ export class NbIconLibraries {
     }
 
     protected getDefaultPackOrThrow(): NbIconPack {
+        this.defaultRevision()
         if (!this.defaultPack) {
             throwNoDefaultPackError()
         }
         return this.defaultPack
     }
 
+    // An icon of a pack, or nothing while it loads.
     protected getIconFromPack(name: string, pack: NbIconPack): NbIcon | string | undefined {
-        return pack.icons.get(name)
+        this.revision(pack.name, name)()
+        const icon = pack.icons.get(name)
+        return typeof icon === 'function' ? this.load(name, pack, icon) : icon
+    }
+
+    // An icon the server loaded comes with the page; any other starts loading, once at a time.
+    protected load(name: string, pack: NbIconPack, loader: NbIconLoader): string | undefined {
+        const key = makeStateKey<string>(`nb-icon:${pack.name}:${name}`)
+        const transferred = this.transferState.get(key, null)
+        if (transferred !== null) {
+            pack.icons.set(name, transferred)
+            return transferred
+        }
+
+        const loading = this.loading.get(pack) ?? new Set<string>()
+        this.loading.set(pack, loading)
+        if (loading.has(name)) {
+            return undefined
+        }
+        loading.add(name)
+        const done = this.pendingTasks.add()
+        loader()
+            .then((loaded) => {
+                const icon = typeof loaded === 'object' && 'default' in loaded ? loaded.default : loaded
+                // The pack, or the icon, may have been replaced meanwhile.
+                if (this.packs.get(pack.name) !== pack || pack.icons.get(name) !== loader) {
+                    return
+                }
+                pack.icons.set(name, icon)
+                if (this.server && typeof icon === 'string') {
+                    this.transferState.set(key, icon)
+                }
+                this.changed(pack.name, name)
+            }, (error: unknown) => this.errorHandler.handleError(error))
+            .finally(() => {
+                loading.delete(name)
+                done()
+            })
+        return undefined
+    }
+
+    protected revision(pack: string, name: string): WritableSignal<number> {
+        const icons = this.revisions.get(pack) ?? new Map<string, WritableSignal<number>>()
+        this.revisions.set(pack, icons)
+        const revision = icons.get(name) ?? signal(0)
+        icons.set(name, revision)
+        return revision
+    }
+
+    // Tells look-ups of a pack's icon, or of all its icons, that it changed.
+    protected changed(pack: string, name?: string) {
+        const icons = this.revisions.get(pack)
+        for (const [iconName, revision] of icons ?? []) {
+            if (name === undefined || iconName === name) {
+                revision.update((value) => value + 1)
+            }
+        }
     }
 }

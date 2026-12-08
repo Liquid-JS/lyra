@@ -51,4 +51,26 @@ describe('Component: NbIcon', () => {
         expect(iconElement.nativeElement.classList.contains('custom-pack')).toBeTruthy()
         expect(svg.innerHTML).toContain('<rect></rect>')
     })
+
+    it('should show an icon once it loads', async () => {
+        iconsLibrary.registerSvgIcons('svg-pack', { gear: () => Promise.resolve('<svg><circle></circle></svg>') })
+        fixture.componentRef.setInput('icon', 'gear')
+        fixture.detectChanges()
+        expect(iconElement.nativeElement.innerHTML).toBe('')
+
+        await fixture.whenStable()
+
+        expect(iconElement.nativeElement.innerHTML).toBe('<svg><circle></circle></svg>')
+    })
+
+    it('should show an icon registered after it rendered', async () => {
+        fixture.componentRef.setInput('icon', 'gear')
+        fixture.detectChanges()
+        expect(iconElement.nativeElement.innerHTML).toBe('')
+
+        iconsLibrary.registerSvgIcons('svg-pack', { gear: '<svg><circle></circle></svg>' })
+        await fixture.whenStable()
+
+        expect(iconElement.nativeElement.innerHTML).toBe('<svg><circle></circle></svg>')
+    })
 })

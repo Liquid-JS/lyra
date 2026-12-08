@@ -1,7 +1,14 @@
 import { NbIcon } from './icon'
 
+/**
+ * Loads an icon when it's first shown, e.g. `() => import('./icons/vegan')`: an icon or markup, or a module with either as
+ * its default export.
+ */
+export type NbIconLoader = () => Promise<NbIcon | string | { default: NbIcon | string }>
+
+/** Icons by name: icons, markup the pack makes icons of, or loaders of either. */
 export interface NbIcons {
-    [key: string]: NbIcon | string
+    [key: string]: NbIcon | string | NbIconLoader
 }
 
 export enum NbIconPackType {
@@ -30,6 +37,6 @@ export interface NbFontIconPackParams extends NbIconPackParams {
 export interface NbIconPack {
     name: string
     type: NbIconPackType
-    icons: Map<string, NbIcon | string>
+    icons: Map<string, NbIcon | string | NbIconLoader>
     params: NbIconPackParams
 }
