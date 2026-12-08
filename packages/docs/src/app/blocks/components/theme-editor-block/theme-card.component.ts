@@ -1,8 +1,13 @@
 import { Component, input, output } from '@angular/core'
+import { NbIconComponent, NbTooltipDirective } from '@liquid-js/lyr-core'
 
 import { NgdThemeSwatches } from './theme-export'
 
-/** A theme as a button drawn in its own colours: its backgrounds, text and status colours. */
+/**
+ * A theme as a button drawn in its own colours: its backgrounds, text and status colours. A saved theme's card has a
+ * button of its own in the corner, named with the theme, that asks to delete it: light until pointed at, then filled
+ * in the theme's danger colour.
+ */
 @Component({
     selector: 'ngd-theme-card',
     template: `
@@ -27,8 +32,25 @@ import { NgdThemeSwatches } from './theme-export'
         }
       </span>
     </button>
+    @if (removable()) {
+      <button
+        type="button"
+        class="remove"
+        [style.--card-hint]="swatches().hint"
+        [style.--card-text]="swatches().text"
+        [style.--card-accent]="swatches().colors[3]"
+        [style.--card-danger]="swatches().colors[7]"
+        [attr.aria-label]="'Delete ' + name()"
+        [nbTooltip]="'Delete ' + name()"
+        (click)="remove.emit()">
+        <nb-icon class="rest" icon="trash-2-outline" />
+        <nb-icon class="active" icon="trash-2" />
+      </button>
+    }
   `,
-    styleUrls: ['./theme-card.component.scss']
+    styleUrls: ['./theme-card.component.scss'],
+    host: { '[class.removable]': 'removable()' },
+    imports: [NbIconComponent, NbTooltipDirective]
 })
 export class NgdThemeCardComponent {
     readonly name = input.required<string>()
@@ -36,5 +58,8 @@ export class NgdThemeCardComponent {
     readonly swatches = input.required<NgdThemeSwatches>()
     /** Whether it's the theme being edited; unset for a card that starts a theme. */
     readonly pressed = input<boolean>()
+    /** Whether it can be deleted: a saved theme's. */
+    readonly removable = input(false)
     readonly pick = output()
+    readonly remove = output()
 }

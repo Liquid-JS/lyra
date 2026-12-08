@@ -6,7 +6,9 @@
             [hint]="card.id === draft().id ? editingHint() : label(card.base)"
             [swatches]="card.swatches"
             [pressed]="card.id === draft().id"
-            (pick)="themes.select(card.id)" />
+            [removable]="savedIds().has(card.id)"
+            (pick)="themes.select(card.id)"
+            (remove)="remove(card)" />
         }
     </div>
     <h2 class="subtitle">Start a theme from</h2>
@@ -30,14 +32,6 @@
                 }
             </span>
             <span class="header-buttons">
-                @if (themes.isSaved()) {
-                <button nbButton
-                    ghost
-                    size="small"
-                    status="danger"
-                    type="button"
-                    (click)="themes.remove()">Delete</button>
-                }
                 <button nbButton
                     ghost
                     size="small"

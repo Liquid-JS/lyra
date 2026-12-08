@@ -10,6 +10,7 @@ import {
     NbCardFooterComponent,
     NbCardHeaderComponent,
     NbCheckboxComponent,
+    NbDialogService,
     NbLayoutDirection,
     NbOptionComponent,
     NbOptionGroupComponent,
@@ -63,6 +64,7 @@ type NgdDevices = 'both' | NgdDevice
 })
 export class NgdThemeEditorBlockComponent {
     protected readonly themes = inject(NgdThemeDrafts)
+    private readonly dialogs = inject(NbDialogService)
     protected readonly communicator = inject(NgdIframeCommunicatorService)
     protected readonly location = inject(Location)
     protected readonly frames = viewChildren(NgdDeviceFrameComponent)
@@ -81,6 +83,18 @@ export class NgdThemeEditorBlockComponent {
         return drafts.map((item) => this.themes.cardOf(item))
     })
     /** How the theme being edited stands: changed since it was saved, not saved yet, or neither. */
+    /** The saved themes, which their cards can delete. */
+    protected readonly savedIds = computed(() => new Set(this.themes.drafts().map(({ id }) => id)))
+
+    /** Deletes a saved theme once the user confirms, naming it, as it can't be undone. */
+    protected remove(card: NgdThemeCard) {
+        void this.dialogs.confirm({
+            title: `Delete ${card.name}?`,
+            message: 'It\'s deleted from this browser; an example showing it goes back to the theme it started from.',
+            status: 'danger',
+            action: () => this.themes.remove(card.id)
+        })
+    }
     protected readonly editingHint = computed(() =>
         !this.themes.isSaved() ? 'Not saved yet' : this.themes.dirty() ? 'Unsaved changes' : 'Editing'
     )

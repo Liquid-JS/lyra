@@ -235,13 +235,20 @@ export class NgdThemeDrafts {
         return themeVariables(draft, this.valuesOf(draft.base))
     }
 
-    /** Deletes the draft's theme, or drops it if it isn't saved. */
-    async remove() {
-        const { id } = this.draft()
-        await this.working.set(undefined)
+    /**
+     * Deletes a saved theme, the draft's by default, or drops the draft if it isn't saved. The draft's moves the editor
+     * to the next theme; another's leaves the draft as it is.
+     */
+    async remove(id = this.draft().id) {
+        const editing = id === this.draft().id
+        if (editing) {
+            await this.working.set(undefined)
+        }
         const rest = this.drafts().filter((draft) => draft.id !== id)
         await this.drafts.set(rest)
-        await this.selected.set(rest[0]?.id)
+        if (editing) {
+            await this.selected.set(rest[0]?.id)
+        }
     }
 
     /**
