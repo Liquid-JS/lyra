@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
+
+### Bug Fixes
+
+* **core:** put a table's rows in its header, body and footer, so a prerendered page hydrates ([6aa13b3](https://github.com/Liquid-JS/lyra/commit/6aa13b32943e5a777ce01e2b473c139b56d0dffb))
+* **core:** show nbSpinner's spinner once the page runs, so a prerendered page hydrates ([4e52785](https://github.com/Liquid-JS/lyra/commit/4e527851c7fe30c856f35f1a386430db616ac6ca))
+* **docs:** keep the Theme Editor's header one height whichever theme it edits ([a52fb8d](https://github.com/Liquid-JS/lyra/commit/a52fb8d208ce39ad1b91b9af4f8737a542450871))
+* **docs:** set phone content in line with the page's cards, and fit live examples to their frames ([1691639](https://github.com/Liquid-JS/lyra/commit/16916390224359bae001c0528ba92fb5bba73d20))
+* **docs:** write the layout's gutters with a theme whose padding has several values ([9792366](https://github.com/Liquid-JS/lyra/commit/9792366e65da6b458c2fb3fc8c37f36fce3a7e26))
+* **docs:** write the links in an article's HTML as whole paths, and follow them in the app ([2738616](https://github.com/Liquid-JS/lyra/commit/27386165d0eeff53caa35a024b84863d2961986e))
+
+### Features
+
+* **core:** load an infinite list's pages, earlier ones too, with nbInfiniteItems and a spinner ([ab01a0a](https://github.com/Liquid-JS/lyra/commit/ab01a0a094fa0b82d7713d5d832fd0048cde7c56))
+* **docs:** a playground of every component's stories, from the API docs, with controls and events ([21058fc](https://github.com/Liquid-JS/lyra/commit/21058fca577680e0b98118f96b811b3318a4d496))
+* **docs:** delete a saved theme from its card in the Theme Editor, once confirmed ([37565cd](https://github.com/Liquid-JS/lyra/commit/37565cde2c2b781ec19bdb51f89a0dd0eb358dd9))
+* **docs:** show live examples in the page, prerendered, their code loaded as they're scrolled to ([7e96191](https://github.com/Liquid-JS/lyra/commit/7e96191db1b6e8da432331733c04a73b55e3b177))
+* **icons:** load each icon of provideNbIcons() the first time it's shown ([ff374b9](https://github.com/Liquid-JS/lyra/commit/ff374b960819b930908aedfc91a39c612b2e7e03))
+
 # [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
 
 ### Bug Fixes

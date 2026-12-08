@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
+
+### Bug Fixes
+
+* **core:** draw a loading button's spinner, so an input button prerenders ([ea5d2c3](https://github.com/Liquid-JS/lyra/commit/ea5d2c3e28e173727a994b8223d36a7c80191318))
+* **core:** fade the time picker in and out, as the other pickers do ([1fb0731](https://github.com/Liquid-JS/lyra/commit/1fb07315be95b6d72981165d55c07b5ae6ff1a4f))
+* **core:** hide a closed search field without a type, and give it the focus as it opens ([e4570b6](https://github.com/Liquid-JS/lyra/commit/e4570b6c68afdbc5964a5d47137c135f032ab267))
+* **core:** keep a card's link and list rules to the card they're in ([bcb9ebf](https://github.com/Liquid-JS/lyra/commit/bcb9ebfd286c0bdd56663cc9f23d0cdbf6880c56))
+* **core:** keep a horizontal menu's dropdown border and shadow until it has closed ([b7a6910](https://github.com/Liquid-JS/lyra/commit/b7a69109b07c0abbe3eef5c6a16e6acbaa31e652))
+* **core:** keep a long option list's options while it fades out ([0ac150f](https://github.com/Liquid-JS/lyra/commit/0ac150f0162c86e12993cb391d8200600680170a))
+* **core:** keep an overlay's content while the overlay fades out ([24645bf](https://github.com/Liquid-JS/lyra/commit/24645bfd6ea8e1d1c28676e13f25cf5ad28c0353))
+* **core:** put a table's rows in its header, body and footer, so a prerendered page hydrates ([6aa13b3](https://github.com/Liquid-JS/lyra/commit/6aa13b32943e5a777ce01e2b473c139b56d0dffb))
+* **core:** show nbSpinner's spinner once the page runs, so a prerendered page hydrates ([4e52785](https://github.com/Liquid-JS/lyra/commit/4e527851c7fe30c856f35f1a386430db616ac6ca))
+
+### Features
+
+* **core:** close an overlaying sidebar that closes on navigation or a click outside on Escape ([6642517](https://github.com/Liquid-JS/lyra/commit/664251719a8336ceafa1d3c3bd859bdc8579f578))
+* **core:** let a radio in a group keep a status of its own ([54c3f6f](https://github.com/Liquid-JS/lyra/commit/54c3f6f627a511693a7d3b35c539e81799744d7f))
+* **core:** let an app leave out the required marker of its labels, with provideNbValidation ([52d3be3](https://github.com/Liquid-JS/lyra/commit/52d3be3f00d0fd734d0ea5ca5e73b190a5b4df58))
+* **core:** load an icon pack's icons when they're first shown, and hand a server's to the browser ([dd4aee6](https://github.com/Liquid-JS/lyra/commit/dd4aee62f8b03631db5661dea8fad93fb6691040))
+* **core:** load an infinite list's pages, earlier ones too, with nbInfiniteItems and a spinner ([ab01a0a](https://github.com/Liquid-JS/lyra/commit/ab01a0a094fa0b82d7713d5d832fd0048cde7c56))
+* **core:** name a toggle, a checkbox or a radio with aria-label or aria-labelledby ([cec7aa5](https://github.com/Liquid-JS/lyra/commit/cec7aa5ba2d4bc766a7e8db2a88d4d20bbfedbb6))
+* **core:** show more of a table's rows as it scrolls, with infinite data sources ([0b6fabb](https://github.com/Liquid-JS/lyra/commit/0b6fabbdffee78f39572bdb86374b6c39ce5ade0))
+
 # [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
 
 ### Bug Fixes

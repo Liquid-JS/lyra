@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
+
+### Bug Fixes
+
+* **design-kit:** lay out rows, footers and overlays as code does, and make each style symbols name ([83bc997](https://github.com/Liquid-JS/lyra/commit/83bc9979c0f6fcdbb96e120be0a1009d26571628))
+
+### Features
+
+* **design-kit:** add parts to compose groups, a phone's open menu, and loading and phone parts ([d52ea05](https://github.com/Liquid-JS/lyra/commit/d52ea051f68d589a2d52d632eceb004767737491))
+* **design-kit:** check composed groups and unnamed controls; speed up the scripts and theme ([ca8e787](https://github.com/Liquid-JS/lyra/commit/ca8e7879c480ba94cf9db9029877405290c905db))
+
 # [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
 
 ### Bug Fixes

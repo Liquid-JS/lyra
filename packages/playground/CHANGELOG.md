@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
+
+### Bug Fixes
+
+* **playground:** keep each example's styles to itself, and give each a selector ([f644b59](https://github.com/Liquid-JS/lyra/commit/f644b59dfd0fb028cc6fd4b4103136d8948321f2))
+
+### Features
+
+* **core:** load an infinite list's pages, earlier ones too, with nbInfiniteItems and a spinner ([ab01a0a](https://github.com/Liquid-JS/lyra/commit/ab01a0a094fa0b82d7713d5d832fd0048cde7c56))
+* **core:** show more of a table's rows as it scrolls, with infinite data sources ([0b6fabb](https://github.com/Liquid-JS/lyra/commit/0b6fabbdffee78f39572bdb86374b6c39ce5ade0))
+* **design-kit:** add parts to compose groups, a phone's open menu, and loading and phone parts ([d52ea05](https://github.com/Liquid-JS/lyra/commit/d52ea051f68d589a2d52d632eceb004767737491))
+
 # [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
 
 ### Bug Fixes

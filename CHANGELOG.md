@@ -3,6 +3,45 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
+
+### Bug Fixes
+
+* **core:** draw a loading button's spinner, so an input button prerenders ([ea5d2c3](https://github.com/Liquid-JS/lyra/commit/ea5d2c3e28e173727a994b8223d36a7c80191318))
+* **core:** fade the time picker in and out, as the other pickers do ([1fb0731](https://github.com/Liquid-JS/lyra/commit/1fb07315be95b6d72981165d55c07b5ae6ff1a4f))
+* **core:** hide a closed search field without a type, and give it the focus as it opens ([e4570b6](https://github.com/Liquid-JS/lyra/commit/e4570b6c68afdbc5964a5d47137c135f032ab267))
+* **core:** keep a card's link and list rules to the card they're in ([bcb9ebf](https://github.com/Liquid-JS/lyra/commit/bcb9ebfd286c0bdd56663cc9f23d0cdbf6880c56))
+* **core:** keep a horizontal menu's dropdown border and shadow until it has closed ([b7a6910](https://github.com/Liquid-JS/lyra/commit/b7a69109b07c0abbe3eef5c6a16e6acbaa31e652))
+* **core:** keep a long option list's options while it fades out ([0ac150f](https://github.com/Liquid-JS/lyra/commit/0ac150f0162c86e12993cb391d8200600680170a))
+* **core:** keep an overlay's content while the overlay fades out ([24645bf](https://github.com/Liquid-JS/lyra/commit/24645bfd6ea8e1d1c28676e13f25cf5ad28c0353))
+* **core:** put a table's rows in its header, body and footer, so a prerendered page hydrates ([6aa13b3](https://github.com/Liquid-JS/lyra/commit/6aa13b32943e5a777ce01e2b473c139b56d0dffb))
+* **core:** show nbSpinner's spinner once the page runs, so a prerendered page hydrates ([4e52785](https://github.com/Liquid-JS/lyra/commit/4e527851c7fe30c856f35f1a386430db616ac6ca))
+* **design-kit:** lay out rows, footers and overlays as code does, and make each style symbols name ([83bc997](https://github.com/Liquid-JS/lyra/commit/83bc9979c0f6fcdbb96e120be0a1009d26571628))
+* **docs:** keep the Theme Editor's header one height whichever theme it edits ([a52fb8d](https://github.com/Liquid-JS/lyra/commit/a52fb8d208ce39ad1b91b9af4f8737a542450871))
+* **docs:** set phone content in line with the page's cards, and fit live examples to their frames ([1691639](https://github.com/Liquid-JS/lyra/commit/16916390224359bae001c0528ba92fb5bba73d20))
+* **docs:** write the layout's gutters with a theme whose padding has several values ([9792366](https://github.com/Liquid-JS/lyra/commit/9792366e65da6b458c2fb3fc8c37f36fce3a7e26))
+* **docs:** write the links in an article's HTML as whole paths, and follow them in the app ([2738616](https://github.com/Liquid-JS/lyra/commit/27386165d0eeff53caa35a024b84863d2961986e))
+* **extras:** fade the colour picker's dialog in and out, as the date picker's ([457feaa](https://github.com/Liquid-JS/lyra/commit/457feaae923e405488731bc8143d98511b21ef75))
+* **extras:** keep the markdown viewer's and editor's content styles to them ([21caf94](https://github.com/Liquid-JS/lyra/commit/21caf94a2af7cab0cf4c62d73d5d7503f1377e7a))
+* **playground:** keep each example's styles to itself, and give each a selector ([f644b59](https://github.com/Liquid-JS/lyra/commit/f644b59dfd0fb028cc6fd4b4103136d8948321f2))
+
+### Features
+
+* **core:** close an overlaying sidebar that closes on navigation or a click outside on Escape ([6642517](https://github.com/Liquid-JS/lyra/commit/664251719a8336ceafa1d3c3bd859bdc8579f578))
+* **core:** let a radio in a group keep a status of its own ([54c3f6f](https://github.com/Liquid-JS/lyra/commit/54c3f6f627a511693a7d3b35c539e81799744d7f))
+* **core:** let an app leave out the required marker of its labels, with provideNbValidation ([52d3be3](https://github.com/Liquid-JS/lyra/commit/52d3be3f00d0fd734d0ea5ca5e73b190a5b4df58))
+* **core:** load an icon pack's icons when they're first shown, and hand a server's to the browser ([dd4aee6](https://github.com/Liquid-JS/lyra/commit/dd4aee62f8b03631db5661dea8fad93fb6691040))
+* **core:** load an infinite list's pages, earlier ones too, with nbInfiniteItems and a spinner ([ab01a0a](https://github.com/Liquid-JS/lyra/commit/ab01a0a094fa0b82d7713d5d832fd0048cde7c56))
+* **core:** name a toggle, a checkbox or a radio with aria-label or aria-labelledby ([cec7aa5](https://github.com/Liquid-JS/lyra/commit/cec7aa5ba2d4bc766a7e8db2a88d4d20bbfedbb6))
+* **core:** show more of a table's rows as it scrolls, with infinite data sources ([0b6fabb](https://github.com/Liquid-JS/lyra/commit/0b6fabbdffee78f39572bdb86374b6c39ce5ade0))
+* **design-kit:** add parts to compose groups, a phone's open menu, and loading and phone parts ([d52ea05](https://github.com/Liquid-JS/lyra/commit/d52ea051f68d589a2d52d632eceb004767737491))
+* **design-kit:** check composed groups and unnamed controls; speed up the scripts and theme ([ca8e787](https://github.com/Liquid-JS/lyra/commit/ca8e7879c480ba94cf9db9029877405290c905db))
+* **docs:** a playground of every component's stories, from the API docs, with controls and events ([21058fc](https://github.com/Liquid-JS/lyra/commit/21058fca577680e0b98118f96b811b3318a4d496))
+* **docs:** delete a saved theme from its card in the Theme Editor, once confirmed ([37565cd](https://github.com/Liquid-JS/lyra/commit/37565cde2c2b781ec19bdb51f89a0dd0eb358dd9))
+* **docs:** prepare the docs again as their sources change, with docs:serve --watch ([25ec7fe](https://github.com/Liquid-JS/lyra/commit/25ec7fe65c02dd9c6eec33e6434a6e5c9440895a))
+* **docs:** show live examples in the page, prerendered, their code loaded as they're scrolled to ([7e96191](https://github.com/Liquid-JS/lyra/commit/7e96191db1b6e8da432331733c04a73b55e3b177))
+* **icons:** load each icon of provideNbIcons() the first time it's shown ([ff374b9](https://github.com/Liquid-JS/lyra/commit/ff374b960819b930908aedfc91a39c612b2e7e03))
+
 # [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
 
 ### Bug Fixes

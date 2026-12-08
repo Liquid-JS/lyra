@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
+
+### Bug Fixes
+
+* **extras:** fade the colour picker's dialog in and out, as the date picker's ([457feaa](https://github.com/Liquid-JS/lyra/commit/457feaae923e405488731bc8143d98511b21ef75))
+* **extras:** keep the markdown viewer's and editor's content styles to them ([21caf94](https://github.com/Liquid-JS/lyra/commit/21caf94a2af7cab0cf4c62d73d5d7503f1377e7a))
+
 # [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
 
 **Note:** Version bump only for package @liquid-js/lyr-extras
