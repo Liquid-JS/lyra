@@ -98,6 +98,8 @@ export class NgdThemeEditorBlockComponent {
     protected readonly editingHint = computed(() =>
         !this.themes.isSaved() ? 'Not saved yet' : this.themes.dirty() ? 'Unsaved changes' : 'Editing'
     )
+    /** The edited theme's state under the header's title, always a line, so the header keeps its height. */
+    protected readonly status = computed(() => (this.editingHint() === 'Editing' ? 'Saved' : this.editingHint()))
     /** The base themes, to start a draft from. */
     protected readonly baseCards = computed<NgdThemeCard[]>(() =>
         BASE_THEMES.map((base) => this.themes.cardOf(this.themes.fromBase(base, themeLabel(base), base)))

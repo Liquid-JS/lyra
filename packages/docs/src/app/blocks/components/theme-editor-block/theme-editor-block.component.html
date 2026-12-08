@@ -27,9 +27,7 @@
         <nb-card-header class="controls-header">
             <span>
                 Edit theme
-                @if (editingHint() !== 'Editing') {
-                <span class="caption status">{{ editingHint() }}</span>
-                }
+                <span class="caption status">{{ status() }}</span>
             </span>
             <span class="header-buttons">
                 <button nbButton
