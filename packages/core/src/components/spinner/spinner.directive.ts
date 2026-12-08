@@ -1,4 +1,16 @@
-import { ComponentRef, Directive, ElementRef, Renderer2, ViewContainerRef, effect, inject, input, untracked } from '@angular/core'
+import {
+    ComponentRef,
+    Directive,
+    ElementRef,
+    Renderer2,
+    ViewContainerRef,
+    afterNextRender,
+    effect,
+    inject,
+    input,
+    signal,
+    untracked
+} from '@angular/core'
 
 import { NbComponentSize, NbComponentOrCustomStatus } from '@liquid-js/lyr-core/base'
 import { setComponentContext } from '@liquid-js/lyr-core/cdk'
@@ -78,11 +90,18 @@ export class NbSpinnerDirective {
     /** Whether the spinner shows. */
     readonly nbSpinner = input<boolean, unknown>(false, { transform: Boolean })
 
+    /**
+     * In the browser, once the page has rendered. The spinner is moved into the element it covers, where a page rendered
+     * on the server, which the browser hydrates, has nothing of its own: it shows in the browser only, as the page does.
+     */
+    private readonly rendered = signal(false)
+
     constructor() {
+        afterNextRender(() => this.rendered.set(true))
         effect(() => {
             // Without a message, the directive's spinner shows none.
             const context = { message: this.spinnerMessage() ?? '', status: this.spinnerStatus(), size: this.spinnerSize() }
-            if (!this.nbSpinner()) {
+            if (!this.nbSpinner() || !this.rendered()) {
                 untracked(() => this.hide())
                 return
             }

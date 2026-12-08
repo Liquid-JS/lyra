@@ -374,7 +374,8 @@ in the [icon browser](icons/browse-icons).
   background, so a picture that fails to load gives way to the initials; style it with `.user-image`. Initials take
   whole characters, e.g. an emoji, and a `status` colours their area.
 - `NbSpinnerDirective` is driven by its inputs only; `show()`, `hide()`, `setInstanceInputs()`, `spinner` and
-  `isSpinnerExist` are gone.
+  `isSpinnerExist` are gone. Its spinner shows in the browser, once the page has rendered: a page rendered on the server
+  has none, so the browser hydrates it as it is.
 - `NbFlipCardComponent.flipped` and `NbRevealCardComponent.revealed` are models.
 - Buttons inside `nb-button-group` read the group's `appearance`, `size`, `shape`, `status` and `disabled` instead of
   the group writing them into each button, so `NbButton.updateProperties()` is gone. `NbButton.properties()` holds the
