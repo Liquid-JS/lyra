@@ -106,6 +106,28 @@ export const structure: NgdAreaEntry[] = [
                     },
                     {
                         type: 'page',
+                        name: 'Design kit in code',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'guides/design-kit-in-code.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'Scripting the design kit',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'guides/scripting-the-design-kit.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
                         name: 'Server deployment',
                         children: [
                             {

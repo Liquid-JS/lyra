@@ -2,8 +2,9 @@
 
 Makes Lyra's design kit from the components themselves: the playground renders each component's specimen page, the
 generator reads it back as boxes, colours and text, and writes it to a design tool as symbols, styles and colour
-variables. The docs' Design kit guide (`packages/docs/public/articles/guides/design-kit.md`) is for the kit's users;
-this is for regenerating it.
+variables. The docs' design kit pages in `packages/docs/public/articles/guides/` are for the kit's users: `design-kit.md`
+for designers, `design-kit-in-code.md` for developers, and `scripting-the-design-kit.md` for agents that design with
+its scripts; this is for regenerating it.
 
 ## Layout
 
