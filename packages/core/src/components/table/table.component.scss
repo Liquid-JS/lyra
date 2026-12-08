@@ -5,6 +5,12 @@
     max-width: 100%;
 }
 
+// The spinner of the row that shows while an infinite table loads more, in the row's place, without its overlay.
+.nb-table-loading-cell nb-spinner {
+    position: static;
+    background-color: transparent;
+}
+
 // The checkbox column takes only the checkbox's width.
 ::ng-deep .nb-select-cell {
     width: 1px;

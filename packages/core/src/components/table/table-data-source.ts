@@ -51,6 +51,11 @@ interface NbTableDataSourceCommonOptions<T> {
      * A row's identity, which keeps it selected and expanded when the rows are loaded again; the row itself by default.
      */
     rowId?: (row: T) => unknown
+    /**
+     * Shows more rows as `loadMore()` asks for them, a page at a time, e.g. as the table is scrolled to its end with
+     * `nbInfiniteList`, instead of one page in place of another.
+     */
+    infinite?: boolean
 }
 
 /** Rows in the browser, which the data source sorts, filters and pages itself. */
@@ -122,6 +127,11 @@ function defaultFilter<T>(row: T, filters: NbTableFilters) {
  * and `rowId`, a row's identity, which keeps it selected and expanded when the rows load again. Without `pageSize`,
  * rows in the browser are all shown, until a `nb-pagination [for]` pages them by its own `pageSize`; a server's come
  * 10 at a time.
+ *
+ * With `infinite`, `loadMore()` shows the next page's rows after the ones shown, e.g. as `nbInfiniteList` reaches the
+ * table's end, in place of a pagination; the table shows a spinner row while they load, and `done()` says when all are
+ * shown. New filters, a new order or new params start from the first page again, and the selection and the expanded
+ * rows stay as more rows load.
  */
 export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbPageable, NbSortState {
     /** The order; `undefined` for the rows' own. A change goes back to the first page. */
@@ -139,6 +149,10 @@ export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbP
     readonly total: Signal<number>
     /** Whether a page is loading from the server. */
     readonly loading: Signal<boolean>
+    /** Whether an infinite table shows all the rows, so `loadMore()` has nothing more to show. */
+    readonly done: Signal<boolean>
+    /** Whether `loadMore()` shows more rows, after the ones shown, instead of pages in place of each other. */
+    readonly infinite: boolean
     /** What the last load failed with, until the next one succeeds. */
     readonly error: Signal<unknown>
 
@@ -154,10 +168,15 @@ export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbP
     protected readonly expandedIds: WritableSignal<ReadonlySet<unknown>>
     protected readonly rows$: Observable<ReadonlyArray<T>>
     protected readonly reloads = signal(0)
+    protected readonly remote: boolean
+    // A page asked for that hasn't started loading yet, as the query loads it after change detection.
+    protected requested = false
 
     constructor(options: NbTableDataSourceOptions<T, P>, injector: Injector) {
         super()
         this.rowId = options.rowId ?? ((row) => row)
+        this.infinite = !!options.infinite
+        this.remote = 'load' in options
         this.pageSize = signal(options.pageSize ?? ('load' in options ? 10 : Infinity))
         if (options.sort) {
             this.sort.set(options.sort)
@@ -169,7 +188,8 @@ export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbP
         })
 
         if ('load' in options) {
-            const loaded = signal<NbTablePage<T>>({ rows: [], total: 0 })
+            // Nothing until the first page loads.
+            const loaded = signal<NbTablePage<T> | undefined>(undefined)
             const loading = signal(false)
             const error = signal<unknown>(undefined)
             const query = computed<NbTableQuery<P>>(() => {
@@ -184,10 +204,17 @@ export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbP
             })
             const subscription = toObservable(query, { injector })
                 .pipe(
-                    tap(() => loading.set(true)),
+                    tap(() => {
+                        this.requested = false
+                        loading.set(true)
+                    }),
                     switchMap((next) =>
                         options.load(next).pipe(
                             tap(() => error.set(undefined)),
+                            // An infinite table's next page goes after the rows it shows.
+                            map((result) => (this.infinite && next.page > 0
+                                ? { rows: [...(untracked(loaded)?.rows ?? []), ...result.rows], total: result.total }
+                                : result)),
                             catchError((failure: unknown) => {
                                 error.set(failure)
                                 return of(undefined)
@@ -202,8 +229,9 @@ export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbP
                     }
                 })
             injector.get(DestroyRef).onDestroy(() => subscription.unsubscribe())
-            this.rows = computed(() => loaded().rows)
-            this.total = computed(() => loaded().total)
+            this.rows = computed(() => loaded()?.rows ?? [])
+            this.total = computed(() => loaded()?.total ?? 0)
+            this.done = computed(() => loaded() !== undefined && this.rows().length >= this.total())
             this.loading = loading.asReadonly()
             this.error = error.asReadonly()
         } else {
@@ -234,14 +262,16 @@ export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbP
                 // A page past the end, e.g. once rows are removed, shows the last one.
                 const last = Math.max(0, Math.ceil(filtered().length / size) - 1)
                 const page = Math.min(this.page(), last)
-                return filtered().slice(page * size, (page + 1) * size)
+                // An infinite table shows the pages up to the one asked for.
+                return filtered().slice(this.infinite ? 0 : page * size, (page + 1) * size)
             })
+            this.done = computed(() => this.rows().length >= this.total())
             this.loading = signal(false).asReadonly()
             this.error = signal(undefined).asReadonly()
         }
 
-        // The selection and the expanded rows belong to the page as it's asked for.
-        const pageKey = computed(() => [this.page(), this.pageSize(), this.sort(), this.filters(), params?.()])
+        // The selection and the expanded rows belong to the page as it's asked for; an infinite table's to all its rows.
+        const pageKey = computed(() => [this.infinite ? 0 : this.page(), this.pageSize(), this.sort(), this.filters(), params?.()])
         this.selectedIds = linkedSignal({ source: pageKey, computation: () => new Set<unknown>() })
         this.expandedIds = linkedSignal({ source: pageKey, computation: () => new Set<unknown>() })
         this.selection = computed(() => this.rows().filter((row) => this.selectedIds().has(this.rowId(row))))
@@ -259,9 +289,31 @@ export class NbTableDataSource<T, P = void> extends DataSource<T> implements NbP
     /** @internal */
     disconnect() {}
 
-    /** Loads the page again, e.g. after the server's data changed. */
+    /** Loads the page again, e.g. after the server's data changed; an infinite table's rows from the first page. */
     reload() {
+        if (this.infinite) {
+            this.page.set(0)
+        }
         this.reloads.update((count) => count + 1)
+    }
+
+    /**
+     * Shows the next page's rows after the ones shown, in an infinite table, or after a failed load tries its page
+     * again; does nothing while a page loads or when all the rows are shown.
+     */
+    loadMore() {
+        if (!this.infinite || this.requested || untracked(this.loading)) {
+            return
+        }
+        // A failed page, even the first, loads again.
+        if (untracked(this.error) !== undefined) {
+            this.reloads.update((count) => count + 1)
+        } else if (!untracked(this.done)) {
+            this.page.update((page) => page + 1)
+        } else {
+            return
+        }
+        this.requested = this.remote
     }
 
     /** Sets one filter; empty values filter nothing. */

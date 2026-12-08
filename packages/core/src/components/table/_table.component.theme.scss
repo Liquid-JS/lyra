@@ -70,6 +70,12 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
             background: nb-theme(table-row-background-color);
         }
 
+        // The row that shows while an infinite table loads more rows: not a row of data either.
+        .nb-table-loading-row,
+        .nb-table-loading-row:hover {
+            background: nb-theme(table-row-background-color);
+        }
+
         .nb-no-data-cell {
             padding: nb-theme(table-no-data-padding);
             color: nb-theme(table-no-data-text-color);

@@ -3,6 +3,7 @@ import {
     AfterContentInit,
     ChangeDetectionStrategy,
     Component,
+    computed,
     contentChildren,
     Directive,
     effect,
@@ -18,7 +19,8 @@ import {
 import { injectNbDefaults, NbContainerAppearance, injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { CDK_TABLE, CdkNoDataRow, CdkRowDef, CdkTableDataSourceInput } from '@angular/cdk/table'
 import { NbCheckboxComponent } from '@liquid-js/lyr-core/checkbox'
-import { NbCellDefDirective, NbCellDirective, NbColumnDefDirective, NbHeaderCellDefDirective, NbHeaderCellDirective, NbTableRowContext, NbCellOutletDirective, NbDataRowOutletDirective, NbFooterRowOutletDirective, NbHeaderRowOutletDirective, NbNoDataRowOutletDirective, NB_TABLE_PROVIDERS, NB_TABLE_TEMPLATE, NbTable } from '@liquid-js/lyr-core/cdk-table'
+import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
+import { NbCellDefDirective, NbCellDirective, NbColumnDefDirective, NbHeaderCellDefDirective, NbHeaderCellDirective, NbTableRowContext, NbCellOutletDirective, NbDataRowOutletDirective, NbFooterRowOutletDirective, NbHeaderRowOutletDirective, NbNoDataRowOutletDirective, NB_TABLE_PROVIDERS, NbTable } from '@liquid-js/lyr-core/cdk-table'
 import { NbTableDataSource } from './table-data-source'
 
 /** @internal */
@@ -119,6 +121,11 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  * ```
  * @stacked-example(Rows from a server, table/table-server.component)
  *
+ * With `infinite`, the data source shows more rows after the ones shown, in place of a pagination: `loadMore()` loads
+ * the next page, e.g. as `nbInfiniteList` on what scrolls the table reaches its end, and the table shows a spinner row
+ * while it does. It's the same for rows in the browser, with a `pageSize`.
+ * @stacked-example(Infinite scrolling, table/table-infinite.component)
+ *
  * `nb-select-column` adds a column of checkboxes, with one in the header for all the rows of the page; the data
  * source's `selection()` has the selected rows, which a new page, order or filters clear. A detail row
  * (`*nbDetailRowDef`) shows under a row while it's expanded, e.g. by a button with `[nbExpandRow]="user"`:
@@ -130,6 +137,36 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  *
  * Each cell has its column's class, `nb-column-<name>` from its `nbColumnDef`, e.g. `nb-column-name`, for a column's
  * own CSS, e.g. its width or alignment: `.nb-column-price { width: 8rem; text-align: end }`.
+ * @playground Infinite scrolling
+ * ```ts
+ * import { delay, of } from 'rxjs'
+ * import { nbTableDataSource } from '@liquid-js/lyr-core'
+ *
+ * readonly users = nbTableDataSource({
+ *   load: ({ page, pageSize }) => {
+ *     const rows = Array.from({ length: pageSize }, (_, index) => page * pageSize + index + 1)
+ *       .map((n) => ({ name: `User ${n}`, email: `user${n}@example.com` }))
+ *     return of({ rows, total: 40 }).pipe(delay(800))
+ *   },
+ *   infinite: true
+ * })
+ * ```
+ * ```html
+ * <div nbInfiniteList [threshold]="100" (bottomThreshold)="users.loadMore()" style="max-block-size: 20rem; overflow: auto">
+ *   <table nbTable [dataSource]="users">
+ *     <ng-container nbColumnDef="name">
+ *       <th nbHeaderCell *nbHeaderCellDef>Name</th>
+ *       <td nbCell *nbCellDef="let user; of: users">{{ user.name }}</td>
+ *     </ng-container>
+ *     <ng-container nbColumnDef="email">
+ *       <th nbHeaderCell *nbHeaderCellDef>Email</th>
+ *       <td nbCell *nbCellDef="let user; of: users">{{ user.email }}</td>
+ *     </ng-container>
+ *     <tr nbHeaderRow *nbHeaderRowDef="['name', 'email']"></tr>
+ *     <tr nbRow *nbRowDef="let user; of: users; columns: ['name', 'email']"></tr>
+ *   </table>
+ * </div>
+ * ```
  * @styles
  *
  * table-cell-border-width:
@@ -169,7 +206,29 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  */
 @Component({
     selector: 'table[nbTable]',
-    template: NB_TABLE_TEMPLATE,
+    // The CDK table's for a native table, with a spinner row after the rows while an infinite table loads more.
+    template: `
+  <ng-content select="caption" />
+  <ng-content select="colgroup, col" />
+  @if (_isServer) {
+    <caption hidden><ng-content /></caption>
+  }
+  <thead role="rowgroup">
+    <ng-container nbHeaderRowOutlet />
+  </thead>
+  <tbody role="rowgroup">
+    <ng-container nbRowOutlet />
+    <ng-container nbNoDataRowOutlet />
+    @if (loadingMore()) {
+      <tr class="nb-table-loading-row" role="row">
+        <td class="nb-cell nb-table-loading-cell" role="cell" [attr.colspan]="columnCount()"><nb-spinner size="small" /></td>
+      </tr>
+    }
+  </tbody>
+  <tfoot role="rowgroup">
+    <ng-container nbFooterRowOutlet />
+  </tfoot>
+`,
     styleUrls: ['./table.component.scss'],
     providers: [{ provide: CDK_TABLE, useExisting: NbTableComponent }, ...NB_TABLE_PROVIDERS],
     // As in the CDK table, rows and the cells rendered into them are checked on every change detection.
@@ -178,10 +237,12 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
         NbHeaderRowOutletDirective,
         NbDataRowOutletDirective,
         NbNoDataRowOutletDirective,
-        NbFooterRowOutletDirective
+        NbFooterRowOutletDirective,
+        NbSpinnerComponent
     ],
     host: {
         'class': 'nb-table',
+        '[attr.aria-busy]': 'loadingMore() || null',
         '[class.nb-table-compact]': 'compact()',
         '[class.nb-table-striped]': 'striped()',
         '[class.nb-table-rules-rows]': 'rules() === \'rows\'',
@@ -220,6 +281,12 @@ export class NbTableComponent<T> extends NbTable<T> implements AfterContentInit,
     readonly columnCount = signal(1)
 
     protected readonly currentSource = signal<CdkTableDataSourceInput<T> | undefined>(undefined)
+
+    /** Whether an infinite table's data source loads more rows, after the ones it shows. */
+    protected readonly loadingMore = computed(() => {
+        const source = this.currentSource()
+        return source instanceof NbTableDataSource && source.infinite && source.loading() && source.rows().length > 0
+    })
 
     override get dataSource(): CdkTableDataSourceInput<T> {
         return super.dataSource

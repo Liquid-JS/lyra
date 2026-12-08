@@ -178,3 +178,145 @@ describe('nbTableDataSource with rows from a server', () => {
         expect(source.total()).toBe(2)
     })
 })
+
+describe('nbTableDataSource, infinite', () => {
+    it('should show more of the rows in the browser with loadMore, until all are shown', () => {
+        const source = create(() => nbTableDataSource({ data: users, pageSize: 2, infinite: true }))
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2])
+        source.loadMore()
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2, 3, 4])
+        expect(source.done()).toBe(false)
+        source.loadMore()
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2, 3, 4, 5])
+        expect(source.done()).toBe(true)
+        source.loadMore()
+        expect(source.page()).toBe(2)
+
+        // New filters start from the first page again.
+        source.setFilter('name', 'o')
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2])
+    })
+
+    it('should keep the selection as more rows show', () => {
+        const source = create(() => nbTableDataSource({ data: users, pageSize: 2, infinite: true, rowId: (user) => user.id }))
+        source.select(users[0])
+        source.loadMore()
+        expect(source.selection().map((user) => user.id)).toEqual([1])
+    })
+
+    it('should append the server\'s next page, once at a time, and reload from the first', async () => {
+        const pending = new Array<{ query: NbTableQuery<void>, page: Subject<NbTablePage<User>> }>()
+        const source = create(() =>
+            nbTableDataSource({
+                load: (query: NbTableQuery<void>): Observable<NbTablePage<User>> => {
+                    const page = new Subject<NbTablePage<User>>()
+                    pending.push({ query, page })
+                    return page
+                },
+                pageSize: 2,
+                infinite: true
+            })
+        )
+        const answer = (index: number) => {
+            const { query, page } = pending[index]
+            page.next({ rows: users.slice(query.page * 2, query.page * 2 + 2), total: 5 })
+        }
+        await settle()
+        answer(0)
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2])
+
+        source.loadMore()
+        await settle()
+        expect(source.loading()).toBe(true)
+        // Asked again while the page loads, it waits for it.
+        source.loadMore()
+        await settle()
+        expect(pending.length).toBe(2)
+        answer(1)
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2, 3, 4])
+
+        source.loadMore()
+        await settle()
+        answer(2)
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2, 3, 4, 5])
+        expect(source.done()).toBe(true)
+        source.loadMore()
+        await settle()
+        expect(pending.length).toBe(3)
+
+        source.reload()
+        await settle()
+        expect(pending[3].query.page).toBe(0)
+        answer(3)
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2])
+    })
+
+    it('should ask for one page when more are asked for before it starts loading', async () => {
+        const pages = new Array<number>()
+        const source = create(() =>
+            nbTableDataSource({
+                load: (query: NbTableQuery<void>): Observable<NbTablePage<User>> => {
+                    pages.push(query.page)
+                    return of({ rows: users.slice(query.page * 2, query.page * 2 + 2), total: 5 })
+                },
+                pageSize: 2,
+                infinite: true
+            })
+        )
+        await settle()
+        source.loadMore()
+        source.loadMore()
+        await settle()
+        expect(pages).toEqual([0, 1])
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2, 3, 4])
+    })
+
+    it('should not be done before the first page loads, and try a failed first page again', async () => {
+        const pending = new Array<Subject<NbTablePage<User>>>()
+        const source = create(() =>
+            nbTableDataSource({
+                load: (): Observable<NbTablePage<User>> => {
+                    const page = new Subject<NbTablePage<User>>()
+                    pending.push(page)
+                    return page
+                },
+                pageSize: 2,
+                infinite: true
+            })
+        )
+        await settle()
+        expect(source.done()).toBe(false)
+        pending[0].error(new Error('Offline'))
+        source.loadMore()
+        await settle()
+        expect(pending.length).toBe(2)
+        pending[1].next({ rows: users.slice(0, 2), total: 5 })
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2])
+    })
+
+    it('should try a failed page again with loadMore', async () => {
+        const pending = new Array<{ query: NbTableQuery<void>, page: Subject<NbTablePage<User>> }>()
+        const source = create(() =>
+            nbTableDataSource({
+                load: (query: NbTableQuery<void>): Observable<NbTablePage<User>> => {
+                    const page = new Subject<NbTablePage<User>>()
+                    pending.push({ query, page })
+                    return page
+                },
+                pageSize: 2,
+                infinite: true
+            })
+        )
+        await settle()
+        pending[0].page.next({ rows: users.slice(0, 2), total: 5 })
+        source.loadMore()
+        await settle()
+        pending[1].page.error(new Error('Offline'))
+        expect(source.error()).toEqual(new Error('Offline'))
+        source.loadMore()
+        await settle()
+        expect(pending[2].query.page).toBe(1)
+        pending[2].page.next({ rows: users.slice(2, 4), total: 5 })
+        expect(source.rows().map((user) => user.id)).toEqual([1, 2, 3, 4])
+    })
+})
