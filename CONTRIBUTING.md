@@ -55,6 +55,9 @@ The repository is a Yarn workspace on the Node version in `.nvmrc`. Run `yarn in
 - `yarn docs:serve` - generate the API docs and serve the documentation site (<http://localhost:4100>)
 - `yarn docs:example-pictures` - with the docs served, picture each example app's screens for the Examples gallery;
   run it after changing an example app or its theme, and commit the pictures
+- `yarn docs:check-examples` - with the docs built and served as the site is, and the playground served, check that
+  the docs show every live example as the playground does, element by element; a difference names the rule behind it,
+  e.g. a docs style that reaches into an example. `--docs` and `--playground` give the servers' addresses
 
 A pre-commit hook runs the formatters and linters on the staged files, and a commit-msg hook runs commitlint.
 
@@ -72,7 +75,10 @@ Layout follows what the Angular CLI generates (`ng generate library` / `ng gener
   - `security` - `@liquid-js/lyr-security`, ACL
   - `moment`, `date-fns` - date adapters
 - `packages/playground` - runnable examples for each feature, also used by the docs and the e2e tests;
-  static files live in `public/`, and `backend/` is a small sample API for the auth examples (`node backend/app.js`)
+  static files live in `public/`, and `backend/` is a small sample API for the auth examples (`node backend/app.js`).
+  The docs show an example in their page, with others: it has an element selector, styles its own elements alone, and
+  sizes itself by its container (`cqw`) rather than the window, which `yarn lint` checks. After adding one, run
+  `node scripts/docs/live-examples.ts`, which writes the docs' list of examples from the playground's routes
 - `packages/docs` - the documentation site; `scripts/docs` generates its API data from the doc comments
 - `e2e` - Playwright tests, `smoke` - consumer app that installs the built packages
 - `tools/dev-schematics` - generators for playground routes and new components (`ng g .:new-component <name>`)

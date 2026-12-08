@@ -61,6 +61,7 @@
         "docs:prepare": "node scripts/docs/prepare.ts",
         "docs:example-pictures": "node scripts/docs/example-pictures.ts",
         "docs:home-devices": "node scripts/docs/home-devices.ts",
+        "docs:check-examples": "node scripts/docs/check-live-examples.ts",
         "docs:serve": "yarn docs:prepare && yarn workspace docs serve --port 4100",
         "docs:build": "yarn docs:prepare && yarn workspace docs build --configuration production-wp --base-href /lyra/ && node scripts/docs/postbuild.ts",
         "docs:publish": "yarn docs:build && angular-cli-ghpages --dir=dist/docs --no-notfound --no-silent",
