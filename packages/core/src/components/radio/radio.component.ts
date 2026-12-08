@@ -328,8 +328,11 @@ export class NbRadioComponent<T = unknown> {
     /** Spans its row, its text the room beside the circle, e.g. for content at the row's end. */
     readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
-    /** `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`; in a group, the group's. */
-    readonly status = input<NbComponentOrCustomStatus>('basic')
+    /**
+     * `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`. In a group, the group's, unless
+     * it's set, e.g. on a highlighted option; while the group's `nbValidation` shows errors or success, its status.
+     */
+    readonly status = input<NbComponentOrCustomStatus>()
 
     /** `tiny`, `small`, `medium` (default), `large` or `giant`; in a group, the group's. */
     readonly sizeInput = input<NbComponentSize | undefined>(undefined, { alias: 'size' })
@@ -348,7 +351,7 @@ export class NbRadioComponent<T = unknown> {
     readonly isChecked = computed(() => (this.group ? this.group.selectedValue() === this.value() : this.checkedState()))
     readonly resolvedName = computed(() => (this.group ? this.group.resolvedName() : this.name()))
     readonly isDisabled = computed(() => this.group?.isDisabled() ?? this.disabled())
-    readonly resolvedStatus = computed(() => (this.group ? this.group.resolvedStatus() : this.status()))
+    readonly resolvedStatus = computed(() => (this.group ? (this.group.validationStatus() ?? this.status() ?? this.group.status()) : (this.status() ?? 'basic')))
     readonly resolvedSize = computed(() => (this.group ? this.group.size() : this.size()))
 
     protected readonly hostClasses = computed(() => [

@@ -122,8 +122,9 @@ export class NbRadioGroupComponent<T = unknown> implements ControlValueAccessor 
     protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
 
     /**
-     * The radios' status: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`. With
-     * `nbValidation`, the validation status takes over while the control shows errors or success.
+     * The radios' status: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`; a radio's
+     * own, where it's set, e.g. on a highlighted option, is its. With `nbValidation`, the validation status takes over
+     * while the control shows errors or success.
      */
     readonly status = input<NbComponentOrCustomStatus>('basic')
 
@@ -132,8 +133,9 @@ export class NbRadioGroupComponent<T = unknown> implements ControlValueAccessor 
     /** The size in use: the input's, the app's default, or 'medium'. */
     readonly size = linkedSignal<NbComponentSize>(() => this.sizeInput() ?? this.nbDefaults().size ?? 'medium')
 
-    // With `nbValidation`, the status it gives while the control shows errors or success.
-    readonly resolvedStatus = computed(() => this.validation?.status() ?? this.status())
+    // With `nbValidation`, the status it gives while the control shows errors or success, which every radio takes.
+    readonly validationStatus = computed(() => this.validation?.status())
+    readonly resolvedStatus = computed(() => this.validationStatus() ?? this.status())
 
     /** Emits the value of the radio the user checks. */
     readonly valueChange = output<T>()
