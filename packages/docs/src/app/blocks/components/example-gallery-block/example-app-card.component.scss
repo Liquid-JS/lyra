@@ -76,8 +76,10 @@ nb-card {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.75rem 1.5rem;
     border-bottom: 1px solid #edf1f7;
+
+    // In line with the card's text below.
+    padding: 0.75rem var(--ngd-content-inset, 1.5rem);
 
     .current {
         font-size: 0.875rem;
@@ -92,4 +94,22 @@ h2 {
 p {
     margin: 0;
     color: var(--text-hint-color);
+}
+
+// Where the page's cards span the screen, as far in as the card's text, so the pictures take the room there is.
+@media (width < 48rem) {
+    .screen,
+    .phone .screen {
+        padding-inline: var(--ngd-content-inset, 1rem);
+    }
+
+    // A laptop's picture as tall as it is: the box a grid's row shares has no row to line up with here.
+    .screens:not(.phone) .screen {
+        aspect-ratio: auto;
+        padding-top: var(--ngd-content-inset, 1rem);
+    }
+
+    .phone .screen {
+        padding-block: var(--ngd-content-inset, 1rem);
+    }
 }

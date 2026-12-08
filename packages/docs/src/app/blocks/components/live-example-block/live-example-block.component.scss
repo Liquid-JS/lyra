@@ -1,8 +1,6 @@
 @use "sass:map";
 @use "../../../@theme/styles/themes" as *;
-
-// Lyra's own themes, which the examples show, registered so their colours can be read here.
-@use "../../../../../../core/src/styles/themes" as lyra-themes;
+@use "../../../../../../core/src/styles/globals" as *;
 
 @include nb-install-component {
     $action-bg: white;
@@ -130,6 +128,12 @@
 
         to {
             transform: rotate(359deg);
+        }
+    }
+
+    @include media-breakpoint-down(sm) {
+
+        .header {
         }
     }
 

@@ -37,6 +37,11 @@ import { EXAMPLE_APPS } from './example-apps'
       max-width: 40rem;
       margin-bottom: 2rem;
       padding-inline: var(--ngd-edge-inset, 0);
+
+      // Clear of the header where the page has no padding of its own above it.
+      &:first-child {
+        margin-top: var(--ngd-edge-inset, 0);
+      }
     }
 
     .showcase-title {

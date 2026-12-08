@@ -8,8 +8,9 @@
 .themes {
     margin-bottom: 1.5rem;
 
+    // Clear of the header where the page has no padding of its own above it.
     .subtitle:first-child {
-        margin-top: 0;
+        margin-top: var(--ngd-edge-inset, 0);
     }
 }
 
@@ -21,6 +22,8 @@
 }
 
 .cards {
+    // Tiles, not sections: set in from the page's sides where cards span the screen, in line with the titles.
+    padding-inline: var(--ngd-edge-inset, 0);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
     gap: 0.75rem;
@@ -56,6 +59,11 @@
     > nb-card-body.controls-body,
     > nb-card-footer.controls-footer {
         padding: nb-theme(card-padding);
+
+        // Where the page's cards span the screen, its text as far from the sides as theirs.
+        @include media-breakpoint-down(md) {
+            padding-inline: var(--ngd-content-inset, 1rem);
+        }
     }
 }
 

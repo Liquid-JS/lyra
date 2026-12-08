@@ -62,6 +62,11 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+// An example in a docs page's frame is as wide as the frame, which a phone makes narrower than any page.
+body:has(ngd-example.sized-to-content) {
+    min-width: 0 !important;
+}
+
 // The docs' blocks are blocks of the page. As custom elements they're inline, around block content, which Safari
 // counts into a card's height, so the card scrolls a pixel.
 ngd-md-block,

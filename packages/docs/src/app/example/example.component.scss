@@ -7,9 +7,10 @@ $color-gray-background: #f1f2f3;
 }
 
 // In a docs page's frame, as tall as its content, which the frame then takes; a layout as tall as the frame would keep
-// it from getting shorter.
+// it from getting shorter. As wide as the frame, however narrow a phone makes it, rather than scrolling sideways.
 :host(.sized-to-content) {
     --layout-min-height: 0;
+    --layout-window-mode-min-width: 0;
 }
 
 // The button whose menu goes back to the docs, shows the code and customises the theme, over a full-screen example.
