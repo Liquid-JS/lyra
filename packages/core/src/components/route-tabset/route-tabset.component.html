@@ -25,13 +25,13 @@
     </li>
     } @else {
     <li routerLinkActive="active"
-        [routerLinkActiveOptions]="activeLinkOptions() | nbMergeConfigs : tab.activeLinkOptions"
+        [routerLinkActiveOptions]="activeLinkOptions() | nbActiveLinkOptions : tab.activeLinkOptions"
         class="route-tab">
         <a (click)="selectTab(tab)"
             tabindex="0"
             routerLinkActive
             ariaCurrentWhenActive="page"
-            [routerLinkActiveOptions]="activeLinkOptions() | nbMergeConfigs : tab.activeLinkOptions"
+            [routerLinkActiveOptions]="activeLinkOptions() | nbActiveLinkOptions : tab.activeLinkOptions"
             [routerLink]="tab.route"
             [class.responsive]="tab.responsive"
             [queryParams]="tab.queryParams"

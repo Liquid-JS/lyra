@@ -17,7 +17,7 @@ import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbContextMenuDirective } from '@liquid-js/lyr-core/context-menu'
 import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbMenuItem, NbMenuService } from '@liquid-js/lyr-core/menu'
-import { NbMergeConfigsPipe } from './merge-configs.pipe'
+import { NbActiveLinkOptionsPipe } from './active-link-options.pipe'
 
 let nextMenuId = 0
 
@@ -46,7 +46,7 @@ export interface NbRouteTab {
     replaceUrl?: RouterLink['replaceUrl']
     state?: RouterLink['state']
     /**
-     * When the tab is active, over the tabset's `activeLinkOptions`: e.g. `{ exact: false }` keeps a section's tab
+     * When the tab is active, over the tabset's `activeLinkOptions`: e.g. `{ paths: 'subset' }` keeps a section's tab
      * active on the routes under it, such as `/problems/12` for `/problems`.
      */
     activeLinkOptions?: RouterLinkActive['routerLinkActiveOptions']
@@ -191,7 +191,7 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
         RouterLinkActive,
         RouterLink,
         RouterOutlet,
-        NbMergeConfigsPipe,
+        NbActiveLinkOptionsPipe,
         NgTemplateOutlet,
         NbBadgeComponent,
         NbButtonComponent,
@@ -208,8 +208,11 @@ export class NbRouteTabsetComponent {
     /** The tabs, each a link to its `route`. */
     readonly tabs = input<NbRouteTab[]>([])
 
-    /** The `routerLinkActiveOptions` of the tabs' links; `{ exact: true }` by default. */
-    readonly activeLinkOptions = input<RouterLinkActive['routerLinkActiveOptions']>({ exact: true })
+    /**
+     * The `routerLinkActiveOptions` of the tabs' links. By default a tab is active on its route's own path, whatever
+     * the page's query, fragment and matrix parameters, e.g. on `/days?day=16` for `/days`.
+     */
+    readonly activeLinkOptions = input<RouterLinkActive['routerLinkActiveOptions']>()
 
     /** Shows the active route's content in a `router-outlet` under the tabs; off, the tabs are navigation alone. */
     readonly outlet = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })

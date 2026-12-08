@@ -67,6 +67,29 @@ describe('nb-route-tabset', () => {
         expect(link.getAttribute('aria-current')).toBe('page')
     })
 
+    it('should keep a tab active whatever the page\'s query and fragment, and a section\'s on its sub-pages', async () => {
+        TestBed.configureTestingModule({
+            providers: [
+                provideRouter([
+                    { path: 'orders', component: RouteNavigationTestComponent },
+                    { path: 'archive/:id', component: RouteNavigationTestComponent }
+                ])
+            ]
+        })
+        const fixture = TestBed.createComponent(RouteNavigationTestComponent)
+        fixture.componentInstance.tabs[1].activeLinkOptions = { exact: false }
+        fixture.detectChanges()
+        const active = () => [...fixture.nativeElement.querySelectorAll('.route-tab.active .tab-text')].map((title: HTMLElement) => title.textContent)
+
+        await TestBed.inject(Router).navigateByUrl('/orders?day=16#top')
+        fixture.detectChanges()
+        expect(active()).toEqual(['Orders'])
+
+        await TestBed.inject(Router).navigateByUrl('/archive/12')
+        fixture.detectChanges()
+        expect(active()).toEqual(['Archive'])
+    })
+
     it('should leave out its outlet when the tabs are navigation alone', () => {
         TestBed.configureTestingModule({ providers: [provideRouter([])] })
         const fixture = TestBed.createComponent(RouteNavigationTestComponent)
