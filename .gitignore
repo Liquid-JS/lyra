@@ -6,6 +6,8 @@
 /.ng_build
 .lib
 packages/docs/public/assets/examples/*
+# The playground's stories, which scripts/docs/stories.ts writes from the API docs
+packages/docs/src/app/playground/generated
 
 # dependencies
 node_modules

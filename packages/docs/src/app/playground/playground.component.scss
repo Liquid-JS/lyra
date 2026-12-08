@@ -1,0 +1,403 @@
+@use "../../../../core/src/styles/globals" as *;
+
+// The layout's column without its padding, the playground filling it.
+nb-layout {
+    --nb-layout-column-padding: 0;
+}
+
+// The playground fills the window: the toolbar along the top, the list at the start, the canvas, and the controls at
+// the end, or under the canvas where the window is narrower.
+:host {
+    display: block;
+    background-color: var(--background-basic-color-2);
+    color: var(--text-basic-color);
+    font-family: var(--text-paragraph-font-family);
+}
+
+.playground {
+    display: grid;
+    height: 100vh;
+    height: 100dvh;
+    grid-template-columns: 16rem minmax(0, 1fr) 26rem;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+        "toolbar toolbar toolbar"
+        "sidebar canvas panel";
+}
+
+.toolbar {
+    grid-area: toolbar;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    min-height: 3.5rem;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--background-basic-color-1);
+    border-bottom: 1px solid var(--border-basic-color-3);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--text-basic-color);
+    text-decoration: none;
+    white-space: nowrap;
+
+    span {
+        font-weight: 400;
+        color: var(--text-hint-color);
+    }
+}
+
+.title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    .item {
+        font-weight: 400;
+        color: var(--text-hint-color);
+
+        &:before {
+            content: "/";
+            margin-inline: 0.375rem;
+        }
+    }
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem;
+}
+
+.theme {
+    width: 11rem;
+    margin-inline-end: 0.25rem;
+}
+
+.viewports {
+    display: flex;
+}
+
+.divider {
+    width: 1px;
+    height: 1.5rem;
+    margin-inline: 0.375rem;
+    background-color: var(--border-basic-color-4);
+}
+
+.sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background-color: var(--background-basic-color-1);
+    border-inline-end: 1px solid var(--border-basic-color-3);
+}
+
+.search {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+}
+
+.examples-toggle {
+    align-self: flex-start;
+    font-size: 0.8125rem;
+}
+
+.list {
+    flex: 1;
+    overflow: auto;
+    padding: 0 0.75rem 1.5rem;
+
+    ul {
+        margin: 0 0 0.25rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+
+        // A page's stories line up with its name, past the chevron.
+        padding-block: 0.25rem;
+        padding-inline: 1.625rem 0.5rem;
+        border-radius: 0.25rem;
+        color: var(--text-basic-color);
+        font-size: 0.8125rem;
+        line-height: 1.25rem;
+        text-decoration: none;
+
+        &:hover {
+            background-color: var(--background-basic-color-2);
+        }
+
+        &.active {
+            background-color: var(--color-primary-transparent-100, var(--background-basic-color-3));
+            color: var(--text-primary-color);
+            font-weight: 600;
+        }
+
+        nb-icon {
+            font-size: 1rem;
+            color: var(--text-primary-color);
+        }
+    }
+
+    .more a {
+        color: var(--text-hint-color);
+    }
+}
+
+.section {
+    margin: 1rem 0 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-hint-color);
+}
+
+// A page's name, which opens it; its stories and examples show under it while it's shown, or a search finds them.
+.list .group {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    a {
+        padding-inline-start: 0.25rem;
+        font-size: inherit;
+        font-weight: inherit;
+    }
+
+    &.current a {
+        color: var(--text-primary-color);
+    }
+
+    .chevron {
+        font-size: 1rem;
+        color: var(--text-hint-color);
+        transition: transform 150ms ease;
+
+        &.open {
+            transform: rotate(90deg);
+        }
+
+        // A page with one story has nothing to open, and its name lines up with the others.
+        &.none {
+            visibility: hidden;
+        }
+    }
+}
+
+// A page's stories, which open and close with its chevron; hidden while closed, so their links can't be focused.
+.list .items {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+        grid-template-rows 200ms ease-in-out,
+        visibility 200ms;
+
+    &.open {
+        grid-template-rows: 1fr;
+        visibility: visible;
+    }
+
+    ul {
+        overflow: hidden;
+        min-block-size: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .list .group .chevron,
+    .list .items {
+        transition: none;
+    }
+}
+
+// The page shown, as wide as the canvas, or in a tablet or phone in the middle of it.
+.canvas {
+    grid-area: canvas;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--background-basic-color-3);
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background-color: var(--background-basic-color-1);
+    }
+
+    &.device {
+        overflow: auto;
+        padding: 2rem;
+        text-align: center;
+    }
+}
+
+.panel {
+    grid-area: panel;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    background-color: var(--background-basic-color-1);
+    border-inline-start: 1px solid var(--border-basic-color-3);
+}
+
+.panel-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.listening {
+    flex: 1;
+    font-size: 0.75rem;
+    color: var(--text-hint-color);
+}
+
+.hint {
+    margin: 0 0 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--text-hint-color);
+}
+
+.empty {
+    margin: 0;
+    color: var(--text-hint-color);
+    font-size: 0.875rem;
+}
+
+.events {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.125rem 0.75rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border-basic-color-3);
+    }
+
+    .time {
+        font-size: 0.75rem;
+        color: var(--text-hint-color);
+    }
+
+    .name {
+        font-weight: 600;
+    }
+
+    .value {
+        grid-column: 1 / -1;
+        margin: 0;
+        max-height: 10rem;
+        overflow: auto;
+        font-size: 0.75rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+
+        &:empty {
+            display: none;
+        }
+    }
+}
+
+// The controls under the canvas, beside the list.
+@include media-breakpoint-down(xl) {
+    .playground {
+        grid-template-columns: 15rem minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) minmax(12rem, 40%);
+        grid-template-areas:
+            "toolbar toolbar"
+            "sidebar canvas"
+            "sidebar panel";
+    }
+
+    .panel {
+        border-inline-start: 0;
+        border-top: 1px solid var(--border-basic-color-3);
+    }
+}
+
+// On a phone, the list is a menu over the page, and the page scrolls: the canvas, then the controls.
+@include media-breakpoint-down(md) {
+    :host {
+        height: auto;
+    }
+
+    .playground {
+        display: block;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    // The brand, the page and the tools, on two lines; widths and a new window are for wider screens.
+    .brand span,
+    .viewports,
+    .full-screen,
+    .divider {
+        display: none;
+    }
+
+    .tools {
+        flex-basis: 100%;
+    }
+
+    .docs-link {
+        margin-inline-start: auto;
+    }
+
+    .sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 1040;
+        width: min(20rem, 85vw);
+        transform: translateX(-100%);
+        transition: transform 150ms ease;
+        box-shadow: var(--shadow);
+
+        [dir=rtl] & {
+            transform: translateX(100%);
+        }
+    }
+
+    :host(.menu-open) .sidebar {
+        transform: none;
+    }
+
+    .canvas {
+        height: 60vh;
+    }
+
+    .panel {
+        overflow: visible;
+    }
+}

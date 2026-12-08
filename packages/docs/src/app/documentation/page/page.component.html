@@ -7,7 +7,18 @@
                 {{ currentItem()?.name }}
                 <span class="visually-hidden">{{ currentTabName() }}</span>
             </h1>
+            @if (playgroundLink(); as link) {
+            <a nbButton
+                ghost
+                size="small"
+                status="primary"
                 edge="end"
+                class="playground-link"
+                [routerLink]="link">
+                <nb-icon icon="options-2-outline" />
+                Open in playground
+            </a>
+            }
         </nb-card-header>
         <nb-card-body>
             <ngd-page-tabs [tabs]="tabs"

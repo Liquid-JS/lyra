@@ -3,6 +3,7 @@ import { join, posix, resolve } from 'node:path'
 import * as ts from 'typescript'
 import { collectSourceFiles, extractApi, type DocClass } from './api.ts'
 import { exportThemes } from './themes.ts'
+import { writeStories } from './stories.ts'
 import type { ExampleContent, OverviewNode } from './examples.ts'
 
 /**
@@ -26,6 +27,7 @@ console.log('Extracting API documentation')
 const classes = extractApi(root, collectSourceFiles(join(root, 'packages')))
 validateStructure(classes)
 validateNotes()
+writeStories(classes)
 
 console.log('Copying playground examples')
 rmSync(examplesDir, { recursive: true, force: true })

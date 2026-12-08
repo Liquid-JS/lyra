@@ -20,7 +20,8 @@ function area(path: string, depth: number): ServerRoute {
 
 /**
  * The home page and every docs page are prerendered, so each has its own content and metadata for search engines and
- * link previews. The live examples, which the docs show in frames, render in the browser.
+ * link previews. The live examples, which the docs show in frames, and the playground render in the browser only: they're
+ * tools, not pages to list, and the playground's canvas compiles its stories there.
  */
 export const serverRoutes: ServerRoute[] = [
     { path: '', renderMode: RenderMode.Prerender },

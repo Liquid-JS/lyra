@@ -53,12 +53,15 @@ export class NgdHeaderComponent {
     readonly currentVersionName = computed(() => this.currentVersion()?.name)
     readonly showVersionSelect = computed(() => this.supportedVersions().length > 0)
 
-    // The docs areas, each selected on any of its pages.
-    readonly mainMenu: NbMenuItem[] = inject(STRUCTURE).map((area) => ({
-        title: area.name,
-        link: `/${area.path}`,
-        pathMatch: 'prefix'
-    }))
+    // The docs areas, each selected on any of its pages, then the playground, which opens on a page of its own.
+    readonly mainMenu: NbMenuItem[] = [
+        ...inject(STRUCTURE).map((area) => ({
+            title: area.name,
+            link: `/${area.path}`,
+            pathMatch: 'prefix' as const
+        })),
+        { title: 'Playground', link: '/playground' }
+    ]
 
     /** How many areas fit in the header; the rest are under More. */
     protected readonly fit = signal(this.mainMenu.length)

@@ -24,6 +24,12 @@ export const routes: Routes = [
         path: 'example',
         loadChildren: () => import('./example/example.routes').then((m) => m.EXAMPLE_ROUTES)
     },
+    // The playground: the components with controls, and their examples, full screen; it lists them by the API data.
+    {
+        path: 'playground',
+        canMatch: [loadDocs],
+        loadChildren: () => import('./playground/playground.routes').then((m) => m.PLAYGROUND_ROUTES)
+    },
     {
         path: '**',
         redirectTo: ''

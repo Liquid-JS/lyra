@@ -1,8 +1,9 @@
-import { readdirSync } from 'node:fs'
-import { join, relative, sep } from 'node:path'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { dirname, join, relative, sep } from 'node:path'
 import * as ts from 'typescript'
 import { hasDocsPrivateTag, parseComment, type CommentTag, type ParsedComment } from './comment.ts'
 import { exampleNodes, type OverviewNode } from './examples.ts'
+import { controlHint, inferControl, literalOf, type DocControl, type DocValue } from './controls.ts'
 
 /**
  * Extracts the API documentation the docs app renders from the library sources.
@@ -20,10 +21,19 @@ export interface DocProp {
     platform: null
     isStatic: boolean
     type: string
-    required: null
+    /** An input the component can't do without, `input.required()`. */
+    required: true | null
     name: string
     shortDescription?: string
     description?: string
+    /** An input's control in the playground, or an options class's property's: by its type, or its `@control` tag. */
+    control?: DocControl
+    /** An input's or an options property's initial value, where it's a literal. */
+    default?: DocValue
+    /** An aliased input's property, e.g. `sizeInput` for `size`, which a story types its arg by. */
+    property?: string
+    /** Data an input is shown with in the playground, from its `@sample` tag, as JSON or text. */
+    sample?: unknown
 }
 
 export interface DocParam {
@@ -52,8 +62,26 @@ export interface DocStyle {
     styles: Array<{ name: string, description: string, value?: string, parent?: string }>
 }
 
+/** A story's markup, from a `@playground` tag: an untitled one in place of the one inferred, a titled one besides. */
+export interface DocPlayground {
+    title?: string
+    markup: string
+    /** The story component's own code, from a `ts` fence: imports, then fields, e.g. the items a list loads. */
+    setup?: string
+}
+
 export interface DocClass {
     kind: 'component' | 'directive' | 'service' | 'class' | 'interface'
+    /** A component's or directive's selector. */
+    selector?: string
+    /** The entry point an app imports the class from, e.g. `@liquid-js/lyr-core`. */
+    module?: string
+    /** The class's stories in the playground, from its `@playground` tags; `none` for none. */
+    playground?: 'none' | DocPlayground[]
+    /** What its stories need the app to provide, from its `@providers` tag: an expression of its entry point's exports. */
+    providers?: string
+    /** A component's template shows the content it's given, with `<ng-content>`. */
+    projects?: boolean
     platform: null
     examples: unknown[]
     props: DocProp[]
@@ -122,6 +150,7 @@ export function extractApi(rootDir: string, files: string[]): DocClass[] {
     const program = ts.createProgram(files, { ...parsed.options, noEmit: true, skipLibCheck: true })
     const checker = program.getTypeChecker()
     const classes = new Array<DocClass>()
+    const moduleOf = entryPoints(program, parsed.options.paths ?? {}, rootDir)
 
     for (const file of files) {
         const source = program.getSourceFile(file)
@@ -132,7 +161,13 @@ export function extractApi(rootDir: string, files: string[]): DocClass[] {
             if (ts.isClassDeclaration(statement) || ts.isInterfaceDeclaration(statement)) {
                 const comment = commentOf(statement)
                 if (comment && statement.name) {
-                    classes.push(documentClass(statement, comment, checker))
+                    const documented = documentClass(statement, comment, checker)
+                    const exported = moduleOf(statement.name.text)
+                    if (exported) {
+                        documented.module = exported.module
+                        entryPointOf.set(documented, exported.entry)
+                    }
+                    classes.push(documented)
                 }
             }
         }
@@ -140,6 +175,46 @@ export function extractApi(rootDir: string, files: string[]): DocClass[] {
 
     return classes
 }
+
+/**
+ * The entry points that export each class, from the `paths` in tsconfig.json, a wildcard's for each package folder it
+ * matches, e.g. `@liquid-js/lyr-extras/qr-code`: the shortest, which an app imports from, e.g. `@liquid-js/lyr-core`
+ * over `@liquid-js/lyr-core/button`, and the longest, which loads the least with it.
+ */
+function entryPoints(
+    program: ts.Program,
+    paths: ts.MapLike<string[]>,
+    rootDir: string
+): (name: string) => { module: string, entry: string } | undefined {
+    const checker = program.getTypeChecker()
+    const exporters = new Map<string, string[]>()
+    const specifiers = Object.entries(paths).flatMap(([specifier, [target]]) => {
+        if (!specifier.endsWith('/*')) {
+            return [[specifier, target]]
+        }
+        const [before, after] = target.split('*')
+        const dir = join(rootDir, before)
+        return existsSync(dir)
+            ? readdirSync(dir, { withFileTypes: true })
+                .filter((entry) => entry.isDirectory() && existsSync(join(dir, entry.name, after)))
+                .map((entry) => [specifier.replace('*', entry.name), `${before}${entry.name}${after}`])
+            : []
+    })
+    for (const [specifier, target] of specifiers) {
+        const source = program.getSourceFile(join(rootDir, target))
+        const symbol = source && checker.getSymbolAtLocation(source)
+        for (const item of symbol ? checker.getExportsOfModule(symbol) : []) {
+            exporters.set(item.name, [...(exporters.get(item.name) ?? []), specifier])
+        }
+    }
+    return (name) => {
+        const found = [...(exporters.get(name) ?? [])].sort((a, b) => a.length - b.length || a.localeCompare(b))
+        return found.length ? { module: found[0], entry: found[found.length - 1] } : undefined
+    }
+}
+
+/** The entry point the playground loads a class from: the most specific that exports it. */
+export const entryPointOf = new WeakMap<DocClass, string>()
 
 function commentOf(node: ts.Node): ParsedComment | undefined {
     const jsDocs = (node as { jsDoc?: ts.JSDoc[] }).jsDoc
@@ -167,6 +242,7 @@ function documentClass(
 
     return {
         kind: classKind(node),
+        selector: selectorOf(node),
         platform: null,
         examples: [],
         props: documentProps(members, node, checker),
@@ -175,6 +251,9 @@ function documentClass(
         description: '',
         shortDescription: '',
         styles: documentStyles(comment.tags),
+        playground: playgroundEntries(name, comment.tags),
+        providers: comment.tags.find(({ tag }) => tag === 'providers')?.text.trim() || undefined,
+        projects: projectsContent(node),
         liveExamples: exampleGroups.filter((group) => group[0].type !== 'inline-example').map((group) => group[0]),
         overview: [
             { type: 'text', content: comment.shortText },
@@ -199,6 +278,65 @@ function classKind(node: ts.ClassDeclaration | ts.InterfaceDeclaration): DocClas
         default:
             return 'class'
     }
+}
+
+/** The selector of a component's or directive's decorator. */
+function selectorOf(node: ts.ClassDeclaration | ts.InterfaceDeclaration): string | undefined {
+    const options = ts.isClassDeclaration(node) ? decoratorCall(ts.getDecorators(node)?.[0])?.arguments[0] : undefined
+    const selector = options && ts.isObjectLiteralExpression(options)
+        ? options.properties
+            .filter(ts.isPropertyAssignment)
+            .find((property) => ts.isIdentifier(property.name) && property.name.text === 'selector')?.initializer
+        : undefined
+    return selector && ts.isStringLiteralLike(selector) ? selector.text : undefined
+}
+
+/**
+ * A component's stories in the playground, from its `@playground` tags: each a title, if any, on the tag's line, and
+ * an app's markup in a code fence, whose component's attributes are the args it starts with, `{{label: Button}}` text
+ * the playground sets, and a bare event attribute, e.g. `(click)`, an event it lists. A `ts` fence beside it is the
+ * story component's own code, imports and then fields, which the markup uses. `@playground none` turns off the story
+ * the playground infers from the selector otherwise; see the docs app's `playground/story-builder.ts`.
+ */
+function playgroundEntries(name: string, tags: CommentTag[]): DocClass['playground'] {
+    const texts = tags.filter(({ tag }) => tag === 'playground').map(({ text }) => text.trim())
+    if (!texts.length) {
+        return undefined
+    }
+    if (texts.includes('none')) {
+        return 'none'
+    }
+    return texts.map((text) => {
+        const fence = text.indexOf('```')
+        const title = (fence < 0 ? text : text.slice(0, fence)).trim()
+        const fences = [...text.matchAll(/```(\w*)\n?([\s\S]*?)\n?```/g)].map(([, language, code]) => ({ language, code: code.trim() }))
+        const markup = fences.find(({ language }) => language !== 'ts')?.code
+        const setup = fences.find(({ language }) => language === 'ts')?.code
+        if (!markup) {
+            throw new Error(`${name}'s @playground ${title} has no markup in a code fence`)
+        }
+        return { ...(title ? { title } : {}), markup, ...(setup ? { setup } : {}) }
+    })
+}
+
+/** Whether a component's template, inline or in its file, shows the content it's given. */
+function projectsContent(node: ts.ClassDeclaration | ts.InterfaceDeclaration): boolean | undefined {
+    const options = ts.isClassDeclaration(node) ? decoratorCall(ts.getDecorators(node)?.[0])?.arguments[0] : undefined
+    if (!options || !ts.isObjectLiteralExpression(options) || classKind(node) !== 'component') {
+        return undefined
+    }
+    const property = (name: string) =>
+        options.properties
+            .filter(ts.isPropertyAssignment)
+            .find((item) => ts.isIdentifier(item.name) && item.name.text === name)?.initializer
+    const inline = property('template')
+    const url = property('templateUrl')
+    const template = inline && ts.isStringLiteralLike(inline)
+        ? inline.text
+        : url && ts.isStringLiteralLike(url)
+            ? readFileSync(join(dirname(node.getSourceFile().fileName), url.text), 'utf8')
+            : ''
+    return template.includes('<ng-content')
 }
 
 function decoratorName(decorator: ts.Decorator | undefined): string | undefined {
@@ -479,6 +617,9 @@ function documentProp(
         const read = signal ? signalType : typeText
         type = (ownerType && read(ownerType, owner, checker)) ?? type
     }
+    // An input's control, and an options class's property's, e.g. a dialog's config, which a service's story sets.
+    const options = kind === 'property' && ts.isClassDeclaration(owner) && classKind(owner) === 'class' && !member.nodes.some(isStatic)
+    const playground = kind === 'input' || options ? inputControl(member, owner, comment, checker) : {}
     return {
         isDocsPrivate: comment.tags.length ? hasDocsPrivateTag(comment.tags) : undefined,
         inherited: member.inheritedFrom ? `${member.inheritedFrom}.${member.name}` : undefined,
@@ -486,10 +627,71 @@ function documentProp(
         platform: null,
         isStatic: member.nodes.some(isStatic),
         type,
-        required: null,
+        required: kind === 'input' && signal && ts.isPropertyAccessExpression(signal.call.expression) ? true : null,
         name,
         shortDescription: comment.shortText || undefined,
-        description: comment.text || undefined
+        description: comment.text || undefined,
+        ...(kind === 'input' && name !== member.name ? { property: member.name } : {}),
+        ...playground
+    }
+}
+
+/**
+ * An input's control in the playground and its initial value: the control by the value's type, as the source writes it,
+ * or the comment's `@control` tag; the value where it's a literal.
+ */
+function inputControl(
+    member: Member,
+    owner: Owner,
+    comment: ParsedComment,
+    checker: ts.TypeChecker
+): { control?: DocControl, default?: DocValue, sample?: unknown } {
+    const property = member.nodes.find(ts.isPropertyDeclaration)
+    const signal = signalMember(member)
+    const required = !!signal && ts.isPropertyAccessExpression(signal.call.expression)
+    const initial = signal ? (required ? undefined : signal.call.arguments[0]) : property?.initializer
+    const value = literalOf(initial, checker)
+    const hint = controlHint(comment.tags)
+    // A default that isn't a literal, e.g. a generated id, the playground can't bind in place of an arg not set.
+    const computed = initial !== undefined && value === undefined && !(ts.isIdentifier(initial) && initial.text === 'undefined')
+    let control: DocControl | undefined
+    if (computed && !hint) {
+        control = undefined
+    } else if (hint !== undefined) {
+        control = hint ?? undefined
+    } else {
+        // The value's type: a signal input's `T`, not the wider type a transform accepts, as the owner has it.
+        const type = memberTypeIn(member, owner, checker) ?? (property && checker.getTypeAtLocation(property))
+        const args = type && signal ? checker.getTypeArguments(type as ts.TypeReference) : []
+        const valueType = signal ? args[0] : type
+        const node = signal ? signal.call.typeArguments?.[0] : property?.type
+        control = inferControl(valueType, node, checker)
+    }
+    const sample = sampleOf(comment.tags, control)
+    // Sample data, e.g. a menu's items, which no other control sets: as JSON.
+    if (!control && sample !== undefined && hint === undefined) {
+        control = { kind: 'json' }
+    }
+    return {
+        ...(control ? { control } : {}),
+        ...(value !== undefined ? { default: value } : {}),
+        ...(sample !== undefined ? { sample } : {})
+    }
+}
+
+/**
+ * An input's `@sample` tag: JSON, e.g. `@sample [{ "title": "Home" }]`, or text.
+ * A text input's sample is its text as written, so `@sample 3` stays the string `'3'`.
+ */
+function sampleOf(tags: CommentTag[], control?: DocControl): unknown {
+    const text = tags.find(({ tag }) => tag === 'sample')?.text.trim()
+    if (!text || control?.kind === 'text') {
+        return text || undefined
+    }
+    try {
+        return JSON.parse(text) as unknown
+    } catch {
+        return text
     }
 }
 

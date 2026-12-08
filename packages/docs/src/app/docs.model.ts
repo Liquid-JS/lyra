@@ -14,10 +14,29 @@ export interface NgdDocMember {
     description?: string
 }
 
+/** How the playground sets an input: by the values its type allows, or its doc comment's `@control` tag. */
+export type NgdDocControl =
+    | { kind: 'boolean' }
+    | { kind: 'select', options: Array<string | number | boolean>, free?: boolean }
+    | { kind: 'text' }
+    | { kind: 'number', min?: number, max?: number, step?: number }
+    | { kind: 'color' }
+    | { kind: 'json' }
+
 export interface NgdDocProp extends NgdDocMember {
     kind: 'input' | 'output' | 'property'
     type: string
     isStatic: boolean
+    /** An input the component can't do without, `input.required()`. */
+    required?: true | null
+    /** An input's control, or an options class's property's, where its type or doc comment gives one. */
+    control?: NgdDocControl
+    /** An input's or an options property's default, where it's a literal. */
+    default?: string | number | boolean | null
+    /** An aliased input's property, e.g. `sizeInput` for `size`. */
+    property?: string
+    /** Data an input is shown with in the playground, from its `@sample` tag. */
+    sample?: unknown
 }
 
 export interface NgdDocParam {
@@ -60,9 +79,27 @@ export interface NgdExampleNode {
 
 export type NgdOverviewNode = NgdTextNode | NgdExampleNode
 
+/** A story's markup, from a `@playground` tag: an untitled one in place of the one inferred, a titled one besides. */
+export interface NgdDocPlayground {
+    title?: string
+    markup: string
+    /** The story component's own code, from a `ts` fence: imports, then fields, e.g. the items a list loads. */
+    setup?: string
+}
+
 export interface NgdDocClass {
     kind: 'component' | 'directive' | 'service' | 'class' | 'interface'
     name: string
+    /** A component's or directive's selector. */
+    selector?: string
+    /** The entry point an app imports the class from, e.g. `@liquid-js/lyr-core`. */
+    module?: string
+    /** The class's stories in the playground, from its `@playground` tags; `none` for none. */
+    playground?: 'none' | NgdDocPlayground[]
+    /** What its stories need the app to provide, from its `@providers` tag: an expression of its entry point's exports. */
+    providers?: string
+    /** A component's template shows the content it's given. */
+    projects?: boolean
     description: string
     shortDescription: string
     props: NgdDocProp[]

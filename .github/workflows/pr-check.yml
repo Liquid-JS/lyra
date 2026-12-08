@@ -78,6 +78,9 @@ jobs:
           name: dist
           path: dist
       - run: yarn docs:build
+      # Every playground story shows in the build, without errors.
+      - run: npx playwright install --with-deps chromium
+      - run: yarn docs:check-stories
   e2e:
     needs: build
     runs-on: ubuntu-latest

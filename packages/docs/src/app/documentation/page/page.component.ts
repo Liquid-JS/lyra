@@ -1,8 +1,16 @@
 import { Component, OnInit, computed, inject, viewChild } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
-import { ActivatedRoute, Router } from '@angular/router'
+import { ActivatedRoute, Router, RouterLink } from '@angular/router'
 import { filter, map, take, tap } from 'rxjs/operators'
-import { NB_WINDOW, NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent, NbTocComponent } from '@liquid-js/lyr-core'
+import {
+    NB_WINDOW,
+    NbButtonComponent,
+    NbCardComponent,
+    NbCardHeaderComponent,
+    NbCardBodyComponent,
+    NbIconComponent,
+    NbTocComponent
+} from '@liquid-js/lyr-core'
 import { NgdTabbedBlockComponent } from '../../blocks/components/tabbed-block/tabbed-block.component'
 import { NgdSeoService, NgdStructureService } from '../../@theme/services'
 import { NgdPreparedPageEntry } from '../../docs.model'
@@ -35,7 +43,10 @@ import { NGD_AREA } from '../../app.options'
         NgdThemeEditorBlockComponent,
         NgdExampleGalleryBlockComponent,
         NgdPagerBlockComponent,
-        NbTocComponent
+        NbTocComponent,
+        NbButtonComponent,
+        NbIconComponent,
+        RouterLink
     ]
 })
 export class NgdPageComponent implements OnInit {
@@ -71,6 +82,14 @@ export class NgdPageComponent implements OnInit {
     readonly tabbedBlock = viewChild(NgdTabbedBlockComponent)
 
     readonly currentTabName = computed(() => this.tabbedBlock()?.currentTab()?.tab ?? '')
+
+    /** A component's page's stories and examples in the playground, which opens on the first. */
+    protected readonly playgroundLink = computed(() => {
+        const item = this.currentItem()
+        return item?.type === 'tabs' && (this.area === 'components' || this.area === 'extras')
+            ? ['/playground', this.area, ...item.slag.split('_')]
+            : undefined
+    })
 
     readonly tabs = computed(() => {
         const currentItem = this.currentItem()

@@ -48,6 +48,7 @@ import {
 import { googleFontsUrl, themeDefaults } from '../blocks/components/theme-editor-block/theme-export'
 import { NgdExampleCodeComponent } from '../blocks/components/example-gallery-block/example-code.component'
 import { NgdDeviceFrameComponent } from '../blocks/components/theme-editor-block/device-frame.component'
+import { NgdStoryContext, NgdStorySpec } from '../playground/story'
 import { markExampleText } from './example-text-direction'
 
 /** What a docs page sends an example: a theme, and from the theme editor, its variables, defaults and direction. */
@@ -350,6 +351,9 @@ export class NgdExampleComponent implements OnInit, AfterViewInit {
         } else if (this.framed) {
             this.reportPages()
             this.reportHeight()
+            if (this.id === 'story') {
+                this.bridgeStory()
+            }
         }
         this.subscribeOnThemeSwitch()
         this.analytics.trackEvent('initExampleView', this.id)
@@ -563,6 +567,38 @@ export class NgdExampleComponent implements OnInit, AfterViewInit {
                 context: { files: screen.files, shared: app.files }
             })
         }
+    }
+
+    // The playground's canvas: the story to show and its args come with the theme, and its events go back to be listed.
+    private bridgeStory() {
+        const story = this.injector.get(NgdStoryContext)
+        // The args last received, as JSON: an arg that's the same keeps its value, so a component isn't given another
+        // when a different arg changes, e.g. a menu keeps its expanded items.
+        let received: Record<string, string> = {}
+        this.communicator
+            .receive<{ story?: NgdStorySpec, args?: Record<string, unknown> }>(this.id)
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(({ story: spec, args }) => {
+                const another = !!spec && JSON.stringify(spec) !== JSON.stringify(story.spec())
+                if (another) {
+                    received = {}
+                }
+                if (args) {
+                    const previous = story.args()
+                    const json = Object.fromEntries(Object.entries(args).map(([name, value]) => [name, JSON.stringify(value)]))
+                    story.args.set(Object.fromEntries(Object.entries(args).map(([name, value]) => [
+                        name,
+                        name in previous && json[name] === received[name] ? previous[name] : value
+                    ])))
+                    received = json
+                }
+                if (spec && another) {
+                    story.spec.set(spec)
+                }
+            })
+        story.events
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe((event) => this.communicator.send({ id: this.id, event }))
     }
 
     private subscribeOnThemeSwitch() {

@@ -9,7 +9,15 @@ const dir = relative(process.cwd(), import.meta.dirname).replace(/\\/g, '/')
 export default defineConfig(
     ...rootConfig.filter((entry) => !('ignores' in entry)),
     {
-        ignores: [`!${dir}/**/*`, `${dir}/dist`, `${dir}/node_modules`, `${dir}/**/files/**`, `${dir}/public/**`]
+        ignores: [
+            `!${dir}/**/*`,
+            `${dir}/dist`,
+            `${dir}/node_modules`,
+            `${dir}/**/files/**`,
+            `${dir}/public/**`,
+            // The playground's stories, which scripts/docs/stories.ts writes and the build checks.
+            `${dir}/src/app/playground/generated/**`
+        ]
     },
     {
         files: ['**/*.ts'],

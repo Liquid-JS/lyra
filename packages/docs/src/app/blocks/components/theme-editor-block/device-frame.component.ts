@@ -12,23 +12,24 @@ import {
     viewChild
 } from '@angular/core'
 
-export type NgdDevice = 'laptop' | 'phone'
+export type NgdDevice = 'laptop' | 'tablet' | 'phone'
 
 // The viewport each device shows an example at, in CSS pixels.
 const VIEWPORTS: Record<NgdDevice, { width: number, height: number }> = {
     laptop: { width: 1280, height: 800 },
+    tablet: { width: 768, height: 1024 },
     phone: { width: 390, height: 844 }
 }
 
 /**
- * An example in a laptop or phone, at the device's own viewport size and scaled down to fit, so a page lays out as it
+ * An example in a laptop, tablet or phone, at the device's own viewport size and scaled down to fit, so a page lays out as it
  * would on it. The page loads once; a later `url` replaces it in the frame's history, so the docs' Back button isn't
  * taken.
  */
 @Component({
     selector: 'ngd-device-frame',
     template: `
-    <div class="device" [class.phone]="device() === 'phone'" [style.--scale]="scale()">
+    <div class="device" [class.phone]="device() === 'phone'" [class.tablet]="device() === 'tablet'" [style.--scale]="scale()">
       <div class="screen" [style.width.px]="viewport().width * scale()" [style.height.px]="viewport().height * scale()">
         <iframe
           #frame

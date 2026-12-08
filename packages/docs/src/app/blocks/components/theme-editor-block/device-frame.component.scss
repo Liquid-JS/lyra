@@ -47,6 +47,20 @@
             border-radius: calc(1.5rem * var(--s));
         }
     }
+
+    // A tablet: an even bezel, round corners and a camera above the screen.
+    &.tablet {
+        padding: 1rem;
+        border-radius: calc(1.5rem * var(--s));
+
+        &:before {
+            top: calc((1rem - 0.375rem * var(--s)) / 2);
+        }
+
+        .screen {
+            border-radius: calc(0.5rem * var(--s));
+        }
+    }
 }
 
 .screen {

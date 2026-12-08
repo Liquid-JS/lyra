@@ -62,7 +62,8 @@
         overflow: auto;
     }
 
-    label {
+    // Lyra's labels keep their own layout, above their control.
+    label:not([nbLabel]) {
         display: inline-block;
         margin-bottom: 0.5rem;
     }

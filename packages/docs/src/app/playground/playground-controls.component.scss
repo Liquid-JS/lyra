@@ -1,0 +1,105 @@
+// Each arg on a row: its name and description, and its control with a button that resets it.
+:host {
+    display: block;
+}
+
+.group {
+    margin: 1rem 0 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-hint-color);
+
+    &:first-child {
+        margin-top: 0;
+    }
+}
+
+// The name and control on a line, the description under both.
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 13rem);
+    gap: 0.25rem 0.75rem;
+    align-items: start;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-basic-color-3);
+}
+
+.name {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    font-family: var(--text-subtitle-font-family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+}
+
+.set .name {
+    color: var(--text-primary-color);
+}
+
+.about {
+    display: contents;
+}
+
+.description {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    color: var(--text-hint-color);
+
+    code {
+        font-size: 0.6875rem;
+    }
+}
+
+.control {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 1.75rem;
+
+    > :first-child {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+// JSON and text of several lines, under the name, as wide as the row.
+.wide .control {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: flex-start;
+}
+
+.reset[disabled] {
+    visibility: hidden;
+}
+
+.color {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    input[type=color] {
+        flex: none;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+}
+
+// JSON as it's indented, a line each, as in the Theme Editor's code.
+textarea.json {
+    font-family: monospace;
+    font-size: 0.75rem;
+    white-space: pre;
+    overflow-x: auto;
+}

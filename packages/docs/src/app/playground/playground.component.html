@@ -1,0 +1,265 @@
+<nb-layout>
+    <nb-layout-column class="playground-column">
+        <div class="playground">
+            <header class="toolbar">
+                <button nbButton
+                    ghost
+                    class="menu-toggle"
+                    type="button"
+                    aria-label="Components"
+                    [attr.aria-expanded]="menuOpen()"
+                    (click)="menuOpen.set(!menuOpen())">
+                    <nb-icon icon="menu-outline" />
+                </button>
+                <a class="brand"
+                    routerLink="/">Lyra <span>Playground</span></a>
+                <h1 class="title">
+                    @if (group(); as group) {
+                    {{ group.title }}
+                    @if (item()?.title; as title) {
+                    @if (title !== group.title) {
+                    <span class="item">{{ title }}</span>
+                    }
+                    }
+                    }
+                </h1>
+                <div class="tools">
+                    <nb-select size="small"
+                        class="theme"
+                        aria-label="Theme"
+                        [selected]="themePick()"
+                        (selectedChange)="$event && pickTheme($event)">
+                        <nb-option-group title="Themes">
+                            @for (option of builtInThemes; track option.name) {
+                            <nb-option [value]="option.name">{{ option.label }}</nb-option>
+                            }
+                        </nb-option-group>
+                        @if (themes.drafts().length || theme() === 'custom') {
+                        <nb-option-group title="Your themes">
+                            @for (draft of themes.drafts(); track draft.id) {
+                            <nb-option [value]="'custom:' + draft.id">{{ draft.name }}</nb-option>
+                            }
+                            @if (theme() === 'custom' && !themes.isSaved()) {
+                            <nb-option [value]="'custom:' + themes.draft().id">{{ themes.draft().name }} (not saved)</nb-option>
+                            }
+                        </nb-option-group>
+                        }
+                    </nb-select>
+                    <button nbButton
+                        ghost
+                        type="button"
+                        nbTooltip="Customise the theme"
+                        aria-label="Customise the theme"
+                        (click)="customise()">
+                        <nb-icon icon="color-palette-outline" />
+                    </button>
+                    <span class="divider"
+                        aria-hidden="true"></span>
+                    <div class="viewports"
+                        role="group"
+                        aria-label="Width">
+                        @for (option of viewports; track option.value) {
+                        <button nbButton
+                            ghost
+                            type="button"
+                            [status]="viewport() === option.value ? 'primary' : 'basic'"
+                            [nbTooltip]="option.label"
+                            [attr.aria-label]="option.label"
+                            [attr.aria-pressed]="viewport() === option.value"
+                            (click)="setViewport(option.value)">
+                            <nb-icon [icon]="option.icon" />
+                        </button>
+                        }
+                    </div>
+                    <button nbButton
+                        ghost
+                        type="button"
+                        [status]="rtl() ? 'primary' : 'basic'"
+                        nbTooltip="Right to left"
+                        aria-label="Right to left"
+                        [attr.aria-pressed]="rtl()"
+                        (click)="toggleRtl()">
+                        <nb-icon icon="swap-outline" />
+                    </button>
+                    <span class="divider"
+                        aria-hidden="true"></span>
+                    <button nbButton
+                        ghost
+                        class="full-screen"
+                        type="button"
+                        nbTooltip="Open full screen"
+                        aria-label="Open full screen"
+                        (click)="openFullScreen()">
+                        <nb-icon icon="external-link-outline" />
+                    </button>
+                    <a nbButton
+                        ghost
+                        size="small"
+                        class="docs-link"
+                        [href]="docsPage()">Docs</a>
+                </div>
+            </header>
+
+            <nav class="sidebar"
+                aria-label="Components">
+                <div class="search">
+                    <input nbInput
+                        fullWidth
+                        fieldSize="small"
+                        type="search"
+                        placeholder="Find a component"
+                        aria-label="Find a component"
+                        [value]="search()"
+                        (input)="find($event)" />
+                    <nb-toggle class="examples-toggle"
+                        labelPosition="start"
+                        [checked]="showExamples()"
+                        (checkedChange)="showExamples.set($event)">Show examples</nb-toggle>
+                </div>
+                <div class="list">
+                    @for (section of sections; track section) {
+                    @let groups = sectionGroups(section);
+                    @if (groups.length) {
+                    <h2 class="section">{{ section }}</h2>
+                    @for (entry of groups; track entry.title) {
+                    <!-- A page with one story is a link to it; one with more, or with examples, lists them while it's open. -->
+                    @let several = entry.items.length > 1;
+                    @let open = several && (isCurrent(entry) || !!search());
+                    @let current = isCurrent(entry) && !open;
+                    <h3 class="group"
+                        [class.current]="isCurrent(entry)">
+                        @if (entry.items[0]; as first) {
+                        <a [routerLink]="linkTo(first)"
+                            [queryParams]="linkQuery()"
+                            [class.active]="current"
+                            [attr.aria-current]="current ? 'page' : null">
+                            <nb-icon icon="chevron-right-outline"
+                                class="chevron"
+                                [class.open]="open"
+                                [class.none]="!several" />
+                            {{ entry.title }}
+                        </a>
+                        }
+                    </h3>
+                    @if (several) {
+                    <div class="items"
+                        [class.open]="open">
+                        <ul>
+                            @for (link of entry.items; track link.id) {
+                            <li [class.more]="link.more">
+                                <a [routerLink]="linkTo(link)"
+                                    [queryParams]="linkQuery()"
+                                    [class.active]="link.id === id()"
+                                    [attr.aria-current]="link.id === id() ? 'page' : null">
+                                    @if (link.story && showExamples()) {
+                                    <nb-icon icon="options-2-outline" />
+                                    }
+                                    {{ link.title }}
+                                </a>
+                            </li>
+                            }
+                        </ul>
+                    </div>
+                    }
+                    }
+                    }
+                    }
+                </div>
+            </nav>
+
+            <main class="canvas"
+                #canvasArea
+                [class.device]="viewport() !== 'full'">
+                @if (viewport() === 'full') {
+                <iframe #canvas
+                    [title]="(item()?.title ?? 'Component') + ' in the playground'"></iframe>
+                } @else {
+                <ngd-device-frame [device]="viewport() === 'phone' ? 'phone' : 'tablet'"
+                    [url]="canvasUrl()"
+                    [height]="deviceHeight()"
+                    [label]="(item()?.title ?? 'Component') + ' in the playground'" />
+                }
+            </main>
+
+            <section class="panel"
+                aria-label="Controls, events and code">
+                @if (story(); as story) {
+                <nb-tabset>
+                    <nb-tab tabTitle="Controls"
+                        [badgeText]="argCount() ? '' + argCount() : undefined"
+                        badgeStatus="primary">
+                        @if (controlGroups().length) {
+                        <div class="panel-actions">
+                            <button nbButton
+                                ghost
+                                size="tiny"
+                                type="button"
+                                [disabled]="!argCount()"
+                                (click)="resetArgs()">Reset all</button>
+                        </div>
+                        <ngd-playground-controls [groups]="controlGroups()"
+                            [args]="args()"
+                            (changed)="setArg($event)" />
+                        } @else {
+                        <p class="empty">The component has no inputs.</p>
+                        }
+                    </nb-tab>
+                    <nb-tab tabTitle="Events"
+                        [badgeText]="events().length ? '' + events().length : undefined">
+                        @if (story.events.length) {
+                        <div class="panel-actions">
+                            <span class="listening">Listing {{ story.events.join(', ') }}</span>
+                            <button nbButton
+                                ghost
+                                size="tiny"
+                                type="button"
+                                [disabled]="!events().length"
+                                (click)="clearEvents()">Clear</button>
+                        </div>
+                        <ol class="events">
+                            @for (event of events(); track event.n) {
+                            <li>
+                                <span class="time">{{ event.time }}</span>
+                                <code class="name">{{ event.name }}</code>
+                                <pre class="value">{{ formatEvent(event.value) }}</pre>
+                            </li>
+                            } @empty {
+                            <li class="empty">Use the component; its events show here.</li>
+                            }
+                        </ol>
+                        } @else {
+                        <p class="empty">The component has no outputs.</p>
+                        }
+                    </nb-tab>
+                    <nb-tab tabTitle="Code">
+                        @if (story.setup; as setup) {
+                        <ngd-code-block path="story.component.ts"
+                            [code]="setup" />
+                        }
+                        <ngd-code-block path="story.html"
+                            [code]="code()" />
+                    </nb-tab>
+                </nb-tabset>
+                } @else {
+                <!-- An example's code: it has no inputs the playground sets, and its events are its own. -->
+                <nb-tabset>
+                    <nb-tab tabTitle="Code">
+                        @if (group()?.items?.[0]?.story; as story) {
+                        <p class="hint">
+                            An example, as an app would show it.
+                            <a [routerLink]="['/playground', 'story', story.id]"
+                                [queryParams]="linkQuery()">Controls</a> set the component's inputs.
+                        </p>
+                        }
+                        @if (item()?.files?.length) {
+                        <ngd-tabbed-example-block [content]="{ files: item()?.files ?? [] }" />
+                        } @else {
+                        <p class="empty">The docs don't show this example's code.</p>
+                        }
+                    </nb-tab>
+                </nb-tabset>
+                }
+            </section>
+        </div>
+    </nb-layout-column>
+</nb-layout>

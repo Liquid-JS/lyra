@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join, normalize, relative, resolve } from 'node:path'
+import * as ts from 'typescript'
 
 /**
  * Keeps `@liquid-js/lyr-core`'s entry points in order. Each component folder is an entry point of its own
@@ -116,8 +117,9 @@ for (const path of sources(src)) {
         problems.push(`packages/core/src/${file}: belongs to no entry point.`)
         continue
     }
-    const text = readFileSync(path, 'utf8')
-    for (const [, specifier] of text.matchAll(/(?:from|import\()\s*'([^']+)'/g)) {
+    // The code's imports, and dynamic ones, not those in comments, e.g. a playground story's, which import as an app does.
+    const { importedFiles } = ts.preProcessFile(readFileSync(path, 'utf8'), true, true)
+    for (const { fileName: specifier } of importedFiles) {
         if (specifier === PACKAGE) {
             problems.push(`packages/core/src/${file}: imports ${PACKAGE} from inside it; import the entry point instead.`)
         } else if (specifier.startsWith('.')) {
