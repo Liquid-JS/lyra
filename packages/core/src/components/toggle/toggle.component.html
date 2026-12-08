@@ -5,6 +5,7 @@
         [attr.aria-invalid]="validation?.ariaInvalid()"
         [attr.aria-describedby]="validation?.describedBy()"
         [attr.aria-labelledby]="labelledBy()"
+        [attr.aria-label]="labelledBy() ? null : ariaLabel()"
         [attr.aria-required]="validation?.ariaRequired()"
         role="switch"
         [attr.aria-checked]="isChecked()"

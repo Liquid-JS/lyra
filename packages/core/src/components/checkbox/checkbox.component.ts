@@ -302,7 +302,10 @@ let lastCheckboxId = 0
     }],
     imports: [NbIconComponent],
     host: {
-        '[class]': 'hostClasses()'
+        '[class]': 'hostClasses()',
+        // Given to the native input, which a screen reader names it by.
+        '[attr.aria-label]': 'null',
+        '[attr.aria-labelledby]': 'null'
     }
 })
 export class NbCheckboxComponent implements ControlValueAccessor {
@@ -332,8 +335,20 @@ export class NbCheckboxComponent implements ControlValueAccessor {
     protected readonly textId = `nb-checkbox-text-${lastCheckboxId++}`
     protected readonly labelledBy = computed(() => {
         const labels = this.validation?.labelledBy()
-        return labels ? `${labels} ${this.textId}` : null
+        const named = [this.ariaLabelledBy(), labels ? `${labels} ${this.textId}` : undefined].filter(Boolean).join(' ')
+        return named || null
     })
+
+    /**
+     * The checkbox's name where it has no text of its own, e.g. one in a table's row: its native input takes it.
+     */
+    readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' })
+
+    /**
+     * Id of the element that names the checkbox, e.g. a heading over it: its native input takes it. Bind it as
+     * `[aria-labelledby]` (or set it as a plain attribute); `[attr.aria-labelledby]` bypasses the checkbox.
+     */
+    readonly ariaLabelledBy = input<string>(undefined, { alias: 'aria-labelledby' })
 
     /**
      * Checkbox status: `basic` (default), `primary`, `success`, `warning`, `danger`, `info`, `control` or a custom one.

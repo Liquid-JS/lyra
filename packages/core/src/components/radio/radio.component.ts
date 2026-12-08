@@ -284,7 +284,10 @@ import { NB_RADIO_GROUP } from './radio-group-token'
     templateUrl: './radio.component.html',
     styleUrls: ['./radio.component.scss'],
     host: {
-        '[class]': 'hostClasses()'
+        '[class]': 'hostClasses()',
+        // Given to the native input, which a screen reader names it by.
+        '[attr.aria-label]': 'null',
+        '[attr.aria-labelledby]': 'null'
     }
 })
 export class NbRadioComponent<T = unknown> {
@@ -297,6 +300,18 @@ export class NbRadioComponent<T = unknown> {
 
     /** The native input's name; inside `nb-radio-group`, the group's name is used. */
     readonly name = input<string>()
+
+    /**
+     * The radio's name for screen readers where it has no text of its own, e.g. a colour swatch: its native input takes
+     * it.
+     */
+    readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' })
+
+    /**
+     * Id of the element that names the radio: its native input takes it. Bind it as `[aria-labelledby]` (or set it as a
+     * plain attribute); `[attr.aria-labelledby]` bypasses the radio.
+     */
+    readonly ariaLabelledBy = input<string>(undefined, { alias: 'aria-labelledby' })
 
     /**
      * Whether the radio is checked. Inside `nb-radio-group`, the group's value decides; a checked radio sets the

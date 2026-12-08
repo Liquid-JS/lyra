@@ -297,7 +297,10 @@ let lastToggleId = 0
     }],
     imports: [NbIconComponent],
     host: {
-        '[class]': 'hostClasses()'
+        '[class]': 'hostClasses()',
+        // Given to the native input, which a screen reader names it by.
+        '[attr.aria-label]': 'null',
+        '[attr.aria-labelledby]': 'null'
     }
 })
 export class NbToggleComponent implements ControlValueAccessor {
@@ -324,8 +327,20 @@ export class NbToggleComponent implements ControlValueAccessor {
     protected readonly textId = `nb-toggle-text-${lastToggleId++}`
     protected readonly labelledBy = computed(() => {
         const labels = this.validation?.labelledBy()
-        return labels ? `${labels} ${this.textId}` : null
+        const named = [this.ariaLabelledBy(), labels ? `${labels} ${this.textId}` : undefined].filter(Boolean).join(' ')
+        return named || null
     })
+
+    /**
+     * The toggle's name where it has no text of its own, e.g. one in a table's row: its native input takes it.
+     */
+    readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' })
+
+    /**
+     * Id of the element that names the toggle, e.g. a heading over it: its native input takes it. Bind it as
+     * `[aria-labelledby]` (or set it as a plain attribute); `[attr.aria-labelledby]` bypasses the toggle.
+     */
+    readonly ariaLabelledBy = input<string>(undefined, { alias: 'aria-labelledby' })
 
     /**
      * `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`. With `nbValidation`, the

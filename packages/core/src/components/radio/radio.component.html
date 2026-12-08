@@ -6,6 +6,8 @@
         [value]="value()"
         [checked]="isChecked()"
         [disabled]="isDisabled()"
+        [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+        [attr.aria-labelledby]="ariaLabelledBy()"
         (change)="onChange($event)"
         (click)="onClick($event); focusOnClick($event)">
     <span class="outer-circle"><span class="inner-circle"></span></span>
