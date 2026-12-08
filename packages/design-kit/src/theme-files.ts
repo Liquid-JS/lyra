@@ -220,7 +220,7 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
     const lines = [
         `/* ${theme.name}'s own text styles as classes, over its theme's variables: put one on a text, e.g. <span class="${theme.id}-eyebrow">. */`,
         `/* Each starts with the theme's ID, ${theme.id}, so the app's own classes keep their names. */`,
-        '/* Styles named for a size, e.g. Greeting/Laptop and Greeting/Phone, are one class that changes at Lyra\'s breakpoints. */'
+        '/* Styles named for a size, e.g. Greeting/Laptop and Greeting/Phone, are one class that changes at Lyra\'s breakpoints, and a class per size that doesn\'t, e.g. .acme-greeting-phone. */'
     ]
     const declarationsOf = (style: FileTextStyle): string[] => {
         const attributes = style.value.textStyle?.encodedAttributes
@@ -242,13 +242,11 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         if (lineHeight) {
             declarations.push(`line-height: ${rem(lineHeight)};`)
         }
-        if (attributes?.kerning) {
-            declarations.push(`letter-spacing: ${rem(attributes.kerning)};`)
-        }
+        // Its spacing and case as the style draws them, none included, so an element's own, e.g. a heading's capitals in
+        // a theme whose headings have them, don't change it.
+        declarations.push(`letter-spacing: ${attributes?.kerning ? rem(attributes.kerning) : '0'};`)
         const transform = attributes?.MSAttributedStringTextTransformAttribute
-        if (transform === 1 || transform === 2) {
-            declarations.push(`text-transform: ${transform === 1 ? 'uppercase' : 'lowercase'};`)
-        }
+        declarations.push(`text-transform: ${transform === 1 ? 'uppercase' : transform === 2 ? 'lowercase' : 'none'};`)
         const cssColour = (paint: FileColour & { swatchID?: string }) => {
             const variable = paint.swatchID
                 ? (KIT_SWATCHES[swatchNames.get(paint.swatchID) ?? ''] ?? colours.find((own) => own.id === paint.swatchID)?.property)
@@ -308,6 +306,14 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
             const query = QUERIES[size]
             if (style && style !== own && query) {
                 lines.push(`@media ${query} {`, `  .${className} {`, ...declarationsOf(style).map((declaration) => `    ${declaration}`), '  }', '}')
+            }
+        }
+        // Each size's look at every width too, e.g. `.acme-greeting-tablet`, for a text that keeps it on another
+        // size's screen.
+        for (const size of SIZES) {
+            const style = group.get(size)
+            if (style) {
+                lines.push(`.${className}-${size} {`, ...declarationsOf(style).map((declaration) => `  ${declaration}`), '}')
             }
         }
     }

@@ -313,6 +313,8 @@ export interface ThemeOutcome {
     changedStyles: string[]
     warnings: string[]
     warningCount: number
+    /** How long each part of the run took, in seconds, e.g. `symbols`. */
+    seconds?: Record<string, number>
 }
 
 /** What the design check knows of the kit (sketch/check.ts). */
@@ -364,7 +366,8 @@ export interface InspectOptions {
     /**
      * A folder to export the design's own drawings to, e.g. a logo or an illustration, as SVG, and its pictures as PNG,
      * each named by its layer's name, e.g. `river-ribbon.svg`; each drawing's `file` names its file, and its `colours`
-     * which of its colours are colour variables, as CSS, e.g. `#A8BAE8` → `var(--sodalite-wash)`.
+     * which of its colours are colour variables, as CSS, e.g. `#A8BAE8` → `var(--sodalite-wash)`. A picture a layer is
+     * filled with goes there as its layer shows it, at 2×, once, and the fill reads `image <file>`.
      */
     svg?: string
     /**
@@ -432,6 +435,11 @@ export interface UnwrapOptions {
     layers?: string[]
     /** The symbol to swap each for, with its look, e.g. `Tag/Small/Plain`; the one it holds by default. */
     symbol?: string
+    /**
+     * The width to give each, e.g. a full-width button's, once Sketch has laid it out: one set in the same script
+     * afterwards can be undone as Sketch lays out the overrides it restored.
+     */
+    width?: number
 }
 
 export interface UpdateOptions {
@@ -460,8 +468,22 @@ export interface CalendarMonthOptions {
     disabled?: number[]
     /** The days with a dot, e.g. an event's: the default, selected or today cell's `…/Marked`. */
     marked?: number[]
+    /**
+     * A range calendar's chosen days, its first and last, e.g. `[12, 15]`: `Range Start`, `In Range` and `Range End`, as
+     * a `Calendar/Range/…` draws them.
+     */
+    range?: [number, number]
 }
 
+/** Texts or text styles to set in a weight, as CSS gives it, e.g. 800, on the face of their family Sketch has. */
+export interface WeightOptions {
+    document: string
+    /** Text layers, by ID. */
+    layers?: string[]
+    /** Text styles of the document's own, by name, e.g. `Hero/Laptop`. */
+    styles?: string[]
+    weight: number
+}
 export interface LogoOptions {
     document: string
     /** The logo's layers, by ID, from the start: e.g. its mark and its wordmark. They're copied; they stay where they are. */

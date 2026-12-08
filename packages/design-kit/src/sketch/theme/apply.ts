@@ -1,9 +1,10 @@
 import sketch = require('sketch')
 
+import { withLayoutGutters } from '../../../../docs/src/app/blocks/components/theme-editor-block/layout-gutters.ts'
 import { contrast, MINIMUM_CONTRAST } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 import { cssNameOf } from '../../names.ts'
 import type { Binding, KitTheme, LayerBindings, StyleMeasure, ThemeOptions, ThemeOutcome } from '../../kit.ts'
-import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, settingOf } from '../document.ts'
+import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, REBUILT, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
 import { colourIn, cssOf, cssValue, derive, display, firstFamily, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
@@ -17,8 +18,9 @@ import { colourIn, cssOf, cssValue, derive, display, firstFamily, numberOf, part
  * Symbols keep how their frames follow theme variables in their layers' settings (`lyra-bindings`).
  *
  * It changes only what follows the variables whose values changed since the theme was last applied, which the
- * document records as `lyra-theme-applied`: the first theme applied to a kit, or one applied with `full`, changes
- * everything. It works in Sketch's turns, and records what it did in the document's settings as `lyra-theme-result`
+ * document records as `lyra-theme-applied`, with a hash of each style's and symbol's data, and the symbols and styles
+ * whose data changed since or a component's rebuild drew in the kit's theme again, `lyra-theme-rebuilt`: the first
+ * theme applied to a kit, or one applied with `full`, changes everything. It works in Sketch's turns, and records what it did in the document's settings as `lyra-theme-result`
  * once it's done, for a script that can't wait for its promise, e.g. an MCP server's run-code tool, which returns at
  * once: `finished` when it's done, `error` if it failed. A run started while another is still going, e.g. one a tool
  * runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing keeps the
@@ -84,6 +86,18 @@ interface RecordedTheme {
 interface AppliedValues {
     stamp?: string
     values?: Record<string, string>
+    /** A hash of each style's and symbol's data in the kit, to tell which changed since, e.g. a component rebuilt. */
+    hashes?: Record<string, string>
+}
+
+/** A short hash of a text, FNV-1a, to tell one style's or symbol's data from another's. */
+function hashOf(text: string): string {
+    let hash = 0x811c9dc5
+    for (let index = 0; index < text.length; index++) {
+        hash ^= text.charCodeAt(index)
+        hash = Math.imul(hash, 0x01000193)
+    }
+    return (hash >>> 0).toString(36)
 }
 
 /** How a symbol's frame follows the theme, as the kit's build recorded it, with what it was then. */
@@ -100,6 +114,13 @@ const differentColours = (a: string, b: string | undefined) => !b || [1, 3, 5, 7
 async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions, progress: (phase: string) => void): Promise<ThemeOutcome> {
     progress('variables')
     const pace = pacer()
+    // How long each part took, in seconds, to see what a run spends its time on.
+    const seconds: Record<string, number> = {}
+    let lapStarted = Date.now()
+    const lap = (part: string) => {
+        seconds[part] = Math.round((Date.now() - lapStarted) / 100) / 10
+        lapStarted = Date.now()
+    }
     const warnings: string[] = []
     const counts = { colours: 0, layerStyles: 0, textStyles: 0, layers: 0 }
     // The first symbols whose layers changed, and text styles, to see what a theme moved.
@@ -187,9 +208,12 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             delete given[variable]
         }
     }
-    const own = derive(given, baseFormulas)
+    // With the gutters a layout padding of several values needs, which follow the padding the theme has now.
+    const own = derive(withLayoutGutters(given), baseFormulas)
     const themed = valuesOf({ ...baseFormulas, ...own })
     const plain = valuesOf(kit.formulas)
+
+    lap('variables')
 
     // ---- What changed ----
 
@@ -200,9 +224,33 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         current[variable] = themed(variable) ?? ''
     }
     const applied = readSetting<AppliedValues>(doc, 'lyra-theme-applied') ?? ({} as AppliedValues)
-    const previous = !options.full && applied.stamp === kit.stamp ? applied.values : undefined
-    const moved = (variable: string) => !previous || previous[variable] !== (current[variable] ?? '')
+    // Each style's and symbol's data, hashed: where the kit's data changed since, e.g. a component was modelled again,
+    // the styles and symbols whose data changed are applied again, rather than everything.
+    const hashes: Record<string, string> = {}
+    for (const [name, binding] of Object.entries(kit.styles)) {
+        hashes[`style ${name}`] = hashOf(JSON.stringify(binding))
+    }
+    for (const [name, symbol] of Object.entries(kit.symbols)) {
+        hashes[`symbol ${name}`] = hashOf(JSON.stringify(symbol))
+    }
+    const comparable = applied.stamp === kit.stamp || !!applied.hashes
+    const previous = !options.full && comparable ? applied.values : undefined
+    // A variable the theme doesn't have, e.g. one a binding follows that a release dropped, is '' then and now.
+    const moved = (variable: string) => !previous || (previous[variable] ?? '') !== (current[variable] ?? '')
     const bindingMoved = (binding: Binding) => variablesOf(binding).some(moved)
+    // The symbols and styles components' rebuilds drew in the kit's theme again since the last run, which change as
+    // though every variable had.
+    const rebuilt = readSetting<{ symbols?: string[], styles?: string[] }>(doc, REBUILT) ?? {}
+    const rebuiltSymbols = new Set(rebuilt.symbols ?? [])
+    const rebuiltStyles = new Set(rebuilt.styles ?? [])
+    if (previous && applied.stamp !== kit.stamp) {
+        for (const [key, hash] of Object.entries(hashes)) {
+            if (applied.hashes?.[key] !== hash) {
+                const [kind, name] = [key.slice(0, key.indexOf(' ')), key.slice(key.indexOf(' ') + 1)]
+                ;(kind === 'style' ? rebuiltStyles : rebuiltSymbols).add(name)
+            }
+        }
+    }
 
     // A typography text style, e.g. Heading/H1/Basic: its typography's prefix and one of its colours. A design's own style
     // that starts so, e.g. `Display/Laptop`, isn't one, and keeps its look.
@@ -213,6 +261,9 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     }
     /** Whether a variable a style follows changed: one the kit recorded, or its typography's. */
     const styleMoved = (name: string) => {
+        if (rebuiltStyles.has(name)) {
+            return true
+        }
         const binding = kit.styles[name]
         if (binding && Object.values(binding.follows).some((bindings) => bindings.some(bindingMoved))) {
             return true
@@ -278,9 +329,11 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // The symbols whose layout may change: those with texts in a style that follows a variable that changed, or frames
     // laid out by one, and those that hold them, e.g. a dialog holding a button. Their instances are sized again once
     // the styles and frames have changed, and their content's reach is measured before.
-    const symbols = doc.getSymbols()
-    const localSymbols = symbols.filter(isLocal)
-    const localByName = new Map(localSymbols.map((symbol) => [symbol.name, symbol]))
+    // The document's own symbols are those on its pages: found so, rather than asking each of all its symbols for its
+    // library, which takes seconds in a kit of thousands.
+    // Listed only where a run needs one: a kit's take seconds to list.
+    let ownSymbols: Map<string, sketch.SymbolMaster> | undefined
+    const localByName = () => (ownSymbols ??= new Map((sketch.find('SymbolMaster', doc) as sketch.SymbolMaster[]).map((symbol) => [symbol.name, symbol])))
     const users = new Map<string, string[]>()
     for (const [name, symbol] of Object.entries(kit.symbols)) {
         for (const used of symbol.uses ?? []) {
@@ -304,22 +357,29 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             }
         }
         for (const [name, symbol] of Object.entries(kit.symbols)) {
-            if (symbol.textStyles?.some(textMoved) || symbol.layout?.some(moved)) {
+            if (rebuiltSymbols.has(name) || symbol.textStyles?.some(textMoved) || symbol.layout?.some(moved)) {
                 add(name)
             }
         }
-        mayMove = [...names].flatMap((name) => localByName.get(name) ?? [])
+        mayMove = names.size ? [...names].flatMap((name) => localByName().get(name) ?? []) : []
     } else {
-        mayMove = localSymbols
+        mayMove = [...localByName().values()]
     }
     mayMove = innermostFirst(mayMove, kit)
 
     // Fixed-size symbols drawn at another size inside symbols, e.g. a 20 px icon in a button: Sketch sizes them to
     // their symbol again when the theme changes what they show, so they're kept as they were.
-    const stackSymbols = new Set(mayMove.length ? symbols.filter((symbol) => !!symbol.stackLayout).map((symbol) => symbol.symbolId) : [])
+    // Whether a symbol is a stack, by its ID, looked up for the instances met, rather than for every symbol.
+    const stacks = new Map<string, boolean>()
+    const isStackSymbol = (id: string) => {
+        if (!stacks.has(id)) {
+            stacks.set(id, !!doc.getSymbolMasterWithID(id)?.stackLayout)
+        }
+        return stacks.get(id)
+    }
     const drawnSizes = new Map<string, { width: number, height: number }>()
     const recordSizes = (data: FileLayer) => {
-        if (data._class === 'symbolInstance' && !stackSymbols.has(data.symbolID ?? '')) {
+        if (data._class === 'symbolInstance' && !isStackSymbol(data.symbolID ?? '')) {
             const binding = settingOf<FrameBindings>(data, 'lyra-bindings')
             if (!(binding && (binding.width || binding.height))) {
                 drawnSizes.set(data.do_objectID, { width: data.frame.width, height: data.frame.height })
@@ -337,6 +397,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         }
         await pace()
     }
+
+    lap('what changed')
 
     // ---- Colours ----
     progress('colours')
@@ -356,6 +418,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             counts.colours++
         }
     }
+
+    lap('colours')
 
     // ---- Styles ----
     progress('styles')
@@ -458,6 +522,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         shape.remove()
     }
 
+    lap('styles')
+
     // ---- Starters' colours ----
     progress('starters')
 
@@ -469,8 +535,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // A symbol's own texts a component's colour sets, e.g. a chat message's, are coloured in the symbol itself.
     const tintedBefore = new Set(readSetting<string[]>(doc, 'lyra-theme-tinted') ?? [])
     const tinted = new Set<string>()
-    for (const symbol of localSymbols) {
-        const { tints = {}, texts = {} } = kit.symbols[symbol.name] ?? {}
+    // The symbols the kit records colours for, by name, rather than every symbol of the kit's thousands.
+    for (const [name, { tints = {}, texts = {} }] of Object.entries(kit.symbols)) {
         if (!Object.keys(tints).length && !Object.keys(texts).length) {
             continue
         }
@@ -484,14 +550,15 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                 const swatch = swatchFor(variable, colour)
                 wants.set(layer, { colour, swatch })
                 if (swatch?.name !== kitSwatch) {
-                    tinted.add(symbol.name)
+                    tinted.add(name)
                 }
             }
             return wants
         }
         const wanted = wantedOf(tints)
         const wantedTexts = wantedOf(texts)
-        if (!tinted.has(symbol.name) && !tintedBefore.has(symbol.name)) {
+        const symbol = tinted.has(name) || tintedBefore.has(name) ? localByName().get(name) : undefined
+        if (!symbol) {
             continue
         }
         await pace()
@@ -539,6 +606,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         }
     }
     sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme-tinted', [...tinted])
+    lap('starters')
 
     /**
      * A typography's measure as its variables set it, e.g. `text-heading-1-font-size`; a size's font is its base's,
@@ -684,6 +752,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         warnings.push(`Font: ${groups.join(', ')} (${names.length} styles) want ${face}.${setBy} Install that face, or set the weight to one the family has. A face installed as a family of its own, e.g. "IBM Plex Mono Medium" from static files, isn't one of the family's weights to Sketch: install files that Sketch lists under the family's own name, e.g. Google Fonts' static files.`)
     }
 
+    lap('text styles')
+
     // ---- Symbols ----
     progress('symbols')
 
@@ -776,8 +846,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // The symbols with frames that follow a variable that changed, as the kit recorded them; not their starters, which
     // hold them.
     for (const [name, symbol] of Object.entries(kit.symbols)) {
-        const master = localByName.get(name)
-        if (master && (symbol.layout?.some(moved) || symbol.corners?.some(moved))) {
+        const master = rebuiltSymbols.has(name) || symbol.layout?.some(moved) || symbol.corners?.some(moved) ? localByName().get(name) : undefined
+        if (master) {
             const data = fileFormatOf(master)
             // A symbol that's one shape, e.g. a chart's bar, holds its bindings itself; visiting it visits its layers too.
             if (settingOf<FrameBindings>(data, 'lyra-bindings')) {
@@ -795,6 +865,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             await pace()
         }
     }
+
+    lap('symbols')
 
     // ---- Boards ----
     progress('boards')
@@ -855,7 +927,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             }
         }
         for (const [name, symbol] of Object.entries(kit.symbols)) {
-            if (laidOut.has(name) || symbol.textStyles?.some((style) => changedTextStyles.has(style))) {
+            if (rebuiltSymbols.has(name) || laidOut.has(name) || symbol.textStyles?.some((style) => changedTextStyles.has(style))) {
                 add(name)
             }
         }
@@ -887,6 +959,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         }
     }
 
+    lap('boards')
+
     // ---- Cards a design composes ----
     progress('cards')
 
@@ -895,7 +969,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
 
     // A frame with a card's style, as the guide composes a card, takes the card's corners, which a style can't hold: in
     // a design, every time, as its cards are drawn after the theme is applied; in the kit, when they move.
-    const isDesign = !localSymbols.some((symbol) => symbol.name === 'Button/Medium/Rectangle')
+    const isDesign = !(ownSymbols ? ownSymbols.has('Button/Medium/Rectangle') : sketch.find('SymbolMaster, [name="Button/Medium/Rectangle"]', doc).length)
     if (isDesign || moved('card-border-radius')) {
         const radius = lengthOf('card-border-radius')
         const cardStyles = new Set(doc.sharedLayerStyles.filter((shared) => shared.name.startsWith('Card/')).map((shared) => shared.id))
@@ -920,6 +994,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             }
         }
     }
+
+    lap('cards')
 
     // ---- The Typography page ----
     progress('typography')
@@ -976,11 +1052,15 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         }
     }
 
+    lap('typography page')
+
     // ---- The Theme board ----
     progress('theme board')
 
     const themeName = options.name ?? recorded.name ?? 'custom'
-    if (options.board !== false) {
+    // A board that shows the values it had, as no variable moved, stays as it is: the kit's takes seconds to go through.
+    const boardAsItWas = !!previous && !!boardPage && themeName === recorded.name && baseTheme === recorded.base && !Object.keys(current).some(moved)
+    if (options.board !== false && !boardAsItWas) {
         // A design made with the kit shows the theme's own values alone, which it draws in moments; the kit's Theme page
         // has every value, which takes minutes to draw anew.
         const design = isDesign
@@ -996,7 +1076,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const { css, scss } = themeCode(themeName, baseTheme, own)
     sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme', { ...recorded, name: themeName, id: themeId(themeName), base: baseTheme, variables: given, css, scss })
     // What the styles and symbols now follow, to change only what moves next time.
-    sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme-applied', { stamp: kit.stamp, values: current })
+    sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme-applied', { stamp: kit.stamp, values: current, hashes })
+    sketch.Settings.setDocumentSettingForKey(doc, REBUILT, {})
 
     // Where the theme makes text hard to read, as the Theme Editor warns: under 3:1.
     const CONTRASTS = [
@@ -1087,7 +1168,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         writeThemeCode(doc, css, scss)
     }
 
-    return { counts, changed: [...changedSymbols].slice(0, 12), changedStyles: [...changedStyles].slice(0, 12), warnings: warnings.slice(0, 20), warningCount: warnings.length }
+    lap('theme board')
+    return { counts, changed: [...changedSymbols].slice(0, 12), changedStyles: [...changedStyles].slice(0, 12), warnings: warnings.slice(0, 20), warningCount: warnings.length, seconds }
 }
 
 /** Whether a layer, as the file format keeps it, or one inside it, follows the theme. */

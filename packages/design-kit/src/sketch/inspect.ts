@@ -2,7 +2,7 @@ import sketch = require('sketch')
 
 import type { InspectOptions, InspectedLayer } from '../kit.ts'
 import { cssNameOf } from '../names.ts'
-import { childrenOf, fileFormatOf, isLocal, openDocument, overridePathOf, shownText, unmirrored } from './document.ts'
+import { childrenOf, fileFormatOf, isLocal, namedOverrides, openDocument, shownText, unmirrored } from './document.ts'
 
 /**
  * A design's screens as JSON, for whoever builds them, e.g. an agent: each layer's place in its screen, its frame's
@@ -25,7 +25,7 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
     }
 
     /** The colour variable a paint is linked to, else its colour; a gradient as CSS, an image fill as `image`. */
-    const paintOf = (paint: sketch.Fill) => {
+    const paintOf = (paint: sketch.Fill, layer?: sketch.Layer) => {
         if (paint.fillType === 'Gradient' && paint.gradient) {
             const { from, to, stops } = paint.gradient
             const colours = stops.map((stop) => `${stop.swatch?.name ?? stop.color} ${round(stop.position * 100)}%`).join(', ')
@@ -40,9 +40,36 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
             return `linear-gradient(${angle}deg, ${colours})`
         }
         if (paint.fillType === 'Pattern') {
-            return 'image'
+            return pictureOf(paint, layer) ?? 'image'
         }
         return paint.swatch ? paint.swatch.name : paint.color
+    }
+    // The pictures fills show, each written once, by its image, e.g. a photo used on several screens.
+    const pictures = new Map<string, string>()
+    /**
+     * An image fill's picture, written to the `svg` folder as its layer shows it, at 2×, named by the first layer that
+     * shows it: `image <file>`. Sketch's API doesn't give a fill's original file.
+     */
+    const pictureOf = (paint: sketch.Fill, layer: sketch.Layer | undefined): string | undefined => {
+        const image = paint.pattern?.image
+        const folder = options.svg
+        if (!folder || !image || !('id' in image) || !layer) {
+            return undefined
+        }
+        let file = pictures.get(image.id)
+        if (!file) {
+            const base = cssNameOf(layer.name) || 'picture'
+            let name = base
+            for (let count = 2; files.has(name); count++) {
+                name = `${base}-${count}`
+            }
+            files.add(name)
+            const filename = `${name}@2x.png`
+            sketch.export(layer, { formats: 'png', output: folder, overwriting: true, filename, scales: '2' })
+            file = `${folder.replace(/\/$/, '')}/${filename}`
+            pictures.set(image.id, file)
+        }
+        return `image ${file}`
     }
 
     /** An override's value as a designer reads it: a style's, a colour variable's or a symbol's name, or the value. */
@@ -120,7 +147,7 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
             inspected.style = layer.sharedStyle.name
         }
         const look = layer.style as sketch.Style | undefined
-        const fills = (look?.fills ?? []).filter((fill) => fill.enabled !== false).map(paintOf)
+        const fills = (look?.fills ?? []).filter((fill) => fill.enabled !== false).map((fill) => paintOf(fill, layer))
         const borders = (look?.borders ?? []).filter((border) => border.enabled !== false).map((border) => ({ paint: paintOf(border), width: border.thickness }))
         if (fills.length && layer.type !== 'Text') {
             inspected.fills = fills
@@ -167,20 +194,20 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
             }
             const overrides: NonNullable<InspectedLayer['overrides']> = {}
             const looks: NonNullable<InspectedLayer['looks']> = {}
-            for (const override of instance.overrides) {
+            for (const { override, names } of namedOverrides(doc, instance)) {
                 if (override.isDefault) {
                     // Its look as the symbol gives it, e.g. an alert's status, two levels deep at most.
                     if (override.property === 'layerStyle' && override.path.split('/').length <= 2 && Object.keys(looks).length < 4) {
                         const style = valueOf(override)
                         if (typeof style === 'string') {
-                            looks[`${overridePathOf(doc, instance, override)} layerStyle`] = style
+                            looks[`${names.join('/')} layerStyle`] = style
                         }
                     }
                     continue
                 }
                 const value = valueOf(override)
                 if (value !== undefined) {
-                    overrides[`${overridePathOf(doc, instance, override)} ${override.property}`] = value
+                    overrides[`${names.join('/')} ${override.property}`] = value
                 }
             }
             if (Object.keys(overrides).length) {

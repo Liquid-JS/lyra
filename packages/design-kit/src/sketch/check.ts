@@ -209,14 +209,14 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     const isKitDocument = doc.getSymbols().some((symbol) => isLocal(symbol) && symbol.name === 'Button/Medium/Rectangle')
 
     /** The kit's components of the nested instances an override reaches into, with their symbols swapped or not. */
-    const heldComponents = (layer: sketch.SymbolInstance, override: sketch.Override): string[] => {
+    const heldComponents = (layer: sketch.SymbolInstance, override: sketch.Override, overrides: sketch.Override[]): string[] => {
         const ids = override.path.split('/')
         const found: string[] = []
         let master = layer.master
         for (let depth = 1; depth < ids.length && master; depth++) {
             const path = ids.slice(0, depth).join('/')
             const id = ids[depth - 1]
-            const swap = layer.overrides.find((candidate) => candidate.property === 'symbolID' && candidate.path === path && !candidate.isDefault)
+            const swap = overrides.find((candidate) => candidate.property === 'symbolID' && candidate.path === path && !candidate.isDefault)
             const nested = (master.layers ?? []).flatMap(function inner(child: sketch.Layer): sketch.Layer[] {
                 return child.id === id ? [child] : childrenOf(child).flatMap(inner)
             })[0] as sketch.SymbolInstance | undefined
@@ -272,8 +272,18 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 add('Composed', row, `A table's rows ${apart} px apart, where their tallest cells are ${tallest} px tall`, `Lyra's table makes each row as tall as its tallest cell, ${tallest} px here: draw the rows that far apart, or give the cells text that fits ${apart} px, e.g. one line height for every column.`)
             }
         }
+        // Read once: reading an instance's overrides makes new objects each time.
+        const overrides = layer.overrides
+        // A control drawn without its label, e.g. a toggle in a table's row, has no name for screen readers in code
+        // unless it's given one.
+        if (['Toggle', 'Checkbox', 'Radio'].includes(component)) {
+            const label = overrides.find((override) => override.property === 'stringValue' && override.editable && override.affectedLayer.name === 'Label Text')
+            if (label && !String(label.value ?? '').trim()) {
+                add('No name', layer, `A ${component.toLowerCase()} without its label`, `aria-label on the nb-${component.toLowerCase()}, e.g. aria-label="Extra bag", or aria-labelledby with the ID of the text that names it: screen readers read its name.`)
+            }
+        }
         // A look of another component, e.g. a card's style on a button, isn't one the component has in the app.
-        for (const override of layer.overrides) {
+        for (const override of overrides) {
             if (override.isDefault || (override.property !== 'layerStyle' && override.property !== 'textStyle')) {
                 continue
             }
@@ -283,7 +293,9 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             // its symbols draw, e.g. a form field's input's, and one of the part it's on, e.g. `Badge/Primary` on a tab's
             // `Badge`, its `badgeStatus`.
             const part = override.affectedLayer.name.replace(/ \d+$/, '')
-            if (shared && owner !== component && owner !== 'typography' && owner !== part && !kit.usedBy[shared.name]?.includes(component) && !heldComponents(layer, override).includes(owner ?? '')) {
+            // A button in a button group's look, e.g. pressed, is a toggle of a group the design composes.
+            const toggle = component === 'Button' && (owner === 'Button Group' || owner === 'Button Group Toggle')
+            if (shared && !toggle && owner !== component && owner !== 'typography' && owner !== part && !kit.usedBy[shared.name]?.includes(component) && !heldComponents(layer, override, overrides).includes(owner ?? '')) {
                 // A text style of the design's own, e.g. a list item's description in italics, is its class on that part.
                 const own = !owner && override.property === 'textStyle' ? `.${ownClassOf(themeId, shared.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, ''))}` : undefined
                 add(
@@ -295,7 +307,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             }
         }
         // A colour of its own on a part, e.g. a star's straw, isn't one of the component's looks.
-        for (const override of layer.overrides) {
+        for (const override of overrides) {
             if (override.isDefault || (override.property !== 'fillColor' && override.property !== 'textColor')) {
                 continue
             }
@@ -309,7 +321,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         }
         // A symbol of the design's own swapped into the component, e.g. its logo in a layout's brand: the design's own
         // element, in the component's markup.
-        for (const override of layer.overrides) {
+        for (const override of overrides) {
             if (override.isDefault || override.property !== 'symbolID') {
                 continue
             }
@@ -329,6 +341,36 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     // the frame's ID: every pair of them is compared, and each frame Sketch gives is held until the check ends.
     const shapeRuns = new Map<string, boolean>()
     const isShape = (layer: sketch.Layer) => layer.type === 'ShapePath' || layer.type === 'Shape'
+    /**
+     * What shapes are, for whoever builds them: by kind, e.g. `6 dashed lines` or `3 rectangles and 2 circles`, and the
+     * name they share, where the design gave them one, e.g. `named "Stitch"`.
+     */
+    const describeShapes = (shapes: sketch.Layer[]) => {
+        const kinds = new Map<string, number>()
+        for (const shape of shapes) {
+            const { width, height } = shape.frame
+            const style = shape.style as sketch.Style
+            const type = (shape as unknown as { shapeType?: string }).shapeType ?? 'Shape'
+            const dashed = style.borders.some((border) => border.enabled !== false) && (style.borderOptions?.dashPattern?.length ?? 0) > 0
+            const kind =
+                Math.min(width, height) <= 3
+                    ? `${dashed ? 'dashed ' : ''}line`
+                    : type === 'Oval'
+                        ? Math.abs(width - height) < 1 ? 'circle' : 'oval'
+                        : style.fills.some((fill) => fill.enabled !== false && fill.fillType === 'Pattern')
+                            ? 'picture'
+                            : type === 'Rectangle'
+                                ? `${dashed ? 'dashed ' : ''}rectangle`
+                                : `${dashed ? 'dashed ' : ''}shape`
+            kinds.set(kind, (kinds.get(kind) ?? 0) + 1)
+        }
+        const parts = [...kinds].sort((a, b) => b[1] - a[1]).map(([kind, count]) => `${count} ${kind}${count === 1 ? '' : 's'}`)
+        const listed = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]
+        const names = new Set(shapes.map((shape) => shape.name))
+        const [name] = names
+        const named = names.size === 1 && !/^(Rectangle|Oval|Line|Path|Shape|Triangle|Star|Polygon|Arrow|Combined Shape)( \d+)?$/.test(name) ? ` named "${name}"` : ''
+        return `${listed}${named}`
+    }
     /** Parts a finding already stands for, e.g. a card header drawn on its own, whose layers aren't listed again. */
     const covered = new Set<string>()
     /**
@@ -664,6 +706,60 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 'Lyra\'s nb-chat with an nb-chat-message for each, in their order from the top, [reply]="true" on the replies; the chat\'s header and form are its own, e.g. its title and nb-chat-form.'
             )
         }
+        // A component's parts set side by side or one below another in a frame of their own, as a design composes
+        // as many as it needs: the component they're parts of, which draws them in code.
+        const partsOf = (component: string) =>
+            layer.type === 'Group' ? (childrenOf(layer).filter((child) => child.type === 'SymbolInstance' && kitSymbols[unmirrored((child as sketch.SymbolInstance).master?.name ?? '')] === component) as sketch.SymbolInstance[]) : []
+        const items = partsOf('Accordion Item').sort((a, b) => a.frame.y - b.frame.y)
+        if (items.length >= 2) {
+            const states = items.map((item) => item.master?.name.split('/')[1] ?? 'Closed')
+            const open = states.flatMap((state, index) => (state === 'Open' ? [index + 1] : []))
+            const disabled = states.flatMap((state, index) => (state === 'Disabled' ? [index + 1] : []))
+            add(
+                'Composed',
+                layer,
+                `An accordion of ${items.length} items${open.length ? `, ${open.length > 1 ? `items ${open.join(', ')}` : `item ${open[0]}`} open` : ''}${disabled.length ? `, ${disabled.length > 1 ? `items ${disabled.join(', ')}` : `item ${disabled[0]}`} disabled` : ''}`,
+                `Lyra's nb-accordion${open.length > 1 ? ' multi' : ''} with an nb-accordion-item for each, its nb-accordion-item-header and nb-accordion-item-body${open.length ? ', [expanded]="true" on the open ones' : ''}${disabled.length ? ', [disabled]="true" on the disabled ones' : ''}: it rounds the first and last items' corners and draws the dividers between them.`
+            )
+        }
+        const dots = partsOf('Page Indicator Dot').sort((a, b) => a.frame.x - b.frame.x)
+        if (dots.length >= 2) {
+            const current = dots.findIndex((dot) => dot.master?.name.endsWith('/Current'))
+            add(
+                'Composed',
+                layer,
+                `A page indicator of ${dots.length} dots${current >= 0 ? `, dot ${current + 1} current` : ''}`,
+                `Lyra's nb-page-indicator with [count]="${dots.length}" and [page]="${Math.max(0, current)}", in the status of the current dot's style: it draws the dots.`
+            )
+        }
+        // A button group's toggles side by side, e.g. a two-way switch: the group, in their order.
+        const toggles = partsOf('Button Group Toggle').sort((a, b) => a.frame.x - b.frame.x)
+        if (toggles.length >= 2) {
+            // Pressed by its starter's name, or by its `Toggle`'s style, set on the instance or the symbol's own.
+            const isPressed = (toggle: sketch.SymbolInstance) => {
+                const chosen = toggle.overrides.find((override) => override.property === 'layerStyle' && override.affectedLayer.name === 'Toggle' && !override.isDefault)
+                const name = chosen ? doc.getSharedLayerStyleWithID(chosen.value)?.name : toggle.master?.layers.find((part) => part.name === 'Toggle')?.sharedStyle?.name
+                return !!name?.startsWith('Button Group Pressed Toggle/') || (!chosen && unmirrored(toggle.master?.name ?? '').includes('/Pressed/'))
+            }
+            const pressed = toggles.flatMap((toggle, index) => (isPressed(toggle) ? [index + 1] : []))
+            add(
+                'Composed',
+                layer,
+                `A button group of ${toggles.length} toggles${pressed.length ? `, ${pressed.length > 1 ? `toggles ${pressed.join(', ')}` : `toggle ${pressed[0]}`} pressed` : ''}`,
+                `Lyra's nb-button-group${pressed.length > 1 ? ' multiple' : ''} with a button nbButtonToggle for each, in their order${pressed.length ? ', [pressed]="true" on the pressed ones' : ''}, in the toggles' size, shape, appearance and status: the group draws their corners and dividers.`
+            )
+        }
+        // Buttons side by side, touching, e.g. a segmented choice: a button group of toggles, which joins them.
+        const buttons = partsOf('Button').sort((a, b) => a.frame.x - b.frame.x)
+        const touching = buttons.length >= 2 && buttons.every((button, index) => index === 0 || (Math.abs(button.frame.y - buttons[index - 1].frame.y) < 1 && button.frame.x - (buttons[index - 1].frame.x + buttons[index - 1].frame.width) < 1.5))
+        if (touching) {
+            add(
+                'Composed',
+                layer,
+                `${buttons.length} buttons side by side, touching`,
+                'Lyra\'s nb-button-group with a button nbButtonToggle for each, [pressed]="true" on the chosen one, in the buttons\' size, shape, appearance and status: the group joins them, squaring the corners between them, and lets one or, with multiple, several be pressed.'
+            )
+        }
         const holder = isShape(layer) ? (layer.parent as sketch.Group | undefined) : undefined
         if (holder && holder.type !== 'Page' && !shapeRuns.has(holder.id)) {
             const siblings = childrenOf(holder).filter(isShape)
@@ -690,7 +786,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                         ...paint.borders.filter((border) => border.enabled !== false).map((border) => border.swatch?.name ?? String(border.color).toLowerCase())
                     ]
                 }))]
-                add('Own drawing', holder, `${siblings.length} shapes ${layered ? 'over one another' : 'side by side'}${colours.length ? `, in ${colours.slice(0, 3).join(', ')}` : ''}`, 'The design\'s own element, e.g. an SVG or a CSS pattern, with the theme\'s variables for colours that follow the theme: one component in the app where the design draws it in several places.')
+                add('Own drawing', holder, `${describeShapes(siblings)} ${layered ? 'over one another' : 'side by side'}${colours.length ? `, in ${colours.slice(0, 3).join(', ')}` : ''}`, 'The design\'s own element, e.g. an SVG or a CSS pattern, with the theme\'s variables for colours that follow the theme: one component in the app where the design draws it in several places.')
             }
         }
         if (holder && shapeRuns.get(holder.id)) {
@@ -849,7 +945,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 'Own text style',
                 layer,
                 `${ownTextStyle.name}${elsewhere}: ${textLook.filter(Boolean).join(', ')}`,
-                `A typography class of the app's own, which theme-files.mjs writes with the theme, over its variables: .${className}${elsewhere ? ', with this text\'s size in custom CSS, as the style draws it here' : ''}.`
+                `A typography class of the app's own, which theme-files.mjs writes with the theme, over its variables: ${elsewhere && size ? `.${className}-${size}, its ${size} look at every width` : `.${className}`}.`
             )
         }
         // A kit text style with its font, size, line height or spacing changed on the text: a size of the design's own.
@@ -1004,7 +1100,11 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             return
         }
         const width = board.frame.width
-        const boxes = new Array<{ left: number, right: number, top: number, name: string }>()
+        const boxes = new Array<{ left: number, right: number, top: number, name: string, slack: number }>()
+        // A big text set a little outside the padding, e.g. a display headline aligned by its letters rather than its
+        // box, as its side bearing sets it in the browser too: up to 12 % of its size, as a large serif's round letter
+        // can overhang.
+        const slackOf = (layer: sketch.Layer) => (layer.type === 'Text' ? (fileFormatOf(layer).style?.textStyle?.encodedAttributes?.MSAttributedStringFontAttribute?.attributes.size ?? 0) * 0.12 : 0)
         const insetsIn = (container: sketch.Layer, offset: number, offsetTop: number) => {
             // What's over a backdrop, e.g. a sheet, is a dialog's or a drawer's, which the page's padding doesn't inset.
             const children = childrenOf(container)
@@ -1017,7 +1117,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                     continue
                 }
                 if (fromLeft > 0.5 && fromRight > 0.5) {
-                    boxes.push({ left: fromLeft, right: fromRight, top: fromTop, name: layer.name })
+                    boxes.push({ left: fromLeft, right: fromRight, top: fromTop, name: layer.name, slack: slackOf(layer) })
                 } else if (layer.type === 'Group' && !isDrawing(layer)) {
                     insetsIn(layer, fromLeft, fromTop)
                 }
@@ -1031,13 +1131,16 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         }
         // CSS's sides from one to four values: top, right, bottom, left.
         const [top, right = top, bottom = top, left = right] = lengths
-        const inset = { left: Math.round(Math.min(...boxes.map((box) => box.left))), right: Math.round(Math.min(...boxes.map((box) => box.right))) }
-        if (Math.abs(inset.left - left) > 1 || Math.abs(inset.right - right) > 1) {
+        const closestTo = (side: 'left' | 'right') => boxes.reduce((closest, box) => (box[side] < closest[side] ? box : closest))
+        const leftmost = closestTo('left')
+        const rightmost = closestTo('right')
+        const inset = { left: Math.round(leftmost.left), right: Math.round(rightmost.right) }
+        if (Math.abs(leftmost.left - left) > 1 + leftmost.slack || Math.abs(rightmost.right - right) > 1 + rightmost.slack) {
             add(
                 'Page padding',
                 board,
-                `Content ${inset.left} px from the left and ${inset.right} px from the right; the theme's ${variable} gives ${left} and ${right}`,
-                `${variable} in the theme, e.g. \`${[top, inset.right, bottom, inset.left].map((length) => (length ? `${length}px` : '0')).join(' ')}\`, which pads nb-layout-column at this width, or the app's own CSS for this page.`
+                `Content ${inset.left} px from the left${leftmost.name ? ` ("${leftmost.name}")` : ''} and ${inset.right} px from the right${rightmost.name && rightmost !== leftmost ? ` ("${rightmost.name}")` : ''}; the theme's ${variable} gives ${left} and ${right}`,
+                `${variable} in the theme, e.g. \`${[top, inset.right, bottom, inset.left].map((length) => (length ? `${length}px` : '0')).join(' ')}\`, which pads nb-layout-column at this width, or the app's own CSS for this page; a page whose sections run edge to edge sets \`--nb-layout-column-padding: 0\` on the layout and pads them with \`var(--nb-layout-gutter)\`.`
             )
         }
         // The page starts under the header, as tall as the layout's symbol draws it with the theme.
@@ -1163,7 +1266,8 @@ function pageOf(stored: StoredCheck, options: CheckOptions): string {
 /**
  * The findings of a kind as the Check page lists them: the same thing in the same place on several boards, e.g. a logo
  * on every screen, once, with the boards it's on. Drawings that differ only in their size or a numbered group they're
- * in, e.g. a chart's bars in `Station 01` to `Station 12`, are one row too, with the sizes they come in.
+ * in, e.g. a chart's bars in `Station 01` to `Station 12`, are one row too, with the sizes they come in; so are many
+ * drawings in one group, e.g. a map's labels.
  */
 function rowsOf(items: CheckFinding[]): CheckRow[] {
     const rows = new Map<string, CheckRow>()
@@ -1207,7 +1311,40 @@ function rowsOf(items: CheckFinding[]): CheckRow[] {
             row.detail = row.detail.replace(SIZE, `${found.size} sizes, ${sorted[0]} to ${sorted[sorted.length - 1]}`)
         }
     }
-    return [...rows.values()]
+    // Many drawings in one group, e.g. a map's labels, are that group's row: one element of the design's own.
+    const MANY = 6
+    const byGroup = new Map<string, CheckRow[]>()
+    for (const row of rows.values()) {
+        const group = row.kind === 'Own drawing' ? row.where.split(' › ').slice(0, -1).join(' › ') : ''
+        if (group) {
+            byGroup.set(group, [...(byGroup.get(group) ?? []), row])
+        }
+    }
+    const merged = new Set<CheckRow>()
+    const listed = new Array<CheckRow>()
+    for (const row of rows.values()) {
+        if (merged.has(row)) {
+            continue
+        }
+        const group = row.kind === 'Own drawing' ? row.where.split(' › ').slice(0, -1).join(' › ') : ''
+        const together = group ? byGroup.get(group) ?? [] : []
+        if (together.length < MANY) {
+            listed.push(row)
+            continue
+        }
+        together.forEach((member) => merged.add(member))
+        const count = together.reduce((total, member) => total + member.count, 0)
+        listed.push({
+            kind: row.kind,
+            where: group,
+            detail: `${count} drawings, e.g. ${row.where.split(' › ').pop() ?? ''}: ${row.detail}`,
+            app: 'One element of the design\'s own, e.g. an SVG, or markup and CSS, with the theme\'s variables for its colours.',
+            boards: [...new Set(together.flatMap((member) => member.boards))],
+            count,
+            ids: together.flatMap((member) => member.ids).slice(0, 5)
+        })
+    }
+    return listed
 }
 
 /** The findings on the document's Check page, by kind. */

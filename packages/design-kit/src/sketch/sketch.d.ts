@@ -61,7 +61,12 @@ declare module 'sketch' {
         gradient?: Gradient
         swatch?: Swatch
         /** An image fill's image and how it covers the layer: `Tile`, `Fill`, `Stretch` or `Fit`. */
-        pattern?: { patternType: string, image: unknown }
+        pattern?: { patternType: string, image: FillImage | { base64: string } | null }
+    }
+
+    /** An image fill's picture, as the API gives it: an ID that's the same wherever the picture is used. */
+    export interface FillImage {
+        id: string
     }
 
     export interface Border extends Fill {
@@ -256,6 +261,8 @@ declare module 'sketch' {
     /** The libraries, e.g. one a document at a path is: added to the app's if it isn't yet. */
     export const Library: { getLibraryForDocumentAtPath(path: string): Library }
     export function getSelectedDocument(): Document | undefined
+    /** The layers a selector finds in a document or a layer, e.g. `SymbolMaster, [name="Button/Medium"]`, wrapping those alone. */
+    export function find(selector: string, scope?: Document | Layer): Layer[]
     /** Opens a file, or brings an open one's window forward, and calls back with it. */
     export const Document: { open(path: string, callback: (error: unknown, document: Document) => void): void }
     /** A layer as the file format keeps it, read in one call; see file-format.ts. */

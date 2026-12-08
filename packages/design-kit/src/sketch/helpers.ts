@@ -1,7 +1,8 @@
 import sketch = require('sketch')
 
-import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ResizeOptions } from '../kit.ts'
-import { childrenOf, openDocument, overridePathOf, overrideText, samePath, shownText, unmirrored } from './document.ts'
+import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ResizeOptions, WeightOptions } from '../kit.ts'
+import { childrenOf, fileFormatOf, namedOverrides, openDocument, overrideText, samePath, shownText, unmirrored } from './document.ts'
+import { weightOf, weightOfFace } from './theme/values.ts'
 
 /**
  * Resizes a board or a frame without scaling what's in it, as Sketch does when a script sets its frame: its layers
@@ -42,7 +43,8 @@ const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 /**
  * Sets a calendar instance to a month: its title, its weekdays from `firstDay`, and each cell's day, the days of the
  * months before and after as `Other Month`, with the days given as `selected`, `today` and `disabled` in those looks,
- * and those `marked` with a dot, as the kit's cell symbols draw them. A month whose days take six weeks gets the
+ * a range calendar's `range` from its first day to its last, and those `marked` with a dot, as the kit's cell symbols
+ * draw them. A month whose days take six weeks gets the
  * calendar's `…/6 Weeks` symbol, and one that takes five the calendar without it, as code shows each.
  */
 export function setCalendarMonth(options: CalendarMonthOptions): string {
@@ -86,10 +88,14 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
     const prefix = unmarked.slice(0, unmarked.lastIndexOf('/') + 1)
     const library = current.getLibrary()
     const symbols = new Map<string, sketch.SymbolMaster | undefined>()
+    // The cells' symbols the design has, and the library's, each listed once.
+    let own: sketch.SymbolMaster[] | undefined
+    let importable: ReturnType<sketch.Library['getImportableSymbolReferencesForDocument']> | undefined
     const symbolOf = (state: string) => {
         if (!symbols.has(state)) {
             const name = `${prefix}${state}`
-            const found = doc.getSymbols().find((master) => master.name === name) ?? library?.getImportableSymbolReferencesForDocument(doc).find((reference) => reference.name === name)?.import()
+            own ??= doc.getSymbols().filter((master) => master.name.startsWith(prefix))
+            const found = own.find((master) => master.name === name) ?? (importable ??= library?.getImportableSymbolReferencesForDocument(doc))?.find((reference) => reference.name === name)?.import()
             if (!found) {
                 warnings.push(`No symbol ${name}`)
             }
@@ -105,7 +111,11 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
         const date = new Date(year, month - 1, 1 - offset + index)
         const inMonth = date.getMonth() === month - 1
         const day = date.getDate()
-        const state = !inMonth ? 'Other Month' : options.selected?.includes(day) ? 'Selected' : options.today === day ? 'Today' : options.disabled?.includes(day) ? 'Disabled' : 'Default'
+        // A range's first and last days and those between, as a range calendar's cells draw them.
+        const [rangeStart, rangeEnd] = options.range ? [Math.min(...options.range), Math.max(...options.range)] : [0, -1]
+        const inRange = inMonth && day >= rangeStart && day <= rangeEnd
+        const ranged = inRange ? (day === rangeStart ? 'Range Start' : day === rangeEnd ? 'Range End' : 'In Range') : undefined
+        const state = !inMonth ? 'Other Month' : ranged ?? (options.selected?.includes(day) ? 'Selected' : options.today === day ? 'Today' : options.disabled?.includes(day) ? 'Disabled' : 'Default')
         const marked = inMonth && state !== 'Disabled' && !!options.marked?.includes(day)
         return { day, state: marked ? `${state}/Marked` : state }
     })
@@ -309,10 +319,43 @@ type LibraryKind = 'symbols' | 'layerStyles' | 'textStyles' | 'swatches'
 function lookupIn(doc: sketch.Document, kit?: string) {
     let libraries: sketch.Library[] | undefined
     const listed = new Map<string, Map<string, { import(): unknown }>>()
+    // The design's own items of each kind, listed once a call and only where one is looked up: listing a kit's symbols
+    // takes seconds.
+    const own = new Map<LibraryKind, Array<{ name: string, getLibrary(): sketch.Library | null }>>()
+    const ownOf = (kind: LibraryKind) => {
+        let items = own.get(kind)
+        if (!items) {
+            items = kind === 'symbols' ? doc.getSymbols() : kind === 'layerStyles' ? doc.sharedLayerStyles : kind === 'textStyles' ? doc.sharedTextStyles : doc.swatches
+            own.set(kind, items)
+        }
+        return items
+    }
+    const ownByName = new Map<LibraryKind, Map<string, unknown>>()
+    const ownNamed = (kind: LibraryKind, name: string) => {
+        // A symbol of the document's own by a search for its name, which wraps only that one: a kit's own are thousands.
+        // Copies of a library's symbols aren't on its pages, so they're listed.
+        if (kind === 'symbols' && !ownByName.has(kind)) {
+            const [found] = sketch.find(`SymbolMaster, [name="${name.replace(/(["\\])/g, '\\$1')}"]`, doc)
+            if (found) {
+                return found
+            }
+        }
+        let names = ownByName.get(kind)
+        if (!names) {
+            names = new Map()
+            for (const item of ownOf(kind)) {
+                if (!names.has(item.name)) {
+                    names.set(item.name, item)
+                }
+            }
+            ownByName.set(kind, names)
+        }
+        return names.get(name)
+    }
     const used = () => {
         if (!libraries) {
             const found = new Map<string, sketch.Library>()
-            for (const item of [...doc.swatches, ...doc.sharedLayerStyles, ...doc.sharedTextStyles, ...doc.getSymbols()]) {
+            for (const item of (['swatches', 'layerStyles', 'textStyles', 'symbols'] as const).flatMap(ownOf)) {
                 const library = item.getLibrary()
                 if (library && !found.has(library.id)) {
                     found.set(library.id, library)
@@ -354,8 +397,8 @@ function lookupIn(doc: sketch.Document, kit?: string) {
         return byName
     }
     /** The design's own item of the name, else the first of `from`'s, the libraries it uses by default, imported. */
-    return <T extends { name: string }>(kind: LibraryKind, local: T[], name: string, from?: sketch.Library[]): T | undefined =>
-        local.find((item) => item.name === name) ??
+    return <T extends { name: string }>(kind: LibraryKind, name: string, from?: sketch.Library[]): T | undefined =>
+        (ownNamed(kind, name) as T | undefined) ??
         ((from ?? used()).map((library) => referencesOf(library, kind).get(name)).find(Boolean)?.import() as T | undefined)
 }
 
@@ -393,7 +436,7 @@ function place(doc: sketch.Document, options: PlaceOptions, find: ReturnType<typ
     if (!parent) {
         throw new Error(`No layer ${options.parent} in the document to place it in`)
     }
-    const master = find('symbols', doc.getSymbols(), options.symbol)
+    const master = find<sketch.SymbolMaster>('symbols', options.symbol)
     if (!master) {
         throw new Error(`No symbol ${options.symbol} in the design${options.kit ? ' or the kit' : ': name the kit\'s path as `kit` for one the design doesn\'t use yet'}`)
     }
@@ -402,7 +445,8 @@ function place(doc: sketch.Document, options: PlaceOptions, find: ReturnType<typ
     instance.name = options.name ?? master.name
     instance.frame = { x: options.frame.x, y: options.frame.y, width: options.frame.width ?? master.frame.width, height: options.frame.height ?? master.frame.height }
     const set = options.overrides ? overridesOf(doc, instance, { document: options.document, layer: instance.id, overrides: options.overrides, markdown: options.markdown }, find) : {}
-    return { id: instance.id, symbol: master.name, ...set }
+    const { x, y, width, height } = instance.frame
+    return { id: instance.id, symbol: master.name, frame: { x, y, width, height }, ...set }
 }
 
 /**
@@ -433,34 +477,38 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
         }
         switch (property) {
             case 'layerStyle': {
-                const style = find('layerStyles', doc.sharedLayerStyles, value, from)
+                const style = find<sketch.SharedStyle>('layerStyles', value, from)
                 return style ? { value: style.id } : { unknown: true }
             }
             case 'textStyle': {
-                const style = find('textStyles', doc.sharedTextStyles, value, from)
+                const style = find<sketch.SharedStyle>('textStyles', value, from)
                 return style ? { value: style.id } : { unknown: true }
             }
             case 'symbolID': {
-                const symbol = find('symbols', doc.getSymbols(), value, from)
+                const symbol = find<sketch.SymbolMaster>('symbols', value, from)
                 return symbol ? { value: symbol.symbolId } : { unknown: true }
             }
             case 'fillColor':
             case 'textColor': {
-                const swatch = find('swatches', doc.swatches, value, from)
+                const swatch = find<sketch.Swatch>('swatches', value, from)
                 return swatch ? { swatch } : { unknown: true }
             }
             case 'image':
                 // A file's path; Sketch takes an image's data, which a layer made from the file has.
                 return { value: new sketch.Image({ image: value }).image }
             case 'stringValue':
-                return { value: options.markdown ? value : overrideText(value) }
+                // Sketch takes an empty text as no override, which shows the symbol's own, e.g. a field's sample hint: a
+                // zero-width space shows nothing, keeping its line.
+                return { value: value === '' ? '\u200b' : options.markdown ? value : overrideText(value) }
             default:
                 return { value }
         }
     }
-    const nameOf = (override: sketch.Override) => `${overridePathOf(doc, instance, override)} ${override.property}`
+    // The overrides with their paths, read again only after a swap, which brings the swapped symbol's overrides.
+    let named = namedOverrides(doc, instance).filter(({ override }) => override.editable)
+    const nameOf = ({ override, names }: (typeof named)[number]) => `${names.join('/')} ${override.property}`
     if (options.list) {
-        return { overrides: Object.fromEntries(instance.overrides.filter((override) => override.editable).map((override) => [nameOf(override), describeValue(doc, override)])) }
+        return { overrides: Object.fromEntries(named.map((entry) => [nameOf(entry), describeValue(doc, entry.override)])) }
     }
     const entries = Object.entries(options.overrides ?? {}).sort(([a], [b]) => Number(b.endsWith(' symbolID')) - Number(a.endsWith(' symbolID')))
     const set: string[] = []
@@ -475,10 +523,10 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
         const [path, property] = at < 0 ? ['', 'stringValue'] : [key.slice(0, at), key.slice(at + 1)]
         // The paths change as symbols are swapped, so each is found again. A path's end, e.g. `Label Text`, names the
         // one override whose path ends so, e.g. a starter's `Checkbox/Medium/Checked/Label Text`.
-        const candidates = instance.overrides.filter((candidate) => candidate.property === property && candidate.editable)
-        const exact = path ? candidates.find((candidate) => overridePathOf(doc, instance, candidate) === path) : undefined
-        const ending = exact ? [exact] : path ? candidates.filter((candidate) => overridePathOf(doc, instance, candidate).endsWith(`/${path}`)) : candidates
-        const override = ending.length === 1 ? ending[0] : undefined
+        const candidates = named.filter((candidate) => candidate.override.property === property)
+        const exact = path ? candidates.find((candidate) => candidate.names.join('/') === path) : undefined
+        const ending = exact ? [exact] : path ? candidates.filter((candidate) => candidate.names.join('/').endsWith(`/${path}`)) : candidates
+        const override = ending.length === 1 ? ending[0].override : undefined
         if (!override) {
             if (ending.length > 1) {
                 ambiguous[key] = ending.map(nameOf)
@@ -498,18 +546,29 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
             override.value = resolved.value as string
         }
         set.push(key)
+        if (property === 'symbolID') {
+            named = namedOverrides(doc, instance).filter((entry) => entry.override.editable)
+        }
     }
     // As Sketch resizes an instance whose texts change in the app, so a script reads its new size, e.g. a list item's
-    // that grows with a longer description.
+    // that grows with a longer description. A width the design gave it, e.g. a full-width button's, it keeps.
     if (set.length && typeof instance.resizeWithSmartLayout === 'function') {
+        const symbol = instance.master
+        const chosen = symbol && Math.abs(instance.frame.width - symbol.frame.width) > 0.5 ? instance.frame.width : undefined
         instance.resizeWithSmartLayout()
+        if (chosen !== undefined && Math.abs(instance.frame.width - chosen) > 0.5) {
+            instance.frame = { ...instance.frame, width: chosen }
+        }
     }
     const notFound = { ...(Object.keys(unknown).length ? { unknown } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}) }
+    // Its frame once laid out, to place what's beside it, e.g. a button's after a longer label.
+    const { x, y, width, height } = instance.frame
+    const frame = { x, y, width, height }
     if (missing.length) {
-        const available = instance.overrides.filter((override) => override.editable).map(nameOf)
-        return { set, missing, ...notFound, available: available.slice(0, 80) }
+        const available = named.map(nameOf)
+        return { set, frame, missing, ...notFound, available: available.slice(0, 80) }
     }
-    return { set, ...notFound }
+    return { set, frame, ...notFound }
 }
 
 /** An override's value as it's set: a style's, a symbol's or a colour variable's name, a text, or `image`. */
@@ -542,6 +601,28 @@ function describeValue(doc: sketch.Document, override: sketch.Override): string 
  * to fit, holding one frame, also a stack sized to fit, with each layer in a frame of its own size, so the stacks
  * don't squeeze a drawing. Swapped into a layout's `Brand`, it takes its own size there. Returns its `symbolId`.
  */
+/** A layer's texts, and those in it, at a scale: their size, line height and letter spacing, as the file has them. */
+function scaleTexts(layer: sketch.Layer, scale: number) {
+    if (layer.type === 'Text') {
+        const text = layer as sketch.Text
+        const attributes = fileFormatOf(text).style?.textStyle?.encodedAttributes
+        const size = attributes?.MSAttributedStringFontAttribute?.attributes.size
+        const lineHeight = attributes?.paragraphStyle?.minimumLineHeight
+        const kerning = attributes?.kerning
+        text.sharedStyle = null
+        if (size) {
+            text.style.fontSize = size * scale
+        }
+        if (lineHeight) {
+            text.style.lineHeight = lineHeight * scale
+        }
+        if (kerning) {
+            text.style.kerning = kerning * scale
+        }
+    }
+    childrenOf(layer).forEach((child) => scaleTexts(child, scale))
+}
+
 export function makeLogo(options: LogoOptions): string {
     const doc = openDocument(options.document)
     const layers = options.layers.map((id) => {
@@ -572,8 +653,12 @@ export function makeLogo(options: LogoOptions): string {
         box.style.fills = []
         const copy = layer.duplicate()
         copy.parent = box
-        // A drawing scales with its frame.
+        // A drawing scales with its frame; a text, e.g. a wordmark, by its font, off any text style, which would put
+        // its size back.
         copy.frame = { x: 0, y: 0, ...size }
+        if (scale !== 1) {
+            scaleTexts(copy, scale)
+        }
         box.horizontalSizing = sketch.FlexSizing.Fixed
         box.verticalSizing = sketch.FlexSizing.Fixed
         x -= options.gap ?? 8
@@ -588,4 +673,67 @@ export function makeLogo(options: LogoOptions): string {
     row.stackLayout.apply()
     master.stackLayout.apply()
     return JSON.stringify({ name: master.name, symbolId: master.symbolId, width: master.frame.width, height: master.frame.height })
+}
+
+/**
+ * Sets texts, or text styles of the design's own, in a CSS weight, e.g. 800: Sketch's `fontWeight` is an index it maps
+ * to the family's nearest face, which can be a lighter one, e.g. Bold for ExtraBold, so the indices around it are tried
+ * until a text shows the face of that weight. Returns each one's face, and those its family has no face of that weight
+ * for, in `missing`.
+ */
+export function setFontWeight(options: WeightOptions): string {
+    const doc = openDocument(options.document)
+    const faceOf = (text: sketch.Text) => fileFormatOf(text).style?.textStyle?.encodedAttributes.MSAttributedStringFontAttribute?.attributes.name ?? ''
+    const wanted = Math.min(900, Math.max(100, Math.round(options.weight / 100) * 100))
+    const index = weightOf(wanted)
+    /** The nearest face to the weight on a text: the one of that weight where the family has it. */
+    const weigh = (text: sketch.Text) => {
+        text.style.fontWeight = index
+        let best = { index, face: faceOf(text) }
+        for (const candidate of [index + 1, index - 1, index + 2, index - 2].filter((nearby) => nearby >= 0 && nearby <= 15)) {
+            if (weightOfFace(best.face) === wanted) {
+                break
+            }
+            text.style.fontWeight = candidate
+            const face = faceOf(text)
+            if (Math.abs(weightOfFace(face) - wanted) < Math.abs(weightOfFace(best.face) - wanted)) {
+                best = { index: candidate, face }
+            }
+        }
+        text.style.fontWeight = best.index
+        return best.face
+    }
+    const faces: Record<string, string> = {}
+    const missing: string[] = []
+    for (const id of options.layers ?? []) {
+        const layer = doc.getLayerWithID(id)
+        if (layer?.type !== 'Text') {
+            throw new Error(`${id} isn't a text`)
+        }
+        const face = weigh(layer as sketch.Text)
+        faces[id] = face
+        if (weightOfFace(face) !== wanted) {
+            missing.push(id)
+        }
+    }
+    for (const name of options.styles ?? []) {
+        const shared = doc.sharedTextStyles.find((style) => style.name === name && !style.getLibrary())
+        if (!shared) {
+            throw new Error(`No text style ${name} of the document's own`)
+        }
+        // Through a text in the style, as a style's own weight isn't read back; then the style and its texts take it.
+        const page = doc.selectedPage
+        const text = new sketch.Text({ parent: page, text: 'Aa', frame: { x: -9999, y: -9999, width: 100, height: 40 } })
+        text.sharedStyle = shared
+        text.style.syncWithSharedStyle(shared)
+        const face = weigh(text)
+        shared.style = text.style
+        shared.getAllInstancesLayers().forEach((layer) => layer.style.syncWithSharedStyle(shared))
+        text.remove()
+        faces[name] = face
+        if (weightOfFace(face) !== wanted) {
+            missing.push(name)
+        }
+    }
+    return JSON.stringify({ faces, ...(missing.length ? { missing } : {}) })
 }

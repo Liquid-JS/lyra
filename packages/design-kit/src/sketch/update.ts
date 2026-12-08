@@ -36,7 +36,7 @@ function syncWithKit(doc: sketch.Document): string {
     for (const symbol of doc.getSymbols().filter((candidate) => candidate.getLibrary())) {
         const before = sortedJson(fileFormatOf(symbol).layers)
         if (symbol.syncWithLibrary()) {
-            const synced = doc.getSymbols().find((candidate) => candidate.symbolId === symbol.symbolId) ?? symbol
+            const synced = doc.getSymbolMasterWithID(symbol.symbolId) ?? symbol
             if (sortedJson(fileFormatOf(synced).layers) !== before) {
                 counts.symbols++
             }

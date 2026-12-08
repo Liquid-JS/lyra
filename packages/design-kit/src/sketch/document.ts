@@ -28,8 +28,8 @@ export function openDocument(pathOrId: string): sketch.Document {
  */
 export const overrideText = (text: string): string => text.replace(/[*_[\]]/g, '\\$&')
 
-/** An override's text as it shows, without the backslashes `overrideText` gives it. */
-export const shownText = (text: string): string => text.replace(/\\([*_[\]])/g, '$1')
+/** An override's text as it shows, without the backslashes `overrideText` gives it, or the blank `setOverrides` gives an empty one. */
+export const shownText = (text: string): string => text.replace(/\\([*_[\]])/g, '$1').replace(/\u200b/g, '')
 
 /** How the scripts name a document: by its path, as copies of a file share its ID; by its ID before it's saved. */
 export const documentName = (doc: sketch.Document): string => (doc.path ? decodeURIComponent(String(doc.path)) : doc.id)
@@ -54,6 +54,12 @@ export function pacer(): () => Promise<void> {
  * `Right to left/Button/Medium/Rectangle`.
  */
 export const MIRRORED = 'Right to left'
+
+/**
+ * The setting of the kit's symbols and styles a component's rebuild drew in the kit's theme again since a theme was last
+ * applied, by name: the next theme changes all of them, and the rest only where a variable moved.
+ */
+export const REBUILT = 'lyra-theme-rebuilt'
 
 /** The setting of a mirrored copy, a symbol's or a screen's, that says what it mirrors, by its ID. */
 export const MIRROR_OF = 'lyra-mirror-of'
@@ -92,15 +98,57 @@ export const childrenOf = (layer: sketch.Layer | sketch.Page): sketch.Layer[] =>
  */
 export const isLocal = (item: { getLibrary(): sketch.Library | null }): boolean => !item.getLibrary()
 
-/** A layer in a container by its ID, however deep. */
-export const findLayer = (container: sketch.Layer, id: string): sketch.Layer | undefined => {
-    for (const child of childrenOf(container)) {
-        const found = child.id === id ? child : findLayer(child, id)
-        if (found) {
-            return found
+/** An instance's override with the names of the layers on its way, e.g. `Tab 2/Title`; `complete` where each was found. */
+export interface NamedOverride {
+    override: sketch.Override
+    names: string[]
+    complete: boolean
+}
+
+/**
+ * An instance's overrides, each with the names of the layers on its way, through the symbols its overrides swap in:
+ * read once, as reading `overrides` makes new objects each time, and each symbol's layers indexed once, rather than
+ * searched for every override.
+ */
+export function namedOverrides(doc: sketch.Document, instance: sketch.SymbolInstance): NamedOverride[] {
+    const overrides = instance.overrides
+    const swaps = new Map<string, string>()
+    for (const override of overrides) {
+        if (override.property === 'symbolID' && !override.isDefault) {
+            swaps.set(override.path, String(override.value))
         }
     }
-    return undefined
+    const indexes = new Map<string, Map<string, sketch.Layer>>()
+    const layersOf = (master: sketch.SymbolMaster) => {
+        let index = indexes.get(master.id)
+        if (!index) {
+            const found = new Map<string, sketch.Layer>()
+            const visit = (container: sketch.Layer) => {
+                for (const child of childrenOf(container)) {
+                    found.set(child.id, child)
+                    visit(child)
+                }
+            }
+            visit(master)
+            indexes.set(master.id, found)
+            index = found
+        }
+        return index
+    }
+    return overrides.map((override) => {
+        const ids = override.path.split('/')
+        const names: string[] = []
+        let complete = true
+        let master: sketch.SymbolMaster | undefined | null = instance.master
+        for (let depth = 0; depth < ids.length && master; depth++) {
+            const found = layersOf(master).get(ids[depth])
+            names.push(found?.name ?? ids[depth])
+            complete &&= !!found
+            const swap = swaps.get(ids.slice(0, depth + 1).join('/'))
+            master = swap ? doc.getSymbolMasterWithID(swap) : (found as sketch.SymbolInstance | undefined)?.master
+        }
+        return { override, names, complete: complete && names.length === ids.length }
+    })
 }
 
 /**
@@ -108,22 +156,7 @@ export const findLayer = (container: sketch.Layer, id: string): sketch.Layer | u
  * `Tab 2/Title_stringValue`: the same in a symbol and in a copy or another size of it, whose layers have IDs of their
  * own. Each nested instance's symbol is the one the instance's overrides swap in, if any.
  */
-export function overrideKeyOf(doc: sketch.Document, instance: sketch.SymbolInstance, override: sketch.Override): string | undefined {
-    const ids = override.path.split('/')
-    const names: string[] = []
-    let master = instance.master
-    for (let depth = 0; depth < ids.length && master; depth++) {
-        const found = findLayer(master, ids[depth])
-        if (!found) {
-            return undefined
-        }
-        names.push(found.name)
-        const path = ids.slice(0, depth + 1).join('/')
-        const swap = instance.overrides.find((candidate) => candidate.property === 'symbolID' && candidate.path === path && !candidate.isDefault)
-        master = swap ? doc.getSymbolMasterWithID(String(swap.value)) : (found as sketch.SymbolInstance).master
-    }
-    return `${names.join('/')}_${override.property}`
-}
+export const keyOf = ({ override, names, complete }: NamedOverride): string | undefined => (complete ? `${names.join('/')}_${override.property}` : undefined)
 
 /** An override as a key and its value, to set on another instance, e.g. one of a copy of its symbol. */
 export interface SavedOverride {
@@ -136,9 +169,9 @@ export interface SavedOverride {
 
 /** An instance's overrides that aren't its symbol's own values, swaps first, outermost first. */
 export function savedOverrides(doc: sketch.Document, instance: sketch.SymbolInstance): SavedOverride[] {
-    return instance.overrides
-        .filter((override) => !override.isDefault)
-        .map((override) => ({ key: overrideKeyOf(doc, instance, override) ?? '', property: override.property, value: override.value, swatch: override.swatchValue, depth: override.path.split('/').length }))
+    return namedOverrides(doc, instance)
+        .filter(({ override }) => !override.isDefault)
+        .map((named) => ({ key: keyOf(named) ?? '', property: named.override.property, value: named.override.value, swatch: named.override.swatchValue, depth: named.override.path.split('/').length }))
         .filter((override) => override.key)
         .sort((a, b) => Number(b.property === 'symbolID') - Number(a.property === 'symbolID') || a.depth - b.depth)
 }
@@ -148,47 +181,24 @@ export function savedOverrides(doc: sketch.Document, instance: sketch.SymbolInst
  * symbols they swap in through `swapIn`, e.g. mirrored copies.
  */
 export function restoreOverrides(doc: sketch.Document, instance: sketch.SymbolInstance, saved: SavedOverride[], swapIn = (master: sketch.SymbolMaster) => master): void {
+    // By key, found again after a swap, which brings the swapped symbol's overrides.
+    const byKey = () => new Map(namedOverrides(doc, instance).flatMap((named) => (keyOf(named) ? [[keyOf(named), named.override] as const] : [])))
+    let targets = byKey()
     for (const { key, property, value, swatch } of saved) {
-        const target = instance.overrides.find((override) => override.property === property && overrideKeyOf(doc, instance, override) === key)
-        if (!target) {
+        const target = targets.get(key)
+        if (!target || target.property !== property) {
             continue
         }
         if (property === 'symbolID') {
             const swapped = doc.getSymbolMasterWithID(String(value))
             target.value = swapped ? swapIn(swapped).symbolId : value
+            targets = byKey()
         } else if (swatch) {
             target.swatchValue = swatch
         } else {
             target.value = value
         }
     }
-}
-
-/**
- * The names of the layers on an override's way, e.g. `Input/Body`, through the symbols it swaps: what `inspect.js`
- * names an override by, with its property, e.g. `Input/Body layerStyle`, and what `setOverrides` takes.
- */
-export function overridePathOf(doc: sketch.Document, instance: sketch.SymbolInstance, override: sketch.Override): string {
-    const names: string[] = []
-    let master = instance.master
-    const ids = override.path.split('/')
-    for (let depth = 0; depth < ids.length && master; depth++) {
-        const find = (container: sketch.Layer): sketch.Layer | undefined => {
-            for (const child of childrenOf(container)) {
-                const hit = child.id === ids[depth] ? child : find(child)
-                if (hit) {
-                    return hit
-                }
-            }
-            return undefined
-        }
-        const found = find(master)
-        names.push(found?.name ?? ids[depth])
-        const path = ids.slice(0, depth + 1).join('/')
-        const swap = instance.overrides.find((candidate) => candidate.property === 'symbolID' && candidate.path === path && !candidate.isDefault)
-        master = swap ? doc.getSymbolMasterWithID(String(swap.value)) : (found as sketch.SymbolInstance | undefined)?.master
-    }
-    return names.join('/')
 }
 
 /**

@@ -1,7 +1,7 @@
 import sketch = require('sketch')
 
 import type { UnwrapOptions } from '../kit.ts'
-import { childrenOf, openDocument, overrideKeyOf, restoreOverrides, savedOverrides, type SavedOverride } from './document.ts'
+import { childrenOf, keyOf, namedOverrides, openDocument, restoreOverrides, savedOverrides, type SavedOverride } from './document.ts'
 
 /**
  * Turns a design's starters into the symbols they hold, with the starter's look set on the instance: a starter's look
@@ -81,9 +81,9 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         // A nested symbol the starter names that its symbol has anyway, e.g. a medium field's medium input, isn't part of
         // its look: swapped for another size, the symbol keeps its own, e.g. a large field's large input.
         const ownSymbols = new Set(
-            held.overrides
-                .filter((override) => override.property === 'symbolID' && !override.isDefault && String(override.value) === (override.affectedLayer as sketch.SymbolInstance).symbolId)
-                .map((override) => overrideKeyOf(doc, held, override))
+            namedOverrides(doc, held)
+                .filter(({ override }) => override.property === 'symbolID' && !override.isDefault && String(override.value) === (override.affectedLayer as sketch.SymbolInstance).symbolId)
+                .map(keyOf)
         )
         const looks = savedOverrides(doc, held).filter((saved) => saved.property !== 'symbolID' || !ownSymbols.has(saved.key))
         restoreOverrides(doc, made, looks)
@@ -118,5 +118,16 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
     const chosen = wanted ? doc.pages.flatMap((page) => page.layers).flatMap(everyLayer).filter((layer) => wanted.includes(layer.id)) : doc.selectedLayers.layers
     chosen.forEach(visit)
     doc.processPendingChanges()
+    // The width asked for, after Sketch laid out what the overrides changed.
+    const width = options.width
+    if (width !== undefined) {
+        for (const { id } of unwrapped) {
+            const made = doc.getLayerWithID(id)
+            if (made) {
+                made.frame = { ...made.frame, width }
+            }
+        }
+        doc.processPendingChanges()
+    }
     return JSON.stringify({ unwrapped })
 }

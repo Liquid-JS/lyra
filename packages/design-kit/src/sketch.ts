@@ -69,25 +69,24 @@ for (const component of kit.components.filter((candidate) => !only.length || onl
     const spec = COMPONENTS[component.key]
     const layerStyles = new Set<string>()
     const textStyles = new Set<string>()
+    const choose = (choice: { layerStyle?: string, textStyle?: string }) => {
+        if (choice.layerStyle) {
+            layerStyles.add(choice.layerStyle)
+        }
+        if (choice.textStyle) {
+            textStyles.add(choice.textStyle)
+        }
+    }
+    // Its layers' styles, and those its instances of other symbols are given, e.g. a large field's input's value,
+    // which no input symbol of its own draws.
     const collect = (layer: Layer) => {
-        if (layer.layerStyle) {
-            layerStyles.add(layer.layerStyle)
-        }
-        if (layer.textStyle) {
-            textStyles.add(layer.textStyle)
-        }
+        choose(layer)
+        Object.values(layer.ref?.overrides ?? {}).forEach(choose)
         layer.children.forEach(collect)
     }
     component.symbols.forEach((symbol) => collect(symbol.layer))
     for (const starter of component.starters) {
-        for (const choice of Object.values(starter.overrides)) {
-            if (choice.layerStyle) {
-                layerStyles.add(choice.layerStyle)
-            }
-            if (choice.textStyle) {
-                textStyles.add(choice.textStyle)
-            }
-        }
+        Object.values(starter.overrides).forEach(choose)
     }
     const data: ComponentData = {
         component: component.name,
@@ -447,6 +446,18 @@ function checkData(swatches: Record<string, string>): KitCheck {
         component.symbols.forEach((symbol) => visit(symbol.layer))
         component.starters.forEach((starter) => Object.values(starter.overrides).forEach((choice) => [choice.layerStyle, choice.textStyle].forEach((style) => use(style, component.name))))
     }
+    // A part's other looks too, e.g. a form field's input's value, `Input Text/Value/…`, where its symbols show the
+    // placeholder, `Input Text/Placeholder/…`: the part in another state.
+    const partOf = (style: string) => style.split('/')[0]
+    const partUsers = new Map<string, Set<string>>()
+    for (const [style, drawnBy] of users) {
+        partUsers.set(partOf(style), new Set([...(partUsers.get(partOf(style)) ?? []), ...drawnBy]))
+    }
+    for (const style of Object.keys(styles)) {
+        for (const component of partUsers.get(partOf(style)) ?? []) {
+            use(style, component)
+        }
+    }
     const usedBy = Object.fromEntries([...users].map(([style, drawnBy]) => [style, [...drawnBy].sort()]))
     // A design's symbols mirrored for right to left are on a page of their own, as the kit's.
     const pages = [...new Set(['Cover', 'Colors', 'Typography', 'Effects', 'Icons', 'Symbols', 'Theme', 'Check', 'Right to left', ...Object.values(COMPONENTS).map((spec) => spec.page)])]
@@ -460,7 +471,7 @@ function checkData(swatches: Record<string, string>): KitCheck {
  * theme, Lyra › Mirror for right to left makes right-to-left copies of the selected screens, and Lyra › Unwrap
  * starters turns the selected starters into their symbols with their looks, to swap for another size, and Lyra ›
  * Update from kit brings a design's symbols and styles up to date with the kit; double-click the
- * bundle to install it. Beside them, `helpers.js` has `placeSymbol`, `placeSymbols`, `resizeLayer`, `setCalendarMonth`, `setActiveTab`, `setPressed`, `setOverrides` and `makeLogo` for scripts that make a
+ * bundle to install it. Beside them, `helpers.js` has `placeSymbol`, `placeSymbols`, `resizeLayer`, `setCalendarMonth`, `setActiveTab`, `setPressed`, `setOverrides`, `makeLogo` and `setFontWeight` for scripts that make a
  * design, `inspect.js` reads a design's screens as JSON, for whoever builds them, and
  * `theme-files.mjs`, run with Node, writes the theme a saved design records to CSS, Sass and JSON files.
  */
