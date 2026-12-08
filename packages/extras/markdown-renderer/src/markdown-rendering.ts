@@ -59,7 +59,16 @@ let nextId = 0
  */
 @Directive()
 export abstract class NbMarkdownRendering {
-    /** The markdown to show. */
+    /**
+     * The markdown to show.
+     *
+     * @sample
+     * ## Release notes
+     *
+     * - **Faster** start-up
+     * - A _dark_ theme
+     * - Fixes for `nb-select`, see [the changelog](https://example.com)
+     */
     readonly markdown = input('')
     /**
      * Gives each block of the document, e.g. a paragraph or a list, the direction of its own text (`dir="auto"`), for

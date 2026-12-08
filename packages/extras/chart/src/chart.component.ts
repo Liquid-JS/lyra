@@ -254,6 +254,7 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
  * ```bash
  * npm install chart.js
  * ```
+ * @providers provideNbCharts(...NB_LINE_CHART_PARTS, ...NB_BAR_CHART_PARTS, ...NB_PIE_CHART_PARTS)
  * @styles
  *
  * chart-text-color:
@@ -298,10 +299,18 @@ function themedOptions(type: string, options: ChartOptions | undefined, theme: N
   `
 })
 export class NbChartComponent<TType extends ChartType = ChartType> {
-    /** The chart's type, e.g. `line`, `bar` or `pie`. */
+    /**
+     * The chart's type, e.g. `line`, `bar` or `pie`.
+     *
+     * @control select line, bar, pie, doughnut
+     */
     readonly type: InputSignal<TType> = input.required<TType>()
 
-    /** The chart's labels and datasets. */
+    /**
+     * The chart's labels and datasets.
+     *
+     * @sample { "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], "datasets": [{ "label": "Visits", "data": [120, 190, 150, 220, 260, 240] }, { "label": "Sign-ups", "data": [40, 62, 55, 80, 96, 90] }] }
+     */
     readonly data: InputSignal<ChartData<TType>> = input.required<ChartData<TType>>()
 
     /** chart.js options, over the theme's. */

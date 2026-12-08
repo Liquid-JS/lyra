@@ -97,6 +97,12 @@ function colorsOf(items: ReadonlyArray<{ status?: NbComponentOrCustomStatus, col
  * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
  * `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
  * too.
+ *
+ * @playground Line chart
+ * ```html
+ * <nb-line-chart aria-label="Visits and sign-ups per month" />
+ * ```
+ * @providers provideNbCharts(...NB_LINE_CHART_PARTS)
  */
 @Component({
     selector: 'nb-line-chart',
@@ -105,7 +111,18 @@ function colorsOf(items: ReadonlyArray<{ status?: NbComponentOrCustomStatus, col
     imports: [NbChartComponent]
 })
 export class NbLineChartComponent {
+    /**
+     * The labels along the x axis, e.g. months.
+     *
+     * @sample ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+     */
     readonly labels = input<ReadonlyArray<string | number>>([])
+
+    /**
+     * The lines: each a name and a value per label.
+     *
+     * @sample [{ "name": "Visits", "data": [120, 190, 150, 220, 260, 240] }, { "name": "Sign-ups", "data": [40, 62, 55, 80, 96, 90] }]
+     */
     readonly series = input<ReadonlyArray<NbChartSeries>>([])
 
     /** Fills the area under each line. */
@@ -171,6 +188,12 @@ export class NbLineChartComponent {
  * undefined, 'var(--color-warning-500)']`. Its `options` are Chart.js's, over the ones its inputs give, for anything
  * else Chart.js draws, e.g. a title, and its `plugins` Chart.js's for this chart, e.g. one that draws a marker line or
  * a label on a bar; for more, `nb-chart` takes Chart.js's data too.
+ *
+ * @playground Bar chart
+ * ```html
+ * <nb-bar-chart aria-label="Orders and returns per month" />
+ * ```
+ * @providers provideNbCharts(...NB_BAR_CHART_PARTS)
  */
 @Component({
     selector: 'nb-bar-chart',
@@ -179,7 +202,18 @@ export class NbLineChartComponent {
     imports: [NbChartComponent]
 })
 export class NbBarChartComponent {
+    /**
+     * The labels along the axis the bars stand on, e.g. months.
+     *
+     * @sample ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+     */
     readonly labels = input<ReadonlyArray<string | number>>([])
+
+    /**
+     * The bars: each series a name and a value per label.
+     *
+     * @sample [{ "name": "Orders", "data": [48, 62, 55, 71, 80, 76] }, { "name": "Returns", "data": [6, 9, 4, 8, 7, 5] }]
+     */
     readonly series = input<ReadonlyArray<NbChartSeries>>([])
 
     /** Bars across, with the labels down the side. */
@@ -242,6 +276,12 @@ export class NbBarChartComponent {
  * Its `options` are Chart.js's, over the ones its inputs give, for anything else Chart.js draws, e.g. a title, and its
  * `plugins` Chart.js's for this chart, e.g. one that draws a marker line; for more, `nb-chart` takes Chart.js's data
  * too.
+ *
+ * @playground Pie chart
+ * ```html
+ * <nb-pie-chart aria-label="Traffic by source" />
+ * ```
+ * @providers provideNbCharts(...NB_PIE_CHART_PARTS)
  */
 @Component({
     selector: 'nb-pie-chart',
@@ -259,6 +299,11 @@ export class NbBarChartComponent {
     imports: [NbChartComponent]
 })
 export class NbPieChartComponent {
+    /**
+     * The slices: each a label and a value.
+     *
+     * @sample [{ "label": "Search", "value": 46 }, { "label": "Direct", "value": 28 }, { "label": "Social", "value": 16 }, { "label": "Email", "value": 10 }]
+     */
     readonly slices = input<ReadonlyArray<NbChartSlice>>([])
 
     /** A ring rather than a pie. */

@@ -143,6 +143,8 @@ export class NbQrCodeComponent {
 
     /**
      * The text the code holds, e.g. a URL.
+     *
+     * @sample https://example.com
      */
     readonly data = input.required<string>()
 

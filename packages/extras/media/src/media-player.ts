@@ -48,6 +48,8 @@ export abstract class NbMediaPlayer {
     /**
      * What it plays: a URL, or a source with its type and its options for the engine. Video and audio files play in the
      * browser; streams and embeds need an engine, set with `provideNbMediaPlayer`.
+     *
+     * @sample assets/showcase/media/meadow.mp4
      */
     readonly src = input.required<string | NbMediaSource>()
     /** Captions or subtitles, in WebVTT files. */

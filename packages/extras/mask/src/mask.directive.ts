@@ -72,6 +72,10 @@ export type NbMaskOptions = Omit<MaskInputOptions, 'mask' | 'onMaska'>
  * @stacked-example(Validation, mask/mask-validation.component)
  *
  * It works on text, search, URL, phone and password inputs.
+ * @playground
+ * ```html
+ * <input nbInput nbMask />
+ * ```
  */
 @Directive({
     selector: 'input[nbMask]',
@@ -90,7 +94,11 @@ export class NbMaskDirective implements ControlValueAccessor, Validator {
     protected readonly message = injectNbValidationMessage()
     protected readonly element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement
 
-    /** The mask, e.g. `(###) ###-####`, a list of masks, or a function that gives the mask for what's typed. */
+    /**
+     * The mask, e.g. `(###) ###-####`, a list of masks, or a function that gives the mask for what's typed.
+     *
+     * @sample (###) ###-####
+     */
     readonly mask = input.required<MaskType>({ alias: 'nbMask' })
     /** maska's other options, e.g. `{ eager: true }`. */
     readonly options = input<NbMaskOptions>({}, { alias: 'nbMaskOptions' })
