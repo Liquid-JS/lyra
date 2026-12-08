@@ -17,8 +17,10 @@ import {
     NbTagComponent,
     NbUserComponent,
     nbTableDataSource,
-    type NbMenuItem
+    type NbMenuItem,
+    type NbTablePage
 } from '@liquid-js/lyr-core'
+import { NEVER, Observable, of } from 'rxjs'
 
 import { TableShowcaseComponent } from '../playground/with-layout/table/table-showcase.component'
 import { combinations, kit, STATUSES } from './specimen'
@@ -84,14 +86,14 @@ const MENU_KINDS: Record<string, string> = {
             }
             <nb-list style="width: 20rem">
                 <!-- A title over its description, as the list's docs write an item. -->
-                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'none', end: 'none' })">
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'none', end: 'none', content: 'title' })">
                     <nb-list-item-title>
                         Jane Doe
                         <nb-list-item-description>Designer</nb-list-item-description>
                     </nb-list-item-title>
                 </nb-list-item>
                 <!-- With what's at its end, e.g. a status: a tag, which a design swaps for another component. -->
-                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'none', end: 'actions' })">
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'none', end: 'actions', content: 'title' })">
                     <nb-list-item-title>
                         Jane Doe
                         <nb-list-item-description>Designer</nb-list-item-description>
@@ -107,13 +109,13 @@ const MENU_KINDS: Record<string, string> = {
             <nb-card style="width: 20rem">
                 <nb-card-body>
                     <nb-list>
-                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'none', end: 'none' })">
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'none', end: 'none', content: 'title' })">
                             <nb-list-item-title>
                                 Jane Doe
                                 <nb-list-item-description>Designer</nb-list-item-description>
                             </nb-list-item-title>
                         </nb-list-item>
-                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'none', end: 'actions' })">
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'none', end: 'actions', content: 'title' })">
                             <nb-list-item-title>
                                 Jane Doe
                                 <nb-list-item-description>Designer</nb-list-item-description>
@@ -129,7 +131,7 @@ const MENU_KINDS: Record<string, string> = {
             </nb-card>
             <!-- With what comes before the title, e.g. a picture, which a design swaps for another symbol, in each place. -->
             <nb-list style="width: 20rem">
-                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'start', end: 'none' })">
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'start', end: 'none', content: 'title' })">
                     <nb-user name="Jane Doe"
                         onlyPicture />
                     <nb-list-item-title>
@@ -137,7 +139,7 @@ const MENU_KINDS: Record<string, string> = {
                         <nb-list-item-description>Designer</nb-list-item-description>
                     </nb-list-item-title>
                 </nb-list-item>
-                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'start', end: 'actions' })">
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'start', end: 'actions', content: 'title' })">
                     <nb-user name="Jane Doe"
                         onlyPicture />
                     <nb-list-item-title>
@@ -153,7 +155,7 @@ const MENU_KINDS: Record<string, string> = {
             </nb-list>
             <nb-card style="width: 20rem">
                 <nb-list>
-                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'start', end: 'none' })">
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'start', end: 'none', content: 'title' })">
                         <nb-user name="Jane Doe"
                             onlyPicture />
                         <nb-list-item-title>
@@ -161,7 +163,7 @@ const MENU_KINDS: Record<string, string> = {
                             <nb-list-item-description>Designer</nb-list-item-description>
                         </nb-list-item-title>
                     </nb-list-item>
-                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'start', end: 'actions' })">
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'start', end: 'actions', content: 'title' })">
                         <nb-user name="Jane Doe"
                             onlyPicture />
                         <nb-list-item-title>
@@ -179,7 +181,7 @@ const MENU_KINDS: Record<string, string> = {
             <nb-card style="width: 20rem">
                 <nb-card-body>
                     <nb-list>
-                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'start', end: 'none' })">
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'start', end: 'none', content: 'title' })">
                             <nb-user name="Jane Doe"
                                 onlyPicture />
                             <nb-list-item-title>
@@ -187,7 +189,7 @@ const MENU_KINDS: Record<string, string> = {
                                 <nb-list-item-description>Designer</nb-list-item-description>
                             </nb-list-item-title>
                         </nb-list-item>
-                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'start', end: 'actions' })">
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'start', end: 'actions', content: 'title' })">
                             <nb-user name="Jane Doe"
                                 onlyPicture />
                             <nb-list-item-title>
@@ -206,13 +208,13 @@ const MENU_KINDS: Record<string, string> = {
             <!-- In a card, its items line up with the card's header. -->
             <nb-card style="width: 20rem">
                 <nb-list>
-                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'none', end: 'none' })">
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'none', end: 'none', content: 'title' })">
                         <nb-list-item-title>
                             Jane Doe
                             <nb-list-item-description>Designer</nb-list-item-description>
                         </nb-list-item-title>
                     </nb-list-item>
-                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'none', end: 'actions' })">
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'none', end: 'actions', content: 'title' })">
                         <nb-list-item-title>
                             Jane Doe
                             <nb-list-item-description>Designer</nb-list-item-description>
@@ -224,6 +226,36 @@ const MENU_KINDS: Record<string, string> = {
                         </nb-list-item-actions>
                     </nb-list-item>
                 </nb-list>
+            </nb-card>
+            <!-- The item a list shows while more items load, in each place; tagged once rendered. -->
+            <nb-list class="kit-loading"
+                data-place="list"
+                [loading]="true"
+                style="width: 20rem" />
+            <nb-card style="width: 20rem">
+                <nb-list class="kit-loading"
+                    data-place="card"
+                    [loading]="true" />
+            </nb-card>
+            <nb-card style="width: 20rem">
+                <nb-card-body>
+                    <nb-list class="kit-loading"
+                        data-place="body"
+                        [loading]="true" />
+                </nb-card-body>
+            </nb-card>
+            <!-- The row an infinite table shows after its rows while more load: one cell across the columns. -->
+            <nb-card style="width: 20rem">
+                <table nbTable
+                    class="kit-table-loading"
+                    [dataSource]="loadingRows">
+                    <ng-container nbColumnDef="name">
+                        <th nbHeaderCell *nbHeaderCellDef>Name</th>
+                        <td nbCell *nbCellDef="let row; of: loadingRows">{{ row.name }}</td>
+                    </ng-container>
+                    <tr nbHeaderRow *nbHeaderRowDef="['name']"></tr>
+                    <tr nbRow *nbRowDef="let row; of: loadingRows; columns: ['name']"></tr>
+                </table>
             </nb-card>
             <nb-card style="width: 20rem">
                 <img nbCardMedia
@@ -273,6 +305,13 @@ export class PartsSpecimenComponent {
     readonly sorts = ['none', 'asc', 'desc'] as const
     readonly cardStatuses = ['', ...STATUSES]
     readonly plainRows = nbTableDataSource({ data: [{ name: 'Jane Doe', first: true }, { name: 'John Smith', first: false }] })
+    // Its first page at once, and the next never, so it shows its loading row once asked for more.
+    readonly loadingRows = nbTableDataSource({
+        load: ({ page }): Observable<NbTablePage<{ name: string }>> =>
+            (page === 0 ? of({ rows: [{ name: 'Jane Doe' }, { name: 'John Smith' }], total: 10 }) : NEVER),
+        pageSize: 2,
+        infinite: true
+    })
 
     constructor() {
         afterNextRender(() => {
@@ -283,6 +322,7 @@ export class PartsSpecimenComponent {
                     table.querySelector<HTMLElement>('th button')?.click()
                 }
             }
+            this.loadingRows.loadMore()
             // Tagged once the clicks have rendered.
             setTimeout(() => this.tag(), 100)
         })
@@ -334,6 +374,13 @@ export class PartsSpecimenComponent {
                 tab.setAttribute('data-kit-state', 'hover')
             }
         }
+        for (const list of Array.from(root.querySelectorAll<HTMLElement>('nb-list.kit-loading'))) {
+            const place = list.dataset['place'] ?? 'list'
+            list.querySelector('.nb-list-loading')
+                ?.setAttribute('data-kit', kit('list-item', { place, start: 'none', end: 'none', content: 'loading' }))
+        }
+        root.querySelector('.kit-table-loading .nb-table-loading-cell')
+            ?.setAttribute('data-kit', kit('table-cell', { content: 'loading' }))
         for (const table of Array.from(root.querySelectorAll<HTMLElement>('.kit-table'))) {
             const sort = table.dataset['sort'] ?? 'none'
             table.querySelector('th')?.setAttribute('data-kit', kit('table-header-cell', { sort }))

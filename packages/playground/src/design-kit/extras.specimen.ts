@@ -10,8 +10,8 @@ import { MarkdownViewerShowcaseComponent } from '../playground/with-layout/markd
 import { VideoShowcaseComponent } from '../playground/with-layout/media/video-showcase.component'
 
 /**
- * The extras as the playground shows them, each tagged whole, a QR code on its own, and an audio player, also as wide
- * as a phone. Each
+ * The extras as the playground shows them, each tagged whole, a QR code on its own, and an audio player and a video, also
+ * as wide as a phone. Each
  * chart's canvas carries its drawing as SVG too, `data-kit-svg`, for the kit to draw it as shapes and texts.
  */
 @Component({
@@ -38,10 +38,12 @@ import { VideoShowcaseComponent } from '../playground/with-layout/media/video-sh
                 aria-label="Episode 12, Morning melody"
                 [style.width]="player.width" />
             }
-            <div [attr.data-kit]="kit('video')"
-                style="width: 40rem">
+            @for (player of videos; track player.device) {
+            <div [attr.data-kit]="kitWith('video', player)"
+                [style.width]="player.width">
                 <nb-video-showcase />
             </div>
+            }
         </div>
     `,
     imports: [
@@ -59,6 +61,11 @@ export class ExtrasSpecimenComponent {
     // A player as wide as a phone's screen, less its margins, drops its volume and speed.
     readonly players = [
         { device: 'laptop', width: '28rem' },
+        { device: 'phone', width: '21.375rem' }
+    ]
+    // A video as wide as a phone's screen, less its margins, keeps play, the position and full screen.
+    readonly videos = [
+        { device: 'laptop', width: '40rem' },
         { device: 'phone', width: '21.375rem' }
     ]
 

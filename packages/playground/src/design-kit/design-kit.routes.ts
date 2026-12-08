@@ -39,6 +39,7 @@ export const DESIGN_KIT_ROUTES: Routes = [
             { path: 'breadcrumbs', loadComponent: () => import('./breadcrumbs.specimen').then((m) => m.BreadcrumbsSpecimenComponent) },
             { path: 'pagination', loadComponent: () => import('./pagination.specimen').then((m) => m.PaginationSpecimenComponent) },
             { path: 'page-indicator', loadComponent: () => import('./page-indicator.specimen').then((m) => m.PageIndicatorSpecimenComponent) },
+            { path: 'page-indicator-dot', loadComponent: () => import('./page-indicator-dot.specimen').then((m) => m.PageIndicatorDotSpecimenComponent) },
             { path: 'tabset', loadComponent: () => import('./tabset.specimen').then((m) => m.TabsetSpecimenComponent) },
             { path: 'actions', loadComponent: () => import('./actions.specimen').then((m) => m.ActionsSpecimenComponent) },
             { path: 'action', loadComponent: () => import('./actions.specimen').then((m) => m.ActionsSpecimenComponent) },
@@ -64,6 +65,7 @@ export const DESIGN_KIT_ROUTES: Routes = [
             { path: 'card-body', loadComponent: () => import('./parts.specimen').then((m) => m.PartsSpecimenComponent) },
             { path: 'card-footer', loadComponent: () => import('./parts.specimen').then((m) => m.PartsSpecimenComponent) },
             { path: 'accordion', loadComponent: () => import('./accordion.specimen').then((m) => m.AccordionSpecimenComponent) },
+            { path: 'accordion-item', loadComponent: () => import('./accordion-item.specimen').then((m) => m.AccordionItemSpecimenComponent) },
             { path: 'user', loadComponent: () => import('./user.specimen').then((m) => m.UserSpecimenComponent) },
             { path: 'divider', loadComponent: () => import('./divider.specimen').then((m) => m.DividerSpecimenComponent) },
             { path: 'tooltip', loadComponent: () => import('./tooltip.specimen').then((m) => m.TooltipSpecimenComponent) },
@@ -92,6 +94,7 @@ export const DESIGN_KIT_ROUTES: Routes = [
             { path: 'card', loadComponent: () => import('./card.specimen').then((m) => m.CardSpecimenComponent) },
             { path: 'tag', loadComponent: () => import('./tag.specimen').then((m) => m.TagSpecimenComponent) },
             { path: 'button-group', loadComponent: () => import('./button-group.specimen').then((m) => m.ButtonGroupSpecimenComponent) },
+            { path: 'button-group-toggle', loadComponent: () => import('./button-group-toggle.specimen').then((m) => m.ButtonGroupToggleSpecimenComponent) },
             { path: 'slider', loadComponent: () => import('./slider.specimen').then((m) => m.SliderSpecimenComponent) },
             { path: 'file-drop', loadComponent: () => import('./file-drop.specimen').then((m) => m.FileDropSpecimenComponent) }
         ]
