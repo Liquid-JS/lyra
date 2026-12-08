@@ -1,4 +1,6 @@
 <nb-card *nbPortal
+    animate.enter="nb-overlay-enter"
+    animate.leave="nb-overlay-leave"
     appearance="outline"
     [class.supports-scrollbar-theming]="!isFirefox()"
     class="nb-timepicker-container">
