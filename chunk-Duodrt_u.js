@@ -1,0 +1,1 @@
+import{t as P}from"./chunk-Bf6x7ttX.js";import"./main-QVHR5OBK.js";export{P as DialogPositionComponent};

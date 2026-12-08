@@ -1,0 +1,1 @@
+import{t as C}from"./chunk-BmoDxrh4.js";import"./chunk-BRWVfpXL.js";import"./main-QVHR5OBK.js";export{C as TabsetTestComponent};

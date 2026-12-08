@@ -1,0 +1,1 @@
+import{t}from"./chunk-DGL-5Lxp.js";import"./main-QVHR5OBK.js";export{t as WINDOW_ROUTES};

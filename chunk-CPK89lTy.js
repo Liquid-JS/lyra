@@ -1,0 +1,1 @@
+import{Bi as G_,Js as yv,or as Ar}from"./main-QVHR5OBK.js";var r=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=G_({type:n,selectors:[[`nb-firebase-playground`]],decls:1,vars:0,template:function(e,s){e&1&&yv(0,`router-outlet`)},dependencies:[Ar],encapsulation:2})}};export{r as FirebasePlaygroundComponent};

@@ -1,0 +1,1 @@
+var n=[{path:`calendar-kit-full-calendar.component`,loadComponent:()=>import(`./chunk-CeqbAcTM.js`).then(e=>e.CalendarKitFullCalendarShowcaseComponent)}];export{n as CALENDAR_KIT_ROUTES};

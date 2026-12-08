@@ -1,1 +1,0 @@
-import{t as p}from"./chunk-BJoPyN7U.js";import"./chunk-Datn_zAR.js";import"./main-AZNUKQKH.js";export{p as NbUserShapeComponent};

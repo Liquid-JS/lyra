@@ -1,0 +1,1 @@
+import{t as v}from"./chunk-BCXm-PfP.js";import"./main-QVHR5OBK.js";export{v as WindowTemplateTitleComponent};

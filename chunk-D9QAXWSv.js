@@ -1,1 +1,0 @@
-import{t as s}from"./chunk-BLUqbKSy.js";import"./main-AZNUKQKH.js";export{s as CardSizesComponent};

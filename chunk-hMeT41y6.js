@@ -1,0 +1,1 @@
+import{Bi as G_,Vs as wS,vo as bS}from"./main-QVHR5OBK.js";var m=class t{static{this.ɵfac=function(o){return new(o||t)}}static{this.ɵcmp=(function(){return G_({type:t,selectors:[[`nb-input-group`]],hostAttrs:[`role`,`group`],ngContentSelectors:[`*`],decls:1,vars:0,template:function(r,s){r&1&&(wS(),bS(0))},encapsulation:2})})()}};export{m as t};

@@ -1,0 +1,1 @@
+import{t as q}from"./chunk-5XVCq1PN.js";import"./chunk-4krCwogq.js";import"./chunk-M49DZkzn.js";import"./main-QVHR5OBK.js";import"./chunk-D5pJzLvw.js";export{q as SwatchFormComponent};

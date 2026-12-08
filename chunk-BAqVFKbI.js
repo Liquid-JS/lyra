@@ -1,0 +1,1 @@
+import{z as Xe}from"./main-QVHR5OBK.js";var i=[Xe()];export{i as providers};

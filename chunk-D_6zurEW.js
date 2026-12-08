@@ -1,0 +1,1 @@
+import{t as ee}from"./chunk-DVO8sOU4.js";import"./chunk-DiPHH3Jw.js";import"./main-QVHR5OBK.js";import"./chunk-B9ww1tUY.js";import"./chunk-C3qJN77h.js";import"./chunk-D5pJzLvw.js";export{ee as NbPaginationComponent};

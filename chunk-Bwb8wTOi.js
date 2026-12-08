@@ -1,0 +1,1 @@
+import{t as m}from"./chunk-BWBpws6N.js";import"./chunk-gobBfnVV.js";import"./main-QVHR5OBK.js";export{m as AccordionTestComponent};

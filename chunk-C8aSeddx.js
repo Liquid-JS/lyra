@@ -1,0 +1,1 @@
+import{t as b}from"./chunk-BCOBAFWa.js";import"./main-QVHR5OBK.js";export{b as FlipCardSizesComponent};

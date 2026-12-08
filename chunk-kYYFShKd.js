@@ -1,0 +1,1 @@
+import{t as c}from"./chunk-DjxvDw7F.js";import"./chunk-BRWVfpXL.js";import"./main-QVHR5OBK.js";export{c as TabsetTemplateTitleComponent};

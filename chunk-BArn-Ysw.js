@@ -1,1 +1,0 @@
-import{t as B}from"./chunk-D6LBQAUJ.js";import"./main-AZNUKQKH.js";export{B as CalendarKitFullCalendarShowcaseComponent};
