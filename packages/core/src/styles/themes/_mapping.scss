@@ -105,7 +105,8 @@ $nb-mapping: (
     layout-medium-padding: 1.5rem,
     layout-small-padding: 1rem,
     // The side of each, for a page's sections that run edge to edge and pad their content as the column would; a
-    // theme whose padding gives its sides apart sets these to the sides.
+    // theme whose padding gives its sides apart sets these to the sides, as the Theme Editor and the design kit's theme
+    // do for it.
     layout-gutter: layout-padding,
     layout-medium-gutter: layout-medium-padding,
     layout-small-gutter: layout-small-padding,
