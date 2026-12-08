@@ -66,3 +66,16 @@
         transform: translate(-50%, -50%);
     }
 }
+
+// Unseen, but over what's around its corner rather than clipped away, so a click on it, e.g. a test's on the switch by
+// its role, lands on it and not on the switch beside it; the label keeps it above its own parts alone.
+.toggle-label {
+    isolation: isolate;
+}
+
+.native-input.visually-hidden {
+    top: 0;
+    clip-path: none;
+    opacity: 0;
+    z-index: 1;
+}

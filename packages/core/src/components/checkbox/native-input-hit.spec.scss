@@ -1,0 +1,14 @@
+// The global styles, which hide the native inputs, and the controls' themes, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "checkbox.component.theme" as checkbox;
+@use "../radio/radio.component.theme" as radio;
+@use "../toggle/toggle.component.theme" as toggle;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include checkbox.nb-checkbox-theme;
+    @include radio.nb-radio-theme;
+    @include toggle.nb-toggle-theme;
+}
