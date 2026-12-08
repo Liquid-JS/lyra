@@ -163,7 +163,9 @@ A sidebar that overlays the content, as a `fixed` or a responsive one does on sm
 when it's expanded: `closeOnNavigation` closes it when the router navigates or a link or an action in it is picked,
 e.g. a menu item that opens a dialog, and
 `closeOnOutsideClick` when the user clicks outside it. It then compacts on tablets and collapses otherwise. A
-click that expands the sidebar, e.g. on a toggle button in the header, doesn't close it.
+click that expands the sidebar, e.g. on a toggle button in the header, doesn't close it. Either also closes it on
+Escape, giving the focus back to what had it as it opened, as a drawer does, e.g. a phone's menu under a `fixed`
+header.
 
 A `drawer` lies over the page and its header while it's expanded, from the top of the screen, with a backdrop that
 closes it, as a phone's menu does: a `fixed`
@@ -279,7 +281,7 @@ export class SidebarCloseComponent {
 
 - `drawerOpen`: `Signal<boolean>` — Whether it's open as a drawer now.
 - `isFixed`: `WritableSignal<boolean>` — Whether the sidebar is fixed: the `fixed` input, until a responsive sidebar changes it on a breakpoint.
-- `side`: `Signal<"left" | "right" | "start" | "end">` — The side the sidebar is placed on: `start` unless an input says otherwise.
+- `side`: `Signal<"start" | "end" | "left" | "right">` — The side the sidebar is placed on: `start` unless an input says otherwise.
 
 ### Methods
 

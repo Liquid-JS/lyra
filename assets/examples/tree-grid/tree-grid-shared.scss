@@ -1,8 +1,5 @@
-::ng-deep {
-    body {
-        min-height: 20rem;
-    }
-
+// The column names, written in lower case in the data, as titles; also in the sort headers' buttons.
+:host ::ng-deep {
     .nb-tree-grid-header-cell,
     .nb-tree-grid-header-cell button {
         text-transform: capitalize;

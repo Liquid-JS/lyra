@@ -29,6 +29,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-validation-showcase',
     templateUrl: './validation-showcase.component.html',
     styleUrls: ['./validation-example.scss'],
     imports: [
@@ -158,6 +159,7 @@ function notReserved(control: AbstractControl): ValidationErrors | null {
 }
 
 @Component({
+    selector: 'nb-validation-messages',
     templateUrl: './validation-messages.component.html',
     styleUrls: ['./validation-example.scss'],
     // Usually provided once for the application; here only for this example.
@@ -233,6 +235,7 @@ import { FormsModule } from '@angular/forms'
 import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbInputDirective, NbValidationModule } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-validation-template-driven',
     templateUrl: './validation-template-driven.component.html',
     styleUrls: ['./validation-example.scss'],
     imports: [FormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbButtonComponent, NbValidationModule]
@@ -297,6 +300,7 @@ import { email, form, FormField, FormRoot, required } from '@angular/forms/signa
 import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbInputDirective, NbValidationModule } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-validation-signal-forms',
     templateUrl: './validation-signal-forms.component.html',
     styleUrls: ['./validation-example.scss'],
     imports: [
@@ -380,6 +384,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 }
 
 @Component({
+    selector: 'nb-validation-group',
     templateUrl: './validation-group.component.html',
     styleUrls: ['./validation-example.scss'],
     imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbValidationModule]
@@ -515,7 +520,7 @@ Labels a control with `nbValidation`, styled as Lyra's labels, and marks it when
 It labels a native field with `for`, giving the field an id when it has none, and a control whose field is inside
 it, such as `nb-select`, with `aria-labelledby`; clicking the label focuses the field either way. A required
 control, in any kind of form, gets a `*` after the label, which assistive technologies skip, as the field is
-`aria-required`.
+`aria-required`; `provideNbValidation({ requiredMarker: false })` leaves it out.
 
 It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it. A
 label beside its control, e.g. in a horizontal form, is the form's own CSS, `display: inline` or a grid.

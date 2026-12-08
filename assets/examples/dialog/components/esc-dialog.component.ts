@@ -11,6 +11,7 @@ import {
 @Component({
     selector: 'nb-esc-dialog',
     templateUrl: './esc-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,

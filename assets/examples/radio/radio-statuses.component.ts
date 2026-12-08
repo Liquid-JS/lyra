@@ -8,6 +8,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-radio-statuses',
     templateUrl: './radio-statuses.component.html',
     styleUrls: ['./radio-statuses-group.component.scss'],
     imports: [NbCardComponent, NbCardBodyComponent, NbRadioGroupComponent, NbRadioComponent]

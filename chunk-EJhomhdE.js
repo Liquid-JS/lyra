@@ -1,0 +1,1 @@
+import{t as f}from"./chunk-CwudeDtm.js";import"./chunk-P-0p3TLV.js";import"./main-AZNUKQKH.js";export{f as CalendarWeekNumberComponent};

@@ -7,6 +7,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-button-group-disabled',
     templateUrl: './button-group-disabled.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbButtonGroupComponent, NbButtonToggleDirective]
 })

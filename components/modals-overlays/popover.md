@@ -362,6 +362,7 @@ export class PopoverDynamicComponent implements OnDestroy, AfterViewInit {
     <button [nbPopover]="component()"
         [nbPopoverPlacement]="position()"
         [nbPopoverTrigger]="trigger()"
+        nbPopoverClass="flat-cards-popover"
         nbButton>Show popover</button>
 </div>
 
@@ -627,6 +628,7 @@ export class PopoverDynamicCodeComponent implements OnDestroy {
     <button [nbPopover]="content()"
         [nbPopoverTrigger]="trigger()"
         [nbPopoverPlacement]="placement()"
+        nbPopoverClass="flat-cards-popover"
         nbButton>Show popover</button>
 </div>
 

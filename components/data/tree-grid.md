@@ -336,6 +336,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-basic',
     templateUrl: './tree-grid-basic.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [
@@ -470,6 +471,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-custom-node-structure',
     templateUrl: './tree-grid-custom-node-structure.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [
@@ -657,6 +659,7 @@ const KB = 1024
 const MB = 1024 * KB
 
 @Component({
+    selector: 'nb-tree-grid-sortable',
     templateUrl: './tree-grid-sortable.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [
@@ -854,6 +857,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-filterable',
     templateUrl: './tree-grid-filterable.component.html',
     styleUrls: ['./tree-grid-shared.scss', './tree-grid-showcase.component.scss'],
     imports: [
@@ -1022,6 +1026,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-responsive',
     templateUrl: './tree-grid-responsive.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [
@@ -1186,6 +1191,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-custom-icons',
     templateUrl: './tree-grid-custom-icons.component.html',
     styleUrls: ['./tree-grid-shared.scss', './tree-grid-custom-icons.component.scss'],
     imports: [
@@ -1370,6 +1376,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-disable-click-toggle',
     templateUrl: './tree-grid-disable-click-toggle.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [
@@ -1521,6 +1528,7 @@ const files: Array<TreeNode<FSEntry>> = [
 ]
 
 @Component({
+    selector: 'nb-tree-grid-no-data',
     templateUrl: './tree-grid-no-data.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective, NbTreeGridModule]
 })
@@ -1634,6 +1642,7 @@ const files: Array<TreeNode<FSEntry>> = [
 ]
 
 @Component({
+    selector: 'nb-tree-grid-variants',
     templateUrl: './tree-grid-variants.component.html',
     styles: `
     nb-card-header {
@@ -1712,6 +1721,7 @@ export class TreeGridVariantsComponent {
 - `compact`: `boolean` — Less padding in the cells, for dense data.
 - `equalColumnsWidth`: `boolean` — Gives every shown column the same width.
 - `levelPadding`: `string` — The indent of each nesting level, e.g. `1rem`, applied to a nested row's first cell as its start padding. By default the cell's own padding, once per level.
+- `loading`: `boolean` — Shows a spinner row after the rows, e.g. while more rows load as the grid is scrolled to its end with `nbInfiniteList`.
 - `nbTreeGrid`: `T[] | NbTreeGridDataSource<T>` — The rows: an array of nodes (`{ data, children, expanded }`), or a data source built from one.
 - `striped`: `boolean` — A background on every other row.
 

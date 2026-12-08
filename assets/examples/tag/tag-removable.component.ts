@@ -10,6 +10,7 @@ import {
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-removable',
     templateUrl: './tag-removable.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent_1]
 })

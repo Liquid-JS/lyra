@@ -230,6 +230,8 @@ export class ToggleFormComponent {
 
 ### Inputs
 
+- `aria-label`: `string` — The toggle's name where it has no text of its own, e.g. one in a table's row: its native input takes it.
+- `aria-labelledby`: `string` — Id of the element that names the toggle, e.g. a heading over it: its native input takes it. Bind it as `[aria-labelledby]` (or set it as a plain attribute); `[attr.aria-labelledby]` bypasses the toggle.
 - `checked`: `boolean` — Whether the toggle is on; a user or a form changes it from there, see `isChecked`.
 - `disabled`: `boolean` — Disables the toggle; a form changes it from there, see `isDisabled`.
 - `labelPosition`: `'left' | 'right' | 'start' | 'end'` — Where the label goes: `left`, `right`, `start` or `end` (default).

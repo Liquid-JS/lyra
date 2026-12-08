@@ -24,6 +24,7 @@ import { NewsPostComponent } from './components/news-post.component'
 import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
 
 @Component({
+    selector: 'nb-infinite-list-showcase',
     templateUrl: './infinite-list-showcase.component.html',
     styleUrls: ['infinite-news-list.component.scss'],
     providers: [NewsService],
@@ -166,9 +167,9 @@ export class NewsPostPlaceholderComponent {}
 ```
 
 `bottomThreshold` emits when the list is scrolled down to within `threshold` pixels of its end, and `topThreshold`
-when it's scrolled up to within `threshold` of its start; both are checked at the start and when items are added
-or removed, so a list that doesn't fill its container asks for more. By default the list itself scrolls; with
-`listenWindowScroll`, the page does, as the layout reports it.
+when it's scrolled up to within `threshold` of its start; both are checked at the start and when its content's
+height changes, e.g. items are added or removed, so a list that doesn't fill its container asks for more. By default
+the list itself scrolls; with `listenWindowScroll`, the page does, as the layout reports it.
 
 ### Example: Scroll modes
 
@@ -188,6 +189,7 @@ import { NewsPostComponent } from './components/news-post.component'
 import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
 
 @Component({
+    selector: 'nb-infinite-list-scroll-modes',
     templateUrl: './infinite-list-scroll-modes.component.html',
     styleUrls: ['infinite-news-list.component.scss', 'infinite-list-scroll-modes.component.scss'],
     providers: [NewsService],
@@ -303,8 +305,88 @@ nb-card {
 
 `infinite-list/components/news-post-placeholder.component.html`, as above.
 
+`nbInfiniteItems()` keeps the items: it loads the first page, and the next one with `loadMore()`, which does nothing
+while a page loads or after the last one, so it can go straight to `bottomThreshold`. The list's `loading` shows a
+spinner as its last item while a page loads:
+
+```ts
+readonly orders = nbInfiniteItems({ load: ({ page, pageSize }) => this.api.orders(page, pageSize) });
+```
+
+```html
+<nb-list nbInfiniteList [threshold]="100" [loading]="orders.loading()" (bottomThreshold)="orders.loadMore()">
+```
+
+### Example: Loading more
+
+`infinite-list/infinite-list-loading.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { delay, Observable, of } from 'rxjs'
+import { NbCardModule, nbInfiniteItems, NbInfiniteItemsQuery, NbListModule } from '@liquid-js/lyr-core'
+
+interface Order {
+    id: number
+    customer: string
+    total: string
+}
+
+const CUSTOMERS = ['Alex Smith', 'Sam Taylor', 'Jordan Lee', 'Casey Brown', 'Morgan Davis', 'Jamie Wilson']
+
+/** Example orders, the same every time. */
+const ORDERS: Order[] = Array.from({ length: 36 }, (_, index) => ({
+    id: 1042 + index,
+    customer: CUSTOMERS[(index * 5) % CUSTOMERS.length],
+    total: `$${(18 + ((index * 37) % 240)).toFixed(2)}`
+}))
+
+/** A server's orders endpoint, here answered in the browser after a moment. */
+function fetchOrders({ page, pageSize }: NbInfiniteItemsQuery): Observable<Order[]> {
+    return of(ORDERS.slice(page * pageSize, (page + 1) * pageSize)).pipe(delay(800))
+}
+
+@Component({
+    selector: 'nb-infinite-list-loading',
+    template: `
+    <nb-card size="small">
+      <nb-card-header>Orders</nb-card-header>
+      <nb-list nbInfiniteList [threshold]="100" [loading]="orders.loading()" (bottomThreshold)="orders.loadMore()">
+        @for (order of orders.items(); track order.id) {
+          <nb-list-item>
+            <nb-list-item-title>
+              Order {{ order.id }}
+              <nb-list-item-description>{{ order.customer }}</nb-list-item-description>
+            </nb-list-item-title>
+            <nb-list-item-actions>{{ order.total }}</nb-list-item-actions>
+          </nb-list-item>
+        }
+      </nb-list>
+    </nb-card>
+  `,
+    imports: [NbCardModule, NbListModule]
+})
+export class InfiniteListLoadingComponent {
+    readonly orders = nbInfiniteItems({ load: fetchOrders, pageSize: 10 })
+}
+```
+
+It works around any content that scrolls, e.g. a table's rows: an `infinite` table data source shows more rows with
+its own `loadMore()` (see the [table](https://liquid-js.github.io/lyra/components/data/table.md)), and a tree grid's `loading` shows a spinner row.
+
+As content is added or removed above what's in view, e.g. earlier items loaded, what's in view stays in place, in
+every browser. `nbInfiniteItems({ startPage })` starts from a later page, e.g. the one the user left, and
+`loadPrevious()` loads the ones before it, with the list's `loadingPrevious` showing a spinner as its first item:
+
+```html
+<nb-list nbInfiniteList [threshold]="300"
+  [loading]="posts.loading()" (bottomThreshold)="posts.loadMore()"
+  [loadingPrevious]="posts.loadingPrevious()" (topThreshold)="posts.loadPrevious()">
+```
+
 Keeping the page in the URL lets the user return to it, or share it. `nbListPageTracker` on the list, with the
-page size, tells which page is in view. You can
+page size, tells which page is in view, counting from its `startPage`, from 1: with `nbInfiniteItems`, that's
+`[startPage]="posts.firstPage() + 1"`, and the page it tells is the `startPage` to come back to, less one. You can
 [open the example](example/infinite-list/infinite-news-list.component) in a new tab to see it work.
 
 ### Example: Infinite list with pager
@@ -312,88 +394,62 @@ page size, tells which page is in view. You can
 `infinite-list/infinite-news-list.component.ts`:
 
 ```ts
-import { Observable } from 'rxjs'
-import {
-    Component,
-    ElementRef,
-    OnInit,
-    PLATFORM_ID,
-    OnDestroy,
-    inject,
-    signal,
-    viewChildren,
-    afterNextRender,
-    Injector
-} from '@angular/core'
+import { Component, OnDestroy, inject } from '@angular/core'
 import { ActivatedRoute, Router } from '@angular/router'
 import {
-    NbListItemComponent,
-    NbLayoutScrollService,
     NB_WINDOW,
     NbCardComponent,
-    NbSpinnerDirective,
     NbListComponent,
-    NbListItemComponent as NbListItemComponent_1,
+    NbListItemComponent,
     NbInfiniteListDirective,
-    NbListPageTrackerDirective
+    NbListPageTrackerDirective,
+    nbInfiniteItems
 } from '@liquid-js/lyr-core'
-import { NewsPost, NewsService } from './news.service'
+import { NewsService } from './news.service'
 import { NewsPostComponent } from './components/news-post.component'
 import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
 
 @Component({
+    selector: 'nb-infinite-news-list',
     templateUrl: './infinite-news-list.component.html',
     styleUrls: ['infinite-news-list.component.scss'],
     providers: [NewsService],
     imports: [
         NbCardComponent,
-        NbSpinnerDirective,
         NbListComponent,
         NbInfiniteListDirective,
         NbListPageTrackerDirective,
-        NbListItemComponent_1,
+        NbListItemComponent,
         NewsPostComponent,
         NewsPostPlaceholderComponent
     ]
 })
-export class InfiniteNewsListComponent implements OnInit, OnDestroy {
+export class InfiniteNewsListComponent implements OnDestroy {
     private readonly newsService = inject(NewsService)
     private readonly router = inject(Router)
     private readonly route = inject(ActivatedRoute)
-    private readonly scrollService = inject(NbLayoutScrollService)
-    private readonly platformId = inject(PLATFORM_ID)
     private readonly window = inject(NB_WINDOW)
 
-    readonly news = signal<NewsPost[]>([])
-    readonly placeholders = signal<unknown[]>([])
-    pageSize = 10
-    readonly startPage = signal(1)
-    pageToLoadNext = 1
-    loadingNext = false
-    readonly loadingPrevious = signal(false)
-    initialScrollRestoration?: ScrollRestoration
+    readonly pageSize = 10
+    readonly placeholders = new Array<undefined>(this.pageSize)
+    // The news service's pages count from 1, as the URL's do.
+    readonly news = nbInfiniteItems({
+        load: ({ page, pageSize }) => this.newsService.load(page + 1, pageSize),
+        pageSize: this.pageSize,
+        startPage: Math.max(1, Number.parseInt(this.route.snapshot.queryParams['page'] ?? '1', 10) || 1) - 1
+    })
 
-    private readonly listItems = viewChildren(NbListItemComponent, { read: ElementRef<HTMLElement> })
-    private readonly injector = inject(Injector)
+    private readonly initialScrollRestoration?: ScrollRestoration
 
     constructor() {
         const window = this.window
 
         if (window?.history.scrollRestoration) {
-            // Prevent browsers from scrolling down to last scroll position, when navigating back to this page.
-            // It doesn't make sense here, since list is dynamic and we handle last user position ourselves,
-            // by storing page number in URL. So for this component, we disable scroll restoration.
-            // Don't forget to re-enable it in 'OnDestroy', since this configuration preserved for the whole session
-            // and it will not be reset after page reload.
+            // The page in the URL brings the user back to where they were, so the browser shouldn't scroll there
+            // too. The setting lasts for the session, so it's set back as the page goes.
             this.initialScrollRestoration = window.history.scrollRestoration
             window.history.scrollRestoration = 'manual'
         }
-    }
-
-    ngOnInit() {
-        const { page } = this.route.snapshot.queryParams
-        this.startPage.set(page ? Number.parseInt(page, 10) : 1)
-        this.pageToLoadNext = this.startPage()
     }
 
     ngOnDestroy() {
@@ -410,74 +466,6 @@ export class InfiniteNewsListComponent implements OnInit, OnDestroy {
             queryParamsHandling: 'merge'
         })
     }
-
-    loadPrevious() {
-        if (this.loadingPrevious() || this.startPage() === 1) {
-            return
-        }
-
-        this.loadingPrevious.set(true)
-        this.newsService.load(this.startPage() - 1, this.pageSize).subscribe((news) => {
-            this.news.update((loaded) => [...news, ...loaded])
-            this.loadingPrevious.set(false)
-            this.restoreScrollPosition()
-            this.startPage.update((page) => page - 1)
-        })
-    }
-
-    loadNext() {
-        if (this.loadingNext) {
-            return
-        }
-
-        this.loadingNext = true
-        this.placeholders.set(new Array(this.pageSize))
-        this.newsService.load(this.pageToLoadNext, this.pageSize).subscribe((news) => {
-            this.placeholders.set([])
-            this.news.update((loaded) => [...loaded, ...news])
-            this.loadingNext = false
-            this.pageToLoadNext++
-        })
-    }
-
-    private restoreScrollPosition() {
-        const previousFirstItem = this.listItems()[0]?.nativeElement
-
-        nextRender(this.injector).subscribe(() => {
-            const window = this.window
-            if (!window) {
-                return
-            }
-            let heightOfAddedItems = 0
-            for (const { nativeElement } of this.listItems()) {
-                if (nativeElement === previousFirstItem) {
-                    break
-                }
-                heightOfAddedItems += getElementHeight(window, nativeElement)
-            }
-            this.scrollService.scrollTo(undefined, heightOfAddedItems)
-        })
-    }
-}
-
-export function getElementHeight(window: Window, el: HTMLElement) {
-    const style = window.getComputedStyle(el)
-    const marginTop = parseInt(style.getPropertyValue('margin-top'), 10)
-    const marginBottom = parseInt(style.getPropertyValue('margin-bottom'), 10)
-    return el.offsetHeight + marginTop + marginBottom
-}
-
-/**
- * Emits once after the next render.
- */
-function nextRender(injector: Injector): Observable<void> {
-    return new Observable<void>((subscriber) => {
-        const render = afterNextRender(() => {
-            subscriber.next()
-            subscriber.complete()
-        }, { injector })
-        return () => render.destroy()
-    })
 }
 ```
 
@@ -485,25 +473,27 @@ function nextRender(injector: Injector): Observable<void> {
 
 ```html
 <nb-card>
-    <div [nbSpinner]="loadingPrevious()"></div>
     <nb-list nbInfiniteList
         listenWindowScroll
         [threshold]="500"
-        (topThreshold)="loadPrevious()"
-        (bottomThreshold)="loadNext()"
+        [loadingPrevious]="news.loadingPrevious()"
+        (topThreshold)="news.loadPrevious()"
+        (bottomThreshold)="news.loadMore()"
         nbListPageTracker
         [pageSize]="pageSize"
-        [startPage]="startPage()"
+        [startPage]="news.firstPage() + 1"
         (pageChange)="updateUrl($event)">
-        @for (newsPost of news(); track newsPost) {
+        @for (newsPost of news.items(); track newsPost) {
         <nb-list-item>
             <nb-news-post [post]="newsPost" />
         </nb-list-item>
         }
-        @for (_ of placeholders(); track $index) {
+        @if (news.loading()) {
+        @for (_ of placeholders; track $index) {
         <nb-list-item>
             <nb-news-post-placeholder />
         </nb-list-item>
+        }
         }
     </nb-list>
 </nb-card>
@@ -542,37 +532,23 @@ function nextRender(injector: Injector): Observable<void> {
 `infinite-list/infinite-list-placeholders.component.ts`:
 
 ```ts
-import {
-    Component,
-    ElementRef,
-    OnInit,
-    PLATFORM_ID,
-    OnDestroy,
-    inject,
-    signal,
-    viewChildren,
-    afterNextRender,
-    Injector
-} from '@angular/core'
+import { Component, OnDestroy, computed, inject } from '@angular/core'
 import { ActivatedRoute, Router } from '@angular/router'
-import { forkJoin, Observable } from 'rxjs'
-import { map, switchMap } from 'rxjs/operators'
 import {
-    NbListItemComponent,
-    NbLayoutScrollService,
     NB_WINDOW,
-    NbLayoutRulerService,
     NbCardComponent,
     NbListComponent,
-    NbListItemComponent as NbListItemComponent_1,
+    NbListItemComponent,
     NbInfiniteListDirective,
-    NbListPageTrackerDirective
+    NbListPageTrackerDirective,
+    nbInfiniteItems
 } from '@liquid-js/lyr-core'
-import { NewsPost, NewsService } from './news.service'
-import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
+import { NewsService } from './news.service'
 import { NewsPostComponent } from './components/news-post.component'
+import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
 
 @Component({
+    selector: 'nb-infinite-list-placeholders',
     templateUrl: './infinite-list-placeholders.component.html',
     styleUrls: ['infinite-news-list.component.scss'],
     providers: [NewsService],
@@ -581,51 +557,41 @@ import { NewsPostComponent } from './components/news-post.component'
         NbListComponent,
         NbInfiniteListDirective,
         NbListPageTrackerDirective,
-        NbListItemComponent_1,
+        NbListItemComponent,
         NewsPostPlaceholderComponent,
         NewsPostComponent
     ]
 })
-export class InfiniteListPlaceholdersComponent implements OnInit, OnDestroy {
+export class InfiniteListPlaceholdersComponent implements OnDestroy {
     private readonly newsService = inject(NewsService)
     private readonly router = inject(Router)
     private readonly route = inject(ActivatedRoute)
-    private readonly scrollService = inject(NbLayoutScrollService)
-    private readonly layoutService = inject(NbLayoutRulerService)
-    private readonly platformId = inject(PLATFORM_ID)
     private readonly window = inject(NB_WINDOW)
 
-    readonly news = signal<NewsPost[]>([])
-    readonly topPlaceholders = signal<unknown[]>([])
-    readonly bottomPlaceholders = signal<unknown[]>([])
-    pageSize = 10
-    readonly startPage = signal(1)
-    pageToLoadNext = 1
-    loadingNext = false
-    loadingPrevious = false
-    initialScrollRestoration?: ScrollRestoration
+    readonly pageSize = 10
+    readonly placeholders = new Array<undefined>(this.pageSize)
+    // Starts from page 100 without one in the URL, so there are earlier pages to load. The news service's pages count
+    // from 1, as the URL's do.
+    readonly news = nbInfiniteItems({
+        load: ({ page, pageSize }) => this.newsService.load(page + 1, pageSize),
+        pageSize: this.pageSize,
+        startPage: Math.max(1, Number.parseInt(this.route.snapshot.queryParams['page'] ?? '100', 10) || 100) - 1
+    })
+    // The placeholders above the items stand in for the page before them while it loads, so the page tracker counts
+    // from that page.
+    readonly trackerStartPage = computed(() => this.news.firstPage() + (this.news.loadingPrevious() ? 0 : 1))
 
-    private readonly listItems = viewChildren(NbListItemComponent, { read: ElementRef<HTMLElement> })
-    private readonly injector = inject(Injector)
+    private readonly initialScrollRestoration?: ScrollRestoration
 
     constructor() {
         const window = this.window
 
         if (window?.history.scrollRestoration) {
-            // Prevent browsers from scrolling down to last scroll position, when navigating back to this page.
-            // It doesn't make sense here, since list is dynamic and we handle last user position ourselves,
-            // by storing page number in URL. So for this component, we disable scroll restoration.
-            // Don't forget to re-enable it in 'OnDestroy', since this configuration preserved for the whole session
-            // and it will not be reset after page reload.
+            // The page in the URL brings the user back to where they were, so the browser shouldn't scroll there
+            // too. The setting lasts for the session, so it's set back as the page goes.
             this.initialScrollRestoration = window.history.scrollRestoration
             window.history.scrollRestoration = 'manual'
         }
-    }
-
-    ngOnInit() {
-        const { page } = this.route.snapshot.queryParams
-        this.startPage.set(page ? Number.parseInt(page, 10) : 100)
-        this.pageToLoadNext = this.startPage()
     }
 
     ngOnDestroy() {
@@ -642,81 +608,6 @@ export class InfiniteListPlaceholdersComponent implements OnInit, OnDestroy {
             queryParamsHandling: 'merge'
         })
     }
-
-    loadPrevious() {
-        if (this.loadingPrevious || this.startPage() === 1) {
-            return
-        }
-
-        this.loadingPrevious = true
-        this.topPlaceholders.set(new Array(this.pageSize))
-        this.restoreScrollPosition()
-        this.startPage.update((page) => page - 1)
-        this.newsService.load(this.startPage(), this.pageSize).subscribe({
-            next: (news) => {
-                this.topPlaceholders.set([])
-                this.news.update((loaded) => [...news, ...loaded])
-                this.loadingPrevious = false
-            },
-            error: () => this.startPage.update((page) => page + 1)
-        })
-    }
-
-    loadNext() {
-        if (this.loadingNext) {
-            return
-        }
-
-        this.loadingNext = true
-        this.bottomPlaceholders.set(new Array(this.pageSize))
-        this.newsService.load(this.pageToLoadNext, this.pageSize).subscribe((news) => {
-            this.bottomPlaceholders.set([])
-            this.news.update((loaded) => [...loaded, ...news])
-            this.loadingNext = false
-            this.pageToLoadNext++
-        })
-    }
-
-    private restoreScrollPosition() {
-    // Measure before the placeholders render and again after, then keep the visible items in place.
-        const measure = () => forkJoin([this.layoutService.getDimensions(), this.scrollService.getPosition()])
-        measure()
-            .pipe(
-                switchMap((before) => nextRender(this.injector).pipe(
-                    switchMap(() => measure()),
-                    map((after) => [before, after] as const)
-                ))
-            )
-            .subscribe(([[oldDimensions, oldScrollPosition], [dimensions, scrollPosition]]) => {
-                const oldHeight = oldDimensions.scrollHeight
-                const oldScrollTop = oldScrollPosition.y
-                const currentHeight = dimensions.scrollHeight
-                const currentScrollTop = scrollPosition.y
-                const heightDiff = currentHeight - oldHeight
-
-                // chrome automatically changes scrollTop
-                if (oldScrollTop + heightDiff === currentScrollTop) {
-                    return
-                }
-
-                const newScrollTop = currentScrollTop + heightDiff
-                this.scrollService.scrollTo(undefined, newScrollTop)
-            })
-    }
-
-}
-
-/**
- * Emits once after the next render.
- */
-function nextRender(injector: Injector): Observable<void> {
-    return new Observable<void>((subscriber) => {
-        const render = afterNextRender(() => {
-            subscriber.next()
-            subscriber.complete()
-        }, { injector })
-        return () => render.destroy()
-    })
 }
 ```
 
@@ -727,26 +618,30 @@ function nextRender(injector: Injector): Observable<void> {
     <nb-list nbInfiniteList
         listenWindowScroll
         [threshold]="500"
-        (topThreshold)="loadPrevious()"
-        (bottomThreshold)="loadNext()"
+        (topThreshold)="news.loadPrevious()"
+        (bottomThreshold)="news.loadMore()"
         nbListPageTracker
         [pageSize]="pageSize"
-        [startPage]="startPage()"
+        [startPage]="trackerStartPage()"
         (pageChange)="updateUrl($event)">
-        @for (_ of topPlaceholders(); track $index) {
+        @if (news.loadingPrevious()) {
+        @for (_ of placeholders; track $index) {
         <nb-list-item>
             <nb-news-post-placeholder />
         </nb-list-item>
         }
-        @for (newsPost of news(); track newsPost) {
+        }
+        @for (newsPost of news.items(); track newsPost) {
         <nb-list-item>
             <nb-news-post [post]="newsPost" />
         </nb-list-item>
         }
-        @for (_ of bottomPlaceholders(); track $index) {
+        @if (news.loading()) {
+        @for (_ of placeholders; track $index) {
         <nb-list-item>
             <nb-news-post-placeholder />
         </nb-list-item>
+        }
         }
     </nb-list>
 </nb-card>
@@ -754,13 +649,13 @@ function nextRender(injector: Injector): Observable<void> {
 
 `infinite-list/news.service.ts`, as above.
 
-`infinite-list/components/news-post-placeholder.component.ts`, as above.
-
-`infinite-list/components/news-post-placeholder.component.html`, as above.
-
 `infinite-list/components/news-post.component.ts`, as above.
 
 `infinite-list/components/news-post.component.html`, as above.
+
+`infinite-list/components/news-post-placeholder.component.ts`, as above.
+
+`infinite-list/components/news-post-placeholder.component.html`, as above.
 
 ### Inputs
 
@@ -770,8 +665,8 @@ function nextRender(injector: Injector): Observable<void> {
 
 ### Outputs
 
-- `bottomThreshold`: `void` — Emits when the scroll position comes within `threshold` of the list's end: scrolling down, at the start, and after items change while the position stays.
-- `topThreshold`: `void` — Emits when the scroll position comes within `threshold` of the list's start: scrolling up, and at the start.
+- `bottomThreshold`: `void` — Emits when the scroll position comes within `threshold` of the list's end: scrolling down, at the start, and after the content's height changes, e.g. items are added or removed, while the position stays.
+- `topThreshold`: `void` — Emits when the scroll position comes within `threshold` of the list's start: scrolling up, at the start, and after the content's height changes while the position stays.
 
 ### Methods
 
@@ -779,11 +674,35 @@ function nextRender(injector: Injector): Observable<void> {
 - `ngAfterViewInit(): void`
 - `onElementScroll(): void`
 
+## NbInfiniteItems
+
+The items of an infinite list, a page at a time: `loadMore()` loads the next page and appends it, e.g. as
+`nbInfiniteList` reaches the list's end, and `loadPrevious()` the page before the first one and prepends it, e.g. as
+it reaches the list's start. `loading()` and `loadingPrevious()` say when a page is on its way, e.g. for the list's
+`loading` and `loadingPrevious`. Create it with `nbInfiniteItems()`.
+
+### Properties
+
+- `atStart`: `Signal<boolean>` — Whether the first page loaded is page 0, so `loadPrevious()` has nothing to load.
+- `done`: `Signal<boolean>` — Whether the last page has loaded, a page with fewer than `pageSize` items.
+- `error`: `Signal<unknown>` — What the last load failed with, until the next one succeeds; loading again tries the page again.
+- `firstPage`: `Signal<number>` — The first page loaded, from 0.
+- `items`: `Signal<ReadonlyArray<T>>` — The items loaded so far, in order.
+- `loading`: `Signal<boolean>` — Whether the next page is loading.
+- `loadingPrevious`: `Signal<boolean>` — Whether the page before the first one is loading.
+
+### Methods
+
+- `append(items: T[]): void` — Appends items the app has, e.g. one the user just added; the next page loads as it would have.
+- `loadMore(): void` — Loads the next page and appends it; does nothing while it loads or after the last page.
+- `loadPrevious(): void` — Loads the page before the first one and prepends it; does nothing while it loads or from page 0.
+- `reload(): void` — Drops the items and loads them again from the page it started from, e.g. after the server's data changed.
+
 ## NbListPageTrackerDirective
 
 Tells which page of a list's items is in view, given the page size: the page whose items are the most visible,
 counting the items that are at least half in view. Items are pages of `pageSize` in the order they're in the
-list, from `startPage`.
+list, from `startPage`; the list's loading items aren't counted.
 
 ### Inputs
 

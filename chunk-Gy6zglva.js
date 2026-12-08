@@ -1,0 +1,1 @@
+import{t as p}from"./chunk-CTllWgKt.js";import"./main-AZNUKQKH.js";export{p as FlipCardFullComponent};

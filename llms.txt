@@ -17,6 +17,8 @@ Start with the install guide and the components' pages. A component's page has i
 - [Stored State](https://liquid-js.github.io/lyra/docs/guides/stored-state.md): `declareStorage` keeps an app's state, a cache or settings in IndexedDB, and in step across the app's tabs.
 - [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md): Lyra's components show and announce texts:
 - [Design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md): Lyra's design kit has the components as symbols for design tools, made from the components themselves in the default theme:
+- [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md): How a design made with Lyra's design kit becomes an Angular app:
+- [Scripting the design kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit.md): Lyra's design kit comes with a Sketch plugin whose scripts an agent, or a script runner, uses to design through Sketch's plugin API:
 - [Server deployment](https://liquid-js.github.io/lyra/docs/guides/server-deployment.md): A built Lyra app is static HTML, JavaScript and CSS:
 
 ## Docs: Migration

@@ -11,6 +11,7 @@ import {
 @Component({
     selector: 'nb-auto-focus-dialog',
     templateUrl: './auto-focus-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,

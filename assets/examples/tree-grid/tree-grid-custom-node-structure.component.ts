@@ -28,6 +28,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-custom-node-structure',
     templateUrl: './tree-grid-custom-node-structure.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [

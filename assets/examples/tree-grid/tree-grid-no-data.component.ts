@@ -39,6 +39,7 @@ const files: Array<TreeNode<FSEntry>> = [
 ]
 
 @Component({
+    selector: 'nb-tree-grid-no-data',
     templateUrl: './tree-grid-no-data.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective, NbTreeGridModule]
 })

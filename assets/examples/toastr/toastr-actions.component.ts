@@ -4,13 +4,6 @@ import { NbButtonComponent, NbToastrService } from '@liquid-js/lyr-core'
 @Component({
     selector: 'nb-toastr-actions',
     templateUrl: './toastr-actions.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })

@@ -25,6 +25,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-basic',
     templateUrl: './tree-grid-basic.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [

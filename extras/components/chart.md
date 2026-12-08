@@ -353,10 +353,12 @@ too.
 - `aria-label`: `string | undefined` — Names the chart, or tells what it shows, for assistive technologies.
 - `axes`: `boolean` — Draws the axes, with their labels; without, e.g. a sparkline.
 - `grid`: `boolean` — Draws grid lines across the chart.
+- `labels`: `ReadonlyArray<string | number>` — The labels along the x axis, e.g. months.
 - `legend`: `NbChartLegend` — Where the legend is; by default at the top, where there's more than one series.
 - `options`: `ChartOptions<'line'>` — chart.js options of a line chart, over the ones the inputs give, for anything else chart.js draws.
 - `plugins`: `Plugin<"line", AnyObject>[]` — chart.js plugins of this chart only, e.g. one that draws a marker line.
 - `points`: `boolean` — Draws the values' points; without, a point shows as it's hovered.
+- `series`: `ReadonlyArray<NbChartSeries>` — The lines: each a name and a value per label.
 - `smooth`: `boolean` — Curves the lines between points.
 
 ## NbBarChartComponent
@@ -378,9 +380,11 @@ a label on a bar; for more, `nb-chart` takes Chart.js's data too.
 - `axes`: `boolean` — Draws the axes, with their labels.
 - `grid`: `boolean` — Draws grid lines across the chart.
 - `horizontal`: `boolean` — Bars across, with the labels down the side.
+- `labels`: `ReadonlyArray<string | number>` — The labels along the axis the bars stand on, e.g. months.
 - `legend`: `NbChartLegend` — Where the legend is; by default at the top, where there's more than one series.
 - `options`: `ChartOptions<'bar'>` — chart.js options of a bar chart, over the ones the inputs give, for anything else chart.js draws.
 - `plugins`: `Plugin<"bar", AnyObject>[]` — chart.js plugins of this chart only, e.g. one that draws a marker line.
+- `series`: `ReadonlyArray<NbChartSeries>` — The bars: each series a name and a value per label.
 - `stacked`: `boolean` — The series' bars on top of each other.
 
 ## NbPieChartComponent
@@ -402,5 +406,6 @@ too.
 - `legend`: `NbChartLegend` — Where the legend is; by default beside the pie.
 - `options`: `ChartOptions<'pie' | 'doughnut'>` — chart.js options of a pie or doughnut, over the ones the inputs give, for anything else chart.js draws.
 - `plugins`: `Plugin<"pie" | "doughnut", AnyObject>[]` — chart.js plugins of this chart only, e.g. one that writes the total in a doughnut's middle.
+- `slices`: `ReadonlyArray<NbChartSlice>` — The slices: each a label and a value.
 
 This page on the web: https://liquid-js.github.io/lyra/extras/components/chart/

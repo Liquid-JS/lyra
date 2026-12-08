@@ -10,6 +10,7 @@ import {
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-showcase',
     templateUrl: './tag-showcase.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent_1]
 })

@@ -2,6 +2,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbUserComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-user-shape',
     templateUrl: './user-shape.component.html',
     styles: `
     :host {

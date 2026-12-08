@@ -11,6 +11,7 @@ import {
 @Component({
     selector: 'nb-scroll-dialog',
     templateUrl: './scroll-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,

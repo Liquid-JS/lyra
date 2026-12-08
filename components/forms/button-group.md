@@ -119,6 +119,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-button-and-button-toggle-groups',
     templateUrl: './button-and-button-toggle-groups.component.html',
     styleUrls: ['./button-group-spacing.scss'],
     imports: [
@@ -222,6 +223,7 @@ import {
 import { JsonPipe } from '@angular/common'
 
 @Component({
+    selector: 'nb-button-group-value-change',
     templateUrl: './button-group-value-change.component.html',
     styles: `
     :host {
@@ -311,6 +313,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-button-group-disabled',
     templateUrl: './button-group-disabled.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbButtonGroupComponent, NbButtonToggleDirective]
 })
@@ -405,6 +408,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbButtonGroupComponent, NbButtonComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-button-group-statuses',
     templateUrl: './button-group-statuses.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbButtonGroupComponent, NbButtonComponent]
 })

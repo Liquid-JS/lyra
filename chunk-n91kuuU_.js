@@ -1,0 +1,1 @@
+import{t as S}from"./chunk-CKNOtxFx.js";import"./chunk-CWeBBo11.js";import"./main-AZNUKQKH.js";export{S as SwatchSizesComponent};

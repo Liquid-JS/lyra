@@ -27,9 +27,9 @@ interface Chat {
     templateUrl: './chat-colors.component.html',
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        justify-content: center;
+      :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 500px;

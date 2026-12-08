@@ -1,0 +1,165 @@
+# Scripting the design kit
+
+Lyra's [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md) comes with a Sketch plugin whose scripts an agent, or a script runner, uses
+to design through Sketch's plugin API: apply a theme, check a design, place and change the kit's symbols. A run-code
+tool, e.g. a design tool's MCP server, runs them with `require()`, from `Contents/Sketch/` in the plugin.
+
+## The plugin's scripts
+
+To apply a theme to the kit, run the plugin's theme script, `Contents/Sketch/theme.js` in the plugin, with the document,
+the base theme, the theme's name and its variables: `require('…/theme.js')({ document: '<path>', base: 'dark', name:
+'Drumroll', theme: { 'border-radius': '0.75rem' } })`. Without a `base`, the theme goes over Default; the `name` gives
+the theme its `id`, e.g. `drumroll`, which `provideNbTheme` takes. A variable's name starts with its group, as
+`tokens.json` has it, e.g. `text-heading-1-font-size` or `button-filled-primary-background-color`: a name that isn't a
+variable stops the script before it applies anything, with the name it likely meant. A typography's case and letter
+spacing are variables too, e.g. `text-heading-1-text-transform: uppercase` and `text-heading-1-letter-spacing:
+0.04em` for headings in spaced capitals, which the kit's text styles and the app's headings follow. Values are CSS, as in the app:
+another variable is `var(--text-basic-color)`. A status's `color-<status>-500` gives its other shades and transparencies, and
+`color-basic-600` the greys, as the Theme Editor makes them, unless the theme sets them too. `theme` is the whole
+theme each time: a variable left out goes back to the base's, which the result warns of. To change a few, e.g. the
+contrast fixes its warnings name, pass them with `merge: true`, which applies them over the recorded theme. Name the
+document by its path: copies of a file share its ID. The first theme applied to a document changes everything that follows it, which
+takes several minutes for the whole kit; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
+changes everything again. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
+before it's done, and Sketch runs other scripts only after it, so they wait, or time out too. When it's done, the
+document's `lyra-theme-result` setting has what changed, with `finished`, or the `error`, with the `phase` it was in,
+e.g. `symbols`; read it before running other scripts on the document. A run started while another is still going, e.g.
+one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing
+keeps the result before it, with `checkedAgain`. Its `check.js` is Lyra › Check design:
+`require('…/check.js')({ document: '<path>' })` lists what a design does beyond the kit and its theme, and puts it on
+the design's Check page and every finding in its `lyra-check` setting. It returns, as JSON text, as the plugin's other
+scripts do, the counts by kind and 50 rows at a time, as the Check page lists them, e.g. one row for a symbol of your
+own on every screen, with its count, boards and first layers' IDs, so they fit a tool's reply: `kind` lists one kind's,
+e.g. `'Own drawing'`, `offset` the page from the `next` it gave, `each: true` the findings one by one, and
+`again: false` the last check's, without checking again. Its `mirror.js` is Lyra › Mirror for right to
+left, for the screens you name: `require('…/mirror.js')({ document: '<path>', boards: ['Home · Phone'] })`. Its
+`unwrap.js` is Lyra › Unwrap starters, for the layers you name, and swaps each for `symbol` with its look:
+`require('…/unwrap.js')({ document: '<path>', layers: ['<ID>'], symbol: 'Tag/Small/Plain' })`; a starter without an
+icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label's colour. An instance that isn't a
+starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
+label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to }] }`, each one's `id`, the `was` of
+the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
+Update from kit: `require('…/update.js')({ document: '<path>' })`. Its `helpers.js` has `placeSymbol`, which places a
+symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
+document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
+{ 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet, and
+`placeSymbols`, which places many, e.g. a table's cells, in one call, `placeSymbols({ document: '<path>', kit: '<kit
+path>', items: [{ symbol: 'Table Cell', parent: '<frame ID>', frame: { x: 0, y: 48, width: 160 } }, …] })`; it has
+`resizeLayer`, which resizes
+a board or frame without scaling what's in it, or any other layer, e.g. an instance, `require('…/helpers.js').resizeLayer({ document: '<path>', layer:
+'<ID>', height: 1800 })`, and `setCalendarMonth`, which sets a calendar instance to a month, with its title,
+weekdays and days, and the days in its other looks: `setCalendarMonth({ document: '<path>', layer: '<ID>', month:
+'2026-11', firstDay: 1, selected: [28], today: 27, disabled: [30] })`, and `setActiveTab`, which makes another of an
+instance's tabs the active one, e.g. a header's, by its title or its number from 1: `setActiveTab({ document:
+'<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
+text or its number from 1, as code presses any of them: `setPressed({ document: '<path>', layer: '<ID>', toggle: '60 min' })`. `setCalendarMonth`'s `marked` days get a dot, e.g. those with an event,
+a range calendar's `range: [12, 15]` its first, last and in-between days,
+and a month whose days take six weeks the calendar's `…/6 Weeks` symbol, as code shows it.
+`setOverrides` sets an instance's overrides by the layers' names, as `inspect.js` names them, rather than by the IDs
+Sketch keeps: `setOverrides({ document: '<path>', layer: '<ID>', overrides: { 'Tabs/Tab 2/Title Text
+stringValue': 'Inbox', 'Tag/Body layerStyle': 'Tag/Filled/Warning/Default' } })`, with a style, symbol or colour
+variable by its name, and a picture, e.g. a `Card Media`'s or a swatch's `Image image`, by its file's path. A name
+can be the end of the layers' way where one override alone ends so, e.g. `'Label Text stringValue'` for a checkbox
+starter's `Checkbox/Medium/Checked/Label Text`, whichever look it has. `text` sets the text of an instance with
+one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`. A component's
+layer names are its `parts` in `lyra-kit.json`. It lists what it couldn't find, and the
+overrides there are. It lays the instance out as its new texts and symbols need and returns its `frame`, e.g. a
+button's width after a longer label, as `placeSymbol` does: place what's beside it from that. An override set
+through Sketch's API, `override.value = …`, leaves the frame as it was until Sketch lays it out later, so a size read
+in the same script is the old one. An empty text shows nothing, e.g. `'Message Text stringValue': ''` for a field
+without a hint, where Sketch's API would keep the symbol's own. With `list: true` and no `overrides`, it returns the instance's
+overrides by those names, with their values. `makeLogo` makes your logo's
+symbol from its layers, as the layouts' `Brand` slot takes it: `makeLogo({ document: '<path>', layers: ['<mark ID>',
+'<wordmark ID>'], name: 'Brand/Saltwake' })` returns its `symbolId`, to swap into `Brand`. An instance of it takes its
+symbol's size, so a smaller logo, e.g. a tablet header's, is a symbol of its own at that `height`: `makeLogo({ …, name:
+'Brand/Saltwake Small', height: 24 })`.
+
+## Sketch's API
+
+Sketch's plugin API, as a run-code tool uses it, has a few traps:
+
+- Resizing a frame scales what's in it, unless it's a stack or its layers are pinned: size a board before you place
+  layers in it, or resize it after with `helpers.js`'s `resizeLayer`, which keeps its layers as they are.
+- Find a document by its path, never by what's selected or its ID: a copy of a file has the same ID, so with the
+  design and a copy of it open, an ID names either. Sketch gives a path encoded, e.g. a space as `%20`, so decode it,
+  `decodeURIComponent(String(doc.path))`, and a file in `/tmp` as `/tmp/…` or `/private/tmp/…`; the kit's scripts
+  take either, and your own should compare paths so too.
+- Sketch reads a text override as Markdown: `*` and `_` make emphasis, and `[` and `]` a link, e.g. a transcription's
+  `[...]` shows as an underlined `...`. `helpers.js` writes them with a backslash before each, which Sketch shows as
+  they are, unless you pass `markdown: true`; give an override of your own its text so too, e.g. `'CHOL\\[ERA\\]'` in a script.
+- Set a layer's size as a whole frame, `layer.frame = { x, y, width: 358, height }`: setting `frame.width` alone
+  doesn't take on some layers, e.g. an instance just unwrapped.
+- Open a document before the kit's scripts work on it, `sketch.Document.open(path, (error, doc) => …)`: they find
+  the open one by its path.
+- A script can't read files: give it the theme's variables, or anything else it needs, in the script. It can
+  `require()` a module of your own by its absolute path, as it does the plugin's, e.g. helpers you write for your
+  screens, which Sketch reads again each time, so you can change them between calls.
+- A text style's look changes through a text: setting its `style`'s properties, e.g. `textTransform`, doesn't take,
+  and reading them gives nothing. Set them on a text in that style, and give the style that text's look,
+  `shared.style = text.style`.
+- In a stack, a frame sizes to its content, so one whose layers are placed on their own collapses: set its
+  `horizontalSizing` and `verticalSizing` to `sketch.FlexSizing.Fixed`; they read back `null`, whatever they are.
+- To see a layer as it is, export the board it's on: a frame or an instance exported alone loses what clips it, e.g.
+  a card's corners on its picture, which the board shows.
+- Link a colour to a colour variable with `fill.swatch = swatch`, a text's with `style.textSwatch = swatch`, or an
+  override's with `swatchValue = swatch`, a plain layer's fill too. A library swatch's `referencingColor` is undefined
+  or throws where Sketch takes a colour, e.g. a fill's or an override's value or a board's background, so a colour set
+  from it comes out as another: link the swatch itself, and give a board a fill linked to it.
+- Swap an instance's symbol with `unwrap.js` and the `symbol` to swap to, which keeps its overrides, its texts, styles
+  and colours, wherever the new symbol has a layer of the same name, e.g. a progress bar's `Track` and `Value` as it
+  goes to another size, and gives it the new symbol's width unless you'd resized it, or the `width` you pass, e.g. a
+  full-width button's: a width set in the same script afterwards can be undone as Sketch lays out its overrides. `instance.symbolId =
+  master.symbolId` keeps some of them alone, and a starter swapped so loses its look and label, which are inside it.
+  The colours a starter gives as overrides, e.g. a checked checkbox's mark, which follows
+  `checkbox-basic-checked-checkmark-color`, are copied as they are: after a theme changes such a variable, unwrap the
+  starter again, or set the override, e.g. `Mark fillColor`.
+- Give an instance its `parent` before you set its overrides: one that isn't in the document yet has no `overrides`
+  to set.
+- A script that runs longer than a run-code tool waits, e.g. dressing a layout or checking a big design, still runs
+  after the tool times out, and Sketch runs the next scripts only after it: before running one again, read the document
+  to see whether it's done, e.g. the layers it makes or the setting it keeps its result in.
+- A stack lays out its top layer first, and a layer you add goes on top: add a stack's layers last to first, or set
+  each one's `index`, else they come out in reverse.
+- Make a text style of your own with `sketch.SharedStyle.fromStyle({ name, style: text.style, document })`; pushing
+  one onto `document.sharedTextStyles` throws, yet can leave it made, or made twice.
+- A script that times out at a run-code tool still runs to its end, and what it logs can come with the next call's
+  result.
+- An instance doesn't resize to its overrides by itself: after changing a text in a tag or a button, call
+  `instance.resizeWithSmartLayout()` so it grows with it; a text of your own with a fixed width wraps again after
+  `text.adjustToFit()`, which can move it too: set its `frame.x` and `frame.y` again after.
+- An empty text override goes back to the symbol's own text, e.g. a user's title to "Designer": to leave a text out,
+  use a symbol without it where the kit has one, e.g. `User/Picture/…` for the picture alone, or a single space, which
+  keeps its line.
+- A group's frame follows its layers: moving or resizing a layer can move the group's origin, and the other layers'
+  places in it. Use a frame for layers you place yourself.
+- An override that swaps a symbol holds the master's `symbolId`, not its layer `id`, which Sketch takes and ignores:
+  the design's `getSymbols()` names the kit's symbols it uses.
+- Add the kit as a library once, with `Library.getLibraryForDocumentAtPath`, then find it in `Library.getLibraries()`;
+  `remove()` it when you're done. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
+  few seconds later, as Sketch reads a changed library again after a moment: if nothing updated, run it again. It
+  syncs the kit's symbols, whose layers carry its looks, and the colour variables your own layers use, e.g. a
+  backdrop's. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
+  the active app, not behind a terminal, and the Mac's screen unlocked: it brings the design's window forward, gives
+  a style it couldn't sync another copy of it that's up to date where the design has one, and counts those that still
+  differ from the kit's in `stylesFromMenu`. Bring Sketch to the front, `osascript -e 'tell application "Sketch" to
+  activate'`, and run it again, or accept Library Updates in the design's window. It returns a promise, and keeps
+  its result in the design's `lyra-update-result` setting, with when it `finished`: a big design takes half a minute,
+  which a run-code tool may time out before. Don't import a library style again to update it:
+  Sketch adds another copy, and the layers stay on the old one.
+- Import a kit style where a layer takes it, not ahead of it: Sketch keeps a library's style in the design only while
+  a layer uses it, so one imported for later can be gone by the next script, and a lookup by its name then fails.
+- A text's `style.fontWeight` is on Sketch's scale, 0 to 12, not CSS's 100 to 900: 5 for 400, 6 for 500, 8 for 600 and 9 for 700. It
+  reads `null`, and Sketch shows the family's face nearest to it, which can be a lighter one, e.g. Bold for 800. Set a
+  CSS weight with `helpers.js`'s `setFontWeight({ document, layers: ['<text ID>'], weight: 800 })`, or `styles: ['Hero/Laptop']` for text styles of your own: it tries the faces around it until the text shows that weight's, and
+  lists in `missing` those whose family has no such face. A font's PostScript name as its `fontFamily` falls back to
+  Helvetica.
+- A text with one of the kit's text styles goes back to the style's font, size, line height, spacing and alignment when Sketch
+  syncs the style, after the script: to change them on one text, take it off the style first, `text.sharedStyle =
+  null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class.
+- A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
+  setting `shapeType` afterwards leaves it a rectangle.
+- Closing a document from a script saves it: to read a design without changing it, open a copy.
+- The kit has thousands of layers: read what you need into plain objects in one script, rather than the whole
+  document, and save as you go.
+
+This page on the web: https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit/

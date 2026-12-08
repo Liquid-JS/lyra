@@ -1,34 +1,20 @@
-import {
-    Component,
-    ElementRef,
-    OnInit,
-    PLATFORM_ID,
-    OnDestroy,
-    inject,
-    signal,
-    viewChildren,
-    afterNextRender,
-    Injector
-} from '@angular/core'
+import { Component, OnDestroy, computed, inject } from '@angular/core'
 import { ActivatedRoute, Router } from '@angular/router'
-import { forkJoin, Observable } from 'rxjs'
-import { map, switchMap } from 'rxjs/operators'
 import {
-    NbListItemComponent,
-    NbLayoutScrollService,
     NB_WINDOW,
-    NbLayoutRulerService,
     NbCardComponent,
     NbListComponent,
-    NbListItemComponent as NbListItemComponent_1,
+    NbListItemComponent,
     NbInfiniteListDirective,
-    NbListPageTrackerDirective
+    NbListPageTrackerDirective,
+    nbInfiniteItems
 } from '@liquid-js/lyr-core'
-import { NewsPost, NewsService } from './news.service'
-import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
+import { NewsService } from './news.service'
 import { NewsPostComponent } from './components/news-post.component'
+import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
 
 @Component({
+    selector: 'nb-infinite-list-placeholders',
     templateUrl: './infinite-list-placeholders.component.html',
     styleUrls: ['infinite-news-list.component.scss'],
     providers: [NewsService],
@@ -37,51 +23,41 @@ import { NewsPostComponent } from './components/news-post.component'
         NbListComponent,
         NbInfiniteListDirective,
         NbListPageTrackerDirective,
-        NbListItemComponent_1,
+        NbListItemComponent,
         NewsPostPlaceholderComponent,
         NewsPostComponent
     ]
 })
-export class InfiniteListPlaceholdersComponent implements OnInit, OnDestroy {
+export class InfiniteListPlaceholdersComponent implements OnDestroy {
     private readonly newsService = inject(NewsService)
     private readonly router = inject(Router)
     private readonly route = inject(ActivatedRoute)
-    private readonly scrollService = inject(NbLayoutScrollService)
-    private readonly layoutService = inject(NbLayoutRulerService)
-    private readonly platformId = inject(PLATFORM_ID)
     private readonly window = inject(NB_WINDOW)
 
-    readonly news = signal<NewsPost[]>([])
-    readonly topPlaceholders = signal<unknown[]>([])
-    readonly bottomPlaceholders = signal<unknown[]>([])
-    pageSize = 10
-    readonly startPage = signal(1)
-    pageToLoadNext = 1
-    loadingNext = false
-    loadingPrevious = false
-    initialScrollRestoration?: ScrollRestoration
+    readonly pageSize = 10
+    readonly placeholders = new Array<undefined>(this.pageSize)
+    // Starts from page 100 without one in the URL, so there are earlier pages to load. The news service's pages count
+    // from 1, as the URL's do.
+    readonly news = nbInfiniteItems({
+        load: ({ page, pageSize }) => this.newsService.load(page + 1, pageSize),
+        pageSize: this.pageSize,
+        startPage: Math.max(1, Number.parseInt(this.route.snapshot.queryParams['page'] ?? '100', 10) || 100) - 1
+    })
+    // The placeholders above the items stand in for the page before them while it loads, so the page tracker counts
+    // from that page.
+    readonly trackerStartPage = computed(() => this.news.firstPage() + (this.news.loadingPrevious() ? 0 : 1))
 
-    private readonly listItems = viewChildren(NbListItemComponent, { read: ElementRef<HTMLElement> })
-    private readonly injector = inject(Injector)
+    private readonly initialScrollRestoration?: ScrollRestoration
 
     constructor() {
         const window = this.window
 
         if (window?.history.scrollRestoration) {
-            // Prevent browsers from scrolling down to last scroll position, when navigating back to this page.
-            // It doesn't make sense here, since list is dynamic and we handle last user position ourselves,
-            // by storing page number in URL. So for this component, we disable scroll restoration.
-            // Don't forget to re-enable it in 'OnDestroy', since this configuration preserved for the whole session
-            // and it will not be reset after page reload.
+            // The page in the URL brings the user back to where they were, so the browser shouldn't scroll there
+            // too. The setting lasts for the session, so it's set back as the page goes.
             this.initialScrollRestoration = window.history.scrollRestoration
             window.history.scrollRestoration = 'manual'
         }
-    }
-
-    ngOnInit() {
-        const { page } = this.route.snapshot.queryParams
-        this.startPage.set(page ? Number.parseInt(page, 10) : 100)
-        this.pageToLoadNext = this.startPage()
     }
 
     ngOnDestroy() {
@@ -98,79 +74,4 @@ export class InfiniteListPlaceholdersComponent implements OnInit, OnDestroy {
             queryParamsHandling: 'merge'
         })
     }
-
-    loadPrevious() {
-        if (this.loadingPrevious || this.startPage() === 1) {
-            return
-        }
-
-        this.loadingPrevious = true
-        this.topPlaceholders.set(new Array(this.pageSize))
-        this.restoreScrollPosition()
-        this.startPage.update((page) => page - 1)
-        this.newsService.load(this.startPage(), this.pageSize).subscribe({
-            next: (news) => {
-                this.topPlaceholders.set([])
-                this.news.update((loaded) => [...news, ...loaded])
-                this.loadingPrevious = false
-            },
-            error: () => this.startPage.update((page) => page + 1)
-        })
-    }
-
-    loadNext() {
-        if (this.loadingNext) {
-            return
-        }
-
-        this.loadingNext = true
-        this.bottomPlaceholders.set(new Array(this.pageSize))
-        this.newsService.load(this.pageToLoadNext, this.pageSize).subscribe((news) => {
-            this.bottomPlaceholders.set([])
-            this.news.update((loaded) => [...loaded, ...news])
-            this.loadingNext = false
-            this.pageToLoadNext++
-        })
-    }
-
-    private restoreScrollPosition() {
-    // Measure before the placeholders render and again after, then keep the visible items in place.
-        const measure = () => forkJoin([this.layoutService.getDimensions(), this.scrollService.getPosition()])
-        measure()
-            .pipe(
-                switchMap((before) => nextRender(this.injector).pipe(
-                    switchMap(() => measure()),
-                    map((after) => [before, after] as const)
-                ))
-            )
-            .subscribe(([[oldDimensions, oldScrollPosition], [dimensions, scrollPosition]]) => {
-                const oldHeight = oldDimensions.scrollHeight
-                const oldScrollTop = oldScrollPosition.y
-                const currentHeight = dimensions.scrollHeight
-                const currentScrollTop = scrollPosition.y
-                const heightDiff = currentHeight - oldHeight
-
-                // chrome automatically changes scrollTop
-                if (oldScrollTop + heightDiff === currentScrollTop) {
-                    return
-                }
-
-                const newScrollTop = currentScrollTop + heightDiff
-                this.scrollService.scrollTo(undefined, newScrollTop)
-            })
-    }
-
-}
-
-/**
- * Emits once after the next render.
- */
-function nextRender(injector: Injector): Observable<void> {
-    return new Observable<void>((subscriber) => {
-        const render = afterNextRender(() => {
-            subscriber.next()
-            subscriber.complete()
-        }, { injector })
-        return () => render.destroy()
-    })
 }

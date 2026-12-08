@@ -26,9 +26,9 @@ import { ChatShowcaseService } from './chat-showcase.service'
     providers: [ChatShowcaseService],
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        justify-content: center;
+      :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 500px;
@@ -242,13 +242,14 @@ import {
 import { ChatShowcaseService } from './chat-showcase.service'
 
 @Component({
+    selector: 'nb-chat-template-title',
     templateUrl: './chat-template-title.component.html',
     providers: [ChatShowcaseService],
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        justify-content: center;
+      :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 500px;
@@ -327,12 +328,9 @@ import { NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatFor
     selector: 'nb-chat-conversation-showcase',
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        display: flex;
-        justify-content: center;
-      }
       :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 300px;
@@ -449,9 +447,9 @@ interface Chat {
     templateUrl: './chat-colors.component.html',
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        justify-content: center;
+      :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 500px;
@@ -610,9 +608,9 @@ interface Chat {
     selector: 'nb-chat-sizes',
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        justify-content: center;
+      :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 500px;
@@ -846,6 +844,7 @@ import {
 import { ChatCustomMessageTableComponent } from './components/chat-custom-message-table.component'
 
 @Component({
+    selector: 'nb-chat-custom-message',
     templateUrl: './chat-custom-message.component.html',
     styleUrls: ['./chat-custom-message.component.scss'],
     imports: [
@@ -1342,13 +1341,13 @@ import { NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatFor
     selector: 'nb-chat-drop',
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        justify-content: center;
+      :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 500px;
-        height: 80vw;
+        height: 80cqw;
       }
     `
     ],

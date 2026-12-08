@@ -3,6 +3,7 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { NbCardComponent, NbCardBodyComponent, NbInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-form',
     templateUrl: './input-form.component.html',
     imports: [
         NbCardComponent,

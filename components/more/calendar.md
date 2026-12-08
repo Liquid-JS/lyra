@@ -635,6 +635,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-calendar-week-number',
     templateUrl: './calendar-week-number.component.html',
     styles: [
         `

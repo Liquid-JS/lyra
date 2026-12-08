@@ -21,6 +21,7 @@ import {
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-showcase',
     templateUrl: './tag-showcase.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent_1]
 })
@@ -133,6 +134,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-tag-list-sizes',
     templateUrl: './tag-list-sizes.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent, NbTagInputDirective]
 })
@@ -266,6 +268,7 @@ import {
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-input',
     templateUrl: './tag-input.component.html',
     imports: [
         NbCardComponent,
@@ -518,6 +521,7 @@ import {
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-removable',
     templateUrl: './tag-removable.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent_1]
 })
@@ -563,6 +567,7 @@ import { NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponen
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-appearance',
     templateUrl: './tag-appearance.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent]
 })
@@ -618,6 +623,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-tag-status',
     templateUrl: './tag-status.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent]
 })

@@ -25,6 +25,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-group-showcase',
     templateUrl: './input-group-showcase.component.html',
     imports: [
         NbButtonComponent,
@@ -111,6 +112,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-group-full-width',
     templateUrl: './input-group-full-width.component.html',
     imports: [
         NbButtonComponent,

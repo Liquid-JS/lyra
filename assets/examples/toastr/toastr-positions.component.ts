@@ -8,14 +8,8 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-toastr-positions',
     templateUrl: './toastr-positions.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })

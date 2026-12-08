@@ -14,6 +14,7 @@ import { NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComp
 import { fruits } from './fruits-list'
 
 @Component({
+    selector: 'nb-simple-list-showcase',
     templateUrl: './simple-list-showcase.component.html',
     styleUrls: ['./simple-list-showcase.component.scss'],
     imports: [NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent]
@@ -99,6 +100,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbListComponent, NbListItemComponent, NbUserComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-users-list-showcase',
     templateUrl: './users-list-showcase.component.html',
     styleUrls: ['./simple-list-showcase.component.scss'],
     imports: [NbCardComponent, NbListComponent, NbListItemComponent, NbUserComponent]
@@ -243,6 +245,7 @@ import {
 import { fruits } from '../list/fruits-list'
 
 @Component({
+    selector: 'nb-card-without-body',
     templateUrl: './card-without-body.component.html',
     styles: [
         `
@@ -299,6 +302,8 @@ A list that scrolls, e.g. one with a fixed height, takes the keyboard focus so i
 
 ### Inputs
 
+- `loading`: `boolean` — Shows a spinner as the last item, e.g. while more items load as an infinite list is scrolled to its end.
+- `loadingPrevious`: `boolean` — Shows a spinner as the first item, e.g. while earlier items load as an infinite list is scrolled to its start.
 - `role`: `string` — The ARIA role; `list` by default.
 
 ### Methods

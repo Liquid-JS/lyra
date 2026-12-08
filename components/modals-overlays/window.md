@@ -15,6 +15,7 @@ import { NbWindowService, NbButtonComponent } from '@liquid-js/lyr-core'
 import { FormComponent } from './components/form.component'
 
 @Component({
+    selector: 'nb-window-showcase',
     template: '<button (click)="openWindow()" nbButton>Open window</button>',
     styleUrls: ['./window.scss'],
     imports: [NbButtonComponent]
@@ -37,6 +38,7 @@ import { FormsModule } from '@angular/forms'
 
 @Component({
     templateUrl: './form.component.html',
+    styleUrl: './form.scss',
     imports: [FormsModule, NbInputDirective]
 })
 export class FormComponent {
@@ -137,6 +139,7 @@ import { Component, TemplateRef, inject, viewChild } from '@angular/core'
 import { NbWindowService, NbButtonComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-template-window',
     templateUrl: './template-window.component.html',
     styleUrls: ['./window.scss'],
     imports: [NbButtonComponent]
@@ -178,6 +181,7 @@ import { Component, TemplateRef, inject, viewChild } from '@angular/core'
 import { NbWindowService, NbButtonComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-window-template-title',
     templateUrl: './window-template-title.component.html',
     imports: [NbButtonComponent]
 })
@@ -225,6 +229,7 @@ import { NbWindowService, NbButtonComponent } from '@liquid-js/lyr-core'
 import { VisitorsFormComponent } from './components/visitors-form.component'
 
 @Component({
+    selector: 'nb-window-result',
     templateUrl: './window-result.component.html',
     styleUrls: ['./window.scss'],
     imports: [NbButtonComponent]
@@ -270,6 +275,7 @@ import { NbWindowRef, NbInputDirective, NbButtonComponent } from '@liquid-js/lyr
 
 @Component({
     templateUrl: './visitors-form.component.html',
+    styleUrl: './form.scss',
     imports: [FormsModule, ReactiveFormsModule, NbInputDirective, NbButtonComponent]
 })
 export class VisitorsFormComponent {
@@ -328,6 +334,7 @@ import { Component, TemplateRef, inject, viewChild } from '@angular/core'
 import { NbWindowService, NbButtonComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-windows-backdrop',
     templateUrl: './windows-backdrop.component.html',
     styleUrls: ['./window.scss'],
     imports: [NbButtonComponent]
@@ -388,6 +395,7 @@ import {
 import { FormComponent } from './components/form.component'
 
 @Component({
+    selector: 'nb-window-controls',
     templateUrl: 'window-controls.component.html',
     styleUrls: ['./window.scss', './window-controls.component.scss'],
     imports: [NbCardComponent, NbCardBodyComponent, NbCheckboxComponent, NbButtonComponent]

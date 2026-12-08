@@ -8,6 +8,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-tabset-template-title',
     templateUrl: './tabset-template-title.component.html',
     styles: [
         `

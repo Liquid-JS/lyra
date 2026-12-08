@@ -48,6 +48,7 @@ import {
 @Component({
     selector: 'nb-showcase-dialog',
     templateUrl: './showcase-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,
@@ -392,6 +393,7 @@ import {
 @Component({
     selector: 'nb-has-backdrop-dialog',
     templateUrl: './has-backdrop-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,
@@ -490,6 +492,7 @@ import {
 @Component({
     selector: 'nb-backdrop-click-dialog',
     templateUrl: './backdrop-click-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,
@@ -588,6 +591,7 @@ import {
 @Component({
     selector: 'nb-esc-dialog',
     templateUrl: './esc-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,
@@ -691,6 +695,7 @@ import {
 @Component({
     selector: 'nb-scroll-dialog',
     templateUrl: './scroll-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,
@@ -792,6 +797,7 @@ import {
 @Component({
     selector: 'nb-auto-focus-dialog',
     templateUrl: './auto-focus-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,

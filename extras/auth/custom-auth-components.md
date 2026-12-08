@@ -7,7 +7,7 @@ the look.
 <div class="note note-info">
   <div class="note-title">Note</div>
   <div class="note-body">
-    This article assumes an app set up as in the <a href="extras/auth/installation">Auth Installation guide</a>: a strategy in <code>app.config.ts</code> and routes to the built-in components in <code>app.routes.ts</code>.
+    This article assumes an app set up as in the <a href="https://liquid-js.github.io/lyra/extras/auth/installation.md">Auth Installation guide</a>: a strategy in <code>app.config.ts</code> and routes to the built-in components in <code>app.routes.ts</code>.
   </div>
 </div>
 

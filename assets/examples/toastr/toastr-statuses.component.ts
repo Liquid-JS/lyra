@@ -10,13 +10,6 @@ import {
 @Component({
     selector: 'nb-toastr-statuses',
     templateUrl: './toastr-statuses.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent]
 })

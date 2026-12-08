@@ -12,6 +12,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-button-interactive',
     templateUrl: 'button-interactive.component.html',
     styleUrls: ['./button-interactive.component.scss'],
     imports: [

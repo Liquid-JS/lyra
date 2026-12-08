@@ -11,6 +11,7 @@ import {
 @Component({
     selector: 'nb-showcase-dialog',
     templateUrl: './showcase-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,

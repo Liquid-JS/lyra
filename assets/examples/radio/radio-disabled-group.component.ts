@@ -9,6 +9,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-radio-disabled-group',
     templateUrl: './radio-disabled-group.component.html',
     styles: `
     :host {

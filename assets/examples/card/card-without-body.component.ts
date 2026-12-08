@@ -9,6 +9,7 @@ import {
 import { fruits } from '../list/fruits-list'
 
 @Component({
+    selector: 'nb-card-without-body',
     templateUrl: './card-without-body.component.html',
     styles: [
         `

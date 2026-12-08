@@ -3,6 +3,7 @@ import { email, form, FormField, FormRoot, required } from '@angular/forms/signa
 import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbInputDirective, NbValidationModule } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-validation-signal-forms',
     templateUrl: './validation-signal-forms.component.html',
     styleUrls: ['./validation-example.scss'],
     imports: [

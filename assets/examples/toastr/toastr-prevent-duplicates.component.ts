@@ -4,13 +4,6 @@ import { NbToastrService, NbButtonComponent } from '@liquid-js/lyr-core'
 @Component({
     selector: 'nb-toastr-prevent-duplicates',
     templateUrl: './toastr-prevent-duplicates.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })

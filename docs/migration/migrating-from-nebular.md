@@ -27,6 +27,9 @@ Nebular's `eva` pack through its `NbEvaSvgIcon` class can pass them to `provideN
 whole SVG files; see [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md). The pack and its names are renamed too, see
 [Icon pack names](#icon-pack-names).
 
+The pack's icons load the first time they're shown, so `NbIconLibraries.getSvgIcon()` finds one only once it has
+loaded; `nb-icon` shows it as it arrives. Code that reads an icon's markup itself can import it, e.g. `nbIconStar`.
+
 ## Imports and styles
 
 Replace the package names in TypeScript imports and Sass `@use` rules; a project-wide search and replace of the names
@@ -211,6 +214,9 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
 - A table or tree grid on its own starts its outer cells' text where a list's items start theirs
   (`table-edge-padding`, `tree-grid-edge-padding`), and its lines are in the list's divider colour; in a card, its text
   starts where the card's does, as before.
+- A table's or tree grid's rows are in its `<thead>`, `<tbody>` and `<tfoot>`, where the browser keeps a table's rows,
+  so a page rendered on the server hydrates; a style of the app's for `table > tr` selects
+  `table > :is(thead, tbody, tfoot) > tr`. A `<caption>` or `<colgroup>` in it shows.
 - One Escape closes one overlay: the dialog, window, popover, context menu or tooltip opened, or brought to the front,
   last (`NbEscapeStack`). Stacked dialogs close one at a time, a confirmation cancels without its dialog, only the
   window in front closes (not a minimized one), and a dialog that doesn't close on Escape keeps it from what's under
@@ -371,7 +377,8 @@ in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md).
   background, so a picture that fails to load gives way to the initials; style it with `.user-image`. Initials take
   whole characters, e.g. an emoji, and a `status` colours their area.
 - `NbSpinnerDirective` is driven by its inputs only; `show()`, `hide()`, `setInstanceInputs()`, `spinner` and
-  `isSpinnerExist` are gone.
+  `isSpinnerExist` are gone. Its spinner shows in the browser, once the page has rendered: a page rendered on the server
+  has none, so the browser hydrates it as it is.
 - `NbFlipCardComponent.flipped` and `NbRevealCardComponent.revealed` are models.
 - Buttons inside `nb-button-group` read the group's `appearance`, `size`, `shape`, `status` and `disabled` instead of
   the group writing them into each button, so `NbButton.updateProperties()` is gone. `NbButton.properties()` holds the

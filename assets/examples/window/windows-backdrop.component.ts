@@ -2,6 +2,7 @@ import { Component, TemplateRef, inject, viewChild } from '@angular/core'
 import { NbWindowService, NbButtonComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-windows-backdrop',
     templateUrl: './windows-backdrop.component.html',
     styleUrls: ['./window.scss'],
     imports: [NbButtonComponent]

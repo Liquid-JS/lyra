@@ -1,0 +1,1 @@
+var t=`<rect width="24" height="24" opacity="0"/><rect y="9" width="24" height="6" rx="3"/>`;export{t as default};

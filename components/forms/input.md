@@ -41,6 +41,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-showcase',
     templateUrl: './input-showcase.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective]
 })
@@ -74,6 +75,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-colors',
     templateUrl: './input-colors.component.html',
     styleUrls: ['./input-colors.component.scss'],
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective]
@@ -148,6 +150,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-sizes',
     templateUrl: './input-sizes.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective]
 })
@@ -199,6 +202,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-shapes',
     templateUrl: './input-shapes.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective]
 })
@@ -240,6 +244,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-types',
     templateUrl: './input-types.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective]
 })
@@ -274,6 +279,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-full-width',
     templateUrl: './input-full-width.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective]
 })
@@ -313,6 +319,7 @@ import { Component } from '@angular/core'
 import { NbCardBodyComponent, NbCardComponent, NbInputModule } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-autosize',
     templateUrl: './input-autosize.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbInputModule]
 })
@@ -419,6 +426,7 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { NbCardComponent, NbCardBodyComponent, NbInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-form',
     templateUrl: './input-form.component.html',
     imports: [
         NbCardComponent,
@@ -557,6 +565,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-form-field-input',
     templateUrl: './form-field-input.component.html',
     imports: [
         NbCardComponent,
@@ -603,6 +612,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-form-field-password',
     templateUrl: './form-field-password.component.html',
     imports: [
         NbCardComponent,
@@ -669,6 +679,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-form-field-text',
     templateUrl: './form-field-text.component.html',
     imports: [
         NbCardComponent,

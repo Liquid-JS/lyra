@@ -18,6 +18,7 @@ import {
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-input-with-autocomplete',
     templateUrl: './tag-input-with-autocomplete.component.html',
     imports: [
         NbCardComponent,

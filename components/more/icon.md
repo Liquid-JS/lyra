@@ -169,6 +169,10 @@ Registers icon packs for `nb-icon`, and looks icons up in them.
 The `essentials` pack, with the icons Lyra's components use, is registered from the start; an app's own packs need
 registering, and `setDefaultPack` names the one `nb-icon` uses when `pack` is unset.
 
+An SVG pack's icon may be a loader (`() => import('./icons/vegan')`), which loads it the first time it's looked up:
+until then the look-up finds nothing, and `nb-icon` shows it once it arrives. A server-rendered page waits for the
+icons it shows, and hands them to the browser with the page, so they show there without loading again.
+
 ### Methods
 
 - `getFontIcon(name: string, pack: string): NbIconDefinition` — An icon of a font pack (the default one when `pack` is unset). A font pack holds no icons, so any name gives one. Throws when the pack isn't registered or isn't a font pack.

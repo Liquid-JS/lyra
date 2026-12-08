@@ -39,6 +39,7 @@ const KB = 1024
 const MB = 1024 * KB
 
 @Component({
+    selector: 'nb-tree-grid-sortable',
     templateUrl: './tree-grid-sortable.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [

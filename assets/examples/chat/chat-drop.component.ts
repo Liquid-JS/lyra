@@ -5,13 +5,13 @@ import { NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatFor
     selector: 'nb-chat-drop',
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        justify-content: center;
+      :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 500px;
-        height: 80vw;
+        height: 80cqw;
       }
     `
     ],

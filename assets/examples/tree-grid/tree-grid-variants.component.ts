@@ -38,6 +38,7 @@ const files: Array<TreeNode<FSEntry>> = [
 ]
 
 @Component({
+    selector: 'nb-tree-grid-variants',
     templateUrl: './tree-grid-variants.component.html',
     styles: `
     nb-card-header {

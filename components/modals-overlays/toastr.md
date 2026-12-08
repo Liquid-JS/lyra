@@ -13,14 +13,8 @@ import { Component, inject } from '@angular/core'
 import { NbComponentStatus, NbGlobalPhysicalPosition, NbToastrService, NbButtonComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-toastr-showcase',
     templateUrl: './toastr-showcase.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })
@@ -101,14 +95,8 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-toastr-positions',
     templateUrl: './toastr-positions.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })
@@ -167,13 +155,6 @@ import {
 @Component({
     selector: 'nb-toastr-statuses',
     templateUrl: './toastr-statuses.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent]
 })
@@ -233,13 +214,6 @@ import { NbToastrService, NbButtonComponent } from '@liquid-js/lyr-core'
 @Component({
     selector: 'nb-toastr-duration',
     templateUrl: './toastr-duration.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })
@@ -279,13 +253,6 @@ import { NbToastrService, NbButtonComponent } from '@liquid-js/lyr-core'
 @Component({
     selector: 'nb-toastr-destroy-by-click',
     templateUrl: './toastr-destroy-by-click.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })
@@ -324,13 +291,6 @@ import { NbToastrService, NbButtonComponent } from '@liquid-js/lyr-core'
 @Component({
     selector: 'nb-toastr-prevent-duplicates',
     templateUrl: './toastr-prevent-duplicates.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })
@@ -374,13 +334,6 @@ import { FormsModule } from '@angular/forms'
 @Component({
     selector: 'nb-toastr-prevent-duplicates-behaviour',
     templateUrl: './toastr-prevent-duplicates-behaviour.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent, NbRadioGroupComponent, FormsModule, NbRadioComponent]
 })
@@ -435,13 +388,6 @@ import { Component, inject } from '@angular/core'
 @Component({
     selector: 'nb-toastr-limit',
     template: ' <button nbButton (click)="showToast()">Show only 3 toasts</button> ',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     imports: [NbButtonComponent]
 })
 export class ToastrLimitComponent {
@@ -472,13 +418,6 @@ import { NbToastrService, NbIconConfig, NbButtonComponent } from '@liquid-js/lyr
 @Component({
     selector: 'nb-toastr-icon',
     templateUrl: './toastr-icon.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })
@@ -524,13 +463,6 @@ import { NbButtonComponent, NbToastrService } from '@liquid-js/lyr-core'
 @Component({
     selector: 'nb-toastr-actions',
     templateUrl: './toastr-actions.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })

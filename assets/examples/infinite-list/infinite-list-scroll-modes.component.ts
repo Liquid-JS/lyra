@@ -11,6 +11,7 @@ import { NewsPostComponent } from './components/news-post.component'
 import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
 
 @Component({
+    selector: 'nb-infinite-list-scroll-modes',
     templateUrl: './infinite-list-scroll-modes.component.html',
     styleUrls: ['infinite-news-list.component.scss', 'infinite-list-scroll-modes.component.scss'],
     providers: [NewsService],

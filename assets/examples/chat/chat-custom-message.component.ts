@@ -9,6 +9,7 @@ import {
 import { ChatCustomMessageTableComponent } from './components/chat-custom-message-table.component'
 
 @Component({
+    selector: 'nb-chat-custom-message',
     templateUrl: './chat-custom-message.component.html',
     styleUrls: ['./chat-custom-message.component.scss'],
     imports: [

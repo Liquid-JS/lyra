@@ -2,6 +2,7 @@ import { Component, TemplateRef, inject, viewChild } from '@angular/core'
 import { NbWindowService, NbButtonComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-window-template-title',
     templateUrl: './window-template-title.component.html',
     imports: [NbButtonComponent]
 })

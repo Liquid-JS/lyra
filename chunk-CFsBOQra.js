@@ -1,0 +1,1 @@
+var t=`<rect width="24" height="24" transform="rotate(180 12 12)" opacity="0"/><path d="M19 13H5a1 1 0 0 1 0-2h14a1 1 0 0 1 0 2z"/>`;export{t as default};

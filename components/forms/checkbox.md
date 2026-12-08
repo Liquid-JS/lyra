@@ -123,6 +123,7 @@ import { Component } from '@angular/core'
 import { NbCardComponent, NbCardBodyComponent, NbCheckboxComponent, NbButtonComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-checkbox-indeterminate',
     templateUrl: './checkbox-indeterminate.component.html',
     styles: [
         `
@@ -236,6 +237,8 @@ row, e.g. a price at its end, the whole row checking it:
 
 ### Inputs
 
+- `aria-label`: `string` — The checkbox's name where it has no text of its own, e.g. one in a table's row: its native input takes it.
+- `aria-labelledby`: `string` — Id of the element that names the checkbox, e.g. a heading over it: its native input takes it. Bind it as `[aria-labelledby]` (or set it as a plain attribute); `[attr.aria-labelledby]` bypasses the checkbox.
 - `checked`: `boolean` — Whether the checkbox is checked; a user or a form control changes it from there.
 - `disabled`: `boolean` — Disables the checkbox; a form control's disabled state does too.
 - `fullWidth`: `boolean` — Spans its row, its text the room beside the box, e.g. for content at the row's end.

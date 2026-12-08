@@ -4,6 +4,7 @@ import { NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponen
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-appearance',
     templateUrl: './tag-appearance.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent]
 })

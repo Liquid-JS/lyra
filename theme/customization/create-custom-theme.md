@@ -6,8 +6,8 @@ under a name of its own and on top of a parent theme, so it only lists what diff
 <div class="note note-info section-end">
   <div class="note-title">Setup Required</div>
   <div class="note-body">
-    This guide assumes you already enabled <a href="theme/customization/enable-customizable-theme">Theme Customization</a> 
-    and reviewed <a href="theme/design-system/design-system-theme">Design System Theme</a> rules.
+    This guide assumes you already enabled <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
+    and reviewed <a href="https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
   </div>
 </div>
 

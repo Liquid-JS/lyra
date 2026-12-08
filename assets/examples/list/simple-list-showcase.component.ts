@@ -3,6 +3,7 @@ import { NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComp
 import { fruits } from './fruits-list'
 
 @Component({
+    selector: 'nb-simple-list-showcase',
     templateUrl: './simple-list-showcase.component.html',
     styleUrls: ['./simple-list-showcase.component.scss'],
     imports: [NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent]

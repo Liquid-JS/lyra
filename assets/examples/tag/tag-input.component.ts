@@ -12,6 +12,7 @@ import {
 import { trees } from './trees-list'
 
 @Component({
+    selector: 'nb-tag-input',
     templateUrl: './tag-input.component.html',
     imports: [
         NbCardComponent,

@@ -1,0 +1,1 @@
+import{t as v}from"./chunk-6Ujh575U.js";import"./chunk-P-0p3TLV.js";import"./main-AZNUKQKH.js";export{v as CalendarWithoutNavigationComponent};

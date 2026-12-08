@@ -1,0 +1,1 @@
+import{V as Ar,qs as yv,zi as G_}from"./main-AZNUKQKH.js";var r=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=G_({type:n,selectors:[[`nb-playground-auth`]],decls:1,vars:0,template:function(e,m){e&1&&yv(0,`router-outlet`)},dependencies:[Ar],encapsulation:2})}};export{r as AuthPlaygroundComponent};

@@ -168,12 +168,14 @@ the row, e.g. a time at its end, the whole row selecting it:
 
 ### Inputs
 
+- `aria-label`: `string` — The radio's name for screen readers where it has no text of its own, e.g. a colour swatch: its native input takes it.
+- `aria-labelledby`: `string` — Id of the element that names the radio: its native input takes it. Bind it as `[aria-labelledby]` (or set it as a plain attribute); `[attr.aria-labelledby]` bypasses the radio.
 - `checked`: `boolean` — Whether the radio is checked. Inside `nb-radio-group`, the group's value decides; a checked radio sets the group's value when the group has none.
 - `disabled`: `boolean` — Disables the radio. Inside `nb-radio-group`, the group's `disabled` takes precedence once it's set.
 - `fullWidth`: `boolean` — Spans its row, its text the room beside the circle, e.g. for content at the row's end.
 - `name`: `string` — The native input's name; inside `nb-radio-group`, the group's name is used.
 - `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium` (default), `large` or `giant`; in a group, the group's.
-- `status`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`; in a group, the group's.
+- `status`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`. In a group, the group's, unless it's set, e.g. on a highlighted option; while the group's `nbValidation` shows errors or success, its status.
 - `value`: `unknown` — The value the group takes when the radio is checked.
 
 ### Outputs
@@ -472,6 +474,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-radio-statuses',
     templateUrl: './radio-statuses.component.html',
     styleUrls: ['./radio-statuses-group.component.scss'],
     imports: [NbCardComponent, NbCardBodyComponent, NbRadioGroupComponent, NbRadioComponent]
@@ -566,6 +569,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-radio-disabled-group',
     templateUrl: './radio-disabled-group.component.html',
     styles: `
     :host {
@@ -643,6 +647,7 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { NbCardComponent, NbCardBodyComponent, NbRadioGroupComponent, NbRadioComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-radio-form',
     templateUrl: './radio-form.component.html',
     styleUrls: ['./radio-form.component.scss'],
     imports: [
@@ -711,7 +716,7 @@ p {
 - `disabled`: `boolean | undefined` — Disables the radios. Unset by default, which leaves each radio's own `disabled`.
 - `name`: `string` — The radios' native name; the group gives them one of its own without it.
 - `size`: `NbComponentSize | undefined` — The radios' size: `tiny`, `small`, `medium` (default), `large` or `giant`.
-- `status`: `NbComponentOrCustomStatus` — The radios' status: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`. With `nbValidation`, the validation status takes over while the control shows errors or success.
+- `status`: `NbComponentOrCustomStatus` — The radios' status: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`; a radio's own, where it's set, e.g. on a highlighted option, is its. With `nbValidation`, the validation status takes over while the control shows errors or success.
 - `value`: `unknown` — The value of the checked radio; a form's value takes over once it's written.
 
 ### Outputs

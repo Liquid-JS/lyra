@@ -1,0 +1,1 @@
+var a=`<rect width="24" height="24" opacity="0"/><path d="M12 2a10 10 0 0 1 0 20a10 10 0 0 1 0-20zM7 13a5 5 0 0 0 10 0z"/>`;export{a as default};

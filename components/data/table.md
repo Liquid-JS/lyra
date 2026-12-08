@@ -329,6 +329,76 @@ export class TableServerComponent {
 
 `table/table-users.ts`, as above.
 
+With `infinite`, the data source shows more rows after the ones shown, in place of a pagination: `loadMore()` loads
+the next page, e.g. as `nbInfiniteList` on what scrolls the table reaches its end, and the table shows a spinner row
+while it does. It's the same for rows in the browser, with a `pageSize`.
+
+### Example: Infinite scrolling
+
+`table/table-infinite.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { delay, Observable, of } from 'rxjs'
+import { NbCardModule, NbDataTableModule, NbListModule, nbTableDataSource, NbTablePage, NbTableQuery } from '@liquid-js/lyr-core'
+
+import { TABLE_USERS, TableUser } from './table-users'
+
+/** A server's users endpoint, here answered in the browser after a moment. */
+function fetchUsers({ page, pageSize, sort }: NbTableQuery<void>): Observable<NbTablePage<TableUser>> {
+    const users = [...TABLE_USERS].sort((a, b) => {
+        if (!sort) {
+            return 0
+        }
+        const order = String(a[sort.column as keyof TableUser]).localeCompare(String(b[sort.column as keyof TableUser]))
+        return sort.direction === 'asc' ? order : -order
+    })
+    return of({ rows: users.slice(page * pageSize, (page + 1) * pageSize), total: users.length }).pipe(delay(800))
+}
+
+@Component({
+    selector: 'nb-table-infinite',
+    template: `
+    <nb-card>
+      <div class="rows" nbInfiniteList [threshold]="100" (bottomThreshold)="source.loadMore()">
+        <table nbTable [dataSource]="source" [nbSort]="source">
+          <ng-container nbColumnDef="name">
+            <th nbHeaderCell *nbHeaderCellDef nbSortHeader>Name</th>
+            <td nbCell *nbCellDef="let user; of: source">{{ user.name }}</td>
+          </ng-container>
+          <ng-container nbColumnDef="city">
+            <th nbHeaderCell *nbHeaderCellDef nbSortHeader>City</th>
+            <td nbCell *nbCellDef="let user; of: source">{{ user.city }}</td>
+          </ng-container>
+          <ng-container nbColumnDef="role">
+            <th nbHeaderCell *nbHeaderCellDef>Role</th>
+            <td nbCell *nbCellDef="let user; of: source">{{ user.role }}</td>
+          </ng-container>
+          <tr nbHeaderRow *nbHeaderRowDef="columns"></tr>
+          <tr nbRow *nbRowDef="let user; of: source; columns: columns"></tr>
+          <tr *nbNoDataRow>
+            <td nbNoDataCell>{{ source.loading() ? 'Loading…' : 'No users' }}</td>
+          </tr>
+        </table>
+      </div>
+    </nb-card>
+  `,
+    styles: `
+    .rows {
+      max-height: 20rem;
+      overflow: auto;
+    }
+  `,
+    imports: [NbCardModule, NbDataTableModule, NbListModule]
+})
+export class TableInfiniteComponent {
+    readonly columns = ['name', 'city', 'role']
+    readonly source = nbTableDataSource({ load: fetchUsers, pageSize: 8, infinite: true })
+}
+```
+
+`table/table-users.ts`, as above.
+
 `nb-select-column` adds a column of checkboxes, with one in the header for all the rows of the page; the data
 source's `selection()` has the selected rows, which a new page, order or filters clear. A detail row
 (`*nbDetailRowDef`) shows under a row while it's expanded, e.g. by a button with `[nbExpandRow]="user"`:
@@ -502,11 +572,18 @@ and `rowId`, a row's identity, which keeps it selected and expanded when the row
 rows in the browser are all shown, until a `nb-pagination [for]` pages them by its own `pageSize`; a server's come
 10 at a time.
 
+With `infinite`, `loadMore()` shows the next page's rows after the ones shown, e.g. as `nbInfiniteList` reaches the
+table's end, in place of a pagination; the table shows a spinner row while they load, and `done()` says when all are
+shown. New filters, a new order or new params start from the first page again, and the selection and the expanded
+rows stay as more rows load.
+
 ### Properties
 
+- `done`: `Signal<boolean>` — Whether an infinite table shows all the rows, so `loadMore()` has nothing more to show.
 - `error`: `Signal<unknown>` — What the last load failed with, until the next one succeeds.
 - `expanded`: `Signal<ReadonlyArray<T>>` — The expanded rows of the page; a new page, page size, order, filters or params collapse them.
 - `filters`: `WritableSignal<NbTableFilters>` — The filters; a change goes back to the first page.
+- `infinite`: `boolean` — Whether `loadMore()` shows more rows, after the ones shown, instead of pages in place of each other.
 - `loading`: `Signal<boolean>` — Whether a page is loading from the server.
 - `page`: `WritableSignal<number>` — The page, from 0; new filters, order or params go back to the first page.
 - `pageSize`: `WritableSignal<number>` — Rows on a page; `Infinity` for all of them.
@@ -522,7 +599,8 @@ rows in the browser are all shown, until a `nb-pagination [for]` pages them by i
 - `expand(row: T, expanded: ): void` — Expands a row's details, or with `expanded` false collapses them.
 - `isExpanded(row: T): boolean`
 - `isSelected(row: T): boolean`
-- `reload(): void` — Loads the page again, e.g. after the server's data changed.
+- `loadMore(): void` — Shows the next page's rows after the ones shown, in an infinite table, or after a failed load tries its page again; does nothing while a page loads or when all the rows are shown.
+- `reload(): void` — Loads the page again, e.g. after the server's data changed; an infinite table's rows from the first page.
 - `select(row: T, selected: ): void` — Selects a row, or with `selected` false deselects it.
 - `selectAll(selected: ): void` — Selects all rows of the page, or deselects them when they all are.
 - `setFilter(name: string, value: unknown): void` — Sets one filter; empty values filter nothing.

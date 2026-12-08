@@ -53,10 +53,22 @@ who ask their system for reduced motion.
 <nb-icon icon="heart-outline" [options]="{ animation: { type: 'pulse', infinite: true, hover: false } }" />
 ```
 
-### Only the icons an app uses
+### How the icons load
 
-`provideNbIcons()` brings all the icons into the app's bundle (about 50 kB compressed). An app that knows every icon
-name it uses can register just those instead; each icon is exported as `nbIcon` and its name in PascalCase:
+`provideNbIcons()` keeps the icons out of the app's bundle: each is a file of its own, which the browser loads the first
+time the icon is shown. A server-rendered or prerendered page comes with its icons, so they show at once and aren't
+loaded again.
+
+Icons that should show the moment the app starts, without a server-rendered page, can come with the bundle instead.
+Each icon is exported as `nbIcon` and its name in PascalCase:
+
+```ts
+import { nbIconMenuOutline, provideNbIcons } from '@liquid-js/lyr-icons';
+
+providers: [provideNbIcons({ extra: { 'menu-outline': nbIconMenuOutline } })];
+```
+
+An app that knows every icon name it uses can register just those, all in the bundle, and leave the others out:
 
 ```ts
 import { nbIconStar, nbIconStarOutline, provideNbIconSet } from '@liquid-js/lyr-icons';
@@ -64,7 +76,7 @@ import { nbIconStar, nbIconStarOutline, provideNbIconSet } from '@liquid-js/lyr-
 providers: [provideNbIconSet({ star: nbIconStar, 'star-outline': nbIconStarOutline })];
 ```
 
-An icon that's left out renders nothing.
+An icon that's left out renders nothing. `provideNbIconSet(NB_ICONS)` bundles them all.
 
 ## Your own icons
 
@@ -126,6 +138,16 @@ providers: [
 
 ```html
 <nb-icon icon="facebook" pack="social-networks" />
+```
+
+An icon can also load when it's first shown, from a module with it as the default export, e.g. one an app writes for
+each icon:
+
+```ts
+registerSvgPack('social-networks', {
+  facebook: () => import('./icons/facebook'),
+  twitter: () => import('./icons/twitter'),
+});
 ```
 
 A pack's `createIcon` parameter makes icons of its markup some other way, e.g. wrapping it in an `<svg>` of the pack's

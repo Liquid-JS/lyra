@@ -36,6 +36,7 @@ const DISABLED: StateColumn = { label: 'Disabled', disabled: true }
  * own styles for each, which the docs' theme editor shows its theme on.
  */
 @Component({
+    selector: 'nb-theme-editor-states',
     templateUrl: './theme-editor-states.component.html',
     styleUrls: ['./theme-editor-states.component.scss'],
     imports: [
