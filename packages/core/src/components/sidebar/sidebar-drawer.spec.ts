@@ -21,6 +21,25 @@ class DrawerHostComponent {
     readonly state = signal<'expanded' | 'collapsed'>('expanded')
 }
 
+@Component({
+    template: `
+    <div class="nb-theme-default">
+      <nb-layout>
+        <nb-layout-header fixed>Acme <button class="toggle" type="button">Menu</button></nb-layout-header>
+        <nb-sidebar fixed [closeOnNavigation]="closes()" tag="menu" [state]="state()"><a href="#home">Home</a></nb-sidebar>
+        <nb-layout-column>Page</nb-layout-column>
+      </nb-layout>
+    </div>
+  `,
+    styleUrl: './sidebar-drawer.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbLayoutModule, NbSidebarModule]
+})
+class OverlayHostComponent {
+    readonly state = signal<'expanded' | 'collapsed'>('collapsed')
+    readonly closes = signal(true)
+}
+
 describe('nb-sidebar drawer', () => {
     it('should lie over a fixed header while it\'s open, from the top of the screen', async () => {
         TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), DrawerHostComponent] })
@@ -70,6 +89,45 @@ describe('nb-sidebar drawer', () => {
         await fixture.whenStable()
         expect(sidebar.classList).not.toContain('drawer')
         expect(document.activeElement).toBe(toggle)
+        fixture.destroy()
+    })
+
+    it('should close a fixed sidebar that closes itself on navigation on Escape too, and only such a one', async () => {
+        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), OverlayHostComponent] })
+        const fixture = TestBed.createComponent(OverlayHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const element: HTMLElement = fixture.nativeElement
+        const sidebar = element.querySelector('nb-sidebar') as HTMLElement
+        const toggle = element.querySelector('button.toggle') as HTMLButtonElement
+        const escape = async () => {
+            document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+            fixture.detectChanges()
+            await fixture.whenStable()
+        }
+        toggle.focus()
+        fixture.componentInstance.state.set('expanded')
+        fixture.detectChanges()
+        await fixture.whenStable()
+        expect(sidebar.classList).toContain('expanded')
+        expect(sidebar.classList).not.toContain('drawer');
+        (element.querySelector('nb-sidebar a') as HTMLAnchorElement).focus()
+
+        await escape()
+        expect(sidebar.classList).toContain('collapsed')
+        expect(document.activeElement).toBe(toggle)
+
+        // One that stays open otherwise stays open on Escape too.
+        fixture.componentInstance.closes.set(false)
+        fixture.componentInstance.state.set('collapsed')
+        fixture.detectChanges()
+        fixture.componentInstance.state.set('expanded')
+        fixture.detectChanges()
+        await fixture.whenStable()
+        await escape()
+        expect(sidebar.classList).toContain('expanded')
         fixture.destroy()
     })
 })

@@ -113,7 +113,9 @@ export class NbSidebarFooterComponent {}
  * when it's expanded: `closeOnNavigation` closes it when the router navigates or a link or an action in it is picked,
  * e.g. a menu item that opens a dialog, and
  * `closeOnOutsideClick` when the user clicks outside it. It then compacts on tablets and collapses otherwise. A
- * click that expands the sidebar, e.g. on a toggle button in the header, doesn't close it.
+ * click that expands the sidebar, e.g. on a toggle button in the header, doesn't close it. Either also closes it on
+ * Escape, giving the focus back to what had it as it opened, as a drawer does, e.g. a phone's menu under a `fixed`
+ * header.
  *
  * A `drawer` lies over the page and its header while it's expanded, from the top of the screen, with a backdrop that
  * closes it, as a phone's menu does: a `fixed`
@@ -288,6 +290,9 @@ export class NbSidebarComponent {
      */
     readonly swipeToOpen = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
+    /** Whether it's expanded over the content now, and closes itself on navigation or an outside click. */
+    protected readonly closesOverlay = computed(() => this.isFixed() && this.expanded() && (this.closeOnNavigation() || this.closeOnOutsideClick()))
+
     /** Whether it's open as a drawer now. */
     readonly drawerOpen = computed(
         () => this.drawer() && this.expanded() && (this.responsive() ? this.responsiveState() === 'mobile' : this.isFixed())
@@ -341,16 +346,22 @@ export class NbSidebarComponent {
 
         this.subscribeToMediaQueryChange()
 
-        // An open drawer closes on Escape, as overlays do, giving the focus back to where it was as the drawer opened.
+        // An open drawer closes on Escape, as overlays do, giving the focus back to where it was as the drawer opened, and
+        // so does an expanded one over the content that closes itself otherwise too, e.g. a phone's menu.
         afterRenderEffect((onCleanup) => {
-            if (!this.drawerOpen()) {
+            const drawer = this.drawerOpen()
+            if (!drawer && !this.closesOverlay()) {
                 return
             }
             const host = this.element.nativeElement as HTMLElement
             const opener = this.document.activeElement as HTMLElement | null
             const escape = this.escapeStack.add(() => {
                 const focusInside = host.contains(this.document.activeElement)
-                this.collapse()
+                if (drawer) {
+                    this.collapse()
+                } else {
+                    this.closeOverlay()
+                }
                 if (focusInside && opener?.isConnected && !host.contains(opener)) {
                     opener.focus()
                 }
