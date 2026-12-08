@@ -20,7 +20,9 @@ $grid-breakpoints: (
     xxxl: 1600px,
 );
 
-$nb-enabled-themes: (docs-home, docs-page);
+// The docs' own themes, and Lyra's default one for the examples shown in the pages, which a prerendered page needs
+// from its first paint; an example's other themes load once it's switched to one.
+$nb-enabled-themes: (docs-home, docs-page, default);
 
 $nb-themes: nb-register-theme(
     (
@@ -114,6 +116,12 @@ $nb-themes: nb-register-theme(
         card-header-font-weight: bold,
         card-header-fg-heading: black,
         card-margin: 2.5rem,
+        // The page's contents beside it are links in a column, with a dash at the one in view rather than a line along
+        // them, which the page draws itself.
+        toc-text-line-height: 1.25rem,
+        toc-item-padding: 0,
+        toc-item-indent: 0,
+        toc-border-width: 0,
         footer-shadow: none,
         footer-text-color: color-fg-heading-light
     ),

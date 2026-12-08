@@ -252,7 +252,7 @@ export class NgdExampleComponent implements OnInit, AfterViewInit {
     /**
      * The page's title and metadata as it changes: an example app's page as the made-up app would title it, marked as
      * Lyra's example, with a description that says it's a mockup and its picture for link previews; any other example by
-     * its name. Search engines leave them out: the docs pages, which show them in frames, are what they list.
+     * its name. Search engines leave them out: the docs pages, which show them, are what they list.
      */
     private describePage() {
         const seo = inject(NgdSeoService)

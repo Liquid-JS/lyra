@@ -25,7 +25,8 @@ export const appConfig: ApplicationConfig = {
     providers: [
         provideZonelessChangeDetection(),
         provideHttpClient(withInterceptorsFromDi()),
-        // A prerendered page carries on in the browser where it left off, and replays what was clicked before it did.
+        // A prerendered page carries on in the browser where it left off, and replays what was clicked before it did. Its
+        // examples' code loads, and their markup is hydrated, as they scroll into view.
         provideClientHydration(withEventReplay()),
         provideRouter(routes),
         // Installable and readable offline once a build is published; registered once the app has settled, so it

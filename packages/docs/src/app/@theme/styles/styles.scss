@@ -1,3 +1,4 @@
+@use "sass:meta";
 @use "themes" as *;
 @use "buttons";
 @use "reboot";
@@ -6,50 +7,29 @@
 @use "../../../../../core/src/styles/globals";
 @use "../../../../../core/src/styles/global/components" as *;
 @use "../../../../../core/src/styles/global/typography/typography";
+@use "../../../../../playground/src/playground/styles/example-helpers" as helpers;
 
 // Normalize, helper classes and the overlays' structure, once for the page.
 @include globals.nb-theme-base;
 
-// Loaded before the theme, as Bootstrap's stylesheet was, so the theme's own rules win.
-@include reboot.nbd-reboot;
+// Loaded before the theme, as Bootstrap's stylesheet was, so the theme's own rules win. The docs' alone: an example in
+// a page has the element styles an app has.
+@scope (body) to ([data-example]) {
+    @include reboot.nbd-reboot;
+}
+
+// The docs' code highlighting, not an example's, which highlights its code as its app does.
+@scope (body) to ([data-example]) {
+    @include meta.load-css("highlight-dracula");
+}
 
 @include nb-install {
-    @include nb-layout-theme;
-    @include nb-sidebar-theme;
-    @include nb-card-theme;
-    @include nb-menu-theme;
-    @include nb-actions-theme;
-    @include nb-search-theme;
-    @include nb-icon-theme;
-    @include nb-input-theme;
+    // Every component's styles, as an app has them: the docs' own pages use some, and the examples shown in them any.
+    @include nb-theme-components;
     @include typography.nb-typography;
-    @include nb-buttons-theme;
-    @include nb-select-theme;
-    @include nb-option-list-theme;
-    @include nb-input-theme;
-    @include nb-overlay-theme;
-    @include nb-spinner-theme;
 
-    // The icon browser's search and style toggle.
-    @include nb-form-field-theme;
-    @include nb-buttons-toggle-theme;
-    @include nb-buttons-group-theme;
-
-    // The theme editor's sliders, checkbox and export tabs.
-    @include nb-slider-theme;
-    @include nb-tabset-theme;
-    @include nb-checkbox-theme;
-
-    // The header's More menu.
-    @include nb-context-menu-theme;
-
-    // The example gallery's dots.
-    @include nb-page-indicator-theme;
-
-    // The icon browser's names, and its dialog's toggle and toasts.
-    @include nb-tooltip-theme;
-    @include nb-toggle-theme;
-    @include nb-toast-theme;
+    // The examples' helper classes, e.g. rows of items.
+    @include helpers.nb-example-helpers;
 
     @include buttons.nbd-buttons;
     @include common.nbd-common;

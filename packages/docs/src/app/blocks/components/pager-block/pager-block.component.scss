@@ -17,8 +17,9 @@
             visibility: hidden;
         }
 
+        // As far in as the page's cards' text, by the page's content inset.
         a {
-            padding: 2rem;
+            padding: 2rem var(--ngd-content-inset, 2rem);
             text-decoration: none;
             color: $text-fg;
             height: 100%;
@@ -50,21 +51,13 @@
         }
     }
 
+    // Side by side as far apart as the page's cards are one above another.
     @include media-breakpoint-up(sm) {
         flex-direction: row;
         flex-wrap: wrap;
+        column-gap: nb-theme(card-margin-bottom);
 
         ::ng-deep nb-card {
-            margin-left: 1rem;
-
-            &:first-child {
-                margin-left: 0;
-            }
-
-            a {
-                padding: 2rem 3rem 2rem 2rem;
-            }
-
             .page-title {
                 font-size: 1.5rem;
                 margin-bottom: 0.6rem;

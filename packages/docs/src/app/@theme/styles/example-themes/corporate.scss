@@ -1,0 +1,7 @@
+// The corporate theme's variables for the examples in the docs' pages, loaded once an example is switched to it.
+@use "../../../../../../core/src/styles/theming" as *;
+@use "../../../../../../core/src/styles/themes";
+
+$nb-enabled-themes: (corporate);
+
+@include nb-install;

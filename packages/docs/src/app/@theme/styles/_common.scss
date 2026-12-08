@@ -35,19 +35,4 @@
     ngd-md-block h2 {
         scroll-margin-top: 8.75rem;
     }
-
-    // As Lyra's own: pinned to its containing block's start, so a hidden label in a wide, scrolling table doesn't
-    // widen the page.
-    .visually-hidden {
-        position: absolute !important;
-        inset-inline-start: 0;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        padding: 0;
-        border: 0;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
 }

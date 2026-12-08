@@ -1,4 +1,3 @@
-@use "sass:map";
 @use "../../../@theme/styles/themes" as *;
 @use "../../../../../../core/src/styles/globals" as *;
 
@@ -8,16 +7,23 @@
 
     display: flex;
     flex-direction: column;
-    padding: 0.5rem 1rem 2.5rem 1.5rem;
+
+    // Everything 1.5rem from the block's edges and from each other: the example sets itself in by 1rem, as its page's
+    // layout column does, so the block adds 0.5rem around it, and the header, its title and actions, 1rem more.
+    padding: 1rem 0.5rem 0.5rem;
     border-radius: 0.5rem;
     position: relative;
+
+    // In the example's theme's background, as the block is in its theme, so the example blends into it.
+    background-color: var(--layout-background-color);
 
     .header {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 1.875rem;
+        padding-inline: 1rem;
+        margin-bottom: 0.5rem;
     }
 
     .title,
@@ -27,6 +33,7 @@
 
     .title {
         margin-right: 1rem;
+        color: var(--text-basic-color);
         font-weight: bold;
         text-transform: capitalize;
     }
@@ -83,16 +90,27 @@
         }
     }
 
-    // Each theme's own layout background and text, so the example blends into the block around it.
-    @each $name in (default, dark, cosmic, corporate, material-light, material-dark) {
-        $theme: nb-process-theme(map.get($nb-themes, $name));
+    // An example in the page, as the playground's layout shows one: in its theme's text and background, with the
+    // layout's padding.
+    .example {
+        background-color: var(--layout-background-color);
+        color: var(--layout-text-color);
+        font-family: var(--layout-text-font-family);
+        font-size: var(--layout-text-font-size);
+        font-weight: var(--layout-text-font-weight);
+        line-height: var(--layout-text-line-height);
 
-        &.theme-#{$name} {
-            background-color: map.get($theme, layout-background-color);
+        // The container the example's sizes are shares of, and what it fixes to the screen is in, e.g. a floating chat.
+        // Not the element around it, whose overlays, e.g. a select's options, are where the screen puts them.
+        > ngd-live-examples {
+            padding: 1rem;
+            container-type: inline-size;
+        }
 
-            .title {
-                color: map.get($theme, text-basic-color);
-            }
+        // The elements that pick the example are blocks, which the page watches to load the example as it scrolls into
+        // view.
+        ::ng-deep .ngd-examples {
+            display: block;
         }
     }
 
@@ -131,9 +149,14 @@
         }
     }
 
+    // On a phone, the example's own padding alone sets it in from the block's edges, and the title and actions line
+    // up with it, 1rem from the edges: the block's padding on top of the card's and the example's would leave the
+    // example little room.
     @include media-breakpoint-down(sm) {
+        padding: 0.5rem 0 0;
 
         .header {
+            margin-bottom: 0;
         }
     }
 

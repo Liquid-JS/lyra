@@ -1,0 +1,7 @@
+// The cosmic theme's variables for the examples in the docs' pages, loaded once an example is switched to it.
+@use "../../../../../../core/src/styles/theming" as *;
+@use "../../../../../../core/src/styles/themes";
+
+$nb-enabled-themes: (cosmic);
+
+@include nb-install;

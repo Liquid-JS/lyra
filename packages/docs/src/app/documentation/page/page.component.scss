@@ -40,230 +40,243 @@
             margin: 0;
         }
 
-        ::ng-deep nb-card {
-            nb-card-header {
-                padding-inline: var(--ngd-content-inset);
-            }
-
-            nb-card-body {
-                padding: 2rem var(--ngd-content-inset);
-
-                > *:last-child {
-                    margin-bottom: 0 !important;
-
-                    *:last-child {
-                        margin-bottom: 0 !important;
+        // A card's article: its headings, text, lists, tables and code, but not an example shown in it, which looks as it
+        // would in an app. Scoped from the page, as the article's elements come from other components.
+        @at-root {
+            @scope (ngd-page .middle-column nb-card:not([data-example] *)) to ([data-example]) {
+                ::ng-deep {
+                    nb-card-header {
+                        padding-inline: var(--ngd-content-inset);
                     }
-                }
-            }
 
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            h6 {
-                margin-bottom: 1.25rem;
+                    nb-card-body {
+                        padding: 2rem var(--ngd-content-inset);
 
-                &:first-child {
-                    margin-top: 0;
-                }
+                        > *:last-child {
+                            margin-bottom: 0 !important;
 
-                &:not(:first-child) {
-                    margin-top: 3rem;
-                }
-            }
-
-            // A card header's title sits in the header's padding, as on a page without the side column.
-            nb-card-header :is(h1, h2, h3, h4, h5, h6) {
-                margin-bottom: 0;
-            }
-
-            h1,
-            h2,
-            h3 {
-                font-family: nb-theme(text-heading-4-font-family);
-                font-size: nb-theme(text-heading-4-font-size);
-                font-weight: nb-theme(text-heading-4-font-weight);
-                line-height: nb-theme(text-heading-4-line-height);
-            }
-
-            h3 {
-                color: $heading-light;
-            }
-
-            p {
-                font-size: 0.9375rem;
-                line-height: 1.5;
-            }
-
-            img {
-                max-width: 100%;
-            }
-
-            pre {
-                margin-bottom: 2rem;
-            }
-
-            code {
-                background: $code-bg;
-                color: $code-fg;
-                padding: 0.125rem 0.5rem;
-                border-radius: 0.25rem;
-            }
-
-            code.hljs {
-                color: #f8f8f2;
-                padding: 2rem 2.5rem;
-                border-radius: 8px;
-                background: $code-block-bg;
-                font-size: 0.875rem;
-            }
-
-            ::ng-deep {
-                .widget-block {
-                    display: block;
-                    margin-bottom: 2rem;
-                }
-
-                ngd-styles-table-block :is(.table-scroll, table) {
-                    margin-bottom: 0;
-                }
-            }
-
-            // A table's box, which scrolls sideways where the table is wider than the card, e.g. on a phone, so the card
-            // doesn't; it takes the table's space below.
-            .table-scroll {
-                overflow-x: auto;
-                margin-bottom: 3rem;
-
-                > table {
-                    margin-bottom: 0;
-                }
-            }
-
-            // A long name in a heading, e.g. a component's, breaks rather than run past a phone's card.
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            h6 {
-                overflow-wrap: break-word;
-            }
-
-            table {
-                font-size: 0.9375rem;
-                width: 100%;
-                margin-bottom: 3rem;
-
-                thead {
-                    color: $table-head-fg;
-                    border-bottom: $table-border;
-
-                    td {
-                        padding: 1rem 0.5rem;
+                            *:last-child {
+                                margin-bottom: 0 !important;
+                            }
+                        }
                     }
-                }
 
-                tr {
-                    border-bottom: $table-border;
+                    h1,
+                    h2,
+                    h3,
+                    h4,
+                    h5,
+                    h6 {
+                        margin-bottom: 1.25rem;
 
-                    &:last-child {
-                        border: none;
+                        &:first-child {
+                            margin-top: 0;
+                        }
+
+                        &:not(:first-child) {
+                            margin-top: 3rem;
+                        }
+                    }
+
+                    // A card header's title sits in the header's padding, as on a page without the side column.
+                    nb-card-header :is(h1, h2, h3, h4, h5, h6) {
+                        margin-bottom: 0;
+                    }
+
+                    h1,
+                    h2,
+                    h3 {
+                        font-family: nb-theme(text-heading-4-font-family);
+                        font-size: nb-theme(text-heading-4-font-size);
+                        font-weight: nb-theme(text-heading-4-font-weight);
+                        line-height: nb-theme(text-heading-4-line-height);
+                    }
+
+                    h3 {
+                        color: $heading-light;
                     }
 
                     p {
-                        margin-bottom: 0;
-                    }
-                }
-
-                td {
-                    padding: 1rem 0.5rem;
-
-                    &:first-child {
-                        font-weight: 500;
-                    }
-                }
-
-                &.striped {
-                    tbody tr:nth-child(odd) {
-                        background: $table-stripe-bg;
+                        font-size: 0.9375rem;
+                        line-height: 1.5;
                     }
 
-                    td {
-                        padding: 1rem 0.5rem;
+                    img {
+                        max-width: 100%;
                     }
-                }
-            }
 
-            // The article's lists; a tab bar is a list too, with spacing of its own.
-            ul:not(nb-tabset ul) {
-                margin-bottom: 1.5rem;
+                    pre {
+                        margin-bottom: 2rem;
+                    }
 
-                ul {
-                    padding-left: 2.5rem;
-                    list-style-type: none;
+                    code {
+                        background: $code-bg;
+                        color: $code-fg;
+                        padding: 0.125rem 0.5rem;
+                        border-radius: 0.25rem;
+                    }
 
-                    & > li {
-                        text-indent: -5px;
-                        position: relative;
-                        margin-bottom: 0;
+                    code.hljs {
+                        color: #f8f8f2;
+                        padding: 2rem 2.5rem;
+                        border-radius: 8px;
+                        background: $code-block-bg;
+                        font-size: 0.875rem;
+                    }
 
-                        &:before {
-                            content: "-";
-                            position: absolute;
-                            left: -1.25rem;
+                    ::ng-deep {
+                        .widget-block {
+                            display: block;
+                            margin-bottom: 2rem;
+                        }
+
+                        ngd-styles-table-block :is(.table-scroll, table) {
+                            margin-bottom: 0;
                         }
                     }
+
+                    // A table's box, which scrolls sideways where the table is wider than the card, e.g. on a phone, so the card
+                    // doesn't; it takes the table's space below.
+                    .table-scroll {
+                        overflow-x: auto;
+                        margin-bottom: 3rem;
+
+                        > table {
+                            margin-bottom: 0;
+                        }
+                    }
+
+                    // A long name in a heading, e.g. a component's, breaks rather than run past a phone's card.
+                    h1,
+                    h2,
+                    h3,
+                    h4,
+                    h5,
+                    h6 {
+                        overflow-wrap: break-word;
+                    }
+
+                    table {
+                        font-size: 0.9375rem;
+                        width: 100%;
+                        margin-bottom: 3rem;
+
+                        thead {
+                            color: $table-head-fg;
+                            border-bottom: $table-border;
+
+                            td {
+                                padding: 1rem 0.5rem;
+                            }
+                        }
+
+                        tr {
+                            border-bottom: $table-border;
+
+                            &:last-child {
+                                border: none;
+                            }
+
+                            p {
+                                margin-bottom: 0;
+                            }
+                        }
+
+                        td {
+                            padding: 1rem 0.5rem;
+
+                            &:first-child {
+                                font-weight: 500;
+                            }
+                        }
+
+                        &.striped {
+                            tbody tr:nth-child(odd) {
+                                background: $table-stripe-bg;
+                            }
+
+                            td {
+                                padding: 1rem 0.5rem;
+                            }
+                        }
+                    }
+
+                    // The article's lists; a tab bar is a list too, with spacing of its own.
+                    ul:not(nb-tabset ul) {
+                        margin-bottom: 1.5rem;
+
+                        ul {
+                            padding-left: 2.5rem;
+                            list-style-type: none;
+
+                            & > li {
+                                text-indent: -5px;
+                                position: relative;
+                                margin-bottom: 0;
+
+                                &:before {
+                                    content: "-";
+                                    position: absolute;
+                                    left: -1.25rem;
+                                }
+                            }
+                        }
+
+                        li {
+                            font-size: 0.9375rem;
+                            line-height: 1.5;
+                            margin-bottom: 1.5rem;
+                        }
+                    }
+
+                    // A box in the text as an example is one: as far in from its edges, as round, and as far from
+                    // what follows; its title as far above its text as the page's paragraphs are apart.
+                    .note {
+                        padding: 1.5rem;
+                        border-radius: 0.5rem;
+                        margin-bottom: 2rem;
+
+                        .note-title {
+                            font-weight: 500;
+                            text-transform: uppercase;
+                            margin-bottom: 1rem;
+                        }
+
+                        .note-body {
+                            font-size: 0.875rem;
+                            line-height: 1.5;
+                        }
+
+                        .backend-bundle-link {
+                            color: nb-theme(color-success-500);
+                        }
+
+                        &.note-info {
+                            color: $note-fg-info;
+                            background-color: $note-bg-info;
+                        }
+
+                        &.note-warning {
+                            color: $note-fg-warning;
+                            background-color: $note-bg-warning;
+                        }
+
+                        // On a phone, as an example's box is.
+                        @include media-breakpoint-down(sm) {
+                            padding: 1rem;
+                        }
+                    }
+
+                    .color-swatch {
+                        display: inline-block;
+                        border: 1px solid black;
+                        width: 0.875rem;
+                        height: 0.875rem;
+                        margin-left: 7px;
+                        margin-bottom: -2px;
+                        border-radius: 2px;
+                    }
                 }
-
-                li {
-                    font-size: 0.9375rem;
-                    line-height: 1.5;
-                    margin-bottom: 1.5rem;
-                }
-            }
-
-            .note {
-                padding: 1.25rem 3rem 1.5rem 1.25rem;
-                border-radius: 0.25rem;
-                margin-bottom: 3rem;
-
-                .note-title {
-                    font-weight: 500;
-                    text-transform: uppercase;
-                    margin-bottom: 1.5rem;
-                }
-
-                .note-body {
-                    font-size: 0.875rem;
-                    line-height: 1.5;
-                }
-
-                .backend-bundle-link {
-                    color: nb-theme(color-success-500);
-                }
-
-                &.note-info {
-                    color: $note-fg-info;
-                    background-color: $note-bg-info;
-                }
-
-                &.note-warning {
-                    color: $note-fg-warning;
-                    background-color: $note-bg-warning;
-                }
-            }
-
-            .color-swatch {
-                display: inline-block;
-                border: 1px solid black;
-                width: 0.875rem;
-                height: 0.875rem;
-                margin-left: 7px;
-                margin-bottom: -2px;
-                border-radius: 2px;
             }
         }
     }
@@ -284,16 +297,6 @@
 
     @include media-breakpoint-up(md) {
         --ngd-content-inset: 2rem;
-
-        .middle-column ::ng-deep nb-card {
-            nb-card-header {
-                padding-inline-end: 3rem;
-            }
-
-            nb-card-body {
-                padding-inline-end: 3rem;
-            }
-        }
     }
 
     @include media-breakpoint-up(lg) {

@@ -1,0 +1,74 @@
+// Written by scripts/docs/live-examples.ts from the playground's routes; run it after adding an example.
+import { Component, input } from '@angular/core'
+import { DIALOG_ROUTES } from '../../../../../playground/src/playground/with-layout/dialog/dialog.routes'
+import { DialogAutoFocusComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-auto-focus.component'
+import { DialogBackdropClickComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-backdrop-click.component'
+import { DialogEscComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-esc.component'
+import { DialogHasBackdropComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-has-backdrop.component'
+import { DialogResultComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-result.component'
+import { DialogScrollComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-scroll.component'
+import { DialogShowcaseComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-showcase.component'
+import { DialogTemplateComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-template.component'
+import { DialogConfirmComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-confirm.component'
+import { DialogPositionComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-position.component'
+import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
+
+/** The dialog examples, by id, with the providers their routes give them. */
+@Component({
+    selector: 'ngd-dialog-examples',
+    host: { class: 'ngd-examples' },
+    template: `
+    <ng-container *ngdExampleEnvironment="providers; host: host()">
+      @switch (id()) {
+        @case ('dialog/dialog-auto-focus.component') {
+          <nb-dialog-auto-focus />
+        }
+        @case ('dialog/dialog-backdrop-click.component') {
+          <nb-dialog-backdrop-click />
+        }
+        @case ('dialog/dialog-esc.component') {
+          <nb-dialog-esc />
+        }
+        @case ('dialog/dialog-has-backdrop.component') {
+          <nb-dialog-has-backdrop />
+        }
+        @case ('dialog/dialog-result.component') {
+          <nb-dialog-result />
+        }
+        @case ('dialog/dialog-scroll.component') {
+          <nb-dialog-scroll />
+        }
+        @case ('dialog/dialog-showcase.component') {
+          <nb-dialog-showcase />
+        }
+        @case ('dialog/dialog-template.component') {
+          <nb-dialog-template />
+        }
+        @case ('dialog/dialog-confirm.component') {
+          <nb-dialog-confirm />
+        }
+        @case ('dialog/dialog-position.component') {
+          <nb-dialog-position />
+        }
+      }
+    </ng-container>
+  `,
+    imports: [
+        NgdExampleEnvironmentDirective,
+        DialogAutoFocusComponent,
+        DialogBackdropClickComponent,
+        DialogEscComponent,
+        DialogHasBackdropComponent,
+        DialogResultComponent,
+        DialogScrollComponent,
+        DialogShowcaseComponent,
+        DialogTemplateComponent,
+        DialogConfirmComponent,
+        DialogPositionComponent
+    ]
+})
+export class NgdDialogExamplesComponent {
+    readonly id = input.required<string>()
+    readonly host = input.required<HTMLElement>()
+    protected readonly providers = DIALOG_ROUTES[0].providers ?? []
+}

@@ -1,0 +1,242 @@
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { basename, join, relative, resolve } from 'node:path'
+import * as ts from 'typescript'
+
+/**
+ * Writes the docs' live examples from the playground's routes: for each folder of examples in `with-layout`, a
+ * component that shows any of them by id, with the providers their routes give them, and the component that shows any
+ * example, each folder's code loaded once one of its examples scrolls into view. A prerendered page has the examples'
+ * markup, which the browser hydrates rather than renders again.
+ *
+ * The examples listed below, and those whose routes have routes of their own, are shown in a frame instead, as the
+ * examples in `without-layout` are. With `--check`, it fails instead when the files aren't up to date.
+ */
+const root = resolve(import.meta.dirname, '..', '..')
+const withLayout = join(root, 'packages/playground/src/playground/with-layout')
+const output = join(root, 'packages/docs/src/app/live-examples/generated')
+const check = process.argv.includes('--check')
+
+/** Folders shown in a frame: they navigate, read the window's scroll, or change the app's theme or sign-in. */
+const FRAMED_FOLDERS = new Set(['infinite-list', 'menu', 'oauth2', 'oauth2-password', 'theme-editor', 'theme-select'])
+
+/** Examples shown in a frame: they navigate or follow the address, or fit their columns to the window. */
+const FRAMED_EXAMPLES = new Set([
+    'breadcrumbs/breadcrumbs-showcase.component',
+    'markdown/markdown-viewer-templates.component',
+    'popover/popover-test.component',
+    'tabset/tabset-test.component',
+    'tree-grid/tree-grid-responsive.component'
+])
+
+interface Example {
+    id: string
+    className: string
+    file: string
+    selector: string
+}
+
+interface Folder {
+    name: string
+    examples: Example[]
+    /** The routes' constant and the index of the route around the examples, whose providers they get. */
+    providers?: { constant: string, index: number }
+}
+
+const pascal = (name: string) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase())
+const property = (node: ts.ObjectLiteralExpression, name: string) =>
+    node.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && p.name.getText() === name)
+        ?.initializer
+
+/** The file and class a route's `loadComponent: () => import('./file').then((m) => m.Class)` loads. */
+function loaded(initializer: ts.Expression, routes: string): { file: string, className: string } {
+    const text = initializer.getText()
+    const match = /import\('\.\/([^']+)'\)\.then\(\(m\) => m\.(\w+)\)/.exec(text)
+    if (!match) {
+        throw new Error(`${routes}: can't read the component a route loads: ${text}`)
+    }
+    return { file: match[1], className: match[2] }
+}
+
+/** The element selector of a class's `@Component`. */
+function selectorOf(file: string, className: string): string {
+    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
+    for (const statement of source.statements) {
+        if (!ts.isClassDeclaration(statement) || statement.name?.text !== className) {
+            continue
+        }
+        for (const decorator of ts.getDecorators(statement) ?? []) {
+            const call = decorator.expression
+            const options = ts.isCallExpression(call) ? call.arguments[0] : undefined
+            const selector = options && ts.isObjectLiteralExpression(options) ? property(options, 'selector') : undefined
+            if (selector && ts.isStringLiteral(selector) && /^[a-z][a-z0-9-]*$/.test(selector.text)) {
+                return selector.text
+            }
+        }
+    }
+    throw new Error(`${file}: ${className} needs an element selector, e.g. selector: 'nb-${basename(file, '.ts').replace(/\.component$/, '')}'`)
+}
+
+function readFolder(name: string): Folder | undefined {
+    const routes = join(withLayout, name, `${name}.routes.ts`)
+    if (FRAMED_FOLDERS.has(name) || !existsSync(routes)) {
+        return undefined
+    }
+    const source = ts.createSourceFile(routes, readFileSync(routes, 'utf8'), ts.ScriptTarget.Latest, true)
+    let constant = ''
+    let list: ts.ArrayLiteralExpression | undefined
+    for (const statement of source.statements) {
+        if (ts.isVariableStatement(statement)) {
+            for (const declaration of statement.declarationList.declarations) {
+                if (declaration.initializer && ts.isArrayLiteralExpression(declaration.initializer)) {
+                    constant = declaration.name.getText()
+                    list = declaration.initializer
+                }
+            }
+        }
+    }
+    if (!list) {
+        throw new Error(`${routes}: no routes`)
+    }
+    const folder: Folder = { name, examples: [] }
+    const add = (route: ts.ObjectLiteralExpression) => {
+        const path = property(route, 'path')
+        const load = property(route, 'loadComponent')
+        if (!path || !ts.isStringLiteral(path) || !load) {
+            return
+        }
+        const id = `${name}/${path.text}`
+        // An example with routes of its own follows the address, which only a frame has to itself.
+        if (FRAMED_EXAMPLES.has(id) || property(route, 'children')) {
+            return
+        }
+        const { file, className } = loaded(load, routes)
+        const component = join(withLayout, name, `${file}.ts`)
+        folder.examples.push({ id, className, file: component, selector: selectorOf(component, className) })
+    }
+    for (const [index, element] of list.elements.entries()) {
+        if (!ts.isObjectLiteralExpression(element)) {
+            continue
+        }
+        const children = property(element, 'children')
+        const path = property(element, 'path')
+        if (path && ts.isStringLiteral(path) && path.text === '' && children && ts.isArrayLiteralExpression(children)) {
+            if (property(element, 'providers')) {
+                folder.providers = { constant, index }
+            }
+            children.elements.filter(ts.isObjectLiteralExpression).forEach(add)
+        } else if (property(element, 'providers')) {
+            throw new Error(`${routes}: providers on an example's own route; give them to a route around the examples`)
+        } else {
+            add(element)
+        }
+    }
+    return folder.examples.length ? folder : undefined
+}
+
+function importPath(file: string): string {
+    const path = relative(output, file).replace(/\.ts$/, '')
+    return path.startsWith('.') ? path : `./${path}`
+}
+
+const HEADER = '// Written by scripts/docs/live-examples.ts from the playground\'s routes; run it after adding an example.\n'
+
+function folderFile(folder: Folder): string {
+    const name = `Ngd${pascal(folder.name)}ExamplesComponent`
+    const routes = join(withLayout, folder.name, `${folder.name}.routes.ts`)
+    const imports = [
+        'import { Component, input } from \'@angular/core\'',
+        ...(folder.providers ? [`import { ${folder.providers.constant} } from '${importPath(routes)}'`] : []),
+        ...folder.examples.map((e) => `import { ${e.className} } from '${importPath(e.file)}'`),
+        'import { NgdExampleEnvironmentDirective } from \'../example-environment.directive\''
+    ]
+    const providers = folder.providers ? `${folder.providers.constant}[${folder.providers.index}].providers ?? []` : '[]'
+    return `${HEADER}${imports.join('\n')}
+
+/** The ${folder.name} examples, by id, with the providers their routes give them. */
+@Component({
+    selector: 'ngd-${folder.name}-examples',
+    host: { class: 'ngd-examples' },
+    template: \`
+    <ng-container *ngdExampleEnvironment="providers; host: host()">
+      @switch (id()) {
+${folder.examples.map((e) => `        @case ('${e.id}') {\n          <${e.selector} />\n        }`).join('\n')}
+      }
+    </ng-container>
+  \`,
+    imports: [
+        NgdExampleEnvironmentDirective,
+${folder.examples.map((e) => `        ${e.className}`).join(',\n')}
+    ]
+})
+export class ${name} {
+    readonly id = input.required<string>()
+    readonly host = input.required<HTMLElement>()
+    protected readonly providers = ${providers}
+}
+`
+}
+
+function indexFile(list: Folder[]): string {
+    const ids = list.flatMap((f) => f.examples.map((e) => e.id))
+    return `${HEADER}import { Component, computed, input } from '@angular/core'
+${list.map((f) => `import { Ngd${pascal(f.name)}ExamplesComponent } from './${f.name}.examples'`).join('\n')}
+
+/** The examples a docs page shows in itself rather than in a frame, by id, e.g. \`button/button-showcase.component\`. */
+export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
+${ids.map((id) => `    '${id}'`).join(',\n')}
+])
+
+/**
+ * One of them, by id. A prerendered page has its markup; the code of its folder's examples loads, and the markup is
+ * hydrated, once it scrolls into view.
+ */
+@Component({
+    selector: 'ngd-live-examples',
+    host: { class: 'ngd-examples' },
+    template: \`
+    @switch (folder()) {
+${list.map((f) => `      @case ('${f.name}') {\n        @defer (hydrate on viewport) {\n          <ngd-${f.name}-examples [id]="id()" [host]="host()" />\n        }\n      }`).join('\n')}
+    }
+  \`,
+    imports: [
+${list.map((f) => `        Ngd${pascal(f.name)}ExamplesComponent`).join(',\n')}
+    ]
+})
+export class NgdLiveExamplesComponent {
+    readonly id = input.required<string>()
+    /** Where the example's overlays, dialogs, windows and toasts show, so they take its theme. */
+    readonly host = input.required<HTMLElement>()
+    protected readonly folder = computed(() => this.id().split('/')[0])
+}
+`
+}
+
+const folders = readdirSync(withLayout, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => readFolder(entry.name))
+    .filter((folder): folder is Folder => !!folder)
+    .sort((a, b) => a.name.localeCompare(b.name))
+
+const files = new Map<string, string>([
+    ...folders.map((folder): [string, string] => [`${folder.name}.examples.ts`, folderFile(folder)]),
+    ['live-examples.ts', indexFile(folders)]
+])
+
+const stale = [
+    ...[...files].filter(([name, text]) => !existsSync(join(output, name)) || readFileSync(join(output, name), 'utf8') !== text).map(([name]) => name),
+    ...(existsSync(output) ? readdirSync(output).filter((name) => !files.has(name)) : [])
+]
+if (check) {
+    if (stale.length) {
+        console.error(`The docs' live examples aren't up to date (${stale.join(', ')}); run node scripts/docs/live-examples.ts`)
+        process.exit(1)
+    }
+} else {
+    rmSync(output, { recursive: true, force: true })
+    mkdirSync(output, { recursive: true })
+    for (const [name, text] of files) {
+        writeFileSync(join(output, name), text)
+    }
+    const count = folders.reduce((sum, folder) => sum + folder.examples.length, 0)
+    console.log(`Wrote ${count} live examples in ${folders.length} folders to ${relative(root, output)}`)
+}

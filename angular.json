@@ -619,11 +619,35 @@
                             }
                         ],
                         "styles": [
-                            "packages/docs/src/app/@theme/styles/highlight-dracula.css",
                             "packages/docs/src/app/@theme/styles/styles.scss",
                             {
                                 "input": "packages/playground/src/playground/styles/styles.scss",
                                 "bundleName": "playground-theme",
+                                "inject": false
+                            },
+                            {
+                                "input": "packages/docs/src/app/@theme/styles/example-themes/dark.scss",
+                                "bundleName": "example-theme-dark",
+                                "inject": false
+                            },
+                            {
+                                "input": "packages/docs/src/app/@theme/styles/example-themes/cosmic.scss",
+                                "bundleName": "example-theme-cosmic",
+                                "inject": false
+                            },
+                            {
+                                "input": "packages/docs/src/app/@theme/styles/example-themes/corporate.scss",
+                                "bundleName": "example-theme-corporate",
+                                "inject": false
+                            },
+                            {
+                                "input": "packages/docs/src/app/@theme/styles/example-themes/material-light.scss",
+                                "bundleName": "example-theme-material-light",
+                                "inject": false
+                            },
+                            {
+                                "input": "packages/docs/src/app/@theme/styles/example-themes/material-dark.scss",
+                                "bundleName": "example-theme-material-dark",
                                 "inject": false
                             }
                         ],

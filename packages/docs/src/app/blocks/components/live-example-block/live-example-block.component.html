@@ -10,6 +10,13 @@
                 @for (theme of themes; track theme) {
                 <option [value]="theme.value">{{theme.label}}</option>
                 }
+                @if (savedThemes().length) {
+                <optgroup label="Your themes">
+                    @for (theme of savedThemes(); track theme.id) {
+                    <option [value]="'custom:' + theme.id">{{theme.name}}</option>
+                    }
+                </optgroup>
+                }
             </select>
             <nb-icon icon="color-palette-outline" />
         </div>
@@ -27,6 +34,15 @@
         }
     </div>
 </section>
+@if (inPage()) {
+<div #host
+    class="example"
+    data-example
+    [ngdExampleDefaults]="themeDefaults()">
+    <ngd-live-examples [id]="content().id"
+        [host]="host" />
+</div>
+} @else {
 <div class="iframe-container">
     @if (content().id && inView()) {
     <iframe #iframe
@@ -37,4 +53,5 @@
 @if (loading) {
 <nb-icon class="icon-loading"
     icon="more-vertical-outline" />
+}
 }
