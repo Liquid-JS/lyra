@@ -1,3 +1,4 @@
+import { Location } from '@angular/common'
 import {
     afterNextRender,
     afterRenderEffect,
@@ -86,7 +87,11 @@ export class NgdDeviceFrameComponent {
             const frame = this.frame().nativeElement
             if (!frame.getAttribute('src')) {
                 frame.src = src
-            } else if (frame.contentWindow && frame.contentWindow.location.pathname !== url.split('?')[0]) {
+            } else if (
+                frame.contentWindow
+                && Location.stripTrailingSlash(frame.contentWindow.location.pathname) !== Location.stripTrailingSlash(url.split('?')[0])
+            ) {
+                // Another page than the one shown; the frame's own links end in a slash.
                 frame.contentWindow.location.replace(src)
             }
         })

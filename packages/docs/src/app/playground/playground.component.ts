@@ -39,6 +39,7 @@ import {
 import { PLAYGROUND_COMPONENTS, type ComponentLink } from '../../../../playground/src/app/playground-components'
 import type { NgdAreaEntry, NgdDocs } from '../docs.model'
 import { NgdIframeCommunicatorService, NgdSeoService } from '../@theme/services'
+import { withTrailingSlash } from '../@theme/services/trailing-slash-url-serializer'
 import { DOCS, STRUCTURE } from '../app.options'
 import { NgdCodeBlockComponent } from '../blocks/components/code-block/code-block.component'
 import { NgdTabbedExampleBlockComponent } from '../blocks/components/tabbed-example-block/tabbed-example-block.component'
@@ -372,8 +373,9 @@ export class NgdPlaygroundComponent {
             }
             // Readable as Storybook's are: the args' `:`, `;`, `!` and `~` as they are.
             const search = query.toString().replace(/%3A/gi, ':').replace(/%3B/gi, ';').replace(/%21/g, '!').replace(/%7E/gi, '~')
-            const url = `/playground/${id}${search ? `?${search}` : ''}`
-            if (id && untracked(() => this.location.path()) !== url) {
+            // Ending in a slash, as the router's links do; Location reads its path without one.
+            const url = withTrailingSlash(`/playground/${id}${search ? `?${search}` : ''}`)
+            if (id && untracked(() => this.location.path()) !== Location.stripTrailingSlash(url)) {
                 this.location.replaceState(url)
             }
         })
