@@ -32,7 +32,8 @@ bootstrapApplication(AppComponent, {
 })
 ```
 
-`provideNbIcons()` adds every icon to the bundle. To add only the icons the app uses, see
+`provideNbIcons()` keeps the icons out of the bundle: each loads the first time it's shown, and a server-rendered page
+comes with its icons. To bundle some or all of them instead, see
 [Register icon packs](https://liquid-js.github.io/lyra/icons/register-icon-packs/).
 
 ### Include it in HTML template

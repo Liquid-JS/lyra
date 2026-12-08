@@ -1,17 +1,21 @@
 import { assert } from 'vitest'
+import { ApplicationRef } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { NbIconLibraries, NbThemeModule, provideNbSvgIcons, provideNbTheme } from '@liquid-js/lyr-core'
 
 import { NbIconsModule, NbAnimatedSvgIcon, provideNbIconSet, provideNbIcons } from './icons.module'
 import { NB_ICON_KEYWORDS, NB_ICONS, nbIconStar } from './generated/icons'
+import { NB_ICON_LOADERS } from './generated/loaders'
 
 describe('NbIconsModule', () => {
     let iconLibraries: NbIconLibraries
 
-    beforeEach(() => {
+    beforeEach(async () => {
         TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbIconsModule] })
         TestBed.inject(NbIconsModule)
         iconLibraries = TestBed.inject(NbIconLibraries)
+        iconLibraries.getSvgIcon('star')
+        await TestBed.inject(ApplicationRef).whenStable()
     })
 
     it('registers the icons pack as the default pack', () => {
@@ -31,11 +35,26 @@ describe('NbIconsModule', () => {
 })
 
 describe('provideNbIcons', () => {
-    it('registers the icons pack as the default pack without the module', () => {
+    it('registers the icons pack as the default pack without the module', async () => {
         TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbIcons()] })
         const iconLibraries = TestBed.inject(NbIconLibraries)
 
+        expect(iconLibraries.getSvgIcon('star')).toBeUndefined()
+        await TestBed.inject(ApplicationRef).whenStable()
         expect(iconLibraries.getSvgIcon('star')?.name).toBe('star')
+    })
+
+    it('loads each icon from a module of its own, with the markup the pack has', async () => {
+        for (const [name, load] of Object.entries(NB_ICON_LOADERS)) {
+            expect((await load()).default, name).toBe(NB_ICONS[name])
+        }
+        expect(Object.keys(NB_ICON_LOADERS)).toEqual(Object.keys(NB_ICONS))
+    })
+
+    it('takes extra icons with the bundle, in place of loading them', () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbIcons({ extra: { star: nbIconStar } })] })
+
+        expect(TestBed.inject(NbIconLibraries).getSvgIcon('star')?.name).toBe('star')
     })
 })
 
@@ -75,7 +94,8 @@ describe('An app\'s own icons in the pack', () => {
         )
         // A file drawn on another grid keeps it.
         expect(iconLibraries.getSvgIcon('wide')?.icon.getContent()).toContain('viewBox="0 0 32 16"')
-        expect(iconLibraries.getSvgIcon('star')).toBeTruthy()
+        // The pack keeps its own.
+        expect(iconLibraries.getPack('icons')?.icons.has('star')).toBe(true)
     })
 
     it('adds icons to the pack later on', () => {

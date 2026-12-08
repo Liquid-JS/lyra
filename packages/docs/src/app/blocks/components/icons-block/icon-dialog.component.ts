@@ -11,7 +11,7 @@ import {
     NbToastrService,
     NbToggleComponent
 } from '@liquid-js/lyr-core'
-import { NB_ICONS } from '@liquid-js/lyr-icons'
+import { NB_ICON_LOADERS } from '@liquid-js/lyr-icons'
 
 /**
  * An icon, large, with its name: filled or outlined where it comes in both, to download as SVG or copy the markup to use
@@ -41,8 +41,8 @@ export class NgdIconDialogComponent {
     /** The style it opens in, as the page shows the icons. */
     readonly fill = input(false)
 
-    protected readonly hasFill = computed(() => this.base() in NB_ICONS)
-    protected readonly hasOutline = computed(() => `${this.base()}-outline` in NB_ICONS)
+    protected readonly hasFill = computed(() => this.base() in NB_ICON_LOADERS)
+    protected readonly hasOutline = computed(() => `${this.base()}-outline` in NB_ICON_LOADERS)
     /** Filled, when it comes filled and that's chosen, or comes only filled. */
     protected readonly filled = linkedSignal(() => (this.fill() ? this.hasFill() : !this.hasOutline()))
 
@@ -54,14 +54,16 @@ export class NgdIconDialogComponent {
     }
 
     /** The icon as an SVG file, in the current colour wherever it's used. */
-    protected download() {
+    protected async download() {
+        const name = this.name()
+        const { default: markup } = await NB_ICON_LOADERS[name]()
         const svg =
             '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
-            `${NB_ICONS[this.name()]}</svg>\n`
+            `${markup}</svg>\n`
         const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
         const link = this.document.createElement('a')
         link.href = url
-        link.download = `${this.name()}.svg`
+        link.download = `${name}.svg`
         link.click()
         URL.revokeObjectURL(url)
     }

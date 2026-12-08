@@ -7,10 +7,10 @@ import {
     NgModule,
     provideEnvironmentInitializer
 } from '@angular/core'
-import { NbIconLibraries, NbSvgIcon } from '@liquid-js/lyr-core'
+import { NbIconLibraries, NbIconLoader, NbSvgIcon } from '@liquid-js/lyr-core'
 
 import { ANIMATION_STYLES } from './animations'
-import { NB_ICONS } from './generated/icons'
+import { NB_ICON_LOADERS } from './generated/loaders'
 
 export interface NbAnimatedIconOptions {
     width: string
@@ -23,14 +23,15 @@ export interface NbAnimatedIconOptions {
     }
 }
 
-/** Icons by name: the markup inside an icon's `<svg>`, or a whole SVG file. */
-export type NbIconSet = Readonly<Record<string, string>>
+/** Icons by name: the markup inside an icon's `<svg>`, a whole SVG file, or a loader of either. */
+export type NbIconSet = Readonly<Record<string, string | NbIconLoader>>
 
 export interface NbIconsConfig {
     /**
      * Icons to add to the pack, or to replace, by name: the markup inside their `<svg>`, or whole SVG files, which can be
-     * imported as text with `import vegan from './icons/vegan.svg' with { loader: 'text' };`. They render, size and
-     * animate like the pack's own.
+     * imported as text with `import vegan from './icons/vegan.svg' with { loader: 'text' };`, or loaders of either, e.g.
+     * `() => import('./icons/vegan')` for a module with it as its default export. They render, size and animate like
+     * the pack's own.
      */
     extra?: NbIconSet
 }
@@ -127,9 +128,19 @@ function registerPack(icons: NbIconSet, config: NbIconsConfig) {
 /**
  * Registers the icons as the default icon pack, named `icons`, in place of importing `NbIconsModule`, with `extra`
  * icons of the app's own. `provideNbSvgIcons('icons', icons)` adds more later on, e.g. from a lazy route.
+ *
+ * Each icon loads the first time it's shown, from a file of its own that the app's build makes, so the app's bundle
+ * holds none of them. A server-rendered page has its icons, and the browser doesn't load them again. Icons an app
+ * shows from the start can come with the bundle instead, in `extra`:
+ *
+ * ```ts
+ * import { nbIconMenuOutline, provideNbIcons } from '@liquid-js/lyr-icons';
+ *
+ * provideNbIcons({ extra: { 'menu-outline': nbIconMenuOutline } });
+ * ```
  */
 export function provideNbIcons(config: NbIconsConfig = {}): EnvironmentProviders {
-    return makeEnvironmentProviders([provideEnvironmentInitializer(() => registerPack(NB_ICONS, config))])
+    return makeEnvironmentProviders([provideEnvironmentInitializer(() => registerPack(NB_ICON_LOADERS, config))])
 }
 
 /**
@@ -141,7 +152,8 @@ export function provideNbIcons(config: NbIconsConfig = {}): EnvironmentProviders
  * provideNbIconSet({ star: nbIconStar, 'star-outline': nbIconStarOutline });
  * ```
  *
- * An icon left out renders nothing, so this suits apps that know every icon name they use.
+ * An icon left out renders nothing, so this suits apps that know every icon name they use. `provideNbIconSet(NB_ICONS)`
+ * bundles every icon.
  */
 export function provideNbIconSet(icons: NbIconSet, config: NbIconsConfig = {}): EnvironmentProviders {
     return makeEnvironmentProviders([provideEnvironmentInitializer(() => registerPack(icons, config))])

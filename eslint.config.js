@@ -428,8 +428,16 @@ function lyraRules() {
             }
         },
         {
-            // Tools that load these files expect a default export.
-            files: ['**/eslint.config.js', '.remarkrc.mjs', 'stylelint.config.mjs', '**/playwright*.config.ts', '**/vitest-base.config.ts', 'smoke/src/main.server.ts'],
+            // Tools that load these files expect a default export, as an icon's loader does, like the router's `loadComponent`.
+            files: [
+                '**/eslint.config.js',
+                '.remarkrc.mjs',
+                'stylelint.config.mjs',
+                '**/playwright*.config.ts',
+                '**/vitest-base.config.ts',
+                'smoke/src/main.server.ts',
+                '**/generated/lazy/*.ts'
+            ],
             rules: {
                 'no-restricted-syntax': 'off'
             }

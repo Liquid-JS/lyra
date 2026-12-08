@@ -27,6 +27,9 @@ Nebular's `eva` pack through its `NbEvaSvgIcon` class can pass them to `provideN
 whole SVG files; see [Register Icon Packs](icons/register-icon-packs). The pack and its names are renamed too, see
 [Icon pack names](#icon-pack-names).
 
+The pack's icons load the first time they're shown, so `NbIconLibraries.getSvgIcon()` finds one only once it has
+loaded; `nb-icon` shows it as it arrives. Code that reads an icon's markup itself can import it, e.g. `nbIconStar`.
+
 ## Imports and styles
 
 Replace the package names in TypeScript imports and Sass `@use` rules; a project-wide search and replace of the names

@@ -12,7 +12,7 @@ import {
     NbPrefixDirective,
     NbTooltipDirective
 } from '@liquid-js/lyr-core'
-import { NB_ICON_KEYWORDS, NB_ICONS } from '@liquid-js/lyr-icons'
+import { NB_ICON_KEYWORDS, NB_ICON_LOADERS } from '@liquid-js/lyr-icons'
 import { NgdFragmentTargetDirective } from '../../../@theme/components/fragment-target/fragment-target.directive'
 import { NGD_ICON_CATEGORIES } from './icon-categories'
 import { NgdIconDialogComponent } from './icon-dialog.component'
@@ -26,7 +26,7 @@ interface NgdIcon {
     terms: string[]
 }
 
-const BASES = [...new Set(Object.keys(NB_ICONS).map((name) => name.replace(/-outline$/, '')))]
+const BASES = [...new Set(Object.keys(NB_ICON_LOADERS).map((name) => name.replace(/-outline$/, '')))]
 const LISTED = new Set(NGD_ICON_CATEGORIES.flatMap(({ icons }) => icons))
 
 /** The icons by category, and any the categories don't list under More. */
@@ -97,7 +97,7 @@ export class NgdIconsBlockComponent {
     /** The icon's name in the style shown, or in the one style it comes in. */
     nameOf(base: string): string {
         const [preferred, other] = this.style() === 'outline' ? [`${base}-outline`, base] : [base, `${base}-outline`]
-        return preferred in NB_ICONS ? preferred : other
+        return preferred in NB_ICON_LOADERS ? preferred : other
     }
 
     open(base: string) {

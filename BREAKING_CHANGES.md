@@ -18,4 +18,5 @@ lists every change in detail.
   `<nb-alert status="danger" outline>`
 - **lyr-core**: `@angular/animations` is no longer a peer dependency
 - **lyr-icons**: replace the separate icon packages with Lyra's own pack, `provideNbIcons()`
+- **lyr-icons**: load each icon the first time it's shown; `NbIconLibraries.getSvgIcon()` finds it once loaded
 - **lyr-date-fns**: require `date-fns` 4
