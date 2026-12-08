@@ -177,6 +177,11 @@ const notes: string[] = []
 const compared = new Set<string>()
 const browser = await chromium.launch()
 const queue = await pages()
+if (!queue.length) {
+    // E.g. a docs server whose sitemap.xml is the app's shell, or none running.
+    console.error(`No pages to check: ${option('pages', '') || new URL('sitemap.xml', docs).href} lists none.`)
+    process.exit(1)
+}
 
 async function check(path: string) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
@@ -268,4 +273,7 @@ for (const note of notes) {
 }
 const differing = new Set(differences.map((d) => d.id)).size
 console.log(`\n${compared.size} examples compared, ${differing} differ`)
-process.exit(differing || notes.length ? 1 : 0)
+if (!compared.size) {
+    console.error('No examples compared: are the docs served as the site is, with their in-page examples?')
+}
+process.exit(differing || notes.length || !compared.size ? 1 : 0)
