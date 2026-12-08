@@ -90,6 +90,7 @@ describe('NbSearchFieldComponent', () => {
 })
 
 describe('NbSearchComponent', () => {
+    let layout: HTMLElement
     let fixture: ComponentFixture<NbSearchComponent>
     let searchComponent: NbSearchComponent
 
@@ -107,7 +108,7 @@ describe('NbSearchComponent', () => {
             ]
         })
 
-        TestBed.createComponent(NbLayoutComponent)
+        layout = TestBed.createComponent(NbLayoutComponent).nativeElement as HTMLElement
 
         fixture = TestBed.createComponent(NbSearchComponent)
         searchComponent = fixture.componentInstance
@@ -160,6 +161,23 @@ describe('NbSearchComponent', () => {
         searchComponent.hideSearch()
         expect(document.activeElement).toBe(searchComponent.searchButton()?.nativeElement)
         outside.remove()
+    })
+
+    it('should hide a field without a type while it is closed, and give it the focus as it opens', async () => {
+        // The field opens in the layout's overlay container.
+        document.body.appendChild(layout)
+        document.body.appendChild(fixture.nativeElement)
+        vi.useFakeTimers()
+        searchComponent.openSearch()
+        await vi.advanceTimersByTimeAsync(0)
+        TestBed.tick()
+        const field = fixture.debugElement.query(By.directive(NbSearchFieldComponent)).nativeElement as HTMLElement
+        expect(field.style.display).toBe('')
+        expect(document.activeElement).toBe(getSearchFieldComponent().inputElement()?.nativeElement)
+
+        searchComponent.hideSearch()
+        expect(field.style.display).toBe('none')
+        layout.remove()
     })
 
     it('should draw no button with button false, and give the focus back to what opened it', async () => {

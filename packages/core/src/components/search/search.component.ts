@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common'
 import {
+    afterNextRender,
     AfterViewInit,
     ChangeDetectorRef,
     Component,
@@ -7,6 +8,7 @@ import {
     DestroyRef,
     ElementRef,
     inject,
+    Injector,
     input,
     OnChanges,
     OnDestroy,
@@ -53,7 +55,9 @@ let lastSearchHintId = 0
     imports: [NbButtonComponent, NbIconComponent, FormsModule],
     host: {
         '[class]': 'typeClass()',
-        '[class.show]': 'show()'
+        '[class.show]': 'show()',
+        // A type's styles hide the closed field, as they animate it; one without a type is hidden here.
+        '[style.display]': "typeClass() || show() ? null : 'none'"
     }
 })
 export class NbSearchFieldComponent implements OnChanges, AfterViewInit {
@@ -70,6 +74,8 @@ export class NbSearchFieldComponent implements OnChanges, AfterViewInit {
         open: $localize`:@@nb.search.open:Search`,
         close: $localize`:@@nb.search.close:Close search`
     }))
+
+    private readonly injector = inject(Injector)
 
     readonly type = input<string>()
     readonly placeholder = input<string>()
@@ -95,7 +101,8 @@ export class NbSearchFieldComponent implements OnChanges, AfterViewInit {
             inputElement.nativeElement.value = ''
         }
 
-        this.focusInput()
+        // Once it's rendered: a field without a type is hidden until then, and can't take the focus.
+        afterNextRender(() => this.focusInput(), { injector: this.injector })
     }
 
     ngAfterViewInit() {
@@ -237,7 +244,11 @@ export class NbSearchComponent implements OnInit, OnDestroy {
     /** A hint under the field; "Hit enter to search" by default, from the app's texts. */
     readonly hint = input<string>()
 
-    /** The animation the field opens with; without one, the field shows without an animation. */
+    /**
+     * The animation the field opens with; without one, the field shows without an animation.
+     *
+     * @sample rotate-layout
+     */
     readonly type = input<NbSearchType>()
 
     /** Its own button, which opens it; without one, something else opens it, with `NbSearchService.activateSearch()`. */
