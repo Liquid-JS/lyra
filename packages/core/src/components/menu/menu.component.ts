@@ -70,6 +70,7 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
 
     private readonly submenu = viewChild<ElementRef<HTMLElement>>('submenu')
     private rendered?: { submenu: HTMLElement, state: NbToggleStates }
+    private closing?: Keyframe
     // Whether the item has rendered, and the submenu it rendered with: one that appears later opens, unlike that one,
     // which Angular reports entering after the item has rendered.
     private itemRendered = false
@@ -77,6 +78,12 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
 
     ngDoCheck() {
         this.toggleState = this.isExpanded() ? NbToggleStates.Expanded : NbToggleStates.Collapsed
+        // The styles its collapsed state drops at once, read while it's open: a dropdown keeps its border and shadow
+        // until it has closed, so its items don't shift as it closes.
+        if (this.rendered?.state === NbToggleStates.Expanded && this.toggleState === NbToggleStates.Collapsed) {
+            const { borderWidth, boxShadow, margin } = getComputedStyle(this.rendered.submenu)
+            this.closing = { borderWidth, boxShadow, margin }
+        }
     }
 
     // Menu items are plain objects, so the item compares the state its submenu rendered with the one it had; a submenu
@@ -84,8 +91,10 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     ngAfterViewChecked() {
         const submenu = this.submenu()?.nativeElement
         if (submenu && this.rendered?.submenu === submenu && this.rendered.state !== this.toggleState) {
-            animateExpand(submenu, this.toggleState === NbToggleStates.Expanded, { easing: 'ease-in-out' })
+            const expanded = this.toggleState === NbToggleStates.Expanded
+            animateExpand(submenu, expanded, { easing: 'ease-in-out' }, expanded ? {} : this.closing)
         }
+        this.closing = undefined
         this.rendered = submenu ? { submenu, state: this.toggleState } : undefined
     }
 
