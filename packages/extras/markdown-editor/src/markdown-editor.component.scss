@@ -1,6 +1,11 @@
-// The editor's styles, global as the editor builds its DOM outside Angular's templates.
-// The package exports its Sass sources by file name, with the extension.
-@use "@liquid-js/underflow/scss/editor";
+// The editor's styles, global as the editor builds its DOM outside Angular's templates: the text field's, its
+// interface's, which reads its variables from the page's root, and its markdown's highlighting.
+@use "sass:meta";
+@use "prosemirror-view/style/prosemirror.css";
+// stylelint-disable-next-line scss/load-no-partial-leading-underscore -- the package exports its files by name
+@use "@liquid-js/underflow/scss/ui/_index" as ui;
+// stylelint-disable-next-line scss/load-no-partial-leading-underscore -- the package exports its files by name
+@use "@liquid-js/underflow/scss/_md-syntax-highlighting";
 
 // The language picker of highlighted code blocks.
 @use "@liquid-js/underflow/scss/plugins/code-syntax-highlight";
@@ -10,6 +15,13 @@
 
 nb-markdown-editor {
     display: block;
+
+    // The content styles, of the text and its preview, in the editor only, so they don't reach other markdown in the
+    // page, e.g. the renderer's, which the app styles.
+    // stylelint-disable-next-line scss/load-no-partial-leading-underscore -- the package exports its files by name
+    @include meta.load-css("@liquid-js/underflow/scss/_contents");
+    // stylelint-disable-next-line scss/load-no-partial-leading-underscore -- the package exports its files by name
+    @include meta.load-css("@liquid-js/underflow/scss/_preview-highlighting");
 
     // Code in the text, which has the field's background.
     --nb-markdown-code-background: var(--background-basic-color-3);
