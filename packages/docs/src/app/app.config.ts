@@ -1,7 +1,7 @@
 import { ApplicationConfig, isDevMode, provideZonelessChangeDetection } from '@angular/core'
 import { provideClientHydration, REMOVE_STYLES_ON_COMPONENT_DESTROY, withEventReplay } from '@angular/platform-browser'
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
-import { provideRouter } from '@angular/router'
+import { provideRouter, UrlSerializer } from '@angular/router'
 import { provideServiceWorker } from '@angular/service-worker'
 import {
     provideNbDialog,
@@ -19,6 +19,7 @@ import { routes } from './app.routes'
 import { STRUCTURE } from './app.options'
 import { provideDocs } from './docs-data'
 import { themeEditorState } from './blocks/components/theme-editor-block/theme-editor-state'
+import { NgdTrailingSlashUrlSerializer } from './@theme/services/trailing-slash-url-serializer'
 
 /** The docs app's setup, in the browser and when its pages are prerendered. */
 export const appConfig: ApplicationConfig = {
@@ -29,6 +30,8 @@ export const appConfig: ApplicationConfig = {
         // examples' code loads, and their markup is hydrated, as they scroll into view.
         provideClientHydration(withEventReplay()),
         provideRouter(routes),
+        // Links end in a slash, the address GitHub Pages serves a page's index.html at, rather than redirecting to it.
+        { provide: UrlSerializer, useClass: NgdTrailingSlashUrlSerializer },
         // Installable and readable offline once a build is published; registered once the app has settled, so it
         // doesn't compete with the first page's own requests.
         provideServiceWorker('ngsw-worker.js', {

@@ -661,10 +661,8 @@ export class NgdExampleComponent implements OnInit, AfterViewInit {
     }
 
     private getId(): string {
-        const splitted = this.router.url.split(/[?#]/)[0].split('/')
-        // remove 'example' route prefix
-        splitted.splice(0, 2)
-        return splitted.join('/')
+        // The path after `example/`, without the slash the docs' links end in.
+        return this.router.url.split(/[?#]/)[0].split('/').filter(Boolean).slice(1).join('/')
     }
 
     private sendHeight() {

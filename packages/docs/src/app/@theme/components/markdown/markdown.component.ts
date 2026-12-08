@@ -8,6 +8,8 @@ import remarkParse from 'remark-parse'
 import remarkSmartypants from 'remark-smartypants'
 import { type Plugin, unified } from 'unified'
 
+import { withTrailingSlash } from '../../services/trailing-slash-url-serializer'
+
 /**
  * The text's plain quotes, `--`, `---` and `...`, as the markdown formatter writes them, show as typographic ones. It
  * only changes text, so the tree keeps its type, which ngx-remark's `processor` needs.
@@ -78,12 +80,14 @@ export class NgdMarkdownComponent {
     }
 
     /**
-     * HTML written in the markdown, e.g. a note's, with its links in the docs as whole paths, as the router's are: a
-     * reader that doesn't apply the page's base href, e.g. a script, then finds them too.
+     * HTML written in the markdown, e.g. a note's, with its links in the docs as whole paths ending in a slash, as the
+     * router's are: a reader that doesn't apply the page's base href, e.g. a script, then finds them too.
      */
     protected html(value: string) {
         return value.replace(/(<a\s[^>]*?href=")([^"]*)"/gi, (whole, start: string, url: string) =>
-            this.isExternal(url) || url.startsWith('/') || url.startsWith('#') ? whole : `${start}${this.location.prepareExternalUrl(url)}"`
+            this.isExternal(url) || url.startsWith('/') || url.startsWith('#')
+                ? whole
+                : `${start}${this.location.prepareExternalUrl(withTrailingSlash(url))}"`
         )
     }
 

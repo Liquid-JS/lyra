@@ -31,7 +31,7 @@ for (const path of [...areas, ...pages]) {
         mkdirSync(join(dist, path), { recursive: true })
         const target = pages.find((page) => page.startsWith(`${path}/`) && existsSync(join(dist, page, 'index.html')))
         if (target) {
-            writeFileSync(index, redirect(`${base}${target}`))
+            writeFileSync(index, redirect(`${base}${target}/`))
         } else {
             copyFileSync(shell, index)
             shellPaths.add(path)
