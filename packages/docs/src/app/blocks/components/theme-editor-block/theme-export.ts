@@ -14,6 +14,7 @@ import {
     transparencies
 } from './palette'
 import { NgdThemeDraft, NgdThemeStatus, THEME_STATUSES } from './theme-editor-state'
+import { withLayoutGutters } from './layout-gutters'
 
 const value = (theme: NgdThemeValues, key: string) => String(theme[key]?.value ?? '')
 const rem = (text: string) => (text.endsWith('rem') ? parseFloat(text) : undefined)
@@ -100,8 +101,8 @@ export function themeVariables(draft: NgdThemeDraft, theme: NgdThemeValues): Rec
             }
         })
     }
-    // The theme's other variables, over the ones its controls make.
-    return { ...variables, ...draft.variables }
+    // The theme's other variables, over the ones its controls make, with the gutters a padding of several values needs.
+    return withLayoutGutters({ ...variables, ...draft.variables })
 }
 
 /** The draft's backgrounds 1 to 3, which its text is read on. */
