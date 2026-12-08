@@ -17,6 +17,7 @@ function notReserved(control: AbstractControl): ValidationErrors | null {
 }
 
 @Component({
+    selector: 'nb-validation-messages',
     templateUrl: './validation-messages.component.html',
     styleUrls: ['./validation-example.scss'],
     // Usually provided once for the application; here only for this example.

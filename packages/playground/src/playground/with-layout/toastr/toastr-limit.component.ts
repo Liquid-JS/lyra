@@ -4,13 +4,6 @@ import { Component, inject } from '@angular/core'
 @Component({
     selector: 'nb-toastr-limit',
     template: ' <button nbButton (click)="showToast()">Show only 3 toasts</button> ',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     imports: [NbButtonComponent]
 })
 export class ToastrLimitComponent {

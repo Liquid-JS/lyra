@@ -8,6 +8,7 @@ import {
 import { JsonPipe } from '@angular/common'
 
 @Component({
+    selector: 'nb-button-group-value-change',
     templateUrl: './button-group-value-change.component.html',
     styles: `
     :host {

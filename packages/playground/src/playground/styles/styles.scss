@@ -8,6 +8,11 @@
     @include nb-auth-global;
 
     @include nb-example-helpers;
+
+    // Room for an example's overlays, e.g. a select's options, which the page shows within its own window.
+    nb-layout-column {
+        min-height: 40vw;
+    }
 }
 
 body {

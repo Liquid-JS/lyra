@@ -3,6 +3,7 @@ import { NbWindowService, NbButtonComponent } from '@liquid-js/lyr-core'
 import { VisitorsFormComponent } from './components/visitors-form.component'
 
 @Component({
+    selector: 'nb-window-result',
     templateUrl: './window-result.component.html',
     styleUrls: ['./window.scss'],
     imports: [NbButtonComponent]

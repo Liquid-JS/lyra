@@ -11,6 +11,7 @@ import {
 import { FormComponent } from './components/form.component'
 
 @Component({
+    selector: 'nb-window-controls',
     templateUrl: 'window-controls.component.html',
     styleUrls: ['./window.scss', './window-controls.component.scss'],
     imports: [NbCardComponent, NbCardBodyComponent, NbCheckboxComponent, NbButtonComponent]

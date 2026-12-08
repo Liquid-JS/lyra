@@ -13,6 +13,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-input-group-showcase',
     templateUrl: './input-group-showcase.component.html',
     imports: [
         NbButtonComponent,

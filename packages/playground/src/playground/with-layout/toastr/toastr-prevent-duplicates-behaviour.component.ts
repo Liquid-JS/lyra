@@ -12,13 +12,6 @@ import { FormsModule } from '@angular/forms'
 @Component({
     selector: 'nb-toastr-prevent-duplicates-behaviour',
     templateUrl: './toastr-prevent-duplicates-behaviour.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent, NbRadioGroupComponent, FormsModule, NbRadioComponent]
 })

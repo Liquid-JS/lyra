@@ -1,0 +1,12 @@
+.form {
+    display: flex;
+    flex-direction: column;
+
+    .text-label {
+        margin-top: 1.5rem;
+    }
+
+    button {
+        margin-top: 1.5rem;
+    }
+}

@@ -2,6 +2,7 @@ import { Component } from '@angular/core'
 import { NbComponentSize, NbSelectComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-select-test',
     templateUrl: './select-test.component.html',
     styles: [
         `

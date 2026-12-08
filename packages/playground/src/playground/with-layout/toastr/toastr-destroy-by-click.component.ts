@@ -4,13 +4,6 @@ import { NbToastrService, NbButtonComponent } from '@liquid-js/lyr-core'
 @Component({
     selector: 'nb-toastr-destroy-by-click',
     templateUrl: './toastr-destroy-by-click.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })

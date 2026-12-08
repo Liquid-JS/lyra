@@ -10,6 +10,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-tag-list-sizes',
     templateUrl: './tag-list-sizes.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbTagListComponent, NbTagComponent, NbTagInputDirective]
 })

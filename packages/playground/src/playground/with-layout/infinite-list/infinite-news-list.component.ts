@@ -14,6 +14,7 @@ import { NewsPostComponent } from './components/news-post.component'
 import { NewsPostPlaceholderComponent } from './components/news-post-placeholder.component'
 
 @Component({
+    selector: 'nb-infinite-news-list',
     templateUrl: './infinite-news-list.component.html',
     styleUrls: ['infinite-news-list.component.scss'],
     providers: [NewsService],

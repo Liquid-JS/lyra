@@ -11,6 +11,7 @@ import {
 @Component({
     selector: 'nb-backdrop-click-dialog',
     templateUrl: './backdrop-click-dialog.component.html',
+    styleUrl: './dialog-card.scss',
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,

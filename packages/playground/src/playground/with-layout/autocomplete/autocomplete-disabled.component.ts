@@ -11,6 +11,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-autocomplete-disabled',
     templateUrl: './autocomplete-disabled.component.html',
     styleUrls: ['./autocomplete-disabled.component.scss'],
     imports: [

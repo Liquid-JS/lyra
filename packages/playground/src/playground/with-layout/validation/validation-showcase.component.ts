@@ -12,6 +12,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-validation-showcase',
     templateUrl: './validation-showcase.component.html',
     styleUrls: ['./validation-example.scss'],
     imports: [

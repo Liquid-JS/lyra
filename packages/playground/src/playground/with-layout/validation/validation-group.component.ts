@@ -8,6 +8,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 }
 
 @Component({
+    selector: 'nb-validation-group',
     templateUrl: './validation-group.component.html',
     styleUrls: ['./validation-example.scss'],
     imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbValidationModule]

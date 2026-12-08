@@ -21,6 +21,7 @@ import {
 
 /** Components in every status, which the docs' theme editor shows its theme on. */
 @Component({
+    selector: 'nb-theme-editor-preview',
     templateUrl: './theme-editor-preview.component.html',
     styleUrls: ['./theme-editor-preview.component.scss'],
     imports: [

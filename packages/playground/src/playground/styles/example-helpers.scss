@@ -1,13 +1,11 @@
 @use "themes" as *;
 
+// The examples' helper classes, wherever an example shows: in the playground's layout, or in a docs page.
 @mixin nb-example-helpers() {
-    nb-layout-column {
-        min-height: 40vw;
-    }
-
+    // A share of the width the example has: its container's, e.g. the docs' box around it, or else the window's.
     @each $size in (5, 6, 7, 8, 9, 10) {
         .example-height-#{$size * 10} {
-            min-height: #{$size * 10}vw;
+            min-height: #{$size * 10}cqw;
             display: block;
         }
     }

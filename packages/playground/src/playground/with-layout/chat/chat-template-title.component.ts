@@ -8,13 +8,14 @@ import {
 import { ChatShowcaseService } from './chat-showcase.service'
 
 @Component({
+    selector: 'nb-chat-template-title',
     templateUrl: './chat-template-title.component.html',
     providers: [ChatShowcaseService],
     styles: [
         `
-      ::ng-deep nb-layout-column {
-        justify-content: center;
+      :host {
         display: flex;
+        justify-content: center;
       }
       nb-chat {
         width: 500px;

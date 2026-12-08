@@ -25,6 +25,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-disable-click-toggle',
     templateUrl: './tree-grid-disable-click-toggle.component.html',
     styleUrls: ['./tree-grid-shared.scss'],
     imports: [

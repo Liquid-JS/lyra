@@ -12,7 +12,7 @@ import { DynamicToAddComponent } from './components/dynamic.components'
         padding-bottom: 3rem;
       }
 
-      ::ng-deep nb-popover {
+      ::ng-deep .padded-popover nb-popover {
         padding: 1rem;
       }
     `

@@ -4,13 +4,6 @@ import { NbToastrService, NbIconConfig, NbButtonComponent } from '@liquid-js/lyr
 @Component({
     selector: 'nb-toastr-icon',
     templateUrl: './toastr-icon.component.html',
-    styles: [
-        `
-      ::ng-deep nb-layout-column {
-        height: 80vw;
-      }
-    `
-    ],
     host: { class: 'example-items-rows' },
     imports: [NbButtonComponent]
 })

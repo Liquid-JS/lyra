@@ -9,6 +9,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-form-field-input',
     templateUrl: './form-field-input.component.html',
     imports: [
         NbCardComponent,

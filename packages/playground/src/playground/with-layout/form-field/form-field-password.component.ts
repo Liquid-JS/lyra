@@ -10,6 +10,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-form-field-password',
     templateUrl: './form-field-password.component.html',
     imports: [
         NbCardComponent,

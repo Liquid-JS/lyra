@@ -35,6 +35,7 @@ interface FSEntry {
 }
 
 @Component({
+    selector: 'nb-tree-grid-custom-icons',
     templateUrl: './tree-grid-custom-icons.component.html',
     styleUrls: ['./tree-grid-shared.scss', './tree-grid-custom-icons.component.scss'],
     imports: [

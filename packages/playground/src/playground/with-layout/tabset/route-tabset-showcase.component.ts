@@ -2,6 +2,7 @@ import { Component } from '@angular/core'
 import { NbRouteTab, NbCardComponent, NbCardBodyComponent, NbRouteTabsetComponent } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-route-tabset-showcase',
     templateUrl: './route-tabset-showcase.component.html',
     imports: [NbCardComponent, NbCardBodyComponent, NbRouteTabsetComponent]
 })

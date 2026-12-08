@@ -4,6 +4,7 @@ import { NbWindowRef, NbInputDirective, NbButtonComponent } from '@liquid-js/lyr
 
 @Component({
     templateUrl: './visitors-form.component.html',
+    styleUrl: './form.scss',
     imports: [FormsModule, ReactiveFormsModule, NbInputDirective, NbButtonComponent]
 })
 export class VisitorsFormComponent {

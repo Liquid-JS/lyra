@@ -10,6 +10,7 @@ import {
 } from '@liquid-js/lyr-core'
 
 @Component({
+    selector: 'nb-select-icon',
     templateUrl: './select-icon.component.html',
     imports: [
         NbCardComponent,
