@@ -47,8 +47,12 @@
 @if (!files().length || multiple()) {
 <div class="prompt"
     [id]="promptId()">
+    @if (icon(); as icon) {
+    <nb-icon [config]="icon" />
+    } @else {
     <nb-icon icon="cloud-upload-outline"
         pack="essentials" />
+    }
     {{ resolvedPrompt() }}
 </div>
 }

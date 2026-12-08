@@ -20,7 +20,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 
 import { injectNbDefaults, NbStatusService, NbComponentShape, NbComponentSize, NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, injectNbTexts, NbLocalize, nbFormatList, ɵsameControlValue as sameControlValue } from '@liquid-js/lyr-core/base'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbIconComponent, NbIconConfig } from '@liquid-js/lyr-core/icon'
 import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 
 /** @internal */
@@ -245,6 +245,9 @@ export class NbFileDropComponent implements ControlValueAccessor {
      * What to drop, e.g. "Drop your logo here". Defaults to the `fileDrop` texts of `NbTextsService`.
      */
     readonly prompt = input<string>()
+
+    /** The icon over the prompt, e.g. `image-outline` for pictures: its name in the default pack, or an `NbIconConfig`. */
+    readonly icon = input<string | NbIconConfig>()
 
     /**
      * Files the user tried to add that weren't added, and why.
