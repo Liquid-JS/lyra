@@ -1,5 +1,5 @@
-import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join, posix, resolve } from 'node:path'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join, posix, relative, resolve } from 'node:path'
 import * as ts from 'typescript'
 import { collectSourceFiles, extractApi, type DocClass } from './api.ts'
 import { exportThemes } from './themes.ts'
@@ -12,6 +12,10 @@ import type { ExampleContent, OverviewNode } from './examples.ts'
  *  - the playground examples copied under the docs assets,
  *  - the theme variable tables exported from Sass,
  *  - the version metadata shown in the version switcher.
+ *
+ * It writes only the files whose content changed, and removes those no longer made, so the docs dev server, which
+ * reloads the page as its files change, reloads only when something did, e.g. as `yarn docs:serve --watch` runs it
+ * again.
  */
 
 const root = resolve(import.meta.dirname, '..', '..')
@@ -30,17 +34,18 @@ validateNotes()
 writeStories(classes)
 
 console.log('Copying playground examples')
-rmSync(examplesDir, { recursive: true, force: true })
-mkdirSync(examplesDir, { recursive: true })
+const examples = new Map<string, Buffer>()
 for (const entry of readdirSync(playground, { withFileTypes: true })) {
     if (entry.isFile()) {
-        copyFileSync(join(playground, entry.name), join(examplesDir, entry.name))
+        examples.set(entry.name, readFileSync(join(playground, entry.name)))
     }
 }
 for (const dir of ['with-layout', 'without-layout']) {
-    cpSync(join(playground, dir), examplesDir, { recursive: true })
+    for (const file of listFiles(join(playground, dir))) {
+        examples.set(relative(join(playground, dir), file), readFileSync(file))
+    }
 }
-stripHeaders(examplesDir)
+syncFiles(examplesDir, new Map([...examples].map(([name, content]) => [name, stripHeader(content)])))
 for (const cls of classes) {
     validateExamples(cls)
     cls.overview = cls.overview.map(unfold)
@@ -68,35 +73,49 @@ for (const cls of classes) {
     }
 }
 
-writeFileSync(
+writeIfChanged(
     output,
     JSON.stringify({ metadata: { language: 'typescript', generator: 'typedoc', framework: 'angular' }, classes, themes })
 )
 console.log(`Wrote ${classes.length} classes to ${output}`)
 
 // A theme's values are only needed to start a theme from it, so each is a file of its own, loaded then.
-rmSync(themeValuesDir, { recursive: true, force: true })
-mkdirSync(themeValuesDir, { recursive: true })
-for (const [name, values] of Object.entries(themeValues)) {
-    writeFileSync(join(themeValuesDir, `${name}.json`), JSON.stringify(values))
-}
+syncFiles(themeValuesDir, new Map(Object.entries(themeValues).map(([name, values]) => [`${name}.json`, JSON.stringify(values)])))
 console.log(`Wrote ${Object.keys(themeValues).length} themes' values to ${themeValuesDir}`)
 
 // Lyra's version is the release's, in lerna.json; packages a release didn't change keep an earlier one.
 const version = JSON.parse(readFileSync(join(root, 'lerna.json'), 'utf8')).version as string
-writeFileSync(join(docsSrc, 'version.ts'), `export const VERSION_NAME = '${version}'\n`)
-writeFileSync(
+writeIfChanged(join(docsSrc, 'version.ts'), `export const VERSION_NAME = '${version}'\n`)
+writeIfChanged(
     join(docsPublic, 'versions.json'),
     JSON.stringify([{ checkoutTarget: 'master', name: version, path: '/lyra/', isCurrent: true }], null, 4) + '\n'
 )
 
-function stripHeaders(dir: string) {
-    // Strip the licence header comment so examples read cleanly in the docs.
-    for (const file of listFiles(dir)) {
-        const content = readFileSync(file, 'utf8')
-        const stripped = content.replace(/\/\*\*.*?\*\/\n\s*\n/s, '')
-        if (stripped !== content) {
-            writeFileSync(file, stripped)
+// Without a leading licence header comment, so examples read cleanly in the docs; other files, e.g. pictures, as they are.
+function stripHeader(content: Buffer): Buffer | string {
+    const text = content.toString('utf8')
+    const stripped = text.replace(/\/\*\*.*?\*\/\n\s*\n/s, '')
+    return stripped === text ? content : stripped
+}
+
+function writeIfChanged(file: string, content: Buffer | string) {
+    const bytes = typeof content === 'string' ? Buffer.from(content) : content
+    if (!existsSync(file) || !readFileSync(file).equals(bytes)) {
+        mkdirSync(dirname(file), { recursive: true })
+        writeFileSync(file, bytes)
+    }
+}
+
+// Makes a folder hold these files, by their paths in it: writes those that changed, and removes the others.
+function syncFiles(dir: string, files: Map<string, Buffer | string>) {
+    for (const [name, content] of files) {
+        writeIfChanged(join(dir, name), content)
+    }
+    if (existsSync(dir)) {
+        for (const file of listFiles(dir)) {
+            if (!files.has(relative(dir, file))) {
+                rmSync(file)
+            }
         }
     }
 }

@@ -52,7 +52,9 @@ The repository is a Yarn workspace on the Node version in `.nvmrc`. Run `yarn in
   writes typographic quotes, dashes and ellipses as plain characters and `<hr>` as `---`; `yarn lint` checks them.
   Its settings are in `scripts/remark-config.ts`, which VS Code's remark extension (`unifiedjs.vscode-remark`,
   recommended for the workspace) formats with too
-- `yarn docs:serve` - generate the API docs and serve the documentation site (<http://localhost:4100>)
+- `yarn docs:serve` - generate the API docs and serve the documentation site (<http://localhost:4100>); with
+  `--watch`, it generates them again as you change a doc comment, a playground story or example, a theme or the docs'
+  structure, and the open page reloads with the change. Other arguments go to `ng serve`, e.g. `--port 4200`
 - `yarn docs:example-pictures` - with the docs served, picture each example app's screens for the Examples gallery;
   run it after changing an example app or its theme, and commit the pictures
 - `yarn docs:check-examples` - with the docs built and served as the site is, and the playground served, check that
