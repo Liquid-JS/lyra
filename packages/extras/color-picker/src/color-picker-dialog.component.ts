@@ -18,7 +18,11 @@ import {
     template: '<nb-overlay-container />',
     // Hosted content may not use signals, so it's checked on every change detection.
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NbOverlayContainerComponent]
+    imports: [NbOverlayContainerComponent],
+    host: {
+        'animate.enter': 'nb-overlay-enter',
+        'animate.leave': 'nb-overlay-leave'
+    }
 })
 export class NbColorPickerDialogComponent extends NbPositionedContainerComponent implements NbRenderableContainer {
     readonly overlayContainer = viewChild.required(NbOverlayContainerComponent)
