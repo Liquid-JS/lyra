@@ -1,7 +1,7 @@
 import sketch = require('sketch')
 
 import type { ComponentData, Gradient, Layer, LayerStyle, Paint, Starter, TextStyle } from '../kit.ts'
-import { childrenOf, fileFormatOf, isLocal, openDocument, overrideText } from './document.ts'
+import { childrenOf, fileFormatOf, isLocal, openDocument, overrideText, readSetting, REBUILT } from './document.ts'
 import type { FileLayer } from './file-format.ts'
 import { WEIGHT_INDEX } from './theme/values.ts'
 
@@ -132,8 +132,20 @@ class ComponentBuilder {
 
         const board = this.reviewBoard(built, starters)
         const removed = this.removeOrphanStyles()
-        // The component is drawn in the kit's theme again: the next theme applied changes all of it.
-        sketch.Settings.setDocumentSettingForKey(this.doc, 'lyra-theme-applied', {})
+        // The component is drawn in the kit's theme again: the next theme applied changes all of it, and of the rest of
+        // the kit only what its variables moved, rather than laying out every symbol again.
+        const rebuilt = readSetting<{ symbols?: string[], styles?: string[] }>(this.doc, REBUILT) ?? {}
+        sketch.Settings.setDocumentSettingForKey(this.doc, REBUILT, {
+            symbols: [...new Set([...(rebuilt.symbols ?? []), ...this.kit.symbols.map((symbol) => symbol.name), ...this.kit.starters.map((starter) => starter.name)])],
+            // Not the typography text styles it uses, which it leaves as they are.
+            styles: [
+                ...new Set([
+                    ...(rebuilt.styles ?? []),
+                    ...Object.keys(this.kit.layerStyles),
+                    ...Object.entries(this.kit.textStyles).flatMap(([name, look]) => (look.typography ? [] : [name]))
+                ])
+            ]
+        })
         this.doc.processPendingChanges()
         console.log(
             JSON.stringify({
@@ -385,6 +397,9 @@ class ComponentBuilder {
             }
             const layerStyle = choice.layerStyle ? this.layerStyles.get(choice.layerStyle) : undefined
             const textStyle = choice.textStyle ? this.textStyles.get(choice.textStyle) : undefined
+            if ((choice.layerStyle && !layerStyle) || (choice.textStyle && !textStyle)) {
+                this.warnings.push(`No style ${choice.layerStyle && !layerStyle ? choice.layerStyle : choice.textStyle}`)
+            }
             const symbol = choice.symbol ? this.masters.get(choice.symbol) : undefined
             if (override.property === 'layerStyle' && layerStyle) {
                 override.value = layerStyle.id

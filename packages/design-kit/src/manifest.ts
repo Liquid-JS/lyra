@@ -27,6 +27,8 @@ interface ApiClass {
 }
 
 const kit = JSON.parse(readFileSync(join(kitDir, 'kit.json'), 'utf8')) as Kit
+// Each symbol's layers, by its name, for the parts of the symbols other symbols hold.
+const symbolLayers = new Map(kit.components.flatMap((component) => component.symbols.map((symbol) => [symbol.name, symbol.layer] as const)))
 const tokens = JSON.parse(readFileSync(join(kitDir, 'tokens.json'), 'utf8')) as Record<string, Record<string, { $type?: string, $value?: unknown }>>
 /** The text group's values tokens can't hold, by their CSS variables, e.g. a typography's `text-transform`. */
 const textExtensions = ((tokens['text']?.['$extensions'] as { 'io.github.liquid-js.lyra'?: { css?: Record<string, string> } } | undefined)?.['io.github.liquid-js.lyra']?.css ?? {})
@@ -167,29 +169,36 @@ const STATES: Record<string, string> = {
 function partsOf(layers: Layer[]): Record<string, string[]> {
     const parts: Record<string, Set<string>> = {}
     const add = (name: string, change: string) => (parts[name] ??= new Set()).add(change)
-    const visit = (layer: Layer) => {
+    const visit = (layer: Layer, prefix = '') => {
         if (layer.kind === 'text') {
-            add(layer.name, 'text')
+            add(`${prefix}${layer.name}`, 'text')
         }
         if (layer.styled) {
-            add(layer.name, 'style')
+            add(`${prefix}${layer.name}`, 'style')
         }
         if (layer.tinted || layer.recolour) {
-            add(layer.name, 'colour')
+            add(`${prefix}${layer.name}`, 'colour')
         }
         if (layer.kind === 'icon') {
-            add(`${layer.name} Glyph`, 'icon')
+            add(`${prefix}${layer.name} Glyph`, 'icon')
         }
         // A picture is a layer of its own in its frame, `Image`, whose override takes it.
         if (layer.image) {
-            add('Image', 'image')
+            add(`${prefix}Image`, 'image')
         }
         if (layer.kind === 'ref' && layer.ref?.symbol) {
-            add(layer.name, 'symbol')
+            add(`${prefix}${layer.name}`, 'symbol')
+            // What a design changes inside the symbol it holds, by the path its overrides have, e.g. a stepper's
+            // `Current Step/Label Text`: one level deep, as the kit's symbols nest.
+            const held = prefix ? undefined : symbolLayers.get(layer.ref.symbol)
+            if (held) {
+                visit(held, `${layer.name}/`)
+                return
+            }
         }
-        layer.children.forEach(visit)
+        layer.children.forEach((child) => visit(child, prefix))
     }
-    layers.forEach(visit)
+    layers.forEach((layer) => visit(layer))
     return Object.fromEntries(Object.entries(parts).map(([name, changes]) => [name, [...changes]]))
 }
 

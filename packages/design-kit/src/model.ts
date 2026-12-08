@@ -79,6 +79,9 @@ function paintOf(value: string | undefined): Paint | undefined {
 
 const transparent = (paint: Paint | undefined) => !paint || (paint.color.length === 9 && paint.color.endsWith('00'))
 
+/** The colour variables of a tab's background in each state, which a theme colours though they're transparent by default. */
+const TAB_BACKGROUNDS = /^(route-)?tabset-tab(-active|-disabled)?-background-color$/
+
 function shadowsOf(value: string | undefined): Shadow[] {
     if (!value || value === 'none') {
         return []
@@ -283,7 +286,10 @@ function drawingOf(node: CapturedNode, bandSides: ReadonlySet<string> = new Set(
     const style: LayerStyle = { fills: [], shadows: shadowsOf(node.style.boxShadow) }
     const bands: Band[] = []
     const background = paintOf(node.style.backgroundColor)
-    if (!transparent(background) && background) {
+    // A tab's transparent background is a fill too, linked to its colour variable, e.g. `route-tabset-tab-background-color`,
+    // as a theme colours a site's navigation that way, e.g. as signs: other parts' transparent backgrounds aren't drawn.
+    const themedTab = TAB_BACKGROUNDS.test(node.colourVariables?.fill ?? '')
+    if (background && (!transparent(background) || themedTab)) {
         style.fills.push(background)
     }
     // Each gradient of a background image is a fill, over the background colour, the first one on top as in CSS;
@@ -801,11 +807,12 @@ function mergeMeetingLines(layer: Layer, looks: Draft['looks']) {
  * A child that grows takes the room its parent leaves; a parent that sizes to its content along its layout leaves none,
  * e.g. a card that's as tall as its header, body and footer, so its body's `flex: 1` does nothing there. A row that
  * stretches across its column, though, has the room its children grow into, e.g. a stepper's steps' connectors, which
- * shrink with a narrower stepper.
+ * shrink with a narrower stepper; so does one its parent places where it is, at its width, e.g. a menu's link in its
+ * item, which its title fills.
  */
-function growOnlyWithRoom(layer: Layer) {
+function growOnlyWithRoom(layer: Layer, placed = false) {
     const layout = layer.layout
-    if (layout?.direction === 'row' && layout.hug.width && layer.fill && layer.children.some((child) => child.grow && !child.absolute)) {
+    if (layout?.direction === 'row' && layout.hug.width && (layer.fill || placed) && layer.children.some((child) => child.grow && !child.absolute)) {
         layout.hug.width = false
     }
     // A frame whose parts all grow along it, apart from empty ones, takes its size from where it's placed, e.g. a
@@ -820,7 +827,7 @@ function growOnlyWithRoom(layer: Layer) {
         if (sized || !layout) {
             delete child.grow
         }
-        growOnlyWithRoom(child)
+        growOnlyWithRoom(child, !layout && !child.absolute)
     }
 }
 
@@ -1013,12 +1020,15 @@ function takeWidth(top: Layer, name: string) {
 
 /**
  * Rows named `name`, e.g. a calendar's weeks, whose parts share their width alike: drawn narrower or wider, each part
- * takes its share, as code's cells shrink to fit a narrower calendar.
+ * takes its share, as code's cells shrink to fit a narrower calendar. Parts spread apart touch, as their shares hold
+ * the room between them; a gap between them stays, e.g. a footer's columns of links.
  */
 function shareRows(layer: Layer, name: string) {
     if (layer.layout?.direction === 'row' && (layer.name === name || new RegExp(`^${name} \\d+$`).test(layer.name))) {
+        if (layer.layout.justify !== 'start') {
+            layer.layout.gap = 0
+        }
         layer.layout.justify = 'start'
-        layer.layout.gap = 0
         layer.layout.hug.width = false
         for (const child of layer.children.filter((candidate) => !candidate.absolute)) {
             child.grow = true
@@ -1034,11 +1044,15 @@ function shareRows(layer: Layer, name: string) {
  * A screen's blocks take the width they're given: columns don't size to their content, their parts stretch across
  * them, and their texts wrap at that width, as in the browser; rows keep their parts' own sizes.
  */
-function spreadFluid(layer: Layer, inRow = false) {
+function spreadFluid(layer: Layer, inRow = false, shrinkWrapped = false) {
     const layout = layer.layout
+    // A column that holds its parts at its start, each narrower than it, e.g. a footer's links, keeps their sizes.
+    const inner = layer.width - (layout?.padding[1] ?? 0) - (layout?.padding[3] ?? 0)
+    const inFlow = layer.children.filter((child) => !child.absolute)
+    const holdsAtStart = layout?.direction === 'column' && layout.align === 'start' && inFlow.length > 0 && inFlow.every((child) => child.width < inner - 0.5)
     // A column in a row, e.g. a header's brand, sizes to its content, and one that centres its parts, e.g. a tab's icon
-    // and title, keeps their sizes.
-    if (layout?.direction === 'column' && !inRow && layout.align !== 'center') {
+    // and title, keeps their sizes, as does one a column holds at its start, e.g. a footer's link, as wide as its text.
+    if (layout?.direction === 'column' && !inRow && !shrinkWrapped && !holdsAtStart && layout.align !== 'center') {
         layout.hug.width = false
         for (const child of layer.children.filter((candidate) => !candidate.absolute && candidate.kind !== 'ref')) {
             child.fill = true
@@ -1050,12 +1064,16 @@ function spreadFluid(layer: Layer, inRow = false) {
         if (layout.align === 'start' && layer.children.some((child) => child.fill)) {
             layout.align = 'stretch'
         }
-    } else if (layout?.direction === 'row' && layout.hug.width && layer.fill && !inRow) {
-        // A row as wide as its container, e.g. a layout's, takes its width; its parts that grow take the room left. A
-        // row inside another, e.g. a header's user, keeps sizing to its parts: it fills that row's height, not its width.
+    } else if (layout?.direction === 'row' && layout.hug.width && ((layer.fill && !inRow) || layer.grow)) {
+        // A row as wide as its container, e.g. a layout's, takes its width, as does one that grows in a row, e.g. a
+        // footer's columns of links; its parts that grow take the room left. A row inside another, e.g. a header's user,
+        // keeps sizing to its parts: it fills that row's height, not its width.
         layout.hug.width = false
     }
-    layer.children.forEach((child) => spreadFluid(child, layout?.direction === 'row'))
+    // Parts narrower than a column that doesn't stretch them keep their sizes; one as wide as the column is stretched
+    // across it, e.g. a footer's link, whose text wraps at the column's width.
+    const keepsSizes = layout?.direction === 'column' && layout.align !== 'stretch'
+    layer.children.forEach((child) => spreadFluid(child, layout?.direction === 'row', keepsSizes && !child.fill && child.width < inner - 0.5))
 }
 
 /**
@@ -1065,7 +1083,8 @@ function spreadFluid(layer: Layer, inRow = false) {
 function spreadApart(layer: Layer) {
     const layout = layer.layout
     const inFlow = layer.children.filter((child) => !child.absolute)
-    if (layout?.direction === 'row' && layer.fill && inFlow.length === 2 && layout.gap >= 24 && layout.justify === 'start') {
+    // Parts that both grow take the room themselves, e.g. a footer's columns, with the gap between them.
+    if (layout?.direction === 'row' && layer.fill && inFlow.length === 2 && layout.gap >= 24 && layout.justify === 'start' && !inFlow.every((child) => child.grow)) {
         layout.justify = 'between'
         layout.gap = 0
         layout.hug.width = false
@@ -1310,7 +1329,7 @@ function stacks(layer: Layer, retried = false): boolean {
     const across = Math.max(0, ...inFlow.map((child) => (row ? child.height : child.width))) + (row ? top + bottom : left + right)
     // A row whose one part is stretched to its own height, e.g. a tab's title, centres it instead, which the browser
     // draws alike: as its text grows, e.g. with a taller line, it stays in the middle, as beside a tab's badge, rather
-    // than growing down from the top. The row keeps its size.
+    // than growing down from the top. The row sizes to it, so a theme's padding sizes it too, e.g. a tab's.
     const only = inFlow.length === 1 ? inFlow[0] : undefined
     const centresOnly = row && !!only?.fill && !only.grow && layout.align === 'stretch' && !!only.layout?.hug.height && Math.abs(only.height - (layer.height - top - bottom)) < 0.6
     if (centresOnly && only) {
@@ -1332,7 +1351,7 @@ function stacks(layer: Layer, retried = false): boolean {
     }
     // Parts spread apart, e.g. a calendar's title and its arrows, keep to the ends of whatever width it's given.
     const hugsMain = layout.justify !== 'between' && !(layout.cell && !row) && Math.abs(along - (row ? layer.width : layer.height)) < 0.6
-    const hugsCross = !stretched && Math.abs(across - (row ? layer.height : layer.width)) < 0.6
+    const hugsCross = (!stretched || centresOnly) && Math.abs(across - (row ? layer.height : layer.width)) < 0.6
     layout.hug = layout.fixed ? { width: false, height: false } : row ? { width: hugsMain, height: hugsCross } : { width: hugsCross, height: hugsMain }
     return true
 }
@@ -1501,8 +1520,11 @@ function draftOf(
         const turn = parentTurn + turnOf(current.style.transform)
         turns.set(current, turn)
         // A wrapper that draws nothing and holds one element in its own box is that element, e.g. a select's spans
-        // around its text, or its host around its button.
-        const only = current.children.length === 1 ? current.children[0] : undefined
+        // around its text, or its host around its button. On a screen, an open overlay over it goes with that element,
+        // e.g. a site layout's open menu; a control keeps its own frame around it and its overlay, e.g. an open select.
+        const overlays = spec.fluid ? current.children.filter((child) => child.overlay) : []
+        const held = current.children.filter((child) => !overlays.includes(child))
+        const only = held.length === 1 ? held[0] : undefined
         // A component inside another isn't, but the root is, as it is when drafted on its own.
         if (
             only &&
@@ -1514,7 +1536,7 @@ function draftOf(
             !draws(drawingOf(current).style) &&
             drawingOf(current).bands.length === 0
         ) {
-            return visit(only, parent, parentLayer, parentPart)
+            return visit(overlays.length ? { ...only, children: [...only.children, ...overlays] } : only, parent, parentLayer, parentPart)
         }
         // Content, e.g. markdown, repeats an element with different looks: there each element is a part of its own.
         const named = partName(spec, current, parentPart, !parent)
@@ -1763,7 +1785,8 @@ function draftOf(
             layer.bindings = layerBindings
         }
         // Bands under the element's content, as the browser paints a border under its children, e.g. a tabset's line
-        // under the active tab's, over its fill; clipped to its corners where they run along a rounded edge.
+        // under the active tab's, over its fill; clipped to its corners where they run along a rounded edge, e.g. a
+        // round button group's first toggle's divider, which would stand out past its curve.
         const bandLayers: Layer[] = []
         for (const band of bands) {
             const bandName = unique(`${part} ${title(band.side)}`)
@@ -1772,6 +1795,9 @@ function draftOf(
             const r = layer.radius ?? [0, 0, 0, 0]
             const bandRadius: Layer['radius'] =
                 band.side === 'top' ? [r[0], r[1], 0, 0] : band.side === 'bottom' ? [0, 0, r[2], r[3]] : band.side === 'left' ? [r[0], 0, 0, r[3]] : [0, r[1], r[2], 0]
+            if (bandRadius.some((corner) => corner > band.size)) {
+                layer.clip = true
+            }
             bandLayers.push({
                 name: bandName,
                 kind: 'frame',
@@ -2380,7 +2406,9 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
             const hug = layer.layout?.hug ?? { width: true, height: true }
             // Wider than the symbol where it takes the room its row leaves, e.g. a phone's brand before the actions.
             const grow = layer.grow || width > made.width + 0.5
-            return { name: layer.name, kind: 'ref', x, y, width, height, absolute, fill, grow, ref: { component, inputs: {}, symbol: name, hug: { width: hug.width && !grow, height: hug.height } }, children: [] }
+            // Stretched only where it's wider than its content, e.g. not a footer's brand in a column that stretches its text.
+            const stretched = fill && width > made.width + 0.5
+            return { name: layer.name, kind: 'ref', x, y, width, height, absolute, fill: stretched, grow, ref: { component, inputs: {}, symbol: name, hug: { width: hug.width && !grow, height: hug.height } }, children: [] }
         }
         for (const symbol of symbols) {
             symbol.layer = replace(symbol.layer)

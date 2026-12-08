@@ -167,6 +167,8 @@ export interface CapturedNode {
     bindings?: Partial<Record<BoundMeasure, Binding>>
     /** A component's width at its content's, which it's wider than where it takes its container's. */
     contentWidth?: number
+    /** An open component's overlay, e.g. a select's option list, placed where it shows over the component. */
+    overlay?: boolean
     /**
      * The component colour variables the box's colours come from, e.g. `header-background-color`, where the theme's
      * colour variable they follow, e.g. `background-basic-color-1`, isn't the whole story: a theme can set them apart.
@@ -397,6 +399,10 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
         if (computed.display === 'none' || computed.visibility === 'hidden' || element.matches('.visually-hidden, .cdk-visually-hidden')) {
             return undefined
         }
+        // The overlays a layout holds are read where they're open, `data-kit-open`, placed where they show.
+        if (element.matches('.cdk-overlay-container')) {
+            return undefined
+        }
         const box = element.getBoundingClientRect()
         const node: CapturedNode = {
             tag: element.tagName.toLowerCase(),
@@ -555,6 +561,7 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
             const overlay = content ? visit(content, origin, false) : undefined
             if (overlay) {
                 overlay.style.position = 'absolute'
+                overlay.overlay = true
                 node.children.push(overlay)
             }
         }
