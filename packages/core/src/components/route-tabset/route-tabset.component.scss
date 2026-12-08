@@ -81,6 +81,22 @@
     }
 }
 
+// Its own block, so the list's negative margin shortens it, as the wrapping list's underline runs past it.
+:host(.nowrap:not(.appearance-bar, .collapsed)) {
+    display: flow-root;
+}
+
+// The scrolling list would clip the active tab's underline where it runs past the divider, so the list takes in the
+// 2px it runs past, and draws the divider in its place (see the theme).
+:host(.nowrap:not(.appearance-bar)) .route-tabset {
+    padding-bottom: 2px;
+    margin-bottom: -2px;
+
+    .route-tab {
+        margin-bottom: 0;
+    }
+}
+
 // Folded into a menu button, e.g. in a phone's header.
 :host(.collapsed) {
     display: inline-flex;

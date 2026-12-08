@@ -8,12 +8,22 @@
     }
 
     // On one line that scrolls sideways, e.g. a phone's days of the week, rather than shrinking its tabs.
+    // The scrolling list would clip the active tab's underline where it runs past the divider, so the list takes in
+    // the 2px it runs past, and draws the divider in its place (see the theme).
+    // Its own block, so the list's negative margin shortens it, as the wrapping list's underline runs past it.
+    &.nowrap {
+        display: flow-root;
+    }
+
     &.nowrap .tabset {
         overflow-x: auto;
         overflow-y: hidden;
+        padding-bottom: 2px;
+        margin-bottom: -2px;
 
         .tab {
             flex: none;
+            margin-bottom: 0;
         }
 
         .tab-text {

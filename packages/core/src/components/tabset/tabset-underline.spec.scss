@@ -1,0 +1,11 @@
+// The default theme's tabsets, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "tabset.component.theme" as tabset;
+@use "../route-tabset/route-tabset.component.theme" as route-tabset;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include tabset.nb-tabset-theme;
+    @include route-tabset.nb-route-tabset-theme;
+}
