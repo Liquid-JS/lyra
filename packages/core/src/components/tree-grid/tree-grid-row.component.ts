@@ -76,6 +76,9 @@ export class NbTreeGridRowComponent extends NbRowComponent implements OnDestroy 
     }
 }
 
+/**
+ * A header row, of the columns its `nbTreeGridHeaderRowDef` lists.
+ */
 @Component({
     selector: 'tr[nbTreeGridHeaderRow]',
     template: ' <ng-container nbCellOutlet />',
@@ -90,6 +93,9 @@ export class NbTreeGridRowComponent extends NbRowComponent implements OnDestroy 
 })
 export class NbTreeGridHeaderRowComponent extends NbHeaderRowComponent {}
 
+/**
+ * A footer row, of the columns its `nbTreeGridFooterRowDef` lists.
+ */
 @Component({
     selector: 'tr[nbTreeGridFooterRow]',
     template: ' <ng-container nbCellOutlet />',

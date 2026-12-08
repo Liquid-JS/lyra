@@ -295,6 +295,18 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * open in a dropdown below them. One dropdown is open at a time, and it closes when an item in it is picked, on
  * Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown.
  * @stacked-example(Horizontal, menu/menu-horizontal.component)
+ * @playground In a sidebar
+ * ```html
+ * <nb-layout>
+ *   <nb-layout-header fixed>
+ *     <button nbButton ghost aria-label="Menu" (click)="sidebar.toggle(true)"><nb-icon icon="menu-outline" /></button>
+ *   </nb-layout-header>
+ *   <nb-sidebar #sidebar responsive closeOnNavigation closeOnOutsideClick>
+ *     <nb-menu />
+ *   </nb-sidebar>
+ *   <nb-layout-column>The page's content.</nb-layout-column>
+ * </nb-layout>
+ * ```
  * @styles
  *
  * menu-background-color:
@@ -387,6 +399,28 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
 
     /**
      * The items. The menu changes them in place: it sets `parent`, `selected` and `expanded`.
+     *
+     * @sample
+     * [
+     *   { "title": "Workspace", "group": true },
+     *   { "title": "Dashboard", "icon": "home-outline" },
+     *   { "title": "Inbox", "icon": "email-outline", "badge": { "text": "12", "status": "primary" } },
+     *   {
+     *     "title": "Projects",
+     *     "icon": "folder-outline",
+     *     "expanded": true,
+     *     "children": [
+     *       { "title": "Website", "badge": { "dotMode": true, "status": "warning" } },
+     *       { "title": "Mobile app", "children": [{ "title": "iOS" }, { "title": "Android" }] },
+     *       { "title": "Archived" }
+     *     ]
+     *   },
+     *   { "title": "Reports", "icon": "bar-chart-outline", "children": [{ "title": "Sales" }, { "title": "Traffic" }] },
+     *   { "title": "Account", "group": true },
+     *   { "title": "Settings", "icon": "settings-2-outline" },
+     *   { "title": "Help", "icon": "question-mark-circle-outline", "url": "https://example.com", "target": "_blank" },
+     *   { "title": "Log out", "icon": "log-out-outline" }
+     * ]
      */
     readonly items = input<NbMenuItem[]>([])
 

@@ -95,6 +95,14 @@ export class NbBreadcrumbComponent {
  * The separator is a `/`; an `ng-template` with `nbBreadcrumbSeparator` replaces it, e.g. with an icon. Mirror
  * an arrow for right-to-left text yourself, as icons aren't mirrored:
  * @stacked-example(Custom separator, breadcrumbs/breadcrumbs-separator.component)
+ * @playground
+ * ```html
+ * <nb-breadcrumbs>
+ *   <nb-breadcrumb><a href="#">Home</a></nb-breadcrumb>
+ *   <nb-breadcrumb><a href="#">Orders</a></nb-breadcrumb>
+ *   <nb-breadcrumb>Order #1042</nb-breadcrumb>
+ * </nb-breadcrumbs>
+ * ```
  * @styles
  *
  * breadcrumbs-gap:

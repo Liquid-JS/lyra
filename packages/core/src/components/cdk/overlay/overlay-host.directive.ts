@@ -22,6 +22,7 @@ import { NbPositionBuilderService } from './overlay-position'
  * @stacked-example(Select in a modal dialog element, overlay/overlay-host.component)
  *
  * Dialogs, windows and toasts opened from inside it still show in the layout.
+ * @playground none
  */
 @Directive({
     selector: '[nbOverlayHost]',

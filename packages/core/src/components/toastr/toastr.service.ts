@@ -317,6 +317,11 @@ export class NbToastrContainerRegistry {
  * (unless it sets `close: false`); an action that returns a promise shows a loading button until it completes. The
  * toast's timer is paused while the focus is in it, or an action runs.
  * @stacked-example(Actions, toastr/toastr-actions.component)
+ * @playground
+ * ```html
+ * <button nbButton (click)="toastrService.show('Your changes were saved.', 'Saved', options())">Show a toast</button>
+ * ```
+ * @providers provideNbToastr()
  * */
 @Service({ autoProvided: false })
 export class NbToastrService {

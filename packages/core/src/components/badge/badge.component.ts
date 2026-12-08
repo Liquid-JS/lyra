@@ -86,6 +86,10 @@ export interface NbBadge {
  * <nb-badge dotMode status="success" position="inline" /> Paid
  * ```
  * @stacked-example(Inline, badge/badge-inline.component)
+ * @playground
+ * ```html
+ * <button nbButton>Inbox <nb-badge /></button>
+ * ```
  * @styles
  *
  * badge-border-radius:
@@ -133,6 +137,8 @@ export class NbBadgeComponent {
 
     /**
      * Text to show; hidden in `dotMode`.
+     *
+     * @sample 3
      */
     readonly text = input<string | undefined>('')
 

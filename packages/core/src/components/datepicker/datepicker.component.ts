@@ -538,6 +538,13 @@ export class NbBasePickerComponent<D, T, P> extends NbBasePicker<D, T, P> implem
 
 /**
  * The calendar an `input[nbDatepicker]` opens to pick a date, with `nb-calendar`'s options.
+ *
+ * @playground
+ * ```html
+ * <input nbInput [nbDatepicker]="picker" />
+ * <nb-datepicker #picker />
+ * ```
+ * @providers provideNbDatepicker()
  */
 @Component({
     selector: 'nb-datepicker',

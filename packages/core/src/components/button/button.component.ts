@@ -80,6 +80,10 @@ import { NbButton } from './base-button'
  * keeps its size and focus, ignores clicks, and tells assistive technology it is busy:
  * @stacked-example(Loading Button, button/button-loading.component)
  * @additional-example(Interactive example, button/button-interactive.component)
+ * @playground
+ * ```html
+ * <button nbButton (click)>{{label: Button}}</button>
+ * ```
  * @styles
  *
  * button-cursor:

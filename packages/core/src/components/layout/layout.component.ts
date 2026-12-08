@@ -116,6 +116,15 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * drawer`), `nb-actions collapse="menu"` folds the actions into a menu, and the sections are a tab bar along the bottom
  * (`appearance="bar"` in a fixed footer):
  * @stacked-example(Adaptive, layout/layout-adaptive.component)
+ * @playground
+ * ```html
+ * <nb-layout>
+ *   <nb-layout-header>Header</nb-layout-header>
+ *   <nb-sidebar>Sidebar</nb-sidebar>
+ *   <nb-layout-column>The page's content.</nb-layout-column>
+ *   <nb-layout-footer>Footer</nb-layout-footer>
+ * </nb-layout>
+ * ```
  * @styles
  *
  * layout-background-color:

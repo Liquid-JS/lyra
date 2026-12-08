@@ -163,10 +163,18 @@ export class NbUserComponent {
     /** The name shown, "Anonymous" without one. */
     protected readonly displayName = computed(() => this.name() ?? this.texts().anonymous)
 
-    /** The name, shown beside the avatar; "Anonymous" without one, which the initials follow too. */
+    /**
+     * The name, shown beside the avatar; "Anonymous" without one, which the initials follow too.
+     *
+     * @sample Alex Smith
+     */
     readonly name = input<string>()
 
-    /** A title under the name, e.g. a role. */
+    /**
+     * A title under the name, e.g. a role.
+     *
+     * @sample Product designer
+     */
     readonly title = input<string>()
 
     /**

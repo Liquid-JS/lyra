@@ -151,6 +151,14 @@ export class NbActionComponent {
  *   <nb-action><nb-user onlyPicture name="Jane Doe" /></nb-action>
  * </nb-actions>
  * ```
+ * @playground
+ * ```html
+ * <nb-actions>
+ *   <nb-action icon="search-outline" title="Search" />
+ *   <nb-action icon="bell-outline" title="Notifications" />
+ *   <nb-action icon="settings-2-outline" title="Settings" />
+ * </nb-actions>
+ * ```
  * @styles
  *
  * actions-background-color:

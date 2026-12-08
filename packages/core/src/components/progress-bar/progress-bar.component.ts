@@ -60,6 +60,10 @@ declare const $localize: NbLocalize
  *
  * The filled part animates as the value and the status change:
  * @stacked-example(Progress bar interactive, progress-bar/progress-bar-interactive.component)
+ * @playground
+ * ```html
+ * <nb-progress-bar value="40" />
+ * ```
  * @styles
  *
  * progress-bar-animation-duration:

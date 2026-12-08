@@ -121,6 +121,46 @@ import { NbColumnsService } from './tree-grid-columns.service'
  * `compact` takes less padding in the cells, and `striped` gives every other row a background. A grid placed directly
  * in `nb-card` lines up with the card's header and footer, and the card's border takes the place of its own.
  * @stacked-example(Compact and striped in a card, tree-grid/tree-grid-variants.component)
+ * @playground
+ * ```html
+ * @let files = [
+ *   { data: { name: 'Projects', kind: 'Folder', size: '1.8 MB' }, expanded: true, children: [
+ *     { data: { name: 'proposal.doc', kind: 'Document', size: '240 KB' } },
+ *     { data: { name: 'budget.xlsx', kind: 'Spreadsheet', size: '290 KB' } },
+ *     { data: { name: 'Designs', kind: 'Folder', size: '1.3 MB' }, children: [
+ *       { data: { name: 'home.png', kind: 'Image', size: '820 KB' } },
+ *       { data: { name: 'settings.png', kind: 'Image', size: '480 KB' } }
+ *     ] }
+ *   ] },
+ *   { data: { name: 'Reports', kind: 'Folder', size: '400 KB' }, children: [
+ *     { data: { name: 'q1-report.pdf', kind: 'PDF', size: '180 KB' } },
+ *     { data: { name: 'q2-report.pdf', kind: 'PDF', size: '220 KB' } }
+ *   ] },
+ *   { data: { name: 'notes.txt', kind: 'Text', size: '10 KB' } }
+ * ];
+ * @let columns = ['name', 'kind', 'size'];
+ * <table [nbTreeGrid]="files">
+ *   <tr nbTreeGridHeaderRow *nbTreeGridHeaderRowDef="columns"></tr>
+ *   <tr nbTreeGridRow *nbTreeGridRowDef="let row; columns: columns"></tr>
+ *   <ng-container nbTreeGridColumnDef="name">
+ *     <th nbTreeGridHeaderCell *nbTreeGridHeaderCellDef>Name</th>
+ *     <td nbTreeGridCell *nbTreeGridCellDef="let row">
+ *       @if (row.hasChildren()) {
+ *         <nb-tree-grid-row-toggle [expanded]="row.expanded" />
+ *       }
+ *       {{ row.data.name }}
+ *     </td>
+ *   </ng-container>
+ *   <ng-container nbTreeGridColumnDef="kind">
+ *     <th nbTreeGridHeaderCell *nbTreeGridHeaderCellDef>Kind</th>
+ *     <td nbTreeGridCell *nbTreeGridCellDef="let row">{{ row.data.kind }}</td>
+ *   </ng-container>
+ *   <ng-container nbTreeGridColumnDef="size">
+ *     <th nbTreeGridHeaderCell *nbTreeGridHeaderCellDef>Size</th>
+ *     <td nbTreeGridCell *nbTreeGridCellDef="let row">{{ row.data.size }}</td>
+ *   </ng-container>
+ * </table>
+ * ```
  * @styles
  *
  * tree-grid-cell-border-width:

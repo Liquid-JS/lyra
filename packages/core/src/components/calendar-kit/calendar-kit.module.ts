@@ -44,6 +44,14 @@ const COMPONENTS = [
  * For example, a full calendar:
  *
  * @stacked-example(Full calendar, calendar-kit/calendar-kit-full-calendar.component)
+ * @playground
+ * ```html
+ * <nb-card>
+ *   <nb-card-body>
+ *     <nb-calendar-day-picker [visibleDate]="story.today" [date]="story.today" (dateChange) />
+ *   </nb-card-body>
+ * </nb-card>
+ * ```
  */
 @NgModule({
     imports: [NbButtonModule, NbIconModule, ...COMPONENTS],

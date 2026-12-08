@@ -59,6 +59,14 @@ const valuesOf = <T>(value: T | T[] | null | undefined): T[] => (Array.isArray(v
  *
  * `max` shows that many swatches, and the chosen ones, with a button that shows the others.
  * @stacked-example(Sizes and shapes, swatch/swatch-sizes.component)
+ * @playground
+ * ```html
+ * <nb-swatch-group>
+ *   <nb-swatch label="Red" value="red" color="#e53935" />
+ *   <nb-swatch label="Green" value="green" color="#43a047" />
+ *   <nb-swatch label="Blue" value="blue" color="#1e88e5" />
+ * </nb-swatch-group>
+ * ```
  * @styles
  *
  * swatch-gap:

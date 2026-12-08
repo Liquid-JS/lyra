@@ -12,6 +12,13 @@ import { Component } from '@angular/core'
  * @stacked-example(Full width, input-group/input-group-full-width.component)
  *
  * The group has the `group` role; label it with `aria-label` or `aria-labelledby`.
+ * @playground
+ * ```html
+ * <nb-input-group>
+ *   <input nbInput />
+ *   <button nbButton>Search</button>
+ * </nb-input-group>
+ * ```
  */
 @Component({
     selector: 'nb-input-group',

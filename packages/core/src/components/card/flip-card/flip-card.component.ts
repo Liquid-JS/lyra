@@ -70,6 +70,17 @@ declare const $localize: NbLocalize
  * as well as combine it with `status`:
  * @stacked-example(Accent Card, flip-card/flip-card-accents.component)
  * @additional-example(Multiple Sizes, flip-card/flip-card-sizes.component)
+ * @playground
+ * ```html
+ * <nb-flip-card>
+ *   <nb-card-front>
+ *     <nb-card><nb-card-body>The card's front.</nb-card-body></nb-card>
+ *   </nb-card-front>
+ *   <nb-card-back>
+ *     <nb-card><nb-card-body>The card's back.</nb-card-body></nb-card>
+ *   </nb-card-back>
+ * </nb-flip-card>
+ * ```
  */
 @Component({
     selector: 'nb-flip-card',

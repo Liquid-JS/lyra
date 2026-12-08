@@ -59,6 +59,14 @@ const SEPARATOR_CHARACTERS: Record<number, string> = { [COMMA]: ',', [SEMICOLON]
  * outline ones bind each tag's look to whether it's picked, `[appearance]="picked ? 'filled' : 'outline'"` with
  * `[status]="picked ? 'primary' : 'basic'"`; or the theme gives every selected outline tag that look at once, e.g.
  * `tag-outline-basic-selected-background-color: color-primary-default`, with its `-border-color` and `-text-color`.
+ * @playground
+ * ```html
+ * <nb-tag-list>
+ *   <nb-tag text="Design" />
+ *   <nb-tag text="Engineering" />
+ *   <nb-tag text="Marketing" />
+ * </nb-tag-list>
+ * ```
  * @styles
  *
  * tag-list-tiny-tag-offset:

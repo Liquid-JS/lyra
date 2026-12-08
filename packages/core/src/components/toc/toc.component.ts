@@ -42,6 +42,21 @@ export interface NbTocEntry {
  * a turn on a short page and the last is current at the end, while on a long page a section's turn comes about as
  * its heading reaches the top. A heading's `scroll-margin-top`, e.g. for a fixed header, counts as above it. Before
  * any heading's turn the first section is current. Its link has `aria-current="location"`.
+ * @playground
+ * ```html
+ * <article #article>
+ *   <h2>Installation</h2>
+ *   <p>Add the packages with your package manager.</p>
+ *   <h2>Configuration</h2>
+ *   <h3>Themes</h3>
+ *   <p>Pick one of the built-in themes, or register your own.</p>
+ *   <h3>Icons</h3>
+ *   <p>Register an icon pack.</p>
+ *   <h2>Usage</h2>
+ *   <p>Import the components you need.</p>
+ * </article>
+ * <nb-toc [container]="article" />
+ * ```
  * @styles
  *
  * toc-text-font-family:

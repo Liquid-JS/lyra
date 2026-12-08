@@ -161,6 +161,13 @@ export class NbCardActionsComponent {}
  * A card's first and last children keep to its rounded corners: their outer corners take the card's radius inside its
  * border, e.g. an image that fills its top. A child with corners of its own, e.g. an arched picture, goes in a wrapper.
  * @additional-example(Multiple Sizes, card/card-sizes.component)
+ * @playground
+ * ```html
+ * <nb-card>
+ *   <nb-card-header>Header</nb-card-header>
+ *   <nb-card-body>A card holds related content and actions about a single subject.</nb-card-body>
+ * </nb-card>
+ * ```
  * @styles
  *
  * card-background-color:

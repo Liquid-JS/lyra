@@ -43,6 +43,10 @@ function observePlacement(element: Element, report: (left: number) => void): () 
  * While loading, the element is `inert`: its sample content can't be focused or clicked, and assistive technologies
  * skip it. Tell them the region is loading on the region itself, e.g. with `aria-busy="true"`. The shimmer stands
  * still when the user prefers reduced motion.
+ * @playground
+ * ```html
+ * <p><span nbSkeleton>Alex Smith leads the design team, and joined in March after six years at a studio in Leeds.</span></p>
+ * ```
  * @styles
  *
  * skeleton-background-color:

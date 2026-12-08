@@ -198,6 +198,14 @@ export class NbTabComponent {
  * The tabs are a tab list: Tab reaches the selected tab, the arrow keys, Home and End move between the others, and
  * Enter or Space selects one. With `routeParam`, the tabset selects the tab whose `route` is the param's value, and
  * the app navigates in `tabChange`.
+ * @playground
+ * ```html
+ * <nb-tabset>
+ *   <nb-tab tabTitle="Overview">What the product is.</nb-tab>
+ *   <nb-tab tabTitle="Reviews">What customers say about it.</nb-tab>
+ *   <nb-tab tabTitle="Shipping">How it's delivered.</nb-tab>
+ * </nb-tabset>
+ * ```
  * @styles
  *
  * tabset-background-color:

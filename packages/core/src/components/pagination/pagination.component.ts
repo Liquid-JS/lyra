@@ -106,10 +106,18 @@ export class NbPaginationComponent {
     /** How many items a page has; ignored while `for` is set. */
     readonly pageSize = model(10)
 
-    /** How many items there are in all; ignored while `for` is set. */
+    /**
+     * How many items there are in all; ignored while `for` is set.
+     *
+     * @sample 240
+     */
     readonly length = input(0)
 
-    /** Page sizes to choose from; the select is shown when there are any, with the current size added if it's missing. */
+    /**
+     * Page sizes to choose from; the select is shown when there are any, with the current size added if it's missing.
+     *
+     * @sample [10, 25, 50]
+     */
     readonly pageSizeOptions = input(new Array<number>())
 
     /** Whether to show the buttons for the first and the last page. */

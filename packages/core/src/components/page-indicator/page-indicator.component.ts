@@ -74,7 +74,11 @@ export class NbPageIndicatorComponent {
     protected readonly texts = injectNbPageIndicatorTexts()
     protected readonly focusOnClick = focusOnClick
 
-    /** How many pages there are. */
+    /**
+     * How many pages there are.
+     *
+     * @sample 5
+     */
     readonly count = input(0, { transform: (value: number | string) => Math.max(0, Math.floor(Number(value)) || 0) })
 
     /** The current page, from 0. */

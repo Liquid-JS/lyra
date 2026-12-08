@@ -124,6 +124,14 @@ export interface NbStepChangeEvent {
  *
  * `stepChange` emits an `NbStepChangeEvent` with the step selected and the one left:
  * @stacked-example(Step change event, stepper/stepper-step-change-event.component)
+ * @playground
+ * ```html
+ * <nb-stepper>
+ *   <nb-step label="Account">Create your account.</nb-step>
+ *   <nb-step label="Details">Add your details.</nb-step>
+ *   <nb-step label="Done">You're all set.</nb-step>
+ * </nb-stepper>
+ * ```
  * @styles
  *
  * stepper-step-text-color:

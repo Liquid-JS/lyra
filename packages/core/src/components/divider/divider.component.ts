@@ -25,6 +25,10 @@ import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from
  * ```
  *
  * It's a `separator` for assistive technologies, which skip its content. A plain `<hr>` gets the same line.
+ * @playground
+ * ```html
+ * <nb-divider>{{content: or}}</nb-divider>
+ * ```
  * @styles
  *
  * divider-margin:

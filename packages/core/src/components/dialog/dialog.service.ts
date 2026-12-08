@@ -152,6 +152,21 @@ import { animateDialog } from './dialog-animation'
  * @stacked-example(Confirm, dialog/dialog-confirm.component)
  *
  * Set the default button texts and status, e.g. to translate them, with `provideNbConfirmDialog`.
+ * @playground
+ * ```html
+ * <ng-template #dialog let-ref="dialogRef">
+ *   <nb-card>
+ *     <nb-card-header>Discard the draft?</nb-card-header>
+ *     <nb-card-body>The message you started will be deleted.</nb-card-body>
+ *     <nb-card-footer>
+ *       <button nbButton ghost (click)="ref.close()">Cancel</button>
+ *       <button nbButton status="danger" (click)="ref.close()">Discard</button>
+ *     </nb-card-footer>
+ *   </nb-card>
+ * </ng-template>
+ * <button nbButton (click)="dialogService.open(dialog, options())">Open dialog</button>
+ * ```
+ * @providers provideNbDialog()
  * @styles
  *
  * overlay-backdrop-background-color:

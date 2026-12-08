@@ -105,6 +105,14 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
  *
  * Buttons group shapes:
  * @additional-example(Button Group Shapes, button-group/button-group-shapes.component)
+ * @playground
+ * ```html
+ * <nb-button-group>
+ *   <button nbButtonToggle value="day">Day</button>
+ *   <button nbButtonToggle value="week">Week</button>
+ *   <button nbButtonToggle value="month">Month</button>
+ * </nb-button-group>
+ * ```
  * @styles
  *
  * button-group-filled-button-basic-text-color:
@@ -123,7 +131,7 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
  * button-group-filled-control-divider-color:
  * button-group-ghost-divider-color:
  * button-group-separate-gap:
- **/
+ */
 @Component({
     selector: 'nb-button-group',
     template: ' <ng-content /> ',

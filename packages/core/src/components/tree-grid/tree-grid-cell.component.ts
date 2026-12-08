@@ -89,6 +89,9 @@ export class NbTreeGridCellDirective extends NbCellDirective implements OnInit {
     }
 }
 
+/**
+ * A header cell, in a row of `nbTreeGridHeaderRowDef`; the grid's `equalColumnsWidth` gives every column the same width.
+ */
 @Directive({
     selector: 'th[nbTreeGridHeaderCell]',
     host: {
@@ -105,6 +108,9 @@ export class NbTreeGridHeaderCellDirective extends NbHeaderCellDirective {
     readonly columnWidth = computed(() => this.tree.getColumnWidth() || null)
 }
 
+/**
+ * A footer cell, in a row of `nbTreeGridFooterRowDef`; the grid's `equalColumnsWidth` gives every column the same width.
+ */
 @Directive({
     selector: 'td[nbTreeGridFooterCell]',
     host: {

@@ -49,6 +49,15 @@ interface NbControlState {
  *
  * Errors show once the control is touched or its form submitted; set `nbValidationTrigger` or the app-wide
  * `provideNbValidation({ trigger })` to show them sooner (`dirty`) or later (`submitted`).
+ *
+ * @playground
+ * ```html
+ * <div>
+ *   <label nbLabel [for]="email">Email</label>
+ *   <input nbInput type="email" placeholder="name@example.com" ngModel required email nbValidation #email="nbValidation" />
+ *   <nb-validation-errors [for]="email" />
+ * </div>
+ * ```
  */
 @Directive({
     selector: '[nbValidation]',

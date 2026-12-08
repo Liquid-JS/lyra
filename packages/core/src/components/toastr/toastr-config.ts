@@ -40,7 +40,9 @@ export class NbToastrConfig {
     closeButton = false
     /**
      * Accessible label of the close button; the `toastr` text of `NbTextsService` by default.
-     * */
+     *
+     * @control none
+     */
     closeButtonLabel?: string
     /**
      * Buttons shown under the message, e.g. to undo what the toast tells about. While the focus is in a toast, or an
@@ -67,10 +69,14 @@ export class NbToastrConfig {
     limit?: number
     /**
      * A class added to the toast's element.
+     *
+     * @control none
      */
     toastClass = ''
     /**
      * Has no effect at present: the toast shows its `icon` whenever there is one, and `icon: ''` leaves it out.
+     *
+     * @control none
      */
     hasIcon = true
     /**

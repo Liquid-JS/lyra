@@ -81,6 +81,14 @@ import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
  *
  * A list that scrolls, e.g. one with a fixed height, takes the keyboard focus so it can be scrolled with the keys; a
  * `tabindex` set on it is left alone.
+ * @playground
+ * ```html
+ * <nb-list>
+ *   <nb-list-item>Inbox</nb-list-item>
+ *   <nb-list-item>Drafts</nb-list-item>
+ *   <nb-list-item>Archive</nb-list-item>
+ * </nb-list>
+ * ```
  * @styles
  *
  * list-scrollbar-color:

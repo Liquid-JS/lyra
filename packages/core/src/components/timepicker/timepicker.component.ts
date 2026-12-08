@@ -36,6 +36,12 @@ const SECONDS_IN_DAY = 24 * 3600
 /**
  * The time picker's popup: columns of hours, minutes, seconds and AM/PM, or a single column of times, with the
  * format, limits and texts. An input with `nbTimepicker` opens it.
+ *
+ * @playground
+ * ```html
+ * <input nbInput [nbTimepicker]="picker" />
+ * <nb-timepicker #picker />
+ * ```
  */
 @Component({
     selector: 'nb-timepicker',

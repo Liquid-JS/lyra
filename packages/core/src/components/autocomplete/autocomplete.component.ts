@@ -21,6 +21,16 @@ let lastAutocompleteId = 0
 
 /**
  * The options of an `input[nbAutocomplete]`, which the directive shows in an overlay below the input.
+ *
+ * @playground
+ * ```html
+ * <input nbInput [nbAutocomplete]="auto" />
+ * <nb-autocomplete #auto>
+ *   <nb-option value="Apple">Apple</nb-option>
+ *   <nb-option value="Banana">Banana</nb-option>
+ *   <nb-option value="Cherry">Cherry</nb-option>
+ * </nb-autocomplete>
+ * ```
  */
 @Component({
     selector: 'nb-autocomplete',

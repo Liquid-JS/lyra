@@ -205,6 +205,15 @@ declare const $localize: NbLocalize
  *
  * Below, you could find a more complex example with multiple custom message types:
  * @stacked-example(Custom message, chat/chat-custom-message.component)
+ * @playground
+ * ```html
+ * <nb-chat title="Support">
+ *   <nb-chat-message message="Hi! How can we help?" sender="Sam Taylor" />
+ *   <nb-chat-message message="My order hasn't arrived yet." sender="Alex Smith" reply />
+ *   <nb-chat-message message="Sorry about that. It ships today, and you'll get a tracking link." sender="Sam Taylor" />
+ *   <nb-chat-form />
+ * </nb-chat>
+ * ```
  * @styles
  *
  * chat-background-color:

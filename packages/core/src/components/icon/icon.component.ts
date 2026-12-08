@@ -100,7 +100,11 @@ export class NbIconComponent {
     protected readonly sanitizer = inject(DomSanitizer)
     protected readonly iconLibrary = inject(NbIconLibraries)
 
-    /** The icon's name in its pack. */
+    /**
+     * The icon's name in its pack.
+     *
+     * @sample star-outline
+     */
     readonly icon = input<string>()
 
     /** The pack to take the icon from; the default pack when unset. Throws when no pack is registered as the default. */

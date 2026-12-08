@@ -102,6 +102,14 @@ import { NbWindowComponent } from './window.component'
  * in that order; e.g. `states: ['docked', 'minimized']` keeps a window docked, like a chat. `closeButton: false` leaves
  * out the close button.
  * @stacked-example(States, window/window-controls.component)
+ * @playground
+ * ```html
+ * <ng-template #message>
+ *   <p>Hi Alex, the report is ready for review.</p>
+ * </ng-template>
+ * <button nbButton (click)="windowService.open(message, options())">Open window</button>
+ * ```
+ * @providers provideNbWindow()
  * @styles
  *
  * window-background-color:

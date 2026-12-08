@@ -165,6 +165,8 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
 
     /**
      * The menu items. Without any, the menu doesn't open.
+     *
+     * @sample [{ "title": "Profile" }, { "title": "Log out" }]
      */
     readonly items = input<NbMenuItem[], NbMenuItem[] | null | undefined>([], {
         alias: 'nbContextMenu',

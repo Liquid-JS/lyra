@@ -61,6 +61,7 @@ export interface NbScrollableContainerDimensions {
  * [open the example](example/infinite-list/infinite-news-list.component) in a new tab to see it work.
  * @stacked-example(Infinite list with pager, infinite-list/infinite-news-list.component)
  * @stacked-example(Infinite list with placeholders at the top, infinite-list/infinite-list-placeholders.component)
+ * @playground
  * ```ts
  * import { delay, of } from 'rxjs'
  * import { nbInfiniteItems } from '@liquid-js/lyr-core'
@@ -70,8 +71,13 @@ export interface NbScrollableContainerDimensions {
  *     of(page < 5 ? Array.from({ length: pageSize }, (_, index) => page * pageSize + index + 1) : []).pipe(delay(800))
  * })
  * ```
+ * ```html
  * <nb-list nbInfiniteList threshold="100" [loading]="items.loading()" (bottomThreshold)="items.loadMore()" style="block-size: 15rem">
  *   @for (item of items.items(); track item) {
+ *     <nb-list-item>Item {{ item }}</nb-list-item>
+ *   }
+ * </nb-list>
+ * ```
  */
 @Directive({
     selector: '[nbInfiniteList]',

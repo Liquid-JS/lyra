@@ -132,6 +132,13 @@ export class NbSidebarFooterComponent {}
  * @stacked-example(Closing an overlaying sidebar, sidebar/sidebar-close.component)
  * @additional-example(Right Sidebar, sidebar/sidebar-right.component)
  * @additional-example(Fixed Sidebar, sidebar/sidebar-fixed.component)
+ * @playground
+ * ```html
+ * <nb-layout>
+ *   <nb-sidebar>Sidebar</nb-sidebar>
+ *   <nb-layout-column>The page's content.</nb-layout-column>
+ * </nb-layout>
+ * ```
  * @styles
  *
  * sidebar-background-color:

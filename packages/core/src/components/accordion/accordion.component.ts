@@ -75,6 +75,19 @@ export interface NbAccordionItem {
  *   …
  * </nb-accordion>
  * ```
+ * @playground
+ * ```html
+ * <nb-accordion>
+ *   <nb-accordion-item>
+ *     <nb-accordion-item-header>Shipping</nb-accordion-item-header>
+ *     <nb-accordion-item-body>Orders ship within two working days.</nb-accordion-item-body>
+ *   </nb-accordion-item>
+ *   <nb-accordion-item>
+ *     <nb-accordion-item-header>Returns</nb-accordion-item-header>
+ *     <nb-accordion-item-body>Return any item within 30 days.</nb-accordion-item-body>
+ *   </nb-accordion-item>
+ * </nb-accordion>
+ * ```
  * @styles
  *
  * accordion-border-width:

@@ -62,6 +62,12 @@ import { NbSpinnerComponent } from './spinner.component'
  *
  * Or in tabs:
  * @stacked-example(Spinner in tabs, spinner/spinner-tabs.component)
+ * @playground
+ * ```html
+ * <nb-card size="tiny" nbSpinner>
+ *   <nb-card-body>Your orders show here once they've loaded.</nb-card-body>
+ * </nb-card>
+ * ```
  */
 @Directive({
     selector: '[nbSpinner]',

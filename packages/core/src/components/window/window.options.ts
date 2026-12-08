@@ -38,6 +38,8 @@ export type NbWindowOpenConfig = Omit<NbPartialWindowConfig, 'closeOnBackdropCli
 export class NbWindowConfig {
     /**
      * The title, which names the window for assistive technologies and takes the focus as it opens.
+     *
+     * @sample New message
      */
     title = ''
 
@@ -79,6 +81,8 @@ export class NbWindowConfig {
     /**
      * Whether a click on the backdrop closes every open window (true, the default) or none (false). Windows share one
      * backdrop, so it's the app's setting, in `provideNbWindow()` or `NbWindowModule.forRoot()`, not a window's own.
+     *
+     * @control none
      */
     closeOnBackdropClick = true
 
@@ -89,6 +93,8 @@ export class NbWindowConfig {
 
     /**
      * A class added to the window's element.
+     *
+     * @control none
      */
     windowClass = ''
 

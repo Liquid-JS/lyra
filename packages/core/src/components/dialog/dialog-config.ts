@@ -21,11 +21,15 @@ export class NbDialogConfig<D = unknown> {
 
     /**
      * Class of the backdrop element.
+     *
+     * @control none
      */
     backdropClass = 'overlay-backdrop'
 
     /**
      * Class of the overlay pane around the dialog.
+     *
+     * @control none
      */
     dialogClass = ''
 
@@ -96,11 +100,15 @@ export class NbDialogConfig<D = unknown> {
 
     /**
      * Id of the element that names the dialog, usually its title.
+     *
+     * @control none
      */
     ariaLabelledBy?: string
 
     /**
      * Id of the element that describes the dialog, e.g. its message.
+     *
+     * @control none
      */
     ariaDescribedBy?: string
 

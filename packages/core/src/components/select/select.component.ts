@@ -202,6 +202,14 @@ export function nbSelectFormFieldControlConfigFactory() {
  * An `nb-form-field` adds an icon to the select:
  * @stacked-example(Select with icon, select/select-icon.component)
  * @additional-example(Interactive, select/select-interactive.component)
+ * @playground
+ * ```html
+ * <nb-select>
+ *   <nb-option value="red">Red</nb-option>
+ *   <nb-option value="green">Green</nb-option>
+ *   <nb-option value="blue">Blue</nb-option>
+ * </nb-select>
+ * ```
  * @styles
  *
  * select-cursor:
@@ -597,7 +605,7 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-hero-control-disabled-background-color:
  * select-hero-control-disabled-icon-color:
  * select-hero-control-disabled-text-color:
- * */
+ */
 @Component({
     selector: 'nb-select',
     templateUrl: './select.component.html',

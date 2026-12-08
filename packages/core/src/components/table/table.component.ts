@@ -137,6 +137,37 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  *
  * Each cell has its column's class, `nb-column-<name>` from its `nbColumnDef`, e.g. `nb-column-name`, for a column's
  * own CSS, e.g. its width or alignment: `.nb-column-price { width: 8rem; text-align: end }`.
+ * @playground
+ * ```html
+ * @let users = [
+ *   { name: 'Alex Smith', email: 'alex.smith@example.com', role: 'Admin', joined: '12 Mar 2024' },
+ *   { name: 'Sam Taylor', email: 'sam.taylor@example.com', role: 'Editor', joined: '2 Jun 2024' },
+ *   { name: 'Jordan Lee', email: 'jordan.lee@example.com', role: 'Viewer', joined: '19 Aug 2024' },
+ *   { name: 'Casey Brown', email: 'casey.brown@example.com', role: 'Editor', joined: '7 Jan 2025' },
+ *   { name: 'Morgan Davis', email: 'morgan.davis@example.com', role: 'Viewer', joined: '23 Apr 2025' }
+ * ];
+ * @let columns = ['name', 'email', 'role', 'joined'];
+ * <table nbTable [dataSource]="users">
+ *   <ng-container nbColumnDef="name">
+ *     <th nbHeaderCell *nbHeaderCellDef>Name</th>
+ *     <td nbCell *nbCellDef="let user; of: users">{{ user.name }}</td>
+ *   </ng-container>
+ *   <ng-container nbColumnDef="email">
+ *     <th nbHeaderCell *nbHeaderCellDef>Email</th>
+ *     <td nbCell *nbCellDef="let user; of: users">{{ user.email }}</td>
+ *   </ng-container>
+ *   <ng-container nbColumnDef="role">
+ *     <th nbHeaderCell *nbHeaderCellDef>Role</th>
+ *     <td nbCell *nbCellDef="let user; of: users">{{ user.role }}</td>
+ *   </ng-container>
+ *   <ng-container nbColumnDef="joined">
+ *     <th nbHeaderCell *nbHeaderCellDef>Joined</th>
+ *     <td nbCell *nbCellDef="let user; of: users">{{ user.joined }}</td>
+ *   </ng-container>
+ *   <tr nbHeaderRow *nbHeaderRowDef="columns"></tr>
+ *   <tr nbRow *nbRowDef="let user; of: users; columns: columns"></tr>
+ * </table>
+ * ```
  * @playground Infinite scrolling
  * ```ts
  * import { delay, of } from 'rxjs'
