@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core'
+import { Component, ViewEncapsulation, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import { NbThemeModule, NbButtonModule, NbButtonComponent, NbIconComponent } from '@liquid-js/lyr-core'
@@ -53,15 +53,19 @@ describe('Component: NbButton', () => {
 })
 
 @Component({
+    // The theme applies in an element with its class.
     template: `
-    <form (submit)="submitted = submitted + 1; $event.preventDefault()">
+    <form class="nb-theme-default" (submit)="submitted = submitted + 1; $event.preventDefault()">
       <input name="query" />
       <button nbButton type="submit" [loading]="loading()" (click)="clicks = clicks + 1">
         <nb-icon icon="search" pack="essentials" />
         Search
       </button>
+      <input nbButton type="submit" value="Send" [loading]="loading()" />
     </form>
   `,
+    styleUrl: './button-edge.spec.scss',
+    encapsulation: ViewEncapsulation.None,
     imports: [NbButtonComponent, NbIconComponent]
 })
 class LoadingButtonHostComponent {
@@ -87,14 +91,18 @@ describe('Component: NbButton loading', () => {
     })
 
     it('should show a spinner and mark the button busy', async () => {
-        expect(button.querySelector('.nb-button-spinner')).toBeNull()
+        const spinner = () => getComputedStyle(button, '::before')
+        expect(spinner().content).not.toBe('""')
         expect(button.hasAttribute('aria-busy')).toBe(false)
         expect(button.getAttribute('aria-disabled')).toBe('false')
 
         fixture.componentInstance.loading.set(true)
         await render()
 
-        expect(button.querySelector('.nb-button-spinner')?.getAttribute('aria-hidden')).toBe('true')
+        // Drawn, not an element: the button's content is still its own alone.
+        expect(spinner().content).toBe('""')
+        expect(spinner().animationName).toBe('nb-button-spin')
+        expect(button.querySelector('.nb-button-spinner')).toBeNull()
         expect(button.classList).toContain('btn-loading')
         expect(button.getAttribute('aria-busy')).toBe('true')
         expect(button.getAttribute('aria-disabled')).toBe('true')
@@ -138,5 +146,16 @@ describe('Component: NbButton loading', () => {
         await render()
 
         expect(button.classList).toContain('icon-start')
+    })
+
+    it('should render nothing in an input, which a page rendered on the server keeps as it is', async () => {
+        const input = fixture.nativeElement.querySelector('input[nbButton]') as HTMLInputElement
+        expect(input.childNodes.length).toBe(0)
+
+        fixture.componentInstance.loading.set(true)
+        await render()
+
+        expect(input.classList).toContain('btn-loading')
+        expect(input.childNodes.length).toBe(0)
     })
 })

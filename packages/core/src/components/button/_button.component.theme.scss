@@ -33,7 +33,10 @@
             }
         }
 
-        .nb-button-spinner {
+        // The spinner, in the middle, over the content; drawn rather than an element, so a button's only content is its
+        // own, which an `<input>` button has none of.
+        &.btn-loading:before {
+            content: "";
             position: absolute;
             inset: 0;
             margin: auto;
@@ -53,7 +56,7 @@
             &.size-#{$size} {
                 @include look.size($size);
 
-                .nb-button-spinner {
+                &.btn-loading:before {
                     height: nb-theme(button-#{$size}-icon-size);
                     width: nb-theme(button-#{$size}-icon-size);
                 }

@@ -555,12 +555,9 @@ import { NbButton } from './base-button'
  */
 @Component({
     selector: 'button[nbButton],a[nbButton],input[type="button"][nbButton],input[type="submit"][nbButton]',
-    template: `
-    @if (loading()) {
-      <span class="nb-button-spinner" aria-hidden="true"></span>
-    }
-    <ng-content />
-  `,
+    // Its content alone: an `<input>` has none, so a page rendered on the server keeps what the button renders.
+    // Loading, it shows a spinner of its own styles in place of the content.
+    template: '<ng-content />',
     providers: [
         { provide: NbButton, useExisting: NbButtonComponent }
     ]
@@ -592,11 +589,6 @@ export class NbButtonComponent extends NbButton {
 
     protected override isBusy() {
         return this.loading()
-    }
-
-    // The spinner is not content, so it doesn't count as a leading icon.
-    protected override get nodes(): Node[] {
-        return super.nodes.filter((node) => !(node instanceof Element && node.classList.contains('nb-button-spinner')))
     }
 
     onClick(event: Event) {
