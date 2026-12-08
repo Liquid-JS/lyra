@@ -2193,14 +2193,23 @@ describe('NbSelectComponent - long lists', () => {
         expect(list().scrollTop).toBeGreaterThan(0)
     })
 
-    it('should leave the options as they were when the list closes', async () => {
-        await open();
-        (fixture.nativeElement.querySelector('nb-select button') as HTMLButtonElement).click()
-        await render()
+    it('should keep the options of a list that closes, and clear them as the next one opens', async () => {
+        await open()
+        const last = [...document.querySelectorAll('nb-option-list nb-option')].at(-1) as HTMLElement
+        last.dispatchEvent(new CustomEvent('nboptionreveal', { bubbles: true }))
+        const shown = laidOut()
+        expect(shown).toContain(last);
 
-        const options = [...fixture.nativeElement.querySelectorAll('nb-option'), ...document.querySelectorAll('nb-option')]
-        expect(options.some((option) => option.classList.contains('nb-option-in-view'))).toBe(false)
-        expect(options.some((option) => (option as HTMLElement).style.marginTop)).toBe(false)
+        // The closed list keeps its window, e.g. while it fades out.
+        (fixture.nativeElement.querySelector('nb-select button') as HTMLButtonElement).click()
+        fixture.detectChanges()
+        expect(shown.every((option) => option.classList.contains('nb-option-in-view'))).toBe(true)
+
+        await render()
+        await open()
+        expect(laidOut()).not.toContain(last)
+        const options = [...document.querySelectorAll<HTMLElement>('nb-option-list nb-option')]
+        expect(options.filter((option) => !option.classList.contains('nb-option-in-view')).some((option) => option.style.marginTop)).toBe(false)
     })
 
     it('should not window a short list', async () => {

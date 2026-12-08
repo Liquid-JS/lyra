@@ -147,6 +147,10 @@ export class NbOptionListWindowing {
         // Options added, removed, filtered or hidden change the rows.
         this.mutations.observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] })
         this.resizes.observe(list)
+        // Options outlive a list (they're the app's content): what the list before this one left on them goes, e.g. one
+        // still fading out as this one opens.
+        list.querySelectorAll<HTMLElement>('.nb-option-in-view').forEach((option) => this.clearOption(option))
+        list.querySelectorAll<HTMLElement>('.nb-option-list-spaced').forEach((element) => this.setEndSpace(element, 0))
         // Options start hidden, so whatever measures the list before this (e.g. its width) doesn't lay out all of them.
         // Updating hides them again, if the list is long, before anything is measured.
         list.classList.remove('nb-option-list-pending')
@@ -159,9 +163,7 @@ export class NbOptionListWindowing {
         this.list?.removeEventListener(NB_OPTION_REVEAL_EVENT, this.onReveal)
         this.mutations.disconnect()
         this.resizes.disconnect()
-        // Options outlive the list (they're the app's content), so they're left as they were for the next list.
-        this.apply(new Set(), new Map(), new Map())
-        this.list?.querySelectorAll('.nb-option-in-view').forEach((option) => option.classList.remove('nb-option-in-view'))
+        // The options stay as they are while the list fades out; the next list clears them.
     }
 
     /**
@@ -404,10 +406,7 @@ export class NbOptionListWindowing {
     protected apply(shown: Set<HTMLElement>, margins: Map<HTMLElement, number>, paddings: Map<HTMLElement, number>) {
         for (const option of this.inView) {
             if (!shown.has(option)) {
-                option.classList.remove('nb-option-in-view')
-                option.style.removeProperty('margin-top')
-                option.removeAttribute('aria-setsize')
-                option.removeAttribute('aria-posinset')
+                this.clearOption(option)
             }
         }
         for (const option of shown) {
@@ -433,13 +432,24 @@ export class NbOptionListWindowing {
         this.mutations.takeRecords()
     }
 
+    protected clearOption(option: HTMLElement) {
+        option.classList.remove('nb-option-in-view')
+        option.style.removeProperty('margin-top')
+        option.removeAttribute('aria-setsize')
+        option.removeAttribute('aria-posinset')
+    }
+
     // The list scrolls, so its end space is content (see the theme), not padding, which would grow it past its height.
+    // A group's is marked, so the next list can clear it.
     protected setEndSpace(element: HTMLElement, space: number) {
         const property = element === this.list ? '--nb-option-list-end-space' : 'padding-bottom'
         if (space) {
             element.style.setProperty(property, `${space}px`)
         } else {
             element.style.removeProperty(property)
+        }
+        if (element !== this.list) {
+            element.classList.toggle('nb-option-list-spaced', !!space)
         }
     }
 
