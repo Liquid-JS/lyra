@@ -3,11 +3,11 @@
 @mixin nb-stepper-theme {
     nb-stepper {
         &.horizontal {
-            // The room beside a step's index, which its label takes where it's wider, is the step's own.
+            // The room beside a step's index, which its label takes where it's wider, is the step's own; a label wider
+            // still widens its step, so the first and last labels stay inside the stepper.
             .header .step {
-                box-sizing: content-box;
-                width: nb-theme(stepper-step-index-width);
-                padding-inline: nb-theme(stepper-horizontal-step-margin);
+                box-sizing: border-box;
+                min-width: calc(nb-theme(stepper-step-index-width) + 2 * nb-theme(stepper-horizontal-step-margin));
             }
 
             // Across, the room on either side of a connector is the steps' row's gap, as steps and connectors take turns.

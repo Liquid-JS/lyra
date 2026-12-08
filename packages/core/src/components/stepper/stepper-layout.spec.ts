@@ -13,9 +13,15 @@ import { NbStepperModule, NbThemeModule } from '@liquid-js/lyr-core'
         <nb-step label="Attempt">Two</nb-step>
       </nb-stepper>
       <nb-stepper class="progress narrow-steps" [selectedIndex]="1">
-        <nb-step label="Thrown" [completed]="true" />
-        <nb-step label="Trimmed" />
-        <nb-step label="Fired" />
+        <!-- Labels narrower than their steps, which a wider one widens. -->
+        <nb-step label="Dug" [completed]="true" />
+        <nb-step label="Cut" />
+        <nb-step label="Fire" />
+      </nb-stepper>
+      <nb-stepper class="long-labels">
+        <nb-step label="The idea, in your own words" />
+        <nb-step label="Where" />
+        <nb-step label="Who's with you on this idea" />
       </nb-stepper>
     </div>
   `,
@@ -55,6 +61,19 @@ describe('A horizontal stepper\'s layout', () => {
         }
         expect(connector('with-content')).toBe(16 + 16 + 16)
         expect(connector('narrow-steps')).toBe(16 + 4 + 16)
+        fixture.destroy()
+    })
+
+    it('should keep its first and last labels inside it, widening their steps', async () => {
+        const { fixture, stepper } = await render()
+        const box = stepper('long-labels').getBoundingClientRect()
+        const labels = [...stepper('long-labels').querySelectorAll('.step .label')].map((label) => label.getBoundingClientRect())
+        const indexes = [...stepper('long-labels').querySelectorAll('.step .label-index')].map((index) => index.getBoundingClientRect())
+        expect(labels[0].left).toBeGreaterThanOrEqual(box.left)
+        expect(labels[2].right).toBeLessThanOrEqual(box.right)
+        // Each index stays over the middle of its label.
+        expect(indexes[0].left + indexes[0].width / 2).toBeCloseTo(labels[0].left + labels[0].width / 2, 0)
+        expect(indexes[2].left + indexes[2].width / 2).toBeCloseTo(labels[2].left + labels[2].width / 2, 0)
         fixture.destroy()
     })
 
