@@ -243,6 +243,7 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
     readonly previewStyle = input<PreviewStyle>('tab')
     /** `markdown` (default) or `wysiwyg`, and the mode the user picks. */
     readonly mode = model<EditorType>('markdown')
+    /** The editor's placeholder, shown while there's no text. */
     readonly placeholder = input('')
     /** Field status: `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`. */
     readonly status = input<NbComponentOrCustomStatus>('basic')
@@ -268,6 +269,7 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
     readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
     /** The id of the element that names the text area, e.g. a `label`. */
     readonly ariaLabelledBy = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+    /** Disables the field, as a form control that is disabled does. */
     readonly disabled = input(false, { transform: booleanAttribute })
     /** Lets the user read the text, but not change it. */
     readonly readonly = input(false, { transform: booleanAttribute })

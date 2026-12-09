@@ -35,7 +35,17 @@ import { NbComponentPortal, NbTemplatePortal, NbOverlayContainerComponent, NbPos
 export class NbPopoverComponent extends NbPositionedContainerComponent implements NbRenderableContainer {
     readonly overlayContainer = viewChild.required(NbOverlayContainerComponent)
 
+    /**
+     * What the popover shows: a text, a template or a component.
+     *
+     * @docs-private
+     */
     readonly content = input<NbOverlayContent>()
+    /**
+     * The template's context or the component's inputs.
+     *
+     * @docs-private
+     */
     readonly context = input<object>()
 
     renderContent() {

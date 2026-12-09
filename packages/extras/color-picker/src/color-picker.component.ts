@@ -261,6 +261,7 @@ export class NbColorPickerComponent implements ControlValueAccessor, Validator, 
     readonly fullWidth = input(false, { transform: booleanAttribute })
     /** Shows the field without its background and border, as `nbInput`'s `ghost` does. */
     readonly ghost = input(false, { transform: booleanAttribute })
+    /** The text field's placeholder, shown while there's no colour. */
     readonly placeholder = input('')
     /** Lets the user read and select the colour, but not change it, as a read-only field; its dialog doesn't open. */
     readonly readonly = input(false, { transform: booleanAttribute })
@@ -286,6 +287,7 @@ export class NbColorPickerComponent implements ControlValueAccessor, Validator, 
     readonly overlayOffset = input(8)
     /** Shows a button that clears the colour, and lets emptying the text clear it. */
     readonly clearable = input(false, { transform: booleanAttribute })
+    /** Disables the field, as a form control that is disabled does. */
     readonly disabled = input(false, { transform: booleanAttribute })
 
     /** The colour, as text: the form value, `null` without one. */

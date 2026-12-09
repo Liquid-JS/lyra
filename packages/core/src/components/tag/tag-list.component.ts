@@ -146,6 +146,7 @@ export class NbTagListComponent implements ControlValueAccessor {
     /** Tabindex of the list, e.g. `tabIndex="-1"`, as a select's. */
     readonly tabIndex = input<number, unknown>(0, { transform: numberAttribute })
 
+    /** The list's ARIA role, `listbox` by default: tags to pick from. */
     readonly role = input<string>('listbox')
 
     /** Lets several tags be selected at once; otherwise selecting a tag deselects the others. */

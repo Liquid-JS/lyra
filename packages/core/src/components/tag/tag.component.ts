@@ -18,8 +18,11 @@ import { NB_TAG_LIST_SIZE } from './tag-list-size'
 
 /** @internal */
 declare const $localize: NbLocalize
+/** A tag selected or deselected, as its `selectedChange` emits it. */
 export interface NbTagSelectionChange {
+    /** The tag. */
     tag: NbTagComponent
+    /** Whether it's selected now. */
     selected: boolean
 }
 

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix, relative, resolve } from 'node:path'
 import * as ts from 'typescript'
-import { collectSourceFiles, extractApi, type DocClass } from './api.ts'
+import { collectSourceFiles, extractApi, undocumentedApi, type DocClass } from './api.ts'
 import { exportThemes } from './themes.ts'
 import { writeStories } from './stories.ts'
 import type { ExampleContent, OverviewNode } from './examples.ts'
@@ -29,7 +29,12 @@ const EXTENSIONS = ['ts', 'html', 'scss']
 
 console.log('Extracting API documentation')
 const classes = extractApi(root, collectSourceFiles(join(root, 'packages')))
-validateStructure(classes)
+const pages = validateStructure(classes)
+// An input or output without a doc comment is left out of its component's page, so an app can't find it there.
+const undocumented = undocumentedApi(classes).filter((member) => pages.has(member.split('.')[0]))
+if (undocumented.length) {
+    throw new Error(`Inputs and outputs, or their types, without a doc comment, which the docs would leave out:\n  ${undocumented.join('\n  ')}`)
+}
 validateNotes()
 writeStories(classes)
 
@@ -145,11 +150,13 @@ function exampleFiles(id: string): string[] {
 
 // A page whose `source` names a class the API doesn't have breaks the whole docs app at runtime, so fail here instead,
 // e.g. when a statement between a class and its doc comment leaves the class undocumented.
-function validateStructure(documented: DocClass[]) {
+/** Checks that each class structure.ts lists is documented, and returns them: the classes with a page. */
+function validateStructure(documented: DocClass[]): Set<string> {
     const names = new Set(documented.map((cls) => cls.name))
     const file = join(docsSrc, 'structure.ts')
     const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest)
     const missing = new Array<string>()
+    const listed = new Set<string>()
     const visit = (node: ts.Node) => {
         const isSourceList =
             ts.isPropertyAssignment(node) &&
@@ -157,8 +164,11 @@ function validateStructure(documented: DocClass[]) {
             ts.isArrayLiteralExpression(node.initializer)
         if (isSourceList) {
             for (const element of node.initializer.elements) {
-                if (ts.isStringLiteral(element) && !names.has(element.text)) {
-                    missing.push(element.text)
+                if (ts.isStringLiteral(element)) {
+                    listed.add(element.text)
+                    if (!names.has(element.text)) {
+                        missing.push(element.text)
+                    }
                 }
             }
         }
@@ -170,6 +180,7 @@ function validateStructure(documented: DocClass[]) {
             `structure.ts names classes without API documentation (is their doc comment right above them?):\n${missing.join('\n')}`
         )
     }
+    return listed
 }
 
 // The docs render an article's HTML as it is, so Markdown inside a note's HTML shows raw, e.g. a link's brackets, or

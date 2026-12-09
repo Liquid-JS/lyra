@@ -220,9 +220,11 @@ export class NbPhoneInputComponent implements OnInit, ControlValueAccessor, Vali
     readonly shapeInput = input<NbComponentShape | undefined>(undefined, { alias: 'shape' })
     /** The shape in use: the input's, the app's default, or 'rectangle'. */
     readonly shape = linkedSignal<NbComponentShape>(() => this.shapeInput() ?? this.nbDefaults().shape ?? 'rectangle')
+    /** Makes the field as wide as its container. */
     readonly fullWidth = input(false, { transform: booleanAttribute })
     /** Shows the field without its background and border, as `nbInput`'s `ghost` does. */
     readonly ghost = input(false, { transform: booleanAttribute })
+    /** Disables the field, as a form control that is disabled does. */
     readonly disabled = input(false, { transform: booleanAttribute })
     /** Lets the user read and select the number, but not change it or its country, as a read-only field. */
     readonly readonly = input(false, { transform: booleanAttribute })

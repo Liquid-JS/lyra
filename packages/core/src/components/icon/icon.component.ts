@@ -6,10 +6,15 @@ import { NbIconLibraries } from './icon-libraries'
 import { NbIconOptions } from './icon'
 import { NbIconRef } from './icon-ref'
 
+/** An icon as an input that takes one, e.g. an action's or a tab's, instead of its name alone. */
 export interface NbIconConfig {
+    /** The icon's name. */
     icon: string
+    /** The icon pack it's in; the default pack's otherwise. */
     pack?: string
+    /** The icon's status, which colours it. */
     status?: NbComponentOrCustomStatus
+    /** Options for its pack, which it renders the icon with. */
     options?: NbIconOptions
 }
 

@@ -14,6 +14,7 @@ export class NbListPageTrackerDirective {
     private currentPage?: number
     private observed = new Array<Element>()
 
+    /** How many items a page has. */
     readonly pageSize = input.required<number>()
 
     /** The page the first items are on; 1 by default. */

@@ -10,6 +10,7 @@ import { NbFilterable } from './data-source/tree-grid-data-source'
  */
 @Directive({ selector: '[nbFilter]' })
 export class NbFilterDirective {
+    /** What it filters, e.g. the tree grid's data source. */
     readonly filterable = input.required<NbFilterable>({ alias: 'nbFilter' })
 
     filter(filterRequest: string) {
@@ -32,6 +33,7 @@ export class NbFilterInputDirective extends NbFilterDirective implements OnInit,
     protected readonly destroyRef = inject(DestroyRef)
     private search$: Subject<string> = new Subject<string>()
 
+    /** What the input's text filters, e.g. the tree grid's data source. */
     override readonly filterable = input.required<NbFilterable>({ alias: 'nbFilterInput' })
 
     /**

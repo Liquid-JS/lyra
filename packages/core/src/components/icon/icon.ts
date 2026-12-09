@@ -1,5 +1,6 @@
 import { NbFontIconPackParams, NbIconPackParams } from './icon-pack'
 
+/** Options an icon pack renders an icon with, as the pack reads them. */
 export interface NbIconOptions {
     [name: string]: unknown
 }

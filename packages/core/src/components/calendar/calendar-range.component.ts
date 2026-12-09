@@ -8,8 +8,11 @@ import { NbCalendarRangeYearCellComponent } from './calendar-range-year-cell.com
 import { NbCalendarRangeMonthCellComponent } from './calendar-range-month-cell.component'
 import { NbBaseCalendarComponent } from './base-calendar.component'
 
+/** A range of dates: its start, and its end once one is picked. */
 export interface NbCalendarRange<D> {
+    /** The first day. */
     start: D
+    /** The last day; without one, the range is still being picked. */
     end?: D
 }
 

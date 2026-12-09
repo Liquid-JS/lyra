@@ -281,7 +281,7 @@ export class NbToastrContainerRegistry {
  *
  * `position` - where on the screen the toast appears.
  * Default is `top-end`. The theme's `toastr-offset` keeps toasts clear of what's fixed at the screen's edges, e.g.
- * `4.5rem 0 0` below a fixed header.
+ * `calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem besides.
  * @stacked-example(Position, toastr/toastr-positions.component)
  *
  * `status` - the colour and icon of the toast.

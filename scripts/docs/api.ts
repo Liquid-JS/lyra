@@ -160,6 +160,9 @@ export function extractApi(rootDir: string, files: string[]): DocClass[] {
         for (const statement of source.statements) {
             if (ts.isClassDeclaration(statement) || ts.isInterfaceDeclaration(statement)) {
                 const comment = commentOf(statement)
+                if (!comment && statement.name && ts.isInterfaceDeclaration(statement) && moduleOf(statement.name.text)) {
+                    undocumentedInterfaces.add(statement.name.text)
+                }
                 if (comment && statement.name) {
                     const documented = documentClass(statement, comment, checker)
                     const exported = moduleOf(statement.name.text)
@@ -245,7 +248,7 @@ function documentClass(
         selector: selectorOf(node),
         platform: null,
         examples: [],
-        props: documentProps(members, node, checker),
+        props: documentProps(members, node, checker, hasDocsPrivateTag(comment.tags)),
         methods,
         name,
         description: '',
@@ -465,7 +468,26 @@ function isStatic(node: ts.Node): boolean {
 
 // --- props -------------------------------------------------------------------
 
-function documentProps(members: Member[], owner: Owner, checker: ts.TypeChecker): DocProp[] {
+/** Inputs and outputs of documented classes that have no doc comment, which the API docs would leave out. */
+const undocumentedMembers = new Array<string>()
+
+/** Exported interfaces without a doc comment, which have no docs of their own. */
+const undocumentedInterfaces = new Set<string>()
+
+/**
+ * The inputs and outputs `extractApi` left out of the docs for want of a doc comment, as `Class.member`, and those of
+ * `classes` whose type names an interface without one, e.g. an output's event, as `Class.member: Interface`.
+ */
+export function undocumentedApi(classes: DocClass[]): string[] {
+    const untyped = classes.flatMap((cls) =>
+        cls.props
+            .filter((prop) => (prop.kind === 'input' || prop.kind === 'output') && !prop.isDocsPrivate)
+            .flatMap((prop) => [...(prop.type ?? '').matchAll(/\b\w+\b/g)].map(([word]) => word).filter((word) => undocumentedInterfaces.has(word)).map((type) => `${cls.name}.${prop.name}: ${type}`))
+    )
+    return [...new Set([...undocumentedMembers, ...untyped])].sort()
+}
+
+function documentProps(members: Member[], owner: Owner, checker: ts.TypeChecker, internal = false): DocProp[] {
     const byName = (a: Member, b: Member) => a.name.localeCompare(b.name)
     const props = members.filter((member) => member.kind === 'property' || member.kind === 'accessor')
     const ordered = [
@@ -475,6 +497,10 @@ function documentProps(members: Member[], owner: Owner, checker: ts.TypeChecker)
     return ordered.flatMap((member) => {
         const commented = member.nodes.map((node) => ({ node, comment: commentOf(node) })).find((entry) => entry.comment)
         if (!commented?.comment) {
+            const hidden = member.nodes.some((node) => ts.canHaveModifiers(node) && ts.getModifiers(node)?.some((modifier) => modifier.kind === ts.SyntaxKind.ProtectedKeyword || modifier.kind === ts.SyntaxKind.PrivateKeyword))
+            if (!internal && !hidden && signalMember(member) && owner.name) {
+                undocumentedMembers.push(`${owner.name.text}.${member.name}`)
+            }
             return []
         }
         const prop = documentProp(member, commented.node, commented.comment, owner, checker)

@@ -11,7 +11,9 @@ import { NbTreeGridSortService } from './tree-grid-sort.service'
 import { NbGetters, NB_DEFAULT_ROW_LEVEL, NbTreeGridPresentationNode } from './tree-grid.model'
 import { NbToggleOptions, NbTreeGridService } from './tree-grid.service'
 
+/** What `nbFilter` and `nbFilterInput` filter, e.g. a data source of your own. */
 export interface NbFilterable {
+    /** Filters by the text given. */
     filter(filterRequest: string): void
 }
 

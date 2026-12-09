@@ -5,8 +5,11 @@ import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
 import { NbInputDirective } from '@liquid-js/lyr-core/input'
 import { NbAutocompleteDirective } from '../autocomplete/autocomplete.directive'
 
+/** A tag to add, as the tag input's `tagAdd` emits it. */
 export interface NbTagInputAddEvent {
+    /** The input, e.g. to clear it once the tag is added. */
     input: ElementRef<HTMLInputElement>
+    /** The text typed. */
     value: string
 }
 

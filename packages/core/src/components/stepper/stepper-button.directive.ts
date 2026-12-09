@@ -16,6 +16,7 @@ export class NbStepperNextDirective implements OnDestroy {
     protected readonly stepper = inject(NbStepperComponent)
     protected readonly hostRef = inject<ElementRef<HTMLButtonElement>>(ElementRef)
 
+    /** The button's `type`: `submit` (default) moves on once its form is submitted, any other moves on at once. */
     readonly type = input<string>('submit')
 
     protected removeSubmitListener?: () => void
@@ -60,6 +61,7 @@ export class NbStepperNextDirective implements OnDestroy {
 export class NbStepperPreviousDirective {
     protected readonly stepper = inject(NbStepperComponent)
 
+    /** The button's `type`, `button` by default. */
     readonly type = input<string>('button')
 
     onClick() {

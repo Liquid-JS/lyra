@@ -135,11 +135,17 @@ export class NbTimePickerComponent<D> {
      * @docs-private
      */
     readonly showFooter = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
+    /** The apply button's text; the picker's texts' by default. */
     readonly applyButtonText = input<string>()
+    /** The hours column's heading and label; the picker's texts' by default. */
     readonly hoursText = input<string>()
+    /** The minutes column's heading and label; the picker's texts' by default. */
     readonly minutesText = input<string>()
+    /** The seconds column's heading and label; the picker's texts' by default. */
     readonly secondsText = input<string>()
+    /** The AM/PM column's heading and label; the picker's texts' by default. */
     readonly ampmText = input<string>()
+    /** The heading and label of the times in one column, `singleColumn`; the picker's texts' by default. */
     readonly timeText = input<string>()
 
     /**
@@ -171,6 +177,7 @@ export class NbTimePickerComponent<D> {
     protected readonly timeLabel = computed(() => this.timeText() ?? this.localization().timeText)
     /** Names the time picker's popup. */
     readonly dialogLabel = computed(() => this.localization().dialogText)
+    /** The current-time button's text; the picker's texts' by default. */
     readonly currentTimeButtonText = input<string>()
 
     /**

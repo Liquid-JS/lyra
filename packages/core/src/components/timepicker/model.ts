@@ -21,7 +21,10 @@ export interface NbSelectedTimeModel {
     value: string
 }
 
+/** A time picked in a time picker, as its `onSelectTime` emits it. */
 export interface NbSelectedTimePayload<D> {
+    /** The time picked. */
     time: D
+    /** Set when the apply or current-time button applies it, which closes the picker. */
     save?: boolean
 }

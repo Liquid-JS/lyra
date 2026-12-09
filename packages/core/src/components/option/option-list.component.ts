@@ -36,8 +36,18 @@ import { NB_OPTION_REVEAL_EVENT } from './option-reveal'
     }
 })
 export class NbOptionListComponent implements AfterViewInit {
+    /**
+     * The size of the field it opens from, which its options take.
+     *
+     * @docs-private
+     */
     readonly size = input<NbComponentSize>('medium')
 
+    /**
+     * Where it opens, relative to its field.
+     *
+     * @docs-private
+     */
     readonly position = input<NbPosition>()
 
     /**

@@ -34,6 +34,7 @@ export class NbOptionGroupComponent {
     protected readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef)
     protected readonly titleId = `nb-option-group-title-${lastOptionGroupId++}`
 
+    /** The group's heading, which names its options for assistive technology too. */
     readonly title = input<string>()
 
     /**

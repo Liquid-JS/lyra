@@ -122,12 +122,42 @@ export class NbToastComponent implements OnInit, OnDestroy {
     protected readonly elementRef = inject(ElementRef)
     protected readonly statusService = inject(NbStatusService)
 
+    /**
+     * The toast it shows, with its title, message and config.
+     *
+     * @docs-private
+     */
     readonly toast = input.required<NbToast>()
 
+    /**
+     * Emits when the toast closes.
+     *
+     * @docs-private
+     */
     readonly destroy = output<void>()
+    /**
+     * Emits on a click on the toast.
+     *
+     * @docs-private
+     */
     readonly toastClick = output<void>()
+    /**
+     * Emits on a click on its close button.
+     *
+     * @docs-private
+     */
     readonly closeClick = output<void>()
+    /**
+     * Emits when the pointer comes over the toast, whose timer holds meanwhile.
+     *
+     * @docs-private
+     */
     readonly pointerEnter = output<void>()
+    /**
+     * Emits when the pointer leaves the toast.
+     *
+     * @docs-private
+     */
     readonly pointerLeave = output<void>()
     /**
      * Whether the toast's auto-dismiss timer is paused: the pointer is over it (with `pauseOnHover`), the focus is in it,

@@ -63,6 +63,11 @@ import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
 export class NbTooltipComponent implements NbRenderableContainer {
     protected readonly statusService = inject(NbStatusService)
 
+    /**
+     * What the tooltip shows: a text or a template.
+     *
+     * @docs-private
+     */
     readonly content = input<string | TemplateRef<unknown>>()
 
     protected readonly text = computed(() => {

@@ -32,8 +32,11 @@ declare const $localize: NbLocalize
  */
 export type NbFileRejectionReason = 'type' | 'size' | 'count'
 
+/** A file the file drop didn't take, as its `rejected` emits it. */
 export interface NbFileRejection {
+    /** The file. */
     file: File
+    /** Why: its `type` isn't accepted, its `size` is over the limit, or the `count` of files is. */
     reason: NbFileRejectionReason
 }
 

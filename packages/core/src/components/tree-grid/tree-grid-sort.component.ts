@@ -21,12 +21,17 @@ interface NbSortHeaderColumnDef {
     name: string
 }
 
+/** A sort a header asks for, as `nbSort`'s `sort` emits it. */
 export interface NbSortRequest {
+    /** The column's name. */
     column: string
+    /** The direction. */
     direction: NbSortDirection
 }
 
+/** What a table's `nbSort` sorts, e.g. a data source of your own. */
 export interface NbSortable {
+    /** Sorts by the column and direction a header asks for. */
     sort(sortRequest: NbSortRequest): void
 }
 
@@ -51,6 +56,7 @@ const sortDirections: NbSortDirection[] = [NbSortDirection.ASCENDING, NbSortDire
  */
 @Directive({ selector: '[nbSort]' })
 export class NbSortDirective {
+    /** What it sorts, e.g. the tree grid's data source: an `NbSortable`, or an `NbSortState`, which also tells each column's direction. */
     readonly sortable = input<NbSortable | NbSortState, NbSortable | NbSortState | NbNullableInput>(undefined, {
         alias: 'nbSort',
         transform: (sortable: NbSortable | NbSortState | NbNullableInput) =>
@@ -63,6 +69,7 @@ export class NbSortDirective {
         return sortable && 'sortDirection' in sortable ? sortable.sortDirection(column) : undefined
     }
 
+    /** Emits the column and direction each time a header sorts. */
     readonly sort = output<NbSortRequest>()
 
     emitSort(sortRequest: NbSortRequest) {
@@ -131,6 +138,7 @@ export class NbSortHeaderComponent {
      */
     readonly direction = model<NbSortDirection | NbSortDirectionValues | undefined>(undefined, { alias: 'nbSortHeader' })
 
+    /** Keeps the column from sorting when its header is clicked. */
     readonly disabled = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     sortIfEnabled() {

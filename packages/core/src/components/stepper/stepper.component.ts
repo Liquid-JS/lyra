@@ -18,10 +18,15 @@ import { NbStepComponent } from './step.component'
 
 export type NbStepperOrientation = 'vertical' | 'horizontal'
 
+/** A move to another step, as a stepper's `stepChange` emits it. */
 export interface NbStepChangeEvent {
+    /** The new step's index. */
     index: number
+    /** The new step. */
     step: NbStepComponent
+    /** The index of the step it left. */
     previouslySelectedIndex: number
+    /** The step it left. */
     previouslySelectedStep: NbStepComponent
 }
 

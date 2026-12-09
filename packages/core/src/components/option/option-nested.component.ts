@@ -85,6 +85,7 @@ export class NbOptionNestedComponent implements NbOptionListItem {
      */
     readonly depth: number = (this.parentNested?.depth ?? 0) + 1
 
+    /** The option's text, which opens its nested options. */
     readonly title = input<string>()
 
     /**

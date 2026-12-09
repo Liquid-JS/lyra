@@ -59,6 +59,11 @@ const positionClasses: Partial<Record<NbPosition, string>> = {
     }
 })
 export class NbPositionedContainerComponent {
+    /**
+     * Where the container opens, relative to its host, which its arrow and class follow.
+     *
+     * @docs-private
+     */
     readonly position = input<NbPosition>()
 
     protected readonly positionClass = computed(() => {
