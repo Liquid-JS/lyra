@@ -18,7 +18,7 @@
             border-width: nb-theme(radio-border-width);
         }
 
-        .native-input:enabled:focus + .outer-circle {
+        .native-input:enabled:focus-visible + .outer-circle {
             @include nb-outline(nb-theme(radio-outline-width), nb-theme(radio-outline-color));
         }
 
@@ -39,11 +39,11 @@
                 }
             }
 
-            &.status-#{$status} .native-input:enabled:focus + .outer-circle {
+            &.status-#{$status} .native-input:enabled:focus-visible + .outer-circle {
                 background-color: nb-theme(radio-#{$status}-focus-background-color);
                 border-color: nb-theme(radio-#{$status}-focus-border-color);
             }
-            &.status-#{$status} .native-input:enabled:checked:focus {
+            &.status-#{$status} .native-input:enabled:checked:focus-visible {
                 & + .outer-circle {
                     background-color: nb-theme(radio-#{$status}-focus-checked-background-color);
                     border-color: nb-theme(radio-#{$status}-focus-checked-border-color);

@@ -15,12 +15,12 @@
             position: relative;
         }
 
-        .native-input:focus:not(:checked) + .custom-checkbox {
+        .native-input:focus-visible:not(:checked) + .custom-checkbox {
             $inset-shadow: nb-theme(checkbox-focus-inset-shadow-length);
             @include nb-outline(nb-theme(checkbox-outline-width), nb-theme(checkbox-outline-color), $inset-shadow);
         }
 
-        .native-input:focus:checked + .custom-checkbox {
+        .native-input:focus-visible:checked + .custom-checkbox {
             @include nb-outline(nb-theme(checkbox-outline-width), nb-theme(checkbox-outline-color));
         }
 
@@ -91,7 +91,7 @@
             }
         }
 
-        .native-input:enabled:focus + .custom-checkbox {
+        .native-input:enabled:focus-visible + .custom-checkbox {
             background-color: nb-theme(checkbox-#{$status}-focus-background-color);
             border-color: nb-theme(checkbox-#{$status}-focus-border-color);
 

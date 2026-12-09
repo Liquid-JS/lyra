@@ -30,7 +30,7 @@
             }
         }
 
-        .native-input:enabled:focus + .toggle {
+        .native-input:enabled:focus-visible + .toggle {
             @include nb-outline(nb-theme(toggle-outline-width), nb-theme(toggle-outline-color));
         }
 
@@ -93,7 +93,7 @@
         }
 
         .native-input:enabled {
-            &:focus + .toggle {
+            &:focus-visible + .toggle {
                 background-color: nb-theme(toggle-#{$status}-focus-background-color);
                 border-color: nb-theme(toggle-#{$status}-focus-border-color);
 
