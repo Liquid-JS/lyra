@@ -10,8 +10,13 @@ const pathOnly: IsActiveMatchOptions = { paths: 'exact', queryParams: 'ignored',
 @Pipe({ name: 'nbActiveLinkOptions' })
 export class NbActiveLinkOptionsPipe implements PipeTransform {
     transform(tabset: NbActiveLinkOptions, tab?: NbActiveLinkOptions): IsActiveMatchOptions {
-        return { ...pathOnly, ...matchOptions(tabset), ...matchOptions(tab) }
+        return activeLinkOptionsOf(tabset, tab)
     }
+}
+
+/** A tab's `activeLinkOptions` over its tabset's, as the pipe gives them. */
+export function activeLinkOptionsOf(tabset: NbActiveLinkOptions | undefined, tab?: NbActiveLinkOptions): IsActiveMatchOptions {
+    return { ...pathOnly, ...matchOptions(tabset), ...matchOptions(tab) }
 }
 
 function matchOptions(options: NbActiveLinkOptions | undefined): Partial<IsActiveMatchOptions> | undefined {

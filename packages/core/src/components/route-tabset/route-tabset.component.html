@@ -6,8 +6,9 @@
     class="menu-button"
     [attr.aria-label]="texts().menu"
     [nbContextMenu]="menuItems()"
-    [nbContextMenuTag]="menuTag">
-    <nb-icon icon="menu-outline"
+    [nbContextMenuTag]="menuTag"
+    #menu="nbContextMenu">
+    <nb-icon [icon]="menu.isOpen() ? 'close-outline' : 'menu-outline'"
         pack="essentials" />
 </button>
 } @else {

@@ -2,7 +2,7 @@ import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
-import { NbIconLibraries, NbRouteTab, NbRouteTabsetModule } from '@liquid-js/lyr-core'
+import { NbIconLibraries, NbMenuModule, NbRouteTab, NbRouteTabsetModule, NbThemeModule, NbThemeService } from '@liquid-js/lyr-core'
 
 @Component({
     template: '<nb-route-tabset [tabs]="tabs" />',
@@ -37,6 +37,17 @@ class RouteIconsTestComponent {
     readonly tabs: NbRouteTab[] = [
         { title: 'Orders', route: '/orders', icon: 'archive-outline', badgeText: '2' },
         { title: 'Archive', route: '/archive', icon: 'inbox-outline' }
+    ]
+}
+
+@Component({
+    template: '<nb-route-tabset [tabs]="tabs" outlet="false" collapse="menu" below="md" />',
+    imports: [NbRouteTabsetModule]
+})
+class RouteMenuTestComponent {
+    readonly tabs: NbRouteTab[] = [
+        { title: 'Orders', route: '/orders', activeLinkOptions: { paths: 'subset' } },
+        { title: 'Archive', route: '/archive' }
     ]
 }
 
@@ -122,5 +133,32 @@ describe('nb-route-tabset', () => {
         expect(header.querySelector('.tab-count')?.textContent?.trim()).toBe('2')
         expect(bar.querySelectorAll('.tab-icon nb-icon')).toHaveLength(2)
         expect(bar.querySelector('.tab-icon nb-badge')?.textContent?.trim()).toBe('2')
+    })
+    it('should mark the active tab\'s item in the menu the tabs fold into, by its options, and show a close icon while open', async () => {
+        TestBed.configureTestingModule({
+            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
+            providers: [provideRouter([{ path: 'orders/:id', component: RouteMenuTestComponent }])]
+        })
+        TestBed.inject(NbThemeService).changeWindowWidth(390)
+        const fixture = TestBed.createComponent(RouteMenuTestComponent)
+        fixture.detectChanges()
+        await TestBed.inject(Router).navigateByUrl('/orders/12')
+        await fixture.whenStable()
+        fixture.detectChanges()
+
+        const button = fixture.nativeElement.querySelector('.menu-button') as HTMLButtonElement
+        const icon = () => button.querySelector('nb-icon')?.getAttribute('data-name') ?? button.querySelector('nb-icon')?.innerHTML
+        const closed = icon()
+        button.click()
+        await fixture.whenStable()
+        fixture.detectChanges()
+
+        const items = Array.from(document.querySelectorAll<HTMLElement>('nb-context-menu .menu-item'))
+        expect(items.map((item) => [item.textContent?.trim(), item.querySelector('[aria-current="page"]') !== null])).toEqual([
+            ['Orders', true],
+            ['Archive', false]
+        ])
+        expect(button.getAttribute('aria-expanded')).toBe('true')
+        expect(icon()).not.toEqual(closed)
     })
 })

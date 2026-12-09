@@ -17,7 +17,7 @@ import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbContextMenuDirective } from '@liquid-js/lyr-core/context-menu'
 import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbMenuItem, NbMenuService } from '@liquid-js/lyr-core/menu'
-import { NbActiveLinkOptionsPipe } from './active-link-options.pipe'
+import { activeLinkOptionsOf, NbActiveLinkOptionsPipe } from './active-link-options.pipe'
 
 let nextMenuId = 0
 
@@ -235,7 +235,10 @@ export class NbRouteTabsetComponent {
     /** `tabs`, the default, or `bar`: a phone's navigation along the bottom, its tabs sharing the width. */
     readonly appearance = input<NbRouteTabsetAppearance>('tabs')
 
-    /** Folds the tabs into a menu button below the `below` breakpoint, e.g. in a phone's header: `menu`. */
+    /**
+     * Folds the tabs into a menu button below the `below` breakpoint, e.g. in a phone's header: `menu`. The button shows
+     * a close icon while the menu is open, and the menu marks the active tab's item, by the same `activeLinkOptions`.
+     */
     readonly collapse = input<'menu'>()
 
     /** The media breakpoint, e.g. `md`, below which the tabs `collapse`. */
@@ -284,6 +287,8 @@ export class NbRouteTabsetComponent {
             .map((tab) => ({
                 title: tab.title ?? '',
                 link: this.linkOf(tab),
+                // Marked as the tab is: a section's tab, `{ paths: 'subset' }`, also on its pages below.
+                pathMatch: activeLinkOptionsOf(this.activeLinkOptions(), tab.activeLinkOptions).paths === 'subset' ? 'prefix' : 'full',
                 icon: this.showIcons() ? tab.icon : undefined,
                 queryParams: tab.queryParams ?? undefined,
                 queryParamsHandling: tab.queryParamsHandling ?? undefined,

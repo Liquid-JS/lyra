@@ -126,6 +126,7 @@ let lastContextMenuId = 0
  */
 @Directive({
     selector: '[nbContextMenu]',
+    exportAs: 'nbContextMenu',
     host: {
         'class': 'context-menu-host',
         // A host the menu opens from on click says whether it's open, and what it opens, as a disclosure does.
@@ -219,6 +220,8 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     }
 
     protected readonly expanded = signal(false)
+    /** Whether the menu is open now. */
+    readonly isOpen = this.expanded.asReadonly()
     protected readonly containerId = `nb-context-menu-${lastContextMenuId++}`
     protected readonly discloses = computed(() => this.trigger() === NbTrigger.CLICK)
 
