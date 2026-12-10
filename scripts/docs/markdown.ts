@@ -29,6 +29,8 @@ interface MarkdownPage {
     area: string
     section?: string
     summary: string
+    /** The selectors of the components and directives it documents, e.g. `nb-tabset` and `nb-route-tabset`. */
+    selectors?: string[]
     text: string
 }
 
@@ -157,6 +159,7 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
                     area,
                     section,
                     summary: firstSentence(sources[0]?.shortDescription || sources[0]?.description || overviewText(sources[0])),
+                    selectors: [...new Set(sources.flatMap((docClass) => (docClass.selector ? [docClass.selector] : [])))],
                     text: sources.map((docClass) => classText(docClass, shown)).join('\n\n')
                 })
             } else if (entry.type === 'page') {
@@ -227,7 +230,9 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
         for (const section of sections) {
             lines.push(`## ${section ? `${area.name}: ${section}` : area.name}`, '')
             for (const page of inArea.filter((one) => one.section === section)) {
-                lines.push(`- [${page.title}](${mdUrl(page)})${page.summary ? `: ${page.summary}` : ''}`)
+                // The selectors too, to find a page by the component's tag, e.g. the route tabset's on the Tabs page.
+                const selectors = page.selectors?.length ? ` (${page.selectors.flatMap((selector) => selector.split(',')).map((selector) => `\`${selector.trim()}\``).join(', ')})` : ''
+                lines.push(`- [${page.title}](${mdUrl(page)})${page.summary ? `: ${page.summary}` : ''}${selectors}`)
             }
             lines.push('')
         }
@@ -288,6 +293,8 @@ function describe(short: string | undefined, long: string | undefined): string {
 /** A text's first sentence, on one line, without its Markdown links' targets. */
 function firstSentence(text: string): string {
     const plain = text.replace(/```[\s\S]*?```/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim()
-    const match = /^(.+?[.!?:])(\s|$)/.exec(plain)
-    return (match?.[1] ?? plain).slice(0, 200)
+    // Not at an abbreviation's dot, e.g. this one's: its dots are kept apart while the sentence's end is found.
+    const kept = plain.replace(/\b(e\.g|i\.e)\./g, (abbreviation) => abbreviation.replaceAll('.', '\u2024'))
+    const match = /^(.+?[.!?:])(\s|$)/.exec(kept)
+    return (match?.[1] ?? kept).replaceAll('\u2024', '.').slice(0, 200)
 }

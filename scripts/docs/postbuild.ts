@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { docsPages } from '../../packages/docs/src/pages.ts'
 import { structure } from '../../packages/docs/src/structure.ts'
@@ -7,7 +7,8 @@ import { writeMarkdown } from './markdown.ts'
 /**
  * Runs after `ng build docs`, which prerenders the home page and every docs page into its own index.html:
  * - a route without one that only leads to a page below it, such as an area's own path, gets a redirect to that page,
- *   as Angular prerenders a route's redirect, so one read without a browser, e.g. by an agent, isn't empty;
+ *   as Angular prerenders a route's redirect, so one read without a browser, e.g. by an agent, isn't empty; those
+ *   redirects, Angular's too, lead to the page they end at, its Markdown and llms.txt;
  * - any other route without one gets the app as the browser renders it, so deep links work on GitHub Pages;
  * - 404.html is that app too, for the routes that are never prerendered, such as the live examples;
  * - sitemap.xml lists the prerendered pages, at the URLs their canonical links name; the paths that only redirect,
@@ -58,17 +59,44 @@ console.log(`${pages.length - shells} pages prerendered, ${shells} routes given 
 const markdown = writeMarkdown({ dist, publicDir: join(root, 'packages', 'docs', 'public'), structure, siteUrl })
 console.log(`${markdown} pages as Markdown, listed in llms.txt`)
 
-/** A page that sends its reader on to another, as Angular prerenders a route's redirect. */
+// Every redirect page, Angular's too, e.g. a section's to its first page, leads a reader that doesn't follow it, e.g. a
+// script, to the page it ends at, and that page's Markdown.
+for (const file of readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter((path) => path.endsWith('index.html'))) {
+    const target = redirectOf(join(dist, file))
+    if (target) {
+        writeFileSync(join(dist, file), redirect(finalOf(target)))
+    }
+}
+
+/** Where a redirect page sends its reader, or nothing for a page of its own. */
+function redirectOf(index: string): string | undefined {
+    return existsSync(index) ? /http-equiv="refresh" content="\d+;\s*url=([^"]+)"/.exec(readFileSync(index, 'utf8'))?.[1] : undefined
+}
+
+/** The page a redirect ends at, through any redirects it leads to, e.g. the docs' to a section's to its first page. */
+function finalOf(url: string, seen = new Set<string>()): string {
+    const next = url.startsWith(base) && !seen.has(url) ? redirectOf(join(dist, url.slice(base.length), 'index.html')) : undefined
+    return next ? finalOf(next, seen.add(url)) : url
+}
+
+/**
+ * A page that sends its reader on to another, as Angular prerenders a route's redirect; a reader that doesn't follow
+ * it, e.g. a script, finds the page's Markdown and llms.txt there too.
+ */
 function redirect(url: string): string {
+    const asMarkdown = `${url.replace(/\/$/, '')}.md`
+    const hasMarkdown = url.startsWith(base) && existsSync(join(dist, asMarkdown.slice(base.length)))
     return `<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8">
     <title>Redirecting</title>
     <meta http-equiv="refresh" content="0; url=${url}">
-  </head>
+    <link rel="canonical" href="${url}">
+${hasMarkdown ? `    <link rel="alternate" type="text/markdown" href="${asMarkdown}">\n` : ''}  </head>
   <body>
-    <pre>Redirecting to <a href="${url}">${url}</a></pre>
+    <pre>Redirecting to <a href="${url}">${url}</a>
+${hasMarkdown ? `As Markdown: <a href="${asMarkdown}">${asMarkdown}</a>\n` : ''}Every page as Markdown: <a href="${base}llms.txt">${base}llms.txt</a></pre>
   </body>
 </html>
 `

@@ -12,6 +12,7 @@ Customizable Angular UI components: over 50 components, a layout, and a theming 
 - [Getting started](https://liquid-js.github.io/lyra/docs/guides/install-lyra/)
 - [Components](https://liquid-js.github.io/lyra/components/all-components/)
 - [Theme editor](https://liquid-js.github.io/lyra/theme/theme-editor/)
+- [Docs as Markdown](https://liquid-js.github.io/lyra/llms.txt), for agents and other tools that read text: every page, a `.md` beside it
 
 ### Installing
 
