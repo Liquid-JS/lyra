@@ -21,7 +21,7 @@ const users: User[] = ['Jane Doe', 'John Smith', 'Alex Johnson', 'Sam Taylor', '
       <nb-select-column />
       <ng-container nbColumnDef="name">
         <th nbHeaderCell *nbHeaderCellDef nbSortHeader>Name</th>
-        <td nbCell *nbCellDef="let user; of: source">{{ user.name }}</td>
+        <td nbCell *nbCellDef="let user; let i = index; of: source" [attr.data-number]="i + 1">{{ user.name }}</td>
       </ng-container>
       <ng-container nbColumnDef="details">
         <th nbHeaderCell *nbHeaderCellDef>Details</th>
@@ -122,6 +122,13 @@ describe('nbTable', () => {
         toggle.click()
         await render()
         expect(all('.nb-detail-row')).toEqual([])
+    })
+
+    it('should give a row\'s cells its index in the data, with detail rows too', async () => {
+        expect(all('tr.nb-row:not(.nb-detail-row) td.nb-column-name').map((cell) => cell.dataset['number'])).toEqual(['1', '2'])
+        all('button.toggle')[0].click()
+        await render()
+        expect(all('tr.nb-row:not(.nb-detail-row) td.nb-column-name').map((cell) => cell.dataset['number'])).toEqual(['1', '2'])
     })
 
     it('should show the no-data row across the columns without rows', async () => {

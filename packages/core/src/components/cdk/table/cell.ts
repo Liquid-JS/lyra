@@ -17,7 +17,8 @@ export type NbTableRowsOf<T> = DataSource<T> | ReadonlyArray<T>
 /** What a table's row and cell templates get: the row, and where it is. */
 export interface NbTableRowContext<T> {
     $implicit: T
-    index?: number
+    /** The row's index in the data, e.g. for its number, `let i = index`. */
+    index: number
     /** The row's index in the data, with detail rows. */
     dataIndex?: number
     /** The rendered row's index, with detail rows. */

@@ -1,15 +1,18 @@
 import {
     NgModule,
     Component,
+    EmbeddedViewRef,
     Provider,
     InjectionToken,
     ChangeDetectionStrategy
 } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { CdkTable, CdkTableModule } from '@angular/cdk/table'
 import { _DisposeViewRepeaterStrategy } from '@angular/cdk/collections'
 
 import { NbBidiModule } from '@liquid-js/lyr-core/base'
 import {
+    NbTableRowContext,
     NbCellDefDirective,
     NbCellDirective,
     NbColumnDefDirective,
@@ -79,7 +82,25 @@ export const NB_TABLE_PROVIDERS: Provider[] = [
 
 // Named as the CDK's `CdkTable`, which it extends.
 // eslint-disable-next-line @angular-eslint/component-class-suffix
-export class NbTable<T> extends CdkTable<T> {}
+export class NbTable<T> extends CdkTable<T> {
+    constructor() {
+        super()
+        // With detail rows, the CDK gives a row and its cells the data's index as `dataIndex` only: it's their `index`
+        // too, so a template's `let i = index` is a number with them as without.
+        this.contentChanged.pipe(takeUntilDestroyed()).subscribe(() => {
+            if (!this.multiTemplateDataRows) {
+                return
+            }
+            const rows = this._rowOutlet.viewContainer
+            for (let at = 0; at < rows.length; at++) {
+                const context = (rows.get(at) as EmbeddedViewRef<NbTableRowContext<T>> | null)?.context
+                if (context) {
+                    context.index = context.dataIndex ?? at
+                }
+            }
+        })
+    }
+}
 
 const COMPONENTS = [
     NbTable,
