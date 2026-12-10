@@ -197,7 +197,19 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
         transform: convertToBoolProperty
     })
 
-    protected readonly overlayConfig = computed<NbOverlayConfig>(() => ({ panelClass: this.contextMenuClass() }))
+    /**
+     * Dims the page under the open menu with the theme's backdrop, `overlay-backdrop-background-color`, as a dialog's
+     * is, e.g. a phone's menu; a click on it closes the menu.
+     */
+    readonly backdrop = input<boolean, NbBooleanInput>(false, {
+        alias: 'nbContextMenuBackdrop',
+        transform: convertToBoolProperty
+    })
+
+    protected readonly overlayConfig = computed<NbOverlayConfig>(() => ({
+        panelClass: this.contextMenuClass(),
+        ...(this.backdrop() ? { hasBackdrop: true, backdropClass: 'overlay-backdrop' } : {})
+    }))
     protected readonly overlayContext = computed<NbContextMenuContext>(() => ({
         items: this.items(),
         tag: this.tag(),

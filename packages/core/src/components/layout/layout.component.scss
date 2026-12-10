@@ -21,6 +21,15 @@
             display: flex;
         }
 
+        // Tabs folded into a menu button go after what's beside them, e.g. the calls to action, at the header's end, as
+        // a phone's menu button does, also in a `nav` of their own; as wide as the button, where the tabs took the room
+        // up to the actions.
+        > nav > nb-route-tabset.collapsed,
+        > nav > :has(> nb-route-tabset.collapsed) {
+            order: 1;
+            flex: none;
+        }
+
         &.fixed {
             position: fixed;
             top: 0;

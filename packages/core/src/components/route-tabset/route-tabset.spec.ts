@@ -161,4 +161,27 @@ describe('nb-route-tabset', () => {
         expect(button.getAttribute('aria-expanded')).toBe('true')
         expect(icon()).not.toEqual(closed)
     })
+
+    it('should dim the page under the menu the tabs fold into, which a click on it closes', async () => {
+        TestBed.configureTestingModule({
+            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
+            providers: [provideRouter([])]
+        })
+        TestBed.inject(NbThemeService).changeWindowWidth(390)
+        const fixture = TestBed.createComponent(RouteMenuTestComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const button = fixture.nativeElement.querySelector('.menu-button') as HTMLButtonElement
+        button.click()
+        await fixture.whenStable()
+        fixture.detectChanges()
+        const backdrop = document.querySelector<HTMLElement>('.cdk-overlay-backdrop.overlay-backdrop')
+        expect(backdrop).not.toBeNull()
+
+        backdrop?.click()
+        await fixture.whenStable()
+        fixture.detectChanges()
+        expect(button.getAttribute('aria-expanded')).toBe('false')
+    })
 })

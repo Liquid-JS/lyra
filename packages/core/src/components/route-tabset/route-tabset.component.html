@@ -7,6 +7,7 @@
     [attr.aria-label]="texts().menu"
     [nbContextMenu]="menuItems()"
     [nbContextMenuTag]="menuTag"
+    [nbContextMenuBackdrop]="backdrop()"
     #menu="nbContextMenu">
     <nb-icon [icon]="menu.isOpen() ? 'close-outline' : 'menu-outline'"
         pack="essentials" />

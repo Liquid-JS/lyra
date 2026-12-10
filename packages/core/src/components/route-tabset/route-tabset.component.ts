@@ -108,7 +108,8 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * `showIcons="false"` leaves the tabs' icons out, here the header's, so one list of tabs serves both. Tabs short of
  * room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that scrolls sideways.
  *
- * Or the header's tabs fold into a menu button below a breakpoint, `collapse="menu" below="md"`.
+ * Or the header's tabs fold into a menu button below a breakpoint, `collapse="menu" below="md"`: at the header's end,
+ * after its calls to action, with the page dimmed under the open menu, unless `backdrop="false"`.
  *
  * ### Installation
  *
@@ -238,11 +239,15 @@ export class NbRouteTabsetComponent {
     /**
      * Folds the tabs into a menu button below the `below` breakpoint, e.g. in a phone's header: `menu`. The button shows
      * a close icon while the menu is open, and the menu marks the active tab's item, by the same `activeLinkOptions`.
+     * In a layout's header, the button goes after the header's other content, e.g. its calls to action, at its end.
      */
     readonly collapse = input<'menu'>()
 
     /** The media breakpoint, e.g. `md`, below which the tabs `collapse`. */
     readonly below = input<string>()
+
+    /** Whether the page dims under the menu the tabs fold into, as under a dialog: `overlay-backdrop-background-color`. */
+    readonly backdrop = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
 
     /** Emits the tab whose link was clicked, also in the menu the tabs fold into. */
     readonly tabChange = output<NbRouteTab>()
