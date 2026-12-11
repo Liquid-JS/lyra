@@ -74,10 +74,11 @@ function resolveColor<T>(value: T, color: string): T {
  * ### Installation
  *
  * Install [`@liquid-js/qr-code-styling`](https://www.npmjs.com/package/@liquid-js/qr-code-styling), which draws the
- * code, and import `NbQrCodeComponent` from `@liquid-js/lyr-extras/qr-code`:
+ * code, at 5.7 or later, still a prerelease, which a plain install doesn't pick, and import `NbQrCodeComponent` from
+ * `@liquid-js/lyr-extras/qr-code`:
  *
  * ```bash
- * npm install @liquid-js/qr-code-styling @liquid-js/qrcode-generator
+ * npm install '@liquid-js/qr-code-styling@^5.7.0-4' @liquid-js/qrcode-generator
  * ```
  *
  * The library loads when the first code shows. The code also renders on the server, e.g. when a page is
@@ -93,6 +94,9 @@ function resolveColor<T>(value: T, color: string): T {
  *
  * The code is 10rem wide and scales with its width. It's dark on white, which phones read most reliably, also in
  * dark themes: set `color` and `background-color` to change that, keeping a strong contrast.
+ *
+ * Its width includes a blank border two modules wide, which scanners need to find the code: on a page that leaves
+ * room around it, e.g. a ticket's white panel, drop it with `[options]="{ backgroundOptions: { margin: 0 } }"`.
  *
  * `options` takes the [library's options](https://www.npmjs.com/package/@liquid-js/qr-code-styling), e.g. the dot
  * shapes, a logo in the middle or a gradient, over the defaults. `download()` saves the code as an SVG or an

@@ -23,8 +23,10 @@ libraries of the components it uses.
 Install the package with the libraries of the components you use, e.g. for the QR code:
 
 ```sh
-npm install --save @liquid-js/lyr-extras @liquid-js/qr-code-styling
+npm install --save @liquid-js/lyr-extras '@liquid-js/qr-code-styling@^5.7.0-4' @liquid-js/qrcode-generator
 ```
+
+The QR code needs `@liquid-js/qr-code-styling` 5.7 or later, still a prerelease, which a plain install doesn't pick.
 
 | Entry point                             | Component                                                        | Needs                                                                                                   |
 | --------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
