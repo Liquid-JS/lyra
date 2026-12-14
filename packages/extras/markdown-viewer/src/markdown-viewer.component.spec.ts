@@ -9,7 +9,7 @@ import { NbMarkdownViewerComponent } from '@liquid-js/lyr-extras/markdown-viewer
 @Component({
     template: `
     <div class="nb-theme-default" dir="ltr">
-      <nb-markdown-viewer [markdown]="markdown()" [autoDirection]="autoDirection()">
+      <nb-markdown-viewer [markdown]="markdown()" [autoDirection]="autoDirection()" [copyCode]="copyCode()">
         @if (customLinks()) {
           <a *remarkTemplate="'link'; let node" class="custom" [href]="node.url" [remarkNode]="node"></a>
         }
@@ -38,6 +38,7 @@ class ViewerHostComponent {
     )
     readonly customLinks = signal(false)
     readonly autoDirection = signal(false)
+    readonly copyCode = signal(false)
 }
 
 const render = async (fixture: ComponentFixture<unknown>) => {
@@ -254,6 +255,99 @@ describe('NbMarkdownViewerComponent', () => {
             expect(getComputedStyle(element).direction).toBe('rtl')
             expect(getComputedStyle(block).direction).toBe('ltr')
             expect(getComputedStyle(block).textAlign).toBe('left')
+        })
+
+        describe('copy button', () => {
+            const session = ['```sh', '$ npm install remark', 'added 64 packages', '```'].join('\n')
+            const button = () => element.querySelector<HTMLButtonElement>('.nb-markdown-copy')
+            const announcement = () => element.querySelector('[aria-live]')?.textContent?.trim()
+
+            const setupCopy = async (markdown = session) => {
+                await setup('browser')
+                host.markdown.set(markdown)
+                host.copyCode.set(true)
+                await render(fixture)
+            }
+
+            afterEach(() => vi.restoreAllMocks())
+
+            it('should only show with copyCode', async () => {
+                await setup('browser')
+                host.markdown.set(code)
+                await render(fixture)
+                expect(button()).toBeNull()
+                expect(element.querySelector('.uf-contents > pre')).not.toBeNull()
+
+                host.copyCode.set(true)
+                await render(fixture)
+                const buttons = element.querySelectorAll('.uf-contents > .nb-markdown-code > button.nb-markdown-copy')
+                expect(buttons.length).toBe(2)
+                expect(element.querySelectorAll('.uf-contents > .nb-markdown-code > pre').length).toBe(2)
+            })
+
+            it('should be a labelled button that the keyboard reaches', async () => {
+                await setupCopy()
+                const copy = button()
+                assert(copy)
+                expect(copy.type).toBe('button')
+                expect(copy.getAttribute('tabindex')).toBe('0')
+                expect(copy.getAttribute('aria-label')).toBe('Copy the code')
+                expect(copy.querySelector('nb-icon')).not.toBeNull()
+            })
+
+            it("should copy a shell session's commands, and say it did for a moment", async () => {
+                const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+                await setupCopy()
+                button()?.click()
+                await render(fixture)
+
+                expect(writeText).toHaveBeenCalledWith('npm install remark')
+                await vi.waitFor(() => expect(button()?.getAttribute('aria-label')).toBe('Copied'))
+                expect(button()?.classList).toContain('status-success')
+                expect(announcement()).toBe('Copied')
+
+                await vi.waitFor(() => expect(button()?.getAttribute('aria-label')).toBe('Copy the code'), {
+                    timeout: 3000
+                })
+                expect(announcement()).toBe('')
+            })
+
+            it("should say when the browser doesn't allow copying", async () => {
+                vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new DOMException('Denied', 'NotAllowedError'))
+                await setupCopy(code)
+                button()?.click()
+                await render(fixture)
+
+                const failed = "Couldn't copy. Select the code and copy it."
+                await vi.waitFor(() => expect(button()?.getAttribute('aria-label')).toBe(failed))
+                expect(button()?.classList).toContain('status-danger')
+                expect(announcement()).toBe(failed)
+                // Only the block whose button was clicked.
+                expect(element.querySelectorAll('.nb-markdown-copy')[1].getAttribute('aria-label')).toBe('Copy the code')
+            })
+
+            it('should put the button at the end of the code in the page direction', async () => {
+                await setupCopy()
+                const end = () => {
+                    const block = element.querySelector('pre')?.getBoundingClientRect()
+                    const copy = button()?.getBoundingClientRect()
+                    assert(block && copy)
+                    return copy.left >= block.right ? 'right' : copy.right <= block.left ? 'left' : 'over'
+                }
+                expect(end()).toBe('right')
+
+                ;(fixture.nativeElement.querySelector('[dir]') as HTMLElement).setAttribute('dir', 'rtl')
+                expect(end()).toBe('left')
+                expect(getComputedStyle(element.querySelector('pre') as HTMLElement).direction).toBe('ltr')
+            })
+
+            it('should render the button on the server', async () => {
+                await setup('server')
+                host.markdown.set(session)
+                host.copyCode.set(true)
+                await render(fixture)
+                expect(button()?.getAttribute('aria-label')).toBe('Copy the code')
+            })
         })
 
         it('should colour code with the theme', async () => {

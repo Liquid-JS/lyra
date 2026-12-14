@@ -12,6 +12,12 @@ export interface NbMarkdownViewerTexts {
     footnotes: string
     /** Names the link at the end of a footnote back to where the text refers to it. */
     backToText: string
+    /** Names a code block's copy button, with `copyCode`. */
+    copyCode: string
+    /** Names the copy button, and is announced, once the code is copied. */
+    codeCopied: string
+    /** Names the copy button, and is announced, when the browser doesn't let the code be copied. */
+    copyFailed: string
 }
 
 declare module '@liquid-js/lyr-core' {
@@ -24,6 +30,9 @@ declare module '@liquid-js/lyr-core' {
 export function injectNbMarkdownViewerTexts() {
     return injectNbTexts('markdownViewer', () => ({
         footnotes: $localize`:@@nb.markdownViewer.footnotes:Footnotes`,
-        backToText: $localize`:@@nb.markdownViewer.backToText:Back to the text`
+        backToText: $localize`:@@nb.markdownViewer.backToText:Back to the text`,
+        copyCode: $localize`:@@nb.markdownViewer.copyCode:Copy the code`,
+        codeCopied: $localize`:@@nb.markdownViewer.codeCopied:Copied`,
+        copyFailed: $localize`:@@nb.markdownViewer.copyFailed:Couldn't copy. Select the code and copy it.`
     }))
 }

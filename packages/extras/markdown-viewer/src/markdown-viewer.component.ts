@@ -1,4 +1,6 @@
+import { NgTemplateOutlet } from '@angular/common'
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core'
+import { NbButtonComponent, NbIconComponent } from '@liquid-js/lyr-core'
 import { NbMarkdownProcessor, NbMarkdownRendering } from '@liquid-js/lyr-extras/markdown-renderer'
 import { RemarkNodeComponent, RemarkTemplateDirective, RemarkTemplatesService } from 'ngx-remark'
 import { HighlightDirective } from 'nxt-highlightjs'
@@ -63,6 +65,24 @@ const defaultProcessor: NbMarkdownProcessor = remark().use(remarkGfm).use(remark
  * share its direction, and code blocks read left to right. Templates of your own render their elements as they are, so
  * they need `dir="auto"` themselves.
  *
+ * ### Copying code
+ *
+ * With `copyCode`, each code block has a button beside its code that copies it, as text the reader can paste and
+ * run: a shell block written as a session, with a prompt before each command, copies its commands alone, here
+ * `npm install ngx-remark`:
+ *
+ * ````markdown
+ * ```sh
+ * $ npm install ngx-remark
+ * added 12 packages
+ * ```
+ * ````
+ *
+ * The button shows a check mark for a moment once the code is copied, or a warning that says to select the code and
+ * copy it when the browser doesn't allow copying, e.g. on a page served over HTTP; screen readers announce which. It
+ * follows the page's direction, at the end of the code's first line. A template of your own for `code` blocks replaces
+ * it.
+ *
  * `processor` replaces the parser, e.g. to add remark plugins, whose new types of nodes need templates of their own.
  * An app with a processor and content styles of its own can use `nb-markdown-renderer` instead, which renders the same
  * way without loading the default processor's packages or these styles.
@@ -94,7 +114,7 @@ const defaultProcessor: NbMarkdownProcessor = remark().use(remarkGfm).use(remark
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [RemarkTemplatesService],
-    imports: [RemarkNodeComponent, RemarkTemplateDirective, HighlightDirective],
+    imports: [RemarkNodeComponent, RemarkTemplateDirective, HighlightDirective, NgTemplateOutlet, NbButtonComponent, NbIconComponent],
     host: {
         class: 'nb-markdown'
     }

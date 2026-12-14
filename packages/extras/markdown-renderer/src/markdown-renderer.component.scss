@@ -6,4 +6,19 @@ nb-markdown-renderer {
     remark-node {
         display: contents;
     }
+
+    // With `copyCode`: the code, and its copy button beside it, at the end of its first line.
+    .nb-markdown-code {
+        display: flex;
+        align-items: flex-start;
+
+        > pre {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+    }
+
+    .nb-markdown-copy {
+        flex: none;
+    }
 }

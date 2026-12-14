@@ -1,4 +1,6 @@
+import { NgTemplateOutlet } from '@angular/common'
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core'
+import { NbButtonComponent, NbIconComponent } from '@liquid-js/lyr-core'
 import { RemarkNodeComponent, RemarkTemplateDirective, RemarkTemplatesService } from 'ngx-remark'
 import { HighlightDirective } from 'nxt-highlightjs'
 
@@ -14,9 +16,11 @@ import { NbMarkdownProcessor, NbMarkdownRendering } from './markdown-rendering'
  * @stacked-example(Renderer, markdown/markdown-renderer.component)
  *
  * It renders as `nb-markdown-viewer` does, with the same templates, which templates of the app's replace the same way,
- * and the same `autoDirection`, footnotes and code highlighting. Unlike the viewer, it doesn't load `remark` or
+ * and the same `autoDirection`, footnotes, code highlighting and `copyCode` buttons. Unlike the viewer, it doesn't load `remark` or
  * `remark-smartypants` for a default processor, nor the editor's content styles: the processor is the app's, and the
- * content is styled by the app, in the element with class `uf-contents`.
+ * content is styled by the app, in the element with class `uf-contents`. With `copyCode`, a code block's `pre` and its
+ * button are in an element with class `nb-markdown-code`, which lays them out side by side and takes a background
+ * of the app's to make them one block.
  *
  * ```sh
  * npm install ngx-remark nxt-highlightjs highlight.js
@@ -40,7 +44,7 @@ import { NbMarkdownProcessor, NbMarkdownRendering } from './markdown-rendering'
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [RemarkTemplatesService],
-    imports: [RemarkNodeComponent, RemarkTemplateDirective, HighlightDirective]
+    imports: [RemarkNodeComponent, RemarkTemplateDirective, HighlightDirective, NgTemplateOutlet, NbButtonComponent, NbIconComponent]
 })
 export class NbMarkdownRendererComponent extends NbMarkdownRendering {
     /** Parses the markdown, with the plugins the app uses. */

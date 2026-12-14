@@ -30,6 +30,12 @@ export class MarkdownViewerShowcaseComponent {
         '| ------ | ------: |',
         '| `markdown` | `\'\'` |',
         '',
+        // With `copyCode`, the button copies the command alone.
+        '```sh',
+        '$ npm install ngx-remark remark remark-gfm',
+        'added 64 packages',
+        '```',
+        '',
         '```ts',
         "import { NbMarkdownViewerComponent } from '@liquid-js/lyr-extras/markdown-viewer';",
         '```',

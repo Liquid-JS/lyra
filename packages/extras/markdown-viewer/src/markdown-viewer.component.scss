@@ -25,4 +25,29 @@ nb-markdown-viewer {
         margin-inline-start: 0.25em;
         text-decoration: none;
     }
+
+    // With `copyCode`: the code block's background and spacing around the code and its copy button, at the end of the
+    // first line; the code wraps, or scrolls, beside the button.
+    .uf-contents .nb-markdown-code {
+        display: flex;
+        align-items: flex-start;
+        margin: 2px 0 8px;
+        background-color: var(--nb-markdown-code-background, var(--background-basic-color-2));
+
+        > pre {
+            flex: 1 1 auto;
+            min-width: 0;
+            margin: 0;
+            background-color: transparent;
+        }
+    }
+
+    // Level with the code's first line: the block's 18px padding, less half of what the button is taller than a line.
+    // Its own size, which the content styles' `content-box` would add the border to.
+    .uf-contents .nb-markdown-copy {
+        flex: none;
+        box-sizing: border-box;
+        margin-block-start: 0.75rem;
+        margin-inline-end: 0.5rem;
+    }
 }

@@ -2,18 +2,22 @@ import {
     booleanAttribute,
     computed,
     contentChildren,
+    DestroyRef,
     Directive,
     ElementRef,
     inject,
     input,
+    signal,
     TemplateRef,
     viewChild,
     viewChildren
 } from '@angular/core'
-import type { Node, Root } from 'mdast'
+import { NB_DOCUMENT } from '@liquid-js/lyr-core'
+import type { Code, Node, Root } from 'mdast'
 import { RemarkTemplateDirective, RemarkTemplatesService } from 'ngx-remark'
 import { NXT_HIGHLIGHT_OPTIONS } from 'nxt-highlightjs'
 
+import { codeToCopy } from './copy-code'
 import { prepareTree } from './markdown-tree'
 import { injectNbMarkdownViewerTexts } from './texts'
 
@@ -50,6 +54,9 @@ const htmlElements = new Set([
 
 const blockParents = new Set(['root', 'blockquote', 'listItem', 'footnoteDefinition'])
 
+/** How long a copy button shows that it copied, or couldn't, in milliseconds. */
+const copyFeedbackDuration = 1500
+
 let nextId = 0
 
 /**
@@ -68,6 +75,10 @@ export abstract class NbMarkdownRendering {
      * - **Faster** start-up
      * - A _dark_ theme
      * - Fixes for `nb-select`, see [the changelog](https://example.com)
+     *
+     * ```sh
+     * $ npm update
+     * ```
      */
     readonly markdown = input('')
     /**
@@ -75,6 +86,13 @@ export abstract class NbMarkdownRendering {
      * text in more than one direction; `false` by default.
      */
     readonly autoDirection = input(false, { transform: booleanAttribute })
+    /**
+     * Gives each code block a button beside it that copies its code; `false` by default. A shell block (`sh`, `shell`,
+     * `bash`, `zsh` or `console`) whose first line starts with a prompt, `$ ` or `> `, copies only its commands, without
+     * the prompts and the lines of output. For a moment after a click, the button shows a check mark, or a warning
+     * when the browser doesn't allow copying, and screen readers announce which.
+     */
+    readonly copyCode = input(false, { transform: booleanAttribute })
 
     /** The markdown's syntax tree, as its templates render it. */
     readonly tree = computed(() => {
@@ -92,8 +110,17 @@ export abstract class NbMarkdownRendering {
     protected readonly defaultTemplates = viewChildren(RemarkTemplateDirective)
     protected readonly customTemplates = contentChildren(RemarkTemplateDirective)
     protected readonly fallback = viewChild.required<TemplateRef<unknown>>('fallback')
+    /** The code block copied last, and whether it was, while its button shows it. */
+    protected readonly copied = signal<{ node: Code, done: boolean } | undefined>(undefined)
+    /** What the live region tells screen readers about the last copy. */
+    protected readonly announcement = signal('')
+
+    private readonly document = inject(NB_DOCUMENT)
+    private copiedTimeout?: ReturnType<typeof setTimeout>
 
     constructor() {
+        inject(DestroyRef).onDestroy(() => clearTimeout(this.copiedTimeout))
+
         // A node without a template, e.g. of a plugin, shows its content.
         inject(RemarkTemplatesService).templates = computed(() => {
             const templates: Record<string, TemplateRef<unknown> | undefined> = {}
@@ -115,6 +142,42 @@ export abstract class NbMarkdownRendering {
 
     protected footnoteId(identifier: string, reference = false) {
         return `${this.id}-${reference ? 'fnref' : 'fn'}-${identifier}`
+    }
+
+    /** How a code block's copy button shows the last copy: `copied`, `failed`, or neither. */
+    protected copyState(node: Code) {
+        const copied = this.copied()
+        if (copied?.node !== node) {
+            return undefined
+        }
+        return copied.done ? 'copied' : 'failed'
+    }
+
+    protected async copy(node: Code) {
+        const done = await this.writeToClipboard(codeToCopy(node.value, node.lang))
+        const texts = this.texts()
+        this.copied.set({ node, done })
+        this.announcement.set(done ? texts.codeCopied : texts.copyFailed)
+        clearTimeout(this.copiedTimeout)
+        this.copiedTimeout = setTimeout(() => {
+            this.copied.set(undefined)
+            // Empty again, so copying once more is announced again.
+            this.announcement.set('')
+        }, copyFeedbackDuration)
+    }
+
+    /** Whether the text was copied: the browser may not allow it, e.g. on a page served over HTTP. */
+    private async writeToClipboard(text: string) {
+        const clipboard = this.document.defaultView?.navigator.clipboard
+        if (!clipboard) {
+            return false
+        }
+        try {
+            await clipboard.writeText(text)
+            return true
+        } catch {
+            return false
+        }
     }
 
     /** Moves to a footnote in the page, whose address the document's base would otherwise change. */

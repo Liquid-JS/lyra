@@ -13,7 +13,7 @@ const plain: NbMarkdownProcessor = remark().freeze()
 @Component({
     template: `
     <div class="nb-theme-default" dir="ltr">
-      <nb-markdown-renderer [markdown]="markdown" [processor]="processor()">
+      <nb-markdown-renderer [markdown]="markdown()" [processor]="processor()" [copyCode]="copyCode()">
         <a *remarkTemplate="'link'; let node" class="custom" [href]="node.url"><strong [remarkNode]="node"></strong></a>
       </nb-markdown-renderer>
     </div>
@@ -23,8 +23,11 @@ const plain: NbMarkdownProcessor = remark().freeze()
     imports: [NbMarkdownRendererComponent, RemarkModule]
 })
 class RendererHostComponent {
-    readonly markdown = ["It's a [link](https://example.com) -- not a dash.", '', '| a | b |', '| - | - |', '| 1 | 2 |'].join('\n')
+    readonly markdown = signal(
+        ["It's a [link](https://example.com) -- not a dash.", '', '| a | b |', '| - | - |', '| 1 | 2 |'].join('\n')
+    )
     readonly processor = signal(withTables)
+    readonly copyCode = signal(false)
 }
 
 const render = async (fixture: ComponentFixture<unknown>) => {
@@ -74,5 +77,18 @@ describe('NbMarkdownRendererComponent', () => {
         // Without remark-gfm, the table is a paragraph of text.
         expect(element.querySelector('table')).toBeNull()
         expect(element.querySelector('.uf-contents')?.textContent).toContain('| a | b |')
+    })
+
+    it('should lay out a code block beside its copy button, with copyCode, and leave the rest to the app', async () => {
+        await setup('browser')
+        fixture.componentInstance.copyCode.set(true)
+        fixture.componentInstance.markdown.set('```ts\nconst answer = 42;\n```')
+        await render(fixture)
+
+        const block = element.querySelector('.uf-contents > .nb-markdown-code') as HTMLElement
+        expect(getComputedStyle(block).display).toBe('flex')
+        expect(block.querySelector(':scope > pre')?.textContent).toBe('const answer = 42;')
+        expect(block.querySelector(':scope > button.nb-markdown-copy')?.getAttribute('aria-label')).toBe('Copy the code')
+        expect(getComputedStyle(block).backgroundColor).toBe('rgba(0, 0, 0, 0)')
     })
 })
