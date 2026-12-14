@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators'
 
 import { ɵNbCollectionViewer as NbCollectionViewer } from '@liquid-js/lyr-core/base'
 import { NbDataSource } from '@liquid-js/lyr-core/cdk-table'
-import { NbSortable, NbSortRequest } from '../tree-grid-sort.component'
+import { NbSortable, NbSortRequest } from '@liquid-js/lyr-core/sort'
 import { NbTreeGridDataService } from './tree-grid-data.service'
 import { NbTreeGridFilterService } from './tree-grid-filter.service'
 import { NbTreeGridSortService } from './tree-grid-sort.service'

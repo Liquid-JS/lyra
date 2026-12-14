@@ -50,6 +50,11 @@ const SPECIAL: Record<string, { entry: string, include: string[] }> = {
     },
     'cdk-table': { entry: 'components/cdk/table/public-api.ts', include: ['components/cdk/table/'] },
     // A tag alone, e.g. in a page's text or a select's chips, without the tag list's forms.
+    // Sorting by column headers, which a table and a tree grid share.
+    'sort': {
+        entry: 'components/tree-grid/sort.public-api.ts',
+        include: ['components/tree-grid/tree-grid-sort.component.ts']
+    },
     'tag': {
         entry: 'components/tag/public-api.ts',
         include: ['components/tag/tag.component.ts', 'components/tag/tag-list-size.ts']

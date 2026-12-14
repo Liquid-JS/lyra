@@ -1,5 +1,5 @@
 import { Service } from '@angular/core'
-import { NbSortDirection, NbSortRequest } from '../tree-grid-sort.component'
+import { NbSortDirection, NbSortRequest } from '@liquid-js/lyr-core/sort'
 import { NbTreeGridPresentationNode } from './tree-grid.model'
 
 // The values a column sorts by.

@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core'
 
 import { NbTableModule } from '@liquid-js/lyr-core/cdk-table'
-import { NbSortDirective, NbSortHeaderComponent, NbSortHeaderIconDirective } from '@liquid-js/lyr-core/tree-grid'
+import { NbSortDirective, NbSortHeaderComponent, NbSortHeaderIconDirective } from '@liquid-js/lyr-core/sort'
 import {
     NbDetailRowComponent,
     NbDetailRowDefDirective,

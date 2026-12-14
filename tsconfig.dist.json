@@ -18,6 +18,9 @@
             "@liquid-js/lyr-core/cdk-table": [
                 "./dist/core/cdk-table"
             ],
+            "@liquid-js/lyr-core/sort": [
+                "./dist/core/sort"
+            ],
             "@liquid-js/lyr-core/tag": [
                 "./dist/core/tag"
             ],

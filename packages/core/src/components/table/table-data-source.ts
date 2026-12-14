@@ -15,7 +15,7 @@ import { toObservable } from '@angular/core/rxjs-interop'
 import { catchError, map, Observable, of, switchMap, tap } from 'rxjs'
 
 import { NbPageable } from '@liquid-js/lyr-core/pagination'
-import { NbSortDirection, NbSortRequest, NbSortState } from '@liquid-js/lyr-core/tree-grid'
+import { NbSortDirection, NbSortRequest, NbSortState } from '@liquid-js/lyr-core/sort'
 
 /** A table's order: a column, and which way. */
 export interface NbTableSort {

@@ -2,6 +2,12 @@ import { NgModule } from '@angular/core'
 
 import { NbTableModule } from '@liquid-js/lyr-core/cdk-table'
 import { NbIconModule } from '@liquid-js/lyr-core/icon'
+import {
+    NbSortDirective,
+    NbSortHeaderComponent,
+    NbSortHeaderIconDirective,
+    NbSortIconComponent
+} from '@liquid-js/lyr-core/sort'
 import { NbTreeGridComponent } from './tree-grid.component'
 import {
     NbTreeGridCellDefDirective,
@@ -23,12 +29,6 @@ import {
     NbTreeGridHeaderCellDirective,
     NbTreeGridNoDataCellDirective
 } from './tree-grid-cell.component'
-import {
-    NbSortDirective,
-    NbSortHeaderComponent,
-    NbSortHeaderIconDirective,
-    NbSortIconComponent
-} from './tree-grid-sort.component'
 import { NbFilterDirective, NbFilterInputDirective } from './tree-grid-filter'
 import { NbTreeGridRowToggleDirective } from './tree-grid-row-toggle.directive'
 import { NbTreeGridColumnDefDirective } from './tree-grid-column-def.directive'
