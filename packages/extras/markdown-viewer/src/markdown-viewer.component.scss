@@ -42,12 +42,12 @@ nb-markdown-viewer {
         }
     }
 
-    // Level with the code's first line: the block's 18px padding, less half of what the button is taller than a line.
-    // Its own size, which the content styles' `content-box` would add the border to.
+    // Level with the code's first line: the block's 18px padding, less half of what the button is taller than its 24px
+    // line. Its own size, which the content styles' `content-box` would add the border to.
     .uf-contents .nb-markdown-copy {
         flex: none;
         box-sizing: border-box;
-        margin-block-start: 0.75rem;
+        margin-block-start: 0.625rem;
         margin-inline-end: 0.5rem;
     }
 }

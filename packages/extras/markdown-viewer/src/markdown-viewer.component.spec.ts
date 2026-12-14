@@ -285,6 +285,17 @@ describe('NbMarkdownViewerComponent', () => {
                 expect(element.querySelectorAll('.uf-contents > .nb-markdown-code > pre').length).toBe(2)
             })
 
+            it("should sit level with the code's first line, at the block's end", async () => {
+                await setupCopy()
+                const copy = button()
+                const pre = element.querySelector<HTMLElement>('.nb-markdown-code > pre')
+                assert(copy && pre)
+                const style = getComputedStyle(pre)
+                const lineMiddle = pre.getBoundingClientRect().top + parseFloat(style.paddingTop) + parseFloat(style.lineHeight) / 2
+                const box = copy.getBoundingClientRect()
+                expect(Math.abs(box.top + box.height / 2 - lineMiddle)).toBeLessThan(1)
+            })
+
             it('should be a labelled button that the keyboard reaches', async () => {
                 await setupCopy()
                 const copy = button()
