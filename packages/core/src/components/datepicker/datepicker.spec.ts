@@ -661,6 +661,37 @@ describe('nb-datepicker in a lazily provided module', () => {
     })
 })
 
+describe('nb-datepicker without provideNbDatepicker()', () => {
+    it('reads and writes its text with the built-in adapters', () => {
+        TestBed.configureTestingModule({
+            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbDatepickerTestComponent]
+        })
+        const fixture = TestBed.createComponent(NbDatepickerTestComponent)
+        fixture.detectChanges()
+        const appRef = TestBed.inject(ApplicationRef)
+        const input: HTMLInputElement = fixture.nativeElement.querySelector('input')
+
+        input.value = 'Sep 17, 2018'
+        input.dispatchEvent(new Event('input'))
+        fixture.componentInstance.datepicker().show()
+        appRef.tick()
+        expect(query(fixture.nativeElement, '.day-cell.selected').textContent).toContain('17')
+
+        fixture.componentInstance.datepickerDirective().writeValue(new Date(2026, 0, 10))
+        expect(input.value).toBe('Jan 10, 2026')
+    })
+
+    it('reads a date and time with the built-in adapters', () => {
+        TestBed.configureTestingModule({
+            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbDateTimepickerTestComponent]
+        })
+        const fixture = TestBed.createComponent(NbDateTimepickerTestComponent)
+        fixture.detectChanges()
+
+        expect(() => fixture.componentInstance.dateTimepicker().show()).not.toThrow()
+    })
+})
+
 const validationImports = [NbLayoutModule, RouterModule, NbDatepickerModule, NbValidationModule]
 const first = new Date(2026, 0, 10)
 

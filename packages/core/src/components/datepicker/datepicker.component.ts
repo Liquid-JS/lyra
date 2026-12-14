@@ -26,7 +26,7 @@ import { NbComponentPortal, NbOverlayRef, NbAdjustableConnectedPositionStrategy,
 import { NbCalendarRange, NbCalendarRangeComponent, NbCalendarComponent } from '@liquid-js/lyr-core/calendar'
 import { NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode, NbDateService } from '@liquid-js/lyr-core/calendar-kit'
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NB_DATE_SERVICE_OPTIONS, NbDatepicker, NbPickerValidatorConfig } from './datepicker.directive'
+import { NB_DATE_SERVICE_OPTIONS, NbDatepicker, NbPickerValidatorConfig } from './datepicker.model'
 import { NbDatepickerContainerComponent } from './datepicker-container.component'
 
 /**
@@ -544,7 +544,6 @@ export class NbBasePickerComponent<D, T, P> extends NbBasePicker<D, T, P> implem
  * <input nbInput [nbDatepicker]="picker" />
  * <nb-datepicker #picker />
  * ```
- * @providers provideNbDatepicker()
  */
 @Component({
     selector: 'nb-datepicker',

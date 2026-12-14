@@ -7,18 +7,19 @@ import { NbCardModule } from '@liquid-js/lyr-core/card'
 import { NbTimepickerModule } from '@liquid-js/lyr-core/timepicker'
 import { NbCalendarKitModule } from '@liquid-js/lyr-core/calendar-kit'
 import { NbCalendarWithTimeComponent } from './calendar-with-time.component'
-import { NbDateAdapterService, NbDateTimeAdapterService, NbRangeAdapterService } from './datepicker-adapter'
+import { NB_DATE_ADAPTER, NbDateAdapterService, NbDateTimeAdapterService, NbRangeAdapterService } from './datepicker-adapter'
 import {
     NbDatepickerComponent,
     NbRangepickerComponent,
     NbBasePickerComponent
 } from './datepicker.component'
 import { NbDatepickerContainerComponent } from './datepicker-container.component'
-import { NB_DATE_ADAPTER, NbDatepickerDirective } from './datepicker.directive'
+import { NbDatepickerDirective } from './datepicker.directive'
 import { NbDateTimePickerComponent } from './date-timepicker.component'
 
 /**
- * Provides the adapters that parse and format the picker inputs, in place of `NbDatepickerModule.forRoot()`.
+ * Provides the adapters that parse and format the picker inputs, in place of `NbDatepickerModule.forRoot()`. Pickers
+ * have them without it; it's for an app that adds an adapter of its own to them, as providing one replaces them.
  */
 export function provideNbDatepicker(): EnvironmentProviders {
     return makeEnvironmentProviders([

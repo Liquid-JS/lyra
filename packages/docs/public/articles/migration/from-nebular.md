@@ -175,6 +175,8 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
 - `NbCalendarKitModule`, and through it the calendar and datepicker modules, no longer provide `NbDateService` and
   `DatePipe`. A standalone component importing them would get its own native date service and ignore the app's
   date-fns or moment one.
+- The datepicker has its adapters without `NbDatepickerModule.forRoot()` or `provideNbDatepicker()`, which an app needs
+  only to add an adapter of its own beside them.
 - Templates use the block control flow (`@if`, `@for`).
 - `nb-radio-group` has `role="radiogroup"`.
 - Calendars work by keyboard and are grids for assistive technologies: arrow keys move between days, months or years,

@@ -1,9 +1,9 @@
-import { Type, inject, Service } from '@angular/core'
+import { InjectionToken, Type, inject, Service } from '@angular/core'
 
 import { NbCalendarRange } from '@liquid-js/lyr-core/calendar'
 import { NbDateService } from '@liquid-js/lyr-core/calendar-kit'
 import { NbDatepickerComponent, NbRangepickerComponent } from './datepicker.component'
-import { NbDatepickerAdapter } from './datepicker.directive'
+import { NbDatepickerAdapter } from './datepicker.model'
 import { NbDateTimePickerComponent } from './date-timepicker.component'
 
 /**
@@ -133,3 +133,12 @@ export class NbDateTimeAdapterService<D> extends NbDatepickerAdapter<D> {
         return this.dateService.isValidDateString(date, format)
     }
 }
+
+/**
+ * The adapters `input[nbDatepicker]` reads and writes its text with, one for each kind of picker: by default the date,
+ * range and date-time pickers' own. `provideNbDatepicker()` provides the same, for an app that adds its own with
+ * `{ provide: NB_DATE_ADAPTER, multi: true, useClass: ... }`, as providing one replaces the defaults.
+ */
+export const NB_DATE_ADAPTER = new InjectionToken<Array<NbDatepickerAdapter<unknown>>>('Datepicker Adapter', {
+    factory: () => [new NbDateAdapterService(), new NbRangeAdapterService(), new NbDateTimeAdapterService()]
+})
