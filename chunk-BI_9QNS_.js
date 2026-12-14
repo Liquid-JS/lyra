@@ -1,1 +1,0 @@
-import{t as b}from"./chunk-DYALTcMw.js";import"./main-V7CDVNOL.js";export{b as FlipCardColorsComponent};

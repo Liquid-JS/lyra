@@ -1,1 +1,0 @@
-import{t as N}from"./chunk-CikIr6hT.js";import"./main-V7CDVNOL.js";export{N as DialogTemplateComponent};

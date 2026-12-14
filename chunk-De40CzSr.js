@@ -1,1 +1,0 @@
-import{t as E}from"./chunk-CQUydzE2.js";import"./chunk-D4GsWrVm.js";import"./main-V7CDVNOL.js";import"./chunk-CKpn1gvZ.js";export{E as SwatchShowcaseComponent};

@@ -1,0 +1,1 @@
+import{W as lt}from"./main-RNTUO37F.js";var i=[lt()];export{i as providers};

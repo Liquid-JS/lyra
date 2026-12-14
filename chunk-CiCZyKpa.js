@@ -1,1 +1,0 @@
-import{t}from"./chunk-CtfZk4NS.js";import"./main-V7CDVNOL.js";export{t as WINDOW_ROUTES};

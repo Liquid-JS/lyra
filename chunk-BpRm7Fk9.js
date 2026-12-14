@@ -1,0 +1,1 @@
+var n=[{path:`icon-showcase.component`,loadComponent:()=>import(`./chunk-CFoFVFW2.js`).then(o=>o.IconShowcaseComponent)},{path:`icon-colors.component`,loadComponent:()=>import(`./chunk-68Po043Z.js`).then(o=>o.IconColorsComponent)}];export{n as ICON_ROUTES};

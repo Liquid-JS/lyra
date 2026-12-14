@@ -1,1 +1,0 @@
-import{t as c}from"./chunk-CV62lE2l.js";import"./chunk-DgEZrtVZ.js";import"./main-V7CDVNOL.js";export{c as UserSizesComponent};

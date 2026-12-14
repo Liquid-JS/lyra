@@ -1,1 +1,0 @@
-import{t as m}from"./chunk-Bl9zyvDG.js";import"./main-V7CDVNOL.js";export{m as IconColorsComponent};

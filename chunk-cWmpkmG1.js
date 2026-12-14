@@ -1,1 +1,0 @@
-import{t as d}from"./chunk-CNPVCba7.js";import"./main-V7CDVNOL.js";export{d as ButtonFullWidthComponent};

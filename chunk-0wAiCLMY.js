@@ -1,1 +1,0 @@
-import{a as Od,i as Ld,o as Rd,s as Td}from"./chunk-BpcMzbqH.js";import"./main-V7CDVNOL.js";var v=[Rd(...Od,...Ld,...Td)];export{v as providers};
