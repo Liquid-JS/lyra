@@ -90,6 +90,20 @@ describe('NbRestoreScrollTopHelper', () => {
         expect(spy).toHaveBeenCalledTimes(1)
     })
 
+    it('should not trigger for a navigation that asks the router not to scroll', async () => {
+        const spy = vi.fn()
+        restoreHelper.shouldRestore().subscribe(spy)
+
+        await router.navigate(['/'])
+        await router.navigate(['about'], { scroll: 'manual' })
+        expect(spy).toHaveBeenCalledTimes(1)
+        // The path it went to is the one the next navigation leaves.
+        await router.navigate(['about'], { fragment: 'pricing' })
+        expect(spy).toHaveBeenCalledTimes(1)
+        await router.navigate(['/'], { scroll: 'after-transition' })
+        expect(spy).toHaveBeenCalledTimes(2)
+    })
+
     it('should not trigger for a fragment alone when it starts listening after a navigation, e.g. a layout made later', async () => {
         await router.navigate(['about'])
         const spy = vi.fn()

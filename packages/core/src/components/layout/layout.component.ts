@@ -190,7 +190,12 @@ export class NbLayoutComponent implements AfterViewInit, OnDestroy {
     /** The layout's own container scrolls, rather than the page; `windowMode` implies it. */
     readonly withScroll = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
-    /** Scrolls to the top when the router navigates to another path; on by default. */
+    /**
+     * Scrolls to the top when the router navigates to another path; on by default. A navigation with
+     * `scroll: 'manual'`, e.g. from a `routerLink` with `scroll="manual"`, keeps its place, as the router's own
+     * scrolling does. Where the window scrolls rather than the layout, the router's `withInMemoryScrolling` with a
+     * `scrollPositionRestoration` already scrolls to the top or back to where a page was, and this can be off.
+     */
     readonly restoreScrollTop = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
 
     /**

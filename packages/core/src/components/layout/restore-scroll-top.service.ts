@@ -7,9 +7,10 @@ import { ɵgetPathPartOfUrl as getPathPartOfUrl } from '@liquid-js/lyr-core/menu
 
 /**
  * Tells the layout when to scroll back to the top: when a navigation ends on another path than the previous one, so
- * not on a change of the query or the fragment alone.
+ * not on a change of the query or the fragment alone, nor on a navigation that asks the router not to scroll
+ * (`scroll: 'manual'`).
  *
- * Angular's ViewportScroller scrolls the window on every URL change; the layout scrolls its own container in
+ * Unlike the router's `withInMemoryScrolling`, which scrolls the window, the layout scrolls its own container in
  * `withScroll` and window mode.
  */
 @Service()
@@ -18,16 +19,18 @@ export class NbRestoreScrollTopHelper {
 
     /**
      * Emits when a navigation ends on another path than the previous one: the app's first navigation included, and for
-     * one that starts listening later, e.g. a layout on a page the router loads, the page it starts on.
+     * one that starts listening later, e.g. a layout on a page the router loads, the page it starts on. A navigation
+     * with `scroll: 'manual'`, e.g. a `routerLink` with `scroll="manual"`, doesn't emit.
      */
     shouldRestore(): Observable<boolean> {
         return this.router.events
             .pipe(
                 filter((event) => event instanceof NavigationEnd),
-                map((event) => event.url),
-                startWith(this.router.navigated ? this.router.url : undefined),
+                // The navigation that ends is still the router's current one.
+                map((event) => ({ url: event.url, manual: this.router.currentNavigation()?.extras.scroll === 'manual' })),
+                startWith(this.router.navigated ? { url: this.router.url, manual: false } : undefined),
                 pairwise(),
-                map(([prev, current]) => this.pageChanged(prev, current ?? '')),
+                map(([prev, current]) => !current?.manual && this.pageChanged(prev?.url, current?.url ?? '')),
                 filter((res) => !!res)
             )
     }
