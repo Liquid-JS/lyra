@@ -1,49 +1,49 @@
-import { Service } from '@angular/core'
+import { inject, Service } from '@angular/core'
+import { OverlayContainer } from '@angular/cdk/overlay'
 
-import { NbOverlayContainer } from '../overlay/mapping'
+import { NbOverlayHosts } from '@liquid-js/lyr-core/base'
+
+/** The CDK's overlay container under Lyra's name. */
+@Service({ autoProvided: false })
+export class NbOverlayContainer extends OverlayContainer {}
 
 /**
- * Puts the overlays in `nb-layout`, or in the document body without a layout (overlays aren't themed then).
+ * Puts the overlays in `nb-layout`, or in the document body without a layout (overlays aren't themed then): in the
+ * element `NbOverlayHosts` names.
  *
- * The layout registers itself with `setContainer` and must clear itself with `clearContainer` when it's destroyed,
- * or the overlays would keep going into its element, which is no longer in the DOM. The last container set holds
- * the overlays, unless it is inside another one: a layout nested in another layout (e.g. in a tab) doesn't, so it
- * doesn't take the overlays with it when it goes away.
+ * Overlays opened before there was a layout stay in the document body, and new ones go to the layout; when the
+ * layout holding the overlays goes, new ones go to the layout that remains, if any.
  */
-@Service({ autoProvided: false })
+@Service()
 export class NbOverlayContainerAdapter extends NbOverlayContainer {
-    protected containers = new Array<HTMLElement>()
+    protected readonly hosts = inject(NbOverlayHosts)
 
-    protected get container(): HTMLElement | undefined {
-        return [...this.containers]
-            .reverse()
-            .find((container) => !this.containers.some((other) => other !== container && other.contains(container)))
-    }
-
+    /** Adds an element to put the overlays in; see `NbOverlayHosts`. */
     setContainer(container: HTMLElement) {
-        this.containers = [...this.containers.filter((c) => c !== container), container]
-        // Overlays opened before there was a layout are in the document body; new ones go to the layout.
-        this.resetContainerElementOutsideLayouts()
+        this.hosts.add(container)
     }
 
-    /** Removes the given container, or all of them. */
+    /** Removes the given element, or all of them. */
     clearContainer(container?: HTMLElement) {
-        this.containers = container ? this.containers.filter((c) => c !== container) : []
-        // A new overlay container is created in the layout that remains, if any.
-        this.resetContainerElementOutsideLayouts()
+        this.hosts.remove(container)
     }
 
-    protected resetContainerElementOutsideLayouts() {
+    override getContainerElement(): HTMLElement {
         const containerElement = this._containerElement
-        if (containerElement && !this.containers.some((c) => c.contains(containerElement))) {
+        // A container that isn't where overlays go now, in a host or else in the document body, is left to its
+        // overlays; a new one is created for the next.
+        if (containerElement && !(this.hosts.element
+            ? this.hosts.holds(containerElement)
+            : containerElement.parentElement === this._document.body)) {
             this._containerElement = undefined
         }
+        return super.getContainerElement()
     }
 
     protected override _createContainer() {
         const container = this._document.createElement('div')
         container.classList.add('cdk-overlay-container');
-        (this.container ?? this._document.body).appendChild(container)
+        (this.hosts.element ?? this._document.body).appendChild(container)
         this._containerElement = container
     }
 }

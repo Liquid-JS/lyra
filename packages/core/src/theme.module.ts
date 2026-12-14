@@ -2,7 +2,6 @@ import { EnvironmentProviders, makeEnvironmentProviders, NgModule, ModuleWithPro
 import { DatePipe, isPlatformBrowser } from '@angular/common'
 
 import { NB_MEDIA_BREAKPOINTS, NbThemeOptions, NB_THEME_OPTIONS, NB_JS_THEMES, NbJSThemeOptions, DEFAULT_MEDIA_BREAKPOINTS, NbMediaBreakpoint, NbLayoutDirection, NB_LAYOUT_DIRECTION } from '@liquid-js/lyr-core/base'
-import { NbCdkAdapterModule } from '@liquid-js/lyr-core/cdk'
 
 export function windowFactory(platformId: Parameters<typeof isPlatformBrowser>[0]): Window | undefined {
     if (isPlatformBrowser(platformId)) {
@@ -34,9 +33,6 @@ export function provideNbTheme(
         { provide: NB_JS_THEMES, useValue: nbJSThemes || [] },
         { provide: NB_MEDIA_BREAKPOINTS, useValue: nbMediaBreakpoints || DEFAULT_MEDIA_BREAKPOINTS },
         { provide: NB_LAYOUT_DIRECTION, useValue: layoutDirection || NbLayoutDirection.LTR },
-        // The CDK's overlay services, adapted to the layout's own scroll. Lyra's overlay services provide themselves, so an
-        // app without overlays doesn't bundle them.
-        ...NbCdkAdapterModule.forRoot().providers,
         DatePipe
     ])
 }

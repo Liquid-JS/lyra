@@ -1,18 +1,15 @@
 import { Inject, Injectable, inject, Service } from '@angular/core'
 import { BlockScrollStrategy, ScrollStrategyOptions } from '@angular/cdk/overlay'
 
-import { NbLayoutScrollService, NB_DOCUMENT } from '@liquid-js/lyr-core/base'
+import { NbLayoutScrollService, NB_DOCUMENT, NB_LAYOUT_SCROLL_BLOCK_CLASS } from '@liquid-js/lyr-core/base'
 import { NbViewportRulerAdapter } from './viewport-ruler-adapter'
-
-/** The class a layout that scrolls in its own container puts on the document while its scrolling is blocked. */
-export const NB_LAYOUT_SCROLL_BLOCK_CLASS = 'nb-global-scrollblock'
 
 /**
  * The CDK's block scroll strategy, which blocks the document's scrolling only, extended to block the layout's own
  * scroll container too (`withScroll`, `windowMode`).
  */
-// The adapter module provides it with constructor injection, which @Service doesn't support.
-@Injectable()
+// Constructor injection, which @Service doesn't support. The window service shares one; overlays create their own.
+@Injectable({ providedIn: 'root' })
 export class NbBlockScrollStrategyAdapter extends BlockScrollStrategy {
     /* eslint-disable @angular-eslint/prefer-inject -- constructor injection on purpose, see the note on the class */
     constructor(@Inject(NB_DOCUMENT) protected readonly document: Document,

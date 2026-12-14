@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators'
 import { NbLayoutRulerService, NbLayoutScrollService, NbScrollPosition } from '@liquid-js/lyr-core/base'
 
 /** The CDK's viewport ruler, measuring the layout's scroll container instead of the window when there's a layout. */
-@Service({ autoProvided: false })
+@Service()
 export class NbViewportRulerAdapter extends ViewportRuler {
     protected readonly ruler = inject(NbLayoutRulerService)
     protected readonly scroll = inject(NbLayoutScrollService)

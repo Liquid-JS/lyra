@@ -18,8 +18,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { isPlatformBrowser } from '@angular/common'
 import { filter } from 'rxjs/operators'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbSpinnerService, NbLayoutDirectionService, NbScrollPosition, NbLayoutScrollService, NbLayoutDimensions, NbLayoutRulerService, NB_WINDOW, NB_DOCUMENT } from '@liquid-js/lyr-core/base'
-import { NB_LAYOUT_SCROLL_BLOCK_CLASS, NbOverlayContainerAdapter } from '@liquid-js/lyr-core/cdk'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbSpinnerService, NbLayoutDirectionService, NbScrollPosition, NbLayoutScrollService, NbLayoutDimensions, NbLayoutRulerService, NB_WINDOW, NB_DOCUMENT, NB_LAYOUT_SCROLL_BLOCK_CLASS, NbOverlayHosts } from '@liquid-js/lyr-core/base'
 import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
 
 /**
@@ -171,7 +170,7 @@ export class NbLayoutComponent implements AfterViewInit, OnDestroy {
     protected readonly scrollService = inject(NbLayoutScrollService)
     protected readonly rulerService = inject(NbLayoutRulerService)
     protected readonly scrollTop = inject(NbRestoreScrollTopHelper)
-    protected readonly overlayContainer = inject(NbOverlayContainerAdapter)
+    protected readonly overlayHosts = inject(NbOverlayHosts)
 
     protected scrollBlockClass = NB_LAYOUT_SCROLL_BLOCK_CLASS
     protected isScrollBlocked = false
@@ -378,15 +377,11 @@ export class NbLayoutComponent implements AfterViewInit, OnDestroy {
     }
 
     protected registerAsOverlayContainer() {
-        if (this.overlayContainer.setContainer) {
-            this.overlayContainer.setContainer(this.elementRef.nativeElement)
-        }
+        this.overlayHosts.add(this.elementRef.nativeElement)
     }
 
     protected unregisterAsOverlayContainer() {
-        if (this.overlayContainer.clearContainer) {
-            this.overlayContainer.clearContainer(this.elementRef.nativeElement)
-        }
+        this.overlayHosts.remove(this.elementRef.nativeElement)
     }
 
     private scroll(x?: number, y?: number) {

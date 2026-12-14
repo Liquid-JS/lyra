@@ -12,8 +12,7 @@ import {
     untracked
 } from '@angular/core'
 
-import { NbComponentSize, NbComponentOrCustomStatus } from '@liquid-js/lyr-core/base'
-import { setComponentContext } from '@liquid-js/lyr-core/cdk'
+import { NbComponentSize, NbComponentOrCustomStatus, setComponentContext } from '@liquid-js/lyr-core/base'
 import { NbSpinnerComponent } from './spinner.component'
 
 /**

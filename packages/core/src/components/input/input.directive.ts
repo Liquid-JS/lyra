@@ -14,9 +14,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { map } from 'rxjs/operators'
 
-import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵNbValidationRef as NbValidationRef, ɵNbNumberInputRef as NbNumberInputRef } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵNbValidationRef as NbValidationRef, ɵNbNumberInputRef as NbNumberInputRef, NbFocusMonitor } from '@liquid-js/lyr-core/base'
 import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
-import { NbFocusMonitor } from '@liquid-js/lyr-core/cdk'
 
 /**
  * Styles an `<input>` or `<textarea>` as a field of the design system.

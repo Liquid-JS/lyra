@@ -7,7 +7,7 @@ import { map } from 'rxjs/operators'
 import { NbLayoutScrollService } from '@liquid-js/lyr-core/base'
 
 /** The CDK's scroll dispatcher, reporting the layout's scrolls too, so overlays follow a layout that scrolls. */
-@Service({ autoProvided: false })
+@Service()
 export class NbScrollDispatcherAdapter extends ScrollDispatcher {
     protected readonly scrollService = inject(NbLayoutScrollService)
 

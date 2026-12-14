@@ -10,7 +10,7 @@ import {
     ViewContainerRef
 } from '@angular/core'
 
-import { setComponentContext } from '@liquid-js/lyr-core/cdk'
+import { setComponentContext } from '@liquid-js/lyr-core/base'
 import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues } from '../../model'
 
 @Component({

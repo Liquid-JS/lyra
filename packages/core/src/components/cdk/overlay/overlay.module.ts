@@ -17,6 +17,7 @@ export class NbOverlayModule {
     static forRoot(): Required<ModuleWithProviders<NbOverlayModule>> {
         return {
             ngModule: NbOverlayModule,
+            // Also makes the CDK's own overlay services Lyra's adapters for the app, see provideNbCdkAdapters.
             providers: [
                 NbPositionBuilderService,
                 NbTriggerStrategyBuilderService,

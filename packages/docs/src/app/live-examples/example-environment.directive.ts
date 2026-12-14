@@ -10,12 +10,10 @@ import {
     inject,
     input
 } from '@angular/core'
-import { OverlayContainer } from '@angular/cdk/overlay'
 import {
-    NbOverlay,
-    NbOverlayContainer,
+    nbAdaptedOverlayProviders,
     NbOverlayContainerAdapter,
-    NbOverlayPositionBuilder,
+    NbOverlayHosts,
     NbOverlayService,
     NbPositionBuilderService,
     provideNbDialog,
@@ -42,11 +40,9 @@ export class NgdExampleEnvironmentDirective implements OnInit {
     ngOnInit() {
         const injector = createEnvironmentInjector(
             [
+                NbOverlayHosts,
                 NbOverlayContainerAdapter,
-                { provide: OverlayContainer, useExisting: NbOverlayContainerAdapter },
-                { provide: NbOverlayContainer, useExisting: NbOverlayContainerAdapter },
-                NbOverlay,
-                NbOverlayPositionBuilder,
+                nbAdaptedOverlayProviders(),
                 NbPositionBuilderService,
                 NbOverlayService,
                 provideNbDialog(),
@@ -57,7 +53,7 @@ export class NgdExampleEnvironmentDirective implements OnInit {
             this.environment,
             'docs example'
         )
-        injector.get(NbOverlayContainerAdapter).setContainer(this.ngdExampleEnvironmentHost())
+        injector.get(NbOverlayHosts).add(this.ngdExampleEnvironmentHost())
         this.container.createEmbeddedView(this.template, {}, { injector })
     }
 }

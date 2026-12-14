@@ -11,7 +11,7 @@ import {
 } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { setComponentContext } from './overlay-service'
+import { setComponentContext } from './component-context'
 
 @Component({
     template: '{{ title() }} {{ count() }} {{ label }} {{ note() }} {{ plain }}'

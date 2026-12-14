@@ -14,9 +14,9 @@ import {
     ViewContainerRef
 } from '@angular/core'
 
+import { NbComponentContext, setComponentContext } from '@liquid-js/lyr-core/base'
 import { NbPosition } from './overlay-position'
 import { NbComponentPortal, NbPortalOutletDirective, NbTemplatePortal } from './mapping'
-import { NbComponentContext, setComponentContext } from './overlay-service'
 
 export interface NbRenderableContainer {
     /**

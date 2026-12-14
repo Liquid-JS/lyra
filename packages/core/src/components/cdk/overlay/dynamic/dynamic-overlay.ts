@@ -2,18 +2,13 @@ import { ComponentRef, EnvironmentInjector, inject, Injectable, Type, afterNextR
 import { filter, takeUntil, distinctUntilChanged, take } from 'rxjs/operators'
 import { Subject, BehaviorSubject, Observable, merge } from 'rxjs'
 
+import { NbComponentContext, setComponentContext } from '@liquid-js/lyr-core/base'
 import { NbAdjustableConnectedPositionStrategy, NbPosition } from '../overlay-position'
 
 import { NbDynamicOverlayContainer } from '../overlay-container'
-import {
-    createContainer,
-    NbComponentContext,
-    NbOverlayContent,
-    NbOverlayService,
-    patch,
-    setComponentContext
-} from '../overlay-service'
-import { NbOverlayRef, NbOverlayContainer, NbOverlayConfig } from '../mapping'
+import { createContainer, NbOverlayContent, NbOverlayService, patch } from '../overlay-service'
+import { NbOverlayContainer } from '../../adapter/overlay-container-adapter'
+import { NbOverlayRef, NbOverlayConfig } from '../mapping'
 import { observeMove } from './observe-move'
 
 export interface NbDynamicOverlayController {

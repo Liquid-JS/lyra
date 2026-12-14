@@ -13,7 +13,8 @@ import {
 } from '../overlay-position'
 import { NbRenderableContainer } from '../overlay-container'
 import { NbOverlayContent, NbOverlayService } from '../overlay-service'
-import { NbOverlayConfig, NbOverlayContainer } from '../mapping'
+import { NbOverlayContainer, NbOverlayContainerAdapter } from '../../adapter/overlay-container-adapter'
+import { NbOverlayConfig } from '../mapping'
 import { NbDynamicOverlay } from './dynamic-overlay'
 
 export class NbDynamicOverlayChange extends SimpleChange {
@@ -350,7 +351,9 @@ export class NbDynamicOverlayHandler {
  * `providers` instead would make a popover, tooltip and context menu on the same element share one overlay.
  */
 export function nbCreateDynamicOverlayHandler(): NbDynamicOverlayHandler {
-    const overlay = new NbDynamicOverlay(inject(NbOverlayService), inject(NbOverlayContainer), inject(Injector))
+    // An nbOverlayHost or an app's own provider, or else the layout's.
+    const container = inject(NbOverlayContainer, { optional: true }) ?? inject(NbOverlayContainerAdapter)
+    const overlay = new NbDynamicOverlay(inject(NbOverlayService), container, inject(Injector))
     return new NbDynamicOverlayHandler(
         inject(NbPositionBuilderService),
         inject(NbTriggerStrategyBuilderService),

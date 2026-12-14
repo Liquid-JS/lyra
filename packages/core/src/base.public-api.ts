@@ -29,6 +29,9 @@ export * from './components/component-status'
 export * from './components/cdk/platform/platform-service'
 export * from './components/cdk/bidi/bidi-service'
 export * from './components/cdk/bidi/bidi.module'
+export * from './components/overlay-hosts'
+export * from './components/focus-monitor'
+export * from './components/component-context'
 export type { NbBooleanInput } from './components/helpers'
 
 // Used by other entry points of the package, not part of its API.

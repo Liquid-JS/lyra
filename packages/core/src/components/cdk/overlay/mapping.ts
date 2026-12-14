@@ -5,7 +5,6 @@ import {
     inject,
     ModuleWithProviders,
     NgModule,
-    Service,
     TemplateRef,
     ViewContainerRef
 } from '@angular/core'
@@ -23,16 +22,12 @@ import {
     ConnectedPosition,
     ConnectionPositionPair,
     FlexibleConnectedPositionStrategy,
-    Overlay,
     OverlayConfig,
-    OverlayContainer,
     OverlayModule,
-    OverlayPositionBuilder,
     OverlayRef,
     PositionStrategy,
     ScrollStrategy
 } from '@angular/cdk/overlay'
-import { NbScrollStrategyOptions } from '../adapter/block-scroll-strategy-adapter'
 
 @Directive({ selector: '[nbPortal]' })
 export class NbPortalDirective extends CdkPortal {}
@@ -58,14 +53,6 @@ export class NbPortalOutletDirective extends CdkPortalOutlet {
 
 export class NbComponentPortal<T = unknown> extends ComponentPortal<T> {}
 
-@Service()
-export class NbOverlay extends Overlay {
-    declare scrollStrategies: NbScrollStrategyOptions
-}
-
-@Service()
-export class NbOverlayPositionBuilder extends OverlayPositionBuilder {}
-
 export class NbTemplatePortal<T = unknown> extends TemplatePortal<T> {
     constructor(template: TemplateRef<T>, viewContainerRef?: ViewContainerRef, context?: T) {
     // The CDK types it as required, but the overlay containers' portal outlets stamp the template into their own
@@ -73,9 +60,6 @@ export class NbTemplatePortal<T = unknown> extends TemplatePortal<T> {
         super(template, viewContainerRef as ViewContainerRef, context)
     }
 }
-
-@Service({ autoProvided: false })
-export class NbOverlayContainer extends OverlayContainer {}
 
 export class NbFlexibleConnectedPositionStrategy extends FlexibleConnectedPositionStrategy {}
 
@@ -103,7 +87,8 @@ export class NbCdkMappingModule {
     static forRoot(): Required<ModuleWithProviders<NbCdkMappingModule>> {
         return {
             ngModule: NbCdkMappingModule,
-            providers: [NbOverlay, NbOverlayPositionBuilder]
+            // NbOverlay and NbOverlayPositionBuilder provide themselves.
+            providers: []
         }
     }
 }

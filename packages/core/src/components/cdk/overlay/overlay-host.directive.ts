@@ -1,8 +1,8 @@
 import { DestroyRef, Directive, ElementRef, inject } from '@angular/core'
-import { OverlayContainer } from '@angular/cdk/overlay'
 
+import { NbOverlayHosts } from '@liquid-js/lyr-core/base'
+import { nbAdaptedOverlayProviders } from '../adapter/adapted-overlay'
 import { NbOverlayContainerAdapter } from '../adapter/overlay-container-adapter'
-import { NbOverlay, NbOverlayContainer, NbOverlayPositionBuilder } from './mapping'
 import { NbOverlayService } from './overlay-service'
 import { NbPositionBuilderService } from './overlay-position'
 
@@ -27,11 +27,9 @@ import { NbPositionBuilderService } from './overlay-position'
 @Directive({
     selector: '[nbOverlayHost]',
     providers: [
+        NbOverlayHosts,
         NbOverlayContainerAdapter,
-        { provide: OverlayContainer, useExisting: NbOverlayContainerAdapter },
-        { provide: NbOverlayContainer, useExisting: NbOverlayContainerAdapter },
-        NbOverlay,
-        NbOverlayPositionBuilder,
+        nbAdaptedOverlayProviders(),
         NbPositionBuilderService,
         NbOverlayService
     ]

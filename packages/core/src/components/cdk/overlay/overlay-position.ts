@@ -6,13 +6,13 @@ import { Observable } from 'rxjs'
 
 import { NB_DOCUMENT, NbPlatform, NbLayoutDirection } from '@liquid-js/lyr-core/base'
 import { NbOverlayContainerAdapter } from '../adapter/overlay-container-adapter'
+import { NbOverlayPositionBuilder } from '../adapter/adapted-overlay'
 import { NbViewportRulerAdapter } from '../adapter/viewport-ruler-adapter'
 import {
     NbConnectedOverlayPositionChange,
     NbConnectedPosition,
     NbConnectionPositionPair,
     NbFlexibleConnectedPositionStrategy,
-    NbOverlayPositionBuilder,
     NbOverlayRef,
     NbPositionStrategy
 } from './mapping'
