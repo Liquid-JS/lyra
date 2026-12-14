@@ -35,7 +35,7 @@ agents that design through Sketch's plugin API the kit's scripts in [Scripting t
   fill, is `--text-control-warning-color`.
 - **Text styles**: the theme's typography in each text colour, such as `Heading/H1/Basic` or `Caption/C1/Hint`, a
   `Display` size above the headings and `Code` in the theme's third typeface, and components' own fonts, such as
-  `Input Text/Medium/Hint`.
+  `Input Text/Medium/Hint`, or a menu's `Menu Text/…`, which `menu-text-*` sets apart, e.g. in a site's display font.
 - **Symbols**: one for each layout a component has, named by the inputs that change its size or arrangement.
   `Button/Medium/Rectangle/Icon Start` is a medium, rectangular button with an icon before its text. Its texts have
   the fonts of its size.
@@ -56,16 +56,22 @@ change it in its overrides:
 - **Look**: choose the layer style for the part that has one, e.g. `Button/Ghost/Basic/Default` for a button's
   `Body`, and the colour variables for its texts and icons, e.g. `Text/Basic` for its `Label` and `Icon`. A starter
   shows which colours go with each style, and `lyra-kit.json` lists them as its `looks`, e.g. a filled warning tag's
-  label in `Text/Control/Warning`.
+  label in `Text/Control/Warning`. On a dark or coloured surface, e.g. a card in `Background/Alternative/1`, controls
+  take their `Control` look, light on it: `Checkbox/Control/…`, `Radio/Control/…`, `Toggle/Control/…` and
+  `Button/…/Control/…`, `status="control"` in code, rather than a label recoloured by hand.
 - **Size and shape**: swap a symbol you placed for another, e.g. `Button/Small/Round`. Its look stays, and its texts
   take the new size's fonts. A starter's look is set inside it, so first choose **Lyra › Unwrap starters** with the
   starters, or the screens that hold them, selected: each becomes the symbol it holds, with the starter's look and
   your overrides set on it, and then keeps them when you swap it. Place every control of a size first, then unwrap
   them together: in a script, `unwrap.js` takes them all and the `symbol` for that size, e.g. primary and danger
   buttons to `Button/Large/Round` at once, each keeping its own look. A state is part of the look, so place the
-  starter of the state you want: a toggle's `On` starter unwrapped to `Toggle/Medium/Off` still looks on.
+  starter of the state you want: a toggle's `On` starter unwrapped to `Toggle/Medium/Off` still looks on. A state's
+  style alone, e.g. a checkbox's `Box` given the checked style, changes its colours, not what it shows, e.g. the check
+  mark, which only the `…/Checked` symbol has.
 - **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
-  phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists.
+  phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon
+  placed on its own is drawn in `Text/Basic`: its `Path`'s colour is an override, any colour variable, e.g.
+  `Text/Primary`, as an `<nb-icon>` takes the colour of the text around it.
 - **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
   their own overrides.
 - **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -81,11 +87,13 @@ change it in its overrides:
 
 Swapping keeps your overrides wherever the new symbol has a layer of the same name, as the kit's values do.
 
-Components that take their container's width in code, such as inputs and alerts, stretch when you resize them; buttons,
-tags and badges grow with their text, and texts that wrap in code, such as a toast's message, a field's hint or a
-textarea's value, wrap at the width you give them; draw a textarea as tall as its text where it grows with its value,
-`nbAutosize` in code, or taller, where it keeps its rows and scrolls a longer value. A button as wide as its container,
-e.g. a phone's main action, is `Button/…/Full Width`, `fullWidth` in code. Where a component lays its content out by its
+Components that take their container's width in code, such as inputs, list items and alerts, stretch when you resize
+them: give each the width of its column as you place it, its `frame.width` in `placeSymbols` in a script. Buttons, tags and badges
+grow with their text, so resizing one doesn't widen it: a button as wide as its container, e.g. a phone's main action,
+is `Button/…/Full Width`, `fullWidth` in code, which you unwrap a starter to with a `width`. Texts that wrap in code,
+such as a toast's message, a field's hint or a textarea's value, wrap at the width you give them; draw a textarea as
+tall as its text where it grows with its value, `nbAutosize` in code, or taller, where it keeps its rows and scrolls a
+longer value. Where a component lays its content out by its
 width in a way a resized symbol can't, the kit has it at a phone's width too, e.g. `Chat/Phone`, whose messages wrap as
 they do there, and `Audio Player/Phone`, which keeps play, the position and mute, as a player narrower than 24rem does.
 An audio player's position lengthens as you widen it. A `Chat`'s messages keep the widths they're drawn at, as an
@@ -120,11 +128,17 @@ part as its class. A
 colour variable of the design's own, e.g. `Scoreboard/Chalk`, is a CSS custom property for the app, `--scoreboard-chalk`,
 which its classes and its own CSS use.
 Styles named for a size, e.g. `Greeting/Laptop` and `Greeting/Phone`, are one class, `.acme-greeting`, that changes at
-Lyra's breakpoints. The theme has one display size, `Display`: a headline bigger than it, e.g. a site's hero, is such a
+Lyra's breakpoints: `Greeting/Tablet` is that text on a tablet's screen, not a size to use anywhere. A text that keeps
+one look on every screen has a style without a size, e.g. `Price`, and one that's smaller on a laptop than a hero is,
+e.g. a page's title, a family of its own, e.g. `Page Title/Laptop` to `/Phone`. The theme has one display size, `Display`: a headline bigger than it, e.g. a site's hero, is such a
 style of your own, `Hero/Laptop` to `Hero/Phone`, named apart from the kit's styles, which `Display/…` is.
 
 An instance of your own symbol drawn at another size scales its shapes but not their borders' widths, as Sketch does:
 draw a symbol you place at several sizes, e.g. a show's artwork at 48 and 240 px, with fills rather than borders.
+
+Screens of one app show one set of sample data: the same people, numbers and choices on each, e.g. a ballot's total
+on the page that adds to it and on the page that sends it. Say in the hand-over what each screen shows, e.g. who's
+signed in and what's chosen, so the app reaches each screen by doing what the design shows.
 
 ---
 
@@ -157,13 +171,24 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
   brand, the sections as links and the calls to action, which on a phone fold into a menu button; the page; and a
   footer with the brand, columns of links and a copyright line, lined up with the page's sides. Swap both `Brand`s for
   your logo's symbol; the sections' titles and the footer's texts are overrides, and a footer laid out otherwise is
-  your own, in place of the layout's. `Site Layout/Phone/Menu Open` shows the phone's menu open, as its button opens
-  it: a menu of the sections, the current one selected. The header's parts keep their sizes, so a wide logo on a
+  your own, in place of the layout's. They have four sections; `/Laptop/3 Tabs` and `/Laptop/5 Tabs`, and the
+  tablet's, have three and five. `Site Layout/Phone/Menu Open` shows the phone's menu open, as its button opens it: a
+  menu of the sections, the first one selected, over your page, which the theme's backdrop dims. Each row is a
+  `Context Menu Item`: swap the current page's row for `…/Text/Selected`, and the first for `…/Text/Default`, or none
+  on a page that isn't a section, e.g. the home page, as code selects none there. It draws no page or footer of its
+  own: draw your page with `Site Layout/Phone`, then place `Menu Open` over it, the same size and place. For more
+  sections, swap its last row for `…/Text/Default` and place rows of your own under it, the last one `…/Last`, on a
+  rectangle with the `Site Layout Menu` layer style, as wide as the menu and as tall as they are.
+  On a phone, the menu button follows the calls to action, at the header's end, as it does in code. The header's parts keep their sizes, so a wide logo on a
   tablet runs the sections into the actions: give the tablet a smaller logo, a symbol of its own made with
-  `makeLogo`'s `height`, or shorter titles. Its notes in `lyra-kit.json` show the markup and the gutter that lines
-  the header and the footer up with the page.
+  `makeLogo`'s `height`, or shorter titles. The footer grows with its texts, e.g. links that wrap in your font, and
+  takes that room from the page above it, under your content: measure the footer in your screens, not in the kit's
+  symbols, and make a board taller by as much, with `helpers.js`'s `resizeLayer`. Its notes in `lyra-kit.json` show the
+  markup and the gutter that lines the header and the footer up with the page.
 - **Menus**: `Menu Item/…` for each item, by kind: `Icon`, `Collapsed` and `Expanded` for items with children,
-  `Child`, `Badge` and `Group`, each also `Selected`. Starters show them at rest, hovered and selected.
+  `Child`, `Badge` and `Group`, each also `Selected`. Starters show them at rest, hovered and selected. A context
+  menu's rows, e.g. a phone's open menu's, are `Context Menu Item/Text/…` or `/Icon/…`, `Default`, `Hover` or
+  `Selected`, the last one `…/Last`, without a divider below it.
 - **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
   code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
 - **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Active` look; a `Tabset`'s tabs
@@ -177,8 +202,10 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
   its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Active` starter shows. In a script,
   `helpers.js`'s `setActiveTab` moves that look to another tab in one call. A tab's badge is drawn `danger`: give its
   `Badge` a `Badge/<Status>` style for another, e.g. `Badge/Primary`, its `badgeStatus` in code.
-- **Tables**: a row of `Table Header Cell/…`, `Unsorted` or sorted by its column, above rows of `Table Cell`, or
-  `Table Cell/Tag` for a status, whose tag you swap for its look. A
+- **Tables**: a row of `Table Header Cell/…`, `Unsorted` or sorted by its column, above rows of `Table Cell/…`, or
+  `Table Cell/Tag/…` for a status, whose tag you swap for its look, each by its place in the row: `First`, as many
+  `Middle` as there are columns between, and `Last`, which pad the table's edges as code does, and the cells between
+  by `table-cell-padding`, side by side at the widths the columns take. A
   column in another typography, e.g. dates in `Code/Hint`, takes that text style on its cells' `Text`. A row is as
   tall as its tallest cell, e.g. one whose text takes a taller line: place the rows that far apart, as code does.
   `Table Cell/Loading`, stretched across the row under the last, is what a table that loads more rows as it scrolls
@@ -202,16 +229,19 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
 - **Steppers**: `Stepper/Horizontal/Step 1` to `/Step 4` have four steps, the one they're named for current and those
   before it completed, as `Stepper/Vertical/…` and `Stepper/Horizontal/Phone/…` do: swap the symbol to move along.
   Each step is a `Stepper Step` you can swap for its state too, except on a phone; it takes the width you give it, its
-  connectors shorter or longer, as in code. For another number of steps, place `Stepper Step/…`
+  connectors shorter or longer, as in code. Its steps keep their width as their labels change, so a longer label runs
+  past its step, and the first's and the last's past the stepper's sides, where code makes the step wider: for longer
+  labels, or another number of steps, place `Stepper Step/…`
   symbols in a frame of their own, a row or a column, with rectangles in `Stepper Connector` between them, or `Stepper
   Past Connector` after a completed step, as far from each step as `stepper-horizontal-connector-margin`, 16 px in the
   default theme. A step's room beside its index, which its label takes, is `stepper-horizontal-step-margin`, 16 px too; a
   `Stepper Step` keeps its symbol's width, so give one with a longer label the label's width, its index centred over it.
-  Its upcoming connectors are the page's colour, `background-basic-color-3`, as a progress bar's track is: on the page
-  itself rather than a card, give them a colour of their own, e.g. `stepper-connector-background-color`. In code, it's an `nb-stepper`; one that only shows how far along something is has
+  Its upcoming connectors are a line's colour, `border-basic-color-4`, on a card or the page, and
+  `stepper-connector-background-color` gives them another. In code, it's an `nb-stepper`; one that only shows how far along something is has
   steps without content, and is its steps alone.
 - **Accordions, page indicators and button groups**: as many items as you need, from their parts. Stack
-  `Accordion Item/Open`, `/Closed` or `/Disabled` one below another in a frame with the `Accordion` style; set
+  `Accordion Item/Open`, `/Closed` or `/Disabled` one below another in a frame with the `Accordion` style, whose
+  corners, `accordion-border-radius`, the theme gives it as it gives a card's; set
   `Page Indicator Dot` side by side, one of them `/Current`; and set button group toggles side by side in a stack
   with a gap of −1, as each overlaps the one before by its border in code: a `…/First` starter, as many `…/Middle` as
   you need and a `…/Last`, e.g. `Button Group Toggle/Filled/Primary/Pressed/Default/First` and
@@ -224,7 +254,8 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
   `Chart Mark/…` has a style for each mark in each status, which follows the theme's `chart-*` variables as code draws
   them: bars in `Chart Mark/Bar/Primary`, the area under a line in `Chart Mark/Area/…`, grid lines in
   `Chart Mark/Grid/Basic`, and labels in `Chart Mark Text/…`. A line, straight or curved, is a path in
-  `Chart Mark/Line/…`, a border as wide as `chart-line-width`. The check says what code takes for the chart: Lyra's chart with the series'
+  `Chart Mark/Line/…`, a border as wide as `chart-line-width`, and a dashed one, e.g. a target, in
+  `Chart Mark/Dashed/…`, as a series' `dashed` draws it. The check says what code takes for the chart: Lyra's chart with the series'
   statuses, inputs for its grid, axes and points, and the theme's `chart-*` values for what you draw otherwise, e.g. a
   thinner line. In code, a chart is all of Chart.js: a second scale, a band or a label at a point is its options and
   plugins, so draw what the data needs. The `Chart` symbol shows Lyra's charts as Chart.js draws them, in shapes and texts, in the kit's own theme.
@@ -245,11 +276,10 @@ each, e.g. `Range: Sunday Pot`, or make it a symbol of your own.
 
 ### If something looks off
 
-- **A stepper's upcoming connectors vanish**: they're the page's colour, as on a card they show. Put the stepper in a
-  card, or set `stepper-connector-background-color` in your theme.
 - **An alert has room under its text**: it's a sized one, `Alert/Medium/…`; `Alert/Auto/…`, as the starters are,
   grows with its text, as an alert without a `size` does in code.
-- **A card you composed has square corners**: apply the theme again; it rounds the cards composed since.
+- **A card or an accordion you composed has square corners**: apply the theme again; it rounds the cards and accordions
+  composed since.
 - **What's in a frame scaled when a script resized it**: setting a frame's `frame` scales its layers; resize it with
   `helpers.js`'s `resizeLayer`, which keeps them as they are.
 - **A text in a symbol of your own went back to a kit style's look**, e.g. centred initials, after the theme or an
