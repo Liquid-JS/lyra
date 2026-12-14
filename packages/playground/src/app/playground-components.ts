@@ -309,6 +309,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/button-group/button-group-value-change.component',
                 component: 'ButtonGroupValueChangeComponent',
                 name: 'Button Group Value Change'
+            },
+            {
+                path: 'button-group-links.component',
+                link: '/button-group/button-group-links.component',
+                component: 'ButtonGroupLinksComponent',
+                name: 'Button Group Links'
             }
         ]
     },

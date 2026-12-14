@@ -1,4 +1,4 @@
-import { Directive, inject, input, linkedSignal, output } from '@angular/core'
+import { DestroyRef, Directive, inject, input, linkedSignal, output, Renderer2 } from '@angular/core'
 
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, type NbButtonAppearance, type NbButtonToggleAppearance } from '@liquid-js/lyr-core/base'
 import { NB_BUTTON_GROUP, NbButton } from '@liquid-js/lyr-core/button'
@@ -9,18 +9,30 @@ const toggleStatuses = ['primary', 'success', 'info', 'warning', 'danger', 'cont
  * A button with a pressed state, `aria-pressed` for assistive technologies. It's `basic` until pressed, then in its
  * status, or `primary` for a `basic` one. In an `nb-button-group` without `multiple` a click doesn't unpress it, as
  * with radio buttons.
+ *
+ * On a link, `a[nbButtonToggle]`, it's one of a set of pages, such as a segmented control of routes: a click follows
+ * the link and leaves the pressed state to `pressed`, which shows as `aria-current="page"`. Bind it to the link's
+ * `routerLinkActive`, and give that `ariaCurrentWhenActive="page"` too, as it clears `aria-current` otherwise:
+ * ```html
+ * <a nbButtonToggle routerLink="/generator/wifi" routerLinkActive #wifi="routerLinkActive"
+ *    ariaCurrentWhenActive="page" [pressed]="wifi.isActive">WiFi</a>
+ * ```
  */
 @Directive({
-    selector: 'button[nbButtonToggle]',
+    selector: 'button[nbButtonToggle],a[nbButtonToggle]',
     providers: [{ provide: NbButton, useExisting: NbButtonToggleDirective }],
     exportAs: 'nbButtonToggle',
     host: {
-        '[attr.aria-pressed]': 'isPressed()',
+        '[attr.aria-pressed]': 'isLink ? null : isPressed()',
+        '[attr.aria-current]': 'isLink && isPressed() ? "page" : null',
         '(click)': 'onClick()'
     }
 })
 export class NbButtonToggleDirective<T = unknown> extends NbButton<NbButtonToggleAppearance> {
     protected readonly buttonGroup = inject(NB_BUTTON_GROUP, { optional: true })
+
+    // A link's pressed state is the page it's on, which `pressed` gives.
+    protected readonly isLink = this.hostElement.nativeElement.tagName === 'A'
 
     /** The buttons' default appearance, but `filled` for `hero`, which toggles don't have. */
     protected override defaultAppearance(appearance?: NbButtonAppearance): NbButtonToggleAppearance {
@@ -33,7 +45,8 @@ export class NbButtonToggleDirective<T = unknown> extends NbButton<NbButtonToggl
     readonly value = input<T>()
 
     /**
-     * Whether the button is pressed. Supports two-way binding with `[(pressed)]`.
+     * Whether the button is pressed; on a link, whether it's the current page. Supports two-way binding with
+     * `[(pressed)]`.
      */
     readonly pressed = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
@@ -60,8 +73,27 @@ export class NbButtonToggleDirective<T = unknown> extends NbButton<NbButtonToggl
         ]
     }
 
+    constructor() {
+        super()
+        if (this.isLink) {
+            // A disabled link isn't followed: a capture listener runs before the link's own, e.g. routerLink's.
+            const listen = (event: Event) => {
+                if (this.properties().disabled) {
+                    event.preventDefault()
+                    event.stopImmediatePropagation()
+                }
+            }
+            const unlisten = inject(Renderer2).listen(this.hostElement.nativeElement, 'click', listen, { capture: true })
+            inject(DestroyRef).onDestroy(unlisten)
+        }
+    }
+
     onClick() {
-    // In a group without `multiple` a click doesn't unpress the toggle, as with radio buttons.
+        // A link's pressed state follows the page it's on.
+        if (this.isLink) {
+            return
+        }
+        // In a group without `multiple` a click doesn't unpress the toggle, as with radio buttons.
         if (this.buttonGroup?.multiple() || !this.isPressed()) {
             this.setPressed(!this.isPressed())
         }

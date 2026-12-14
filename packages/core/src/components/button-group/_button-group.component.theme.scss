@@ -65,7 +65,7 @@
                 // A pressed filled toggle's dividers on both sides are its own: its end border, in its divider colour, goes
                 // over the next button's start border.
                 @each $status in nb-get-statuses() {
-                    &.appearance-filled.status-#{$status}[aria-pressed=true]:not(:last-child):not(:focus-visible):not([disabled]) {
+                    &.appearance-filled.status-#{$status}:is([aria-pressed=true], [aria-current=page]):not(:last-child):not(:focus-visible):not([disabled]) {
                         z-index: 1;
 
                         @include nb-ltr(border-right-color, nb-theme(button-group-filled-#{$status}-divider-color));
@@ -84,7 +84,7 @@
         [nbButtonToggle] {
             // An outline button in a state shows its whole border over its neighbours, and a focused one its ring; filled and
             // ghost ones show theirs in their background, between the dividers.
-            &.appearance-outline[aria-pressed=true] {
+            &.appearance-outline:is([aria-pressed=true], [aria-current=page]) {
                 z-index: 1;
             }
 

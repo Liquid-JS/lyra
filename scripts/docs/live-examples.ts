@@ -22,6 +22,7 @@ const FRAMED_FOLDERS = new Set(['infinite-list', 'menu', 'oauth2', 'oauth2-passw
 /** Examples shown in a frame: they navigate or follow the address, or fit their columns to the window. */
 const FRAMED_EXAMPLES = new Set([
     'breadcrumbs/breadcrumbs-showcase.component',
+    'button-group/button-group-links.component',
     'markdown/markdown-viewer-templates.component',
     'popover/popover-test.component',
     'tabset/tabset-test.component',

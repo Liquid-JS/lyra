@@ -87,6 +87,11 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
  * bound to.
  * @stacked-example(Button Group Value Change, button-group/button-group-value-change.component)
  *
+ * Links with `nbButtonToggle` make a segmented control of pages, e.g. a route each: the link to the current page is
+ * pressed, and `aria-current="page"`. Its `pressed` follows the page, e.g. from `routerLinkActive`; a click follows the
+ * link. Put the group in a `nav` with an `aria-label` to name the set of pages.
+ * @stacked-example(Button Group Links, button-group/button-group-links.component)
+ *
  * `disabled` on the group, or its form control, disables all its buttons.
  * @stacked-example(Button Group Disabled, button-group/button-group-disabled.component)
  *

@@ -1,0 +1,18 @@
+<nb-card>
+    <nb-card-body>
+        <nav aria-label="Calendar view">
+            <nb-button-group>
+                @for (view of views; track view.title) {
+                <a nbButtonToggle
+                    routerLink="."
+                    [queryParams]="view.params"
+                    routerLinkActive
+                    #active="routerLinkActive"
+                    ariaCurrentWhenActive="page"
+                    [routerLinkActiveOptions]="exact"
+                    [pressed]="active.isActive">{{ view.title }}</a>
+                }
+            </nb-button-group>
+        </nav>
+    </nb-card-body>
+</nb-card>

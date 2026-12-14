@@ -40,5 +40,9 @@ export const BUTTON_GROUP_ROUTES: Routes = [
     {
         path: 'button-group-value-change.component',
         loadComponent: () => import('./button-group-value-change.component').then((m) => m.ButtonGroupValueChangeComponent)
+    },
+    {
+        path: 'button-group-links.component',
+        loadComponent: () => import('./button-group-links.component').then((m) => m.ButtonGroupLinksComponent)
     }
 ]
