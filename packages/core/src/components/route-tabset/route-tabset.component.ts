@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, input, output } from '@angular/core'
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, input, output, signal, untracked, viewChild } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NgTemplateOutlet } from '@angular/common'
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router'
@@ -276,7 +276,21 @@ export class NbRouteTabsetComponent {
     protected readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef)
     protected readonly injector = inject(Injector)
 
+    /** The menu the tabs fold into, once it has loaded. */
+    protected readonly menu = viewChild<NbContextMenuDirective>('menu')
+
+    /** The menu button was pressed before the menu loaded. */
+    protected readonly menuRequested = signal(false)
+
     constructor() {
+        effect(() => {
+            const menu = this.menu()
+            if (menu && untracked(this.menuRequested)) {
+                this.menuRequested.set(false)
+                afterNextRender(() => menu.show(), { injector: this.injector })
+            }
+        })
+
         // A tab picked from the folded menu is a tab clicked.
         inject(NbMenuService)
             .onItemClick()

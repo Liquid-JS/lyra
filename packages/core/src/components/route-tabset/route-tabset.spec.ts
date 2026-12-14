@@ -1,8 +1,17 @@
 import { Component, signal } from '@angular/core'
-import { TestBed } from '@angular/core/testing'
+import { ComponentFixture, DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
 import { NbIconLibraries, NbMenuModule, NbRouteTab, NbRouteTabsetModule, NbThemeModule, NbThemeService } from '@liquid-js/lyr-core'
+
+/** The menu button the tabs fold into, once its menu has loaded: the page has to be idle for it, or the button used. */
+async function loadedMenuButton(fixture: ComponentFixture<unknown>): Promise<HTMLButtonElement> {
+    for (const block of await fixture.getDeferBlocks()) {
+        await block.render(DeferBlockState.Complete)
+    }
+    fixture.detectChanges()
+    return fixture.nativeElement.querySelector('.menu-button') as HTMLButtonElement
+}
 
 @Component({
     template: '<nb-route-tabset [tabs]="tabs" />',
@@ -170,7 +179,7 @@ describe('nb-route-tabset', () => {
         await fixture.whenStable()
         fixture.detectChanges()
 
-        const button = fixture.nativeElement.querySelector('.menu-button') as HTMLButtonElement
+        const button = await loadedMenuButton(fixture)
         const icon = () => button.querySelector('nb-icon')?.getAttribute('data-name') ?? button.querySelector('nb-icon')?.innerHTML
         const closed = icon()
         button.click()
@@ -186,6 +195,30 @@ describe('nb-route-tabset', () => {
         expect(icon()).not.toEqual(closed)
     })
 
+    it('should open the menu the tabs fold into once it has loaded, for a press before', async () => {
+        TestBed.configureTestingModule({
+            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
+            providers: [provideRouter([])],
+            deferBlockBehavior: DeferBlockBehavior.Manual
+        })
+        TestBed.inject(NbThemeService).changeWindowWidth(390)
+        const fixture = TestBed.createComponent(RouteMenuTestComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const placeholder = fixture.nativeElement.querySelector('.menu-button') as HTMLButtonElement
+        expect(placeholder.getAttribute('aria-label')).toBe('Menu')
+        placeholder.click()
+        expect(document.querySelector('nb-context-menu')).toBeNull()
+
+        const button = await loadedMenuButton(fixture)
+        await fixture.whenStable()
+        fixture.detectChanges()
+        expect(button).not.toBe(placeholder)
+        expect(document.querySelectorAll('nb-context-menu .menu-item')).toHaveLength(2)
+        expect(button.getAttribute('aria-expanded')).toBe('true')
+    })
+
     it('should dim the page under the menu the tabs fold into, which a click on it closes', async () => {
         TestBed.configureTestingModule({
             imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
@@ -196,7 +229,7 @@ describe('nb-route-tabset', () => {
         fixture.detectChanges()
         await fixture.whenStable()
 
-        const button = fixture.nativeElement.querySelector('.menu-button') as HTMLButtonElement
+        const button = await loadedMenuButton(fixture)
         button.click()
         await fixture.whenStable()
         fixture.detectChanges()
@@ -263,7 +296,7 @@ describe('nb-route-tabset with a url', () => {
         const fixture = TestBed.createComponent(RouteExternalTestComponent)
         width(400)
         fixture.detectChanges()
-        ;(fixture.nativeElement.querySelector('.menu-button') as HTMLElement).click()
+        ;(await loadedMenuButton(fixture)).click()
         fixture.detectChanges()
         await fixture.whenStable()
 

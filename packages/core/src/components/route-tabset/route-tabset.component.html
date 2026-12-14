@@ -1,4 +1,7 @@
 @if (collapsed()) {
+<!-- The menu, with the overlays it opens in, loads once the page is idle, or when the button is used; the button the
+    server renders is the same, and a press before it loads opens the menu once it has. -->
+@defer (on idle, interaction) {
 <button nbButton
     appearance="ghost"
     status="basic"
@@ -12,6 +15,18 @@
     <nb-icon [icon]="menu.isOpen() ? 'close-outline' : 'menu-outline'"
         pack="essentials" />
 </button>
+} @placeholder {
+<button nbButton
+    appearance="ghost"
+    status="basic"
+    type="button"
+    class="menu-button"
+    [attr.aria-label]="texts().menu"
+    (click)="menuRequested.set(true)">
+    <nb-icon icon="menu-outline"
+        pack="essentials" />
+</button>
+}
 } @else {
 <ul class="route-tabset">
     @for (tab of tabs(); track $index) {
