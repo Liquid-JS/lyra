@@ -52,6 +52,8 @@
 @forward "../../components/breadcrumbs/breadcrumbs.component.theme";
 @forward "../../components/toc/toc.component.theme";
 @forward "../../components/timepicker/timepicker.component.theme";
+@use "sass:list";
+@use "sass:map";
 @use "../../components/layout/layout.component.theme" as layout-theme;
 @use "../../components/sidebar/sidebar.component.theme" as sidebar-theme;
 @use "../../components/calendar-kit/calendar-kit.theme" as calendar-kit-theme;
@@ -107,61 +109,299 @@
 @use "../../components/toc/toc.component.theme" as toc-theme;
 @use "../../components/timepicker/timepicker.component.theme" as timepicker-theme;
 
-@mixin nb-theme-components() {
-    @include layout-theme.nb-layout-theme;
-    @include sidebar-theme.nb-sidebar-theme;
-    @include calendar-kit-theme.nb-calendar-kit-theme;
-    @include calendar-theme.nb-calendar-theme;
-    @include card-theme.nb-card-theme;
-    @include reveal-card-theme.nd-reveal-card-theme;
-    @include flip-card-theme.nd-flip-card-theme;
-    @include tabset-theme.nb-tabset-theme;
-    @include route-tabset-theme.nb-route-tabset-theme;
-    @include menu-theme.nb-menu-theme;
-    @include user-theme.nb-user-theme;
-    @include actions-theme.nb-actions-theme;
-    @include search-theme.nb-search-theme;
-    @include spinner-theme.nb-spinner-theme;
-    @include timepicker-theme.nb-timepicker-theme;
-    @include checkbox-theme.nb-checkbox-theme;
-    @include toggle-theme.nb-toggle-theme;
-    @include progress-bar-theme.nb-progress-bar-theme;
-    @include badge-theme.nb-badge-theme;
-    @include divider-theme.nb-divider-theme;
-    @include swatch-theme.nb-swatch-theme;
-    @include slider-theme.nb-slider-theme;
-    @include skeleton-theme.nb-skeleton-theme;
-    @include page-indicator-theme.nb-page-indicator-theme;
-    @include table-theme.nb-table-theme;
-    @include stepper-theme.nb-stepper-theme;
-    @include alert-theme.nb-alert-theme;
-    @include chat-theme.nb-chat-theme;
-    @include accordion-theme.nb-accordion-theme;
-    @include button-theme.nb-buttons-theme;
-    @include button-toggle-theme.nb-buttons-toggle-theme;
-    @include button-group-theme.nb-buttons-group-theme;
-    @include list-theme.nb-list-theme;
-    @include input-theme.nb-input-theme;
-    @include overlay-theme.nb-overlay-theme;
-    @include popover-theme.nb-popover-theme;
-    @include context-menu-theme.nb-context-menu-theme;
-    @include select-theme.nb-select-theme;
-    @include option-list-theme.nb-option-list-theme;
-    @include toast-theme.nb-toast-theme;
-    @include tooltip-theme.nb-tooltip-theme;
-    @include window-theme.nb-window-theme;
-    @include datepicker-container-theme.nb-datepicker-theme;
-    @include radio-theme.nb-radio-theme;
-    @include tree-grid-theme.nb-tree-grid-theme;
-    @include icon-theme.nb-icon-theme;
-    @include form-field-theme.nb-form-field-theme;
-    @include validation-errors-theme.nb-validation-errors-theme;
-    @include file-drop-theme.nb-file-drop-theme;
-    @include pagination-theme.nb-pagination-theme;
-    @include breadcrumbs-theme.nb-breadcrumbs-theme;
-    @include toc-theme.nb-toc-theme;
-    @include tag-theme.nb-tags-theme;
+/// The components whose styles `nb-theme-components()` writes, by name: the element or directive without its `nb`, and
+/// `overlay`, the overlays' backdrop and stacking.
+$-components: (
+    layout,
+    sidebar,
+    calendar-kit,
+    calendar,
+    card,
+    reveal-card,
+    flip-card,
+    tabset,
+    route-tabset,
+    menu,
+    user,
+    actions,
+    search,
+    spinner,
+    timepicker,
+    checkbox,
+    toggle,
+    progress-bar,
+    badge,
+    divider,
+    swatch,
+    slider,
+    skeleton,
+    page-indicator,
+    table,
+    stepper,
+    alert,
+    chat,
+    accordion,
+    button,
+    button-toggle,
+    button-group,
+    list,
+    input,
+    overlay,
+    popover,
+    context-menu,
+    select,
+    option-list,
+    toast,
+    tooltip,
+    window,
+    datepicker,
+    radio,
+    tree-grid,
+    icon,
+    form-field,
+    validation-errors,
+    file-drop,
+    pagination,
+    breadcrumbs,
+    toc,
+    tag,
+    input-group,
+);
+
+/// The components each one shows, e.g. a select its option list, whose styles it needs too.
+$-parts: (
+    accordion: (icon),
+    actions: (badge, icon, context-menu),
+    alert: (icon, button),
+    button-group: (button, button-toggle),
+    // It takes the button's styles, with `@extend`.
+    button-toggle: (button),
+    calendar: (calendar-kit, card),
+    calendar-kit: (icon, button, card),
+    card: (icon),
+    chat: (icon, button, input),
+    checkbox: (icon),
+    context-menu: (menu, overlay),
+    datepicker: (calendar, timepicker, overlay),
+    file-drop: (icon),
+    flip-card: (card),
+    list: (spinner),
+    menu: (badge, icon),
+    option-list: (checkbox, icon, overlay),
+    pagination: (icon, button, input, select),
+    popover: (overlay),
+    reveal-card: (card),
+    route-tabset: (badge, icon, button, context-menu),
+    search: (icon, button),
+    select: (icon, input, option-list),
+    stepper: (icon),
+    table: (checkbox, spinner),
+    tabset: (badge, icon),
+    tag: (icon),
+    timepicker: (card, list, overlay),
+    toast: (icon, button, overlay),
+    toggle: (icon),
+    tooltip: (icon, overlay),
+    tree-grid: (icon, spinner),
+    user: (badge),
+    window: (icon, button, card, overlay),
+);
+
+/// The components named, the ones they show, and the ones those show.
+@function -with-parts($names) {
+    $all: ();
+    $queue: list.join((), $names, comma);
+    $i: 1;
+    @while $i <= list.length($queue) {
+        $name: list.nth($queue, $i);
+        @if not list.index($all, $name) {
+            $all: list.append($all, $name, comma);
+            $queue: list.join($queue, map.get($-parts, $name) or (), comma);
+        }
+        $i: $i + 1;
+    }
+    @return $all;
+}
+
+@function -has($themes, $name) {
+    @return $themes == null or list.index($themes, $name) != null;
+}
+
+/// Every component's styles, or, with `$components`, those of the components named, e.g. `(layout, card, button)`, and
+/// of the ones they show, e.g. a select's option list. The styles keep their order whatever the list's.
+@mixin nb-theme-components($components: null) {
+    $themes: null;
+    @if $components {
+        @each $name in $components {
+            @if not list.index($-components, $name) {
+                @error "nb-theme-components: `#{$name}` isn't a component's name; it can be #{$-components}.";
+            }
+        }
+        $themes: -with-parts($components);
+    }
+
+    @if -has($themes, layout) {
+        @include layout-theme.nb-layout-theme;
+    }
+    @if -has($themes, sidebar) {
+        @include sidebar-theme.nb-sidebar-theme;
+    }
+    @if -has($themes, calendar-kit) {
+        @include calendar-kit-theme.nb-calendar-kit-theme;
+    }
+    @if -has($themes, calendar) {
+        @include calendar-theme.nb-calendar-theme;
+    }
+    @if -has($themes, card) {
+        @include card-theme.nb-card-theme;
+    }
+    @if -has($themes, reveal-card) {
+        @include reveal-card-theme.nd-reveal-card-theme;
+    }
+    @if -has($themes, flip-card) {
+        @include flip-card-theme.nd-flip-card-theme;
+    }
+    @if -has($themes, tabset) {
+        @include tabset-theme.nb-tabset-theme;
+    }
+    @if -has($themes, route-tabset) {
+        @include route-tabset-theme.nb-route-tabset-theme;
+    }
+    @if -has($themes, menu) {
+        @include menu-theme.nb-menu-theme;
+    }
+    @if -has($themes, user) {
+        @include user-theme.nb-user-theme;
+    }
+    @if -has($themes, actions) {
+        @include actions-theme.nb-actions-theme;
+    }
+    @if -has($themes, search) {
+        @include search-theme.nb-search-theme;
+    }
+    @if -has($themes, spinner) {
+        @include spinner-theme.nb-spinner-theme;
+    }
+    @if -has($themes, timepicker) {
+        @include timepicker-theme.nb-timepicker-theme;
+    }
+    @if -has($themes, checkbox) {
+        @include checkbox-theme.nb-checkbox-theme;
+    }
+    @if -has($themes, toggle) {
+        @include toggle-theme.nb-toggle-theme;
+    }
+    @if -has($themes, progress-bar) {
+        @include progress-bar-theme.nb-progress-bar-theme;
+    }
+    @if -has($themes, badge) {
+        @include badge-theme.nb-badge-theme;
+    }
+    @if -has($themes, divider) {
+        @include divider-theme.nb-divider-theme;
+    }
+    @if -has($themes, swatch) {
+        @include swatch-theme.nb-swatch-theme;
+    }
+    @if -has($themes, slider) {
+        @include slider-theme.nb-slider-theme;
+    }
+    @if -has($themes, skeleton) {
+        @include skeleton-theme.nb-skeleton-theme;
+    }
+    @if -has($themes, page-indicator) {
+        @include page-indicator-theme.nb-page-indicator-theme;
+    }
+    @if -has($themes, table) {
+        @include table-theme.nb-table-theme;
+    }
+    @if -has($themes, stepper) {
+        @include stepper-theme.nb-stepper-theme;
+    }
+    @if -has($themes, alert) {
+        @include alert-theme.nb-alert-theme;
+    }
+    @if -has($themes, chat) {
+        @include chat-theme.nb-chat-theme;
+    }
+    @if -has($themes, accordion) {
+        @include accordion-theme.nb-accordion-theme;
+    }
+    @if -has($themes, button) {
+        @include button-theme.nb-buttons-theme;
+    }
+    @if -has($themes, button-toggle) {
+        @include button-toggle-theme.nb-buttons-toggle-theme;
+    }
+    @if -has($themes, button-group) {
+        @include button-group-theme.nb-buttons-group-theme;
+    }
+    @if -has($themes, list) {
+        @include list-theme.nb-list-theme;
+    }
+    @if -has($themes, input) {
+        @include input-theme.nb-input-theme;
+    }
+    @if -has($themes, overlay) {
+        @include overlay-theme.nb-overlay-theme;
+    }
+    @if -has($themes, popover) {
+        @include popover-theme.nb-popover-theme;
+    }
+    @if -has($themes, context-menu) {
+        @include context-menu-theme.nb-context-menu-theme;
+    }
+    @if -has($themes, select) {
+        @include select-theme.nb-select-theme;
+    }
+    @if -has($themes, option-list) {
+        @include option-list-theme.nb-option-list-theme;
+    }
+    @if -has($themes, toast) {
+        @include toast-theme.nb-toast-theme;
+    }
+    @if -has($themes, tooltip) {
+        @include tooltip-theme.nb-tooltip-theme;
+    }
+    @if -has($themes, window) {
+        @include window-theme.nb-window-theme;
+    }
+    @if -has($themes, datepicker) {
+        @include datepicker-container-theme.nb-datepicker-theme;
+    }
+    @if -has($themes, radio) {
+        @include radio-theme.nb-radio-theme;
+    }
+    @if -has($themes, tree-grid) {
+        @include tree-grid-theme.nb-tree-grid-theme;
+    }
+    @if -has($themes, icon) {
+        @include icon-theme.nb-icon-theme;
+    }
+    @if -has($themes, form-field) {
+        @include form-field-theme.nb-form-field-theme;
+    }
+    @if -has($themes, validation-errors) {
+        @include validation-errors-theme.nb-validation-errors-theme;
+    }
+    @if -has($themes, file-drop) {
+        @include file-drop-theme.nb-file-drop-theme;
+    }
+    @if -has($themes, pagination) {
+        @include pagination-theme.nb-pagination-theme;
+    }
+    @if -has($themes, breadcrumbs) {
+        @include breadcrumbs-theme.nb-breadcrumbs-theme;
+    }
+    @if -has($themes, toc) {
+        @include toc-theme.nb-toc-theme;
+    }
+    @if -has($themes, tag) {
+        @include tag-theme.nb-tags-theme;
+    }
 
     // After the controls it joins, whose corners it overrides.
-    @include input-group-theme.nb-input-group-theme;
+    @if -has($themes, input-group) {
+        @include input-group-theme.nb-input-group-theme;
+    }
 }

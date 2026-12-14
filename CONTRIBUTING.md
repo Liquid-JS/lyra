@@ -109,8 +109,8 @@ Dependencies are declared by role, and `yarn lint` checks the rules (`yarn const
 
 - lint and tests pass
 - a playground page shows it
-- its theme variables are in the theme mapping, its `*.theme.scss` in `styles/global/_components.scss` and any
-  override in `styles/global/_overrides.scss`
+- its theme variables are in the theme mapping, its `*.theme.scss` in `styles/global/_components.scss`, with its name
+  and the components it shows, and any override in `styles/global/_overrides.scss`
 - doc comments are written
 - it looks right in every built-in theme, and right to left
 

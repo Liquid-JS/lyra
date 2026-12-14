@@ -1,0 +1,8 @@
+// The default theme with only the chat's styles, and those of what it shows: icons, buttons and inputs.
+@use "@liquid-js/lyr-core/styles/all" as *;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-global(chat);
+}

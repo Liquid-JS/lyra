@@ -1,4 +1,5 @@
 @forward "global/breakpoints";
+@forward "global/components" show nb-theme-components;
 @use "global/normalize";
 @use "global/styles";
 @use "global/components";
@@ -13,9 +14,10 @@
     @include normalize.nb-normalize;
 }
 
-/// The base rules and every component's styles.
-@mixin nb-theme-global() {
+/// The base rules, the typography and every component's styles, or, with `$components`, those of the components named,
+/// e.g. `(layout, card, button)`, and of the ones they show, e.g. a select's option list.
+@mixin nb-theme-global($components: null) {
     @include nb-theme-base;
-    @include components.nb-theme-components;
+    @include components.nb-theme-components($components);
     @include overrides.nb-theme-overrides;
 }

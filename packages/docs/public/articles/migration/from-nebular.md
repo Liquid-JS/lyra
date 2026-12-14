@@ -60,8 +60,8 @@ the variables too.
 
 Loading `@liquid-js/lyr-core/styles/globals` writes no CSS, so a component's styles can use its breakpoint mixins
 without copying the page-wide rules into the component. Those rules (normalize, `.visually-hidden` and the overlays'
-structure) come from `nb-theme-base()`, which `nb-theme-global()` includes. A stylesheet that installs component themes
-one by one instead of `nb-theme-global()` adds `@include nb-theme-base();` once.
+structure) come from `nb-theme-base()`, which `nb-theme-global()` includes. To install only some components' styles,
+name them: `nb-theme-global((layout, card, button))`.
 
 `@liquid-js/lyr-core` has an entry point per component family, e.g. `@liquid-js/lyr-core/card`, and the root
 re-exports them all. Importing from the root keeps working, and either way a component's code goes into the bundle of the
