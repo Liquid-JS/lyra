@@ -18,6 +18,11 @@
                 nb-theme(route-tabset-divider-color);
         }
 
+        // Each tab runs over the divider, its underline in the divider's place; without a divider it sits on the list.
+        &:not(.nowrap, .appearance-bar) .route-tab {
+            margin-bottom: calc(-1 * #{nb-theme(route-tabset-divider-width)});
+        }
+
         // On one scrolling line, the divider is drawn 2px up from the list's bottom, under the underline it would clip.
         &.nowrap:not(.appearance-bar) .route-tabset {
             border-bottom: 0;
