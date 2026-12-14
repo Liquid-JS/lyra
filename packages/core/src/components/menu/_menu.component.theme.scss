@@ -227,6 +227,14 @@
         }
     }
 
+    // In the layout header, the top-level items are as tall as its medium buttons, inside the header's bar.
+    nb-layout-header nb-menu.horizontal > .menu-items > .menu-item {
+        > a,
+        > .menu-item-row > a {
+            padding: nb-theme(menu-header-item-padding);
+        }
+    }
+
     nb-menu.horizontal > .menu-items {
         > .menu-item {
             border: none;

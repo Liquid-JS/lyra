@@ -293,8 +293,19 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  *
  * With `orientation="horizontal"` the top-level items are in a row, e.g. in the layout header, and their children
  * open in a dropdown below them. One dropdown is open at a time, and it closes when an item in it is picked, on
- * Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown.
+ * Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown. In the layout header,
+ * the top-level items take `menu-header-item-padding`, which makes them as tall as the header's medium buttons.
  * @stacked-example(Horizontal, menu/menu-horizontal.component)
+ * @playground In the header
+ * ```html
+ * <nb-layout>
+ *   <nb-layout-header>
+ *     <nb-menu orientation="horizontal" />
+ *     <button nbButton>Sign in</button>
+ *   </nb-layout-header>
+ *   <nb-layout-column>The page's content.</nb-layout-column>
+ * </nb-layout>
+ * ```
  * @playground In a sidebar
  * ```html
  * <nb-layout>
@@ -318,6 +329,7 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * menu-group-text-color:
  * menu-item-border-radius:
  * menu-item-padding:
+ * menu-header-item-padding:
  * menu-item-hover-background-color:
  * menu-item-hover-cursor:
  * menu-item-focus-background-color:

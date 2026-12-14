@@ -1,8 +1,8 @@
-import { Component, ViewEncapsulation } from '@angular/core'
+import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbIconLibraries, NbLayoutModule, NbMenuItem, NbMenuModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonModule, NbIconLibraries, NbLayoutModule, NbMenuItem, NbMenuModule, NbMenuOrientation, NbThemeModule } from '@liquid-js/lyr-core'
 
 @Component({ template: '' })
 class PageComponent {}
@@ -12,17 +12,29 @@ class PageComponent {}
     template: `
     <div class="nb-theme-default" dir="ltr">
       <nb-layout>
+        <nb-layout-header>
+          <span class="brand">Acme</span>
+          <nb-menu class="header-menu" orientation="horizontal" [items]="headerItems" />
+          <button nbButton class="header-button">Sign in</button>
+        </nb-layout-header>
         <nb-layout-column>
-          <nb-menu class="narrow-menu" style="width: 10rem" [items]="narrowItems" />
+          <nb-menu class="narrow-menu" style="width: 10rem" [orientation]="orientation()" [items]="narrowItems" />
         </nb-layout-column>
       </nb-layout>
     </div>
   `,
     styleUrl: './menu-layout.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule, NbMenuModule]
+    imports: [NbLayoutModule, NbMenuModule, NbButtonModule]
 })
 class MenuLayoutHostComponent {
+    readonly orientation = signal<NbMenuOrientation>('vertical')
+    readonly headerItems: NbMenuItem[] = [
+        { title: 'Home', link: '/home' },
+        { title: 'Products', children: [{ title: 'Phones', link: '/phones' }] },
+        { title: 'Support', link: '/home', children: [{ title: 'Contact', link: '/phones' }] }
+    ]
+
     readonly narrowItems: NbMenuItem[] = [
         { title: 'Home', link: '/home', icon: 'home' },
         { title: 'Account settings and billing history', link: '/phones', icon: 'settings', badge: { text: '3' } }
@@ -70,5 +82,27 @@ describe('NbMenuComponent in a layout', () => {
     it('should keep a short title on one line, the item\'s height unchanged', () => {
         const item = element('.narrow-menu .menu-item:first-child > a')
         expect(item.getBoundingClientRect().height).toBe(48)
+    })
+
+    it('should fit a horizontal menu\'s items in the header\'s bar, as tall as its buttons', () => {
+        const bar = rect('nb-layout-header > nav')
+        const button = rect('.header-button')
+        const items = [...fixture.nativeElement.querySelectorAll(
+            '.header-menu > .menu-items > .menu-item > a, .header-menu > .menu-items > .menu-item > .menu-item-row > a'
+        )] as HTMLElement[]
+
+        expect(bar.height).toBe(72)
+        expect(items.length).toBe(3)
+        for (const item of items) {
+            const box = item.getBoundingClientRect()
+            expect(box.height).toBe(button.height)
+            expect(box.top).toBeCloseTo(button.top, 0)
+        }
+    })
+
+    it('should keep a horizontal menu\'s items elsewhere as tall as a vertical menu\'s', async () => {
+        fixture.componentInstance.orientation.set('horizontal')
+        await render()
+        expect(rect('.narrow-menu .menu-item:first-child > a').height).toBe(48)
     })
 })
