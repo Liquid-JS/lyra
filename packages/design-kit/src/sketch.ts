@@ -303,7 +303,8 @@ function themedSymbols(): Record<string, ThemedSymbol> {
                 layout: listed(layout),
                 corners: listed(corners),
                 ...(Object.keys(tints).length ? { tints } : {}),
-                ...(Object.keys(texts).length ? { texts } : {})
+                ...(Object.keys(texts).length ? { texts } : {}),
+                ...(symbol.layer.layout?.cell ? { cell: true as const } : {})
             }
         }
         for (const starter of component.starters) {

@@ -1,13 +1,14 @@
 import sketch = require('sketch')
 
-import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ResizeOptions, WeightOptions } from '../kit.ts'
-import { childrenOf, fileFormatOf, namedOverrides, openDocument, overrideText, samePath, shownText, unmirrored } from './document.ts'
+import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PictureOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ResizeOptions, TextStyleSizeOptions, WeightOptions } from '../kit.ts'
+import { childrenOf, fileFormatOf, LOGO, namedOverrides, openDocument, overrideText, samePath, shownText, unmirrored } from './document.ts'
 import { weightOf, weightOfFace } from './theme/values.ts'
 
 /**
  * Resizes a board or a frame without scaling what's in it, as Sketch does when a script sets its frame: its layers
  * keep their places and sizes, e.g. a screen made taller for a longer page. Any other layer, e.g. an instance, takes
- * the size as setting its frame gives it, an instance's laid out as its symbol lays it out.
+ * the size as setting its frame gives it, an instance's laid out as its symbol lays it out. A group fits what's in it,
+ * so it throws for one.
  */
 export function resizeLayer(options: ResizeOptions): string {
     const doc = openDocument(options.document)
@@ -15,16 +16,20 @@ export function resizeLayer(options: ResizeOptions): string {
     if (!layer) {
         throw new Error(`No layer ${options.layer} in the document`)
     }
+    if (layer.type === 'Group' && !(layer as sketch.Group).isFrame && !(layer as sketch.Group).isGraphicFrame) {
+        throw new Error(`${layer.name} is a group, which fits what's in it: resize the frame it's in, or move its layers`)
+    }
     if (layer.type !== 'Artboard' && layer.type !== 'Group') {
         layer.frame = { ...layer.frame, width: options.width ?? layer.frame.width, height: options.height ?? layer.frame.height }
         return JSON.stringify({ layer: layer.name, width: layer.frame.width, height: layer.frame.height, kept: 0 })
     }
-    // Everything in it, outermost first, but inside instances, which their symbols lay out.
+    // Everything in it, outermost first, but inside instances, which their symbols lay out, and shapes, whose paths
+    // follow them.
     const kept = new Array<{ layer: sketch.Layer, frame: sketch.Rectangle }>()
     const keep = (container: sketch.Layer) => {
         for (const child of childrenOf(container)) {
             kept.push({ layer: child, frame: { ...child.frame } })
-            if (child.type !== 'SymbolInstance') {
+            if (child.type !== 'SymbolInstance' && child.type !== 'Shape') {
                 keep(child)
             }
         }
@@ -45,7 +50,8 @@ const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
  * months before and after as `Other Month`, with the days given as `selected`, `today` and `disabled` in those looks,
  * a range calendar's `range` from its first day to its last, and those `marked` with a dot, as the kit's cell symbols
  * draw them. A month whose days take six weeks gets the
- * calendar's `…/6 Weeks` symbol, and one that takes five the calendar without it, as code shows each.
+ * calendar's `…/6 Weeks` symbol, one that takes four its `…/4 Weeks`, and one that takes five the calendar without
+ * either, as code shows each.
  */
 export function setCalendarMonth(options: CalendarMonthOptions): string {
     const doc = openDocument(options.document)
@@ -60,13 +66,13 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
     const firstDay = options.firstDay ?? 0
     const warnings: string[] = []
 
-    // Five weeks or six, as the month takes: the calendar's symbol with them, at its height, keeping its width.
+    // Four weeks, five or six, as the month takes: the calendar's symbol with them, at its height, keeping its width.
     const first = new Date(year, month - 1, 1)
     const offset = (first.getDay() - firstDay + 7) % 7
     const length = new Date(year, month, 0).getDate()
     const weeks = Math.ceil((offset + length) / 7)
-    const fiveWeeks = instance.master.name.replace(/\/6 Weeks$/, '')
-    const wantedName = weeks > 5 ? `${fiveWeeks}/6 Weeks` : fiveWeeks
+    const fiveWeeks = instance.master.name.replace(/\/[46] Weeks$/, '')
+    const wantedName = weeks === 5 ? fiveWeeks : `${fiveWeeks}/${String(weeks)} Weeks`
     if (wantedName !== instance.master.name) {
         const masterLibrary = instance.master.getLibrary()
         const wanted = doc.getSymbols().find((master) => master.name === wantedName) ?? masterLibrary?.getImportableSymbolReferencesForDocument(doc).find((reference) => reference.name === wantedName)?.import()
@@ -445,6 +451,12 @@ function place(doc: sketch.Document, options: PlaceOptions, find: ReturnType<typ
     instance.name = options.name ?? master.name
     instance.frame = { x: options.frame.x, y: options.frame.y, width: options.frame.width ?? master.frame.width, height: options.frame.height ?? master.frame.height }
     const set = options.overrides ? overridesOf(doc, instance, { document: options.document, layer: instance.id, overrides: options.overrides, markdown: options.markdown }, find) : {}
+    // At the place asked for, which Sketch can move it from as it lays it out, e.g. in a frame smaller than it, unless
+    // a stack places it.
+    const stacked = (parent as { stackLayout?: unknown }).stackLayout
+    if (!stacked && (Math.abs(instance.frame.x - options.frame.x) > 0.5 || Math.abs(instance.frame.y - options.frame.y) > 0.5)) {
+        instance.frame = { ...instance.frame, x: options.frame.x, y: options.frame.y }
+    }
     const { x, y, width, height } = instance.frame
     return { id: instance.id, symbol: master.name, frame: { x, y, width, height }, ...set }
 }
@@ -453,8 +465,9 @@ function place(doc: sketch.Document, options: PlaceOptions, find: ReturnType<typ
  * Sets an instance's overrides by the names of the layers they change, as `inspect.js` names them, e.g. `Tabs/Tab
  * 2/Title Text stringValue`, rather than by the IDs Sketch keeps them by. A style, a symbol or a colour variable is
  * given by its name; the kit's are imported from its library if the design hasn't one yet, and an image by its file's
- * path. Swaps go first, as they change the overrides inside them. With `list`, it returns the instance's overrides by
- * those names, with their values.
+ * path. Swaps go first, outer ones before those inside them, as they change the overrides inside them. With `list`, it
+ * returns the instance's overrides by those names, with their values, `(its own)` where none is set, e.g. a design's
+ * own symbol's layer style.
  */
 export function setOverrides(options: OverridesOptions): string {
     const doc = openDocument(options.document)
@@ -510,8 +523,12 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
     if (options.list) {
         return { overrides: Object.fromEntries(named.map((entry) => [nameOf(entry), describeValue(doc, entry.override)])) }
     }
-    const entries = Object.entries(options.overrides ?? {}).sort(([a], [b]) => Number(b.endsWith(' symbolID')) - Number(a.endsWith(' symbolID')))
+    // Swaps first, the outer before those inside them, e.g. a field's `Input` before its new input's `Input/Flag`.
+    const depthOf = (key: string) => (key.endsWith(' symbolID') ? key.split('/').length : Number.MAX_SAFE_INTEGER)
+    const entries = Object.entries(options.overrides ?? {}).sort(([a], [b]) => depthOf(a) - depthOf(b))
     const set: string[] = []
+    // Overrides inside a swapped layer kept from before the swap.
+    let carried = 0
     const missing: string[] = []
     // Values found nowhere, e.g. a colour variable's name mistyped, by their overrides.
     const unknown: Record<string, string> = {}
@@ -540,6 +557,20 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
             unknown[key] = value
             continue
         }
+        // What the swapped layer shows inside it, e.g. a layout's ghost `Second Action` and its label, which Sketch
+        // drops with the symbol: kept where the new symbol has a layer of the same name. Swaps come first, so the
+        // overrides given besides win.
+        const slot = property === 'symbolID' ? ending[0].names.join('/') : undefined
+        // Only what differs from the swapped symbol's own, e.g. the layout's ghost look on its button: not the symbol's
+        // own look, e.g. a selected row's colour, when it's swapped for a plain row.
+        const swappedFrom = slot === undefined ? undefined : doc.getSymbolMasterWithID(String(override.value))
+        const own = swappedFrom ? ownValuesOf(doc, swappedFrom) : new Map<string, string>()
+        const inside = slot === undefined
+            ? []
+            : named
+                .filter((entry) => entry.names.join('/').startsWith(`${slot}/`))
+                .filter((entry) => own.get(`${entry.names.slice(slot.split('/').length).join('/')} ${entry.override.property}`) !== valueKeyOf(entry.override))
+                .map((entry) => ({ path: entry.names.join('/'), property: entry.override.property, value: entry.override.value as unknown, swatch: entry.override.swatchValue, shown: describeValue(doc, entry.override) }))
         if (resolved.swatch) {
             override.swatchValue = resolved.swatch
         } else {
@@ -548,19 +579,48 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
         set.push(key)
         if (property === 'symbolID') {
             named = namedOverrides(doc, instance).filter((entry) => entry.override.editable)
+            // Nested swaps first, e.g. a button's icon, which bring the overrides inside them.
+            const ordered = [...inside].sort((a, b) => Number(b.property === 'symbolID') - Number(a.property === 'symbolID'))
+            for (const before of ordered) {
+                const now = named.find((entry) => entry.names.join('/') === before.path && entry.override.property === before.property)
+                if (!now) {
+                    continue
+                }
+                // A style of another component's, e.g. an input's body on a select swapped in for it, is the old
+                // symbol's look, not one the new one has: kept only within a component, e.g. a ghost button's.
+                const shownNow = describeValue(doc, now.override)
+                if ((before.property === 'layerStyle' || before.property === 'textStyle') && shownNow !== '(its own)' && shownNow.split('/')[0] !== before.shown.split('/')[0]) {
+                    continue
+                }
+                if (before.swatch) {
+                    if (now.override.swatchValue?.id !== before.swatch.id) {
+                        now.override.swatchValue = before.swatch
+                        carried++
+                    }
+                } else if (before.value !== undefined && String(now.override.value) !== String(before.value)) {
+                    now.override.value = before.value as string
+                    carried++
+                }
+                if (before.property === 'symbolID') {
+                    named = namedOverrides(doc, instance).filter((entry) => entry.override.editable)
+                }
+            }
         }
     }
     // As Sketch resizes an instance whose texts change in the app, so a script reads its new size, e.g. a list item's
-    // that grows with a longer description. A width the design gave it, e.g. a full-width button's, it keeps.
+    // that grows with a longer description. A width the design gave it, e.g. a full-width button's, it keeps, and a
+    // height at least, e.g. a field's taller textarea, which shows more of its text.
     if (set.length && typeof instance.resizeWithSmartLayout === 'function') {
         const symbol = instance.master
-        const chosen = symbol && Math.abs(instance.frame.width - symbol.frame.width) > 0.5 ? instance.frame.width : undefined
+        const chosenWidth = symbol && Math.abs(instance.frame.width - symbol.frame.width) > 0.5 ? instance.frame.width : undefined
+        const chosenHeight = symbol && Math.abs(instance.frame.height - symbol.frame.height) > 0.5 ? instance.frame.height : undefined
         instance.resizeWithSmartLayout()
-        if (chosen !== undefined && Math.abs(instance.frame.width - chosen) > 0.5) {
-            instance.frame = { ...instance.frame, width: chosen }
+        const kept = { width: chosenWidth ?? instance.frame.width, height: Math.max(chosenHeight ?? 0, instance.frame.height) }
+        if (Math.abs(instance.frame.width - kept.width) > 0.5 || Math.abs(instance.frame.height - kept.height) > 0.5) {
+            instance.frame = { ...instance.frame, ...kept }
         }
     }
-    const notFound = { ...(Object.keys(unknown).length ? { unknown } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}) }
+    const notFound = { ...(carried ? { kept: carried } : {}), ...(Object.keys(unknown).length ? { unknown } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}) }
     // Its frame once laid out, to place what's beside it, e.g. a button's after a longer label.
     const { x, y, width, height } = instance.frame
     const frame = { x, y, width, height }
@@ -571,9 +631,30 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
     return { set, frame, ...notFound }
 }
 
+/** A symbol's own overrides' values, by their layers' names and properties, as an instance of it shows them. */
+function ownValuesOf(doc: sketch.Document, master: sketch.SymbolMaster): Map<string, string> {
+    // An instance has its overrides only in a document: on a page while it's read.
+    const probe = master.createNewInstance()
+    probe.parent = doc.pages[0]
+    try {
+        return new Map(namedOverrides(doc, probe).map(({ override, names }) => [`${names.join('/')} ${override.property}`, valueKeyOf(override)]))
+    } finally {
+        probe.remove()
+    }
+}
+
+/** An override's value to compare: its colour variable's, else its value. */
+function valueKeyOf(override: sketch.Override): string {
+    return override.swatchValue ? `swatch:${override.swatchValue.id}` : String(override.value as unknown)
+}
+
 /** An override's value as it's set: a style's, a symbol's or a colour variable's name, a text, or `image`. */
 function describeValue(doc: sketch.Document, override: sketch.Override): string {
     const value = override.value as unknown
+    // None set, e.g. a layer style or a colour of a design's own symbol, whose layer has none shared: its own shows.
+    if (value === undefined || value === null || (value === '' && override.property !== 'stringValue')) {
+        return override.swatchValue?.name ?? '(its own)'
+    }
     if (override.property.startsWith('color:')) {
         return override.swatchValue?.name ?? String(value)
     }
@@ -596,11 +677,6 @@ function describeValue(doc: sketch.Document, override: sketch.Override): string 
     }
 }
 
-/**
- * Makes a logo's symbol from its layers, e.g. a mark and a wordmark, as `Adaptive Layout/Brand` is made: a stack sized
- * to fit, holding one frame, also a stack sized to fit, with each layer in a frame of its own size, so the stacks
- * don't squeeze a drawing. Swapped into a layout's `Brand`, it takes its own size there. Returns its `symbolId`.
- */
 /** A layer's texts, and those in it, at a scale: their size, line height and letter spacing, as the file has them. */
 function scaleTexts(layer: sketch.Layer, scale: number) {
     if (layer.type === 'Text') {
@@ -623,6 +699,12 @@ function scaleTexts(layer: sketch.Layer, scale: number) {
     childrenOf(layer).forEach((child) => scaleTexts(child, scale))
 }
 
+/**
+ * Makes a logo's symbol from its layers, in reading order, e.g. a mark and then a wordmark, as `Adaptive Layout/Brand`
+ * is made: a stack sized to fit, holding one frame, also a stack sized to fit, with each layer in a frame of its own
+ * size, so the stacks don't squeeze a drawing. Swapped into a layout's `Brand`, it takes its own size there. The check
+ * leaves its texts be, as the app shows a logo as a picture. Returns its `symbolId`.
+ */
 export function makeLogo(options: LogoOptions): string {
     const doc = openDocument(options.document)
     const layers = options.layers.map((id) => {
@@ -658,6 +740,9 @@ export function makeLogo(options: LogoOptions): string {
         copy.frame = { x: 0, y: 0, ...size }
         if (scale !== 1) {
             scaleTexts(copy, scale)
+            // A text sized again takes the box its new size gives it, which can start elsewhere, e.g. a group's.
+            copy.frame = { x: 0, y: 0, width: copy.frame.width, height: copy.frame.height }
+            box.frame = { ...box.frame, width: copy.frame.width, height: copy.frame.height }
         }
         box.horizontalSizing = sketch.FlexSizing.Fixed
         box.verticalSizing = sketch.FlexSizing.Fixed
@@ -672,6 +757,7 @@ export function makeLogo(options: LogoOptions): string {
     master.verticalSizing = sketch.FlexSizing.Fit
     row.stackLayout.apply()
     master.stackLayout.apply()
+    sketch.Settings.setLayerSettingForKey(master, LOGO, true)
     return JSON.stringify({ name: master.name, symbolId: master.symbolId, width: master.frame.width, height: master.frame.height })
 }
 
@@ -736,4 +822,83 @@ export function setFontWeight(options: WeightOptions): string {
         }
     }
     return JSON.stringify({ faces, ...(missing.length ? { missing } : {}) })
+}
+
+/**
+ * Makes a text style of the design's own at another size from one it has, e.g. `Figure/Tablet` from `Figure/Laptop`,
+ * which `theme-files.mjs` then writes as the class's tablet size: the same font, colour and case, at `fontSize`, with
+ * `lineHeight` or the style's line height in proportion. A style of that name already is changed instead.
+ */
+export function addTextStyleSize(options: TextStyleSizeOptions): string {
+    const doc = openDocument(options.document)
+    const own = (name: string) => doc.sharedTextStyles.find((style) => style.name === name && !style.getLibrary())
+    const from = own(options.from)
+    if (!from) {
+        throw new Error(`No text style ${options.from} of the document's own`)
+    }
+    // Through a text in the style, as a style's own measures aren't read back or set.
+    const text = new sketch.Text({ parent: doc.selectedPage, text: 'Aa', frame: { x: -9999, y: -9999, width: 100, height: 40 } })
+    text.sharedStyle = from
+    text.style.syncWithSharedStyle(from)
+    // Its measures as the style's JSON gives them: its fontSize reads NaN.
+    const measures = (text.style as unknown as { toJSON(): { fontSize?: number, lineHeight?: number | null } }).toJSON()
+    const size = measures.fontSize ?? options.fontSize
+    const lineHeight = options.lineHeight ?? (measures.lineHeight ? Math.round((measures.lineHeight * options.fontSize) / size) : null)
+    text.sharedStyle = null
+    text.style.fontSize = options.fontSize
+    text.style.lineHeight = lineHeight
+    const existing = own(options.name)
+    if (existing) {
+        existing.style = text.style
+        existing.getAllInstancesLayers().forEach((layer) => layer.style.syncWithSharedStyle(existing))
+    } else {
+        sketch.SharedStyle.fromStyle({ name: options.name, style: text.style, document: doc })
+    }
+    text.remove()
+    const made = own(options.name)
+    return JSON.stringify({ name: options.name, id: made?.id, from: { fontSize: size }, fontSize: options.fontSize, lineHeight, changed: !!existing })
+}
+
+/**
+ * Places a picture from a file at its own proportions, or covering a box, cropped: with only a width or a height, the
+ * other follows the picture; with both, it fills a rectangle of that size, as CSS's `object-fit: cover`, which a
+ * frame's own shape, e.g. a mask, can cut further. Returns its ID, its frame and the picture's own size, in pixels:
+ * a picture far bigger than twice its frame makes the design heavy, so make it smaller before placing it.
+ */
+export function placePicture(options: PictureOptions): string {
+    const doc = openDocument(options.document)
+    const parent = doc.getLayerWithID(options.parent) as sketch.Group | undefined
+    if (!parent) {
+        throw new Error(`No layer ${options.parent} in the document to place it in`)
+    }
+    const name = options.name ?? options.path.replace(/^.*\//, '').replace(/\.[^.]+$/, '')
+    const image = new sketch.Image({ image: options.path, name, parent })
+    const own = (image.image as { size?: { width: number, height: number } } | undefined)?.size
+    if (!own?.width || !own.height) {
+        image.remove()
+        throw new Error(`Can't read the picture ${options.path}`)
+    }
+    const { x, y, width, height } = options.frame
+    let placed: sketch.Layer = image
+    if (width !== undefined && height !== undefined) {
+        // Covering the box: a rectangle filled with the picture, which Sketch crops to it.
+        const cover = new sketch.ShapePath({ parent, name, frame: { x, y, width, height } })
+        cover.style.fills = [{ fillType: sketch.Style.FillType.Pattern, pattern: { patternType: sketch.Style.PatternFillType.Fill, image: image.image as sketch.FillImage } }]
+        cover.style.borders = []
+        image.remove()
+        placed = cover
+    } else {
+        const w = width ?? (height !== undefined ? (height * own.width) / own.height : own.width)
+        const h = height ?? (w * own.height) / own.width
+        image.frame = { x, y, width: Math.round(w * 100) / 100, height: Math.round(h * 100) / 100 }
+    }
+    const frame = placed.frame
+    // How much bigger than it needs to be: a cover needs the picture's shorter fit.
+    const scale = Math.min(own.width / frame.width, own.height / frame.height)
+    return JSON.stringify({
+        id: placed.id,
+        frame: { x: frame.x, y: frame.y, width: frame.width, height: frame.height },
+        picture: own,
+        ...(scale > 2.5 ? { tooBig: `${Math.round(scale * 10) / 10}× its frame: make it about twice its frame's size before placing it` } : {})
+    })
 }

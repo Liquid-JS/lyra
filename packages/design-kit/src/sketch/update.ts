@@ -90,6 +90,10 @@ function syncWithKit(doc: sketch.Document): string {
         if (wanted !== undefined && wanted === before) {
             return
         }
+        // The texts' own alignments, e.g. a price aligned right, which Sketch's sync puts back to the style's.
+        const aligned = kind === 'textStyles'
+            ? shared.getAllInstancesLayers().map((layer) => ({ layer, alignment: layer.style.alignment, verticalAlignment: layer.style.verticalAlignment }))
+            : []
         // Sketch's sync needs it to be the active app, with the design in front, and throws otherwise.
         let threw = false
         try {
@@ -100,6 +104,10 @@ function syncWithKit(doc: sketch.Document): string {
         } catch (error) {
             threw = true
             windowless ||= /currentDocument/.test(String(error))
+        }
+        for (const { layer, alignment, verticalAlignment } of aligned) {
+            layer.style.alignment = alignment
+            layer.style.verticalAlignment = verticalAlignment
         }
         const after = lookIn(doc, shared)
         if (after !== before) {
@@ -179,8 +187,14 @@ function repointerOf(doc: sketch.Document) {
                 }
             }
             if (layer.sharedStyle?.id === shared.id) {
+                // Its own alignment, e.g. a price aligned right, which isn't the kit's to change.
+                const { alignment, verticalAlignment } = layer.style
                 layer.sharedStyle = current
                 layer.style.syncWithSharedStyle(current)
+                if (layer.type === 'Text') {
+                    layer.style.alignment = alignment
+                    layer.style.verticalAlignment = verticalAlignment
+                }
             }
         }
         return true

@@ -21,6 +21,22 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         }
     }
 
+    /**
+     * The symbol for one named short of a part's place in it, e.g. `Button Group Toggle/Large/Rectangle` for toggles,
+     * which are `…/First`, `…/Middle` or `…/Last`: the one that ends as the instance's own symbol does.
+     */
+    const completed = (own: string | undefined, library: sketch.Library | null): sketch.SymbolMaster | undefined => {
+        const short = options.symbol
+        if (!short || !own) {
+            return undefined
+        }
+        const fits = (name: string) => {
+            const rest = name.startsWith(`${short}/`) ? name.slice(short.length + 1) : ''
+            return !!rest && !rest.includes('/') && own.endsWith(`/${rest}`)
+        }
+        return doc.getSymbols().find((master) => fits(master.name)) ?? library?.getImportableSymbolReferencesForDocument(doc).find((reference) => fits(reference.name))?.import()
+    }
+
     /** The kit's symbol a starter holds: its one layer, an instance of the kit's. */
     const heldBy = (master: sketch.SymbolMaster | undefined) => {
         const only = master && isKits(master.name) && master.layers.length === 1 ? master.layers[0] : undefined
@@ -48,22 +64,24 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         // change, e.g. a field's label as it goes to its Error symbol.
         if (!held?.master) {
             importTarget(instance.master?.getLibrary() ?? null)
-            if (!target || !options.symbol) {
+            const swapTo = target ?? completed(instance.master?.name, instance.master?.getLibrary() ?? null)
+            if (!swapTo || !options.symbol) {
                 return
             }
-            const swapped = target.createNewInstance()
+            const swapped = swapTo.createNewInstance()
             swapped.parent = parent
             swapped.index = instance.index
             swapped.name = instance.name
-            swapped.frame = frameFor(instance, target)
+            swapped.frame = frameFor(instance, swapTo)
             restoreOverrides(doc, swapped, savedOverrides(doc, instance))
             swapped.resizeWithSmartLayout()
-            unwrapped.push({ from: instance.master?.name ?? '', to: target.name, id: swapped.id, was: instance.id })
+            unwrapped.push({ from: instance.master?.name ?? '', to: swapTo.name, id: swapped.id, was: instance.id })
             instance.remove()
             return
         }
         importTarget(instance.master?.getLibrary() ?? null)
-        if (options.symbol && !target) {
+        const goal = target ?? completed(held.master.name, instance.master?.getLibrary() ?? null)
+        if (options.symbol && !goal) {
             throw new Error(`No symbol ${options.symbol} in the document or the kit's library`)
         }
         const prefix = `${held.name}/`
@@ -72,7 +90,7 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         const outer = savedOverrides(doc, instance)
             .filter((saved) => saved.key.startsWith(prefix))
             .map((saved): SavedOverride => ({ ...saved, key: saved.key.slice(prefix.length), depth: saved.depth - 1 }))
-        const symbol = target ?? (swap ? doc.getSymbolMasterWithID(String(swap.value)) : undefined) ?? held.master
+        const symbol = goal ?? (swap ? doc.getSymbolMasterWithID(String(swap.value)) : undefined) ?? held.master
         const made = symbol.createNewInstance()
         made.parent = parent
         made.index = instance.index

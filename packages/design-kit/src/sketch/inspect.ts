@@ -44,11 +44,12 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         }
         return paint.swatch ? paint.swatch.name : paint.color
     }
-    // The pictures fills show, each written once, by its image, e.g. a photo used on several screens.
+    // The pictures fills show, each written once for each size it's shown at, e.g. a photo used on several screens,
+    // which a smaller layer crops otherwise.
     const pictures = new Map<string, string>()
     /**
      * An image fill's picture, written to the `svg` folder as its layer shows it, at 2×, named by the first layer that
-     * shows it: `image <file>`. Sketch's API doesn't give a fill's original file.
+     * shows it at that size: `image <file>`. Sketch's API doesn't give a fill's original file.
      */
     const pictureOf = (paint: sketch.Fill, layer: sketch.Layer | undefined): string | undefined => {
         const image = paint.pattern?.image
@@ -56,7 +57,8 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         if (!folder || !image || !('id' in image) || !layer) {
             return undefined
         }
-        let file = pictures.get(image.id)
+        const key = `${image.id} ${round(layer.frame.width)}×${round(layer.frame.height)}`
+        let file = pictures.get(key)
         if (!file) {
             const base = cssNameOf(layer.name) || 'picture'
             let name = base
@@ -67,7 +69,7 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
             const filename = `${name}@2x.png`
             sketch.export(layer, { formats: 'png', output: folder, overwriting: true, filename, scales: '2' })
             file = `${folder.replace(/\/$/, '')}/${filename}`
-            pictures.set(image.id, file)
+            pictures.set(key, file)
         }
         return `image ${file}`
     }
@@ -114,6 +116,12 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         sketch.export(layer, { formats: format, output: folder, overwriting: true, filename, ...(format === 'png' ? { scales: '2' } : {}) })
         return `${folder.replace(/\/$/, '')}/${filename}`
     }
+    /** The drawings in a layer not read, beyond `depth`, written to the `svg` folder: their files. */
+    const drawingsIn = (layer: sketch.Layer): string[] =>
+        childrenOf(layer).filter((child) => !child.hidden).flatMap((child) => {
+            const file = exported(child)
+            return file ? [file] : drawingsIn(child)
+        })
     /**
      * A drawing's colours that are colour variables, as its SVG writes them, e.g. `#A8BAE8`, with the variable as CSS:
      * the theme's, e.g. `var(--color-primary-500)`, or the design's own, e.g. `var(--sodalite-wash)`.
@@ -234,6 +242,20 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
                 css: `display: flex; flex-direction: ${direction}; gap: ${stack.gap}px; padding: ${padding}; align-items: ${flexValue(align)}; justify-content: ${flexValue(justify)}`
             }
         }
+        // A picture bigger than its parent, which crops it, by its place in the parent.
+        const parent = layer.parent as sketch.Layer | undefined
+        if (layer.type === 'Image' && parent && parent.type !== 'Page' && parent.frame.width > 0 && parent.frame.height > 0) {
+            const { x, y, width, height } = layer.frame
+            const box = parent.frame
+            if (x < -0.5 || y < -0.5 || x + width > box.width + 0.5 || y + height > box.height + 0.5) {
+                const percent = (value: number, of: number) => Math.round((value / of) * 1000) / 10
+                const left = percent(x, box.width)
+                const top = percent(y, box.height)
+                const wide = percent(width, box.width)
+                const tall = percent(height, box.height)
+                inspected.crop = { left, top, width: wide, height: tall, css: `position: absolute; left: ${left}%; top: ${top}%; width: ${wide}%; height: ${tall}%` }
+            }
+        }
         const file = depth > 0 ? exported(layer) : undefined
         if (file) {
             inspected.file = file
@@ -272,6 +294,11 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
             if (count) {
                 inspected.more = count
             }
+            // Its drawings are written all the same, as `svg` asks for every drawing.
+            const deeper = options.svg ? drawingsIn(layer) : []
+            if (deeper.length) {
+                inspected.deeper = deeper
+            }
             return inspected
         }
         const children = childrenOf(layer)
@@ -294,7 +321,7 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
             origin = { x: origin.x + at.frame.x, y: origin.y + at.frame.y }
         }
         const inspected = visit(layer, origin, 1)
-        return options.outline ? (inspected ? outlineOf(inspected) : '') : JSON.stringify(inspected ?? null)
+        return options.outline ? (inspected ? outlineOf(inspected, 0, options.fullTexts) : '') : JSON.stringify(inspected ?? null)
     }
     const wanted = options.boards
     const boards = doc.pages
@@ -308,18 +335,18 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         : []
     boards.push(...symbols)
     const read = boards.map(({ page, board }) => ({ page, ...visit(board, { x: 0, y: 0 }) }))
-    return options.outline ? read.map((board) => outlineOf(board as InspectedLayer)).join('\n') : JSON.stringify(read)
+    return options.outline ? read.map((board) => outlineOf(board as InspectedLayer, 0, options.fullTexts)).join('\n') : JSON.stringify(read)
 }
 
 /**
  * A layer and what's in it as lines, indented by depth: its name and type, its frame, its style or symbol with its
  * overrides, its text and font, and its stack as CSS, e.g. `Card · Group · 24,120 384×260 · Card/Outline`.
  */
-function outlineOf(layer: InspectedLayer, depth = 0): string {
-    // A text's first words, e.g. a paragraph's: the JSON has it whole.
+function outlineOf(layer: InspectedLayer, depth = 0, fullTexts = false): string {
+    // A text's first words, e.g. a paragraph's, unless asked for whole: the JSON has it whole.
     const shortText = (text: string) => {
         const flat = text.replace(/\s+/g, ' ')
-        return flat.length > 60 ? `${flat.slice(0, 60)}…` : flat
+        return flat.length > 60 && !fullTexts ? `${flat.slice(0, 60)}…` : flat
     }
     const parts = [
         `${layer.name} · ${layer.type}`,
@@ -335,10 +362,12 @@ function outlineOf(layer: InspectedLayer, depth = 0): string {
         layer.overrides ? Object.entries(layer.overrides).map(([key, value]) => `${key}=${String(value)}`).join('; ') : undefined,
         layer.looks ? `as drawn: ${Object.entries(layer.looks).map(([key, value]) => `${key}=${value}`).join('; ')}` : undefined,
         layer.more ? `${layer.more} more` : undefined,
+        layer.deeper ? `drawings in it written to ${layer.deeper.join(', ')}` : undefined,
+        layer.crop ? `cropped by its parent: ${layer.crop.css}` : undefined,
         layer.shapes ? `a drawing of ${layer.shapes} shapes` : undefined,
         layer.file,
         layer.colours ? `colours ${Object.entries(layer.colours).map(([hex, css]) => `${hex} ${css}`).join(', ')}` : undefined
     ]
     const line = `${'  '.repeat(depth)}${parts.filter(Boolean).join(' · ')}`
-    return [line, ...(layer.layers ?? []).map((child) => outlineOf(child, depth + 1))].join('\n')
+    return [line, ...(layer.layers ?? []).map((child) => outlineOf(child, depth + 1, fullTexts))].join('\n')
 }

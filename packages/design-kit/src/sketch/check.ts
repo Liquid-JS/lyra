@@ -2,7 +2,7 @@ import sketch = require('sketch')
 
 import type { CheckFinding, CheckOptions, CheckRow, KitCheck } from '../kit.ts'
 import { cssNameOf, ownClassOf } from '../names.ts'
-import { childrenOf, fileFormatOf, hexOf, isLocal, isMirroredBoard, openDocument, readSetting, shownText, unmirrored } from './document.ts'
+import { childrenOf, fileFormatOf, hexOf, isLocal, isLogo, isMirroredBoard, openDocument, readSetting, shownText, unmirrored } from './document.ts'
 import type { FileLayer } from './file-format.ts'
 
 /** A CSS colour, `#rgb`, `#rrggbb`, `#rrggbbaa` or `rgb(…)`, as `#rrggbbaa`, as the API gives colours. */
@@ -662,6 +662,10 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
         if (covered.has(layer.id)) {
             return
         }
+        // A logo's symbol, which the app shows as a picture, e.g. an SVG: its instances are the own component.
+        if (layer.type === 'SymbolMaster' && isLogo(layer)) {
+            return
+        }
         if (isChart(layer)) {
             describeChart(layer as sketch.Group)
             // What it draws is the chart's; a component in it, e.g. a button, is checked as usual.
@@ -730,6 +734,28 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 layer,
                 `A page indicator of ${dots.length} dots${current >= 0 ? `, dot ${current + 1} current` : ''}`,
                 `Lyra's nb-page-indicator with [count]="${dots.length}" and [page]="${Math.max(0, current)}", in the status of the current dot's style: it draws the dots.`
+            )
+        }
+        // Crumbs side by side: a trail, the last of them the current page.
+        const crumbs = partsOf('Breadcrumb').sort((a, b) => a.frame.x - b.frame.x)
+        if (crumbs.length >= 2) {
+            const links = crumbs.filter((crumb) => unmirrored(crumb.master?.name ?? '').startsWith('Breadcrumb/Link')).length
+            add(
+                'Composed',
+                layer,
+                `A trail of ${crumbs.length} breadcrumbs, ${links} of them links`,
+                'Lyra\'s nb-breadcrumbs with an nb-breadcrumb for each, in their order, a link\'s holding its <a routerLink>: it draws the separators between them and marks the last as the current page.'
+            )
+        }
+        // Table of contents entries stacked: one list, the nested ones under the entry before them.
+        const entries = partsOf('Table of Contents Entry')
+        if (entries.length >= 2) {
+            const nested = entries.filter((entry) => unmirrored(entry.master?.name ?? '').startsWith('Table of Contents Entry/Nested')).length
+            add(
+                'Composed',
+                layer,
+                `A table of contents of ${entries.length} entries, ${nested} of them nested`,
+                'Lyra\'s nb-toc over the content whose headings they name, h2s and the h3s under them: it lists them in their order and marks the current one as the page scrolls.'
             )
         }
         // A button group's toggles side by side, e.g. a two-way switch: the group, in their order.

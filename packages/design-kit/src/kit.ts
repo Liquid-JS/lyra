@@ -132,6 +132,11 @@ export interface Layer {
      * narrower, e.g. a slider's thumb.
      */
     floats?: boolean
+    /**
+     * A box that holds its parts at a place, e.g. a slider's end label at the track's end: it keeps its size, its end
+     * pinned to that edge, or its middle at its share of its parent, as its parent is drawn wider or narrower.
+     */
+    anchored?: { along: 'x' | 'y', at: 'end' | 'center' }
     clip?: boolean
     children: Layer[]
 }
@@ -281,6 +286,11 @@ export interface ThemedSymbol {
     tints?: Record<string, { variable: string, swatch?: string }>
     /** Its own texts' colours a component's colour variable sets, by layer name, as `tints`, e.g. a chat message's text. */
     texts?: Record<string, { variable: string, swatch?: string }>
+    /**
+     * A table cell, as tall as its row rather than its content, so a design can draw it as tall as the row's tallest:
+     * the theme keeps the room around its content, e.g. a taller text grows it, as it grows the row in the browser.
+     */
+    cell?: true
 }
 
 export interface ThemeOptions {
@@ -291,9 +301,9 @@ export interface ThemeOptions {
     name?: string
     /**
      * The theme's own variables, the whole theme: the recorded ones, with what was changed on the Theme board, without
-     * them. With `merge`, only those to change, over the recorded ones.
+     * them. With `merge`, only those to change, over the recorded ones, and `null` for one to go back to the base's.
      */
-    theme?: Record<string, string>
+    theme?: Record<string, string | null>
     /** Applies `theme` over the recorded theme, e.g. a few contrast fixes, rather than as the whole theme. */
     merge?: boolean
     /** Whether to update the starters boards and the Theme board, by default. */
@@ -367,7 +377,8 @@ export interface InspectOptions {
      * A folder to export the design's own drawings to, e.g. a logo or an illustration, as SVG, and its pictures as PNG,
      * each named by its layer's name, e.g. `river-ribbon.svg`; each drawing's `file` names its file, and its `colours`
      * which of its colours are colour variables, as CSS, e.g. `#A8BAE8` → `var(--sodalite-wash)`. A picture a layer is
-     * filled with goes there as its layer shows it, at 2×, once, and the fill reads `image <file>`.
+     * filled with goes there as its layer shows it, at 2×, once for each size it's shown at, and the fill reads `image
+     * <file>`. A layer exported alone isn't clipped by what masks it: its frame says where it is on the screen.
      */
     svg?: string
     /**
@@ -376,6 +387,8 @@ export interface InspectOptions {
      * it whole, e.g. for a `layer`.
      */
     outline?: boolean
+    /** Gives the outline's texts whole, e.g. to take a page's copy from it. */
+    fullTexts?: boolean
     /**
      * Reads a drawing's shapes too, e.g. a pattern's hundred lines: otherwise a group or frame that holds only shapes is
      * one layer, with their number in `shapes`, which `svg` exports as a whole.
@@ -415,6 +428,13 @@ export interface InspectedLayer {
     layers?: InspectedLayer[]
     /** How many layers it holds that weren't read, beyond `depth`. */
     more?: number
+    /** The drawings beyond `depth` written to the `svg` folder all the same, with their files. */
+    deeper?: string[]
+    /**
+     * A picture placed bigger than its parent shows it, e.g. a photo cropped by an arch: its place in its parent as
+     * percentages of the parent's size, as CSS takes them for an `img` in a box that clips it.
+     */
+    crop?: { left: number, top: number, width: number, height: number, css: string }
     /** A drawing's shapes, read as one layer: how many it holds. */
     shapes?: number
     /** The file a drawing of the design's own was exported to, with `svg`. */
@@ -433,7 +453,10 @@ export interface UnwrapOptions {
     document: string
     /** The starters to unwrap, or the frames and groups that hold them, by ID: the selected ones by default. */
     layers?: string[]
-    /** The symbol to swap each for, with its look, e.g. `Tag/Small/Plain`; the one it holds by default. */
+    /**
+     * The symbol to swap each for, with its look, e.g. `Tag/Small/Plain`; the one it holds by default. One named short of
+     * a part's place, e.g. `Button Group Toggle/Large/Rectangle`, is each one's in its own place, e.g. `…/First`.
+     */
     symbol?: string
     /**
      * The width to give each, e.g. a full-width button's, once Sketch has laid it out: one set in the same script
@@ -484,9 +507,39 @@ export interface WeightOptions {
     styles?: string[]
     weight: number
 }
+/** A text style of the design's own made at another size from one it has, e.g. `Figure/Tablet` from `Figure/Laptop`. */
+export interface TextStyleSizeOptions {
+    document: string
+    /** The style it's made from, e.g. `Figure/Laptop`. */
+    from: string
+    /** The new style's name, e.g. `Figure/Tablet`; one of that name is changed instead. */
+    name: string
+    fontSize: number
+    /** Its line height, in px; by default, the style's in proportion to the size. */
+    lineHeight?: number
+}
+
+/** A picture from a file, placed at its own proportions, or covering a frame, cropped, as CSS's `object-fit: cover`. */
+export interface PictureOptions {
+    document: string
+    /** The file's path, e.g. a photo's. */
+    path: string
+    /** The frame or board to place it in, by ID. */
+    parent: string
+    /**
+     * Where and how big: with a width alone or a height alone, the other follows the picture's proportions; with both,
+     * the picture covers that box, cropped.
+     */
+    frame: { x: number, y: number, width?: number, height?: number }
+    name?: string
+}
+
 export interface LogoOptions {
     document: string
-    /** The logo's layers, by ID, from the start: e.g. its mark and its wordmark. They're copied; they stay where they are. */
+    /**
+     * The logo's layers, by ID, in reading order: e.g. its mark and then its wordmark, which a left-to-right design shows
+     * mark first. They're copied; they stay where they are.
+     */
     layers: string[]
     /** The symbol's name, e.g. `Brand/Saltwake`. */
     name: string

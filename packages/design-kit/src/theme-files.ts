@@ -109,6 +109,8 @@ interface FileDocument {
     sharedSwatches?: { objects?: Array<{ do_objectID: string, name: string, value?: FileColour }> }
     // A library's, e.g. the kit's, with the design's copy of it.
     foreignSwatches?: Array<{ localSwatch?: { do_objectID: string, name: string } }>
+    // The kit's text styles the design uses.
+    foreignTextStyles?: Array<{ localSharedStyle?: { name: string } }>
 }
 
 function readDocument(file: string): FileDocument {
@@ -206,7 +208,12 @@ const rem = (pixels: number) => `${Math.round((pixels / 16) * 10000) / 10000}rem
  */
 function typographyCss(document: FileDocument, theme: RecordedTheme, colours: ReturnType<typeof ownColours>): { css: string, notes: string[] } | undefined {
     const styles = document.layerTextStyles?.objects ?? []
-    if (!styles.length) {
+    // The kit's Display, which has no class of Lyra's as headings have, where the design uses it, and no style of its
+    // own takes that class's name, e.g. `Display/Laptop`.
+    const display =
+        (document.foreignTextStyles ?? []).some((foreign) => foreign.localSharedStyle?.name.startsWith('Display/')) &&
+        !styles.some((style) => /^display(\/|$)/i.test(style.name.trim()))
+    if (!styles.length && !display) {
         return undefined
     }
     const swatchNames = new Map<string, string>([
@@ -222,6 +229,16 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         `/* Each starts with the theme's ID, ${theme.id}, so the app's own classes keep their names. */`,
         '/* Styles named for a size, e.g. Greeting/Laptop and Greeting/Phone, are one class that changes at Lyra\'s breakpoints, and a class per size that doesn\'t, e.g. .acme-greeting-phone. */'
     ]
+    if (display) {
+        const measures = ['font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-transform']
+        lines.push(
+            '',
+            '/* The kit\'s Display, which has no class of Lyra\'s: the theme\'s display variables, its colour by a text class, e.g. text-hint. */',
+            `.${theme.id}-display {`,
+            ...measures.map((measure) => `  ${measure}: var(--text-display-${measure});`),
+            '}'
+        )
+    }
     const declarationsOf = (style: FileTextStyle): string[] => {
         const attributes = style.value.textStyle?.encodedAttributes
         const font = attributes?.MSAttributedStringFontAttribute?.attributes

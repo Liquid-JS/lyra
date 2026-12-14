@@ -128,8 +128,18 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const changedStyles = new Set<string>()
 
     const recorded = readSetting<RecordedTheme>(doc, 'lyra-theme') ?? ({} as RecordedTheme)
+    // A value that isn't CSS would fail late, after changing much: say so before applying anything. With `merge`, a
+    // variable given `null` goes back to the base theme's value.
+    const passed = Object.entries((options.theme ?? {}) as Record<string, unknown>)
+    const reverted = options.merge ? passed.filter(([, value]) => value === null).map(([name]) => name) : []
+    const invalid = passed.filter(([name, value]) => !reverted.includes(name) && !((typeof value === 'string' && value.trim()) || (typeof value === 'number' && Number.isFinite(value))))
+    if (invalid.length) {
+        throw new Error(`Nothing applied: ${invalid.map(([name, value]) => `${name} is ${JSON.stringify(value) ?? String(value)}`).join(', ')}. A value is CSS text, e.g. '1rem' or 'var(--color-primary-500)'; with merge: true, null puts a variable back to the base theme's value.`)
+    }
     // The theme to apply: the one given, whole, or with `merge`, the recorded one with the given variables over it.
-    const theme = options.theme && options.merge ? { ...recorded.variables, ...options.theme } : options.theme
+    const asText = (variables: Record<string, unknown>): Record<string, string> =>
+        Object.fromEntries(Object.entries(variables).filter(([name]) => !reverted.includes(name)).map(([name, value]): [string, string] => [name, String(value)]))
+    const theme = options.theme && options.merge ? asText({ ...recorded.variables, ...options.theme }) : options.theme && asText(options.theme)
     // The Lyra theme the theme is made over, as the Theme Editor starts from one: the kit's, or another, e.g. dark. The
     // kit is drawn in its own; a theme given without a base is made over the kit's, one recorded over the base it
     // recorded.
@@ -389,11 +399,17 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     }
     // How far each symbol's content ran past it before the theme, which a symbol's content can outgrow.
     const overflowsBefore = new Map<string, number>()
+    // And a table cell's room around its content, which it keeps.
+    const cellRoomBefore = new Map<string, number>()
     for (const symbol of mayMove) {
         const data = fileFormatOf(symbol)
         recordSizes(data)
         if (isStack(data)) {
             overflowsBefore.set(symbol.id, overflowOf(data))
+        }
+        const content = kit.symbols[symbol.name]?.cell ? cellContentOf(data) : undefined
+        if (content !== undefined) {
+            cellRoomBefore.set(symbol.id, symbol.frame.height - content)
         }
         await pace()
     }
@@ -654,6 +670,10 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // Faces a family lacks, by the weight wanted and the one shown, with the styles that want them and the variables
     // that give them that weight.
     const missingFaces = new Map<string, { styles: string[], variables: Set<string> }>()
+    // The variables parts give values of their own, by the typography whose style stands for them, e.g. `Subtitle/S2`.
+    const typographyApart = new Map<string, Set<string>>()
+    // And the typography each stands for, e.g. `subtitle-2`.
+    const typographyOfApart = new Map<string, string>()
     for (const shared of doc.sharedTextStyles) {
         const binding = kit.styles[shared.name] ?? { at: {}, follows: {} }
         const category = typographyOf(shared.name)
@@ -667,11 +687,33 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const style = text.style
         const before = textSignature(text)
         const { at, follows } = binding
-        // What the kit recorded the style follows; else, for a typography style, its typography's variables.
+        // The variables of parts a typography style stands for that the theme gives values of their own, e.g. a
+        // checkbox label's `checkbox-text-font-family`, which the style can't show.
+        const apart = new Set<string>()
+        // A typography style's own, which every colour of it shares: a part's own variable, e.g. a checkbox label's,
+        // doesn't change it, as it would only the colours that part uses. Else what the kit recorded it follows.
         const value = (measure: StyleMeasure) => {
             const bindings = follows[measure]
+            if (category) {
+                const typography = typographyValue(category, measure)
+                for (const one of bindings ?? []) {
+                    // The typography's own variables are what it takes, e.g. `text-label-letter-spacing`.
+                    if (variablesOf(one).every((variable) => variable.startsWith(`text-${category}-`))) {
+                        continue
+                    }
+                    const partValue = follow(at[measure], [one], shared.name)
+                    // A part's spacing in pixels, as the typography's: an `em` of its size.
+                    const em = measure === 'letterSpacing' && typeof partValue === 'string' ? /^(-?[\d.]+)em$/.exec(partValue.trim()) : null
+                    const typographySize = typographyValue(category, 'size')
+                    const theirs = em && typeof typographySize === 'number' ? parseFloat(em[1]) * typographySize : measure === 'letterSpacing' && partValue === 'normal' ? 0 : partValue
+                    if (typography !== undefined && theirs !== undefined && String(theirs) !== String(typography) && !/^(|inherit|initial|unset)$/.test(String(theirs).trim())) {
+                        variablesOf(one).forEach((variable) => apart.add(variable))
+                    }
+                }
+                return typography
+            }
             if (!bindings) {
-                return category ? typographyValue(category, measure) : undefined
+                return undefined
             }
             const followed = follow(at[measure], bindings, shared.name)
             // A case or a spacing left to inherit, e.g. `calendar-weekday-text-transform` by default, is what the kit drew.
@@ -735,10 +777,26 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         if (transform === 'none' || transform === 'uppercase' || transform === 'lowercase') {
             style.textTransform = transform
         }
+        if (apart.size) {
+            const prefix = shared.name.slice(0, shared.name.lastIndexOf('/'))
+            const listed = typographyApart.get(prefix) ?? new Set<string>()
+            apart.forEach((variable) => listed.add(variable))
+            typographyApart.set(prefix, listed)
+            if (category) {
+                typographyOfApart.set(prefix, category)
+            }
+        }
         const after = textSignature(text)
         if (after !== before) {
             shared.style = style
-            shared.getAllInstancesLayers().forEach((layer) => layer.style.syncWithSharedStyle(shared))
+            // A text's alignment is part of its style to Sketch, which a theme doesn't change: a text aligned right or
+            // centred in a design stays so, e.g. a price in a summary.
+            shared.getAllInstancesLayers().forEach((layer) => {
+                const { alignment, verticalAlignment } = layer.style
+                layer.style.syncWithSharedStyle(shared)
+                layer.style.alignment = alignment
+                layer.style.verticalAlignment = verticalAlignment
+            })
             counts.textStyles++
             changedStyles.add(`${shared.name}: ${before} → ${after}`)
             changedTextStyles.add(shared.name)
@@ -750,6 +808,11 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const groups = [...new Set(names.map((name) => name.split('/').slice(0, -1).join('/') || name))]
         const setBy = variables.size ? ` They take their weight from ${[...variables].join(', ')}.` : ''
         warnings.push(`Font: ${groups.join(', ')} (${names.length} styles) want ${face}.${setBy} Install that face, or set the weight to one the family has. A face installed as a family of its own, e.g. "IBM Plex Mono Medium" from static files, isn't one of the family's weights to Sketch: install files that Sketch lists under the family's own name, e.g. Google Fonts' static files.`)
+    }
+
+    for (const [prefix, variables] of typographyApart) {
+        const typography = typographyOfApart.get(prefix) ?? prefix.split('/')[0].toLowerCase().replace(/ /g, '-')
+        warnings.push(`Typography: ${prefix} took the typography's values, as its styles stand for every part in it, but some parts' own variables give other values: ${[...variables].slice(0, 4).join(', ')}${variables.size > 4 ? ` and ${variables.size - 4} more` : ''}. The app shows those parts so, the kit's ${prefix} styles don't. To draw them so too, give their texts a text style of your own; to change every part, set the typography's own variables, e.g. text-${typography}-font-size, rather than the parts'.`)
     }
 
     lap('text styles')
@@ -799,11 +862,31 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             // content runs past it, e.g. a slider's end label, and shows. A layer with a stack of its own, e.g. a
             // badge, is as big as its content and padding make it; an empty one, e.g. a chart's line, as its binding.
             if (binding.width || binding.height) {
+                // A height alone that a layer stretched to its frame's height has, e.g. a layout header's bar, is the
+                // height of the first frame up that isn't, e.g. the symbol's.
+                const heightOnly = !!binding.height && !binding.width
+                let tall: sketch.Layer = layer
+                const stretched = (each: sketch.Layer) => {
+                    const format = fileFormatOf(each)
+                    return format.verticalSizing === sketch.FlexSizing.Fill && !format.flexItem?.ignoreLayout && !!(each.parent as sketch.Layer | undefined)?.stackLayout
+                }
+                while (heightOnly && tall.id !== master.id && stretched(tall)) {
+                    tall = tall.parent as sketch.Layer
+                }
                 // A symbol's root stretches to the symbol, which takes the size, e.g. a progress bar's track's height.
-                const sized = layer.parent?.id === master.id && master.stackLayout ? master : layer
+                const sized = tall !== layer ? tall : layer.parent?.id === master.id && master.stackLayout ? master : layer
                 const frame = sized.frame
-                const width = binding.width ? followLength(at.width, binding.width, layer.name) : frame.width
-                const height = binding.height ? followLength(at.height, binding.height, layer.name) : frame.height
+                // A stack with parts sizes to them where it hugs them, e.g. a badge; where it keeps its own width or
+                // height, it takes the binding's, e.g. a header's bar, `header-height` tall whatever it holds, or a
+                // site's menu, `context-menu-min-width` wide. So does a root that fills its symbol, e.g. a context
+                // menu's: the symbol takes it.
+                const held = !!stack && childrenOf(layer).length > 0
+                const rooted = sized === master && tall === layer
+                const keepsAlong = (sizing: number | undefined) => sizing === sketch.FlexSizing.Fixed || (rooted && sizing === sketch.FlexSizing.Fill)
+                const keeps = { width: keepsAlong(data.horizontalSizing), height: keepsAlong(data.verticalSizing) }
+                const width = binding.width && (!held || keeps.width) ? followLength(at.width, binding.width, layer.name) : frame.width
+                const height = binding.height && (!held || keeps.height || tall !== layer) ? followLength(at.height, binding.height, layer.name) : frame.height
+                const resizesHeld = (held && ((!!binding.width && keeps.width) || (!!binding.height && keeps.height))) || tall !== layer
                 if (width !== undefined && height !== undefined) {
                     const hidden = (!!binding.width && at.width > 0 && width <= 0) || (!!binding.height && at.height > 0 && height <= 0)
                     if (layer.hidden !== hidden) {
@@ -811,16 +894,37 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                         changed = true
                         laidOut.add(master.name)
                     }
-                    if (!hidden && (!stack || !childrenOf(layer).length) && (Math.abs(frame.width - Math.max(0, width)) > 0.01 || Math.abs(frame.height - Math.max(0, height)) > 0.01)) {
-                        // One at its parent's far edge stays there, e.g. a band along a bottom border.
+                    if (!hidden && (!held || resizesHeld) && (Math.abs(frame.width - Math.max(0, width)) > 0.01 || Math.abs(frame.height - Math.max(0, height)) > 0.01)) {
+                        // One at its parent's far edge stays there, e.g. a band along a bottom border; so does one over
+                        // its parent's layout nearer that edge, as far from it, e.g. a menu under its button at the end.
                         const parent = sized === master || layer.parent.type === 'Page' ? undefined : layer.parent.frame
-                        const right = !!parent && Math.abs(frame.x + frame.width - parent.width) < 0.5 && frame.x > 0.5
-                        const bottom = !!parent && Math.abs(frame.y + frame.height - parent.height) < 0.5 && frame.y > 0.5
+                        const floats = !!data.flexItem?.ignoreLayout
+                        const right = !!parent && frame.x > 0.5 && (Math.abs(frame.x + frame.width - parent.width) < 0.5 || (floats && parent.width - frame.x - frame.width < frame.x))
+                        const bottom = !!parent && frame.y > 0.5 && (Math.abs(frame.y + frame.height - parent.height) < 0.5 || (floats && parent.height - frame.y - frame.height < frame.y))
                         const [w, h] = [Math.max(0, width), Math.max(0, height)]
-                        sized.frame = { x: parent && right ? parent.width - w : frame.x, y: parent && bottom ? parent.height - h : frame.y, width: w, height: h }
-                        // The root takes it before its parts are sized, which it'd otherwise resize again.
+                        // A symbol that sizes to its content is sized as fixed, then given back its own sizing, which
+                        // keeps the size: Sketch doesn't size a symbol to parts that fill it.
+                        const symbolData = sized === master ? fileFormatOf(master) : undefined
+                        const fits = { width: symbolData?.horizontalSizing === sketch.FlexSizing.Fit, height: symbolData?.verticalSizing === sketch.FlexSizing.Fit }
+                        if (fits.width) {
+                            master.horizontalSizing = sketch.FlexSizing.Fixed
+                        }
+                        if (fits.height) {
+                            master.verticalSizing = sketch.FlexSizing.Fixed
+                        }
+                        sized.frame = { x: right ? frame.x + frame.width - w : frame.x, y: bottom ? frame.y + frame.height - h : frame.y, width: w, height: h }
+                        // The root takes it before its parts are sized, which it'd otherwise resize again; a stack lays its
+                        // parts out again in its new size, e.g. centred in a taller header.
                         if (sized === master) {
                             master.stackLayout?.apply()
+                            if (fits.width || fits.height) {
+                                layOutFromTop(master)
+                                master.horizontalSizing = fits.width ? sketch.FlexSizing.Fit : master.horizontalSizing
+                                master.verticalSizing = fits.height ? sketch.FlexSizing.Fit : master.verticalSizing
+                                layOutFromTop(master)
+                            }
+                        } else if (resizesHeld) {
+                            layOutFromTop(sized)
                         }
                         changed = true
                         laidOut.add(master.name)
@@ -915,6 +1019,21 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         counts.layers++
         changedSymbols.add(`${symbol.name} › Width`)
     }
+    /**
+     * A table cell as tall as its content and the room it had around it, e.g. 4 px taller with a text's line 4 px
+     * taller, as its row grows in the browser.
+     */
+    const fitCell = (symbol: sketch.SymbolMaster) => {
+        const room = cellRoomBefore.get(symbol.id)
+        const content = room === undefined ? undefined : cellContentOf(fileFormatOf(symbol))
+        if (room === undefined || content === undefined || Math.abs(content + room - symbol.frame.height) <= 0.5) {
+            return
+        }
+        symbol.frame = { x: symbol.frame.x, y: symbol.frame.y, width: symbol.frame.width, height: Math.round(content + room) }
+        layOutFromTop(symbol)
+        counts.layers++
+        changedSymbols.add(`${symbol.name} › Height`)
+    }
     // Those whose layout changed: their texts' styles or their frames changed, or they hold one that did. A first theme
     // lays out every symbol, as before.
     let moving: sketch.SymbolMaster[]
@@ -935,7 +1054,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     } else {
         moving = counts.layers || counts.layerStyles || counts.textStyles || options.boards !== false ? mayMove : []
     }
-    for (const each of [refresh, fitContent, refresh] as Array<(symbol: sketch.SymbolMaster) => void>) {
+    for (const each of [refresh, fitContent, fitCell, refresh] as Array<(symbol: sketch.SymbolMaster) => void>) {
         for (const symbol of moving) {
             each(symbol)
             await pace()
@@ -967,16 +1086,24 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // A length the theme gives a variable, in pixels.
     const lengthOf = (variable: string) => numberOf(partsOf(themed(variable) ?? '')[0] ?? '')
 
-    // A frame with a card's style, as the guide composes a card, takes the card's corners, which a style can't hold: in
-    // a design, every time, as its cards are drawn after the theme is applied; in the kit, when they move.
+    // A frame with a card's style, as the guide composes a card, takes the card's corners, which a style can't hold, and
+    // one with the accordion's, holding its items, the accordion's: in a design, every time, as its cards are drawn
+    // after the theme is applied; in the kit, when they move.
     const isDesign = !(ownSymbols ? ownSymbols.has('Button/Medium/Rectangle') : sketch.find('SymbolMaster, [name="Button/Medium/Rectangle"]', doc).length)
-    if (isDesign || moved('card-border-radius')) {
-        const radius = lengthOf('card-border-radius')
-        const cardStyles = new Set(doc.sharedLayerStyles.filter((shared) => shared.name.startsWith('Card/')).map((shared) => shared.id))
-        const composed: string[] = []
+    const cornersOf = (name: string) => (name.startsWith('Card/') ? 'card-border-radius' : name === 'Accordion' ? 'accordion-border-radius' : undefined)
+    if (isDesign || moved('card-border-radius') || moved('accordion-border-radius')) {
+        const radiusOf = new Map<string, number | undefined>()
+        for (const shared of doc.sharedLayerStyles) {
+            const variable = cornersOf(shared.name)
+            if (variable) {
+                radiusOf.set(shared.id, lengthOf(variable))
+            }
+        }
+        const composed: Array<{ id: string, radius: number }> = []
         const findCards = (data: FileLayer) => {
-            if (data.sharedStyleID && cardStyles.has(data.sharedStyleID) && data._class !== 'symbolMaster') {
-                composed.push(data.do_objectID)
+            const radius = data.sharedStyleID ? radiusOf.get(data.sharedStyleID) : undefined
+            if (radius !== undefined && data._class !== 'symbolMaster') {
+                composed.push({ id: data.do_objectID, radius })
             }
             ;(data.layers ?? []).filter((child) => child._class !== 'symbolInstance').forEach(findCards)
         }
@@ -984,11 +1111,11 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             findCards(fileFormatOf(page as unknown as sketch.Layer))
             await pace()
         }
-        for (const id of radius === undefined ? [] : composed) {
+        for (const { id, radius } of composed) {
             const layer = doc.getLayerWithID(id)
             // A frame without corners of its own gives none back.
             const radii = layer?.style?.corners.radii ?? []
-            if (radius !== undefined && layer?.style && (radii.length === 0 || radii.some((corner) => corner !== radius))) {
+            if (layer?.style && (radii.length === 0 || radii.some((corner) => corner !== radius))) {
                 layer.style.corners.radii = [radius, radius, radius, radius]
                 counts.layers++
             }
@@ -1107,6 +1234,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // The same colours on the same fill are one warning, e.g. white on a light info fill across its components, with
     // the variable that sets them all.
     const unreadable = new Map<string, { ratio: number, whats: string[], texts: string[], background: string }>()
+    // Hovered text that's too light as well as its text, said with the text's warning, so one fix does both.
+    const hoveredToo = new Map<string, string>()
     for (const [text, background, what] of CONTRASTS) {
         // Where the theme sets either colour: the base theme's own are its own.
         if (themed(text) === plain(text) && themed(background) === plain(background)) {
@@ -1119,6 +1248,9 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         // status's text that's already too light, e.g. warning's, is one warning.
         const unhovered = text.endsWith('-hover-color') ? colourIn(themed(text.replace('-hover-color', '-color')))?.slice(0, 7) : undefined
         if (unhovered && back && (contrast(unhovered, back) ?? 0) < MINIMUM_CONTRAST) {
+            if (ratio !== undefined && ratio < MINIMUM_CONTRAST) {
+                hoveredToo.set(text.replace('-hover-color', '-color'), `${text}, ${front}, is ${ratio.toFixed(1)}:1 too`)
+            }
             continue
         }
         if (ratio !== undefined && ratio < MINIMUM_CONTRAST) {
@@ -1140,7 +1272,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                 : status
                     ? `; text-control-${status}-color sets the text on ${status} fills`
                     : `; ${texts[0]} or ${background}`
-        warnings.push(`Contrast: ${colours} is ${ratio.toFixed(1)}:1, under ${MINIMUM_CONTRAST}:1, for ${whats.join(', ')}${fix}`)
+        const alsoHovered = texts.map((text) => hoveredToo.get(text)).filter(Boolean)
+        warnings.push(`Contrast: ${colours} is ${ratio.toFixed(1)}:1, under ${MINIMUM_CONTRAST}:1, for ${whats.join(', ')}${fix}${alsoHovered.length ? `; hovered, ${alsoHovered.join('; ')}` : ''}`)
     }
 
     // A see-through card, e.g. glass over a picture, is a dialog's and a window's too, which then show the page
@@ -1227,6 +1360,20 @@ function overflowOf(data: FileLayer): number {
     }
     const right = data.rightPadding ?? 0
     return Math.max(nested, ...parts.filter(rigid).map((part) => part.frame.x + part.frame.width - (data.frame.width - right)))
+}
+
+/**
+ * How tall a table cell's content is with its padding, from the symbol as the file format keeps it: its frame's column
+ * of parts, e.g. a text, without those placed apart from it, e.g. its top border.
+ */
+function cellContentOf(data: FileLayer): number | undefined {
+    const frame = (data.layers ?? []).find((part) => part.isVisible && isStack(part))
+    if (!frame || frame.groupLayout?.flexDirection !== 1) {
+        return undefined
+    }
+    const parts = (frame.layers ?? []).filter((part) => part.isVisible && !part.flexItem?.ignoreLayout)
+    const gaps = Math.max(0, parts.length - 1) * (frame.groupLayout.allGuttersGap ?? 0)
+    return (frame.topPadding ?? 0) + (frame.bottomPadding ?? 0) + gaps + parts.reduce((sum, part) => sum + part.frame.height, 0)
 }
 
 /** Each stack laid out, the outermost first, so parts that fill their parent follow it. */

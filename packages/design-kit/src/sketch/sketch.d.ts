@@ -105,6 +105,7 @@ declare module 'sketch' {
         kerning: number | null
         textTransform: 'none' | 'uppercase' | 'lowercase'
         alignment: string
+        verticalAlignment: string
         textColor: Colour
         textSwatch?: Swatch
         syncWithSharedStyle(shared: SharedStyle): void
@@ -174,6 +175,10 @@ declare module 'sketch' {
     export interface Group extends Layer {
         layers: Layer[]
         clipsContents: boolean
+        /** A frame, which keeps its size, rather than a group, which fits what's in it. */
+        readonly isFrame: boolean
+        /** A graphic, a frame whose layers scale with it. */
+        readonly isGraphicFrame: boolean
     }
 
     export interface Page {

@@ -68,6 +68,12 @@ export const MIRROR_OF = 'lyra-mirror-of'
 export const MIRRORED_BOARD = ' · RTL'
 
 /** Whether a screen is a mirrored copy of another, for checking right to left rather than a screen of the design. */
+/** The setting `makeLogo` marks a logo's symbol with. */
+export const LOGO = 'lyra-logo'
+
+/** Whether a symbol is a logo: made by `makeLogo`, or named as a layout's `Brand` takes it, e.g. `Brand/Saltwake`. */
+export const isLogo = (master: sketch.Layer): boolean => sketch.Settings.layerSettingForKey(master, LOGO) === true || master.name.startsWith('Brand/')
+
 export const isMirroredBoard = (board: sketch.Layer): boolean => typeof sketch.Settings.layerSettingForKey(board, MIRROR_OF) === 'string' || board.name.endsWith(MIRRORED_BOARD)
 
 /** The kit's symbol a symbol is, or mirrors. */
