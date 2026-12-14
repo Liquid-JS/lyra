@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.18](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.17...v22.0.0-alpha.18) (2026-12-14)
+
+### Performance Improvements
+
+* **core:** keep the overlay code out of pages that open no overlays ([aebaaed](https://github.com/Liquid-JS/lyra/commit/aebaaedefbbf572625dd81845afa691b35dd1a05))
+
 # [22.0.0-alpha.17](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.16...v22.0.0-alpha.17) (2026-12-14)
 
 ### Features
