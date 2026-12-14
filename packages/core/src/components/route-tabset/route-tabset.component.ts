@@ -124,7 +124,9 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that scrolls sideways.
  *
  * Or the header's tabs fold into a menu button below a breakpoint, `collapse="menu" below="md"`: at the header's end,
- * after its calls to action, with the page dimmed under the open menu, unless `backdrop="false"`.
+ * after its calls to action, with the page dimmed under the open menu, unless `backdrop="false"`. The menu is a
+ * context menu: a theme styles it with the Context Menu's variables, e.g. its width `context-menu-min-width`, and its
+ * items with the Menu's, e.g. `menu-item-padding`.
  *
  * ### Installation
  *

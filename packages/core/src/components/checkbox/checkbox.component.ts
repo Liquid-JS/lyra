@@ -46,7 +46,7 @@ let lastCheckboxId = 0
  * ```
  * ### Usage
  *
- * `status` colours the checkbox:
+ * `status` colours the checkbox; on a dark or coloured surface, e.g. a dark card, `control` draws it and its label light:
  * @stacked-example(Colored Checkboxes, checkbox/checkbox-status.component)
  *
  * An `indeterminate` checkbox is neither checked nor unchecked, e.g. for a list with some items checked:

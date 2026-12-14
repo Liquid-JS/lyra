@@ -30,9 +30,24 @@ import { NbPositionedContainerComponent, NbRenderableContainer } from '@liquid-j
     }
 })
 export class NbContextMenuComponent extends NbPositionedContainerComponent implements NbRenderableContainer {
+    /**
+     * Unused: the menu shows `context`'s items.
+     *
+     * @docs-private
+     */
     readonly items = input<NbMenuItem[]>([])
+    /**
+     * Unused: the menu takes `context`'s tag.
+     *
+     * @docs-private
+     */
     readonly tag = input<string>()
 
+    /**
+     * The items and the tag of the menu inside, from `NbContextMenuDirective`.
+     *
+     * @docs-private
+     */
     readonly context = input<{ items: NbMenuItem[], tag?: string }>({ items: [] })
 
     /**

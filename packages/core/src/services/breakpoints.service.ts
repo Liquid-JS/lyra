@@ -4,6 +4,7 @@ import { NB_MEDIA_BREAKPOINTS } from '../theme.options'
 /** A media breakpoint: its name (`xs`, `sm`, `md`…) and the width it starts at, in pixels. */
 export interface NbMediaBreakpoint {
     name: string
+    /** The smallest window width in it, e.g. 768 for `md`, not the window's own width. */
     width: number
 }
 

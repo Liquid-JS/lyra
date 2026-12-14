@@ -473,7 +473,7 @@ export const structure: NgdAreaEntry[] = [
                         type: 'tabs',
                         name: 'Context Menu',
                         icon: 'context-menu.svg',
-                        source: ['NbContextMenuDirective']
+                        source: ['NbContextMenuDirective', 'NbContextMenuComponent']
                     },
                     {
                         type: 'tabs',

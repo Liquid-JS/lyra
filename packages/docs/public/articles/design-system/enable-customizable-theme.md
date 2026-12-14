@@ -97,6 +97,12 @@ In your `styles.scss` (listed under `"styles": [..]` in `angular.json`):
 `nb-theme-global()` writes every component's styles, the typography, and the page-wide rules once: normalize,
 `.visually-hidden` and the overlays' structure.
 
+Lyra's component styles are in this stylesheet, after anything before `nb-install()`. A rule of yours as specific as
+Lyra's, e.g. `[nbButton].appearance-hero.status-primary`, wins only after it: write it below `nb-install()`. Sass writes
+a `@use`d module's CSS where the `@use` is, at the top, so a module of overrides goes below as a mixin you include, or
+as `@include meta.load-css(...)`. A component's own styles win as they are, being more specific. To change a look
+across the app, set its theme variables instead.
+
 ### Only the components you use
 
 An app that shows a few components can name them, and its stylesheet leaves out the rest's styles:

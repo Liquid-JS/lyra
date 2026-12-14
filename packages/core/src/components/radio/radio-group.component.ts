@@ -65,7 +65,8 @@ let lastRadioGroupId = 0
  * <nb-radio-group nbValidation #route="nbValidation" [(value)]="chosen">…</nb-radio-group>
  * ```
  *
- * `status` colours the radios:
+ * `status` colours the radios; on a dark or coloured surface, e.g. a dark card, `control` draws them and their labels
+ * light:
  *
  * @stacked-example(Statuses, radio/radio-statuses.component)
  *
