@@ -224,7 +224,7 @@ page has highlighted code. `nb-markdown-editor` highlights its preview and WYSIW
 ### Inputs
 
 - `autoDirection`: `boolean` — Gives each block of the document, e.g. a paragraph or a list, the direction of its own text (`dir="auto"`), for text in more than one direction; `false` by default.
-- `copyCode`: `boolean` — Gives each code block a button beside it that copies its code; `false` by default. A shell block (`sh`, `shell`, `bash`, `zsh` or `console`) whose first line starts with a prompt, `$ ` or `> `, copies only its commands, without the prompts and the lines of output. For a moment after a click, the button shows a check mark, or a warning when the browser doesn't allow copying, and screen readers announce which.
+- `copyCode`: `boolean` — Gives each code block a button beside it that copies its code; `false` by default. A shell block (`sh`, `shell`, `bash`, `zsh` or `console`) whose first line starts with a prompt, `$ ` or `> `, copies only its commands, without the prompts and the lines of output. For a moment after a click, the button shows a check mark, or a warning when the browser doesn't allow copying, and screen readers announce which. An app that draws code in its own way, e.g. with a directive of its own on the `code`, gives a `codeBlock` template, which keeps the button beside it, where a `code` template replaces the block and its button.
 - `markdown`: `string` — The markdown to show.
 - `processor`: `NbMarkdownProcessor` — Parses the markdown, `remark().use(remarkGfm).use(remarkSmartypants, { dashes: 'oldschool' })` by default.
 
@@ -349,7 +349,7 @@ readonly processor = unified().use(remarkParse).use(remarkGfm).freeze();
 ### Inputs
 
 - `autoDirection`: `boolean` — Gives each block of the document, e.g. a paragraph or a list, the direction of its own text (`dir="auto"`), for text in more than one direction; `false` by default.
-- `copyCode`: `boolean` — Gives each code block a button beside it that copies its code; `false` by default. A shell block (`sh`, `shell`, `bash`, `zsh` or `console`) whose first line starts with a prompt, `$ ` or `> `, copies only its commands, without the prompts and the lines of output. For a moment after a click, the button shows a check mark, or a warning when the browser doesn't allow copying, and screen readers announce which.
+- `copyCode`: `boolean` — Gives each code block a button beside it that copies its code; `false` by default. A shell block (`sh`, `shell`, `bash`, `zsh` or `console`) whose first line starts with a prompt, `$ ` or `> `, copies only its commands, without the prompts and the lines of output. For a moment after a click, the button shows a check mark, or a warning when the browser doesn't allow copying, and screen readers announce which. An app that draws code in its own way, e.g. with a directive of its own on the `code`, gives a `codeBlock` template, which keeps the button beside it, where a `code` template replaces the block and its button.
 - `markdown`: `string` — The markdown to show.
 - `processor`: `NbMarkdownProcessor` — Parses the markdown, with the plugins the app uses.
 

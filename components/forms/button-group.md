@@ -618,6 +618,7 @@ Buttons group shapes:
 - `appearance`: `NbButtonToggleAppearance | undefined` — Appearance of the buttons: `filled`, `outline` or `ghost`. Unset, it follows the app's default, or `filled`.
 - `disabled`: `boolean` — Disables the buttons in the group; a form control's disabled state does too.
 - `filled`: `boolean` — Sets the `filled` appearance, over `appearance`.
+- `fullWidth`: `boolean` — The group takes its container's width, its buttons sharing it, e.g. a segmented control across a form.
 - `ghost`: `boolean` — Sets the `ghost` appearance, over `appearance`, `filled` and `outline`.
 - `multiple`: `boolean` — Lets any number of toggles stay pressed, and makes the value an array. Off by default: the toggle pressed last stays pressed, and clicking it again doesn't unpress it.
 - `outline`: `boolean` — Sets the `outline` appearance, over `appearance` and `filled`.

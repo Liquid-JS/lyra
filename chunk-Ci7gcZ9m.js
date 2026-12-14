@@ -1,1 +1,0 @@
-import{i as Ld,o as Rd}from"./chunk-jB_Qxknt.js";import"./main-RNTUO37F.js";var e=[Rd(...Ld)];export{e as providers};

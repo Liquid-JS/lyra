@@ -1,0 +1,1 @@
+var o=[{path:`badge-showcase.component`,loadComponent:()=>import(`./chunk-JK3EgE_N.js`).then(e=>e.BadgeShowcaseComponent)},{path:`badge-inline.component`,loadComponent:()=>import(`./chunk-Bv2vCCJ2.js`).then(e=>e.BadgeInlineComponent)}];export{o as BADGE_ROUTES};

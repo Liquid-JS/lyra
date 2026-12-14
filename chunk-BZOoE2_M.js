@@ -1,1 +1,0 @@
-import{t as C}from"./chunk-JxK_1m_v.js";import"./chunk-D8b9QNPx.js";import"./main-RNTUO37F.js";export{C as SkeletonShowcaseComponent};

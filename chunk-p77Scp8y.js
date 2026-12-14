@@ -1,0 +1,1 @@
+import{in as f}from"./main-UZVXW63M.js";var n=[{path:`**`,providers:[f()],loadComponent:()=>import(`./chunk-ChSnmgtY.js`).then(e=>e.NgdPlaygroundComponent)}];export{n as PLAYGROUND_ROUTES};

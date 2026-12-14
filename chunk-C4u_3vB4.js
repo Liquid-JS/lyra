@@ -1,0 +1,1 @@
+import{t as d}from"./chunk-DAFi2fDU.js";import"./main-UZVXW63M.js";export{d as ButtonFullWidthComponent};

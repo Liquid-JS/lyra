@@ -1,1 +1,0 @@
-import{t as d}from"./chunk-8IBbfYUX.js";import"./main-RNTUO37F.js";export{d as ButtonHeroComponent};

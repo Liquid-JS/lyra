@@ -1,1 +1,0 @@
-import{t}from"./chunk-DGBsRigJ.js";import"./main-RNTUO37F.js";export{t as DIALOG_ROUTES};

@@ -1,1 +1,0 @@
-import{n as W,t as J}from"./chunk-HJwpLWWG.js";import"./main-RNTUO37F.js";export{J as NbPageIndicatorComponent};

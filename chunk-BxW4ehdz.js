@@ -1,1 +1,0 @@
-import{t as y}from"./chunk-Cs2emc2c.js";import"./chunk-BZDbxH21.js";import"./chunk-C6MGUdNi.js";import"./main-RNTUO37F.js";export{y as SimpleListShowcaseComponent};
