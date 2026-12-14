@@ -35,6 +35,9 @@
             "@liquid-js/lyr-core/cdk-table": [
                 "./packages/core/src/components/cdk/table/public-api.ts"
             ],
+            "@liquid-js/lyr-core/tag": [
+                "./packages/core/src/components/tag/public-api.ts"
+            ],
             "@liquid-js/lyr-core/accordion": [
                 "./packages/core/src/components/accordion/public-api.ts"
             ],

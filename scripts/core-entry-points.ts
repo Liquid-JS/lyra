@@ -23,11 +23,11 @@ const PACKAGE = '@liquid-js/lyr-core'
 const MERGED: Record<string, string> = { option: 'select', autocomplete: 'select', tag: 'select' }
 
 /**
- * Entry points a page with buttons or a plain `nbInput` alone loads, which mustn't import `@angular/forms`: a bundler
- * can't split an entry point's code, so a form control's import there loads the forms on every such page, when another
- * page uses forms.
+ * Entry points a page with buttons, tags or a plain `nbInput` alone loads, which mustn't import `@angular/forms`: a
+ * bundler can't split an entry point's code, so a form control's import there loads the forms on every such page, when
+ * another page uses forms.
  */
-const WITHOUT_FORMS = ['base', 'icon', 'button', 'input']
+const WITHOUT_FORMS = ['base', 'icon', 'button', 'input', 'tag']
 
 /** Entry points besides the component folders: their entry file, and the files they hold (folders end with `/`). */
 const SPECIAL: Record<string, { entry: string, include: string[] }> = {
@@ -48,7 +48,12 @@ const SPECIAL: Record<string, { entry: string, include: string[] }> = {
         entry: 'components/cdk/public-api.ts',
         include: ['components/cdk/a11y/', 'components/cdk/adapter/', 'components/cdk/overlay/']
     },
-    'cdk-table': { entry: 'components/cdk/table/public-api.ts', include: ['components/cdk/table/'] }
+    'cdk-table': { entry: 'components/cdk/table/public-api.ts', include: ['components/cdk/table/'] },
+    // A tag alone, e.g. in a page's text, without the tag list's forms and autocomplete.
+    'tag': {
+        entry: 'components/tag/public-api.ts',
+        include: ['components/tag/tag.component.ts', 'components/tag/tag-list-size.ts']
+    }
 }
 
 function entryPoints(): Map<string, { entry: string, include: string[] }> {

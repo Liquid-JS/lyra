@@ -26,9 +26,8 @@ import { filter, map, switchMap } from 'rxjs/operators'
 import { injectNbDefaults, NbLayoutDirectionService, NbStatusService, ɵisComposing as isComposing, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵsameControlValue as sameControlValue, ɵNbValidationRef as NbValidationRef, NbFocusMonitor } from '@liquid-js/lyr-core/base'
 import { ɵNbActiveDescendantKeyManager as NbActiveDescendantKeyManager, ɵNbActiveDescendantKeyManagerFactoryService as NbActiveDescendantKeyManagerFactoryService } from '@liquid-js/lyr-core/cdk'
 import { COMMA, ENTER, SEMICOLON, SPACE, TAB } from '@angular/cdk/keycodes'
+import { NbTagComponent, ɵNB_TAG_LIST_SIZE as NB_TAG_LIST_SIZE } from '@liquid-js/lyr-core/tag'
 import { NbAutocompleteRef } from '../autocomplete/autocomplete-ref'
-import { NbTagComponent } from './tag.component'
-import { NB_TAG_LIST_SIZE } from './tag-list-size'
 import { NbTagInputDirective } from './tag-input.directive'
 
 // The characters separator keys type, which also split pasted or blurred text into tags.
