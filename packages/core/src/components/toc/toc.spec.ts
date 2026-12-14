@@ -1,6 +1,6 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { provideRouter, Router } from '@angular/router'
+import { provideRouter, Router, RouterOutlet } from '@angular/router'
 
 import { NbThemeModule, NbTocComponent } from '@liquid-js/lyr-core'
 
@@ -236,5 +236,74 @@ describe('NbTocComponent, flat and with long names', () => {
         ) as HTMLElement
         expect(link.querySelectorAll('wbr').length).toBe(3)
         expect(link.textContent).toBe('NbMarkdownEditorComponent')
+    })
+})
+
+@Component({
+    template: `
+    <h2>Introduction</h2>
+    <h2>Details</h2>
+  `
+})
+class ChildPageComponent {}
+
+@Component({
+    template: `
+    <article #page>
+      <router-outlet />
+    </article>
+    <nb-toc [container]="page" />
+  `,
+    imports: [NbTocComponent, RouterOutlet]
+})
+class DocsShellComponent {}
+
+@Component({
+    template: '<router-outlet />',
+    imports: [RouterOutlet]
+})
+class RootComponent {}
+
+describe('NbTocComponent in a parent route', () => {
+    let fixture: ComponentFixture<RootComponent>
+    let router: Router
+    const render = async () => {
+        fixture.detectChanges()
+        await fixture.whenStable()
+        fixture.detectChanges()
+    }
+    const links = () => [...fixture.nativeElement.querySelectorAll('nb-toc a')] as HTMLAnchorElement[]
+
+    beforeEach(async () => {
+        TestBed.configureTestingModule({
+            providers: [
+                provideRouter([
+                    { path: 'docs', component: DocsShellComponent, children: [{ path: ':page', component: ChildPageComponent }] }
+                ])
+            ]
+        })
+        fixture = TestBed.createComponent(RootComponent)
+        router = TestBed.inject(Router)
+        await router.navigateByUrl('/docs/guide?theme=dark')
+        await render()
+    })
+
+    it('should link to the page the headings are on, its query kept', async () => {
+        expect(links().map((link) => link.getAttribute('href'))).toEqual(['/docs/guide?theme=dark#introduction', '/docs/guide?theme=dark#details'])
+
+        await router.navigateByUrl('/docs/setup')
+        await render()
+        expect(links().map((link) => link.getAttribute('href'))).toEqual(['/docs/setup#introduction', '/docs/setup#details'])
+    })
+
+    it('should go to its heading without the router scrolling, as the list scrolls to it', async () => {
+        const navigate = vi.spyOn(router, 'navigateByUrl')
+        const [, details] = links()
+        assert(details)
+        details.click()
+        await render()
+
+        expect(router.url).toBe('/docs/guide?theme=dark#details')
+        expect(navigate).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ scroll: 'manual' }))
     })
 })

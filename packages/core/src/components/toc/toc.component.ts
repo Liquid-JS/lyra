@@ -1,6 +1,6 @@
 import { DOCUMENT, isPlatformBrowser, NgTemplateOutlet } from '@angular/common'
-import { Component, DestroyRef, effect, inject, input, PLATFORM_ID, signal } from '@angular/core'
-import { RouterLink } from '@angular/router'
+import { Component, computed, DestroyRef, effect, inject, input, PLATFORM_ID, signal } from '@angular/core'
+import { Router, RouterLink, UrlTree } from '@angular/router'
 import { injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /** @internal */
@@ -36,12 +36,18 @@ export interface NbTocEntry {
  * It lists the `h2` and `h3` headings in `container`, nested by level, and follows them as the content changes;
  * `selector` picks other headings. Headings without an `id` get one from their text, so the links work.
  *
- * A link scrolls to its heading and focuses it, and the URL gets the heading's `id` as its fragment. The current
- * section follows how far the area that scrolls, the window or a scrolling element such as `nb-layout`'s, has
- * scrolled: each heading's place in the content, mapped onto the scroll range in proportion, so every section gets
- * a turn on a short page and the last is current at the end, while on a long page a section's turn comes about as
- * its heading reaches the top. A heading's `scroll-margin-top`, e.g. for a fixed header, counts as above it. Before
- * any heading's turn the first section is current. Its link has `aria-current="location"`.
+ * A link scrolls to its heading and focuses it, and the URL gets the heading's `id` as its fragment. The links are
+ * to the router's current URL, its query kept, so the list can sit in a parent route's component, e.g. a docs shell
+ * around its pages. Their navigation tells the router not to scroll (`scroll: 'manual'`), so the anchor scrolling of
+ * `withInMemoryScrolling` doesn't jump over the list's smooth scroll. A page opened with a fragment, e.g. from a
+ * shared link, is still the router's to scroll: it scrolls the window alone, by its `scrollOffset` rather than the
+ * heading's `scroll-margin-top`.
+ *
+ * The current section follows how far the area that scrolls, the window or a scrolling element such as
+ * `nb-layout`'s, has scrolled: each heading's place in the content, mapped onto the scroll range in proportion, so
+ * every section gets a turn on a short page and the last is current at the end, while on a long page a section's turn
+ * comes about as its heading reaches the top. A heading's `scroll-margin-top`, e.g. for a fixed header, counts as
+ * above it. Before any heading's turn the first section is current. Its link has `aria-current="location"`.
  * @playground
  * ```html
  * <article #article>
@@ -105,8 +111,29 @@ export class NbTocComponent {
     /** Nests the headings by level, which it does by default; without it, they're one flat list. */
     readonly nested = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
 
+    protected readonly router = inject(Router)
+
     protected readonly entries = signal<NbTocEntry[]>([])
     protected readonly active = signal<string | undefined>(undefined)
+
+    /**
+     * Each heading's link: the page's URL, its query included, with the heading's `id` as the fragment. It's the
+     * router's current URL rather than one relative to the route the list is in, so a list in a parent route's
+     * component, e.g. a docs shell around its pages, links to the child page the headings are on.
+     */
+    protected readonly links = computed(() => {
+        this.router.lastSuccessfulNavigation()
+        const page = this.router.parseUrl(this.router.url)
+        const links = new Map<string, UrlTree>()
+        const add = (entries: NbTocEntry[]) => {
+            for (const entry of entries) {
+                links.set(entry.id, new UrlTree(page.root, page.queryParams, entry.id))
+                add(entry.children)
+            }
+        }
+        add(this.entries())
+        return links
+    })
 
     protected headings: HTMLElement[] = []
     /** The heading of a clicked link stays current until the user scrolls. */

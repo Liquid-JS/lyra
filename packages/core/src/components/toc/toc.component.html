@@ -7,9 +7,10 @@
         @for (entry of entries; track entry.id) {
         <li>
             <!-- Reachable with Tab in Safari, which skips links by default. -->
-            <a routerLink="."
+            <!-- The list scrolls to the heading itself, smoothly and by its scroll margin, so the router doesn't. -->
+            <a [routerLink]="links().get(entry.id)"
+                scroll="manual"
                 tabindex="0"
-                [fragment]="entry.id"
                 [class.active]="active() === entry.id"
                 [attr.aria-current]="active() === entry.id ? 'location' : null"
                 (click)="onLinkClick($event, entry)">@for (part of entry.parts; track $index) {@if (!$first) {<wbr>}{{ part }}}</a>
