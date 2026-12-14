@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.17](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.16...v22.0.0-alpha.17) (2026-12-14)
+
+### Performance Improvements
+
+* **core:** give the number input an entry point of its own, so plain inputs don't load the forms ([0650512](https://github.com/Liquid-JS/lyra/commit/06505126838f7b6fb57e6093c48ccef352241f27))
+
 # [22.0.0-alpha.16](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.15...v22.0.0-alpha.16) (2026-12-14)
 
 **Note:** Version bump only for package playground

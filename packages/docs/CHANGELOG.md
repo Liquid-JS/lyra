@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.17](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.16...v22.0.0-alpha.17) (2026-12-14)
+
+### Features
+
+* **core:** give the datepicker its adapters by default, so it needs no provider ([8cc7ad3](https://github.com/Liquid-JS/lyra/commit/8cc7ad30720fa1c9127d755b65a7e3a11582ee3d))
+
+### Performance Improvements
+
+* **core:** provide the native date service where the date service is injected, not with the theme ([9875fb8](https://github.com/Liquid-JS/lyra/commit/9875fb82d958793dc695a5550573fb88dd9fca69))
+* keep core's essentials pack to core's icons; extras and auth add theirs when shown ([1ff92e8](https://github.com/Liquid-JS/lyra/commit/1ff92e8ff3d41f3fc23024901cf121983ac18b68))
+
 # [22.0.0-alpha.16](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.15...v22.0.0-alpha.16) (2026-12-14)
 
 **Note:** Version bump only for package docs

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.17](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.16...v22.0.0-alpha.17) (2026-12-14)
+
+### Features
+
+* **extras:** draw the code blocks' copy button at the medium size, as other icon buttons ([1114a99](https://github.com/Liquid-JS/lyra/commit/1114a990f9798366758b20439706dd20e4b88087))
+
+### Performance Improvements
+
+* import core from its entry points in every library, so an app's pages load only what they use ([a841666](https://github.com/Liquid-JS/lyra/commit/a841666f3b08cca41a5534f6b7fd629a92e6c7a3))
+* keep core's essentials pack to core's icons; extras and auth add theirs when shown ([1ff92e8](https://github.com/Liquid-JS/lyra/commit/1ff92e8ff3d41f3fc23024901cf121983ac18b68))
+* let controls find their nbValidation through a light token, without the validation code ([93d7e48](https://github.com/Liquid-JS/lyra/commit/93d7e487374a6f04d6130d18294eadbfdb244757))
+
 # [22.0.0-alpha.16](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.15...v22.0.0-alpha.16) (2026-12-14)
 
 ### Features
