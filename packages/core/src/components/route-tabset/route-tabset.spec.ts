@@ -51,6 +51,19 @@ class RouteMenuTestComponent {
     ]
 }
 
+@Component({
+    template: '<nb-route-tabset [tabs]="tabs" outlet="false" />',
+    imports: [NbRouteTabsetModule]
+})
+class RouteResponsiveTestComponent {
+    readonly tabs: NbRouteTab[] = [
+        { title: 'Orders', route: '/orders', responsive: true },
+        { title: 'Help', url: 'https://example.com/help', responsive: true },
+        { title: 'Archive', route: '/archive', disabled: true, responsive: true },
+        { title: 'Reports', route: '/reports' }
+    ]
+}
+
 describe('nb-route-tabset', () => {
     it('should isolate the direction of the tab titles', () => {
         TestBed.configureTestingModule({ providers: [provideRouter([])] })
@@ -109,6 +122,17 @@ describe('nb-route-tabset', () => {
         const element: HTMLElement = fixture.nativeElement
         expect(element.querySelector('router-outlet')).toBeNull()
         expect(element.querySelectorAll('.route-tab')).toHaveLength(2)
+    })
+
+    it('should mark a responsive tab\'s item, where the theme hides its title on a phone, whatever the tab is', () => {
+        TestBed.configureTestingModule({ providers: [provideRouter([])] })
+        const fixture = TestBed.createComponent(RouteResponsiveTestComponent)
+        fixture.detectChanges()
+
+        const element: HTMLElement = fixture.nativeElement
+        const responsive = [...element.querySelectorAll('.route-tab.responsive .tab-text')].map((title) => title.textContent)
+        expect(responsive).toEqual(['Orders', 'Help', 'Archive'])
+        expect(element.querySelectorAll('.tab-link.responsive')).toHaveLength(0)
     })
 
     it('should show the active route in its outlet by default', () => {
