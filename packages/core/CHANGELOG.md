@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.16](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.15...v22.0.0-alpha.16) (2026-12-14)
+
+### Bug Fixes
+
+* **core:** sit route tabs on their list when it has no divider, rather than 1px below it ([3a92590](https://github.com/Liquid-JS/lyra/commit/3a925901669ad15754494b81eb05e92a86eeab9e))
+
+### Features
+
+* **core:** let a button group take its container's width, its buttons sharing it, with fullWidth ([3c069bd](https://github.com/Liquid-JS/lyra/commit/3c069bd9bbc5f40f303a526b145fb0caa7176293))
+
 # [22.0.0-alpha.15](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.14...v22.0.0-alpha.15) (2026-12-14)
 
 ### Bug Fixes

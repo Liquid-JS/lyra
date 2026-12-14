@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.16](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.15...v22.0.0-alpha.16) (2026-12-14)
+
+### Features
+
+* **extras:** keep the copy button beside code an app draws its own way, with a codeBlock template ([bf4fe6b](https://github.com/Liquid-JS/lyra/commit/bf4fe6b4bcb24c007cba3d2f9db1179e2139b043))
+
 # [22.0.0-alpha.15](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.14...v22.0.0-alpha.15) (2026-12-14)
 
 ### Features
