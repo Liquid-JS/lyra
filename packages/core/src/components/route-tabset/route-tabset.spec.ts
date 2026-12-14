@@ -1,4 +1,4 @@
-import { Component } from '@angular/core'
+import { Component, signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
@@ -183,5 +183,70 @@ describe('nb-route-tabset', () => {
         await fixture.whenStable()
         fixture.detectChanges()
         expect(button.getAttribute('aria-expanded')).toBe('false')
+    })
+})
+
+@Component({
+    template: '<nb-route-tabset [tabs]="tabs" outlet="false" collapse="menu" below="md" (tabChange)="picked.set($event.title)" />',
+    imports: [NbRouteTabsetModule]
+})
+class RouteExternalTestComponent {
+    readonly tabs: NbRouteTab[] = [
+        { title: 'Orders', route: '/orders' },
+        { title: 'Help', url: 'https://example.com/help', target: '_blank' }
+    ]
+
+    readonly picked = signal<string | undefined>(undefined)
+}
+
+describe('nb-route-tabset with a url', () => {
+    const width = (pixels: number) => TestBed.inject(NbThemeService).changeWindowWidth(pixels)
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
+            providers: [provideRouter([{ path: 'orders', component: RouteExternalTestComponent }])]
+        })
+        TestBed.inject(NbIconLibraries).setDefaultPack('essentials')
+    })
+
+    it('should show the tab as a plain link, never the current page, and tell it was clicked', async () => {
+        const fixture = TestBed.createComponent(RouteExternalTestComponent)
+        width(1200)
+        fixture.detectChanges()
+        await TestBed.inject(Router).navigateByUrl('/orders')
+        fixture.detectChanges()
+
+        const element: HTMLElement = fixture.nativeElement
+        const links = [...element.querySelectorAll<HTMLAnchorElement>('.route-tab a')]
+        expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href'), link.getAttribute('target'), link.getAttribute('tabindex')])).toEqual([
+            ['Orders', '/orders', null, '0'],
+            ['Help', 'https://example.com/help', '_blank', '0']
+        ])
+        const [orders, help] = links
+        assert(orders && help)
+        expect(orders.getAttribute('aria-current')).toBe('page')
+        expect(help.getAttribute('aria-current')).toBeNull()
+        expect(help.closest('.route-tab')?.classList.contains('active')).toBe(false)
+
+        // The browser would open the link; the test stays on its page.
+        help.addEventListener('click', (event) => event.preventDefault())
+        help.click()
+        expect(fixture.componentInstance.picked()).toBe('Help')
+    })
+
+    it('should keep the tab a plain link in the menu the tabs fold into', async () => {
+        const fixture = TestBed.createComponent(RouteExternalTestComponent)
+        width(400)
+        fixture.detectChanges()
+        ;(fixture.nativeElement.querySelector('.menu-button') as HTMLElement).click()
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const links = [...document.querySelectorAll<HTMLAnchorElement>('nb-context-menu a')]
+        expect(links.map((link) => [link.textContent?.trim(), link.getAttribute('href'), link.getAttribute('target')])).toEqual([
+            ['Orders', '/orders', null],
+            ['Help', 'https://example.com/help', '_blank']
+        ])
     })
 })

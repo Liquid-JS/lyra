@@ -32,6 +32,13 @@ export class RouteTabsetShowcaseComponent {
             icon: 'flash-outline',
             responsive: true,
             disabled: true
+        },
+        {
+            title: 'Help',
+            icon: 'external-link-outline',
+            responsive: true,
+            url: 'https://example.com/help',
+            target: '_blank'
         }
     ]
 }

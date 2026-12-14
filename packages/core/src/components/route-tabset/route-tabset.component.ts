@@ -25,11 +25,19 @@ declare const $localize: NbLocalize
 
 /**
  * A tab of an `nb-route-tabset`: a router link, with the `routerLink` options it passes on, and its look. A tab is
- * active while its route is the page's, by `activeLinkOptions`.
+ * active while its route is the page's, by `activeLinkOptions`. A tab with a `url` is a plain link instead, e.g. to
+ * the app's repository beside its pages.
  */
 export interface NbRouteTab {
     /** The route, as `routerLink` takes it. */
     route?: RouterLink['routerLink']
+    /**
+     * A plain `href` in place of `route`, e.g. a page outside the app. The tab opens it as any link does, in the tab
+     * row and in the menu the tabs fold into, and is never the active tab; the `routerLink` options don't apply to it.
+     */
+    url?: string
+    /** The `url` link's `target`, e.g. `_blank` to open it in a new browser tab. */
+    target?: string
     /** The tab's title; without one, its icon alone, which then needs a name in its `icon` config's `options`. */
     title?: string
     /** An icon before the title, or over it in a `bar`: its name in the default pack, or an `NbIconConfig`. */
@@ -92,6 +100,13 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  *
  * A tab is active while its link is, by `activeLinkOptions`; a tab's own `activeLinkOptions` add to the tabset's.
  * A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it.
+ *
+ * A tab with a `url` rather than a `route` is a plain link, e.g. to a page outside the app beside the app's own, in
+ * the tab row and in the menu the tabs fold into alike; `target` says where it opens:
+ *
+ * ```ts
+ * { title: 'Help', url: 'https://example.com/help', target: '_blank' }
+ * ```
  *
  * On a phone, the same tabs can be the navigation along the bottom, `appearance="bar"`, in a fixed footer shown below
  * a breakpoint, while the header shows them above it:
@@ -206,7 +221,7 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
     }
 })
 export class NbRouteTabsetComponent {
-    /** The tabs, each a link to its `route`. */
+    /** The tabs, each a link to its `route`, or its `url`. */
     readonly tabs = input<NbRouteTab[]>([])
 
     /**
@@ -288,16 +303,21 @@ export class NbRouteTabsetComponent {
     /** The tabs as the menu's items, where they're folded into one. */
     protected readonly menuItems = computed<NbMenuItem[]>(() =>
         this.tabs()
-            .filter((tab) => !tab.disabled && tab.route !== undefined && tab.route !== null)
+            .filter((tab) => !tab.disabled && (!!tab.url || (tab.route !== undefined && tab.route !== null)))
             .map((tab) => ({
                 title: tab.title ?? '',
-                link: this.linkOf(tab),
-                // Marked as the tab is: a section's tab, `{ paths: 'subset' }`, also on its pages below.
-                pathMatch: activeLinkOptionsOf(this.activeLinkOptions(), tab.activeLinkOptions).paths === 'subset' ? 'prefix' : 'full',
                 icon: this.showIcons() ? tab.icon : undefined,
-                queryParams: tab.queryParams ?? undefined,
-                queryParamsHandling: tab.queryParamsHandling ?? undefined,
-                fragment: tab.fragment,
+                // A `url` tab is a plain link in the menu too.
+                ...(tab.url
+                    ? { url: tab.url, target: tab.target }
+                    : {
+                        link: this.linkOf(tab),
+                        // Marked as the tab is: a section's tab, `{ paths: 'subset' }`, also on its pages below.
+                        pathMatch: activeLinkOptionsOf(this.activeLinkOptions(), tab.activeLinkOptions).paths === 'subset' ? 'prefix' as const : 'full' as const,
+                        queryParams: tab.queryParams ?? undefined,
+                        queryParamsHandling: tab.queryParamsHandling ?? undefined,
+                        fragment: tab.fragment
+                    }),
                 data: tab,
                 ...(tab.badgeText || tab.badgeDot ? { badge: { text: tab.badgeText, status: tab.badgeStatus ?? 'basic', dotMode: tab.badgeDot } } : {})
             }))

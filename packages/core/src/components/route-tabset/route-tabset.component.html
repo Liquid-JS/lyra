@@ -25,6 +25,19 @@
                 [ngTemplateOutletContext]="{ $implicit: tab }" />
         </a>
     </li>
+    } @else if (tab.url) {
+    <!-- A plain link, e.g. to a page outside the app: it opens as any link does, and is never the active tab. -->
+    <li class="route-tab">
+        <a (click)="selectTab(tab)"
+            tabindex="0"
+            [attr.href]="tab.url"
+            [attr.target]="tab.target"
+            [class.responsive]="tab.responsive"
+            class="tab-link">
+            <ng-container [ngTemplateOutlet]="content"
+                [ngTemplateOutletContext]="{ $implicit: tab }" />
+        </a>
+    </li>
     } @else {
     <li routerLinkActive="active"
         [routerLinkActiveOptions]="activeLinkOptions() | nbActiveLinkOptions : tab.activeLinkOptions"
