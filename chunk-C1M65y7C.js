@@ -1,0 +1,1 @@
+import{t as r}from"./chunk-BTTT4uV7.js";import"./main-KRJI6ZI3.js";import"./chunk-Dj7gpWB3.js";export{r as InputColorsComponent};

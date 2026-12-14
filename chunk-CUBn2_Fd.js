@@ -1,0 +1,1 @@
+import{t}from"./chunk-CrKrdL1b.js";import"./main-KRJI6ZI3.js";export{t as DIALOG_ROUTES};

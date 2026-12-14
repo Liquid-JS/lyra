@@ -1,0 +1,1 @@
+import{t as u}from"./chunk-BB8YBDy3.js";import"./main-KRJI6ZI3.js";import"./chunk-Dj7gpWB3.js";export{u as InputFullWidthComponent};

@@ -1,1 +1,0 @@
-import{_n as y,dn as G,fn as _,gn as st,hn as rt,mn as it,pn as a,un as E}from"./main-KHGUUHA3.js";export{it as NbIconComponent};

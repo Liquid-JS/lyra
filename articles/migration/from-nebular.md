@@ -177,6 +177,10 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
   date-fns or moment one.
 - The datepicker has its adapters without `NbDatepickerModule.forRoot()` or `provideNbDatepicker()`, which an app needs
   only to add an adapter of its own beside them.
+- `NbThemeModule.forRoot()` no longer replaces the CDK's own overlay services: Lyra's overlays go in the layout and
+  follow its scroll by themselves. An app that opens overlays with the CDK's `Overlay` and wants the same calls
+  `provideNbCdkAdapters()`, or imports `NbCdkAdapterModule.forRoot()`.
+- A layout registers with `NbOverlayHosts` instead of `NbOverlayContainerAdapter.setContainer()`, which still works.
 - Templates use the block control flow (`@if`, `@for`).
 - `nb-radio-group` has `role="radiogroup"`.
 - Calendars work by keyboard and are grids for assistive technologies: arrow keys move between days, months or years,

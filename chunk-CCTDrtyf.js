@@ -1,0 +1,1 @@
+import{Hi as Tv,Jt as Ar,la as Z_}from"./main-KRJI6ZI3.js";var r=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=Z_({type:n,selectors:[[`nb-playground-auth`]],decls:1,vars:0,template:function(e,m){e&1&&Tv(0,`router-outlet`)},dependencies:[Ar],encapsulation:2})}};export{r as AuthPlaygroundComponent};
