@@ -46,11 +46,15 @@ export interface FileLayer {
     frame: { x: number, y: number, width: number, height: number }
     layers?: FileLayer[]
     style?: FileStyle
-    /** A stack's, as `MSImmutableFlexGroupLayout`. */
-    groupLayout?: { _class: string }
+    /** A stack's, as `MSImmutableFlexGroupLayout`: its direction, 0 a row and 1 a column, and the gap between parts. */
+    groupLayout?: { _class: string, flexDirection?: number, allGuttersGap?: number }
     flexItem?: { ignoreLayout?: boolean }
     horizontalSizing?: number
+    /** How it sizes down a stack or across one, as `FlexSizing`: fixed, to its content, or to its parent. */
+    verticalSizing?: number
+    topPadding?: number
     rightPadding?: number
+    bottomPadding?: number
     /** An instance's symbol. */
     symbolID?: string
     /** The shared style it has. */

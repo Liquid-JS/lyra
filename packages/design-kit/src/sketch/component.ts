@@ -268,8 +268,9 @@ class ComponentBuilder {
                     : { fillType: sketch.Style.FillType.Color, enabled: true, color: hex8(border.paint.color), thickness: border.width, position: sketch.Style.BorderPosition.Inside }
             ]
             : []
-        // A browser draws a dashed border's dashes and gaps about three times as long as it is wide.
-        style.borderOptions = { dashPattern: border?.dashed ? [border.width * 3, border.width * 3] : [] }
+        // Dashes three times as long as the border is wide and gaps twice: close to a browser's, and a chart's 2px dashed
+        // series, 6 and 4.
+        style.borderOptions = { dashPattern: border?.dashed ? [border.width * 3, border.width * 2] : [] }
         if (border && borderGradient) {
             const borders = style.borders
             const gradient = borders[0]?.gradient
@@ -595,6 +596,15 @@ class ComponentBuilder {
         // At its share of its parent's width, keeping its own, e.g. a slider's thumb.
         if (layer.floats) {
             made.horizontalPins = sketch.Pin.None
+        }
+        // Holding its parts at an edge or a share of its parent, keeping its size, e.g. a slider's end label.
+        if (layer.anchored) {
+            const pins = layer.anchored.at === 'end' ? sketch.Pin.Max : sketch.Pin.None
+            if (layer.anchored.along === 'x') {
+                made.horizontalPins = pins
+            } else {
+                made.verticalPins = pins
+            }
         }
         return made
     }

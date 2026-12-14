@@ -276,11 +276,12 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
             }
             // Inputs the component's spec reads from classes, its own or a container's, e.g. a calendar cell's state.
             const reading = refs[key]
-            for (const [input, { from, classes = {}, has = {}, otherwise, count }] of Object.entries(reading?.inputs ?? {})) {
+            for (const [input, { from, classes = {}, matches = {}, has = {}, otherwise, count }] of Object.entries(reading?.inputs ?? {})) {
                 const source = from ? element.closest(from) : element
                 const found = Object.keys(classes).find((name) => source?.classList.contains(name))
+                const matched = Object.keys(matches).find((selector) => source?.matches(selector))
                 const holds = Object.keys(has).find((selector) => source?.querySelector(selector))
-                const value = count ? String(element.querySelectorAll(count).length) : found ? classes[found] : holds ? has[holds] : otherwise
+                const value = count ? String(element.querySelectorAll(count).length) : found ? classes[found] : matched ? matches[matched] : holds ? has[holds] : otherwise
                 if (value !== undefined) {
                     inputs[input] = value
                 }
@@ -390,6 +391,22 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
         const id = (controller?.getAttribute('aria-controls') ?? controller?.getAttribute('aria-describedby'))?.split(/\s+/).pop()
         const controlled = id ? document.getElementById(id) : null
         return controlled?.closest('.cdk-overlay-pane')?.firstElementChild ?? controlled
+    }
+
+    /**
+     * The backdrop an open overlay dims the page with, e.g. a phone's menu's: before its pane's host, or first in it;
+     * none where it's see-through.
+     */
+    const backdropOf = (content: Element) => {
+        for (let at = content.closest('.cdk-overlay-pane'); at && !at.matches('.cdk-overlay-container'); at = at.parentElement) {
+            const backdrop = [at.previousElementSibling, at.parentElement?.firstElementChild].find((candidate) =>
+                candidate?.matches('.cdk-overlay-backdrop:not(.cdk-overlay-transparent-backdrop)')
+            )
+            if (backdrop) {
+                return backdrop
+            }
+        }
+        return undefined
     }
 
     const visit = (element: Element, origin: DOMRect, top: boolean): CapturedNode | undefined => {
@@ -558,6 +575,14 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
         // An open component's overlay, e.g. a select's option list, is part of it, placed where it shows.
         if (top && element.hasAttribute('data-kit-open')) {
             const content = overlayOf(element)
+            // Its backdrop over the page, under it, placed where it shows.
+            const backdrop = content ? backdropOf(content) : undefined
+            const dimmed = backdrop ? visit(backdrop, origin, false) : undefined
+            if (dimmed) {
+                dimmed.style.position = 'absolute'
+                dimmed.overlay = true
+                node.children.push(dimmed)
+            }
             const overlay = content ? visit(content, origin, false) : undefined
             if (overlay) {
                 overlay.style.position = 'absolute'
@@ -932,7 +957,7 @@ function measuresOf(node: CapturedNode, parent: CapturedNode | undefined, sized:
         boxShadow: style.boxShadow ?? 'none',
         // A size the styles set rather than the layout, e.g. a selected menu item's indicator, an alert's accent or a
         // progress bar's track.
-        ...(node.tag[0] === ':' || style.position === 'absolute' || isSized(node, sized) ? { width: String(node.width), height: String(node.height) } : {})
+        ...(node.tag[0] === ':' || style.position === 'absolute' || isSized(node, sized, parent) ? { width: String(node.width), height: String(node.height) } : {})
     }
 }
 

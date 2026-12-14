@@ -389,12 +389,13 @@ for (const [variable, uses] of colourUses) {
     }
 }
 
-// The kit's icons, `Icon/Outline/{name}` and `Icon/Fill/{name}`, as the icon pack has them.
+// The kit's icons, `Icon/Outline/{name}` and `Icon/Fill/{name}`, by the names of their symbols: an outline icon's
+// file, e.g. `star-outline.svg`, is `Icon/Outline/star`.
 const iconNames = (style: 'fill' | 'outline') =>
     ['eva', 'lyra']
         .flatMap((set) => readdirSync(join(root, 'packages', 'icons', 'svg', set, style)))
         .filter((entry) => entry.endsWith('.svg'))
-        .map((entry) => entry.slice(0, -'.svg'.length))
+        .map((entry) => entry.slice(0, -(style === 'outline' ? '-outline.svg' : '.svg').length))
         .sort()
 // The kit's flags, `Flag/{CC}`, as nxt-flags has them.
 const flags = {

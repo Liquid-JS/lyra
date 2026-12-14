@@ -507,12 +507,15 @@ function textStyleOf(node: CapturedNode): TextStyle {
     // header's font variables, as a brand often sets its headers in a font of its own, e.g. a serif: a typography's style
     // stands for every part with that font, so the kit couldn't show it.
     const cardHeader = node.bindings?.fontFamily?.variable === 'card-header-text-font-family'
+    // A menu's items too, wherever a menu is drawn, e.g. a layout's or a phone's folded tabs: a site often sets its
+    // menus in its display font, or larger, with `menu-text-*`.
+    const menu = node.bindings?.fontFamily?.variable === 'menu-text-font-family'
     // A form control's text, e.g. an input's value or a select's option, has styles of its own too: a theme often sets
     // its controls apart, e.g. lighter, and the typography's style would change every text in it.
     const formControl = TEXT_MEASURES.some(([, measure]) => /^(input|select|option)-/.test(node.bindings?.[measure]?.variable ?? ''))
     // A calendar's weekdays too, which a theme sets apart with `calendar-weekday-text-*`, e.g. in capitals.
     const weekday = node.bindings?.fontFamily?.variable === 'calendar-weekday-text-font-family'
-    const category = matching && !cardHeader && !formControl && !weekday && followsTypography(node, matching) ? matching : undefined
+    const category = matching && !cardHeader && !menu && !formControl && !weekday && followsTypography(node, matching) ? matching : undefined
     const colour = paint.variable ? TYPOGRAPHY_COLOURS[paint.variable] : undefined
     const shadows = shadowsOf(node.style.textShadow)
     return {
@@ -520,7 +523,8 @@ function textStyleOf(node: CapturedNode): TextStyle {
         paint,
         shadows,
         ...(category && colour && !shadows.length ? { typography: `${TYPOGRAPHY[category]}/${colour}` } : {}),
-        ...(cardHeader && colour && !shadows.length ? { shared: `Card Header Text/${colour}` } : {})
+        ...(cardHeader && colour && !shadows.length ? { shared: `Card Header Text/${colour}` } : {}),
+        ...(menu && colour && !shadows.length ? { shared: `Menu Text/${colour}` } : {})
     }
 }
 
@@ -617,8 +621,9 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
     // e.g. a label and its required mark.
     const field = node.tag === 'input' || node.tag === 'textarea'
     // A table cell lays its content out as a block does, e.g. a sortable header's button and arrow in a row.
-    // So does a block that holds its floats, e.g. a validation error's.
-    const shown = node.style.display === 'table-cell' || node.style.display === 'flow-root' ? 'block' : node.style.display
+    // So does a block that holds its floats, e.g. a validation error's, and a list's item, e.g. a menu's row with its
+    // divider, which grows with its item.
+    const shown = ['table-cell', 'flow-root', 'list-item'].includes(node.style.display ?? '') ? 'block' : node.style.display
     // A grid of one row, e.g. a chat form's field with its send button, lays its parts out as a row, its widest taking
     // the room, as a `1fr` column does: a design tool's stack can't draw a grid's tracks.
     const gridRow = shown === 'grid' && oneGridRow(children)
@@ -1117,7 +1122,10 @@ function stretchToField(top: Layer) {
 /** The side of a frame's padding a child reaches into, e.g. a removable tag's button, which follows no variable alone. */
 const reachedInto = new WeakMap<Layer, number>()
 
-function stacks(layer: Layer, retried = false): boolean {
+/** The room a bare box of no size that its parts end at or are centred on takes for them, e.g. a slider's end label. */
+const ANCHOR_ROOM = 160
+
+function stacks(layer: Layer, retried = false, bare = false): boolean {
     const layout = layer.layout
     if (!layout) {
         return false
@@ -1146,6 +1154,30 @@ function stacks(layer: Layer, retried = false): boolean {
     const startCross = row ? top : left
     const mainSize = inFlow.reduce((total, child) => total + (row ? child.width : child.height), 0) + layout.gap * (inFlow.length - 1)
     const innerMain = row ? layer.width - left - right : layer.height - top - bottom
+    // A box of no size that its parts are centred on or end at, e.g. a slider's end label, a box at the track's end
+    // whose text ends there: a design tool's stack lays them out from its start, so the box takes room on the side
+    // they grow to, where a longer text, e.g. `£50,000` for `100`, still ends at the same place.
+    const growsAlong = row ? layout.hug.width : layout.hug.height
+    if (bare && !growsAlong && (layout.justify === 'end' || layout.justify === 'center') && inFlow.length && innerMain < 1 && mainSize > innerMain + 0.6) {
+        const room = ANCHOR_ROOM - innerMain
+        const before = layout.justify === 'end' ? room : room / 2
+        if (row) {
+            layer.x = round(layer.x - before)
+            layer.width = round(layer.width + room)
+        } else {
+            layer.y = round(layer.y - before)
+            layer.height = round(layer.height + room)
+        }
+        for (const child of layer.children) {
+            if (row) {
+                child.x = round(child.x + before)
+            } else {
+                child.y = round(child.y + before)
+            }
+        }
+        layer.anchored = { along: row ? 'x' : 'y', at: layout.justify }
+        return stacks(layer, retried, bare)
+    }
     const offsets: Record<string, number> = { center: (innerMain - mainSize) / 2, end: innerMain - mainSize }
     let main = (row ? left : top) + (offsets[layout.justify] ?? 0)
     // Spread out, e.g. a select's value and its chevron: the space left over between each two.
@@ -1448,7 +1480,7 @@ const INSETS = ['insetTop', 'insetRight', 'insetBottom', 'insetLeft'] as const
  * How a frame's corners, padding and gap follow theme variables. A corner follows only where the frame has the
  * radius the browser drew, not a percentage or a pill's radius capped at half its height.
  */
-function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<string> = [], along?: 'row' | 'column'): LayerBindings | undefined {
+function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<string> = [], along?: 'row' | 'column', parentNode?: CapturedNode): LayerBindings | undefined {
     const bound = node.bindings
     if (!bound) {
         return undefined
@@ -1467,7 +1499,7 @@ function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<
     // from the row or column it's in.
     const drawnMark = node.tag[0] === ':' && !node.children.length
     const grows = drawnMark && !layer.absolute && !!layer.grow
-    if (layer.absolute || isSized(node, sized) || drawnMark) {
+    if (layer.absolute || isSized(node, sized, parentNode) || drawnMark) {
         if (bound.width && !(grows && along === 'row')) {
             bindings.width = bound.width
         }
@@ -1721,6 +1753,17 @@ function draftOf(
         if (layer.layout && current.style.flexDirection?.endsWith('-reverse') && ['flex', 'inline-flex'].includes(current.style.display ?? '')) {
             layer.children.reverse()
         }
+        // As do parts a CSS `order` shows in another order than the markup's, e.g. a header's folded menu button after
+        // its actions: listed along the row or column where they show.
+        if (layer.layout && ['flex', 'inline-flex'].includes(current.style.display ?? '') && !current.style.flexWrap?.startsWith('wrap')) {
+            const along = layer.layout.direction === 'row' ? 'x' : 'y'
+            const inFlow = layer.children.filter((child) => !child.absolute)
+            const shown = [...inFlow].sort((a, b) => a[along] - b[along])
+            if (shown.some((child, index) => child !== inFlow[index])) {
+                let next = 0
+                layer.children = layer.children.map((child) => (child.absolute ? child : shown[next++]))
+            }
+        }
         // An inline element of one line of text, e.g. a toast's title, is as tall as its line, as its block lays it out,
         // not as its glyphs: else a column can't stack it.
         const lineBox = Math.max(0, ...layer.children.map((child) => (child.kind === 'text' ? child.height : 0)))
@@ -1754,7 +1797,7 @@ function draftOf(
         }
         // A part at a share of its parent's width scales with it, which a design tool does outside a stack only.
         for (const child of layer.children) {
-            if (spec.relative?.includes(child.name)) {
+            if (spec.relative?.some((relative) => child.name === relative || new RegExp(`^${relative} \\d+$`).test(child.name))) {
                 child.relative = true
                 delete layer.layout
                 // A design tool doesn't lay out a stack its share resizes: what it centres floats at its middle instead,
@@ -1768,7 +1811,8 @@ function draftOf(
                 child.floats = true
             }
         }
-        if (layer.layout && !stacks(layer)) {
+        // A box that draws nothing and clips nothing, e.g. a label's anchor, can take room it doesn't show.
+        if (layer.layout && !stacks(layer, false, !layer.clip && looks.get(layer.name)?.kind !== 'layer')) {
             delete layer.layout
         }
         showCoveredBands(layer, looks)
@@ -1780,7 +1824,7 @@ function draftOf(
         if (!layer.layout) {
             mergeMeetingLines(layer, looks)
         }
-        const layerBindings = layerBindingsOf(current, layer, spec.sized, parentLayer?.layout?.direction)
+        const layerBindings = layerBindingsOf(current, layer, spec.sized, parentLayer?.layout?.direction, parent)
         if (layerBindings) {
             layer.bindings = layerBindings
         }
@@ -2043,7 +2087,12 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
         throw new Error(`${component}: no ${unresolved[0].ref?.component} symbol for ${[...new Set(unresolved.map((layer) => `${layer.name} ${JSON.stringify(layer.ref?.inputs)}`))].join('; ')}; capture one`)
     }
     // Components drawn in place keep their own styles where they look the same, e.g. a form field's input.
-    const owners = [...new Set([...[...misfits.values()].flatMap((misfit) => [...misfit.values()]), ...(spec.sharesStyles ? [spec.sharesStyles] : [])])].map((key) => COMPONENTS[key].name)
+    // A component whose every element is a part of its own, e.g. a chart's sample cards, shares its own styles too,
+    // so cards that look alike are one style, not `Chart Card 2`, `3` and `4`.
+    const owners = [
+        ...[...new Set([...[...misfits.values()].flatMap((misfit) => [...misfit.values()]), ...(spec.sharesStyles ? [spec.sharesStyles] : [])])].map((key) => COMPONENTS[key].name),
+        ...(spec.uniqueParts ? [spec.name] : [])
+    ]
     // One that follows other colour variables isn't the same, e.g. a header's actions' divider, which looks like a
     // tabset's line but follows `actions-divider-color`: a theme can set them apart.
     const sameColours = (name: string, bindings: StyleBindings | undefined) =>
