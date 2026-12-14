@@ -17,6 +17,9 @@ lists every change in detail.
 - **lyr-core**: `nb-alert` shows its status with `appearance`; `<nb-alert outline="danger">` becomes
   `<nb-alert status="danger" outline>`
 - **lyr-core**: `@angular/animations` is no longer a peer dependency
+- **lyr-core**: the button group and the button toggle are in an entry point of their own,
+  `@liquid-js/lyr-core/button-group`, so a page with buttons alone doesn't load `@angular/forms`; `NB_BUTTON_GROUP`
+  gives an `NbButtonGroupContext`, the group's button properties and `multiple`
 - **lyr-icons**: replace the separate icon packages with Lyra's own pack, `provideNbIcons()`
 - **lyr-icons**: load each icon the first time it's shown; `NbIconLibraries.getSvgIcon()` finds it once loaded
 - **lyr-date-fns**: require `date-fns` 4

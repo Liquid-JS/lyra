@@ -10,7 +10,8 @@ import * as ts from 'typescript'
  * Writes what follows from the list below: each entry point's `ng-package.json` (in `packages/core/<name>`, which names
  * it), its paths in `tsconfig.json` and `tsconfig.dist.json`, and the root `public-api.ts`. With `--check`, it fails
  * instead when one isn't up to date, and in both modes when a file imports another entry point's file by a relative
- * path (the code would be copied into both), or imports the package root from inside it.
+ * path (the code would be copied into both), imports the package root from inside it, or when an entry point a page
+ * with buttons alone loads imports `@angular/forms`.
  *
  * Code another entry point needs but apps don't is exported from its entry file with a `ɵ` prefix.
  */
@@ -19,7 +20,13 @@ const src = join(root, 'packages/core/src')
 const PACKAGE = '@liquid-js/lyr-core'
 
 /** Folders that share an entry point with another, because they import each other. */
-const MERGED: Record<string, string> = { 'button-group': 'button', 'option': 'select', 'autocomplete': 'select', 'tag': 'select' }
+const MERGED: Record<string, string> = { option: 'select', autocomplete: 'select', tag: 'select' }
+
+/**
+ * Entry points a page with buttons alone loads, which mustn't import `@angular/forms`: a bundler can't split an entry
+ * point's code, so a form control's import there loads the forms on every such page, when another page uses forms.
+ */
+const WITHOUT_FORMS = ['base', 'icon', 'button']
 
 /** Entry points besides the component folders: their entry file, and the files they hold (folders end with `/`). */
 const SPECIAL: Record<string, { entry: string, include: string[] }> = {
@@ -130,6 +137,8 @@ for (const path of sources(src)) {
             }
         } else if (specifier === `${PACKAGE}/${own}`) {
             problems.push(`packages/core/src/${file}: imports its own entry point, ${specifier}; import the file.`)
+        } else if (specifier.startsWith('@angular/forms') && WITHOUT_FORMS.includes(own)) {
+            problems.push(`packages/core/src/${file}: imports ${specifier} into ${PACKAGE}/${own}, which pages without forms load.`)
         }
     }
 }

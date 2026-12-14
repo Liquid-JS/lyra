@@ -19,10 +19,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { fromEvent, merge } from 'rxjs'
 import { filter, switchMap } from 'rxjs/operators'
 import { NB_DOCUMENT, injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, type NbButtonToggleAppearance, ɵsameControlValue as sameControlValue } from '@liquid-js/lyr-core/base'
-import { NbButtonProperties } from '../button/base-button'
+import { NB_BUTTON_GROUP, NbButtonGroupContext, NbButtonProperties } from '@liquid-js/lyr-core/button'
 import { NbButtonToggleDirective } from './button-toggle.directive'
-
-import { NB_BUTTON_GROUP } from './button-group-injection-tokens'
 
 // The value a group starts with, until it or the app sets one.
 const NO_VALUE = Symbol('no value')
@@ -146,7 +144,7 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
     }
 })
 export class NbButtonGroupComponent<T = unknown, M extends NbBooleanInput = NbBooleanInput>
-implements ControlValueAccessor {
+implements ControlValueAccessor, NbButtonGroupContext {
     // The app's defaults for this type, which the inputs below start from.
     protected readonly nbDefaults = injectNbDefaults('buttonGroup')
 

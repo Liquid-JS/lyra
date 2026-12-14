@@ -54,7 +54,10 @@
                 "./packages/core/src/components/breadcrumbs/public-api.ts"
             ],
             "@liquid-js/lyr-core/button": [
-                "./packages/core/src/components/button.public-api.ts"
+                "./packages/core/src/components/button/public-api.ts"
+            ],
+            "@liquid-js/lyr-core/button-group": [
+                "./packages/core/src/components/button-group/public-api.ts"
             ],
             "@liquid-js/lyr-core/calendar": [
                 "./packages/core/src/components/calendar/public-api.ts"

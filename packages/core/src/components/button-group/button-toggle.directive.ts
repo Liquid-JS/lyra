@@ -1,8 +1,7 @@
 import { Directive, inject, input, linkedSignal, output } from '@angular/core'
 
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, type NbButtonAppearance, type NbButtonToggleAppearance } from '@liquid-js/lyr-core/base'
-import { NbButton } from '../button/base-button'
-import { NB_BUTTON_GROUP } from './button-group-injection-tokens'
+import { NB_BUTTON_GROUP, NbButton } from '@liquid-js/lyr-core/button'
 
 const toggleStatuses = ['primary', 'success', 'info', 'warning', 'danger', 'control']
 

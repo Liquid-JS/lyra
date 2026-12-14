@@ -39,6 +39,9 @@
             "@liquid-js/lyr-core/button": [
                 "./dist/core/button"
             ],
+            "@liquid-js/lyr-core/button-group": [
+                "./dist/core/button-group"
+            ],
             "@liquid-js/lyr-core/calendar": [
                 "./dist/core/calendar"
             ],
