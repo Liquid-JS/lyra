@@ -12,9 +12,7 @@ import {
 
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵNbClassInput as NbClassInput, injectNbDefaults, NbComponentSize } from '@liquid-js/lyr-core/base'
 import { NbPosition, NbPortalDirective } from '@liquid-js/lyr-core/cdk'
-import { NbOptionComponent } from '../option/option.component'
-import { NbOptionListComponent } from '../option/option-list.component'
-import { NbOptionGroupComponent } from '../option/option-group.component'
+import { NbOptionComponent, NbOptionListComponent, NbOptionGroupComponent } from '@liquid-js/lyr-core/option'
 
 // Component class scoped counter for aria attributes.
 let lastAutocompleteId = 0

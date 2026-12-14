@@ -1,7 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core'
 
 import { NbComponentSize, NbComponentOrCustomStatus, NB_SYSTEM_THEME, NbContentSize, NbThemeService, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
-import { NbSelectComponent, NbOptionComponent } from '@liquid-js/lyr-core/select'
+import { NbOptionComponent } from '@liquid-js/lyr-core/option'
+import { NbSelectComponent } from '@liquid-js/lyr-core/select'
 import { NbButtonGroupComponent, NbButtonToggleDirective } from '@liquid-js/lyr-core/button-group'
 
 /** @internal */

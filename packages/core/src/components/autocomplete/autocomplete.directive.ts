@@ -21,12 +21,10 @@ import { merge } from 'rxjs'
 import { filter, skip, switchMap } from 'rxjs/operators'
 
 import { NbOverlayRef, NbScrollStrategy, NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService, NbOverlayService, NbAdjustableConnectedPositionStrategy, NbAdjustment, NbPosition, NbPositionBuilderService, ɵNbActiveDescendantKeyManager as NbActiveDescendantKeyManager, ɵNbActiveDescendantKeyManagerFactoryService as NbActiveDescendantKeyManagerFactoryService, ɵNbKeyManagerActiveItemMode as NbKeyManagerActiveItemMode, NbScrollStrategies } from '@liquid-js/lyr-core/cdk'
-import { ɵisComposing as isComposing } from '@liquid-js/lyr-core/base'
+import { ɵisComposing as isComposing, ɵNbAutocompleteRef as NbAutocompleteRef } from '@liquid-js/lyr-core/base'
 import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
-import { NbOptionComponent } from '../option/option.component'
-import { NbOptionGroupComponent } from '../option/option-group.component'
+import { NbOptionComponent, NbOptionGroupComponent } from '@liquid-js/lyr-core/option'
 import { NbAutocompleteComponent } from './autocomplete.component'
-import { NbAutocompleteRef } from './autocomplete-ref'
 
 /**
  * Attaches an `nb-autocomplete` to an input: its options open below the input when the user focuses or

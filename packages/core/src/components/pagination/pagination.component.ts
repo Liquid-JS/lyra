@@ -16,7 +16,8 @@ import { injectNbDefaults, NbComponentSize, ɵconvertToBoolProperty as convertTo
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbInputDirective } from '@liquid-js/lyr-core/input'
-import { NbOptionComponent, NbSelectComponent } from '@liquid-js/lyr-core/select'
+import { NbOptionComponent } from '@liquid-js/lyr-core/option'
+import { NbSelectComponent } from '@liquid-js/lyr-core/select'
 
 /** @internal */
 declare const $localize: NbLocalize

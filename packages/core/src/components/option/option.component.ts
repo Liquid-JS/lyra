@@ -16,7 +16,7 @@ let lastOptionId = 0
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵenableTransitionsAfterRender as enableTransitionsAfterRender } from '@liquid-js/lyr-core/base'
 import { NbFocusableOption, ɵNbHighlightableOption as NbHighlightableOption } from '@liquid-js/lyr-core/cdk'
 import { NbCheckboxComponent } from '@liquid-js/lyr-core/checkbox'
-import { NB_SELECT_INJECTION_TOKEN } from '../select/select-injection-tokens'
+import { NB_SELECT_INJECTION_TOKEN } from './select-injection-tokens'
 import { NB_OPTION_REVEAL_EVENT } from './option-reveal'
 import { NbOptionGroupComponent } from './option-group.component'
 import { NbOptionNestedComponent } from './option-nested.component'

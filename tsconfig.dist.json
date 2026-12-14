@@ -30,8 +30,8 @@
             "@liquid-js/lyr-core/alert": [
                 "./dist/core/alert"
             ],
-            "@liquid-js/lyr-core/select": [
-                "./dist/core/select"
+            "@liquid-js/lyr-core/autocomplete": [
+                "./dist/core/autocomplete"
             ],
             "@liquid-js/lyr-core/badge": [
                 "./dist/core/badge"
@@ -99,6 +99,9 @@
             "@liquid-js/lyr-core/number-input": [
                 "./dist/core/number-input"
             ],
+            "@liquid-js/lyr-core/option": [
+                "./dist/core/option"
+            ],
             "@liquid-js/lyr-core/page-indicator": [
                 "./dist/core/page-indicator"
             ],
@@ -119,6 +122,9 @@
             ],
             "@liquid-js/lyr-core/search": [
                 "./dist/core/search"
+            ],
+            "@liquid-js/lyr-core/select": [
+                "./dist/core/select"
             ],
             "@liquid-js/lyr-core/sidebar": [
                 "./dist/core/sidebar"
@@ -143,6 +149,9 @@
             ],
             "@liquid-js/lyr-core/tabset": [
                 "./dist/core/tabset"
+            ],
+            "@liquid-js/lyr-core/tag-list": [
+                "./dist/core/tag-list"
             ],
             "@liquid-js/lyr-core/theme-select": [
                 "./dist/core/theme-select"

@@ -47,8 +47,8 @@
             "@liquid-js/lyr-core/alert": [
                 "./packages/core/src/components/alert/public-api.ts"
             ],
-            "@liquid-js/lyr-core/select": [
-                "./packages/core/src/components/select.public-api.ts"
+            "@liquid-js/lyr-core/autocomplete": [
+                "./packages/core/src/components/autocomplete/public-api.ts"
             ],
             "@liquid-js/lyr-core/badge": [
                 "./packages/core/src/components/badge/public-api.ts"
@@ -116,6 +116,9 @@
             "@liquid-js/lyr-core/number-input": [
                 "./packages/core/src/components/number-input/public-api.ts"
             ],
+            "@liquid-js/lyr-core/option": [
+                "./packages/core/src/components/option/public-api.ts"
+            ],
             "@liquid-js/lyr-core/page-indicator": [
                 "./packages/core/src/components/page-indicator/public-api.ts"
             ],
@@ -136,6 +139,9 @@
             ],
             "@liquid-js/lyr-core/search": [
                 "./packages/core/src/components/search/public-api.ts"
+            ],
+            "@liquid-js/lyr-core/select": [
+                "./packages/core/src/components/select/public-api.ts"
             ],
             "@liquid-js/lyr-core/sidebar": [
                 "./packages/core/src/components/sidebar/public-api.ts"
@@ -160,6 +166,9 @@
             ],
             "@liquid-js/lyr-core/tabset": [
                 "./packages/core/src/components/tabset/public-api.ts"
+            ],
+            "@liquid-js/lyr-core/tag-list": [
+                "./packages/core/src/components/tag-list.public-api.ts"
             ],
             "@liquid-js/lyr-core/theme-select": [
                 "./packages/core/src/components/theme-select/public-api.ts"

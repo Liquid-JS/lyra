@@ -2,7 +2,7 @@ import { Component, computed, ElementRef, inject, input, model, signal, Signal, 
 
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { NB_SELECT_INJECTION_TOKEN } from '../select/select-injection-tokens'
+import { NB_SELECT_INJECTION_TOKEN } from './select-injection-tokens'
 import { NB_OPTION_LIST_ITEM, NbOptionListItem } from './option-list-item'
 import { NbOptionGroupComponent } from './option-group.component'
 import { NB_OPTION_REVEAL_EVENT } from './option-reveal'

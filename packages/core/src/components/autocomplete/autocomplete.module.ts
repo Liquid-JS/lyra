@@ -2,8 +2,8 @@ import { NgModule } from '@angular/core'
 
 import { NbOverlayModule } from '@liquid-js/lyr-core/cdk'
 import { NbCardModule } from '@liquid-js/lyr-core/card'
+import { NbOptionModule } from '@liquid-js/lyr-core/option'
 import { FormsModule } from '@angular/forms'
-import { NbOptionModule } from '../option/option-list.module'
 import { NbAutocompleteComponent } from './autocomplete.component'
 import { NbAutocompleteDirective } from './autocomplete.directive'
 

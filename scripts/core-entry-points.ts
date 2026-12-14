@@ -19,8 +19,8 @@ const root = resolve(import.meta.dirname, '..')
 const src = join(root, 'packages/core/src')
 const PACKAGE = '@liquid-js/lyr-core'
 
-/** Folders that share an entry point with another, because they import each other. */
-const MERGED: Record<string, string> = { option: 'select', autocomplete: 'select', tag: 'select' }
+/** Folders whose entry point has another name: the tag folder's list and input are `tag-list`. */
+const MERGED: Record<string, string> = { tag: 'tag-list' }
 
 /**
  * Entry points a page with buttons, tags or a plain `nbInput` alone loads, which mustn't import `@angular/forms`: a
@@ -49,7 +49,7 @@ const SPECIAL: Record<string, { entry: string, include: string[] }> = {
         include: ['components/cdk/a11y/', 'components/cdk/adapter/', 'components/cdk/overlay/']
     },
     'cdk-table': { entry: 'components/cdk/table/public-api.ts', include: ['components/cdk/table/'] },
-    // A tag alone, e.g. in a page's text, without the tag list's forms and autocomplete.
+    // A tag alone, e.g. in a page's text or a select's chips, without the tag list's forms.
     'tag': {
         entry: 'components/tag/public-api.ts',
         include: ['components/tag/tag.component.ts', 'components/tag/tag-list-size.ts']

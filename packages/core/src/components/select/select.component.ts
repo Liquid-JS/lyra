@@ -34,12 +34,7 @@ import { NbInputDirective } from '@liquid-js/lyr-core/input'
 import { NbFormFieldControl, NbFormFieldControlConfig } from '@liquid-js/lyr-core/form-field'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbTagComponent } from '@liquid-js/lyr-core/tag'
-import { NbOptionListComponent } from '../option/option-list.component'
-import { NB_OPTION_LIST_ITEM, NbOptionListItem } from '../option/option-list-item'
-import { NbOptionGroupComponent } from '../option/option-group.component'
-import { NbOptionNestedComponent } from '../option/option-nested.component'
-import { NbOptionComponent } from '../option/option.component'
-import { NB_SELECT_INJECTION_TOKEN } from './select-injection-tokens'
+import { NbOptionListComponent, NB_OPTION_LIST_ITEM, NbOptionListItem, NbOptionGroupComponent, NbOptionNestedComponent, NbOptionComponent, NB_SELECT_INJECTION_TOKEN, NbOptionParent } from '@liquid-js/lyr-core/option'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -632,7 +627,7 @@ export function nbSelectFormFieldControlConfigFactory() {
 // `M` defaults to a mode that isn't known, as a query gives it: typed as a single select, as an unset `multiple` is.
 // Code that holds a multiple select names it, e.g. `NbSelectComponent<City, true>`.
 export class NbSelectComponent<T = unknown, M extends NbBooleanInput = NbBooleanInput>
-implements AfterViewInit, AfterContentChecked, OnDestroy, ControlValueAccessor, NbFormFieldControl {
+implements AfterViewInit, AfterContentChecked, OnDestroy, ControlValueAccessor, NbFormFieldControl, NbOptionParent {
     // The app's defaults for this type, which the inputs below start from.
     protected readonly nbDefaults = injectNbDefaults('select')
 

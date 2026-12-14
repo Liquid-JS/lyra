@@ -32,7 +32,8 @@ import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbFormFieldComponent, NbPrefixDirective } from '@liquid-js/lyr-core/form-field'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbInputDirective } from '@liquid-js/lyr-core/input'
-import { NbAutocompleteComponent, NbAutocompleteDirective, NbOptionComponent } from '@liquid-js/lyr-core/select'
+import { NbAutocompleteComponent, NbAutocompleteDirective } from '@liquid-js/lyr-core/autocomplete'
+import { NbOptionComponent } from '@liquid-js/lyr-core/option'
 import {
     CountryCode,
     getCountries,

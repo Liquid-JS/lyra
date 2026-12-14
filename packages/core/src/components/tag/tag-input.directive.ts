@@ -1,9 +1,9 @@
 import { Directive, ElementRef, inject, input, output } from '@angular/core'
 
 import { ENTER } from '@angular/cdk/keycodes'
+import { ɵNbAutocompleteRef as NbAutocompleteRef } from '@liquid-js/lyr-core/base'
 import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
 import { NbInputDirective } from '@liquid-js/lyr-core/input'
-import { NbAutocompleteDirective } from '../autocomplete/autocomplete.directive'
 
 /** A tag to add, as the tag input's `tagAdd` emits it. */
 export interface NbTagInputAddEvent {
@@ -184,9 +184,8 @@ export interface NbTagInputAddEvent {
 })
 export class NbTagInputDirective extends NbInputDirective {
     readonly _hostElement = inject<ElementRef<HTMLInputElement>>(ElementRef)
-    protected readonly autocomplete = inject<NbAutocompleteDirective<unknown>>(
-        NbAutocompleteDirective, { optional: true, self: true }
-    )
+    // The autocomplete on the same input, by its light reference, so a tag list without one leaves its code out.
+    protected readonly autocomplete = inject(NbAutocompleteRef, { optional: true, self: true })
 
     get _value(): string {
         return this._hostElement.nativeElement.value

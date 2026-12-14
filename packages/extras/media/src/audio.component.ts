@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbIconComponent, ɵaddNbEssentialIcons as addNbEssentialIcons } from '@liquid-js/lyr-core/icon'
-import { NbOptionComponent, NbSelectComponent } from '@liquid-js/lyr-core/select'
+import { NbOptionComponent } from '@liquid-js/lyr-core/option'
+import { NbSelectComponent } from '@liquid-js/lyr-core/select'
 import { NbSliderComponent } from '@liquid-js/lyr-core/slider'
 
 import { NbMediaController } from './media-controller'

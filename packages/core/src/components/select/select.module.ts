@@ -5,7 +5,7 @@ import { NbInputModule } from '@liquid-js/lyr-core/input'
 import { NbCardModule } from '@liquid-js/lyr-core/card'
 import { NbButtonModule } from '@liquid-js/lyr-core/button'
 import { NbIconModule } from '@liquid-js/lyr-core/icon'
-import { NbOptionModule } from '../option/option-list.module'
+import { NbOptionModule } from '@liquid-js/lyr-core/option'
 import { NbSelectComponent, NbSelectLabelComponent } from './select.component'
 
 const NB_SELECT_COMPONENTS = [NbSelectComponent, NbSelectLabelComponent]
