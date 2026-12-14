@@ -3,6 +3,37 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.15](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.14...v22.0.0-alpha.15) (2026-12-14)
+
+### Bug Fixes
+
+* **core:** draw a stepper's upcoming connectors in a line's colour, which shows on the page too ([9517067](https://github.com/Liquid-JS/lyra/commit/95170670bfaa5afe03447898dc3af31170343e62))
+* **core:** fit a horizontal menu's items in the layout header ([6bfc5a0](https://github.com/Liquid-JS/lyra/commit/6bfc5a0bafc855e30b50c386e079a4dc1748b8da))
+* **core:** give a table row's templates its index with detail rows too ([27beca2](https://github.com/Liquid-JS/lyra/commit/27beca272e887ef43df4850177fa42424bf1438f))
+* **core:** give the button group an entry point of its own, so buttons don't load the forms ([18619e1](https://github.com/Liquid-JS/lyra/commit/18619e1237fbafd73aa27e8edc3bbae50fdb0437))
+* **core:** hide a responsive route tab's title on a phone, as a disabled tab's already was ([7c9693a](https://github.com/Liquid-JS/lyra/commit/7c9693afe07c784f0070d2244a94235d34035da3))
+* **core:** keep a horizontal stepper's first and last labels inside it ([9478fee](https://github.com/Liquid-JS/lyra/commit/9478fee756252fd170a357c4f71067b3658942af))
+* **core:** keep a route tab active whatever the page's query and fragment ([b57071a](https://github.com/Liquid-JS/lyra/commit/b57071a2224d013e48a67340646a6b462e2b173e))
+* **core:** keep an overlay's corner when it flips vertically or horizontally ([888bca9](https://github.com/Liquid-JS/lyra/commit/888bca9d10a89e684fc7c1fdd4ac78dd9fac67f5))
+* **core:** keep the layout's scroll on a navigation that asks the router not to scroll ([457d354](https://github.com/Liquid-JS/lyra/commit/457d354465408cf76c747ab70599ad03b7b90ddb))
+* **core:** let a click on a checkbox's, radio button's or switch's own input reach it ([d6cbd6c](https://github.com/Liquid-JS/lyra/commit/d6cbd6ca188dccd8c648bc16cf9cdafff3636cf3))
+* **core:** link nb-toc's headings to the current page, not its route, without the router scrolling ([9fc4e75](https://github.com/Liquid-JS/lyra/commit/9fc4e758e5240308eb2e15cb9b8f681f1fe4ae47))
+* **core:** mark the current tab in a route tabset's folded menu, and show a close icon while open ([cb2ec7d](https://github.com/Liquid-JS/lyra/commit/cb2ec7d88ed445f150b1177837dca33b7bd95d69))
+* **core:** show a checkbox's, radio's and toggle's focus look for keyboard focus alone ([1b126c0](https://github.com/Liquid-JS/lyra/commit/1b126c0fe1cd54e35f6d843cea6a14732b36160d))
+* **core:** show the active tab's whole underline when the tabs don't wrap ([6c9eca3](https://github.com/Liquid-JS/lyra/commit/6c9eca39c9e92ce00023d2be3314300b634e28a9))
+* **core:** wrap a long menu title within its item ([7c9020d](https://github.com/Liquid-JS/lyra/commit/7c9020d46878a9ca48d70d1363759c1df960ea62))
+
+### Features
+
+* **core:** add a label colour to the themes ([977a54e](https://github.com/Liquid-JS/lyra/commit/977a54e259ce5b91517bf30a6245a7395cdebd75))
+* **core:** choose the file drop's icon ([99e87a9](https://github.com/Liquid-JS/lyra/commit/99e87a900d685fe844f5f37b4668d664c597768d))
+* **core:** dim the page under a folded route tabset's menu, its button after the header's actions ([c508c0e](https://github.com/Liquid-JS/lyra/commit/c508c0ed19c599ee1a5d17292a09a29116e49485))
+* **core:** let a route tab be a plain link, with a url and a target, in the tabs and their menu ([3383ece](https://github.com/Liquid-JS/lyra/commit/3383ece644230a6c1008ae2606bee158346765f5))
+* **core:** let a theme turn the hero gradient and move its midpoint ([edb5ac6](https://github.com/Liquid-JS/lyra/commit/edb5ac62e465c4efe9505381e7f232c8afde154a))
+* **core:** let an app install only the components' styles it uses ([b114a51](https://github.com/Liquid-JS/lyra/commit/b114a516674652b06e99ad3201b70bcf575dbe9b))
+* **core:** let nbButtonToggle make a segmented control of links ([8efe607](https://github.com/Liquid-JS/lyra/commit/8efe60716a1023dc8dbd813d7f6bd1639871c093))
+* **extras:** give the markdown viewer's and renderer's code blocks a copy button, with copyCode ([08c683e](https://github.com/Liquid-JS/lyra/commit/08c683e98d9bbd379ff81bece9ee54c5affc208b))
+
 # [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
 
 ### Bug Fixes

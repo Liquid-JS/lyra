@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.15](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.14...v22.0.0-alpha.15) (2026-12-14)
+
+### Bug Fixes
+
+* **design-kit:** lay out end labels, list items, header bars and look-alike cards as code does ([5a0226c](https://github.com/Liquid-JS/lyra/commit/5a0226cdf47e150e10d5c3f0af3ad5a0b9084e0c))
+
+### Features
+
+* **design-kit:** add helpers for text styles at other sizes and pictures, and keep swaps' overrides ([9659f38](https://github.com/Liquid-JS/lyra/commit/9659f38ab4f7476e3eb49747f131e67ff75420f3))
+* **design-kit:** draw parts to stack: breadcrumbs, table of contents entries and context menu rows ([0c023ea](https://github.com/Liquid-JS/lyra/commit/0c023ea13c27b917465879e4c3777d8c47a7e9e5))
+
 # [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
 
 ### Bug Fixes

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.15](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.14...v22.0.0-alpha.15) (2026-12-14)
+
+### Bug Fixes
+
+* **core:** keep an overlay's corner when it flips vertically or horizontally ([888bca9](https://github.com/Liquid-JS/lyra/commit/888bca9d10a89e684fc7c1fdd4ac78dd9fac67f5))
+* **docs:** end the docs' links in a slash, where GitHub Pages serves their pages ([077a967](https://github.com/Liquid-JS/lyra/commit/077a9676c611956a309a44f57d87474f695f37eb))
+
+### Features
+
+* **core:** add a label colour to the themes ([977a54e](https://github.com/Liquid-JS/lyra/commit/977a54e259ce5b91517bf30a6245a7395cdebd75))
+* **core:** let an app install only the components' styles it uses ([b114a51](https://github.com/Liquid-JS/lyra/commit/b114a516674652b06e99ad3201b70bcf575dbe9b))
+
 # [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
 
 ### Bug Fixes

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.15](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.14...v22.0.0-alpha.15) (2026-12-14)
+
+### Features
+
+* **extras:** give the markdown viewer's and renderer's code blocks a copy button, with copyCode ([08c683e](https://github.com/Liquid-JS/lyra/commit/08c683e98d9bbd379ff81bece9ee54c5affc208b))
+
 # [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
 
 ### Bug Fixes

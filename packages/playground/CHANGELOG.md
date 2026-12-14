@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.15](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.14...v22.0.0-alpha.15) (2026-12-14)
+
+### Features
+
+* **core:** let a route tab be a plain link, with a url and a target, in the tabs and their menu ([3383ece](https://github.com/Liquid-JS/lyra/commit/3383ece644230a6c1008ae2606bee158346765f5))
+* **core:** let nbButtonToggle make a segmented control of links ([8efe607](https://github.com/Liquid-JS/lyra/commit/8efe60716a1023dc8dbd813d7f6bd1639871c093))
+* **design-kit:** draw parts to stack: breadcrumbs, table of contents entries and context menu rows ([0c023ea](https://github.com/Liquid-JS/lyra/commit/0c023ea13c27b917465879e4c3777d8c47a7e9e5))
+* **extras:** give the markdown viewer's and renderer's code blocks a copy button, with copyCode ([08c683e](https://github.com/Liquid-JS/lyra/commit/08c683e98d9bbd379ff81bece9ee54c5affc208b))
+
 # [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
 
 ### Bug Fixes
