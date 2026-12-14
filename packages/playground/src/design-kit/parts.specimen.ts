@@ -6,6 +6,7 @@ import {
     NbCardHeaderComponent,
     NbCardMediaDirective,
     NbDataTableModule,
+    NbIconComponent,
     NbListComponent,
     NbListItemActionsComponent,
     NbListItemComponent,
@@ -22,10 +23,13 @@ import {
 } from '@liquid-js/lyr-core'
 import { NEVER, Observable, of } from 'rxjs'
 
-import { TableShowcaseComponent } from '../playground/with-layout/table/table-showcase.component'
 import { combinations, kit, STATUSES } from './specimen'
 
 const MENU_STATES = ['default', 'hover', 'selected'] as const
+
+/** A cell's place in its row, which pads it: the first and the last at the table's edge. */
+const CELL_PLACES = ['first', 'middle', 'last'] as const
+type CellPlace = (typeof CELL_PLACES)[number]
 
 /** A menu's items of every kind, by title: the kind each is as a part. */
 const MENU_KINDS: Record<string, string> = {
@@ -34,12 +38,16 @@ const MENU_KINDS: Record<string, string> = {
     Projects: 'expanded',
     Website: 'child',
     Messages: 'badge',
-    Settings: 'group'
+    Settings: 'group',
+    // A menu without icons, e.g. a site's docs: an item, and parents closed and open.
+    Overview: 'text',
+    Guides: 'text-collapsed',
+    Library: 'text-expanded'
 }
 
 /**
  * The parts larger components are made of, for designs to compose their own: menu items of every kind, tabs, a table's
- * header cells in each sort and its cells, list items on their own, in a card and in its body, with something before the title or not,
+ * header cells in each sort and place in a row and its cells in each place, list items on their own, in a card and in its body, with something before the title or not,
  * and a card's media, header in every status, body and footer. Each
  * part is tagged where its component renders it, after the components render.
  */
@@ -51,6 +59,10 @@ const MENU_KINDS: Record<string, string> = {
                 [attr.data-state]="state"
                 style="width: 16rem"
                 [items]="menuItems(state)" />
+            <nb-menu class="kit-menu"
+                [attr.data-state]="state"
+                style="width: 16rem"
+                [items]="textMenuItems(state)" />
             }
             @for (tab of tabs; track $index) {
             <nb-tabset class="kit-tabset"
@@ -66,23 +78,41 @@ const MENU_KINDS: Record<string, string> = {
                     [tabIcon]="tab.content === 'icon' ? 'activity-outline' : ''">Activity content</nb-tab>
             </nb-tabset>
             }
-            <!-- A cell of text, in a table of text alone: as tall as its text and padding. -->
-            <nb-card style="width: 20rem">
-                <table nbTable [dataSource]="plainRows">
-                    <ng-container nbColumnDef="name">
-                        <th nbHeaderCell *nbHeaderCellDef>Name</th>
-                        <td nbCell *nbCellDef="let row; of: plainRows" [attr.data-kit]="row.first ? kit('table-cell', { content: 'text' }) : null">{{ row.name }}</td>
+            <!--
+                Cells and header cells in each place in a row, in a card: the first and the last pad their outer side
+                as the card's edge, the others by the cells' padding. A row of text and a row of tags, each as tall as
+                its content and padding; a header sorted by each column in turn, ascending, then descending.
+            -->
+            @for (table of cellTables; track $index) {
+            <nb-card class="kit-cells"
+                [attr.data-sort]="table.sort"
+                [attr.data-place]="table.place"
+                style="width: 30rem">
+                <table nbTable
+                    [dataSource]="table.rows"
+                    [nbSort]="table.rows">
+                    @for (column of cellColumns; track column) {
+                    <ng-container [nbColumnDef]="column">
+                        <th nbHeaderCell
+                            *nbHeaderCellDef
+                            nbSortHeader>{{ cellTitles[column] }}</th>
+                        <td nbCell
+                            *nbCellDef="let row; of: table.rows">
+                            @if (row.tag) {
+                            <nb-tag size="small"
+                                appearance="outline"
+                                status="success"
+                                [text]="row[column]" />
+                            } @else {
+                            {{ row[column] }}
+                            }
+                        </td>
                     </ng-container>
-                    <tr nbHeaderRow *nbHeaderRowDef="['name']"></tr>
-                    <tr nbRow *nbRowDef="let row; of: plainRows; columns: ['name']"></tr>
+                    }
+                    <tr nbHeaderRow *nbHeaderRowDef="cellColumns"></tr>
+                    <tr nbRow *nbRowDef="let row; of: table.rows; columns: cellColumns"></tr>
                 </table>
             </nb-card>
-            @for (sort of sorts; track sort) {
-            <div class="kit-table"
-                [attr.data-sort]="sort"
-                style="width: 48rem">
-                <nb-table-showcase />
-            </div>
             }
             <nb-list style="width: 20rem">
                 <!-- A title over its description, as the list's docs write an item. -->
@@ -92,7 +122,10 @@ const MENU_KINDS: Record<string, string> = {
                         <nb-list-item-description>Designer</nb-list-item-description>
                     </nb-list-item-title>
                 </nb-list-item>
-                <!-- With what's at its end, e.g. a status: a tag, which a design swaps for another component. -->
+                <!--
+                    With what's at its end, e.g. a status: a tag, which a design swaps for another component; or an icon,
+                    e.g. a chevron on a link's row, whose glyph a design swaps.
+                -->
                 <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'none', end: 'actions', content: 'title' })">
                     <nb-list-item-title>
                         Jane Doe
@@ -102,6 +135,15 @@ const MENU_KINDS: Record<string, string> = {
                         <nb-tag text="Tag"
                             size="small"
                             status="primary" />
+                    </nb-list-item-actions>
+                </nb-list-item>
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'none', end: 'icon', content: 'title' })">
+                    <nb-list-item-title>
+                        Jane Doe
+                        <nb-list-item-description>Designer</nb-list-item-description>
+                    </nb-list-item-title>
+                    <nb-list-item-actions>
+                        <nb-icon icon="chevron-right-outline" />
                     </nb-list-item-actions>
                 </nb-list-item>
             </nb-list>
@@ -124,6 +166,15 @@ const MENU_KINDS: Record<string, string> = {
                                 <nb-tag text="Tag"
                                     size="small"
                                     status="primary" />
+                            </nb-list-item-actions>
+                        </nb-list-item>
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'none', end: 'icon', content: 'title' })">
+                            <nb-list-item-title>
+                                Jane Doe
+                                <nb-list-item-description>Designer</nb-list-item-description>
+                            </nb-list-item-title>
+                            <nb-list-item-actions>
+                                <nb-icon icon="chevron-right-outline" />
                             </nb-list-item-actions>
                         </nb-list-item>
                     </nb-list>
@@ -152,6 +203,17 @@ const MENU_KINDS: Record<string, string> = {
                             status="primary" />
                     </nb-list-item-actions>
                 </nb-list-item>
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: 'start', end: 'icon', content: 'title' })">
+                    <nb-user name="Jane Doe"
+                        onlyPicture />
+                    <nb-list-item-title>
+                        Jane Doe
+                        <nb-list-item-description>Designer</nb-list-item-description>
+                    </nb-list-item-title>
+                    <nb-list-item-actions>
+                        <nb-icon icon="chevron-right-outline" />
+                    </nb-list-item-actions>
+                </nb-list-item>
             </nb-list>
             <nb-card style="width: 20rem">
                 <nb-list>
@@ -174,6 +236,17 @@ const MENU_KINDS: Record<string, string> = {
                             <nb-tag text="Tag"
                                 size="small"
                                 status="primary" />
+                        </nb-list-item-actions>
+                    </nb-list-item>
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'start', end: 'icon', content: 'title' })">
+                        <nb-user name="Jane Doe"
+                            onlyPicture />
+                        <nb-list-item-title>
+                            Jane Doe
+                            <nb-list-item-description>Designer</nb-list-item-description>
+                        </nb-list-item-title>
+                        <nb-list-item-actions>
+                            <nb-icon icon="chevron-right-outline" />
                         </nb-list-item-actions>
                     </nb-list-item>
                 </nb-list>
@@ -202,6 +275,17 @@ const MENU_KINDS: Record<string, string> = {
                                     status="primary" />
                             </nb-list-item-actions>
                         </nb-list-item>
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: 'start', end: 'icon', content: 'title' })">
+                            <nb-user name="Jane Doe"
+                                onlyPicture />
+                            <nb-list-item-title>
+                                Jane Doe
+                                <nb-list-item-description>Designer</nb-list-item-description>
+                            </nb-list-item-title>
+                            <nb-list-item-actions>
+                                <nb-icon icon="chevron-right-outline" />
+                            </nb-list-item-actions>
+                        </nb-list-item>
                     </nb-list>
                 </nb-card-body>
             </nb-card>
@@ -223,6 +307,15 @@ const MENU_KINDS: Record<string, string> = {
                             <nb-tag text="Tag"
                                 size="small"
                                 status="primary" />
+                        </nb-list-item-actions>
+                    </nb-list-item>
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: 'none', end: 'icon', content: 'title' })">
+                        <nb-list-item-title>
+                            Jane Doe
+                            <nb-list-item-description>Designer</nb-list-item-description>
+                        </nb-list-item-title>
+                        <nb-list-item-actions>
+                            <nb-icon icon="chevron-right-outline" />
                         </nb-list-item-actions>
                     </nb-list-item>
                 </nb-list>
@@ -290,9 +383,9 @@ const MENU_KINDS: Record<string, string> = {
         NbCardFooterComponent,
         NbCardMediaDirective,
         NbTagComponent,
+        NbIconComponent,
         NbUserComponent,
-        NbDataTableModule,
-        TableShowcaseComponent
+        NbDataTableModule
     ]
 })
 export class PartsSpecimenComponent {
@@ -302,9 +395,22 @@ export class PartsSpecimenComponent {
     readonly json = JSON.stringify
     readonly menuStates = MENU_STATES
     readonly tabs = combinations({ content: ['text', 'icon', 'badge'] as const, state: ['default', 'hover', 'active', 'disabled'] as const })
-    readonly sorts = ['none', 'asc', 'desc'] as const
+    readonly cellColumns = ['name', 'role', 'status'] as const
+    readonly cellTitles = { name: 'Name', role: 'Role', status: 'Status' }
+    // One table unsorted, and one sorted by each column, ascending and descending: each with its own rows to sort.
+    readonly cellTables = [
+        { sort: 'none', place: 'first' },
+        ...(['asc', 'desc'] as const).flatMap((sort) => CELL_PLACES.map((place) => ({ sort, place })))
+    ].map((table) => ({
+        ...table,
+        rows: nbTableDataSource({
+            data: [
+                { name: 'Jane Doe', role: 'Designer', status: 'Active', tag: false },
+                { name: 'Invited', role: 'Editor', status: 'Active', tag: true }
+            ]
+        })
+    }))
     readonly cardStatuses = ['', ...STATUSES]
-    readonly plainRows = nbTableDataSource({ data: [{ name: 'Jane Doe', first: true }, { name: 'John Smith', first: false }] })
     // Its first page at once, and the next never, so it shows its loading row once asked for more.
     readonly loadingRows = nbTableDataSource({
         load: ({ page }): Observable<NbTablePage<{ name: string }>> =>
@@ -315,11 +421,12 @@ export class PartsSpecimenComponent {
 
     constructor() {
         afterNextRender(() => {
-            // A table's header sorted ascending, then descending, by its first column's button.
-            for (const table of Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('.kit-table'))) {
+            // A table's header sorted ascending, then descending, by its column's button.
+            for (const table of Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('.kit-cells'))) {
                 const clicks = { none: 0, asc: 1, desc: 2 }[table.dataset['sort'] as 'none' | 'asc' | 'desc']
+                const header = table.querySelectorAll<HTMLElement>('th')[CELL_PLACES.indexOf(table.dataset['place'] as CellPlace)]
                 for (let click = 0; click < clicks; click++) {
-                    table.querySelector<HTMLElement>('th button')?.click()
+                    header?.querySelector<HTMLElement>('button')?.click()
                 }
             }
             this.loadingRows.loadMore()
@@ -342,6 +449,18 @@ export class PartsSpecimenComponent {
         ]
     }
 
+    /** The items of a menu without icons in a state: an item and parents closed and open, selected in the selected state. */
+    textMenuItems(state: (typeof MENU_STATES)[number]): NbMenuItem[] {
+        const selected = state === 'selected'
+        return [
+            { title: 'Overview', selected },
+            { title: 'Guides', expanded: false, children: [{ title: 'Install' }], selected },
+            { title: 'Library', expanded: true, children: [{ title: 'Usage', selected }] },
+            // Last, untagged, as in the menu with icons.
+            { title: 'Help' }
+        ]
+    }
+
     private tag() {
         const root = this.host.nativeElement
         for (const menu of Array.from(root.querySelectorAll<HTMLElement>('nb-menu.kit-menu'))) {
@@ -353,7 +472,7 @@ export class PartsSpecimenComponent {
                     continue
                 }
                 // An expanded item's row is its link, as its children follow it; the others are the whole item.
-                const part = kind === 'expanded' ? item.querySelector<HTMLElement>(':scope > a') : item
+                const part = kind === 'expanded' || kind === 'text-expanded' ? item.querySelector<HTMLElement>(':scope > a') : item
                 if (!part) {
                     continue
                 }
@@ -381,12 +500,19 @@ export class PartsSpecimenComponent {
         }
         root.querySelector('.kit-table-loading .nb-table-loading-cell')
             ?.setAttribute('data-kit', kit('table-cell', { content: 'loading' }))
-        for (const table of Array.from(root.querySelectorAll<HTMLElement>('.kit-table'))) {
+        for (const table of Array.from(root.querySelectorAll<HTMLElement>('.kit-cells'))) {
             const sort = table.dataset['sort'] ?? 'none'
-            table.querySelector('th')?.setAttribute('data-kit', kit('table-header-cell', { sort }))
-            // A cell that holds a tag, e.g. a status: as tall as the tag and the cell's padding.
-            if (sort === 'none') {
-                table.querySelector('td:has(nb-tag)')?.setAttribute('data-kit', kit('table-cell', { content: 'tag' }))
+            const headers = Array.from(table.querySelectorAll<HTMLElement>('th'))
+            if (sort !== 'none') {
+                const place = table.dataset['place'] as CellPlace
+                headers[CELL_PLACES.indexOf(place)]?.setAttribute('data-kit', kit('table-header-cell', { sort, place }))
+                continue
+            }
+            headers.forEach((header, index) => header.setAttribute('data-kit', kit('table-header-cell', { sort, place: CELL_PLACES[index] })))
+            // A cell of text, and one that holds a tag, e.g. a status: as tall as the tag and the cell's padding.
+            for (const row of Array.from(table.querySelectorAll<HTMLElement>('tbody tr'))) {
+                Array.from(row.querySelectorAll<HTMLElement>('td')).forEach((cell, index) =>
+                    cell.setAttribute('data-kit', kit('table-cell', { content: cell.querySelector('nb-tag') ? 'tag' : 'text', place: CELL_PLACES[index] })))
             }
         }
     }

@@ -2,14 +2,10 @@ import { Component, inject, ViewEncapsulation } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import {
     NbButtonComponent,
-    NbContextMenuDirective,
-    NbIconComponent,
     NbLayoutModule,
     NbRouteTabsetComponent,
     NbShownAboveDirective,
-    NbShownBelowDirective,
     NbThemeService,
-    type NbMenuItem,
     type NbRouteTab
 } from '@liquid-js/lyr-core'
 
@@ -20,24 +16,26 @@ import { kit } from './specimen'
  * A website's screen, in one markup: a header with the brand, the sections as links, which fold into a menu button
  * below `md`, and the calls to action; an empty column for the page's sections; and a footer with the brand, columns
  * of links and a copyright line. The header and the footer line up with the page's sides, `--nb-layout-gutter`. The
- * `device` query parameter names the size the capture opens it at, and `menu=open` opens a phone's menu, as the route
- * tabset's folded tabs open theirs.
+ * `device` query parameter names the size the capture opens it at, `tabs` how many sections it has, 3 to 5, and
+ * `menu=open` opens a phone's menu, the route tabset's folded tabs', over the page, dimmed, without a page or a footer
+ * of its own: what's under it is the design's.
  */
 @Component({
     template: `
         @if (themeLoaded()) {
         <nb-layout class="kit-site"
-            [attr.data-kit]="kit('site-layout', { device, menu })"
-            [attr.data-kit-open]="menu === 'open' ? '.kit-menu-button' : null">
+            [class.kit-menu-open]="menu === 'open'"
+            [attr.data-kit]="kit('site-layout', { device, menu, tabs: sections.length })"
+            [attr.data-kit-open]="menu === 'open' ? 'nb-route-tabset .menu-button' : null">
             <nb-layout-header>
                 <span class="kit-brand">Acme</span>
-                <!-- In code, collapse="menu" below="md" folds the tabs into the menu button at the end: the kit draws the button, as a
-                    route tabset's symbols are its tabs. -->
-                <nb-route-tabset *nbShownAbove="'md'"
-                    [tabs]="sections"
+                <!-- Below md, the tabs fold into a menu button, after the calls to action. -->
+                <nb-route-tabset [tabs]="sections"
                     [activeLinkOptions]="activeLinkOptions"
                     outlet="false"
-                    showIcons="false" />
+                    showIcons="false"
+                    collapse="menu"
+                    below="md" />
                 <span class="kit-actions">
                     <!-- Named by what they're for, so a design's overrides of each are the same at every size. -->
                     <button *nbShownAbove="'md'"
@@ -49,19 +47,11 @@ import { kit } from './specimen'
                         status="primary"
                         class="kit-main-action"
                         type="button">Get started</button>
-                    <button *nbShownBelow="'md'"
-                        nbButton
-                        ghost
-                        class="kit-menu-button"
-                        type="button"
-                        aria-label="Open the menu"
-                        [nbContextMenu]="menuItems">
-                        <nb-icon icon="menu-outline" />
-                    </button>
                 </span>
             </nb-layout-header>
             <!-- The page's sections are the design's own. -->
             <nb-layout-column />
+            @if (menu !== 'open') {
             <nb-layout-footer>
                 <div class="kit-footer">
                     <div class="kit-about">
@@ -81,6 +71,7 @@ import { kit } from './specimen'
                 </div>
                 <p class="kit-copyright caption">© 2026 Acme Ltd.</p>
             </nb-layout-footer>
+            }
         </nb-layout>
         }
     `,
@@ -88,6 +79,11 @@ import { kit } from './specimen'
         .kit-site {
             --header-padding: 0 var(--nb-layout-gutter);
             --footer-padding: 2.5rem var(--nb-layout-gutter) 1.5rem;
+        }
+
+        // With the menu open, the page is the design's, under the layout: the layout draws none of its own.
+        .kit-site.kit-menu-open {
+            --layout-background-color: transparent;
         }
 
         .kit-brand {
@@ -101,6 +97,11 @@ import { kit } from './specimen'
             flex: 1;
             min-width: 0;
             margin-inline: 1.5rem;
+        }
+
+        // Folded, the menu button follows the actions, as far from them as they are from each other.
+        .kit-site nb-route-tabset.collapsed {
+            margin-inline: 0.5rem 0;
         }
 
         .kit-actions {
@@ -169,7 +170,7 @@ import { kit } from './specimen'
         }
     `,
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule, NbRouteTabsetComponent, NbButtonComponent, NbContextMenuDirective, NbIconComponent, NbShownAboveDirective, NbShownBelowDirective]
+    imports: [NbLayoutModule, NbRouteTabsetComponent, NbButtonComponent, NbShownAboveDirective]
 })
 export class SiteLayoutSpecimenComponent {
     readonly kit = kit
@@ -181,11 +182,9 @@ export class SiteLayoutSpecimenComponent {
         { title: 'Features', route: '/design-kit/site-layout' },
         { title: 'Pricing', route: '/design-kit/site-layout/pricing' },
         { title: 'Customers', route: '/design-kit/site-layout/customers' },
-        { title: 'Blog', route: '/design-kit/site-layout/blog' }
-    ]
-
-    // The sections the menu button opens on a phone, as the route tabset's folded tabs are.
-    readonly menuItems: NbMenuItem[] = this.sections.map((section) => ({ title: section.title ?? '', link: String(section.route) }))
+        { title: 'Blog', route: '/design-kit/site-layout/blog' },
+        { title: 'About', route: '/design-kit/site-layout/about' }
+    ].slice(0, Number(inject(ActivatedRoute).snapshot.queryParamMap.get('tabs') ?? 4))
 
     readonly footer = [
         { title: 'Product', links: ['Features', 'Pricing', 'Changelog'] },

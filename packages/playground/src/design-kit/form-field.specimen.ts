@@ -19,6 +19,7 @@ import { combinations, kit, SIZES, STATUSES } from './specimen'
                     [fieldSize]="field.size"
                     [status]="field.status"
                     [disabled]="field.state === 'disabled'"
+                    [value]="field.content === 'value' ? 'Value' : ''"
                     placeholder="Placeholder"
                     aria-label="Field" />
                 @if (field.addons !== 'prefix') {
@@ -38,6 +39,7 @@ export class FormFieldSpecimenComponent {
         size: SIZES,
         addons: ['prefix', 'suffix', 'both'] as const,
         status: STATUSES,
-        state: ['default', 'hover', 'focus', 'disabled'] as const
+        state: ['default', 'hover', 'focus', 'disabled'] as const,
+        content: ['placeholder', 'value'] as const
     })
 }

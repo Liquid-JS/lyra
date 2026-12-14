@@ -5,9 +5,22 @@
  * symbols show when placed; the starter set is made at its symbol inputs.
  */
 
-/** Whether an element is one a spec's `sized` names, by its tag or one of its classes. */
-export const isSized = (element: { tag: string, classes: string[] }, sized: ReadonlyArray<string> = []) =>
-    sized.includes(element.tag) || element.classes.some((name) => sized.includes(`.${name}`))
+interface Named {
+    tag: string
+    classes: string[]
+}
+
+const named = (element: Named, selector: string) => selector === element.tag || element.classes.some((name) => selector === `.${name}`)
+
+/**
+ * Whether an element is one a spec's `sized` names, by its tag or one of its classes, or as a child of another, e.g.
+ * `nb-layout-header > nav`, a header's bar, not a footer's.
+ */
+export const isSized = (element: Named, sized: ReadonlyArray<string> = [], parent?: Named) =>
+    sized.some((entry) => {
+        const [outer, inner] = entry.includes(' > ') ? entry.split(' > ') : [undefined, entry]
+        return named(element, inner) && (outer === undefined || (!!parent && named(parent, outer)))
+    })
 
 export interface ComponentSpec {
     /** The component's name in the kits, e.g. `Alert`. */
@@ -69,10 +82,11 @@ export interface ComponentSpec {
     wraps?: string[]
     /**
      * Where another component holds this one, the inputs its classes say, its own or those of the container `from`
-     * selects: the first of `classes` it has, else that of the first of `has` it holds, else `otherwise`, e.g. a
-     * calendar cell's state or a tab's content; or how many elements in it `count` selects, e.g. a tabset's tabs.
+     * selects: the first of `classes` it has, else that of the first of `matches` it matches, e.g. `:last-child` for
+     * a menu's last item, else that of the first of `has` it holds, else `otherwise`, e.g. a calendar cell's state or
+     * a tab's content; or how many elements in it `count` selects, e.g. a tabset's tabs.
      */
-    refInputs?: Record<string, { from?: string, classes?: Record<string, string>, has?: Record<string, string>, otherwise?: string, count?: string }>
+    refInputs?: Record<string, { from?: string, classes?: Record<string, string>, matches?: Record<string, string>, has?: Record<string, string>, otherwise?: string, count?: string }>
     /**
      * Parts whose texts wrap at the width they're drawn at, e.g. a chat message's bubble, which code wraps at a largest
      * width a design tool can't hold: a longer text grows down rather than out of its part, which can be made wider.
@@ -97,7 +111,8 @@ export interface ComponentSpec {
     relative?: string[]
     /**
      * Elements whose size the theme sets though the layout places them, by their tags or classes, e.g. a progress bar's
-     * track, as tall as `progress-bar-medium-height`: their sizes follow the theme as those placed on their own do.
+     * track, as tall as `progress-bar-medium-height`, or as a child of another, `nb-layout-header > nav`: their sizes
+     * follow the theme as those placed on their own do.
      */
     sized?: string[]
     /** Parts that keep their place at a share of their parent's width as it scales, e.g. a slider's thumb. */
@@ -129,6 +144,10 @@ const size = (value: unknown) => title(String(value))
 const title = (word: string) => word.charAt(0).toUpperCase() + word.slice(1)
 
 /** What a table's cells drawn on the page, not on a card as the kit draws them, take in code. */
+/** A table cell's place in its row, which pads it: none for a cell across the row, e.g. one that's loading. */
+const cellPlace = (value: unknown) => (value === undefined ? '' : title(String(value)))
+const CELL_PLACE_INPUT = 'Its place in the row, which pads it: the `first` and `last` columns\' cells pad their outer side by `table-card-edge-padding`, or `table-edge-padding` outside a card, and every other side by `table-cell-padding`. A row of cells you stack is a row of the table, its cells in their places.'
+
 const PAGE_TABLE_NOTE = 'Cells drawn straight on the page, not on a card, are a table outside an `<nb-card>`, which code draws on its own: the kit\'s cells are a table placed directly in a card, which has the card\'s fill under them and its dividers between the rows. For cells over the page, set the table\'s `--table-header-background-color`, `--table-row-background-color`, `--table-row-even-background-color` and `--table-row-hover-background-color`, e.g. to `transparent`, and give it `rules="rows"`; its outer cells then start their text at `table-edge-padding`, not `table-card-edge-padding`.'
 
 export const COMPONENTS: Record<string, ComponentSpec> = {
@@ -171,7 +190,10 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Checkbox',
         code: {
             inputs: { value: '`checked`, or `indeterminate`.' },
-            notes: ['A checkbox drawn as a row with content of its own at the row\'s end, e.g. a price, is `fullWidth`, holding that content: it spans the row, its text the room beside the box.']
+            notes: [
+                'A checkbox drawn as a row with content of its own at the row\'s end, e.g. a price, is `fullWidth`, holding that content: it spans the row, its text the room beside the box.',
+                'On a dark or coloured surface, e.g. a card in `Background/Alternative` or a band in a status colour, its `Control` starters draw it and its label light: `status="control"`, without overriding the label\'s colour.'
+            ]
         },
         selector: 'nb-checkbox',
         page: 'Form controls',
@@ -187,7 +209,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Radio',
         code: {
             inputs: { value: 'Whether it is `checked`: the group\'s value is its `value`.' },
-            notes: ['A `basic` radio is primary once checked, as `Radio/…/Basic/…/Checked` is drawn: a group whose checked radio is drawn `Primary` and the others `Basic` is `basic` throughout, its `status` on `nb-radio-group`; one radio drawn in another status, e.g. a highlighted option, has its own `status`, which wins over the group\'s.', 'A radio drawn as a row with content of its own at the row\'s end, e.g. a time, is `fullWidth`, holding that content: it spans the row, its text the room beside the circle.']
+            notes: ['A `basic` radio is primary once checked, as `Radio/…/Basic/…/Checked` is drawn: a group whose checked radio is drawn `Primary` and the others `Basic` is `basic` throughout, its `status` on `nb-radio-group`; one radio drawn in another status, e.g. a highlighted option, has its own `status`, which wins over the group\'s.', 'A radio drawn as a row with content of its own at the row\'s end, e.g. a time, is `fullWidth`, holding that content: it spans the row, its text the room beside the circle.', 'On a dark or coloured surface, e.g. a card in `Background/Alternative` or a band in a status colour, its `Control` starters draw it and its label light: `status="control"`, without overriding the label\'s colour.']
         },
         selector: 'nb-radio',
         page: 'Form controls',
@@ -200,7 +222,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'toggle': {
         name: 'Toggle',
-        code: { inputs: { value: '`checked` (`on`).' } },
+        code: { inputs: { value: '`checked` (`on`).' }, notes: ['On a dark or coloured surface, e.g. a card in `Background/Alternative` or a band in a status colour, its `Control` starters draw it and its label light: `status="control"`, without overriding the label\'s colour.'] },
         selector: 'nb-toggle',
         page: 'Form controls',
         board: 'Toggles',
@@ -245,13 +267,13 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     'calendar': {
         name: 'Calendar',
         code: {
-            inputs: { kind: '`range` is `<nb-calendar-range>`.', view: '`startView`.', rows: 'A month whose days take six weeks (`6 Weeks`), which code shows by itself, not with the `weeks` input; `setCalendarMonth` picks the symbol a month takes.' },
+            inputs: { kind: '`range` is `<nb-calendar-range>`.', view: '`startView`.', rows: 'A month whose days take six weeks (`6 Weeks`) or four (`4 Weeks`), e.g. a February that starts on the week\'s first day, as code shows by itself, with no input for it; `setCalendarMonth` picks the symbol a month takes.' },
             notes: ['A calendar is as wide as `calendar-width`, a large one `calendar-large-width`, or narrower where it has less room, whatever room it has more; one drawn wider sets its size\'s variable on it, e.g. `--calendar-large-width` for `size="large"`.', 'A calendar is a form control: `formControl`, `ngModel` or `formField` gives it its selected date or range, as a form sets and restores it.', 'Its weeks start on the locale\'s first day, Sunday in `en-US`: one drawn from Monday, as its weekday names show, is `[firstDayOfWeek]="1"`, which keeps the app\'s locale and its date formats.']
         },
         page: 'Form controls',
         board: 'Calendars',
-        // A month that takes six weeks, e.g. May 2026, as code shows it.
-        symbol: { kind: size, size, view: size, rows: (value) => (value === 6 ? '6 Weeks' : '') },
+        // A month that takes six weeks, e.g. May 2026, or four, e.g. February 2026, as code shows it.
+        symbol: { kind: size, size, view: size, rows: (value) => (Number(value) === 5 ? '' : `${String(value)} Weeks`) },
         style: [],
         // A calendar drawn narrower shares its width among its days, as code's cells shrink.
         shares: ['Picker Row', 'Days Names'],
@@ -398,12 +420,19 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'form-field': {
         name: 'Form Field',
-        code: { inputs: { size: 'The `nbInput`\'s `fieldSize`.', status: 'The `nbInput`\'s `status`.', addons: 'Elements with `nbPrefix` before the `nbInput`, `nbSuffix` after it.' } },
+        code: {
+            inputs: {
+                size: 'The `nbInput`\'s `fieldSize`.',
+                status: 'The `nbInput`\'s `status`.',
+                addons: 'Elements with `nbPrefix` before the `nbInput`, `nbSuffix` after it: the icons are samples, e.g. a search field\'s, whose `Icon` a design sets, e.g. `email-outline` for an email.',
+                content: 'The `placeholder` shows until the field has a value.'
+            }
+        },
         page: 'Form controls',
         board: 'Form fields',
         symbol: { size, addons: (value) => (value === 'both' ? 'Prefix and Suffix' : title(String(value))) },
-        style: ['status', 'state'],
-        starter: { size: 'medium', addons: 'prefix', status: 'basic', state: 'default' },
+        style: ['status', 'state', 'content'],
+        starter: { size: 'medium', addons: 'prefix', status: 'basic', state: 'default', content: 'placeholder' },
         stretches: true,
         parts: { '.nb-form-field-prefix-*': 'Prefix', '.nb-form-field-suffix-*': 'Suffix', '.nb-form-control-container': 'Control' }
     },
@@ -615,7 +644,32 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: { size, shape: size, state: (value) => (value === 'drag-over' ? 'Drag Over' : 'Prompt'), fullWidth: (value) => (value === true || value === 'true' ? 'Full Width' : '') },
         style: ['status', 'state'],
         starter: { size: 'medium', shape: 'rectangle', status: 'basic', state: 'default', fullWidth: false },
-        parts: { '.prompt': 'Prompt' }
+        parts: { '.prompt': 'Prompt' },
+        code: { notes: ['The prompt\'s icon swapped for another of the kit\'s is `icon`, by its name: `Icon/Outline/image` is `icon="image-outline"`. The prompt\'s text is `prompt`.'] }
+    },
+    // A trail's crumb, for a design to stack as many as its trail has, e.g. one alone above a page's title.
+    'breadcrumb': {
+        name: 'Breadcrumb',
+        code: {
+            class: 'NbBreadcrumbComponent',
+            notes: ['An `<nb-breadcrumb>` in an `<nb-breadcrumbs>`, which draws the separator before every crumb but the first and marks the last as the current page. Crumbs side by side are one `<nb-breadcrumbs>` with a crumb for each, in their order.'],
+            inputs: {
+                place: 'The trail\'s first crumb (`First`), or one after it, with the separator before it.',
+                content: 'What the crumb holds: a link to a page, `<a routerLink="…">` (`Link`), or the current page\'s name as text (`Current`), the trail\'s last.'
+            }
+        },
+        selector: 'nb-breadcrumbs nb-breadcrumb',
+        refInputs: {
+            place: { has: { ':scope > .separator': 'next' }, otherwise: 'first' },
+            content: { has: { ':scope > a': 'link' }, otherwise: 'current' }
+        },
+        refTexts: true,
+        page: 'Navigation',
+        board: 'Crumbs',
+        symbol: { content: size, place: (value) => (value === 'first' ? 'First' : '') },
+        style: [],
+        starter: { content: 'link', place: 'first' },
+        parts: { 'root': 'Crumb', '.separator': 'Separator', 'a': 'Link' }
     },
     'breadcrumbs': {
         name: 'Breadcrumbs',
@@ -758,7 +812,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'stepper': {
         name: 'Stepper',
-        code: { inputs: { device: 'The window\'s width: up to 576 px, a phone\'s, a horizontal stepper shows the current step\'s label alone, unless `compact="false"`.', current: 'The current step, `…/Step 1` to `…/Step 4`: the stepper\'s `selectedIndex` is one less, and the steps before it are `completed`, or were visited with their `stepControl` valid.' }, notes: ['On a screen up to 576 px wide, a horizontal stepper shows the current step\'s label alone, under the steps\' indexes; a phone screen that shows every label is `compact="false"`.', 'A connector has the look of the step before it: after a completed step, `Stepper Past Connector`; give a connector that look where the design completes the step before it, as code does.', 'Its upcoming connectors are the page\'s colour, `background-basic-color-3`: on the page itself rather than a card, they need their own, e.g. `stepper-connector-background-color: var(--border-basic-color-4)`.'] },
+        code: { inputs: { device: 'The window\'s width: up to 576 px, a phone\'s, a horizontal stepper shows the current step\'s label alone, unless `compact="false"`.', current: 'The current step, `…/Step 1` to `…/Step 4`: the stepper\'s `selectedIndex` is one less, and the steps before it are `completed`, or were visited with their `stepControl` valid.' }, notes: ['On a screen up to 576 px wide, a horizontal stepper shows the current step\'s label alone, under the steps\' indexes; a phone screen that shows every label is `compact="false"`.', 'A connector has the look of the step before it: after a completed step, `Stepper Past Connector`; give a connector that look where the design completes the step before it, as code does.'] },
         page: 'Navigation',
         board: 'Steppers',
         // A phone's window shows a horizontal stepper's current label alone, which a resized symbol can't.
@@ -803,11 +857,12 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     // The parts of the larger components, for designs to compose their own, e.g. a menu of their items.
     'menu-item': {
         name: 'Menu Item',
-        code: { class: 'NbMenuComponent', inputs: { kind: 'An `NbMenuItem` in the menu\'s `items`: with an `icon` (`icon`), `children` and `expanded` (`collapsed`, `expanded`), in a parent\'s `children` (`child`), `group: true` (`group`) or a `badge` (`badge`).', state: '`selected` is the item\'s `selected`; `hover` comes with interaction.' } },
+        code: { class: 'NbMenuComponent', inputs: { kind: 'An `NbMenuItem` in the menu\'s `items`: with an `icon` (`icon`), `children` and `expanded` (`collapsed`, `expanded`), in a parent\'s `children` (`child`), `group: true` (`group`) or a `badge` (`badge`); without an `icon`, a title alone (`text`) or with `children` (`text-collapsed`, `text-expanded`).', state: '`selected` is the item\'s `selected`; `hover` comes with interaction.' } },
         page: 'Navigation',
         board: 'Menu items',
         // A selected item has its indicator bar.
-        symbol: { kind: size, state: (value) => (value === 'selected' ? 'Selected' : '') },
+        // A kind without an icon reads as words, e.g. `text-collapsed` as `Text Collapsed`.
+        symbol: { kind: (value) => String(value).split('-').map(title).join(' '), state: (value) => (value === 'selected' ? 'Selected' : '') },
         style: ['state'],
         starter: { kind: 'icon', state: 'default' },
         parts: {
@@ -819,6 +874,33 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             'nb-badge': 'Badge'
         }
     },
+    // A context menu's item, e.g. a section in a site's open phone menu, for a design to swap between plain and selected.
+    'context-menu-item': {
+        name: 'Context Menu Item',
+        code: {
+            class: 'NbContextMenuDirective',
+            notes: ['An `NbMenuItem` of the `nbContextMenu`\'s items, which the menu draws for each, in its order.'],
+            inputs: {
+                content: 'The item\'s `title`, with an `icon` (`icon`).',
+                state: '`selected` is the item whose `link` is the page\'s, or with `selected: true`; a page that is none of the items\', e.g. a site\'s home page in its sections\' menu, has none selected. `hover` comes with interaction.',
+                place: 'The last item, `last`, has no divider below it.'
+            }
+        },
+        selector: 'nb-context-menu .menu-item',
+        refInputs: {
+            content: { has: { ':scope > a nb-icon': 'icon' }, otherwise: 'text' },
+            state: { has: { ':scope > a.active': 'selected' }, otherwise: 'default' },
+            place: { matches: { ':last-child': 'last' }, otherwise: 'middle' }
+        },
+        refTexts: true,
+        page: 'Navigation',
+        board: 'Context menu items',
+        // Each state is a symbol, as a step's is, so swapping a row for the selected one brings the selected look.
+        symbol: { content: size, state: size, place: (value) => (value === 'last' ? 'Last' : '') },
+        style: [],
+        starter: { content: 'text', state: 'default', place: 'middle' },
+        parts: { 'root': 'Item', 'a': 'Link', '.menu-title': 'Title', '.menu-icon': 'Icon' }
+    },
     'context-menu': {
         name: 'Context Menu',
         code: { class: 'NbContextMenuDirective' },
@@ -827,6 +909,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: {},
         style: [],
         starter: {},
+        // The menu is `context-menu-min-width` wide, its items' rows as wide as it.
+        sized: ['nb-context-menu'],
         parts: {
             'root': 'Context Menu', 'nb-menu': 'Menu',
             '.active': 'Selected Item',
@@ -884,6 +968,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: {},
         style: [],
         container: true,
+        // Its bar is `header-height` tall, whatever it holds.
+        sized: ['nb-layout-header > nav'],
         starter: {},
         parts: { root: 'Header' }
     },
@@ -923,7 +1009,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             ],
             inputs: { tabs: 'How many `tabs` it has: a `bar` has 3 to 5, the others 2 to 5, or 4 at full width, to swap for as many as a design needs.' }
         },
-        selector: 'nb-route-tabset',
+        // Tabs folded into a menu button are that button, drawn in place, e.g. in a phone's header.
+        selector: 'nb-route-tabset:not(.collapsed)',
         refInputs: {
             appearance: { classes: { 'appearance-bar': 'bar' }, otherwise: 'tabs' },
             fullWidth: { classes: { 'full-width': 'true' }, otherwise: 'false' },
@@ -952,7 +1039,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             inputs: {
                 appearance: 'The route tabset\'s `appearance`.',
                 content: 'The tab\'s `title`, with an `icon` (`icon`) or a `badgeText` (`badge`), whose colour is `badgeStatus`, or `badgeDot` for a dot alone; a `bar`\'s tabs have an icon over their title.',
-                state: 'The tab whose `route` is the page\'s is `active`, one with `disabled` is `disabled`; `hover` comes with interaction. A section\'s tab active on its sub-pages too, e.g. a piece\'s page under Pieces, takes `activeLinkOptions: { exact: false }`.'
+                state: 'The tab whose `route` is the page\'s is `active`, one with `disabled` is `disabled`; `hover` comes with interaction. A section\'s tab active on its sub-pages too, e.g. a piece\'s page under Pieces, takes `activeLinkOptions: { paths: \'subset\' }`; tabs ignore the page\'s query and fragment by default, e.g. `/days?day=16` keeps Days active.'
             }
         },
         selector: 'nb-route-tabset .route-tab',
@@ -989,7 +1076,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
                 'What changes with the width, at Lyra\'s breakpoints: from 992 px (`lg`, a laptop) the header has the tabs, the actions and the user with their name, and the page `layout-padding`; from 768 px (`md`, a tablet) the user is its picture alone and the page `layout-medium-padding`; below 768 px (a phone) the header is a menu button, the brand and the actions folded into a menu, the tabs a bar in the footer, the user in the drawer, and the page `layout-small-padding`; up to 576 px, tabs and tab content take their `…-small-padding`. A design\'s own text styles named for a size, e.g. `Greeting/Tablet`, change at the same widths; its own elements change where the design draws them changing.',
                 '`Adaptive Layout/Brand` is the app\'s own brand, e.g. its logo, in the header\'s markup: a design swaps it for a symbol of its own.',
                 'The header is `header-height` tall, padded by `header-padding`; the column pads the page by `layout-padding` from 992 px wide, `layout-medium-padding` below it and `layout-small-padding` below 768 px, which the column has as `--nb-layout-padding` at the window\'s width. For a page whose blocks run edge to edge, e.g. a hero, set `--nb-layout-column-padding` on the layout for that page, e.g. `nb-layout:has(app-home) { --nb-layout-column-padding: 0 }`, and pad its other sections with `padding: var(--nb-layout-padding)`, or a band that runs edge to edge its content with `padding-inline: var(--nb-layout-gutter)`, the column\'s side padding.',
-                'A phone top bar drawn otherwise on some pages, e.g. a back button in place of the menu button on a page inside a section, or a page\'s own action, is the layout\'s one header reading the page\'s route: its `data` says what it shows, e.g. `{ back: \'/studio\', actions: [\'add\'] }`, which the layout reads from the deepest active route as the router navigates, showing the menu button where there\'s no `back`; the section\'s tab stays active on its pages, as their routes are its children, with `activeLinkOptions: { exact: false }`.',
+                'A phone top bar drawn otherwise on some pages, e.g. a back button in place of the menu button on a page inside a section, or a page\'s own action, is the layout\'s one header reading the page\'s route: its `data` says what it shows, e.g. `{ back: \'/studio\', actions: [\'add\'] }`, which the layout reads from the deepest active route as the router navigates, showing the menu button where there\'s no `back`; the section\'s tab stays active on its pages, as their routes are its children, with `activeLinkOptions: { paths: \'subset\' }`.',
                 'A bar a page fixes above the phone\'s tab bar, e.g. its main action, sits at `bottom: var(--nb-layout-footer-height)`: the fixed footer sets it on the layout and keeps it to its height.',
                 'A phone top bar that shows fewer actions than the laptop\'s header, without a menu for the others, shows each with `*nbShownAbove` or `*nbShownBelow` rather than `collapse`. A search action is an `<nb-action>` that opens an `<nb-search [button]="false">` with `NbSearchService.activateSearch()`, so it folds into the menu with the others.',
                 'On a dark header, `header-background-color`, the theme\'s `header-text-color`, `route-tabset-tab-*-text-color`, `actions-icon-color` and `actions-divider-color` colour its parts, and the kit\'s with them; the phone\'s menu button drawn light is a ghost `status="control"` button, and a user\'s name and title follow `user-name-text-color` and `user-title-text-color`, which colour users everywhere, so a header\'s user is often its picture alone, `onlyPicture`.',
@@ -1014,6 +1101,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         fluid: true,
         // The column takes the screen's height, so a layout drawn on a longer screen keeps its footer at the bottom.
         scrolls: 'Column',
+        // The header's bar is `header-height` tall, whatever it holds.
+        sized: ['nb-layout-header > nav'],
         slots: ['Brand'],
         starter: { device: 'laptop', drawer: 'closed', tabs: 4 },
         parts: {
@@ -1040,10 +1129,11 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             class: 'NbLayoutComponent',
             inputs: {
                 device: 'The window\'s width: below `md`, 768 px, the header\'s sections fold into a menu button, `collapse="menu" below="md"`, and `*nbShownAbove` hides the secondary call to action.',
-                menu: 'The phone\'s menu `open`: the menu button\'s context menu, which lists the route tabset\'s tabs, the current page\'s selected, as a click on the button opens it.'
+                tabs: 'How many sections the header has, 3 to 5: `…/3 Tabs` and `…/5 Tabs` beside the four of `Site Layout/Laptop` and `/Tablet`; on a phone, they\'re the open menu\'s items.',
+                menu: 'The phone\'s menu `open`: the menu the route tabset\'s tabs fold into, `collapse="menu"`, the current page\'s selected, as a click on its button opens it, the button\'s icon a close icon meanwhile, and the page dimmed under it, `overlay-backdrop-background-color` (`backdrop="false"` leaves it clear). Open, the layout draws no page or footer of its own: place it over the page as `Site Layout/Phone` draws it, the same size and place, and the header, the backdrop and the menu show over it.'
             },
             notes: [
-                'One `<nb-layout>` at every size: an `<nb-layout-header>` with the brand, an `<nb-route-tabset outlet="false" showIcons="false" collapse="menu" below="md">` of the sections, here with `--route-tabset-divider-width: 0`, and the calls to action as buttons; an `<nb-layout-column>` with the page; and an `<nb-layout-footer>` with the site\'s own markup, e.g. the brand, columns of links and a copyright line.',
+                'One `<nb-layout>` at every size: an `<nb-layout-header>` with the brand, an `<nb-route-tabset outlet="false" showIcons="false" collapse="menu" below="md">` of the sections, here with `--route-tabset-divider-width: 0`, and the calls to action as buttons, which the folded tabs\' menu button follows, at the header\'s end; an `<nb-layout-column>` with the page; and an `<nb-layout-footer>` with the site\'s own markup, e.g. the brand, columns of links and a copyright line.',
                 'The header, the footer and the page line up at the sides: `nb-layout { --header-padding: 0 var(--nb-layout-gutter); --footer-padding: 2.5rem var(--nb-layout-gutter) 1.5rem }`, as `--nb-layout-gutter` is the column\'s side padding at the window\'s width, `layout-gutter`, `layout-medium-gutter` below 992 px and `layout-small-gutter` below 768 px. A page whose sections run edge to edge, e.g. a hero, sets `--nb-layout-column-padding: 0` on the layout and pads them with `padding-inline: var(--nb-layout-gutter)`.',
                 '`Site Layout/Brand` is the site\'s own brand, e.g. its logo, in the header and the footer: a design swaps it for a symbol of its own. The footer\'s links and texts are the design\'s own, in as many columns as it needs.',
                 'The sections\' look is the route tabset\'s, `route-tabset-tab-*`, which a theme gives a site\'s links, e.g. their case, `route-tabset-tab-text-transform`, or no underline, `route-tabset-tab-underline-width: 0`.'
@@ -1052,21 +1142,26 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         page: 'Navigation',
         board: 'Site layouts',
         viewport: { width: 1440, height: 900 },
-        variants: ['device=laptop', 'device=tablet', 'device=phone', 'device=phone&menu=open'],
+        variants: ['device=laptop', 'device=laptop&tabs=3', 'device=laptop&tabs=5', 'device=tablet', 'device=tablet&tabs=3', 'device=tablet&tabs=5', 'device=phone', 'device=phone&menu=open'],
         viewports: {
             'device=tablet': { width: 834, height: 1112 },
+            'device=tablet&tabs=3': { width: 834, height: 1112 },
+            'device=tablet&tabs=5': { width: 834, height: 1112 },
             'device=phone': { width: 390, height: 844 },
             'device=phone&menu=open': { width: 390, height: 844 }
         },
-        symbol: { device: size, menu: (value) => (value === 'open' ? 'Menu Open' : '') },
+        // Four tabs are the layout's own, so the designs made with it keep their symbols' names.
+        symbol: { device: size, menu: (value) => (value === 'open' ? 'Menu Open' : ''), tabs: (value) => (Number(value) === 4 ? '' : `${String(value)} Tabs`) },
         style: [],
         fluid: true,
         // The column takes the screen's height, so a layout drawn on a longer screen keeps its footer at the bottom.
         scrolls: 'Column',
         // The footer's columns of links share its width, as a grid's do, however wide the about column leaves it.
         shares: ['Link Columns'],
+        // The header's bar is `header-height` tall, whatever it holds.
+        sized: ['nb-layout-header > nav'],
         slots: ['Brand'],
-        starter: { device: 'laptop', menu: 'closed' },
+        starter: { device: 'laptop', menu: 'closed', tabs: 4 },
         parts: {
             'root': 'Layout',
             '.kit-brand': 'Brand',
@@ -1078,7 +1173,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             '.kit-actions': 'Actions',
             '.kit-second-action': 'Second Action',
             '.kit-main-action': 'Main Action',
-            '.kit-menu-button': 'Menu Button',
+            '.menu-button': 'Menu Button',
+            '.cdk-overlay-backdrop': 'Backdrop',
             '.kit-footer': 'Columns',
             '.kit-link-columns': 'Link Columns',
             '.kit-about': 'About',
@@ -1095,6 +1191,30 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             '.active': 'Selected Item',
             '.menu-title': '{parent} Title'
         }
+    },
+    // A table of contents' entry, for a design to stack as many as its page has headings, e.g. a page's own sections.
+    'toc-entry': {
+        name: 'Table of Contents Entry',
+        code: {
+            class: 'NbTocComponent',
+            notes: ['An entry of an `<nb-toc>`, which lists the headings of its `container` and links to each: entries stacked are one `<nb-toc>` over the content whose headings they name, in their order. It marks the current one itself as the page scrolls.'],
+            inputs: {
+                level: 'A section\'s heading, an `h2` (`Top`), or one under it, an `h3` (`Nested`), which the list indents under the `h2` before it.',
+                current: 'The section in view (`Current`), which the list marks as the page scrolls; at the top of the page, the first.'
+            }
+        },
+        selector: 'nb-toc a',
+        refInputs: {
+            level: { matches: { 'li li > a': 'nested' }, otherwise: 'top' },
+            current: { classes: { active: 'true' }, otherwise: 'false' }
+        },
+        refTexts: true,
+        page: 'Navigation',
+        board: 'Table of contents entries',
+        symbol: { level: size, current: (value) => (value === true || value === 'true' ? 'Current' : '') },
+        style: [],
+        starter: { level: 'top', current: 'false' },
+        parts: { root: 'Entry' }
     },
     'toc': {
         name: 'Table of Contents',
@@ -1155,10 +1275,13 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             inputs: {
                 place: 'An item of an `<nb-list>` placed directly in an `<nb-card>` (`In Card`), whose items line up with the card\'s header by `list-card-edge-padding` and whose dividers reach the card\'s edges; or in an `<nb-card-body>` (`In Card Body`), drawn in a frame padded as a `Card Body`, whose items and dividers line up with the body\'s text.',
                 start: 'What comes before the title (`Start`): an `<nb-user onlyPicture>` as drawn, or what the design swaps it for, e.g. an `<nb-icon>` or an element of its own, first in the `<nb-list-item>`.',
-                end: 'An `<nb-list-item-actions>` after the title (`Actions`), with what\'s at the item\'s end, e.g. a tag, a badge or a button; the tag it draws is `size="small"`.',
+                end: 'An `<nb-list-item-actions>` after the title (`Actions`), with what\'s at the item\'s end, e.g. a tag, a badge or a button; the tag it draws is `size="small"`. With an `<nb-icon>` alone in it (`Icon`), e.g. a chevron on a link\'s row, its `Glyph` the icon.',
                 content: 'What the item holds: a `title`, or a spinner (`Loading`), the item the list shows while more load: not an item of the app\'s own, but the `<nb-list>`\'s `[loading]` (after its items) or `[loadingPrevious]` (before them), e.g. `nbInfiniteItems`\' `loading()` and `loadingPrevious()`.'
             },
-            notes: ['An item\'s description is inside its title: `<nb-list-item-title>Jane Doe <nb-list-item-description>Designer</nb-list-item-description></nb-list-item-title>`.']
+            notes: [
+                'An item\'s description is inside its title: `<nb-list-item-title>Jane Doe <nb-list-item-description>Designer</nb-list-item-description></nb-list-item-title>`.',
+                'Rows straight on the page whose text lines up with the text beside them, e.g. links between dividers, have no inset at the sides: draw them with `In Card Body` items, which have none, and set `--list-item-padding-inline: 0` on the `<nb-list>`.'
+            ]
         },
         page: 'Content',
         board: 'List items',
@@ -1167,15 +1290,15 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: {
             place: (value) => (value === 'card' ? 'In Card' : value === 'body' ? 'In Card Body' : ''),
             start: (value) => (value === 'start' ? 'Start' : ''),
-            end: (value) => (value === 'actions' ? 'Actions' : ''),
+            end: (value) => (value === 'actions' ? 'Actions' : value === 'icon' ? 'Icon' : ''),
             content: (value) => (value === 'loading' ? 'Loading' : '')
         },
-        refInputs: { end: { has: { 'nb-list-item-actions': 'actions' }, otherwise: 'none' } },
+        refInputs: { end: { has: { 'nb-list-item-actions > nb-icon:only-child': 'icon', 'nb-list-item-actions': 'actions' }, otherwise: 'none' } },
         style: [],
         starter: {},
         // Its title takes the row's room, and its texts wrap there, as drawn wider or narrower.
         wraps: ['Title'],
-        parts: { 'root': 'Item', 'nb-list-item-title': 'Title', 'nb-list-item-description': 'Description', 'nb-spinner': 'Spinner', '.spin-circle': 'Circle' }
+        parts: { 'root': 'Item', 'nb-list-item-title': 'Title', 'nb-list-item-description': 'Description', 'nb-icon': 'Icon', 'nb-spinner': 'Spinner', '.spin-circle': 'Circle' }
     },
     'accordion': {
         name: 'Accordion',
@@ -1199,7 +1322,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         code: {
             class: 'NbAccordionItemComponent',
             inputs: { state: 'An `<nb-accordion-item>` with `[expanded]="true"` is `open`, one with `[disabled]="true"` is `disabled`; `closed` otherwise.' },
-            notes: ['Items stacked in a frame with the `Accordion` style are an `<nb-accordion>` with an `<nb-accordion-item>` for each, its `<nb-accordion-item-header>` and `<nb-accordion-item-body>`: the accordion rounds the first and last items\' corners and draws the dividers between them, `multi` where more than one is open.']
+            notes: ['Items stacked in a frame with the `Accordion` style are an `<nb-accordion>` with an `<nb-accordion-item>` for each, its `<nb-accordion-item-header>` and `<nb-accordion-item-body>`: the accordion rounds the first and last items\' corners and draws the dividers between them, `multi` where more than one is open.', 'Items placed straight on the page, without a frame in the `Accordion` style, are an `<nb-accordion>` without its own border, corners and shadow: `--accordion-border-width: 0`, `--accordion-border-radius: 0` and `--accordion-shadow: none`, with `--accordion-item-background-color: transparent` where the page shows under them.']
         },
         page: 'Content',
         board: 'Accordion items',
@@ -1320,22 +1443,24 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'table': {
         name: 'Table',
-        code: { notes: ['Cells drawn with lines between the rows alone, not between the columns, are `rules="rows"`; a table placed directly in an `<nb-card>` has those already.', 'A row is at least `table-row-min-height` tall and as tall as its cells\' content with `table-cell-padding`, e.g. taller with a button in a cell; rows drawn tighter are `compact`, by `table-compact-cell-padding`, and rows drawn other heights set those variables.'] },
+        code: { notes: ['Cells drawn with lines between the rows alone, not between the columns, are `rules="rows"`; a table placed directly in an `<nb-card>` has those already.', 'A row is at least `table-row-min-height` tall and as tall as its cells\' content with `table-cell-padding`, e.g. taller with a button in a cell; rows drawn tighter are `compact`, by `table-compact-cell-padding`, and rows drawn other heights set those variables.', 'Drawn wider or narrower, the columns share the width as a browser\'s do. Its pagination\'s texts are samples: a longer one, e.g. `1–5 of 61,204`, pushes the last buttons past the table\'s edge in Sketch, which doesn\'t lay the row out again; code lays out any numbers.'] },
         page: 'Content',
         board: 'Tables',
         symbol: {},
         style: [],
         starter: {},
-        parts: { 'root': 'Table', 'nb-card': 'Card', 'nb-card-header': 'Header', 'th': 'Header Cell', 'td': 'Cell', 'tr': 'Row', 'thead': 'Head', 'tbody': 'Rows' }
+        parts: { 'root': 'Table', 'nb-card': 'Card', 'nb-card-header': 'Header', 'th': 'Header Cell', 'td': 'Cell', 'tr': 'Row', 'thead': 'Head', 'tbody': 'Rows' },
+        // Columns share the width the table is drawn at, as a browser's do.
+        relative: ['Header Cell', 'Cell']
     },
     'table-header-cell': {
         name: 'Table Header Cell',
-        code: { class: 'NbTableComponent', notes: [PAGE_TABLE_NOTE], inputs: { sort: 'A column\'s header with `nbSortHeader`, in a table with `[nbSort]`: `asc` or `desc` while it sorts by the column.' } },
+        code: { class: 'NbTableComponent', notes: [PAGE_TABLE_NOTE], inputs: { sort: 'A column\'s header with `nbSortHeader`, in a table with `[nbSort]`: `asc` or `desc` while it sorts by the column.', place: CELL_PLACE_INPUT } },
         page: 'Content',
         board: 'Table header cells',
-        symbol: { sort: (value) => ({ none: 'Unsorted', asc: 'Ascending', desc: 'Descending' })[String(value)] ?? String(value) },
+        symbol: { sort: (value) => ({ none: 'Unsorted', asc: 'Ascending', desc: 'Descending' })[String(value)] ?? String(value), place: cellPlace },
         style: [],
-        starter: { sort: 'none' },
+        starter: { sort: 'none', place: 'middle' },
         parts: { 'root': 'Cell', 'button': 'Sort Button', 'nb-sort-icon': 'Sort Icon' }
     },
     'table-cell': {
@@ -1343,13 +1468,13 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         code: {
             class: 'NbTableComponent',
             notes: ['A column in another text style, e.g. `Code/Hint` for dates or weights, is its cells\' text set so in code, e.g. a class on the column\'s cells with that text style\'s `css` variables.', 'A row is as tall as its tallest cell: one holding a tag is taller than one of text.', PAGE_TABLE_NOTE],
-            inputs: { content: 'What the cell holds: its `text`; a `tag`, e.g. a status, an `nb-tag size="small"` in the `td`, whose look the design swaps; or a spinner (`Loading`) across the row, which an infinite table shows after its rows while more load (`nbTableDataSource({ infinite: true })`), not a row of the app\'s own.' }
+            inputs: { content: 'What the cell holds: its `text`; a `tag`, e.g. a status, an `nb-tag size="small"` in the `td`, whose look the design swaps; or a spinner (`Loading`) across the row, which an infinite table shows after its rows while more load (`nbTableDataSource({ infinite: true })`), not a row of the app\'s own.', place: CELL_PLACE_INPUT }
         },
         page: 'Content',
         board: 'Table cells',
-        symbol: { content: (value) => ({ tag: 'Tag', loading: 'Loading' })[String(value)] ?? '' },
+        symbol: { content: (value) => ({ tag: 'Tag', loading: 'Loading' })[String(value)] ?? '', place: cellPlace },
         style: [],
-        starter: { content: 'text' },
+        starter: { content: 'text', place: 'middle' },
         parts: { 'root': 'Cell', 'nb-spinner': 'Spinner', '.spin-circle': 'Circle' },
         restyle: ['Text']
     },
@@ -1360,7 +1485,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: {},
         style: [],
         starter: {},
-        parts: { 'root': 'Tree Grid', 'nb-card': 'Card', 'th': 'Header Cell', 'td': 'Cell', 'tr': 'Row', 'thead': 'Head', 'tbody': 'Rows' }
+        parts: { 'root': 'Tree Grid', 'nb-card': 'Card', 'th': 'Header Cell', 'td': 'Cell', 'tr': 'Row', 'thead': 'Head', 'tbody': 'Rows' },
+        relative: ['Header Cell', 'Cell']
     },
     'chat': {
         name: 'Chat',
@@ -1465,6 +1591,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'qr-code': {
         name: 'QR Code',
+        code: { notes: ['The code has a blank border two modules wide inside its size, which scanners need: a code drawn without one, e.g. a picture of your own in its `Image`, is `[options]="{ backgroundOptions: { margin: 0 } }"`, its size the drawn code\'s.'] },
         page: 'Content',
         board: 'QR codes',
         symbol: {},
@@ -1500,7 +1627,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
                 'Everything else a chart draws, e.g. a second scale, a band or a label at a point, is Chart.js\'s: `nb-chart`\'s `options` and `plugins`.'
             ],
             inputs: {
-                mark: 'What it draws: a series\' `line`, a border for a path of any shape, the `area` under it (a line chart\'s `area`), a `bar`, a `point` (a line chart\'s `points`), a pie\'s `slice`, a `grid` line (`grid`), an `axis` line (`axes`), an axis\'s `label` or the legend\'s `text`.',
+                mark: 'What it draws: a series\' `line`, a border for a path of any shape, or a `dashed` one, e.g. a target\'s or a forecast\'s, `NbChartSeries.dashed`, two pixels wide without points, the `area` under it (a line chart\'s `area`), a `bar`, a `point` (a line chart\'s `points`), a pie\'s `slice`, a `grid` line (`grid`), an `axis` line (`axes`), an axis\'s `label` or the legend\'s `text`.',
                 status: 'The series\' status, the colour Chart.js draws it in: `NbChartSeries.status`, or `palette`; basic draws in the hint colour.'
             }
         },

@@ -6,9 +6,9 @@ import { kit } from './specimen'
 const SERIES = ['basic', 'primary', 'success', 'info', 'warning', 'danger'] as const
 
 /**
- * The marks a chart is drawn with, as `nb-chart` draws them with the theme's `chart-*` variables: a series' line, the
- * area under it, a bar, a point and a slice in each status, and the grid, an axis, the axes' labels and the legend's
- * text. A design draws its own charts with their styles: a line's is a border, for a path of any shape.
+ * The marks a chart is drawn with, as `nb-chart` draws them with the theme's `chart-*` variables: a series' line, a
+ * dashed one, the area under it, a bar, a point and a slice in each status, and the grid, an axis, the axes' labels and
+ * the legend's text. A design draws its own charts with their styles: a line's is a border, for a path of any shape.
  */
 @Component({
     template: `
@@ -18,6 +18,9 @@ const SERIES = ['basic', 'primary', 'success', 'info', 'warning', 'danger'] as c
                 <div class="mark line"
                     [style.--kit-series]="colourOf(status)"
                     [attr.data-kit]="kit('chart-mark', { mark: 'line', status })"></div>
+                <div class="mark dashed"
+                    [style.--kit-series]="colourOf(status)"
+                    [attr.data-kit]="kit('chart-mark', { mark: 'dashed', status })"></div>
                 <div class="mark area"
                     [style.--kit-series]="tintOf(status)"
                     [attr.data-kit]="kit('chart-mark', { mark: 'area', status })"></div>
@@ -60,6 +63,14 @@ const SERIES = ['basic', 'primary', 'success', 'info', 'warning', 'danger'] as c
             width: 6rem;
             height: 2rem;
             border: var(--chart-line-width) solid var(--kit-series);
+            border-radius: 1rem;
+        }
+
+        /* A series drawn dashed, e.g. a target, as a series' dashed option draws it: 2px wide, whatever the theme's line. */
+        .dashed {
+            width: 6rem;
+            height: 2rem;
+            border: 2px dashed var(--kit-series);
             border-radius: 1rem;
         }
 

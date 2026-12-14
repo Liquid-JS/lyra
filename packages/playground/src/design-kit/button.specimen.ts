@@ -58,8 +58,9 @@ export class ButtonSpecimenComponent {
     readonly buttons = unique([
         ...combinations({ size: SIZES, shape: ['rectangle'] as const, icon: ['none'] as const, fullWidth: [false], appearance: APPEARANCES, status: STATUSES, state: STATES }),
         ...combinations({ size: SIZES, shape: SHAPES, icon: ['none', 'start', 'end'] as const, fullWidth: [false], appearance: ['filled'] as const, status: ['primary'] as const, state: ['default'] as const }),
-        // As wide as its container, e.g. a form's submit button on a phone.
-        ...combinations({ size: SIZES, shape: SHAPES, icon: ['none'] as const, fullWidth: [true], appearance: ['filled'] as const, status: ['primary'] as const, state: ['default'] as const })
+        // As wide as its container, with or without an icon, e.g. a form's submit button on a phone or a call to action
+        // with an arrow.
+        ...combinations({ size: SIZES, shape: SHAPES, icon: ['none', 'start', 'end'] as const, fullWidth: [true], appearance: ['filled'] as const, status: ['primary'] as const, state: ['default'] as const })
     ])
 
     readonly iconButtons = unique([

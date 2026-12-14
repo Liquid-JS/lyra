@@ -1,0 +1,62 @@
+import { afterNextRender, Component, ElementRef, inject, viewChild } from '@angular/core'
+import { NbTocComponent } from '@liquid-js/lyr-core'
+
+import { kit } from './specimen'
+
+/**
+ * A table of contents' entry, a section's heading or one under it, current or not: a list at the top of its article,
+ * whose first entry is current, and one whose article is scrolled to its end, whose last, nested entry is. Each kind
+ * of entry is tagged once, after the lists mark their current entries.
+ */
+@Component({
+    template: `
+        <div class="specimens">
+            <article #first
+                style="width: 20rem">
+                <h2>Getting started</h2>
+                <h3>Install</h3>
+                <h2>Components</h2>
+            </article>
+            <nb-toc [container]="first"
+                style="width: 14rem" />
+            <div #scroller
+                style="width: 20rem; height: 6rem; overflow: auto">
+                <article #second>
+                    <h2>Customising</h2>
+                    <p style="height: 8rem">Themes, fonts and colours.</p>
+                    <h3>Set up a theme</h3>
+                    <p style="height: 8rem">The theme's variables.</p>
+                </article>
+            </div>
+            <nb-toc [container]="second"
+                style="width: 14rem" />
+        </div>
+    `,
+    imports: [NbTocComponent]
+})
+export class TocEntrySpecimenComponent {
+    protected readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller')
+
+    constructor() {
+        const host: HTMLElement = inject(ElementRef).nativeElement
+        afterNextRender(() => {
+            const scroller = this.scroller().nativeElement
+            scroller.scrollTo({ top: scroller.scrollHeight })
+            // The lists mark their current entries a frame after they scroll.
+            setTimeout(() => {
+                const tagged = new Set<string>()
+                for (const entry of Array.from(host.querySelectorAll<HTMLElement>('nb-toc a'))) {
+                    const inputs = {
+                        level: entry.matches('li li > a') ? 'nested' : 'top',
+                        current: entry.classList.contains('active') ? 'true' : 'false'
+                    }
+                    const key = JSON.stringify(inputs)
+                    if (!tagged.has(key)) {
+                        tagged.add(key)
+                        entry.setAttribute('data-kit', kit('toc-entry', inputs))
+                    }
+                }
+            }, 200)
+        })
+    }
+}
