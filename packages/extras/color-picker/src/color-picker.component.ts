@@ -21,23 +21,13 @@ import {
 } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms'
-import {
-    injectNbDefaults,
-    injectNbValidationMessage,
-    NbAdjustment,
-    NbButtonComponent,
-    NbComponentOrCustomStatus,
-    NbComponentShape,
-    NbComponentSize,
-    nbCreateDynamicOverlayHandler,
-    NbDynamicOverlay,
-    NbFormFieldModule,
-    NbIconComponent,
-    NbInputDirective,
-    NbPosition,
-    NbTrigger,
-    NbValidationDirective
-} from '@liquid-js/lyr-core'
+import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, NbComponentSize } from '@liquid-js/lyr-core/base'
+import { NbButtonComponent } from '@liquid-js/lyr-core/button'
+import { NbAdjustment, nbCreateDynamicOverlayHandler, NbDynamicOverlay, NbPosition, NbTrigger } from '@liquid-js/lyr-core/cdk'
+import { NbFormFieldModule } from '@liquid-js/lyr-core/form-field'
+import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbInputDirective } from '@liquid-js/lyr-core/input'
+import { injectNbValidationMessage, NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import {
     AlphaChannel,
     cmykToRgb,

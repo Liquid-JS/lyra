@@ -40,7 +40,7 @@ import {
     Tooltip
 } from 'chart.js'
 import { merge } from 'chart.js/helpers'
-import { NbJSThemesRegistry, NbThemeService, NbThemeStyleChanges } from '@liquid-js/lyr-core'
+import { NbJSThemesRegistry, NbThemeService, NbThemeStyleChanges } from '@liquid-js/lyr-core/base'
 
 import { NbChartColor, NbChartTheme, nbReadChartTheme } from './chart-theme'
 

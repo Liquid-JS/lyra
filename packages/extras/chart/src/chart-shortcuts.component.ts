@@ -1,7 +1,7 @@
 import { booleanAttribute, Component, computed, input, InputSignal, Signal } from '@angular/core'
 import { ChartData, ChartOptions, Plugin } from 'chart.js'
 import { merge } from 'chart.js/helpers'
-import { NbComponentOrCustomStatus } from '@liquid-js/lyr-core'
+import { NbComponentOrCustomStatus } from '@liquid-js/lyr-core/base'
 
 import { NB_CHART_PALETTE, NbChartComponent } from './chart.component'
 import { NbChartColor } from './chart-theme'

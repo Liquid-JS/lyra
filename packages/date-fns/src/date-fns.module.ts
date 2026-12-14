@@ -1,6 +1,7 @@
 import { ModuleWithProviders, NgModule, EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
 
-import { NB_DATE_SERVICE_OPTIONS, NbDateService } from '@liquid-js/lyr-core'
+import { NbDateService } from '@liquid-js/lyr-core/calendar-kit'
+import { NB_DATE_SERVICE_OPTIONS } from '@liquid-js/lyr-core/datepicker'
 import { NbDateFnsOptions, NbDateFnsDateService } from './services/date-fns-date.service'
 
 const dateFnsServiceProvider = { provide: NbDateService, useClass: NbDateFnsDateService }

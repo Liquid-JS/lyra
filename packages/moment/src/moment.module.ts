@@ -1,6 +1,6 @@
 import { EnvironmentProviders, makeEnvironmentProviders, NgModule } from '@angular/core'
 
-import { NbDateService } from '@liquid-js/lyr-core'
+import { NbDateService } from '@liquid-js/lyr-core/calendar-kit'
 import { NbMomentDateService } from './services/moment-date.service'
 
 /**

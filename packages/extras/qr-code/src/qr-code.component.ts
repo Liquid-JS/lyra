@@ -15,7 +15,7 @@ import {
 } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser'
-import { NbThemeService, NbThemeStyleChanges } from '@liquid-js/lyr-core'
+import { NbThemeService, NbThemeStyleChanges } from '@liquid-js/lyr-core/base'
 import { EMPTY } from 'rxjs'
 import type { FileExtension, Options, RecursivePartial } from '@liquid-js/qr-code-styling'
 

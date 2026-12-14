@@ -16,6 +16,15 @@ import { configs as tsConfigs, parser } from 'typescript-eslint'
  * Shared lint configuration, the same as nxt-components'. Every workspace extends it from its own `eslint.config.js`,
  * which is what the `lint` targets in angular.json use. Lyra's own additions follow nxt's rules, in `lyraRules`.
  */
+// Imports to make another way, everywhere.
+const restrictedImports = {
+    paths: [{ name: 'rxjs/Rx', message: "Please import directly from 'rxjs' instead" }],
+    patterns: [
+        { group: ['firebase/compat/*', '@angular/fire/compat', '@angular/fire/compat/*'], message: 'Use the modular Firebase API.' },
+        { group: ['date-fns/*'], message: "Import from 'date-fns'." }
+    ]
+}
+
 export const rootConfig = defineConfig(
     {
         ignores: ['**/dist', '**/node_modules', '**/.lib', '**/.angular', 'coverage', 'docs', '.yarn', '.husky', 'tmp', 'test-results', 'playwright-report', '**/files/**', 'packages/*/**']
@@ -415,16 +424,7 @@ function lyraRules() {
                         message: 'Use the named exports of this package.'
                     }
                 ],
-                'no-restricted-imports': [
-                    'error',
-                    {
-                        paths: [{ name: 'rxjs/Rx', message: "Please import directly from 'rxjs' instead" }],
-                        patterns: [
-                            { group: ['firebase/compat/*', '@angular/fire/compat', '@angular/fire/compat/*'], message: 'Use the modular Firebase API.' },
-                            { group: ['date-fns/*'], message: "Import from 'date-fns'." }
-                        ]
-                    }
-                ]
+                'no-restricted-imports': ['error', restrictedImports]
             }
         },
         {
@@ -469,7 +469,19 @@ export const libraryConfig = defineConfig({
     files: ['**/*.ts'],
     ignores: ['**/*.spec.ts', '**/test.ts'],
     rules: {
-        '@typescript-eslint/no-explicit-any': 'error'
+        '@typescript-eslint/no-explicit-any': 'error',
+        // A library imports core from the entry point that has it: through the barrel an app's every page would reach
+        // every component, so its build would load a component used anywhere on every page.
+        'no-restricted-imports': [
+            'error',
+            {
+                ...restrictedImports,
+                paths: [
+                    ...restrictedImports.paths,
+                    { name: '@liquid-js/lyr-core', message: "Import from the entry point that has it, e.g. '@liquid-js/lyr-core/button'." }
+                ]
+            }
+        ]
     }
 })
 

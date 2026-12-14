@@ -1,6 +1,6 @@
 import { LOCALE_ID, inject, Service } from '@angular/core'
 
-import { NbDateNameWidth, NbDateService } from '@liquid-js/lyr-core'
+import { NbDateNameWidth, NbDateService } from '@liquid-js/lyr-core/calendar-kit'
 
 // moment is a CommonJS package whose only export is the moment function, so it has no named alternative.
 import moment, { type LongDateFormatKey, type Moment } from 'moment'

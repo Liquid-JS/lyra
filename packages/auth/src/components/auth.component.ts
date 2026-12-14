@@ -3,14 +3,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { Location } from '@angular/common'
 import { Subscription } from 'rxjs'
 
-import {
-    NbLayoutComponent,
-    NbLayoutColumnComponent,
-    NbCardComponent,
-    NbCardHeaderComponent,
-    NbCardBodyComponent,
-    NbIconComponent
-} from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent } from '@liquid-js/lyr-core/card'
+import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbLayoutComponent, NbLayoutColumnComponent } from '@liquid-js/lyr-core/layout'
 import { RouterOutlet } from '@angular/router'
 import { NbAuthService } from '../services/auth.service'
 import { injectNbAuthTexts } from '../texts'

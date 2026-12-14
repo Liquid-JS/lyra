@@ -19,7 +19,7 @@ import {
     ValidationErrors,
     Validator
 } from '@angular/forms'
-import { injectNbValidationMessage } from '@liquid-js/lyr-core'
+import { injectNbValidationMessage } from '@liquid-js/lyr-core/validation'
 import { Mask, MaskaDetail, MaskInput, MaskInputOptions, MaskType } from 'maska'
 
 import { injectNbMaskTexts } from './texts'

@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core'
 
-import { NB_DATE_SERVICE_OPTIONS, NbNativeDateService } from '@liquid-js/lyr-core'
+import { NbNativeDateService } from '@liquid-js/lyr-core/calendar-kit'
+import { NB_DATE_SERVICE_OPTIONS } from '@liquid-js/lyr-core/datepicker'
 
 import { format as formatDate, getWeek, parse } from 'date-fns'
 

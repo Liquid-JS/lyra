@@ -12,7 +12,7 @@ import {
     viewChild,
     viewChildren
 } from '@angular/core'
-import { NB_DOCUMENT } from '@liquid-js/lyr-core'
+import { NB_DOCUMENT } from '@liquid-js/lyr-core/base'
 import type { Code, Node, Root } from 'mdast'
 import { RemarkTemplateDirective, RemarkTemplatesService } from 'ngx-remark'
 import { NXT_HIGHLIGHT_OPTIONS } from 'nxt-highlightjs'

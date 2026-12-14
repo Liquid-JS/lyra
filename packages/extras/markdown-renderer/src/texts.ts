@@ -1,4 +1,4 @@
-import { injectNbTexts, NbLocalize } from '@liquid-js/lyr-core'
+import { injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -20,7 +20,7 @@ export interface NbMarkdownViewerTexts {
     copyFailed: string
 }
 
-declare module '@liquid-js/lyr-core' {
+declare module '@liquid-js/lyr-core/base' {
     interface NbTexts {
         markdownViewer: NbMarkdownViewerTexts
     }

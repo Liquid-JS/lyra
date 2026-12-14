@@ -18,14 +18,9 @@ import {
     ViewEncapsulation
 } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
-import {
-    injectNbDefaults,
-    NbComponentOrCustomStatus,
-    NbComponentShape,
-    NbIconConfig,
-    NbIconLibraries,
-    NbValidationDirective
-} from '@liquid-js/lyr-core'
+import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape } from '@liquid-js/lyr-core/base'
+import { NbIconConfig, NbIconLibraries } from '@liquid-js/lyr-core/icon'
+import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import type {
     Editor,
     EditorOptions,

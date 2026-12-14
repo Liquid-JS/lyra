@@ -3,7 +3,7 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { ActivatedRoute, Params } from '@angular/router'
 import { Observable, of as observableOf } from 'rxjs'
 import { switchMap, map, catchError } from 'rxjs/operators'
-import { NB_WINDOW } from '@liquid-js/lyr-core'
+import { NB_WINDOW } from '@liquid-js/lyr-core/base'
 
 import { NbAuthStrategy } from '../auth-strategy'
 import { NbAuthIllegalTokenError, NbAuthRefreshableToken, NbAuthToken } from '../../services/token/token'

@@ -1,11 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, TemplateRef, viewChild } from '@angular/core'
-import {
-    NbOverlayContainerComponent,
-    NbOverlayContent,
-    NbPositionedContainerComponent,
-    NbRenderableContainer,
-    NbTemplatePortal
-} from '@liquid-js/lyr-core'
+import { NbOverlayContainerComponent, NbOverlayContent, NbPositionedContainerComponent, NbRenderableContainer, NbTemplatePortal } from '@liquid-js/lyr-core/cdk'
 
 /**
  * The colour picker's overlay: the dialog of `nb-color-picker`, framed as the date picker's is. The dialog is

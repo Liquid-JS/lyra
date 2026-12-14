@@ -12,7 +12,7 @@ import {
     untracked,
     viewChild
 } from '@angular/core'
-import { NbSliderValue } from '@liquid-js/lyr-core'
+import { NbSliderValue } from '@liquid-js/lyr-core/slider'
 
 import { NbMediaController, NbMediaKind } from './media-controller'
 import type { NbMediaError, NbMediaSource, NbMediaStore, NbMediaTrack } from './media-types'

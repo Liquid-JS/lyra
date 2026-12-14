@@ -7,7 +7,7 @@ import {
     NgModule,
     provideEnvironmentInitializer
 } from '@angular/core'
-import { NbIconLibraries, NbIconLoader, NbSvgIcon } from '@liquid-js/lyr-core'
+import { NbIconLibraries, NbIconLoader, NbSvgIcon } from '@liquid-js/lyr-core/icon'
 
 import { ANIMATION_STYLES } from './animations'
 import { NB_ICON_LOADERS } from './generated/loaders'

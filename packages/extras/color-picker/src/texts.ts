@@ -1,4 +1,4 @@
-import { injectNbTexts, NbLocalize } from '@liquid-js/lyr-core'
+import { injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
 import type { ColorPickerTexts } from 'nxt-color-picker'
 
 /** @internal */
@@ -20,7 +20,7 @@ export interface NbColorPickerTexts extends Partial<ColorPickerTexts> {
     invalid: string
 }
 
-declare module '@liquid-js/lyr-core' {
+declare module '@liquid-js/lyr-core/base' {
     interface NbTexts {
         colorPicker: NbColorPickerTexts
     }

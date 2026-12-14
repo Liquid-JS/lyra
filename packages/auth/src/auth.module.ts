@@ -3,15 +3,13 @@ import { RouterModule } from '@angular/router'
 import { FormsModule } from '@angular/forms'
 import { HttpRequest } from '@angular/common/http'
 
-import {
-    NbAlertModule,
-    NbButtonModule,
-    NbCardModule,
-    NbCheckboxModule,
-    NbIconModule,
-    NbInputModule,
-    NbLayoutModule
-} from '@liquid-js/lyr-core'
+import { NbAlertModule } from '@liquid-js/lyr-core/alert'
+import { NbButtonModule } from '@liquid-js/lyr-core/button'
+import { NbCardModule } from '@liquid-js/lyr-core/card'
+import { NbCheckboxModule } from '@liquid-js/lyr-core/checkbox'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
+import { NbInputModule } from '@liquid-js/lyr-core/input'
+import { NbLayoutModule } from '@liquid-js/lyr-core/layout'
 
 import { NbAuthService } from './services/auth.service'
 import { NbAuthSimpleToken, NbAuthTokenClass } from './services/token/token'

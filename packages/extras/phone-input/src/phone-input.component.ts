@@ -27,21 +27,13 @@ import {
     ValidationErrors,
     Validator
 } from '@angular/forms'
-import {
-    injectNbDefaults,
-    NbAutocompleteComponent,
-    NbAutocompleteDirective,
-    NbButtonComponent,
-    NbComponentOrCustomStatus,
-    NbComponentShape,
-    NbComponentSize,
-    NbFormFieldComponent,
-    NbIconComponent,
-    NbInputDirective,
-    NbOptionComponent,
-    NbPrefixDirective,
-    NbValidationDirective
-} from '@liquid-js/lyr-core'
+import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, NbComponentSize } from '@liquid-js/lyr-core/base'
+import { NbButtonComponent } from '@liquid-js/lyr-core/button'
+import { NbFormFieldComponent, NbPrefixDirective } from '@liquid-js/lyr-core/form-field'
+import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbInputDirective } from '@liquid-js/lyr-core/input'
+import { NbAutocompleteComponent, NbAutocompleteDirective, NbOptionComponent } from '@liquid-js/lyr-core/select'
+import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import {
     CountryCode,
     getCountries,

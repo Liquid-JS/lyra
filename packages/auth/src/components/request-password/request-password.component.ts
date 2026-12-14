@@ -1,10 +1,8 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core'
 import { Router, RouterLink } from '@angular/router'
-import {
-    NbAlertComponent,
-    NbInputDirective,
-    NbButtonComponent
-} from '@liquid-js/lyr-core'
+import { NbAlertComponent } from '@liquid-js/lyr-core/alert'
+import { NbButtonComponent } from '@liquid-js/lyr-core/button'
+import { NbInputDirective } from '@liquid-js/lyr-core/input'
 import { FormsModule } from '@angular/forms'
 import { NB_AUTH_OPTIONS, NbAuthFormMessagesOptions, NbAuthResolvedOptions } from '../../auth.options'
 import { getDeepFromObject, NbPath, NbPathValue } from '../../helpers'

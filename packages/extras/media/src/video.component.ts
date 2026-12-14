@@ -9,15 +9,12 @@ import {
     viewChild,
     ViewEncapsulation
 } from '@angular/core'
-import {
-    NbButtonComponent,
-    NbIconComponent,
-    NbOptionComponent,
-    NbOverlayHostDirective,
-    NbSelectComponent,
-    NbSliderComponent,
-    NbSpinnerComponent
-} from '@liquid-js/lyr-core'
+import { NbButtonComponent } from '@liquid-js/lyr-core/button'
+import { NbOverlayHostDirective } from '@liquid-js/lyr-core/cdk'
+import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbOptionComponent, NbSelectComponent } from '@liquid-js/lyr-core/select'
+import { NbSliderComponent } from '@liquid-js/lyr-core/slider'
+import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
 
 import { NbMediaController } from './media-controller'
 import { NbMediaPlayer } from './media-player'

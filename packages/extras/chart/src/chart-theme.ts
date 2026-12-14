@@ -1,4 +1,4 @@
-import { NbComponentOrCustomStatus, NbComponentStatus, NbJSThemeOptions } from '@liquid-js/lyr-core'
+import { NbComponentOrCustomStatus, NbComponentStatus, NbJSThemeOptions } from '@liquid-js/lyr-core/base'
 
 /**
  * A colour a chart draws a series or slice in: a status's, a custom status included, or a CSS colour of its own, e.g.

@@ -1,7 +1,8 @@
 import { inject, LOCALE_ID } from '@angular/core'
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms'
 import { SchemaPath, validate } from '@angular/forms/signals'
-import { injectNbValidationMessage, NbValidationError, nbValidationParam } from '@liquid-js/lyr-core'
+import { NbValidationError } from '@liquid-js/lyr-core/base'
+import { injectNbValidationMessage, nbValidationParam } from '@liquid-js/lyr-core/validation'
 import { CountryCode, getCountries, parsePhoneNumberFromString, PhoneNumber } from 'libphonenumber-js'
 
 import { injectNbPhoneInputTexts, NbPhoneInputTexts, nbPhoneInputTexts } from './texts'
