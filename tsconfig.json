@@ -110,6 +110,9 @@
             "@liquid-js/lyr-core/menu": [
                 "./packages/core/src/components/menu/public-api.ts"
             ],
+            "@liquid-js/lyr-core/number-input": [
+                "./packages/core/src/components/number-input/public-api.ts"
+            ],
             "@liquid-js/lyr-core/page-indicator": [
                 "./packages/core/src/components/page-indicator/public-api.ts"
             ],

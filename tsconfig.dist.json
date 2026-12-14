@@ -93,6 +93,9 @@
             "@liquid-js/lyr-core/menu": [
                 "./dist/core/menu"
             ],
+            "@liquid-js/lyr-core/number-input": [
+                "./dist/core/number-input"
+            ],
             "@liquid-js/lyr-core/page-indicator": [
                 "./dist/core/page-indicator"
             ],

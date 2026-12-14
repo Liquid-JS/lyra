@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { NbThemeModule, NbComponentStatus, NbComponentSize, NbComponentShape, NbInputModule } from '@liquid-js/lyr-core'
+import { NbThemeModule, NbComponentStatus, NbComponentSize, NbComponentShape, NbInputModule, NbNumberInputDirective } from '@liquid-js/lyr-core'
 import { By } from '@angular/platform-browser'
 
 @Component({
@@ -74,5 +74,33 @@ describe('Directive: NbInput', () => {
 
         expect(inputElement.classList).toContain('input-ghost')
         expect(textareaElement.classList).toContain('input-ghost')
+    })
+})
+
+@Component({
+    template: '<input nbInput nbNumberInput />',
+    imports: [NbInputModule]
+})
+class WithoutNumberInputComponent {}
+
+@Component({
+    template: '<input nbInput nbNumberInput />',
+    imports: [NbInputModule, NbNumberInputDirective]
+})
+class WithNumberInputComponent {}
+
+describe('Directive: NbInput with nbNumberInput', () => {
+    afterEach(() => vi.restoreAllMocks())
+
+    it("warns in development when nbNumberInput is asked for, but NbNumberInputDirective isn't imported", () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        TestBed.createComponent(WithoutNumberInputComponent).detectChanges()
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining('NbNumberInputDirective'))
+    })
+
+    it('stays quiet with NbNumberInputDirective imported', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+        TestBed.createComponent(WithNumberInputComponent).detectChanges()
+        expect(warn).not.toHaveBeenCalled()
     })
 })

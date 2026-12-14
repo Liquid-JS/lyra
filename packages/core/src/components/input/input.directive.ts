@@ -4,6 +4,7 @@ import {
     Directive,
     DoCheck,
     ElementRef,
+    HostAttributeToken,
     inject,
     input,
     linkedSignal,
@@ -13,7 +14,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { map } from 'rxjs/operators'
 
-import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵNbValidationRef as NbValidationRef, ɵNbNumberInputRef as NbNumberInputRef } from '@liquid-js/lyr-core/base'
 import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
 import { NbFocusMonitor } from '@liquid-js/lyr-core/cdk'
 
@@ -36,7 +37,7 @@ import { NbFocusMonitor } from '@liquid-js/lyr-core/cdk'
  *
  * With NgModules:
  *
- * Import `NbInputModule` to your feature module.
+ * Import `NbInputModule` to your feature module. `nbNumberInput` isn't part of it, see `NbNumberInputDirective`.
  * ```ts
  * @NgModule({
  *   imports: [
@@ -323,6 +324,13 @@ export class NbInputDirective implements DoCheck, NbFormFieldControl {
 
     constructor() {
         enableTransitionsAfterRender(this.elementRef.nativeElement)
+
+        // nbNumberInput isn't in NbInputModule, so an input can ask for it without having it, and works as a plain one.
+        if ((typeof ngDevMode === 'undefined' || ngDevMode)
+            && inject(new HostAttributeToken('nbNumberInput'), { optional: true }) !== null
+            && !inject(NbNumberInputRef, { self: true, optional: true })) {
+            console.warn('nbInput: nbNumberInput has no effect without NbNumberInputDirective, from @liquid-js/lyr-core/number-input, in the component\'s imports.')
+        }
 
         this.focusMonitor
             .monitor(this.elementRef)

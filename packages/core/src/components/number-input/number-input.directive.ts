@@ -1,6 +1,7 @@
 import { Directive, effect, ElementRef, forwardRef, inject, input, numberAttribute, untracked } from '@angular/core'
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms'
 
+import { ɵNbNumberInputRef as NbNumberInputRef } from '@liquid-js/lyr-core/base'
 import { injectNbValidationMessage, ɵnbValidationError as nbValidationError } from '@liquid-js/lyr-core/validation'
 
 // Clears floating point noise, e.g. 0.07 * 100 = 7.000000000000001.
@@ -29,6 +30,9 @@ const optionalNumber = (value: unknown) => (value == null || value === '' ? unde
  *
  * @stacked-example(Number input, input/input-number.component)
  *
+ * It's in an entry point of its own, as it brings `@angular/forms` with it, and isn't part of `NbInputModule`: import
+ * `NbNumberInputDirective` from `@liquid-js/lyr-core/number-input` beside `NbInputDirective`.
+ *
  * It sets the input's type; leave the `type` attribute out, as Angular's own `min` and `max` validators apply to
  * inputs with it, and they compare the value without its scale.
  */
@@ -36,7 +40,8 @@ const optionalNumber = (value: unknown) => (value == null || value === '' ? unde
     selector: 'input[nbNumberInput]',
     providers: [
         { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => NbNumberInputDirective), multi: true },
-        { provide: NG_VALIDATORS, useExisting: forwardRef(() => NbNumberInputDirective), multi: true }
+        { provide: NG_VALIDATORS, useExisting: forwardRef(() => NbNumberInputDirective), multi: true },
+        { provide: NbNumberInputRef, useExisting: forwardRef(() => NbNumberInputDirective) }
     ],
     host: {
         'type': 'number',

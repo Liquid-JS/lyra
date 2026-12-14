@@ -5,6 +5,7 @@ import {
     NbCardComponent,
     NbFormFieldModule,
     NbInputModule,
+    NbNumberInputDirective,
     NbValidationModule
 } from '@liquid-js/lyr-core'
 
@@ -17,6 +18,7 @@ import {
         NbCardBodyComponent,
         NbFormFieldModule,
         NbInputModule,
+        NbNumberInputDirective,
         NbValidationModule
     ]
 })

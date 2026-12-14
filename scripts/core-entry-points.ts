@@ -23,10 +23,11 @@ const PACKAGE = '@liquid-js/lyr-core'
 const MERGED: Record<string, string> = { option: 'select', autocomplete: 'select', tag: 'select' }
 
 /**
- * Entry points a page with buttons alone loads, which mustn't import `@angular/forms`: a bundler can't split an entry
- * point's code, so a form control's import there loads the forms on every such page, when another page uses forms.
+ * Entry points a page with buttons or a plain `nbInput` alone loads, which mustn't import `@angular/forms`: a bundler
+ * can't split an entry point's code, so a form control's import there loads the forms on every such page, when another
+ * page uses forms.
  */
-const WITHOUT_FORMS = ['base', 'icon', 'button']
+const WITHOUT_FORMS = ['base', 'icon', 'button', 'input']
 
 /** Entry points besides the component folders: their entry file, and the files they hold (folders end with `/`). */
 const SPECIAL: Record<string, { entry: string, include: string[] }> = {
