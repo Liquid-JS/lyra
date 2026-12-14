@@ -1,0 +1,21 @@
+// The default theme, and one over it whose hero gradients run at an angle, the colours mixed further along.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "button.component.theme" as button;
+@use "../tag/tag.component.theme" as tag;
+
+$nb-themes: nb-register-theme(
+    (
+        button-hero-gradient-direction: 300deg,
+        button-hero-gradient-midpoint: 70%,
+    ),
+    hero-angled,
+    default
+);
+
+$nb-enabled-themes: (default, hero-angled);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include button.nb-buttons-theme;
+    @include tag.nb-tags-theme;
+}

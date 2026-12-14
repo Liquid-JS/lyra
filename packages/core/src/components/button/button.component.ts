@@ -49,6 +49,10 @@ import { NbButton } from './base-button'
  * and `hero`, with a gradient and a glow:
  * @stacked-example(Button Hero, button/button-hero.component.html)
  *
+ * A theme turns the gradient with `button-hero-gradient-direction`, a side or an angle, e.g. `300deg`, which may name
+ * the colour space to mix in, e.g. `to right in oklch`, and moves the point where its colours mix half and half with
+ * `button-hero-gradient-midpoint`, e.g. `67%`. Hero tags follow them.
+ *
  * The shapes combine with the other properties:
  * @stacked-example(Button Shapes, button/button-shapes.component)
  *
@@ -463,6 +467,8 @@ import { NbButton } from './base-button'
  * button-hero-text-shadow:
  * button-hero-bevel-size:
  * button-hero-glow-size:
+ * button-hero-gradient-direction:
+ * button-hero-gradient-midpoint:
  * button-hero-outline-color:
  * button-hero-outline-width:
  * button-hero-basic-text-color:

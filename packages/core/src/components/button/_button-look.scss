@@ -99,6 +99,17 @@ $appearances: ("filled", "outline", "ghost", "hero");
     padding-block: 0;
 }
 
+/// The hero gradient from one colour to the other, along `button-hero-gradient-direction`, halfway between them at
+/// `button-hero-gradient-midpoint`.
+@function -hero-gradient($start, $end) {
+    @return linear-gradient(
+        nb-theme(button-hero-gradient-direction),
+        $start,
+        nb-theme(button-hero-gradient-midpoint),
+        $end
+    );
+}
+
 /// An appearance's colours in a status, at rest, with focus, under the pointer, pressed and disabled.
 @mixin status($appearance, $status, $disabled) {
     @if $appearance == "hero" {
@@ -109,7 +120,7 @@ $appearances: ("filled", "outline", "ghost", "hero");
         $shadow: nb-theme(button-hero-shadow);
         $hero-box-shadows: $bevel, $glow, $shadow;
 
-        background-image: linear-gradient(to right, $left-color, $right-color);
+        background-image: -hero-gradient($left-color, $right-color);
         border: nb-theme(button-hero-border-width) nb-theme(button-hero-border-style) nb-theme(button-hero-border-color);
         box-shadow: $hero-box-shadows;
         color: nb-theme(button-hero-#{$status}-text-color);
@@ -118,7 +129,7 @@ $appearances: ("filled", "outline", "ghost", "hero");
             $left-focus-color: nb-theme(button-hero-#{$status}-focus-left-background-color);
             $right-focus-color: nb-theme(button-hero-#{$status}-focus-right-background-color);
 
-            background-image: linear-gradient(to right, $left-focus-color, $right-focus-color);
+            background-image: -hero-gradient($left-focus-color, $right-focus-color);
             box-shadow: $hero-box-shadows, 0 0 0 nb-theme(button-hero-outline-width) nb-theme(button-hero-outline-color);
         }
 
@@ -126,14 +137,14 @@ $appearances: ("filled", "outline", "ghost", "hero");
             $left-hover-color: nb-theme(button-hero-#{$status}-hover-left-background-color);
             $right-hover-color: nb-theme(button-hero-#{$status}-hover-right-background-color);
 
-            background-image: linear-gradient(to right, $left-hover-color, $right-hover-color);
+            background-image: -hero-gradient($left-hover-color, $right-hover-color);
         }
 
         &:active {
             $left-active-color: nb-theme(button-hero-#{$status}-active-left-background-color);
             $right-active-color: nb-theme(button-hero-#{$status}-active-right-background-color);
 
-            background-image: linear-gradient(to right, $left-active-color, $right-active-color);
+            background-image: -hero-gradient($left-active-color, $right-active-color);
         }
 
         @include look.suffixed($disabled) {

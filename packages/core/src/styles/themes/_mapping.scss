@@ -863,6 +863,10 @@ $nb-mapping: (
     button-hero-text-shadow: shadow,
     button-hero-bevel-size: 0 0 0 0,
     button-hero-glow-size: 0 0 0 0,
+    // The gradient's line, a side or an angle, e.g. `300deg`, and optionally its colour space, e.g. `to right in oklch`;
+    // and where along it the colours are mixed half and half.
+    button-hero-gradient-direction: to right,
+    button-hero-gradient-midpoint: 50%,
     button-hero-outline-color: outline-color,
     button-hero-outline-width: outline-width,
     button-hero-basic-text-color: color-basic-600,
@@ -2866,6 +2870,8 @@ $nb-mapping: (
     tag-outline-control-selected-border-color: color-control-transparent-active-border,
     tag-outline-control-selected-text-color: text-control-color,
     tag-hero-text-shadow: button-hero-text-shadow,
+    tag-hero-gradient-direction: button-hero-gradient-direction,
+    tag-hero-gradient-midpoint: button-hero-gradient-midpoint,
     tag-hero-basic-text-color: button-hero-basic-text-color,
     tag-hero-basic-left-background-color: button-hero-basic-left-background-color,
     tag-hero-basic-right-background-color: button-hero-basic-right-background-color,

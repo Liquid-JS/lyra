@@ -221,6 +221,8 @@ let tagUniqueId = 0
  * tag-outline-control-selected-border-color:
  * tag-outline-control-selected-text-color:
  * tag-hero-text-shadow:
+ * tag-hero-gradient-direction:
+ * tag-hero-gradient-midpoint:
  * tag-hero-basic-text-color:
  * tag-hero-basic-left-background-color:
  * tag-hero-basic-right-background-color:
