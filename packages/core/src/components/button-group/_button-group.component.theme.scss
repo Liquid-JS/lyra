@@ -7,6 +7,16 @@
         // Lines up with fields and buttons of its size by its middle, as they do.
         vertical-align: middle;
 
+        // Across its container, the buttons sharing its width.
+        &.full-width {
+            display: flex;
+
+            > [nbButton],
+            > [nbButtonToggle] {
+                flex: 1 1 0;
+            }
+        }
+
         // Separate buttons, each with its own corners and border, in rows as they fit.
         &.separate {
             flex-wrap: wrap;

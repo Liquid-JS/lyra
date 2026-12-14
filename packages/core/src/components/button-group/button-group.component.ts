@@ -145,7 +145,8 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
     host: {
         'role': 'group',
         '[class]': 'customStatusClass()',
-        '[class.separate]': 'separate()'
+        '[class.separate]': 'separate()',
+        '[class.full-width]': 'fullWidth()'
     }
 })
 export class NbButtonGroupComponent<T = unknown, M extends NbBooleanInput = NbBooleanInput>
@@ -199,6 +200,9 @@ implements ControlValueAccessor, NbButtonGroupContext {
      * times to pick from; by default they're joined in one strip.
      */
     readonly separate = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    /** The group takes its container's width, its buttons sharing it, e.g. a segmented control across a form. */
+    readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /**
      * Lets any number of toggles stay pressed, and makes the value an array. Off by default: the toggle pressed last
