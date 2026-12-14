@@ -18,8 +18,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { fromEvent, merge } from 'rxjs'
 import { filter, switchMap } from 'rxjs/operators'
 
-import { injectNbDefaults, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NB_DOCUMENT, NbComponentOrCustomStatus, NbComponentSize } from '@liquid-js/lyr-core/base'
-import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
+import { injectNbDefaults, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NB_DOCUMENT, NbComponentOrCustomStatus, NbComponentSize, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NB_RADIO_GROUP } from './radio-group-token'
 import { NbRadioComponent } from './radio.component'
 
@@ -120,7 +119,7 @@ export class NbRadioGroupComponent<T = unknown> implements ControlValueAccessor 
     /** Disables the radios. Unset by default, which leaves each radio's own `disabled`. */
     readonly disabled = input<boolean | undefined, NbBooleanInput>(undefined, { transform: convertToBoolProperty })
 
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
 
     /**
      * The radios' status: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`; a radio's

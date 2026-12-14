@@ -27,13 +27,12 @@ import {
     ValidationErrors,
     Validator
 } from '@angular/forms'
-import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, NbComponentSize } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, NbComponentSize, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbFormFieldComponent, NbPrefixDirective } from '@liquid-js/lyr-core/form-field'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbInputDirective } from '@liquid-js/lyr-core/input'
 import { NbAutocompleteComponent, NbAutocompleteDirective, NbOptionComponent } from '@liquid-js/lyr-core/select'
-import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import {
     CountryCode,
     getCountries,
@@ -193,7 +192,7 @@ export class NbPhoneInputComponent implements OnInit, ControlValueAccessor, Vali
     protected readonly errorContext = phoneNumberContext()
     protected readonly locale = inject(LOCALE_ID)
     protected readonly injector = inject(Injector)
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
 
     /**
      * The country of the number: the app locale's country at first, unless it's set, then the one the user or the number

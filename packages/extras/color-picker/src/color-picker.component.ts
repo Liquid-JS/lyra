@@ -21,13 +21,13 @@ import {
 } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms'
-import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, NbComponentSize } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, NbComponentSize, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbAdjustment, nbCreateDynamicOverlayHandler, NbDynamicOverlay, NbPosition, NbTrigger } from '@liquid-js/lyr-core/cdk'
 import { NbFormFieldModule } from '@liquid-js/lyr-core/form-field'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbInputDirective } from '@liquid-js/lyr-core/input'
-import { injectNbValidationMessage, NbValidationDirective } from '@liquid-js/lyr-core/validation'
+import { injectNbValidationMessage } from '@liquid-js/lyr-core/validation'
 import {
     AlphaChannel,
     cmykToRgb,
@@ -235,7 +235,7 @@ export class NbColorPickerComponent implements ControlValueAccessor, Validator, 
 
     protected readonly texts = injectNbColorPickerTexts()
     protected readonly message = injectNbValidationMessage()
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
 
     /** Field size: `tiny`, `small`, `medium` (default), `large` or `giant`. */
     readonly sizeInput = input<NbComponentSize | undefined>(undefined, { alias: 'size' })

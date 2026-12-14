@@ -41,4 +41,5 @@ export { nbSwipeToDismiss as ɵnbSwipeToDismiss } from './components/shared/swip
 export { nbSwipeAcross as ɵnbSwipeAcross, nbSwipeFromEdge as ɵnbSwipeFromEdge } from './components/shared/swipe-across'
 export { focusOnClick as ɵfocusOnClick } from './components/shared/focus'
 export { enableTransitionsAfterRender as ɵenableTransitionsAfterRender } from './components/shared/transition'
+export { NbValidationRef as ɵNbValidationRef } from './components/validation-ref'
 export { belowBreakpoint as ɵbelowBreakpoint } from './components/shared/breakpoint'

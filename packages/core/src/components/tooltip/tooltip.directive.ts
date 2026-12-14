@@ -15,10 +15,9 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { skip } from 'rxjs/operators'
 
-import { NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbAdjustment, NbPosition, NbPositionValues, NbAdjustmentValues, NbTrigger, NbTriggerValues, NbDynamicOverlay, NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler, NbOverlayConfig } from '@liquid-js/lyr-core/cdk'
 import { NbIconConfig } from '@liquid-js/lyr-core/icon'
-import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import { NbTooltipComponent } from './tooltip.component'
 
 let lastTooltipId = 0
@@ -94,7 +93,7 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
     protected dynamicOverlay?: NbDynamicOverlay
     protected readonly tooltipId = `nb-tooltip-${lastTooltipId++}`
     // A host with `nbValidation` binds its own `aria-describedby`; the tooltip joins its descriptions.
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
     protected describing = false
 
     /** The hint: text, or a template. Without text or an icon the tooltip doesn't show. */

@@ -23,10 +23,9 @@ import { outputToObservable, takeUntilDestroyed, toObservable } from '@angular/c
 import { EMPTY, fromEvent, merge } from 'rxjs'
 import { filter, map, switchMap } from 'rxjs/operators'
 
-import { injectNbDefaults, NbLayoutDirectionService, NbStatusService, ɵisComposing as isComposing, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵsameControlValue as sameControlValue } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbLayoutDirectionService, NbStatusService, ɵisComposing as isComposing, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵsameControlValue as sameControlValue, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbFocusMonitor, ɵNbActiveDescendantKeyManager as NbActiveDescendantKeyManager, ɵNbActiveDescendantKeyManagerFactoryService as NbActiveDescendantKeyManagerFactoryService } from '@liquid-js/lyr-core/cdk'
 import { COMMA, ENTER, SEMICOLON, SPACE, TAB } from '@angular/cdk/keycodes'
-import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import { NbAutocompleteRef } from '../autocomplete/autocomplete-ref'
 import { NbTagComponent } from './tag.component'
 import { NB_TAG_LIST_SIZE } from './tag-list-size'
@@ -123,7 +122,7 @@ export class NbTagListComponent implements ControlValueAccessor {
     protected readonly directionService = inject(NbLayoutDirectionService)
     protected readonly statusService = inject(NbStatusService)
     protected readonly destroyRef = inject(DestroyRef)
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
 
     protected readonly contentTags = contentChildren(NbTagComponent)
     protected readonly valueTags = viewChildren(NbTagComponent)

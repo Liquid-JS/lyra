@@ -18,9 +18,8 @@ import {
     ViewEncapsulation
 } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
-import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbIconConfig, NbIconLibraries } from '@liquid-js/lyr-core/icon'
-import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import type {
     Editor,
     EditorOptions,
@@ -272,7 +271,7 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
     /** The editor, once it's loaded. */
     readonly editor = signal<Editor | undefined>(undefined)
 
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
     // With `nbValidation`, the status it gives while the control shows errors or success.
     protected readonly resolvedStatus = computed(() => this.validation?.status() ?? this.status())
 

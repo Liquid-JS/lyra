@@ -28,10 +28,9 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop'
 import { BehaviorSubject, EMPTY, merge, Observable } from 'rxjs'
 import { filter, map, switchMap, take } from 'rxjs/operators'
 
-import { injectNbDefaults, NbStatusService, ɵisComposing as isComposing, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, NB_DOCUMENT, NbLayoutDirectionService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵNbClassInput as NbClassInput, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, injectNbTexts, NbLocalize, type NbSelectAppearance } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbStatusService, ɵisComposing as isComposing, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, NB_DOCUMENT, NbLayoutDirectionService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵNbClassInput as NbClassInput, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, injectNbTexts, NbLocalize, type NbSelectAppearance, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbAdjustableConnectedPositionStrategy, NbAdjustment, NbPosition, NbPositionBuilderService, NbOverlayRef, NbPortalDirective, NbScrollStrategy, NbOverlayService, NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService, NbFocusKeyManager, NbFocusKeyManagerFactoryService, ɵNbActiveDescendantKeyManager as NbActiveDescendantKeyManager, ɵNbActiveDescendantKeyManagerFactoryService as NbActiveDescendantKeyManagerFactoryService, NbFocusMonitor, NbScrollStrategies } from '@liquid-js/lyr-core/cdk'
 import { NbInputDirective } from '@liquid-js/lyr-core/input'
-import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import { NbFormFieldControl, NbFormFieldControlConfig } from '@liquid-js/lyr-core/form-field'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbOptionListComponent } from '../option/option-list.component'
@@ -658,7 +657,7 @@ implements AfterViewInit, AfterContentChecked, OnDestroy, ControlValueAccessor, 
     /** The size in use: the input's, the app's default, or 'medium'. */
     readonly size = linkedSignal<NbComponentSize>(() => this.sizeInput() ?? this.nbDefaults().size ?? 'medium')
 
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
 
     /**
      * `basic` (default), `primary`, `info`, `success`, `warning`, `danger`, `control` or a custom status. With

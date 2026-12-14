@@ -11,8 +11,7 @@ import {
 } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 
-import { injectNbDefaults, NbStatusService, NbComponentOrCustomStatus, NbComponentSize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵfocusOnClick as focusOnClick, ɵenableTransitionsAfterRender as enableTransitionsAfterRender } from '@liquid-js/lyr-core/base'
-import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
+import { injectNbDefaults, NbStatusService, NbComponentOrCustomStatus, NbComponentSize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵfocusOnClick as focusOnClick, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 
 let lastCheckboxId = 0
@@ -329,7 +328,7 @@ export class NbCheckboxComponent implements ControlValueAccessor {
      */
     readonly disabled = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
 
     // The label's text, which names the checkbox after an `nbLabel` of its `nbValidation`, as a select's value follows it.
     protected readonly textId = `nb-checkbox-text-${lastCheckboxId++}`

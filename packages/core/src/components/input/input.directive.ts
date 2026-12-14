@@ -13,9 +13,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { map } from 'rxjs/operators'
 
-import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, ɵenableTransitionsAfterRender as enableTransitionsAfterRender } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
-import { NbValidationDirective } from '@liquid-js/lyr-core/validation'
 import { NbFocusMonitor } from '@liquid-js/lyr-core/cdk'
 
 /**
@@ -269,7 +268,7 @@ export class NbInputDirective implements DoCheck, NbFormFieldControl {
     protected readonly elementRef = inject<ElementRef<HTMLInputElement | HTMLTextAreaElement>>(ElementRef)
     protected readonly focusMonitor = inject(NbFocusMonitor)
     protected readonly statusService = inject(NbStatusService)
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
 
     /**
      * Field size: `tiny`, `small`, `medium` (default), `large` or `giant`. Not `size`, which on an `<input>` is the

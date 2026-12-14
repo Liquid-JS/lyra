@@ -23,8 +23,8 @@ import {
     Validator
 } from '@angular/forms'
 
-import { NbStatusService, injectNbTexts, NbLocalize, NbComponentOrCustomStatus, injectNbDefaults, NbComponentSize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵsameControlValue as sameControlValue } from '@liquid-js/lyr-core/base'
-import { NbValidationDirective, injectNbValidationMessage, ɵnbValidationError as nbValidationError } from '@liquid-js/lyr-core/validation'
+import { NbStatusService, injectNbTexts, NbLocalize, NbComponentOrCustomStatus, injectNbDefaults, NbComponentSize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵsameControlValue as sameControlValue, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
+import { injectNbValidationMessage, ɵnbValidationError as nbValidationError } from '@liquid-js/lyr-core/validation'
 import { NbSliderScale, NbSliderTransform } from './slider-scale'
 
 /** @internal */
@@ -185,7 +185,7 @@ export class NbSliderComponent implements ControlValueAccessor, Validator {
     protected readonly texts = injectNbSliderTexts()
     protected readonly message = injectNbValidationMessage()
     protected readonly numberFormat = new Intl.NumberFormat(inject(LOCALE_ID), { maximumFractionDigits: 2 })
-    protected readonly validation = inject(NbValidationDirective, { self: true, optional: true })
+    protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
     protected readonly id = `nb-slider-${lastSliderId++}`
 
     /** The smallest value; without it the start is open. */

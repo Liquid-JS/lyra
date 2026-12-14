@@ -15,7 +15,7 @@ import { AbstractControl, FormControl, FormGroupDirective, NgControl, NgForm } f
 import { FormField } from '@angular/forms/signals'
 import { EMPTY, merge, Observable } from 'rxjs'
 
-import { ɵconvertToOptionalBoolProperty as convertToOptionalBoolProperty, NbBooleanInput, NbComponentStatus, type NbValidationError } from '@liquid-js/lyr-core/base'
+import { ɵconvertToOptionalBoolProperty as convertToOptionalBoolProperty, NbBooleanInput, NbComponentStatus, type NbValidationError, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { toNbValidationErrors } from './validation-messages'
 import { NB_VALIDATION_OPTIONS, NbValidationTrigger } from './validation-options'
 
@@ -62,6 +62,7 @@ interface NbControlState {
 @Directive({
     selector: '[nbValidation]',
     exportAs: 'nbValidation',
+    providers: [{ provide: NbValidationRef, useExisting: NbValidationDirective }],
     host: {
         '[attr.aria-invalid]': 'ariaOnHost() ? ariaInvalid() : null',
         '[attr.aria-describedby]': 'ariaOnHost() ? describedBy() : ownDescribedBy',
@@ -69,7 +70,7 @@ interface NbControlState {
         '[attr.aria-required]': 'ariaOnHost() ? ariaRequired() : null'
     }
 })
-export class NbValidationDirective implements AfterContentInit {
+export class NbValidationDirective implements AfterContentInit, NbValidationRef {
     protected readonly options = inject(NB_VALIDATION_OPTIONS)
     protected readonly destroyRef = inject(DestroyRef)
     protected readonly injector = inject(Injector)
