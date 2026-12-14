@@ -1,6 +1,26 @@
+import { Injectable } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
 import { NbNativeDateService, NbDateService, NbDayPeriod } from '@liquid-js/lyr-core'
+
+describe('NbDateService default', () => {
+    it('is the native date service when the app provides none', () => {
+        TestBed.configureTestingModule({})
+        expect(TestBed.inject(NbDateService)).toBeInstanceOf(NbNativeDateService)
+    })
+
+    it("gives way to the app's own", () => {
+        @Injectable()
+        class FixedTodayDateService extends NbNativeDateService {
+            override today() {
+                return new Date(2027, 4, 11)
+            }
+        }
+
+        TestBed.configureTestingModule({ providers: [{ provide: NbDateService, useClass: FixedTodayDateService }] })
+        expect(TestBed.inject(NbDateService).today()).toEqual(new Date(2027, 4, 11))
+    })
+})
 
 describe('native-date-service', () => {
     let dateService: NbDateService<Date>

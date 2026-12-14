@@ -3,7 +3,6 @@ import { DatePipe, isPlatformBrowser } from '@angular/common'
 
 import { NB_MEDIA_BREAKPOINTS, NbThemeOptions, NB_THEME_OPTIONS, NB_JS_THEMES, NbJSThemeOptions, DEFAULT_MEDIA_BREAKPOINTS, NbMediaBreakpoint, NbLayoutDirection, NB_LAYOUT_DIRECTION } from '@liquid-js/lyr-core/base'
 import { NbCdkAdapterModule } from '@liquid-js/lyr-core/cdk'
-import { NbDateService, NbNativeDateService } from '@liquid-js/lyr-core/calendar-kit'
 
 export function windowFactory(platformId: Parameters<typeof isPlatformBrowser>[0]): Window | undefined {
     if (isPlatformBrowser(platformId)) {
@@ -38,8 +37,6 @@ export function provideNbTheme(
         // The CDK's overlay services, adapted to the layout's own scroll. Lyra's overlay services provide themselves, so an
         // app without overlays doesn't bundle them.
         ...NbCdkAdapterModule.forRoot().providers,
-        // Defaults for the calendars and pickers; a date service module provided after this one replaces them.
-        { provide: NbDateService, useClass: NbNativeDateService },
         DatePipe
     ])
 }

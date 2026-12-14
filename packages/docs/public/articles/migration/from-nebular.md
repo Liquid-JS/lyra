@@ -170,11 +170,11 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
   `NbSearchService` is one instance for the app, so a search field and its listeners connect across lazy modules.
 - The `essentials` icon pack, Nebular's `nebular-essentials`, is registered by `NbIconLibraries` itself, not by
   `NbIconModule`.
-- `NbThemeModule.forRoot()` provides the native date service; the date-fns and moment packages still replace it.
+- `NbDateService` is the native date service unless the app provides another, as the date-fns and moment packages do;
+  neither `NbThemeModule.forRoot()` nor the calendar modules provide it.
 - `NbCalendarKitModule`, and through it the calendar and datepicker modules, no longer provide `NbDateService` and
   `DatePipe`. A standalone component importing them would get its own native date service and ignore the app's
-  date-fns or moment one. The app-wide defaults come from `NbThemeModule.forRoot()` or `provideNbTheme()`, so tests
-  that render calendar parts without the theme provide `NbDateService` themselves.
+  date-fns or moment one.
 - Templates use the block control flow (`@if`, `@for`).
 - `nb-radio-group` has `role="radiogroup"`.
 - Calendars work by keyboard and are grids for assistive technologies: arrow keys move between days, months or years,
