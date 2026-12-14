@@ -23,7 +23,8 @@ Text colours are theme variables, each also a CSS class:
 - **text-alternate-color** (`.text-alternate`) - on alternate backgrounds: coloured headers and sidebars
 - **text-control-color** (`.text-control`) - on status backgrounds (`primary`, `success`, etc): filled buttons, selects
 - **text-disabled-color** (`.text-disabled`) - disabled text
-- **text-hint-color** (`.text-hint`) - secondary text: captions, placeholders, labels
+- **text-hint-color** (`.text-hint`) - secondary text: captions, placeholders
+- **text-label-color** - labels (`.label`, and `nbLabel`'s), the hint colour unless a theme sets its own
 - **text-primary-color**, **text-success-color**, **text-info-color**, **text-warning-color**,
   **text-danger-color** (`.text-primary` to `.text-danger`) - text in a status's colour
 

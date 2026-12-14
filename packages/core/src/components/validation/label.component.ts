@@ -23,7 +23,8 @@ const LABELABLE = 'input, select, textarea, button, meter, output, progress'
  * `aria-required`; `provideNbValidation({ requiredMarker: false })` leaves it out.
  *
  * It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it. A
- * label beside its control, e.g. in a horizontal form, is the form's own CSS, `display: inline` or a grid.
+ * label beside its control, e.g. in a horizontal form, is the form's own CSS, `display: inline` or a grid. Its text is
+ * the theme's label style, `text-label-*`, in `text-label-color`.
  *
  * `for` takes the control's `nbValidation`, not an id: `nbValidation` works outside a form too, e.g. on a select bound
  * to a signal, `<nb-select nbValidation #teamField="nbValidation" [selected]="team()">`. A label for a native field by its

@@ -38,3 +38,41 @@ describe('Code', () => {
         expect(style('.code').lineHeight).toBe('20px')
     })
 })
+
+@Component({
+    // The theme applies in an element with its class; the second gives its labels the text colour.
+    template: `
+    <div class="nb-theme-default">
+      <span class="label default">Email</span>
+      <div class="custom" style="--text-label-color: var(--text-basic-color)">
+        <span class="label">Email</span>
+      </div>
+    </div>
+  `,
+    styleUrl: './typography.spec.scss',
+    encapsulation: ViewEncapsulation.None
+})
+class LabelHostComponent {}
+
+describe('Label', () => {
+    it('should be in the label colour, the hint colour unless a theme sets its own', async () => {
+        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(LabelHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        const colour = (selector: string) => getComputedStyle(element.querySelector(selector) as HTMLElement).color
+        // A variable's colour, as an element in the theme shows it.
+        const probe = (variable: string) => {
+            const span = document.createElement('span')
+            span.style.color = `var(${variable})`
+            element.querySelector('.nb-theme-default')?.append(span)
+            const value = getComputedStyle(span).color
+            span.remove()
+            return value
+        }
+
+        expect(probe('--text-hint-color')).not.toBe(probe('--text-basic-color'))
+        expect(colour('.label.default')).toBe(probe('--text-hint-color'))
+        expect(colour('.custom .label')).toBe(probe('--text-basic-color'))
+    })
+})

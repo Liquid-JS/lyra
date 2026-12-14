@@ -329,6 +329,8 @@ $theme: (
     // The status text is each status's own colour, so it matches the colours an app sets; the Theme Editor offers the
     // shades that read on the backgrounds to a theme that wants them.
     text-hint-color: color-basic-600,
+    // Labels' own, `.label` and `nbLabel`'s: the hint colour unless a theme gives them one, e.g. the text colour.
+    text-label-color: text-hint-color,
     text-primary-color: color-primary-default,
     text-primary-focus-color: color-primary-focus,
     text-primary-hover-color: color-primary-hover,
