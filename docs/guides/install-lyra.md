@@ -84,7 +84,7 @@ all of them:
 | `provideNbDialog()`     | `NbDialogService`, its dialogs and `confirm()`                                                                 |
 | `provideNbToastr()`     | `NbToastrService`                                                                                              |
 | `provideNbWindow()`     | `NbWindowService`                                                                                              |
-| `provideNbDatepicker()` | Date and date-time pickers                                                                                     |
+| `provideNbDatepicker()` | Optional: the pickers' own date adapters, for an app that adds one of its own beside them                      |
 | `provideNbTimepicker()` | Optional: one time format for every time picker, else the locale's                                             |
 | `provideNbChat()`       | Optional: a chat's options, e.g. the Google Maps key for map messages                                          |
 | `provideNbCharts(...)`  | Charts, from `@liquid-js/lyr-extras/chart`: the Chart.js parts they draw with                                  |

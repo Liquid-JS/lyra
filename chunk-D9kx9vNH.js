@@ -1,0 +1,1 @@
+import{t}from"./chunk-B4sV0ZV4.js";import"./main-KHGUUHA3.js";export{t as WINDOW_ROUTES};

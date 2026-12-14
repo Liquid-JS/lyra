@@ -1,0 +1,1 @@
+import{y as Xe}from"./main-KHGUUHA3.js";var i=[Xe()];export{i as providers};

@@ -20,7 +20,7 @@ export class PageComponent { }
 
 With NgModules:
 
-Import `NbInputModule` to your feature module.
+Import `NbInputModule` to your feature module. `nbNumberInput` isn't part of it, see `NbNumberInputDirective`.
 ```ts
 @NgModule({
   imports: [
@@ -922,6 +922,7 @@ import {
     NbCardComponent,
     NbFormFieldModule,
     NbInputModule,
+    NbNumberInputDirective,
     NbValidationModule
 } from '@liquid-js/lyr-core'
 
@@ -934,6 +935,7 @@ import {
         NbCardBodyComponent,
         NbFormFieldModule,
         NbInputModule,
+        NbNumberInputDirective,
         NbValidationModule
     ]
 })
@@ -986,6 +988,9 @@ export class InputNumberComponent {
     </nb-card-body>
 </nb-card>
 ```
+
+It's in an entry point of its own, as it brings `@angular/forms` with it, and isn't part of `NbInputModule`: import
+`NbNumberInputDirective` from `@liquid-js/lyr-core/number-input` beside `NbInputDirective`.
 
 It sets the input's type; leave the `type` attribute out, as Angular's own `min` and `max` validators apply to
 inputs with it, and they compare the value without its scale.

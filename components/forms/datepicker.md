@@ -66,26 +66,7 @@ Import `NbDatepickerDirective`, `NbDatepickerComponent` into your standalone com
 export class PageComponent { }
 ```
 
-and add `provideNbDatepicker()` to the application providers:
-```ts
-bootstrapApplication(AppComponent, {
-  providers: [provideNbDatepicker()],
-});
-```
-
-With NgModules:
-
-Import `NbDatepickerModule.forRoot()` to your root module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbDatepickerModule.forRoot(),
-  ],
-})
-export class AppModule { }
-```
-And `NbDatepickerModule` to your feature module.
+With NgModules, import `NbDatepickerModule` to your feature module:
 ```ts
 @NgModule({
   imports: [
@@ -387,9 +368,8 @@ export class DatepickerPickerModeComponent {
 </nb-card>
 ```
 
-`nb-date-timepicker` picks a time along with the date; the value is applied with its OK button. It needs
-`provideNbDatepicker()` alone; its times follow the locale's format, unless `provideNbTimepicker({ twelveHoursFormat:
-true })` sets one for the app:
+`nb-date-timepicker` picks a time along with the date; the value is applied with its OK button. Its times follow the
+locale's format, unless `provideNbTimepicker({ twelveHoursFormat: true })` sets one for the app:
 
 ```html
 <input nbInput placeholder="Pick Date" [nbDatepicker]="dateTimePicker">

@@ -1,0 +1,1 @@
+import{x as Wt}from"./main-KHGUUHA3.js";var i=[Wt()];export{i as providers};

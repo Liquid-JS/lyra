@@ -4,10 +4,12 @@
 
 `@liquid-js/lyr-core` registers one pack, `essentials`: the icons its own components use, such as `close-outline`,
 `checkmark-outline` and `chevron-down-outline`, the same as in Lyra's pack below. The components take theirs only from
-`essentials`, so they look the same whatever the app's default pack is.
+`essentials`, so they look the same whatever the app's default pack is. Components of `@liquid-js/lyr-extras` and
+`@liquid-js/lyr-auth` that show icons core's don't, such as the markdown editor's toolbar and the media players'
+controls, add those to the pack when they're first created, so an app that doesn't show them doesn't load them.
 
-To give the components icons of your own, replace some by name, or the whole pack, which then needs every icon the
-components use:
+To give the components icons of your own, replace some by name, or the whole pack, which then needs every icon core's
+components use; the icons the other libraries' components add don't replace yours:
 
 ```ts
 import { provideNbSvgIcons } from '@liquid-js/lyr-core';

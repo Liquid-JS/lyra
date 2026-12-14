@@ -1,0 +1,1 @@
+import{t as c}from"./chunk-Bplq-ER6.js";import"./main-KHGUUHA3.js";export{c as BadgeShowcaseComponent};

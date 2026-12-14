@@ -1,0 +1,1 @@
+import{t as m}from"./chunk-7J0noYMU.js";import"./main-KHGUUHA3.js";export{m as CardColorsComponent};

@@ -1,1 +1,0 @@
-import{t as c}from"./chunk-tuRkPkdA.js";import"./chunk-Ca2oUOrQ.js";import"./main-UZVXW63M.js";export{c as TabsetIconComponent};

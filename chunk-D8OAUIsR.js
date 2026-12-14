@@ -1,0 +1,1 @@
+import{t as b}from"./chunk-_ZyTqzNh.js";import"./chunk-CCxS4J6F.js";import"./main-KHGUUHA3.js";export{b as TabsetWidthComponent};

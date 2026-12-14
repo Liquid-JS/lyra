@@ -1,1 +1,0 @@
-import{t as S}from"./chunk-C2jWXpes.js";import"./chunk-IKa_Yikw.js";import"./main-UZVXW63M.js";export{S as SpinnerColorsComponent};

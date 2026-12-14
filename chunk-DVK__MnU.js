@@ -1,0 +1,1 @@
+import{Rt as f}from"./main-KHGUUHA3.js";var n=[{path:`**`,providers:[f()],loadComponent:()=>import(`./chunk-CKTLoQQ1.js`).then(e=>e.NgdPlaygroundComponent)}];export{n as PLAYGROUND_ROUTES};
