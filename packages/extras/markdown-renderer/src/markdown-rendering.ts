@@ -90,7 +90,9 @@ export abstract class NbMarkdownRendering {
      * Gives each code block a button beside it that copies its code; `false` by default. A shell block (`sh`, `shell`,
      * `bash`, `zsh` or `console`) whose first line starts with a prompt, `$ ` or `> `, copies only its commands, without
      * the prompts and the lines of output. For a moment after a click, the button shows a check mark, or a warning
-     * when the browser doesn't allow copying, and screen readers announce which.
+     * when the browser doesn't allow copying, and screen readers announce which. An app that draws code in its own
+     * way, e.g. with a directive of its own on the `code`, gives a `codeBlock` template, which keeps the button beside
+     * it, where a `code` template replaces the block and its button.
      */
     readonly copyCode = input(false, { transform: booleanAttribute })
 
@@ -109,6 +111,8 @@ export abstract class NbMarkdownRendering {
     protected readonly highlighting = !!inject(NXT_HIGHLIGHT_OPTIONS, { optional: true })
     protected readonly defaultTemplates = viewChildren(RemarkTemplateDirective)
     protected readonly customTemplates = contentChildren(RemarkTemplateDirective)
+    /** The app's `codeBlock` template, which draws a code block's code in place of the default, beside its button. */
+    protected readonly appCodeBlock = computed(() => this.customTemplates().find((template) => template.nodeType() === 'codeBlock')?.template)
     protected readonly fallback = viewChild.required<TemplateRef<unknown>>('fallback')
     /** The code block copied last, and whether it was, while its button shows it. */
     protected readonly copied = signal<{ node: Code, done: boolean } | undefined>(undefined)

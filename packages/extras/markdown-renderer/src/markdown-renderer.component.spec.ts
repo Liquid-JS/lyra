@@ -30,6 +30,24 @@ class RendererHostComponent {
     readonly copyCode = signal(false)
 }
 
+@Component({
+    template: `
+    <div class="nb-theme-default" dir="ltr">
+      <nb-markdown-renderer [markdown]="markdown" [processor]="plain" [copyCode]="copyCode()">
+        <div *remarkTemplate="'codeBlock'; let node" class="app-code"><pre><code>{{ node.value }}</code></pre></div>
+      </nb-markdown-renderer>
+    </div>
+  `,
+    styleUrl: '../../styles/spec-theme.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbMarkdownRendererComponent, RemarkModule]
+})
+class CodeBlockHostComponent {
+    readonly markdown = '```sh\nnpm install\n```'
+    readonly plain = plain
+    readonly copyCode = signal(true)
+}
+
 const render = async (fixture: ComponentFixture<unknown>) => {
     fixture.detectChanges()
     await fixture.whenStable()
@@ -90,5 +108,22 @@ describe('NbMarkdownRendererComponent', () => {
         expect(block.querySelector(':scope > pre')?.textContent).toBe('const answer = 42;')
         expect(block.querySelector(':scope > button.nb-markdown-copy')?.getAttribute('aria-label')).toBe('Copy the code')
         expect(getComputedStyle(block).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    })
+
+    it('should draw the code with the app\'s codeBlock template, beside the copy button with copyCode', async () => {
+        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        const host = TestBed.createComponent(CodeBlockHostComponent)
+        await render(host)
+        const root = host.nativeElement as HTMLElement
+
+        const block = root.querySelector('.uf-contents > .nb-markdown-code') as HTMLElement
+        expect(block.querySelector(':scope > .app-code')?.textContent).toBe('npm install')
+        expect(block.querySelector(':scope > button.nb-markdown-copy')).not.toBeNull()
+
+        host.componentInstance.copyCode.set(false)
+        await render(host)
+        expect(root.querySelector('.uf-contents > .app-code')?.textContent).toBe('npm install')
+        expect(root.querySelector('button.nb-markdown-copy')).toBeNull()
+        host.destroy()
     })
 })
