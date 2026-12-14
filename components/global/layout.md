@@ -283,7 +283,7 @@ export class LayoutAdaptiveComponent {
 ### Inputs
 
 - `center`: `boolean` — The columns take the theme's `layout-content-width` and sit in the middle of wider screens.
-- `restoreScrollTop`: `boolean` — Scrolls to the top when the router navigates to another path; on by default.
+- `restoreScrollTop`: `boolean` — Scrolls to the top when the router navigates to another path; on by default. A navigation with `scroll: 'manual'`, e.g. from a `routerLink` with `scroll="manual"`, keeps its place, as the router's own scrolling does. Where the window scrolls rather than the layout, the router's `withInMemoryScrolling` with a `scrollPositionRestoration` already scrolls to the top or back to where a page was, and this can be off.
 - `windowMode`: `boolean` — The layout, with its sidebars and fixed header, floats like a window: centred, with a margin above it, on screens wider than the theme's `$layout-window-mode-max-width`. The layout scrolls inside, as with `withScroll`.
 - `withScroll`: `boolean` — The layout's own container scrolls, rather than the page; `windowMode` implies it.
 

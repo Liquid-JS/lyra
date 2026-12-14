@@ -268,10 +268,12 @@ provideNbTexts({ colorPicker: { clear: 'Remove the color', ok: 'Apply' } })
 - `aria-labelledby`: `string | undefined` — The id of the element that names the field, e.g. a `label`.
 - `clearable`: `boolean` — Shows a button that clears the colour, and lets emptying the text clear it.
 - `cmyk`: `boolean` — Adds a CMYK input to the dialog and makes the value a `cmyk()` colour.
+- `disabled`: `boolean` — Disables the field, as a form control that is disabled does.
 - `fullWidth`: `boolean` — Makes the field as wide as its container.
 - `ghost`: `boolean` — Shows the field without its background and border, as `nbInput`'s `ghost` does.
 - `outputFormat`: `OutputFormat` — The text of the value: `hex`, `rgba`, `hsla` or `auto`, which keeps the format a colour is typed in.
 - `overlayOffset`: `number` — The dialog's distance from the field, in pixels.
+- `placeholder`: `string` — The text field's placeholder, shown while there's no colour.
 - `presets`: `string[]` — Colours to pick from in the dialog.
 - `readonly`: `boolean` — Lets the user read and select the colour, but not change it, as a read-only field; its dialog doesn't open.
 - `shape`: `NbComponentShape | undefined` — Field shape: `rectangle` (default), `semi-round` or `round`.

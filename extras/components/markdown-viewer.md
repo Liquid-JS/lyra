@@ -45,6 +45,12 @@ export class MarkdownViewerShowcaseComponent {
         '| ------ | ------: |',
         '| `markdown` | `\'\'` |',
         '',
+        // With `copyCode`, the button copies the command alone.
+        '```sh',
+        '$ npm install ngx-remark remark remark-gfm',
+        'added 64 packages',
+        '```',
+        '',
         '```ts',
         "import { NbMarkdownViewerComponent } from '@liquid-js/lyr-extras/markdown-viewer';",
         '```',
@@ -61,7 +67,8 @@ export class MarkdownViewerShowcaseComponent {
     <nb-card-header>Documentation</nb-card-header>
     <nb-card-body>
         <nb-markdown-viewer [markdown]="markdown"
-            autoDirection />
+            autoDirection
+            copyCode />
     </nb-card-body>
 </nb-card>
 ```
@@ -173,6 +180,24 @@ HTML block or the footnotes, takes the direction of its own text, as `dir="auto"
 share its direction, and code blocks read left to right. Templates of your own render their elements as they are, so
 they need `dir="auto"` themselves.
 
+### Copying code
+
+With `copyCode`, each code block has a button beside its code that copies it, as text the reader can paste and
+run: a shell block written as a session, with a prompt before each command, copies its commands alone, here
+`npm install ngx-remark`:
+
+````markdown
+```sh
+$ npm install ngx-remark
+added 12 packages
+```
+````
+
+The button shows a check mark for a moment once the code is copied, or a warning that says to select the code and
+copy it when the browser doesn't allow copying, e.g. on a page served over HTTP; screen readers announce which. It
+follows the page's direction, at the end of the code's first line. A template of your own for `code` blocks replaces
+it.
+
 `processor` replaces the parser, e.g. to add remark plugins, whose new types of nodes need templates of their own.
 An app with a processor and content styles of its own can use `nb-markdown-renderer` instead, which renders the same
 way without loading the default processor's packages or these styles.
@@ -199,6 +224,7 @@ page has highlighted code. `nb-markdown-editor` highlights its preview and WYSIW
 ### Inputs
 
 - `autoDirection`: `boolean` — Gives each block of the document, e.g. a paragraph or a list, the direction of its own text (`dir="auto"`), for text in more than one direction; `false` by default.
+- `copyCode`: `boolean` — Gives each code block a button beside it that copies its code; `false` by default. A shell block (`sh`, `shell`, `bash`, `zsh` or `console`) whose first line starts with a prompt, `$ ` or `> `, copies only its commands, without the prompts and the lines of output. For a moment after a click, the button shows a check mark, or a warning when the browser doesn't allow copying, and screen readers announce which.
 - `markdown`: `string` — The markdown to show.
 - `processor`: `NbMarkdownProcessor` — Parses the markdown, `remark().use(remarkGfm).use(remarkSmartypants, { dashes: 'oldschool' })` by default.
 
@@ -299,9 +325,11 @@ export class MarkdownRendererComponent {
 ```
 
 It renders as `nb-markdown-viewer` does, with the same templates, which templates of the app's replace the same way,
-and the same `autoDirection`, footnotes and code highlighting. Unlike the viewer, it doesn't load `remark` or
+and the same `autoDirection`, footnotes, code highlighting and `copyCode` buttons. Unlike the viewer, it doesn't load `remark` or
 `remark-smartypants` for a default processor, nor the editor's content styles: the processor is the app's, and the
-content is styled by the app, in the element with class `uf-contents`.
+content is styled by the app, in the element with class `uf-contents`. With `copyCode`, a code block's `pre` and its
+button are in an element with class `nb-markdown-code`, which lays them out side by side and takes a background
+of the app's to make them one block.
 
 ```sh
 npm install ngx-remark nxt-highlightjs highlight.js
@@ -321,6 +349,7 @@ readonly processor = unified().use(remarkParse).use(remarkGfm).freeze();
 ### Inputs
 
 - `autoDirection`: `boolean` — Gives each block of the document, e.g. a paragraph or a list, the direction of its own text (`dir="auto"`), for text in more than one direction; `false` by default.
+- `copyCode`: `boolean` — Gives each code block a button beside it that copies its code; `false` by default. A shell block (`sh`, `shell`, `bash`, `zsh` or `console`) whose first line starts with a prompt, `$ ` or `> `, copies only its commands, without the prompts and the lines of output. For a moment after a click, the button shows a check mark, or a warning when the browser doesn't allow copying, and screen readers announce which.
 - `markdown`: `string` — The markdown to show.
 - `processor`: `NbMarkdownProcessor` — Parses the markdown, with the plugins the app uses.
 

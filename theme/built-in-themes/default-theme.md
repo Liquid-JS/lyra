@@ -314,6 +314,7 @@
 - `text-control-danger-color`: `#ffffff`, following `text-control-color`
 - `text-disabled-color`: `rgba(143, 155, 179, 0.48)`, following `color-basic-transparent-600`
 - `text-hint-color`: `#8f9bb3`, following `color-basic-600`
+- `text-label-color`: `#8f9bb3`, following `text-hint-color`
 - `text-primary-color`: `#3469d1`, following `color-primary-default`
 - `text-primary-focus-color`: `#2955b1`, following `color-primary-focus`
 - `text-primary-hover-color`: `#5c89e4`, following `color-primary-hover`

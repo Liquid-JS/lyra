@@ -1,1 +1,0 @@
-var e=[{path:`mask-showcase.component`,loadComponent:()=>import(`./chunk-BNO4IzjH.js`).then(o=>o.MaskShowcaseComponent)},{path:`mask-validation.component`,loadComponent:()=>import(`./chunk-Ch7IgyUI.js`).then(o=>o.MaskValidationComponent)}];export{e as MASK_ROUTES};

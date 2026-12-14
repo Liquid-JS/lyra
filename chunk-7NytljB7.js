@@ -1,0 +1,1 @@
+var t=[{path:`theme-editor-preview.component`,loadComponent:()=>import(`./chunk-C0UKMXdO.js`).then(e=>e.ThemeEditorPreviewComponent)},{path:`theme-editor-states.component`,loadComponent:()=>import(`./chunk-OxgVSZ7u.js`).then(e=>e.ThemeEditorStatesComponent)}];export{t as THEME_EDITOR_ROUTES};

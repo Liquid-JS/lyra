@@ -493,7 +493,10 @@ export class TableSelectionComponent {
 
 `compact` takes less padding in the cells, `striped` gives every other row a background, and `rules="rows"` draws
 lines only between the rows, not between the columns. Like the tree grid, a table placed directly in `nb-card`
-lines up with the card, with lines between its rows. A `*nbNoDataRow` shows while there are no rows.
+lines up with the card, with lines between its rows. Its rows have a card's background wherever it is: for a table
+straight on the page that shows the page under it, set `--table-header-background-color`,
+`--table-row-background-color`, `--table-row-even-background-color` and `--table-row-hover-background-color` to
+`transparent`, e.g. with `rules="rows"`. A `*nbNoDataRow` shows while there are no rows.
 
 Each cell has its column's class, `nb-column-<name>` from its `nbColumnDef`, e.g. `nb-column-name`, for a column's
 own CSS, e.g. its width or alignment: `.nb-column-price { width: 8rem; text-align: end }`.

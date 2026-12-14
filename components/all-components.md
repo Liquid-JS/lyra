@@ -11,15 +11,15 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 - [Stepper](https://liquid-js.github.io/lyra/components/global/stepper.md): Steps through a process one `nb-step` at a time:
 - [Accordion](https://liquid-js.github.io/lyra/components/global/accordion.md): An accordion allows to toggle the display of sections of content
 - [List](https://liquid-js.github.io/lyra/components/global/list.md): A list of `nb-list-item`s, each holding any content, with dividers between them.
-- [Infinite List](https://liquid-js.github.io/lyra/components/global/infinite-list.md): Tells when a list is scrolled near its top or bottom, e.g.
+- [Infinite List](https://liquid-js.github.io/lyra/components/global/infinite-list.md): Tells when a list is scrolled near its top or bottom, e.g. to load more items.
 
 ## Navigation
 
-- [Sidebar](https://liquid-js.github.io/lyra/components/navigation/sidebar.md): A sidebar of the layout, e.g.
+- [Sidebar](https://liquid-js.github.io/lyra/components/navigation/sidebar.md): A sidebar of the layout, e.g. for a menu, that expands, compacts or collapses.
 - [Menu](https://liquid-js.github.io/lyra/components/navigation/menu.md): A navigation menu of `NbMenuItem`s, with submenus of any depth, in a column or in a row.
 - [Tabs](https://liquid-js.github.io/lyra/components/navigation/tabs.md): Tabs that each show their content when selected.
 - [Actions](https://liquid-js.github.io/lyra/components/navigation/actions.md): Shows a row of actions, vertically centred, in several sizes.
-- [Breadcrumbs](https://liquid-js.github.io/lyra/components/navigation/breadcrumbs.md): Shows the pages leading to the current one, e.g.
+- [Breadcrumbs](https://liquid-js.github.io/lyra/components/navigation/breadcrumbs.md): Shows the pages leading to the current one, e.g. above its title.
 - [Table of Contents](https://liquid-js.github.io/lyra/components/navigation/table-of-contents.md): Lists the headings of a page and shows which section is in view (scroll-spy).
 
 ## Forms
@@ -43,7 +43,7 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 ## Modals & Overlays
 
 - [Popover](https://liquid-js.github.io/lyra/components/modals-overlays/popover.md): Opens a popover with a template, a component or a text beside its host element.
-- [Context Menu](https://liquid-js.github.io/lyra/components/modals-overlays/context-menu.md): Opens a menu of items from an element, e.g.
+- [Context Menu](https://liquid-js.github.io/lyra/components/modals-overlays/context-menu.md): Opens a menu of items from an element, e.g. a profile button, in an overlay beside it.
 - [Dialog](https://liquid-js.github.io/lyra/components/modals-overlays/dialog.md): Opens dialogs:
 - [Toastr](https://liquid-js.github.io/lyra/components/modals-overlays/toastr.md): Shows toast notifications.
 - [Tooltip](https://liquid-js.github.io/lyra/components/modals-overlays/tooltip.md): Shows a short hint, text and/or an icon, beside its host element.

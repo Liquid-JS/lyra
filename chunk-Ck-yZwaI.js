@@ -1,1 +1,0 @@
-import{t as b}from"./chunk-Cq8d3uQs.js";import"./main-QVHR5OBK.js";export{b as FlipCardAccentsComponent};

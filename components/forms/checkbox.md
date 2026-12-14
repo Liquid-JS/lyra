@@ -63,7 +63,7 @@ export class PageModule { }
 ```
 ### Usage
 
-`status` colours the checkbox:
+`status` colours the checkbox; on a dark or coloured surface, e.g. a dark card, `control` draws it and its label light:
 
 ### Example: Colored Checkboxes
 

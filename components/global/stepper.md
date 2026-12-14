@@ -830,7 +830,7 @@ button {
 - `stepper-step-index-completed-background-color`: `#3469d1`, following `color-primary-default`
 - `stepper-step-index-completed-border-color`: `#3469d1`, following `color-primary-default`
 - `stepper-step-index-completed-text-color`: `#ffffff`, following `text-control-primary-color`
-- `stepper-connector-background-color`: `#edf1f7`, following `background-basic-color-3`
+- `stepper-connector-background-color`: `#e4e9f2`, following `border-basic-color-4`
 - `stepper-connector-completed-background-color`: `#3469d1`, following `color-primary-default`
 - `stepper-horizontal-step-margin`: `1rem`
 - `stepper-horizontal-connector-margin`: `1rem`
@@ -868,6 +868,10 @@ A step of an `nb-stepper`: its label in the header, and its content, shown while
 Moves its stepper to the next step when clicked. In a form, a submit button (the default `type`) moves on once the
 form is submitted, so the browser checks the form first.
 
+### Inputs
+
+- `type`: `string` — The button's `type`: `submit` (default) moves on once its form is submitted, any other moves on at once.
+
 ### Methods
 
 - `ngOnDestroy(): void`
@@ -876,6 +880,10 @@ form is submitted, so the browser checks the form first.
 ## NbStepperPreviousDirective
 
 Moves its stepper to the previous step when clicked.
+
+### Inputs
+
+- `type`: `string` — The button's `type`, `button` by default.
 
 ### Methods
 

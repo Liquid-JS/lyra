@@ -245,6 +245,7 @@ Add `nbValidation` to show its validation state.
 - `accept`: `string` — File types to accept, as for a native file input: MIME types (`image/png`), wildcards (`image/*`) and extensions (`.pdf`), separated by commas. Accepts every file when empty.
 - `disabled`: `boolean` — Disables the drop zone; a form control's disabled state does too.
 - `fullWidth`: `boolean` — If set, the drop zone fills its container, as other fields do with `fullWidth`.
+- `icon`: `string | NbIconConfig` — The icon over the prompt, e.g. `image-outline` for pictures: its name in the default pack, or an `NbIconConfig`.
 - `id`: `string` — Id of the native file input, for a `<label for>`.
 - `maxFiles`: `number` — With `multiple`, the most files the value can hold.
 - `maxSize`: `number` — The largest file to accept, in bytes.

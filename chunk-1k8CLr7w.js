@@ -1,0 +1,1 @@
+import{t as c}from"./chunk-B_QovP-S.js";import"./main-V7CDVNOL.js";export{c as BadgeShowcaseComponent};

@@ -175,6 +175,10 @@ and `hero`, with a gradient and a glow:
 </nb-card>
 ```
 
+A theme turns the gradient with `button-hero-gradient-direction`, a side or an angle, e.g. `300deg`, which may name
+the colour space to mix in, e.g. `to right in oklch`, and moves the point where its colours mix half and half with
+`button-hero-gradient-midpoint`, e.g. `67%`. Hero tags follow them.
+
 The shapes combine with the other properties:
 
 ### Example: Button Shapes
@@ -781,6 +785,8 @@ export class ButtonLoadingComponent {
 - `button-hero-text-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
 - `button-hero-bevel-size`: `0,0,0,0`
 - `button-hero-glow-size`: `0,0,0,0`
+- `button-hero-gradient-direction`: `to,right`
+- `button-hero-gradient-midpoint`: `50%`
 - `button-hero-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `button-hero-outline-width`: `0.375rem`, following `outline-width`
 - `button-hero-basic-text-color`: `#8f9bb3`, following `color-basic-600`

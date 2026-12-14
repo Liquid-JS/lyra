@@ -1,1 +1,0 @@
-import{t as k}from"./chunk-CZXUi4CZ.js";import"./chunk-4krCwogq.js";import"./main-QVHR5OBK.js";export{k as SwatchFilterComponent};

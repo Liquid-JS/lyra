@@ -1,0 +1,1 @@
+import{t as b}from"./chunk-CRF0766F.js";import"./chunk-4uXgHt5v.js";import"./main-V7CDVNOL.js";export{b as SpinnerSizesComponent};

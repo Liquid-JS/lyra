@@ -1867,6 +1867,14 @@ off.
 On the table: when one of its `nbSortHeader` cells is clicked, sorts what it's given (`sortBy` or `sort`, e.g. the
 tree grid's data source) and emits `sort`. A data source that tells its direction also drives the headers' icons.
 
+### Inputs
+
+- `nbSort`: `NbSortable | NbSortState` — What it sorts, e.g. the tree grid's data source: an `NbSortable`, or an `NbSortState`, which also tells each column's direction.
+
+### Outputs
+
+- `sort`: `NbSortRequest` — Emits the column and direction each time a header sorts.
+
 ### Methods
 
 - `directionOf(column: string): NbSortDirection | undefined` — The direction a column is sorted in, when what's sorted tells it.
@@ -1880,6 +1888,7 @@ A header cell that sorts its column. Each click cycles the direction, ascending,
 ### Inputs
 
 - `nbSortHeader`: `NbSortDirection | NbSortDirectionValues | undefined` — Current sort direction. Possible values: `asc`, `desc`, ``(none). It supports two-way binding with `[(nbSortHeader)]`, and changes when the header sorts.
+- `disabled`: `boolean` — Keeps the column from sorting when its header is clicked.
 
 ### Outputs
 
@@ -1907,6 +1916,7 @@ after a pause of `debounceTime`.
 ### Inputs
 
 - `debounceTime`: `number` — How long typing pauses, in ms, before the filter runs.
+- `nbFilterInput`: `NbFilterable` — What the input's text filters, e.g. the tree grid's data source.
 
 ### Methods
 

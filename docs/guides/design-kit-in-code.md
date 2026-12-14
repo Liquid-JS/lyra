@@ -39,13 +39,18 @@ variables.
 For each instance in a design:
 
 1. Find its symbol in a component's `symbols`, or its starter in `starters`: that's the component and the inputs its
-   layout stands for.
+   layout stands for, e.g. `Field/Large/Required/Hint` a field whose `size` is `large`, which its `inputs` say is the
+   `fieldSize`: `jq -c --arg s 'Field/Large/Required/Hint' '.components | to_entries[] | select(.value.symbols[$s]) |
+   {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`.
 2. Look up the layer styles in its overrides in `layerStyles`: their `usedBy` gives the inputs for its look, such as
    `appearance`, `status` and `state`. It lists every combination that looks alike, e.g. a plain card and an outline
    one: take the one its other styles share, else the one with the fewest inputs set. A part without a layer style, e.g. a text, has its look in its colour: the
    variable's `usedBy` in `variables` gives the inputs for that layer. An instance without look overrides has its
    component's `look`, e.g. a button group's filled primary; a component's `parts` name the layers a design changes,
-   with what it changes there.
+   with what it changes there. A colour no look stands for, e.g. a header's tab titles in `Text/Basic` where the kit
+   draws them in `Text/Hint`, is the variable that part's colour `follows`, which the starters' `looks` of its component
+   name, e.g. `Title Text` in `route-tabset-tab-text-color`: the app sets it on that instance, e.g.
+   `--route-tabset-tab-text-color: var(--text-basic-color)`.
 3. Write the component's `selector` with those inputs, set as each input's `code` says. `state` isn't an input:
    `states` says what each one is.
 4. Text overrides are its content. An icon symbol `Icon/Outline/name` is `<nb-icon icon="name-outline" />`, and
@@ -103,7 +108,8 @@ In code:
 Write the inputs the design shows: those you leave out follow your app's defaults, or the component's, such as a
 `basic` status. Your own layers' colour variables and text styles are CSS variables, e.g.
 `color: var(--text-hint-color)`, or a typography style's `class`, e.g. `<h2 class="h4 text-hint">` or `<span
-class="code">`, or, for `Display`, which has none, its `css` variables, e.g. `font-size: var(--text-display-font-size)`,
+class="code">`, or, for `Display`, which has none of Lyra's, the typography file's `.<id>-display`, or its `css`
+variables, e.g. `font-size: var(--text-display-font-size)`,
 so the app follows the theme; a `<pre>` is in `Code` already. **Lyra › Check design** lists what a design does beyond the kit and
 its theme, with what each takes in the app: that's the design's own CSS, and the design's own text styles, e.g. a
 second display size, or a kit text style changed on a text, as typography classes of the app's own, with their
@@ -138,7 +144,8 @@ its `overrides`, by the names of the layers they change, e.g. `Label stringValue
 design is a lot of JSON: read a screen at a time, its outline first with `depth: 1`, whose layers say how many they
 hold in `more`, then a part of it by its ID with `layer`. With `outline: true` it returns lines rather than JSON, a
 layer a line, indented by depth, with its frame, symbol or style, overrides, text and font: a screen's structure at a
-glance, with a text's first 60 characters, `…` where it goes on, as the JSON has it whole. A frame's `stack` has its layout as CSS too, a text's `font` its size, line height, spacing and case as the
+glance, with a text's first 60 characters, `…` where it goes on, as the JSON has it whole, or whole with `fullTexts:
+true`, e.g. to take a page's copy from it. A frame's `stack` has its layout as CSS too, a text's `font` its size, line height, spacing and case as the
 file has them, a fill its gradient as CSS, and a layer that blends with what's under it its `blend`, e.g.
 `multiply`. A drawing of the design's own, a group of shapes alone, is one layer with its number of `shapes`, unless
 `shapes: true` reads every one. With `svg: '<folder>'`, the design's own drawings, e.g. a
@@ -146,7 +153,13 @@ logo, a map or a photo, go to that folder as SVG, or PNG for a picture, named by
 each one's `file` names its file, and its `colours` which of the SVG's colours are colour variables, e.g. `#A8BAE8` as
 `var(--sodalite-wash)`, the design's own or the theme's, to write in their place so the drawing follows the theme. A
 picture a layer is filled with, e.g. a card's photo, goes there as its layer shows it, at 2×, named by its layer,
-once however many layers show it, and the fill is `image <file>`. A script
+once for each size it's shown at, and the fill is `image <file>`. A drawing or picture is written as itself, without
+what masks or clips it, e.g. a print cropped by its band: its frame says where it is on the screen, and the band's
+frame where it's cut, which is CSS's `overflow: hidden` on the band. A picture bigger than what holds it, e.g. a
+photo cropped by an arch, has its `crop`: its place in its parent in percentages of the parent's size, and the CSS
+for an `img` in a box with `position: relative; overflow: hidden`, e.g. `left: -12.5%; top: 0%; width: 125%; height:
+100%`, which can differ from one screen's size to another's. `svg` writes the drawings in a layer beyond `depth` too:
+the layer lists their files in `deeper`. A script
 can't write files, and a run-code tool returns at most what it can in time: a whole design can take longer than that,
 so read it a screen at a time. Your
 design tool's MCP server or plugin API reads the rest: the design's theme, in its document settings as `lyra-theme`
@@ -154,12 +167,37 @@ design tool's MCP server or plugin API reads the rest: the design's theme, in it
 id })`, or its CSS over the base theme. To have them as files, run the plugin's `theme-files.mjs` with Node on the saved
 design, `node "…/Contents/Sketch/theme-files.mjs" Design.sketch src/theme`, without Sketch: it writes
 `<id>-theme.css`, `<id>-theme.scss` and `<id>-theme.json`; `<id>-colours.css`, the design's own colour variables as
-custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, each starting with the theme's ID. A class sets the case and letter spacing its style draws, none included, so a heading's own, e.g.
+custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, and `.<id>-display` where it uses the kit's
+`Display`, each starting with the theme's ID: list it in the app's `styles` in `angular.json`, or load it from a Sass
+file with `@use '<id>-typography'`, without the `.css`, which Sass then reads as CSS. A class sets the case and letter spacing its style draws, none included, so a heading's own, e.g.
 capitals a theme gives headings, don't change it; a text typed in capitals keeps them, as the app types them so too. A style
 named for a size, e.g. `Greeting/Phone`, is one class that changes at Lyra's breakpoints, `.<id>-greeting`, and a class
 per size that doesn't, `.<id>-greeting-phone`, for a text that keeps that size's look on another size's screen. Lyra ships no fonts: it names the families the theme uses, with the weights and italics the
 design's texts take, in the CSS, the JSON's `fonts` and on the console, with a Google Fonts address for them, for the
 app to load.
+
+## One screen, step by step
+
+A site's home page, `Home · Laptop`, from the design to its template:
+
+1. Read its outline, `inspect.js` with `{ boards: ['Home · Laptop'], outline: true, depth: 2 }`: the layout, e.g.
+   `Site Layout/Laptop`, and its sections, each a frame with its place and stack, e.g. a hero, a band of figures and
+   a row of cards.
+2. The layout's instance and its overrides are the app's shell: its symbol's `notes` in `lyra-kit.json` say how its
+   header, tabs and footer are written, once, around the router's outlet, with the logo swapped into `Brand`.
+3. Read each section by its ID with `layer`, and look each instance up: a `Card/Outline` frame holding `Card Media`,
+   `Card Body` and `Card Footer` parts is an `<nb-card appearance="outline">` with `nbCardMedia`, `<nb-card-body>` and
+   `<nb-card-footer>`; a `Tag/Outline/Success/Default` starter is `<nb-tag appearance="outline" status="success">`.
+4. What the check lists as the design's own is CSS: a band, e.g. a frame filled with `Palette/Basic/800`, is a section
+   with `background: var(--color-basic-800)`; its texts in `Text/Alternate` take `text-alternate` or `color:
+   var(--text-alternate-color)`; a headline in the design's own `Hero/Laptop` style is the `<id>-hero` class from
+   `theme-files.mjs`; a picture cut to a shape is its `file` with a CSS `mask` or `clip-path`, the shape exported
+   with `svg`.
+5. Lay the sections out as their frames are: a stack is the flexbox its `css` gives, and frames placed side by side
+   are a grid, with the gaps between them. The page's sides come from the layout's gutter, `--nb-layout-gutter`,
+   which the theme's `layout-padding` sets.
+6. Draw it at the other sizes the design has, e.g. `Home · Phone`, from the same template, with media queries at
+   Lyra's breakpoints, and compare a screenshot at each width with the design's export.
 
 ## Building it
 
@@ -175,6 +213,9 @@ With the design read and `lyra-kit.json` at hand:
 - A design with phone and laptop screens is one layout in code: the parts that show at one size alone take
   `*nbShownBelow="'md'"` or `*nbShownAbove="'md'"`, actions `collapse="menu" below="md"`, and a phone's drawer is a
   `fixed drawer` sidebar; the `Adaptive Layout` symbols' notes in `lyra-kit.json` show how. What changes in code with
-  the size, e.g. how many tabs a header shows, follows `NbThemeService.breakpoint()`, a signal.
+  the size, e.g. how many tabs a header shows, follows `NbThemeService.breakpoint()`, a signal. Blocks that come in
+  another order at another size, e.g. a page's figures under its picture on a phone and beside it on a laptop, are
+  ordered with CSS, e.g. grid areas in a media query at the breakpoint; blocks that differ too are each an
+  `<ng-template>`, written once, which each size's markup places with `ngTemplateOutlet`.
 
 This page on the web: https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code/

@@ -12,7 +12,7 @@ restored; `nb-theme-select` and `nb-content-size-switcher` offer them.
 
 ### Properties
 
-- `breakpoint`: `Signal<NbMediaBreakpoint | undefined>` — The media breakpoint the window's width is in, e.g. `md` from 768 px, as `nb-layout` measures it; until it does, e.g. on the server, none. For what changes with the window's size in code, e.g. how many items a header shows; `*nbShownBelow` and `*nbShownAbove` show or hide markup.
+- `breakpoint`: `Signal<NbMediaBreakpoint | undefined>` — The media breakpoint the window's width is in, e.g. `md` from 768 px, as `nb-layout` measures it; until it does, e.g. on the server, none. Its `width` is where it starts, not the window's width. For what changes with the window's size in code, e.g. how many items a header shows; `*nbShownBelow` and `*nbShownAbove` show or hide markup.
 - `contentSize`: `WritableSignal<NbContentSize>` — How large the content is.
 - `theme`: `WritableSignal<string>` — The theme shown.
 - `themePreference`: `WritableSignal<string>` — The user's theme: a theme's name, or `system` for the declared theme that fits the system's preferences, which it is when the app declares its themes and the user chose none.

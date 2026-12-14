@@ -4,22 +4,47 @@ Lyra's [design kit](docs/guides/design-kit) comes with a Sketch plugin whose scr
 to design through Sketch's plugin API: apply a theme, check a design, place and change the kit's symbols. A run-code
 tool, e.g. a design tool's MCP server, runs them with `require()`, from `Contents/Sketch/` in the plugin.
 
+**Before you start**, what costs scripts the most time:
+
+- Resize a board or frame with `helpers.js`'s `resizeLayer`, never by setting its `frame`, `layer.frame = …` or
+  `frame.height = …`, which scales everything in it, e.g. cards squashed when a page grows: Sketch resizes a board's
+  or frame's layers with it unless they're pinned. Set a frame's size as you make it, before anything goes in it.
+- List an instance's overrides before you set them, `setOverrides({ document, layer, list: true })`, and name each by
+  the end of its path, e.g. `'Label Text stringValue'`, which finds it in any of the component's looks, a checked
+  checkbox's or an unchecked one's.
+- Read what a helper couldn't do in its result, as it carries on rather than throw: `setOverrides` and `placeSymbol`
+  list the names they didn't find in `missing`, with the instance's overrides in `available`, and the values they
+  didn't find, e.g. a style's or an icon's name, in `unknown`, an object of each override with its value, e.g. `{
+  'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`; each item
+  `placeSymbols` couldn't place has its `error`, and the others have these as `setOverrides` returns them.
+- Swap an instance for another symbol with `unwrap.js` and its `symbol`, which keeps its texts and looks, rather than
+  by `symbolId`.
+- An instance inside a kit symbol keeps its size when its text changes, e.g. a stepper's steps, whose longer labels
+  run past them, and past the stepper's sides at its first and last step: for labels longer than the kit's, compose the
+  stepper from its `Stepper Step` parts in a stack of your own.
+- A field's textarea shows more of its text when its instance is taller: give it the height, which `setOverrides` keeps.
+- The kit's names are the theme's variables': background colours are `Background/Alternative/…`, as
+  `background-alternative-color-1`, and texts on them `Text/Alternate`, as `text-alternate-color`.
+
 ## The plugin's scripts
 
 To apply a theme to the kit, run the plugin's theme script, `Contents/Sketch/theme.js` in the plugin, with the document,
 the base theme, the theme's name and its variables: `require('…/theme.js')({ document: '<path>', base: 'dark', name:
 'Drumroll', theme: { 'border-radius': '0.75rem' } })`. Without a `base`, the theme goes over Default; the `name` gives
 the theme its `id`, e.g. `drumroll`, which `provideNbTheme` takes. A variable's name starts with its group, as
-`tokens.json` has it, e.g. `text-heading-1-font-size` or `button-filled-primary-background-color`: a name that isn't a
-variable stops the script before it applies anything, with the name it likely meant. A typography's case and letter
+`tokens.json` has it, e.g. `text-heading-1-font-size` or `button-filled-primary-background-color`; `jq -r
+'paths(objects and has("$value")) | join("-")' tokens.json` lists them all, and `jq -r '.components.alert.follows[]'
+lyra-kit.json` a component's, e.g. the alert's. A name that isn't a variable stops the script before it applies anything, with the name it likely meant. A typography's case and letter
 spacing are variables too, e.g. `text-heading-1-text-transform: uppercase` and `text-heading-1-letter-spacing:
 0.04em` for headings in spaced capitals, which the kit's text styles and the app's headings follow. Values are CSS, as in the app:
 another variable is `var(--text-basic-color)`. A status's `color-<status>-500` gives its other shades and transparencies, and
 `color-basic-600` the greys, as the Theme Editor makes them, unless the theme sets them too. `theme` is the whole
 theme each time: a variable left out goes back to the base's, which the result warns of. To change a few, e.g. the
-contrast fixes its warnings name, pass them with `merge: true`, which applies them over the recorded theme. Name the
+contrast fixes its warnings name, pass them with `merge: true`, which applies them over the recorded theme, and `null`
+for one to go back to the base's. A value that isn't CSS text, e.g. `null` without `merge`, stops the script before it
+applies anything. Name the
 document by its path: copies of a file share its ID. The first theme applied to a document changes everything that follows it, which
-takes several minutes for the whole kit; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
+takes from a few minutes to a quarter of an hour for the whole kit, with nothing to show for it meanwhile; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
 changes everything again. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
 before it's done, and Sketch runs other scripts only after it, so they wait, or time out too. When it's done, the
 document's `lyra-theme-result` setting has what changed, with `finished`, or the `error`, with the `phase` it was in,
@@ -27,14 +52,16 @@ e.g. `symbols`; read it before running other scripts on the document. A run star
 one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing
 keeps the result before it, with `checkedAgain`. Its `check.js` is Lyra › Check design:
 `require('…/check.js')({ document: '<path>' })` lists what a design does beyond the kit and its theme, and puts it on
-the design's Check page and every finding in its `lyra-check` setting. It returns, as JSON text, as the plugin's other
+the design's Check page, which `board: false` leaves out, and every finding in its `lyra-check` setting. It returns, as JSON text, as the plugin's other
 scripts do, the counts by kind and 50 rows at a time, as the Check page lists them, e.g. one row for a symbol of your
 own on every screen, with its count, boards and first layers' IDs, so they fit a tool's reply: `kind` lists one kind's,
 e.g. `'Own drawing'`, `offset` the page from the `next` it gave, `each: true` the findings one by one, and
 `again: false` the last check's, without checking again. Its `mirror.js` is Lyra › Mirror for right to
 left, for the screens you name: `require('…/mirror.js')({ document: '<path>', boards: ['Home · Phone'] })`. Its
 `unwrap.js` is Lyra › Unwrap starters, for the layers you name, and swaps each for `symbol` with its look:
-`require('…/unwrap.js')({ document: '<path>', layers: ['<ID>'], symbol: 'Tag/Small/Plain' })`; a starter without an
+`require('…/unwrap.js')({ document: '<path>', layers: ['<ID>'], symbol: 'Tag/Small/Plain' })`, or a symbol named short
+of a part's place, e.g. `Button Group Toggle/Large/Rectangle`, for each in its own, `…/First`, `…/Middle` or
+`…/Last`; a starter without an
 icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label's colour. An instance that isn't a
 starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
 label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to }] }`, each one's `id`, the `was` of
@@ -44,9 +71,9 @@ symbol, e.g. a starter, in a frame at a place and size with its overrides by nam
 document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
 { 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet, and
 `placeSymbols`, which places many, e.g. a table's cells, in one call, `placeSymbols({ document: '<path>', kit: '<kit
-path>', items: [{ symbol: 'Table Cell', parent: '<frame ID>', frame: { x: 0, y: 48, width: 160 } }, …] })`; it has
+path>', items: [{ symbol: 'Table Cell/Middle', parent: '<frame ID>', frame: { x: 0, y: 48, width: 160 } }, …] })`; it has
 `resizeLayer`, which resizes
-a board or frame without scaling what's in it, or any other layer, e.g. an instance, `require('…/helpers.js').resizeLayer({ document: '<path>', layer:
+a board or frame without scaling what's in it, or any other layer but a group, which fits what's in it, e.g. an instance, `require('…/helpers.js').resizeLayer({ document: '<path>', layer:
 '<ID>', height: 1800 })`, and `setCalendarMonth`, which sets a calendar instance to a month, with its title,
 weekdays and days, and the days in its other looks: `setCalendarMonth({ document: '<path>', layer: '<ID>', month:
 '2026-11', firstDay: 1, selected: [28], today: 27, disabled: [30] })`, and `setActiveTab`, which makes another of an
@@ -54,7 +81,7 @@ instance's tabs the active one, e.g. a header's, by its title or its number from
 '<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
 text or its number from 1, as code presses any of them: `setPressed({ document: '<path>', layer: '<ID>', toggle: '60 min' })`. `setCalendarMonth`'s `marked` days get a dot, e.g. those with an event,
 a range calendar's `range: [12, 15]` its first, last and in-between days,
-and a month whose days take six weeks the calendar's `…/6 Weeks` symbol, as code shows it.
+and a month whose days take six weeks the calendar's `…/6 Weeks` symbol, and four its `…/4 Weeks`, as code shows each.
 `setOverrides` sets an instance's overrides by the layers' names, as `inspect.js` names them, rather than by the IDs
 Sketch keeps: `setOverrides({ document: '<path>', layer: '<ID>', overrides: { 'Tabs/Tab 2/Title Text
 stringValue': 'Inbox', 'Tag/Body layerStyle': 'Tag/Filled/Warning/Default' } })`, with a style, symbol or colour
@@ -68,11 +95,22 @@ button's width after a longer label, as `placeSymbol` does: place what's beside 
 through Sketch's API, `override.value = …`, leaves the frame as it was until Sketch lays it out later, so a size read
 in the same script is the old one. An empty text shows nothing, e.g. `'Message Text stringValue': ''` for a field
 without a hint, where Sketch's API would keep the symbol's own. With `list: true` and no `overrides`, it returns the instance's
-overrides by those names, with their values. `makeLogo` makes your logo's
+overrides by those names, with their values. A slot swapped to another symbol, e.g. `'Second Action symbolID':
+'Button/Medium/Round'` in a layout's header, keeps the overrides you set inside it wherever the new symbol has a
+layer of the same name, e.g. its label and look, and the result counts them in `kept`. `makeLogo` makes your logo's
 symbol from its layers, as the layouts' `Brand` slot takes it: `makeLogo({ document: '<path>', layers: ['<mark ID>',
-'<wordmark ID>'], name: 'Brand/Saltwake' })` returns its `symbolId`, to swap into `Brand`. An instance of it takes its
+'<wordmark ID>'], name: 'Brand/Saltwake' })`, its layers in reading order, the mark first for a left-to-right logo
+whose mark comes first, returns its `symbolId`, to swap into `Brand`. The check counts a logo as yours, not its
+texts and shapes, so its wordmark needs no text style. An instance of it takes its
 symbol's size, so a smaller logo, e.g. a tablet header's, is a symbol of its own at that `height`: `makeLogo({ …, name:
-'Brand/Saltwake Small', height: 24 })`.
+'Brand/Saltwake Small', height: 24 })`. `addTextStyleSize` makes a text style of your own at another size from one
+you have, the same font, colour and case, with the line height in proportion unless you give one, or changes it if
+it's there, e.g. a hero's tablet size: `addTextStyleSize({ document: '<path>', from: 'Hero/Laptop', name:
+'Hero/Tablet', fontSize: 40 })`. `placePicture` places a picture from a file at its own proportions, from a `width`
+or a `height`, or covering a box, cropped as `object-fit: cover` does, from both: `placePicture({ document: '<path>',
+path: '<file>', parent: '<frame ID>', frame: { x: 0, y: 0, width: 358, height: 200 } })`. It returns the layer's
+`id` and `frame`, and `tooBig` for a picture far bigger than it's shown, which makes the design heavy: make it about
+twice its frame's size first, e.g. `sips -Z 800 photo.jpg --out small.jpg`.
 
 ## Sketch's API
 
@@ -96,15 +134,20 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
   screens, which Sketch reads again each time, so you can change them between calls.
 - A text style's look changes through a text: setting its `style`'s properties, e.g. `textTransform`, doesn't take,
   and reading them gives nothing. Set them on a text in that style, and give the style that text's look,
-  `shared.style = text.style`.
+  `shared.style = text.style`. A text's `style.fontSize` can read `NaN`, whatever it is: read it from
+  `text.style.toJSON().fontSize`.
+- A line is dashed with numbers, `style.borderOptions = { dashPattern: [6, 4] }`, as a chart's dashed series is drawn.
+  A layer with a style loses its dashes when the style syncs, so give a chart's dashed line the kit's
+  `Chart Mark/Dashed/…` style, which has them.
 - In a stack, a frame sizes to its content, so one whose layers are placed on their own collapses: set its
   `horizontalSizing` and `verticalSizing` to `sketch.FlexSizing.Fixed`; they read back `null`, whatever they are.
 - To see a layer as it is, export the board it's on: a frame or an instance exported alone loses what clips it, e.g.
   a card's corners on its picture, which the board shows.
 - Link a colour to a colour variable with `fill.swatch = swatch`, a text's with `style.textSwatch = swatch`, or an
-  override's with `swatchValue = swatch`, a plain layer's fill too. A library swatch's `referencingColor` is undefined
-  or throws where Sketch takes a colour, e.g. a fill's or an override's value or a board's background, so a colour set
-  from it comes out as another: link the swatch itself, and give a board a fill linked to it.
+  override's with `swatchValue = swatch`, a plain layer's fill too. A swatch's `referencingColor`, a library's or the
+  design's own, can be undefined, throw or give another colour where Sketch takes a colour, e.g. a fill's or an
+  override's value or a board's background, e.g. a gold that comes out blue: link the swatch itself, `{ fillType:
+  'Color', swatch }`, and give a board a fill linked to it.
 - Swap an instance's symbol with `unwrap.js` and the `symbol` to swap to, which keeps its overrides, its texts, styles
   and colours, wherever the new symbol has a layer of the same name, e.g. a progress bar's `Track` and `Value` as it
   goes to another size, and gives it the new symbol's width unless you'd resized it, or the `width` you pass, e.g. a
@@ -155,7 +198,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
   Helvetica.
 - A text with one of the kit's text styles goes back to the style's font, size, line height, spacing and alignment when Sketch
   syncs the style, after the script: to change them on one text, take it off the style first, `text.sharedStyle =
-  null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class.
+  null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class. `theme.js` and
+  `update.js` keep each text's alignment, e.g. a right-aligned price, as they sync the styles; Sketch's own Library
+  Updates don't.
 - A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
   setting `shapeType` afterwards leaves it a rectangle.
 - Closing a document from a script saves it: to read a design without changing it, open a copy.

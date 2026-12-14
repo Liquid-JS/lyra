@@ -176,7 +176,9 @@ export class ContextMenuClickComponent implements OnInit {
 ```
 
 `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
-or at a corner such as `bottom-start`:
+or at a corner, which names the side and then the way the menu reaches from there: `bottom-start` lines the menu up
+with the host's end and reaches toward its start, e.g. for a button at the end of a row, and `bottom-end` the other
+way:
 
 ```html
 <button [nbContextMenu]="items" nbContextMenuPlacement="right"></button>
@@ -187,10 +189,12 @@ items = [{ title: 'Profile' }, { title: 'Log out' }];
 ```
 
 When the menu doesn't fit the viewport it moves to another side, `clockwise` by default; `nbContextMenuAdjustment`
-changes that to `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep it where it is:
+changes that to `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep it where it is. `vertical` moves a
+corner above or below the host and keeps the side it lines up with, e.g. from `bottom-start` to `top-start`, for a
+menu near the bottom of a page:
 
 ```html
-<button [nbContextMenu]="items" nbContextMenuAdjustment="counterclockwise"></button>
+<button [nbContextMenu]="items" nbContextMenuPlacement="bottom-start" nbContextMenuAdjustment="vertical"></button>
 ```
 
 ```ts
@@ -371,14 +375,19 @@ export class ContextMenuRightClickComponent {
 
 ### Inputs
 
-- `nbContextMenuAdjustment`: `NbAdjustment` — Where the menu moves when it doesn't fit the viewport: to the next side `clockwise` (default) or `counterclockwise`, to the opposite side `vertical`ly or `horizontal`ly, or nowhere with `noop`.
+- `nbContextMenuAdjustment`: `NbAdjustment` — Where the menu moves when it doesn't fit the viewport: to the next side `clockwise` (default) or `counterclockwise`, to the opposite side `vertical`ly or `horizontal`ly, or nowhere with `noop`. A corner moves to its mirror image: `vertical`ly from `bottom-start` to `top-start`, `horizontal`ly to `bottom-end`.
+- `nbContextMenuBackdrop`: `boolean` — Dims the page under the open menu with the theme's backdrop, `overlay-backdrop-background-color`, as a dialog's is, e.g. a phone's menu; a click on it closes the menu.
 - `nbContextMenuClass`: `string` — Class added to the overlay pane, for styling the menu.
 - `nbContextMenuDisabled`: `boolean` — Keeps the menu from opening, as a popover's `nbPopoverDisabled`.
 - `nbContextMenu`: `NbMenuItem[]` — The menu items. Without any, the menu doesn't open.
 - `nbContextMenuOffset`: `number` — The menu's distance from its host, as a popover's `nbPopoverOffset`.
-- `nbContextMenuPlacement`: `NbPosition` — Where the menu opens, relative to the host: `bottom` (default), `top`, `start`, `end`, `left`, `right`, or a corner such as `bottom-start`.
+- `nbContextMenuPlacement`: `NbPosition` — Where the menu opens, relative to the host: `bottom` (default), `top`, `start`, `end`, `left`, `right`, or a corner such as `bottom-start`, below the host and reaching from its end toward its start.
 - `nbContextMenuTag`: `string` — The tag of the `nb-menu` inside, which tells its events apart in `NbMenuService`.
 - `nbContextMenuTrigger`: `NbTrigger` — What opens and closes the menu: `click` (default), `hover`, `hint`, `focus` or `noop`.
+
+### Properties
+
+- `isOpen`: `Signal<boolean>` — Whether the menu is open now.
 
 ### Methods
 
@@ -390,5 +399,25 @@ export class ContextMenuRightClickComponent {
 - `rebuild(): void`
 - `show(): void`
 - `toggle(): void`
+
+## NbContextMenuComponent
+
+The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
+
+### Methods
+
+- `renderContent(): void` — Nothing to do: change detection renders the menu from `context`.
+
+### Theme variables
+
+- `context-menu-background-color`: `#ffffff`, following `background-basic-color-1`
+- `context-menu-border-color`: `rgba(0, 0, 0, 0)`
+- `context-menu-border-style`: `solid`
+- `context-menu-border-width`: `0`
+- `context-menu-border-radius`: `0.25rem`, following `border-radius`
+- `context-menu-text-align`: `start`
+- `context-menu-min-width`: `10rem`
+- `context-menu-max-width`: `15rem`
+- `context-menu-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
 
 This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/

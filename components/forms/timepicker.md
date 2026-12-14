@@ -545,13 +545,20 @@ format, limits and texts. An input with `nbTimepicker` opens it.
 
 ### Inputs
 
+- `ampmText`: `string` — The AM/PM column's heading and label; the picker's texts' by default.
+- `applyButtonText`: `string` — The apply button's text; the picker's texts' by default.
+- `currentTimeButtonText`: `string` — The current-time button's text; the picker's texts' by default.
 - `date`: `D` — The time shown as selected. The `nbTimepicker` directive sets it from the input.
+- `hoursText`: `string` — The hours column's heading and label; the picker's texts' by default.
 - `max`: `D` — The latest time to pick, as a time of day: later times are disabled in the list, and a later time in the input has the `nbTimepickerMax` error.
 - `min`: `D` — The earliest time to pick, as a time of day: earlier times are disabled in the list, and an earlier time in the input has the `nbTimepickerMin` error.
+- `minutesText`: `string` — The minutes column's heading and label; the picker's texts' by default.
+- `secondsText`: `string` — The seconds column's heading and label; the picker's texts' by default.
 - `showAmPmLabel`: `boolean` — Whether the AM/PM column, in 12-hour format, has a header label.
 - `singleColumn`: `boolean` — One column of whole times, every `step` minutes, instead of a column per part.
 - `step`: `number` — The minutes between the times of a single column. By default 60: 12:00, 13:00, 14:00…
 - `timeFormat`: `string` — The format times are shown and parsed in. By default the config's `format`, or else one built from `twelveHoursFormat` and `withSeconds`.
+- `timeText`: `string` — The heading and label of the times in one column, `singleColumn`; the picker's texts' by default.
 - `twelveHoursFormat`: `boolean` — Shows 12-hour times with an AM/PM column. By default the `provideNbTimepicker()` config's, or else the locale's.
 - `withSeconds`: `boolean` — Adds a seconds column. Ignored with `singleColumn`.
 

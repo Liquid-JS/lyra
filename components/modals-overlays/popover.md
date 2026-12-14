@@ -741,13 +741,13 @@ export class PopoverDynamicCodeComponent implements OnDestroy {
 
 ### Inputs
 
-- `nbPopoverAdjustment`: `NbAdjustment` — The order in which other sides are tried when the popover doesn't fit the viewport: `clockwise` (default), `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement.
+- `nbPopoverAdjustment`: `NbAdjustment` — The order in which other sides are tried when the popover doesn't fit the viewport: `clockwise` (default), `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement. `vertical` and `horizontal` move a corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`.
 - `nbPopover`: `NbOverlayContent` — The popover's content: a template, a component or a text.
 - `nbPopoverContext`: `object` — A template's `$implicit` context, or a component's inputs.
 - `nbPopoverDisabled`: `boolean` — Keeps the popover closed; a disabled popover doesn't open on its trigger.
 - `nbPopoverOffset`: `number` — The distance from the host, in pixels.
 - `nbPopoverClass`: `string` — A class for the overlay pane, e.g. to size the popover.
-- `nbPopoverPlacement`: `NbPosition` — The side of the host the popover opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start` or `end-bottom`.
+- `nbPopoverPlacement`: `NbPosition` — The side of the host the popover opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start`, above the host and reaching from its end toward its start, or `end-bottom`.
 - `nbPopoverTrigger`: `NbTrigger` — What shows and hides the popover: `click` (default), `hover`, `hint`, `focus` or `noop`.
 
 ### Outputs

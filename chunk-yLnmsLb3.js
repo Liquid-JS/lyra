@@ -1,0 +1,1 @@
+import{W as lt}from"./main-V7CDVNOL.js";var i=[lt()];export{i as providers};

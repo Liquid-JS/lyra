@@ -1,0 +1,1 @@
+import{n as oe,t as V}from"./chunk-JBBa2Rmj.js";import"./main-V7CDVNOL.js";export{oe as NbContextMenuDirective};

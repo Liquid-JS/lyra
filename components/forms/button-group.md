@@ -297,6 +297,76 @@ export class ButtonGroupValueChangeComponent {
 </nb-card>
 ```
 
+Links with `nbButtonToggle` make a segmented control of pages, e.g. a route each: the link to the current page is
+pressed, and `aria-current="page"`. Its `pressed` follows the page, e.g. from `routerLinkActive`; a click follows the
+link. Put the group in a `nav` with an `aria-label` to name the set of pages.
+
+### Example: Button Group Links
+
+`button-group/button-group-links.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { IsActiveMatchOptions, Params, RouterLink, RouterLinkActive } from '@angular/router'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbButtonGroupComponent,
+    NbButtonToggleDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-button-group-links',
+    templateUrl: './button-group-links.component.html',
+    imports: [
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbButtonGroupComponent,
+        NbButtonToggleDirective,
+        RouterLink,
+        RouterLinkActive
+    ]
+})
+export class ButtonGroupLinksComponent {
+    // Each view is a page of its own, at an address of its own.
+    readonly views: Array<{ title: string, params?: Params }> = [
+        { title: 'Day' },
+        { title: 'Week', params: { view: 'week' } },
+        { title: 'Month', params: { view: 'month' } }
+    ]
+
+    readonly exact: IsActiveMatchOptions = {
+        paths: 'exact',
+        queryParams: 'exact',
+        fragment: 'ignored',
+        matrixParams: 'ignored'
+    }
+}
+```
+
+`button-group/button-group-links.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <nav aria-label="Calendar view">
+            <nb-button-group>
+                @for (view of views; track view.title) {
+                <a nbButtonToggle
+                    routerLink="."
+                    [queryParams]="view.params"
+                    routerLinkActive
+                    #active="routerLinkActive"
+                    ariaCurrentWhenActive="page"
+                    [routerLinkActiveOptions]="exact"
+                    [pressed]="active.isActive">{{ view.title }}</a>
+                }
+            </nb-button-group>
+        </nav>
+    </nb-card-body>
+</nb-card>
+```
+
 `disabled` on the group, or its form control, disables all its buttons.
 
 ### Example: Button Group Disabled
@@ -601,6 +671,14 @@ A button with a pressed state, `aria-pressed` for assistive technologies. It's `
 status, or `primary` for a `basic` one. In an `nb-button-group` without `multiple` a click doesn't unpress it, as
 with radio buttons.
 
+On a link, `a[nbButtonToggle]`, it's one of a set of pages, such as a segmented control of routes: a click follows
+the link and leaves the pressed state to `pressed`, which shows as `aria-current="page"`. Bind it to the link's
+`routerLinkActive`, and give that `ariaCurrentWhenActive="page"` too, as it clears `aria-current` otherwise:
+```html
+<a nbButtonToggle routerLink="/generator/wifi" routerLinkActive #wifi="routerLinkActive"
+   ariaCurrentWhenActive="page" [pressed]="wifi.isActive">WiFi</a>
+```
+
 ### Inputs
 
 - `appearance`: `NbButtonToggleAppearance | undefined` — Button appearance: `filled`, `outline`, `ghost` or, for `nbButton` only, `hero`. Unset, it follows the app's default, or `filled`.
@@ -611,7 +689,7 @@ with radio buttons.
 - `ghost`: `boolean` — Sets the `ghost` appearance, over `appearance`, `filled` and `outline`.
 - `inline`: `boolean` — Takes no more room in a row than its label does, as text would: its box reaches above and below into the space around it, e.g. in a card header, which then is as tall as with its title alone. For a ghost button, whose box shows only when hovered or pressed; with `edge`, it lines up as text would on every side.
 - `outline`: `boolean` — Sets the `outline` appearance, over `appearance` and `filled`.
-- `pressed`: `boolean` — Whether the button is pressed. Supports two-way binding with `[(pressed)]`.
+- `pressed`: `boolean` — Whether the button is pressed; on a link, whether it's the current page. Supports two-way binding with `[(pressed)]`.
 - `shape`: `NbComponentShape | undefined` — Button shape: `rectangle`, `semi-round` or `round`. Unset, it follows the app's default, or `rectangle`.
 - `size`: `NbComponentSize | undefined` — Button size: `tiny`, `small`, `medium`, `large` or `giant`. Unset, it follows the app's default, or `medium`.
 - `status`: `NbComponentOrCustomStatus` — Button status: `basic` (default), `primary`, `info`, `success`, `warning`, `danger`, `control` or a custom one.

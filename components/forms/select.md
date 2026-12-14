@@ -1841,6 +1841,7 @@ hides while a search leaves out all its options.
 ### Inputs
 
 - `disabled`: `boolean` — Disables the options in the group.
+- `title`: `string` — The group's heading, which names its options for assistive technology too.
 
 ### Methods
 
@@ -1885,6 +1886,7 @@ list opens. A search shows the matching options with the nested options they're 
 
 - `disabled`: `boolean` — Disables the nested option and the options in it.
 - `expanded`: `boolean` — Whether its options show.
+- `title`: `string` — The option's text, which opens its nested options.
 
 ### Outputs
 

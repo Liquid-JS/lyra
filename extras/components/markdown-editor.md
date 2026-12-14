@@ -190,11 +190,13 @@ when the options, the toolbar, the texts or `autoDirection` change, keeping the 
 - `aria-label`: `string | undefined` — Names the text area when there's no `aria-labelledby`.
 - `aria-labelledby`: `string | undefined` — The id of the element that names the text area, e.g. a `label`.
 - `autoDirection`: `boolean` — Gives each paragraph, heading, list, quote and table the direction of its own text (`dir="auto"`), for text in more than one direction; `false` by default.
+- `disabled`: `boolean` — Disables the field, as a form control that is disabled does.
 - `height`: `string` — The editor's height with the toolbar, e.g. `300px` (default) or `auto`, which grows with the text.
 - `hideModeSwitch`: `boolean` — Hides the Markdown and WYSIWYG tabs.
 - `minHeight`: `string` — `200px` by default.
 - `mode`: `EditorType` — `markdown` (default) or `wysiwyg`, and the mode the user picks.
 - `options`: `NbMarkdownEditorOptions` — Options of `@liquid-js/underflow`'s editor, e.g. plugins.
+- `placeholder`: `string` — The editor's placeholder, shown while there's no text.
 - `previewStyle`: `PreviewStyle` — The preview in a `tab` (default), or `vertical`, next to the markdown.
 - `readonly`: `boolean` — Lets the user read the text, but not change it.
 - `shape`: `NbComponentShape | undefined` — Field shape: `rectangle` (default), `semi-round` or `round`, only as round as a textarea gets.

@@ -706,6 +706,7 @@ list, from `startPage`; the list's loading items aren't counted.
 
 ### Inputs
 
+- `pageSize`: `number` — How many items a page has.
 - `startPage`: `number` — The page the first items are on; 1 by default.
 
 ### Outputs

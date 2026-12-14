@@ -785,6 +785,7 @@ hides while a search leaves out all its options.
 ### Inputs
 
 - `disabled`: `boolean` — Disables the options in the group.
+- `title`: `string` — The group's heading, which names its options for assistive technology too.
 
 ### Methods
 

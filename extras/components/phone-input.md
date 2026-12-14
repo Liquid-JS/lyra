@@ -341,6 +341,8 @@ Countries without a name in the file aren't in the list; their numbers are still
 - `aria-labelledby`: `string | undefined` — The id of the element that names the number field, e.g. a `label`.
 - `countries`: `ReadonlyArray<CountryCode>` — The countries in the list, whose numbers pass, all by default.
 - `country`: `CountryCode` — The country of the number: the app locale's country at first, unless it's set, then the one the user or the number picks.
+- `disabled`: `boolean` — Disables the field, as a form control that is disabled does.
+- `fullWidth`: `boolean` — Makes the field as wide as its container.
 - `ghost`: `boolean` — Shows the field without its background and border, as `nbInput`'s `ghost` does.
 - `overlayOffset`: `number` — The country list's distance from the search field, as other fields' overlays have it.
 - `placeholder`: `string` — The number field's placeholder; an example number of the country by default.

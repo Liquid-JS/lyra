@@ -54,7 +54,8 @@ export class PageModule { }
 ```
 ### Usage
 
-`status` colours it: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`.
+`status` colours it: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`, which draws it
+and its label light, on a dark or coloured surface, e.g. a dark card.
 
 ### Example: Toggle status
 

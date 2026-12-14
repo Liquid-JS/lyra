@@ -327,7 +327,8 @@ nb-card {
 
 With `orientation="horizontal"` the top-level items are in a row, e.g. in the layout header, and their children
 open in a dropdown below them. One dropdown is open at a time, and it closes when an item in it is picked, on
-Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown.
+Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown. In the layout header,
+the top-level items take `menu-header-item-padding`, which makes them as tall as the header's medium buttons.
 
 ### Example: Horizontal
 
@@ -443,6 +444,7 @@ nb-card-body {
 - `menu-group-text-color`: `#8f9bb3`, following `text-hint-color`
 - `menu-item-border-radius`: `0`
 - `menu-item-padding`: `0.75rem,1rem`
+- `menu-header-item-padding`: `0.5rem,1rem`
 - `menu-item-hover-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `menu-item-hover-cursor`: `pointer`
 - `menu-item-focus-background-color`: `#edf1f7`, following `background-basic-color-3`

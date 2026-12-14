@@ -198,6 +198,7 @@ outline ones bind each tag's look to whether it's picked, `[appearance]="picked 
 - `columns`: `number | undefined` — Lays its tags out in this many columns of one width, each tag filling its column, e.g. a booking's times; by default, they sit side by side as wide as their text.
 - `disabled`: `boolean` — Disables the list: its input, and removing its tags.
 - `multiple`: `boolean` — Lets several tags be selected at once; otherwise selecting a tag deselects the others.
+- `role`: `string` — The list's ARIA role, `listbox` by default: tags to pick from.
 - `size`: `NbComponentSize | undefined` — The size of the tags and their spacing. With an `nbTagInput`, the input's `fieldSize` sizes the list and its tags instead, as its `status` and `shape` style it.
 - `tabIndex`: `number` — Tabindex of the list, e.g. `tabIndex="-1"`, as a select's.
 - `tagValidator`: `(tag: string) => boolean` — Decides whether typed text can become a tag; rejected text stays in the input.
@@ -895,6 +896,8 @@ export class TagStatusComponent {
 - `tag-outline-control-selected-border-color`: `#ffffff`, following `color-control-transparent-active-border`
 - `tag-outline-control-selected-text-color`: `#ffffff`, following `text-control-color`
 - `tag-hero-text-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `button-hero-text-shadow`
+- `tag-hero-gradient-direction`: `to,right`, following `button-hero-gradient-direction`
+- `tag-hero-gradient-midpoint`: `50%`, following `button-hero-gradient-midpoint`
 - `tag-hero-basic-text-color`: `#8f9bb3`, following `button-hero-basic-text-color`
 - `tag-hero-basic-left-background-color`: `#f7f9fc`, following `button-hero-basic-left-background-color`
 - `tag-hero-basic-right-background-color`: `#edf1f7`, following `button-hero-basic-right-background-color`

@@ -296,12 +296,12 @@ Escape.
 
 ### Inputs
 
-- `nbTooltipAdjustment`: `NbAdjustment` — The order in which other sides are tried when the tooltip doesn't fit the viewport: `clockwise` (default), `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement.
+- `nbTooltipAdjustment`: `NbAdjustment` — The order in which other sides are tried when the tooltip doesn't fit the viewport: `clockwise` (default), `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement. `vertical` and `horizontal` move a corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`.
 - `nbTooltip`: `string | TemplateRef<unknown>` — The hint: text, or a template. Without text or an icon the tooltip doesn't show.
 - `nbTooltipDisabled`: `boolean` — Keeps the tooltip closed.
 - `nbTooltipIcon`: `string | NbIconConfig` — An icon before the text: its name, or an `NbIconConfig` with its pack, status or options.
 - `nbTooltipOffset`: `number` — The distance from the host, in pixels; read once, when the directive initialises.
-- `nbTooltipPlacement`: `NbPosition` — The side of the host the tooltip opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start` or `end-bottom`.
+- `nbTooltipPlacement`: `NbPosition` — The side of the host the tooltip opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start`, above the host and reaching from its end toward its start, or `end-bottom`.
 - `nbTooltipStatus`: `NbComponentOrCustomStatus` — Colours the tooltip: `basic`, `primary`, `success`, `info`, `warning`, `danger` or `control`.
 - `nbTooltipContext`: `unknown` — The `$implicit` context of a template in `nbTooltip`.
 - `nbTooltipClass`: `string` — A class for the overlay pane.

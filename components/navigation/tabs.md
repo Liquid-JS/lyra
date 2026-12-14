@@ -559,6 +559,13 @@ tabs: NbRouteTab[] = [
 A tab is active while its link is, by `activeLinkOptions`; a tab's own `activeLinkOptions` add to the tabset's.
 A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it.
 
+A tab with a `url` rather than a `route` is a plain link, e.g. to a page outside the app beside the app's own, in
+the tab row and in the menu the tabs fold into alike; `target` says where it opens:
+
+```ts
+{ title: 'Help', url: 'https://example.com/help', target: '_blank' }
+```
+
 On a phone, the same tabs can be the navigation along the bottom, `appearance="bar"`, in a fixed footer shown below
 a breakpoint, while the header shows them above it:
 
@@ -574,7 +581,10 @@ a breakpoint, while the header shows them above it:
 `showIcons="false"` leaves the tabs' icons out, here the header's, so one list of tabs serves both. Tabs short of
 room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that scrolls sideways.
 
-Or the header's tabs fold into a menu button below a breakpoint, `collapse="menu" below="md"`.
+Or the header's tabs fold into a menu button below a breakpoint, `collapse="menu" below="md"`: at the header's end,
+after its calls to action, with the page dimmed under the open menu, unless `backdrop="false"`. The menu is a
+context menu: a theme styles it with the Context Menu's variables, e.g. its width `context-menu-min-width`, and its
+items with the Menu's, e.g. `menu-item-padding`.
 
 ### Installation
 
@@ -638,6 +648,13 @@ export class RouteTabsetShowcaseComponent {
             icon: 'flash-outline',
             responsive: true,
             disabled: true
+        },
+        {
+            title: 'Help',
+            icon: 'external-link-outline',
+            responsive: true,
+            url: 'https://example.com/help',
+            target: '_blank'
         }
     ]
 }
@@ -656,14 +673,15 @@ export class RouteTabsetShowcaseComponent {
 
 ### Inputs
 
-- `activeLinkOptions`: `RouterLinkActive['routerLinkActiveOptions']` — The `routerLinkActiveOptions` of the tabs' links; `{ exact: true }` by default.
+- `activeLinkOptions`: `RouterLinkActive['routerLinkActiveOptions']` — The `routerLinkActiveOptions` of the tabs' links. By default a tab is active on its route's own path, whatever the page's query, fragment and matrix parameters, e.g. on `/days?day=16` for `/days`.
 - `appearance`: `NbRouteTabsetAppearance` — `tabs`, the default, or `bar`: a phone's navigation along the bottom, its tabs sharing the width.
+- `backdrop`: `boolean` — Whether the page dims under the menu the tabs fold into, as under a dialog: `overlay-backdrop-background-color`.
 - `below`: `string` — The media breakpoint, e.g. `md`, below which the tabs `collapse`.
-- `collapse`: `'menu'` — Folds the tabs into a menu button below the `below` breakpoint, e.g. in a phone's header: `menu`.
+- `collapse`: `'menu'` — Folds the tabs into a menu button below the `below` breakpoint, e.g. in a phone's header: `menu`. The button shows a close icon while the menu is open, and the menu marks the active tab's item, by the same `activeLinkOptions`. In a layout's header, the button goes after the header's other content, e.g. its calls to action, at its end.
 - `fullWidth`: `boolean` — The tabs share the tabset's width.
 - `outlet`: `boolean` — Shows the active route's content in a `router-outlet` under the tabs; off, the tabs are navigation alone.
 - `showIcons`: `boolean` — Shows the tabs' icons; off, the tabs show their titles alone, e.g. in a header whose tabs are text while the same tabs in a phone's `bar` have icons.
-- `tabs`: `NbRouteTab[]` — The tabs, each a link to its `route`.
+- `tabs`: `NbRouteTab[]` — The tabs, each a link to its `route`, or its `url`.
 - `wrap`: `boolean` — Whether its tabs wrap their titles onto more lines when they don't fit; without, they stay on one line that scrolls sideways, keeping the active tab in view.
 
 ### Outputs
@@ -727,11 +745,12 @@ export class RouteTabsetShowcaseComponent {
 ## NbRouteTab
 
 A tab of an `nb-route-tabset`: a router link, with the `routerLink` options it passes on, and its look. A tab is
-active while its route is the page's, by `activeLinkOptions`.
+active while its route is the page's, by `activeLinkOptions`. A tab with a `url` is a plain link instead, e.g. to
+the app's repository beside its pages.
 
 ### Properties
 
-- `activeLinkOptions`: `RouterLinkActive['routerLinkActiveOptions']` — When the tab is active, over the tabset's `activeLinkOptions`: e.g. `{ exact: false }` keeps a section's tab active on the routes under it, such as `/problems/12` for `/problems`.
+- `activeLinkOptions`: `RouterLinkActive['routerLinkActiveOptions']` — When the tab is active, over the tabset's `activeLinkOptions`: e.g. `{ paths: 'subset' }` keeps a section's tab active on the routes under it, such as `/problems/12` for `/problems`.
 - `badgeDot`: `boolean` — Shows the badge as a dot, without its text.
 - `badgeStatus`: `NbComponentOrCustomStatus` — The badge's status colour; `basic` by default.
 - `badgeText`: `string` — A badge's text, e.g. a count, after the title, or over the icon in a `bar`.
@@ -739,6 +758,8 @@ active while its route is the page's, by `activeLinkOptions`.
 - `icon`: `string | NbIconConfig` — An icon before the title, or over it in a `bar`: its name in the default pack, or an `NbIconConfig`.
 - `responsive`: `boolean` — Hides the title on a screen up to 576 px wide, `$route-tabset-tab-text-hide-breakpoint`, e.g. to leave its icon.
 - `route`: `RouterLink['routerLink']` — The route, as `routerLink` takes it.
+- `target`: `string` — The `url` link's `target`, e.g. `_blank` to open it in a new browser tab.
 - `title`: `string` — The tab's title; without one, its icon alone, which then needs a name in its `icon` config's `options`.
+- `url`: `string` — A plain `href` in place of `route`, e.g. a page outside the app. The tab opens it as any link does, in the tab row and in the menu the tabs fold into, and is never the active tab; the `routerLink` options don't apply to it.
 
 This page on the web: https://liquid-js.github.io/lyra/components/navigation/tabs/
