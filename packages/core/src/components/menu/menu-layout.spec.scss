@@ -1,0 +1,18 @@
+// The default theme's layout, menu, badge, button and icon styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "menu.component.theme" as menu;
+@use "../badge/badge.component.theme" as badge;
+@use "../button/button.component.theme" as button;
+@use "../icon/icon.component.theme" as icon;
+@use "../layout/layout.component.theme" as layout;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include layout.nb-layout-theme;
+    @include menu.nb-menu-theme;
+    @include badge.nb-badge-theme;
+    @include button.nb-buttons-theme;
+    @include icon.nb-icon-theme;
+}
