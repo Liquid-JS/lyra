@@ -97,6 +97,23 @@ export class NbIconLibraries {
     }
 
     /**
+     * Adds icons to a registered SVG pack where it has none of the name, keeping those it has, e.g. an app's own for a
+     * library's components, which add their icons to the `essentials` pack this way.
+     */
+    registerSvgIconDefaults(name: string, icons: NbIcons) {
+        const pack = this.getPackOrThrow(name)
+        if (pack.type !== NbIconPackType.SVG) {
+            throwWrongPackTypeError(pack.name, pack.type, 'SVG')
+        }
+        for (const [iconName, icon] of Object.entries(icons)) {
+            if (!pack.icons.has(iconName)) {
+                pack.icons.set(iconName, icon)
+                this.changed(name, iconName)
+            }
+        }
+    }
+
+    /**
      * Registers a font pack, or replaces the one of that name. A font icon is drawn by its classes (`packClass` and the
      * name, with `iconClassPrefix`), with the name as its content when the font uses ligatures.
      */

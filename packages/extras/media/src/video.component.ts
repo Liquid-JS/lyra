@@ -11,7 +11,7 @@ import {
 } from '@angular/core'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbOverlayHostDirective } from '@liquid-js/lyr-core/cdk'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbIconComponent, ɵaddNbEssentialIcons as addNbEssentialIcons } from '@liquid-js/lyr-core/icon'
 import { NbOptionComponent, NbSelectComponent } from '@liquid-js/lyr-core/select'
 import { NbSliderComponent } from '@liquid-js/lyr-core/slider'
 import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
@@ -20,6 +20,7 @@ import { NbMediaController } from './media-controller'
 import { NbMediaPlayer } from './media-player'
 import type { NbMediaTrack } from './media-types'
 import { nbHoldPausedFrame } from './paused-frame'
+import { NB_ESSENTIAL_ICONS } from './essential-icons'
 
 /** A quality of the video, as the quality menu lists it. */
 interface Quality {
@@ -133,6 +134,8 @@ export class NbVideoComponent extends NbMediaPlayer {
 
     constructor() {
         super()
+        // The icons it shows that core's essentials pack doesn't have.
+        addNbEssentialIcons(NB_ESSENTIAL_ICONS)
         afterRenderEffect(() => {
             const element = this.controller.element()
             const poster = this.poster() ?? ''

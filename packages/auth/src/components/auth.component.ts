@@ -4,11 +4,12 @@ import { Location } from '@angular/common'
 import { Subscription } from 'rxjs'
 
 import { NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent } from '@liquid-js/lyr-core/card'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbIconComponent, ɵaddNbEssentialIcons as addNbEssentialIcons } from '@liquid-js/lyr-core/icon'
 import { NbLayoutComponent, NbLayoutColumnComponent } from '@liquid-js/lyr-core/layout'
 import { RouterOutlet } from '@angular/router'
 import { NbAuthService } from '../services/auth.service'
 import { injectNbAuthTexts } from '../texts'
+import { NB_ESSENTIAL_ICONS } from '../essential-icons'
 import { NbAuthBlockComponent } from './auth-block/auth-block.component'
 
 @Component({
@@ -42,6 +43,8 @@ export class NbAuthComponent {
 
     // Follows the authentication state, as an example of `onAuthenticationChange()`; the template doesn't read it.
     constructor() {
+        // The icons it shows that core's essentials pack doesn't have.
+        addNbEssentialIcons(NB_ESSENTIAL_ICONS)
         const auth = this.auth
 
         this.subscription = auth

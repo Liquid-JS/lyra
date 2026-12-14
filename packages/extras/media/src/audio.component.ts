@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbIconComponent, ɵaddNbEssentialIcons as addNbEssentialIcons } from '@liquid-js/lyr-core/icon'
 import { NbOptionComponent, NbSelectComponent } from '@liquid-js/lyr-core/select'
 import { NbSliderComponent } from '@liquid-js/lyr-core/slider'
 
 import { NbMediaController } from './media-controller'
 import { NbMediaPlayer } from './media-player'
+import { NB_ESSENTIAL_ICONS } from './essential-icons'
 
 /**
  * Plays audio in a compact bar with Lyra's controls: play, the position, volume and speed.
@@ -51,4 +52,10 @@ import { NbMediaPlayer } from './media-player'
 })
 export class NbAudioComponent extends NbMediaPlayer {
     protected readonly kind = 'audio'
+
+    constructor() {
+        super()
+        // The icons it shows that core's essentials pack doesn't have.
+        addNbEssentialIcons(NB_ESSENTIAL_ICONS)
+    }
 }

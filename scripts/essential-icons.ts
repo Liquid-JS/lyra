@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 
 import { readIconSources } from './icon-sources.ts'
@@ -219,48 +219,118 @@ for (const file of files) {
     }
 }
 
+/**
+ * Where a file's icons go: core's components' into core's pack, which `NbIconLibraries` registers; another library
+ * entry's, those core's don't have, into a file of the entry's own, which its components add to the pack.
+ */
+const entryOf = (file: string) =>
+    /^packages\/extras\/[^/]+\/src\//.exec(file)?.[0] ?? /^packages\/auth\/src\//.exec(file)?.[0] ?? 'packages/core/src/'
+const CORE = 'packages/core/src/'
+const coreNames = new Set([...used].filter(([, users]) => [...users].some((file) => entryOf(file) === CORE)).map(([name]) => name))
+const entryNames = new Map<string, Set<string>>()
+for (const [name, users] of used) {
+    for (const file of users) {
+        const entry = entryOf(file)
+        if (entry !== CORE && !coreNames.has(name)) {
+            entryNames.set(entry, (entryNames.get(entry) ?? new Set()).add(name))
+            // The component that shows it adds its entry's icons, or they don't show.
+            const component = file.replace(/\.html$/, '.ts')
+            if (!(texts.get(join(root, component)) ?? '').includes('NB_ESSENTIAL_ICONS')) {
+                problems.push(
+                    `${component}: shows ${name}, which core's essentials pack doesn't have: add its entry's icons with ` +
+                        '`ɵaddNbEssentialIcons(NB_ESSENTIAL_ICONS)` (from ./essential-icons) in its constructor.'
+                )
+            }
+        }
+    }
+}
+
 if (problems.length) {
-    console.error(problems.join('\n'))
+    console.error([...new Set(problems)].join('\n'))
     process.exit(1)
 }
 
-const icons = sources.filter(({ name }) => used.has(name))
 const quote = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
-/** The pack's keys: all quoted when one has to be, as the code style writes them. */
-const key = icons.every(({ name }) => /^[a-z_$][\w$]*$/i.test(name)) ? (name: string) => name : quote
 const svg = (markup: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor">${markup}</svg>`
 
 /** Object entries, one per line, separated by commas, as the code style writes them. */
 const entries = (lines: string[]) => lines.map((line, i) => (i < lines.length - 1 ? `${line},` : line))
 
-const content = [
+/** A pack's entries: keys all quoted when one has to be, as the code style writes them. */
+function packEntries(names: Set<string>): string[] {
+    const icons = sources.filter(({ name }) => names.has(name))
+    const key = icons.every(({ name }) => /^[a-z_$][\w$]*$/i.test(name)) ? (name: string) => name : quote
+    return entries(icons.map(({ name, markup }) => `    ${key(name)}: ${quote(svg(markup))}`))
+}
+
+const HEADER = [
     '// Written by scripts/essential-icons.ts from packages/icons/svg and the icons components use; run `yarn icons` after',
     '// changing either, don\'t edit this.',
-    '',
-    "import { NbIcons } from './icon-pack'",
-    '',
-    '/**',
-    ' * The name of the pack with the icons Lyra\'s components use themselves, such as the select\'s chevron and the',
-    ' * calendar\'s arrows. `NbIconLibraries` registers it; an app can replace some of its icons with',
-    ' * `provideNbSvgIcons(\'essentials\', icons)`, or the whole pack with `registerSvgPack(\'essentials\', icons)`.',
-    ' */',
-    "export const NB_ESSENTIAL_ICONS_PACK = 'essentials'",
-    '',
-    '/** The `essentials` pack: the icons of `@liquid-js/lyr-icons` that Lyra\'s components use, as whole SVGs. */',
-    'export const NB_ESSENTIAL_ICONS: NbIcons = {',
-    ...entries(icons.map(({ name, markup }) => `    ${key(name)}: ${quote(svg(markup))}`)),
-    '}',
     ''
-].join('\n')
+]
+
+const outputs = new Map<string, string>()
+outputs.set(
+    output,
+    [
+        ...HEADER,
+        "import { NbIcons } from './icon-pack'",
+        '',
+        '/**',
+        ' * The name of the pack with the icons Lyra\'s components use themselves, such as the select\'s chevron and the',
+        ' * calendar\'s arrows. `NbIconLibraries` registers it; an app can replace some of its icons with',
+        ' * `provideNbSvgIcons(\'essentials\', icons)`, or the whole pack with `registerSvgPack(\'essentials\', icons)`.',
+        ' */',
+        "export const NB_ESSENTIAL_ICONS_PACK = 'essentials'",
+        '',
+        '/**',
+        ' * The `essentials` pack as core registers it: the icons of `@liquid-js/lyr-icons` that core\'s components use, as',
+        ' * whole SVGs. Other libraries\' components add those they use besides, when they\'re created.',
+        ' */',
+        'export const NB_ESSENTIAL_ICONS: NbIcons = {',
+        ...packEntries(coreNames),
+        '}',
+        ''
+    ].join('\n')
+)
+for (const [entry, names] of [...entryNames].sort(([a], [b]) => a.localeCompare(b))) {
+    outputs.set(
+        join(root, entry, 'essential-icons.ts'),
+        [
+            ...HEADER,
+            "import { NbIcons } from '@liquid-js/lyr-core/icon'",
+            '',
+            '/**',
+            ' * The icons of the `essentials` pack that this entry\'s components show and core\'s don\'t, which they add to it',
+            ' * with `ɵaddNbEssentialIcons`, so an app that doesn\'t show them doesn\'t load them.',
+            ' */',
+            'export const NB_ESSENTIAL_ICONS: NbIcons = {',
+            ...packEntries(names),
+            '}',
+            ''
+        ].join('\n')
+    )
+}
+
+// Files of entries that no longer need one.
+const stale = libraries
+    .map((folder) => join(folder, 'essential-icons.ts'))
+    .filter((file) => file !== output && !outputs.has(file) && existsSync(file))
 
 if (process.argv.includes('--check')) {
-    const current = existsSync(output) ? readFileSync(output, 'utf8') : ''
-    if (current !== content) {
-        console.error(`${relative(root, output)} is out of date with packages/icons/svg or the components: run \`yarn icons\`.`)
+    const outdated = [...outputs].filter(([file, content]) => (existsSync(file) ? readFileSync(file, 'utf8') : '') !== content)
+    for (const file of [...outdated.map(([path]) => path), ...stale]) {
+        console.error(`${relative(root, file)} is out of date with packages/icons/svg or the components: run \`yarn icons\`.`)
+    }
+    if (outdated.length || stale.length) {
         process.exit(1)
     }
 } else {
-    writeFileSync(output, content)
-    console.log(`Wrote ${icons.length} essential icons to ${relative(root, output)}: ${icons.map(({ name }) => name).join(', ')}`)
+    for (const [file, content] of outputs) {
+        writeFileSync(file, content)
+    }
+    stale.forEach((file) => unlinkSync(file))
+    const counts = [...entryNames].map(([entry, names]) => `${names.size} in ${entry}`)
+    console.log(`Wrote the essential icons: ${coreNames.size} in core, ${counts.join(', ')}.`)
 }

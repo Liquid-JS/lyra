@@ -1,11 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common'
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbIconComponent, ɵaddNbEssentialIcons as addNbEssentialIcons } from '@liquid-js/lyr-core/icon'
 import { RemarkNodeComponent, RemarkTemplateDirective, RemarkTemplatesService } from 'ngx-remark'
 import { HighlightDirective } from 'nxt-highlightjs'
 
 import { NbMarkdownProcessor, NbMarkdownRendering } from './markdown-rendering'
+import { NB_ESSENTIAL_ICONS } from './essential-icons'
 
 /**
  * Renders markdown with a processor of the app's, and no styles of its own, for an app that styles its content itself:
@@ -50,6 +51,12 @@ import { NbMarkdownProcessor, NbMarkdownRendering } from './markdown-rendering'
 export class NbMarkdownRendererComponent extends NbMarkdownRendering {
     /** Parses the markdown, with the plugins the app uses. */
     readonly processor = input.required<NbMarkdownProcessor>()
+
+    constructor() {
+        super()
+        // The icons it shows that core's essentials pack doesn't have.
+        addNbEssentialIcons(NB_ESSENTIAL_ICONS)
+    }
 
     protected parser() {
         return this.processor()

@@ -1,7 +1,7 @@
 import { assert } from 'vitest'
 import { ApplicationRef, ErrorHandler, makeStateKey, PLATFORM_ID, TransferState } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { NbIconLibraries, NbSvgIcon } from '@liquid-js/lyr-core'
+import { NbIconLibraries, NbSvgIcon, ɵaddNbEssentialIcons } from '@liquid-js/lyr-core'
 
 describe('icons-library', () => {
     let iconsLibrary: NbIconLibraries
@@ -159,6 +159,23 @@ describe('icons-library', () => {
 
         expect(iconsLibrary.getSvgIcon('gear', 'super-pack')?.icon.getContent()).toEqual('<svg><circle></circle></svg>')
         expect(iconsLibrary.getSvgIcon('home', 'super-pack')?.icon.getContent()).toEqual('<svg></svg>')
+    })
+
+    it('should add default icons to an svg pack, keeping the ones it has', () => {
+        iconsLibrary.registerSvgPack('super-pack', { home: '<svg>own</svg>' })
+        iconsLibrary.registerSvgIconDefaults('super-pack', { gear: '<svg><circle></circle></svg>', home: '<svg>default</svg>' })
+
+        expect(iconsLibrary.getSvgIcon('gear', 'super-pack')?.icon.getContent()).toEqual('<svg><circle></circle></svg>')
+        expect(iconsLibrary.getSvgIcon('home', 'super-pack')?.icon.getContent()).toEqual('<svg>own</svg>')
+        expect(() => iconsLibrary.registerSvgIconDefaults('unknown-pack', {})).toThrow("Icon Pack 'unknown-pack' is not registered")
+    })
+
+    it('should let a library\'s components add their icons to the essentials pack, after an app\'s own', () => {
+        iconsLibrary.registerSvgIcons('essentials', { 'bold-outline': '<svg>app</svg>' })
+        TestBed.runInInjectionContext(() => ɵaddNbEssentialIcons({ 'bold-outline': '<svg>library</svg>', 'italic-outline': '<svg>library</svg>' }))
+
+        expect(iconsLibrary.getSvgIcon('bold-outline', 'essentials')?.icon.getContent()).toEqual('<svg>app</svg>')
+        expect(iconsLibrary.getSvgIcon('italic-outline', 'essentials')?.icon.getContent()).toEqual('<svg>library</svg>')
     })
 
     it('should make icons of markup with the pack\'s own createIcon', () => {

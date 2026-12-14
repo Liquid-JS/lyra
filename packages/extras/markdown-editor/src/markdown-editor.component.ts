@@ -19,7 +19,7 @@ import {
 } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
-import { NbIconConfig, NbIconLibraries } from '@liquid-js/lyr-core/icon'
+import { NbIconConfig, NbIconLibraries, ɵaddNbEssentialIcons as addNbEssentialIcons } from '@liquid-js/lyr-core/icon'
 import type {
     Editor,
     EditorOptions,
@@ -33,6 +33,7 @@ import type { HLJSApi } from 'highlight.js'
 import { HighlightLoader, NXT_HIGHLIGHT_OPTIONS } from 'nxt-highlightjs'
 import { nbFormatMarkdown } from './format'
 import { injectNbMarkdownEditorTexts, nbMarkdownEditorLanguage, NbMarkdownEditorTexts } from './texts'
+import { NB_ESSENTIAL_ICONS } from './essential-icons'
 
 /** Options of `@liquid-js/underflow`'s editor that the component's inputs don't set. */
 export type NbMarkdownEditorOptions = Omit<
@@ -330,7 +331,9 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
     onTouched: () => void = () => {}
 
     constructor() {
-    // The text is the control: it gets the validation's ARIA, and the focus from an `nbLabel`, not the host.
+        // The icons it shows that core's essentials pack doesn't have.
+        addNbEssentialIcons(NB_ESSENTIAL_ICONS)
+        // The text is the control: it gets the validation's ARIA, and the focus from an `nbLabel`, not the host.
         this.validation?.delegateAria(() => this.editor()?.focus())
         if (!isPlatformBrowser(inject(PLATFORM_ID))) {
             return
