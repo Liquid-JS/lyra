@@ -15,8 +15,7 @@ import { isObservable, lastValueFrom, Observable } from 'rxjs'
 
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbCardBodyComponent, NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent } from '@liquid-js/lyr-core/card'
-import { NbComponentOrCustomStatus, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
-import { NbEscapeStack } from '@liquid-js/lyr-core/cdk'
+import { NbComponentOrCustomStatus, injectNbTexts, NbLocalize, NbEscapeStack } from '@liquid-js/lyr-core/base'
 import { NbDialogRef } from './dialog-ref'
 
 /** @internal */

@@ -1,3 +1,5 @@
+import { ɵgetPathPartOfUrl as getPathPartOfUrl } from '@liquid-js/lyr-core/base'
+
 export function isUrlPathEqual(path: string, link?: string) {
     // Location.path() reports the root as '' while menu links use '/'; trailing slashes don't change the page.
     if (link === undefined) {
@@ -15,10 +17,6 @@ export function isUrlPathContain(path: string, link?: string) {
     const endOfUrlSegmentRegExp = /\/|^$/
     return locationPath.startsWith(link) &&
     locationPath.slice(link.length).charAt(0).search(endOfUrlSegmentRegExp) !== -1
-}
-
-export function getPathPartOfUrl(url: string): string {
-    return url.match(/.*?(?=[?;#]|$)/)?.[0] ?? ''
 }
 
 export function getFragmentPartOfUrl(url: string): string {

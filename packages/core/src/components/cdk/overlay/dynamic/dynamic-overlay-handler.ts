@@ -2,9 +2,8 @@ import { ElementRef, inject, Injectable, SimpleChange, Type, Injector } from '@a
 import { Subject, Subscription } from 'rxjs'
 import { skip, takeUntil } from 'rxjs/operators'
 
-import { NbLayoutDirectionService } from '@liquid-js/lyr-core/base'
+import { NbLayoutDirectionService, NbEscapeEntry, NbEscapeStack } from '@liquid-js/lyr-core/base'
 import { NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService } from '../overlay-trigger'
-import { NbEscapeEntry, NbEscapeStack } from '../overlay-escape'
 import {
     NbAdjustableConnectedPositionStrategy,
     NbAdjustment,

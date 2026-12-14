@@ -19,9 +19,7 @@ import { NavigationEnd, Router } from '@angular/router'
 import { combineLatest, fromEvent, merge, Observable } from 'rxjs'
 import { filter, map } from 'rxjs/operators'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbMediaBreakpoint, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵnbSwipeToDismiss as nbSwipeToDismiss, ɵnbSwipeFromEdge as nbSwipeFromEdge } from '@liquid-js/lyr-core/base'
-import { NbEscapeStack } from '@liquid-js/lyr-core/cdk'
-import { ɵNB_MENU_PARENT as NB_MENU_PARENT, type NbMenuItem } from '@liquid-js/lyr-core/menu'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbMediaBreakpoint, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵnbSwipeToDismiss as nbSwipeToDismiss, ɵnbSwipeFromEdge as nbSwipeFromEdge, NbEscapeStack, ɵNB_MENU_PARENT as NB_MENU_PARENT } from '@liquid-js/lyr-core/base'
 import { NbSidebarService, getSidebarState$, getSidebarResponsiveState$ } from './sidebar.service'
 
 export type NbSidebarState = 'expanded' | 'collapsed' | 'compacted'
@@ -478,7 +476,7 @@ export class NbSidebarComponent {
      * A menu in the sidebar asks before a submenu opens or closes. The sidebar expands to show it, and a compacted one
      * keeps an open submenu open, as it shows none of them.
      */
-    submenuToggle(item: NbMenuItem): boolean {
+    submenuToggle(item: { expanded?: boolean }): boolean {
         const keepOpen = this.compacted() && !!item.expanded
         this.sidebarService.expand(this.tag())
         return !keepOpen

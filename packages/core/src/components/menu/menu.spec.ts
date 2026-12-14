@@ -16,14 +16,14 @@ import {
     NbMenuComponent,
     NbThemeModule
 } from '@liquid-js/lyr-core'
+import { getPathPartOfUrl } from '../url-path'
 import {
     getFragmentPartOfUrl,
     isFragmentContain,
     isFragmentEqual,
     isQueryParamsMatch,
     isUrlPathContain,
-    isUrlPathEqual,
-    getPathPartOfUrl
+    isUrlPathEqual
 } from './url-matching-helpers'
 import { NbMenuInternalService } from './menu.service'
 

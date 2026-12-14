@@ -1,6 +1,6 @@
 import { ComponentRef, EnvironmentInjector, Injector, TemplateRef, ViewContainerRef, inject, Service } from '@angular/core'
-import { fadeBackdrop, NbComponentPortal, NbComponentType, NbOverlayPositionBuilder, NbOverlayRef, NbEscapeStack, NbOverlayService, NbBlockScrollStrategyAdapter } from '@liquid-js/lyr-core/cdk'
-import { NB_DOCUMENT } from '@liquid-js/lyr-core/base'
+import { fadeBackdrop, NbComponentPortal, NbComponentType, NbOverlayPositionBuilder, NbOverlayRef, NbOverlayService, NbBlockScrollStrategyAdapter } from '@liquid-js/lyr-core/cdk'
+import { NB_DOCUMENT, NbEscapeStack } from '@liquid-js/lyr-core/base'
 import {
     NB_WINDOW_CONFIG,
     NB_WINDOW_CONTENT,

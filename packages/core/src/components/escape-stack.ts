@@ -1,6 +1,7 @@
 import { DestroyRef, inject, Service } from '@angular/core'
 
-import { NB_DOCUMENT, ɵisComposing as isComposing } from '@liquid-js/lyr-core/base'
+import { NB_DOCUMENT } from '../theme.options'
+import { isComposing } from './cdk/keycodes/keycodes'
 
 /** An overlay that closes on Escape, while it's open. */
 export interface NbEscapeEntry {
