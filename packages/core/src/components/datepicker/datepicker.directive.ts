@@ -242,7 +242,8 @@ export class NbDatepickerDirective<D> implements OnChanges, ControlValueAccessor
      * The adapter for the picker's kind of value; throws without one.
      */
     protected get datepickerAdapter(): NbDatepickerAdapter<D> {
-        const datepickerAdapter = this.datepickerAdapters.find(({ picker }) => this.picker instanceof picker)
+        const datepickerAdapter = this.datepickerAdapters.find(({ picker }) => this.picker instanceof picker) ??
+            this.picker.adapter
         if (!datepickerAdapter || !(datepickerAdapter instanceof NbDatepickerAdapter)) {
             throwNoDatepickerAdapter()
         }

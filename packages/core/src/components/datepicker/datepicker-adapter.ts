@@ -135,10 +135,10 @@ export class NbDateTimeAdapterService<D> extends NbDatepickerAdapter<D> {
 }
 
 /**
- * The adapters `input[nbDatepicker]` reads and writes its text with, one for each kind of picker: by default the date,
- * range and date-time pickers' own. `provideNbDatepicker()` provides the same, for an app that adds its own with
- * `{ provide: NB_DATE_ADAPTER, multi: true, useClass: ... }`, as providing one replaces the defaults.
+ * Adapters an app gives `input[nbDatepicker]` for kinds of picker, with
+ * `{ provide: NB_DATE_ADAPTER, multi: true, useClass: ... }`; one for a picker's class takes the place of the
+ * picker's own `adapter`. None by default: each picker brings its own.
  */
 export const NB_DATE_ADAPTER = new InjectionToken<Array<NbDatepickerAdapter<unknown>>>('Datepicker Adapter', {
-    factory: () => [new NbDateAdapterService(), new NbRangeAdapterService(), new NbDateTimeAdapterService()]
+    factory: () => []
 })

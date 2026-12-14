@@ -18,8 +18,8 @@ import { NbDatepickerDirective } from './datepicker.directive'
 import { NbDateTimePickerComponent } from './date-timepicker.component'
 
 /**
- * Provides the adapters that parse and format the picker inputs, in place of `NbDatepickerModule.forRoot()`. Pickers
- * have them without it; it's for an app that adds an adapter of its own to them, as providing one replaces them.
+ * Provides the date, range and date-time pickers' adapters, as `NbDatepickerModule.forRoot()` does. Pickers don't need
+ * it, as each brings its own; an app adds an adapter of its own with `NB_DATE_ADAPTER` alone.
  */
 export function provideNbDatepicker(): EnvironmentProviders {
     return makeEnvironmentProviders([

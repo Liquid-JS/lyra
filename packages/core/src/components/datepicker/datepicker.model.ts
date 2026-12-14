@@ -3,7 +3,7 @@ import { Observable } from 'rxjs'
 
 /**
  * Reads, writes and checks the input's text for one kind of picker, e.g. dates or ranges. The directive picks the
- * adapter whose `picker` the input's picker is an instance of.
+ * provided adapter whose `picker` the input's picker is an instance of, or else the picker's own `adapter`.
  */
 export abstract class NbDatepickerAdapter<D> {
     /**
@@ -70,6 +70,12 @@ export abstract class NbDatepicker<T, D = T> {
     get startFormat(): string | undefined {
         return undefined
     }
+
+    /**
+     * The adapter the input reads and writes the picker's values with, unless the app provides one for its class in
+     * `NB_DATE_ADAPTER`. A picker bringing its own keeps the adapters of pickers an app doesn't use out of it.
+     */
+    readonly adapter?: NbDatepickerAdapter<T>
 
     /** Whether the picker is open, for the input's `aria-expanded`. */
     readonly expanded = signal(false)

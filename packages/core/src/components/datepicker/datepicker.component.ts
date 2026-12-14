@@ -28,6 +28,7 @@ import { NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValue
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, setComponentContext } from '@liquid-js/lyr-core/base'
 import { NB_DATE_SERVICE_OPTIONS, NbDatepicker, NbPickerValidatorConfig } from './datepicker.model'
 import { NbDatepickerContainerComponent } from './datepicker-container.component'
+import { NbDateAdapterService, NbRangeAdapterService } from './datepicker-adapter'
 
 /**
  * What the pickers are built on: it opens the calendar in an overlay under the input, passes its options on, and
@@ -550,6 +551,8 @@ export class NbBasePickerComponent<D, T, P> extends NbBasePicker<D, T, P> implem
     template: ''
 })
 export class NbDatepickerComponent<D> extends NbBasePickerComponent<D, D, NbCalendarComponent<D>> {
+    override readonly adapter = new NbDateAdapterService<D>()
+
     protected override get pickerClass(): Type<NbCalendarComponent<D>> {
         return NbCalendarComponent
     }
@@ -646,6 +649,8 @@ export class NbRangepickerComponent<D> extends NbBasePickerComponent<
     NbCalendarRange<D>,
     NbCalendarRangeComponent<D>
 > {
+    override readonly adapter = new NbRangeAdapterService<D>()
+
     protected override get pickerClass(): Type<NbCalendarRangeComponent<D>> {
         return NbCalendarRangeComponent
     }

@@ -6,6 +6,7 @@ import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, setCo
 import { NbCalendarTimeModelService } from '@liquid-js/lyr-core/calendar-kit'
 import { NbCalendarWithTimeComponent } from './calendar-with-time.component'
 import { NbBasePickerComponent } from './datepicker.component'
+import { NbDateTimeAdapterService } from './datepicker-adapter'
 
 /**
  * The calendar with a time picker an `input[nbDatepicker]` opens to pick a date and time, with `nb-calendar`'s
@@ -17,6 +18,8 @@ import { NbBasePickerComponent } from './datepicker.component'
 })
 export class NbDateTimePickerComponent<D>
     extends NbBasePickerComponent<D, D, NbCalendarWithTimeComponent<D>> {
+    override readonly adapter = new NbDateTimeAdapterService<D>()
+
     protected readonly calendarWithTimeModelService = inject<NbCalendarTimeModelService<D>>(NbCalendarTimeModelService)
 
     protected override get pickerClass(): Type<NbCalendarWithTimeComponent<D>> {
