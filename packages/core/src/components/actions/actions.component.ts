@@ -1,4 +1,4 @@
-import { Component, computed, contentChildren, ElementRef, forwardRef, inject, input, viewChild } from '@angular/core'
+import { afterNextRender, Component, computed, contentChildren, effect, ElementRef, forwardRef, inject, Injector, input, signal, untracked, viewChild } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { filter } from 'rxjs/operators'
 
@@ -200,7 +200,11 @@ export class NbActionComponent {
         <ng-content select="nb-action" />
         @if (collapsed() && menuItems().length) {
         <nb-action class="more">
+            <!-- The menu, with the overlays it opens in, loads once the page is idle, or when the button is used; the
+                button the server renders is the same, and a press before it loads opens the menu once it has. -->
+            @defer (on idle, interaction) {
             <button #more
+                #menu="nbContextMenu"
                 type="button"
                 class="more-button"
                 [attr.aria-label]="texts().more"
@@ -208,6 +212,14 @@ export class NbActionComponent {
                 [nbContextMenuTag]="tag">
                 <nb-icon icon="more-vertical-outline" pack="essentials" />
             </button>
+            } @placeholder {
+            <button type="button"
+                class="more-button"
+                [attr.aria-label]="texts().more"
+                (click)="menuRequested.set(true)">
+                <nb-icon icon="more-vertical-outline" pack="essentials" />
+            </button>
+            }
         </nb-action>
         }
     `,
@@ -254,6 +266,15 @@ export class NbActionsComponent {
     protected readonly tag = `nb-actions-${actionsId++}`
 
     private readonly moreButton = viewChild('more', { read: ElementRef<HTMLElement> })
+
+    /** The menu of the actions that don't fit, once it has loaded. */
+    private readonly menu = viewChild<NbContextMenuDirective>('menu')
+
+    /** The menu button was pressed before the menu loaded. */
+    protected readonly menuRequested = signal(false)
+
+    private readonly injector = inject(Injector)
+
     protected readonly narrow = belowBreakpoint(() => this.below())
     protected readonly actions = contentChildren(NbActionComponent)
 
@@ -274,6 +295,14 @@ export class NbActionsComponent {
     )
 
     constructor() {
+        effect(() => {
+            const menu = this.menu()
+            if (menu && untracked(this.menuRequested)) {
+                this.menuRequested.set(false)
+                afterNextRender(() => menu.show(), { injector: this.injector })
+            }
+        })
+
         // An action without a link does what clicking it does.
         inject(NbMenuService)
             .onItemClick()

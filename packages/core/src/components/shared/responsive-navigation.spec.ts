@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core'
-import { TestBed } from '@angular/core/testing'
+import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
 import {
@@ -105,6 +105,10 @@ describe('responsive navigation', () => {
         document.body.appendChild(element)
         width(400)
         fixture.detectChanges()
+        for (const block of await fixture.getDeferBlocks()) {
+            await block.render(DeferBlockState.Complete)
+        }
+        fixture.detectChanges()
         const more = element.querySelector('nb-actions .more-button') as HTMLElement
         more.click()
         fixture.detectChanges()
@@ -114,6 +118,37 @@ describe('responsive navigation', () => {
         fixture.detectChanges()
         expect(fixture.componentInstance.searched()).toBe(true)
         expect(document.activeElement).toBe(more)
+        element.remove()
+    })
+
+    it('should open the folded actions\' menu pressed before it loaded, once it has', async () => {
+        TestBed.resetTestingModule()
+        TestBed.configureTestingModule({
+            imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), NbDialogModule.forRoot()],
+            providers: [provideRouter([])],
+            deferBlockBehavior: DeferBlockBehavior.Manual
+        })
+        TestBed.inject(NbIconLibraries).setDefaultPack('essentials')
+        const fixture = TestBed.createComponent(NavigationHostComponent)
+        const element: HTMLElement = fixture.nativeElement
+        document.body.appendChild(element)
+        width(400)
+        fixture.detectChanges()
+        const placeholder = element.querySelector('nb-actions .more-button') as HTMLElement
+        placeholder.click()
+        fixture.detectChanges()
+        expect(document.querySelector('nb-context-menu')).toBeNull()
+
+        for (const block of await fixture.getDeferBlocks()) {
+            await block.render(DeferBlockState.Complete)
+        }
+        fixture.detectChanges()
+        await fixture.whenStable()
+        fixture.detectChanges()
+        const button = element.querySelector('nb-actions .more-button') as HTMLElement
+        expect(button).not.toBe(placeholder)
+        expect(button.getAttribute('aria-expanded')).toBe('true')
+        expect(document.querySelectorAll('nb-context-menu .menu-title')).not.toHaveLength(0)
         element.remove()
     })
 
