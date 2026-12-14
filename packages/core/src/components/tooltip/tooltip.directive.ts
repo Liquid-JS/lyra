@@ -105,7 +105,7 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
 
     /**
      * The side of the host the tooltip opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a
-     * corner such as `top-start` or `end-bottom`.
+     * corner such as `top-start`, above the host and reaching from its end toward its start, or `end-bottom`.
      */
     readonly position = input<NbPosition, NbPositionValues>(NbPosition.TOP, {
         alias: 'nbTooltipPlacement',
@@ -114,7 +114,8 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
 
     /**
      * The order in which other sides are tried when the tooltip doesn't fit the viewport: `clockwise` (default),
-     * `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement.
+     * `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement. `vertical` and `horizontal` move a
+     * corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`.
      */
     readonly adjustment = input<NbAdjustment, NbAdjustmentValues>(NbAdjustment.CLOCKWISE, {
         alias: 'nbTooltipAdjustment',

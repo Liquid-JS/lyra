@@ -126,6 +126,30 @@ const CLOCKWISE_POSITIONS = [
 const VERTICAL_POSITIONS = [NbPosition.BOTTOM, NbPosition.TOP]
 const HORIZONTAL_POSITIONS = [NbPosition.START, NbPosition.END]
 
+// A corner's mirror image above or below the host's middle, for the `vertical` adjustment: it keeps the side the
+// overlay lines up with.
+const VERTICAL_MIRRORS: Partial<Record<NbPosition, NbPosition>> = {
+    [NbPosition.TOP_START]: NbPosition.BOTTOM_START,
+    [NbPosition.TOP_END]: NbPosition.BOTTOM_END,
+    [NbPosition.BOTTOM_START]: NbPosition.TOP_START,
+    [NbPosition.BOTTOM_END]: NbPosition.TOP_END,
+    [NbPosition.START_TOP]: NbPosition.START_BOTTOM,
+    [NbPosition.START_BOTTOM]: NbPosition.START_TOP,
+    [NbPosition.END_TOP]: NbPosition.END_BOTTOM,
+    [NbPosition.END_BOTTOM]: NbPosition.END_TOP
+}
+// A corner's mirror image at the host's other side, for the `horizontal` adjustment.
+const HORIZONTAL_MIRRORS: Partial<Record<NbPosition, NbPosition>> = {
+    [NbPosition.TOP_START]: NbPosition.TOP_END,
+    [NbPosition.TOP_END]: NbPosition.TOP_START,
+    [NbPosition.BOTTOM_START]: NbPosition.BOTTOM_END,
+    [NbPosition.BOTTOM_END]: NbPosition.BOTTOM_START,
+    [NbPosition.START_TOP]: NbPosition.END_TOP,
+    [NbPosition.END_TOP]: NbPosition.START_TOP,
+    [NbPosition.START_BOTTOM]: NbPosition.END_BOTTOM,
+    [NbPosition.END_BOTTOM]: NbPosition.START_BOTTOM
+}
+
 function comparePositions(p1: NbConnectedPosition, p2: NbConnectedPosition): boolean {
     return (
         p1.originX === p2.originX && p1.originY === p2.originY && p1.overlayX === p2.overlayX && p1.overlayY === p2.overlayY
@@ -136,7 +160,11 @@ function comparePositions(p1: NbConnectedPosition, p2: NbConnectedPosition): boo
  * A connected position strategy with Lyra's named positions: the overlay takes `position`, or with an `adjustment`
  * the first of the positions it tries, in order, that fits. `positionChange` tells which one was applied.
  *
- * `left` and `right` are physical; `start` and `end` and the adjustments follow the layout `direction`.
+ * `left` and `right` are physical; `start` and `end` and the adjustments follow the layout `direction`. A corner names
+ * the side of the host the overlay opens on, then the way it reaches from there: `bottom-start` is below the host, lined
+ * up with its end and reaching toward its start, and `end-top` past its end, lined up with its bottom and reaching up.
+ * The `vertical` and `horizontal` adjustments try a corner's mirror image next, e.g. `top-start` or `bottom-end` for
+ * `bottom-start`.
  */
 export class NbAdjustableConnectedPositionStrategy
     extends NbFlexibleConnectedPositionStrategy
@@ -220,10 +248,16 @@ export class NbAdjustableConnectedPositionStrategy
             case NbAdjustment.COUNTERCLOCKWISE:
                 return this.reorderPreferredPositions(COUNTER_CLOCKWISE_POSITIONS)
             case NbAdjustment.HORIZONTAL:
-                return this.reorderPreferredPositions(HORIZONTAL_POSITIONS)
+                return this.mirroredPositions(HORIZONTAL_MIRRORS) ?? this.reorderPreferredPositions(HORIZONTAL_POSITIONS)
             case NbAdjustment.VERTICAL:
-                return this.reorderPreferredPositions(VERTICAL_POSITIONS)
+                return this.mirroredPositions(VERTICAL_MIRRORS) ?? this.reorderPreferredPositions(VERTICAL_POSITIONS)
         }
+    }
+
+    // A corner, then its mirror image; a side has none.
+    protected mirroredPositions(mirrors: Partial<Record<NbPosition, NbPosition>>): NbPosition[] | undefined {
+        const mirror = mirrors[this._position]
+        return mirror && [this._position, mirror]
     }
 
     protected mapToLogicalPosition(position: NbPosition): NbPosition {

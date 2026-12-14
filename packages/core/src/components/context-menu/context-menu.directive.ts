@@ -88,7 +88,9 @@ let lastContextMenuId = 0
  * @stacked-example(Menu item click, context-menu/context-menu-click.component)
  *
  * `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
- * or at a corner such as `bottom-start`:
+ * or at a corner, which names the side and then the way the menu reaches from there: `bottom-start` lines the menu up
+ * with the host's end and reaches toward its start, e.g. for a button at the end of a row, and `bottom-end` the other
+ * way:
  *
  * ```html
  * <button [nbContextMenu]="items" nbContextMenuPlacement="right"></button>
@@ -99,10 +101,12 @@ let lastContextMenuId = 0
  * ```
  *
  * When the menu doesn't fit the viewport it moves to another side, `clockwise` by default; `nbContextMenuAdjustment`
- * changes that to `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep it where it is:
+ * changes that to `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep it where it is. `vertical` moves a
+ * corner above or below the host and keeps the side it lines up with, e.g. from `bottom-start` to `top-start`, for a
+ * menu near the bottom of a page:
  *
  * ```html
- * <button [nbContextMenu]="items" nbContextMenuAdjustment="counterclockwise"></button>
+ * <button [nbContextMenu]="items" nbContextMenuPlacement="bottom-start" nbContextMenuAdjustment="vertical"></button>
  * ```
  *
  * ```ts
@@ -143,7 +147,7 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
 
     /**
      * Where the menu opens, relative to the host: `bottom` (default), `top`, `start`, `end`, `left`, `right`, or a
-     * corner such as `bottom-start`.
+     * corner such as `bottom-start`, below the host and reaching from its end toward its start.
      */
     readonly position = input<NbPosition, NbPositionValues>(NbPosition.BOTTOM, {
         alias: 'nbContextMenuPlacement',
@@ -152,7 +156,8 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
 
     /**
      * Where the menu moves when it doesn't fit the viewport: to the next side `clockwise` (default) or
-     * `counterclockwise`, to the opposite side `vertical`ly or `horizontal`ly, or nowhere with `noop`.
+     * `counterclockwise`, to the opposite side `vertical`ly or `horizontal`ly, or nowhere with `noop`. A corner moves to
+     * its mirror image: `vertical`ly from `bottom-start` to `top-start`, `horizontal`ly to `bottom-end`.
      */
     readonly adjustment = input<NbAdjustment, NbAdjustmentValues>(NbAdjustment.CLOCKWISE, {
         alias: 'nbContextMenuAdjustment',

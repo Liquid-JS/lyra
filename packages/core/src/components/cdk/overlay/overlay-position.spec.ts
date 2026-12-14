@@ -199,4 +199,62 @@ describe('NbAdjustableConnectedPositionStrategy', () => {
             ])
         )
     })
+    it('should open a bottom-start corner below the host, from its end toward its start', () => {
+        const withPositionsSpy = vi.spyOn(strategy, 'withPositions')
+
+        strategy.position(NbPosition.BOTTOM_START).adjustment(NbAdjustment.NOOP)
+
+        const overlayService: NbOverlayService = TestBed.inject(NbOverlayService)
+        overlayRef = overlayService.create({ positionStrategy: strategy })
+        overlayRef.attach(new NbComponentPortal(PortalComponent))
+
+        expect(withPositionsSpy).toHaveBeenCalledWith([
+            { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 15 }
+        ])
+    })
+
+    it('should flip a corner vertically and keep the side it lines up with', () => {
+        const withPositionsSpy = vi.spyOn(strategy, 'withPositions')
+
+        strategy.position(NbPosition.BOTTOM_END).adjustment(NbAdjustment.VERTICAL)
+
+        const overlayService: NbOverlayService = TestBed.inject(NbOverlayService)
+        overlayRef = overlayService.create({ positionStrategy: strategy })
+        overlayRef.attach(new NbComponentPortal(PortalComponent))
+
+        expect(withPositionsSpy).toHaveBeenCalledWith([
+            { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 15 },
+            { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -15 }
+        ])
+    })
+
+    it('should flip a corner horizontally to its mirror image', () => {
+        const withPositionsSpy = vi.spyOn(strategy, 'withPositions')
+
+        strategy.position(NbPosition.END_TOP).adjustment(NbAdjustment.HORIZONTAL)
+
+        const overlayService: NbOverlayService = TestBed.inject(NbOverlayService)
+        overlayRef = overlayService.create({ positionStrategy: strategy })
+        overlayRef.attach(new NbComponentPortal(PortalComponent))
+
+        expect(withPositionsSpy).toHaveBeenCalledWith([
+            { originX: 'end', originY: 'bottom', overlayX: 'start', overlayY: 'bottom', offsetX: 15 },
+            { originX: 'start', originY: 'bottom', overlayX: 'end', overlayY: 'bottom', offsetX: -15 }
+        ])
+    })
+
+    it('should flip a side vertically to the other side', () => {
+        const withPositionsSpy = vi.spyOn(strategy, 'withPositions')
+
+        strategy.position(NbPosition.TOP).adjustment(NbAdjustment.VERTICAL)
+
+        const overlayService: NbOverlayService = TestBed.inject(NbOverlayService)
+        overlayRef = overlayService.create({ positionStrategy: strategy })
+        overlayRef.attach(new NbComponentPortal(PortalComponent))
+
+        expect(withPositionsSpy).toHaveBeenCalledWith([
+            { originX: 'center', originY: 'top', overlayX: 'center', overlayY: 'bottom', offsetY: -15 },
+            { originX: 'center', originY: 'bottom', overlayX: 'center', overlayY: 'top', offsetY: 15 }
+        ])
+    })
 })

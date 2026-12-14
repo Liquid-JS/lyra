@@ -289,6 +289,9 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
   - selected filled tags keep their background, which a typo in Nebular's theme made transparent;
   - popovers, tooltips and context menus position themselves again when their content changes size, and when the
     element they belong to moves, e.g. as a sidebar opens beside it;
+  - placed at a corner, such as `bottom-start`, with the `vertical` or `horizontal` adjustment, they move to the
+    corner's mirror image, e.g. `top-start` or `bottom-end`, instead of to `top` and `bottom` or `start` and `end`,
+    which left the corner out;
   - themed scrollbars have the theme's colours in Firefox too, through `scrollbar-color`;
   - disabled ghost buttons stay transparent, as the design intends, instead of turning grey;
   - a window moves focus to its title when it opens, without a focus ring, instead of leaving it on the page;

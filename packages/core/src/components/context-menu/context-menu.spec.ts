@@ -1,3 +1,4 @@
+import { assert } from 'vitest'
 import { Component, ElementRef, NgModule, Type, viewChild, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import {
@@ -275,6 +276,34 @@ describe('Directive: NbContextMenuDirective', () => {
 
             expect(fixture.nativeElement.querySelector('nb-menu')).not.toBeNull()
             expect(document.activeElement).toBe(button)
+        })
+
+        it('should line a corner menu up with the host: bottom-start with its end, bottom-end with its start', async () => {
+            fixture = TestBed.createComponent(NbContextMenuBindingsTestComponent)
+            fixture.componentInstance.adjustment.set(NbAdjustment.NOOP)
+            fixture.detectChanges()
+            const button: HTMLButtonElement = fixture.componentInstance.button()?.nativeElement
+            button.style.width = '200px'
+            button.style.marginInlineStart = '200px'
+
+            for (const [position, edge] of [[NbPosition.BOTTOM_START, 'right'], [NbPosition.BOTTOM_END, 'left']] as const) {
+                fixture.componentInstance.position.set(position)
+                fixture.detectChanges()
+                fixture.componentInstance.contextMenu().show()
+                fixture.detectChanges()
+                await fixture.whenStable()
+
+                const menu = document.querySelector('nb-context-menu')
+                assert(menu, `no menu at ${position}`)
+                const menuRect = menu.getBoundingClientRect()
+                const buttonRect = button.getBoundingClientRect()
+                expect(menuRect.top, position).toBeGreaterThanOrEqual(buttonRect.bottom)
+                expect(Math.abs(menuRect[edge] - buttonRect[edge]), position).toBeLessThan(1)
+
+                fixture.componentInstance.contextMenu().hide()
+                fixture.detectChanges()
+                await fixture.whenStable()
+            }
         })
 
         it('should stay closed without items and open once items are set', () => {
