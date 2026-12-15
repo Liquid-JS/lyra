@@ -4,10 +4,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import {
     NbComponentOrCustomStatus,
     NbComponentSize,
-    NbFormFieldModule,
-    NbInputModule,
-    NbSelectModule,
-    NbThemeModule
+    NbFormFieldComponent,
+    NbPrefixDirective,
+    NbSuffixDirective,
+    NbInputDirective,
+    provideNbTheme,
+    NbSelectComponent,
+    NbOptionComponent
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -34,7 +37,7 @@ import {
     // As big as a medium addon's icon.
     styles: '.icon-box { display: block; width: 1.25rem; height: 1.25rem; }',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbFormFieldModule, NbInputModule]
+    imports: [NbFormFieldComponent, NbPrefixDirective, NbSuffixDirective, NbInputDirective]
 })
 class FormFieldHostComponent {
     readonly unit = signal('deg')
@@ -56,7 +59,7 @@ describe('NbFormFieldComponent', () => {
     const width = (element: HTMLElement) => element.getBoundingClientRect().width
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(FormFieldHostComponent)
         await render()
     })
@@ -128,7 +131,7 @@ describe('NbFormFieldComponent', () => {
     @keyframes nb-form-field-spec-hold { to { opacity: 1; } }
   `,
     encapsulation: ViewEncapsulation.None,
-    imports: [NbFormFieldModule, NbInputModule]
+    imports: [NbFormFieldComponent, NbPrefixDirective, NbInputDirective]
 })
 class FormFieldLeavingHostComponent {
     readonly shown = signal(true)
@@ -136,7 +139,7 @@ class FormFieldLeavingHostComponent {
 
 describe('NbFormFieldComponent leaving', () => {
     it('should keep padding the control by its addon while it leaves with an animation', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], animationsEnabled: true })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()], animationsEnabled: true })
         const fixture = TestBed.createComponent(FormFieldLeavingHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
@@ -168,7 +171,7 @@ describe('NbFormFieldComponent leaving', () => {
       <span nbSuffix>S</span>
     </nb-form-field>
   `,
-    imports: [NbFormFieldModule, NbInputModule, NbSelectModule]
+    imports: [NbFormFieldComponent, NbPrefixDirective, NbSuffixDirective, NbInputDirective, NbSelectComponent, NbOptionComponent]
 })
 class FormFieldStateHostComponent {
     readonly status = signal<NbComponentOrCustomStatus>('basic')
@@ -183,7 +186,7 @@ describe('NbFormFieldComponent state', () => {
     const addon = () => field('state').querySelector('.nb-form-field-addon') as HTMLElement
 
     beforeEach(() => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(FormFieldStateHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -247,13 +250,13 @@ describe('NbFormFieldComponent state', () => {
 
 @Component({
     template: '<nb-form-field><span>No control</span></nb-form-field>',
-    imports: [NbFormFieldModule]
+    imports: [NbFormFieldComponent]
 })
 class FormFieldWithoutControlComponent {}
 
 describe('NbFormFieldComponent without a control', () => {
     it('should say it needs one', () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(FormFieldWithoutControlComponent)
 
         expect(() => fixture.detectChanges()).toThrow(/must contain \[nbInput\]/)

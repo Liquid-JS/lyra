@@ -2,7 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { page } from 'vitest/browser'
 
-import { NbStepperModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbStepperComponent, NbStepComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -18,7 +18,7 @@ import { NbStepperModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './stepper-compact.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbStepperModule]
+    imports: [NbStepperComponent, NbStepComponent]
 })
 class NarrowHostComponent {}
 
@@ -27,7 +27,7 @@ describe('A stepper that shows every label on a phone', () => {
 
     it('should keep its connectors, within its width', async () => {
         await page.viewport(390, 844)
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(NarrowHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(NarrowHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement

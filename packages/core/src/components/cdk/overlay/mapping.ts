@@ -3,8 +3,6 @@ import {
     Directive,
     EmbeddedViewRef,
     inject,
-    ModuleWithProviders,
-    NgModule,
     TemplateRef,
     ViewContainerRef
 } from '@angular/core'
@@ -13,7 +11,6 @@ import {
     CdkPortalOutlet,
     ComponentPortal,
     Portal,
-    PortalModule,
     TemplatePortal
 } from '@angular/cdk/portal'
 import {
@@ -23,7 +20,6 @@ import {
     ConnectionPositionPair,
     FlexibleConnectedPositionStrategy,
     OverlayConfig,
-    OverlayModule,
     OverlayRef,
     PositionStrategy,
     ScrollStrategy
@@ -72,23 +68,3 @@ export type NbConnectedOverlayPositionChange = ConnectedOverlayPositionChange
 export type NbConnectionPositionPair = ConnectionPositionPair
 export type NbOverlayConfig = OverlayConfig
 export type NbScrollStrategy = ScrollStrategy
-
-const CDK_MODULES = [OverlayModule, PortalModule]
-
-/**
- * The CDK's overlay and portal modules under Lyra's names, so the rest of the library doesn't import `@angular/cdk`
- * directly.
- */
-@NgModule({
-    imports: [...CDK_MODULES, NbPortalDirective, NbPortalOutletDirective],
-    exports: [...CDK_MODULES, NbPortalDirective, NbPortalOutletDirective]
-})
-export class NbCdkMappingModule {
-    static forRoot(): Required<ModuleWithProviders<NbCdkMappingModule>> {
-        return {
-            ngModule: NbCdkMappingModule,
-            // NbOverlay and NbOverlayPositionBuilder provide themselves.
-            providers: []
-        }
-    }
-}

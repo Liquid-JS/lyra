@@ -1,7 +1,7 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbProgressBarComponent, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbProgressBarComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -27,7 +27,7 @@ describe('nb-progress-bar ring', () => {
     const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize)
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(ProgressRingHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

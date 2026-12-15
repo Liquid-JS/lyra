@@ -36,7 +36,7 @@ abstract class NbBaseBreakpointDirective {
  * ```
  *
  * Until `nb-layout` measures the window, e.g. on the server, the content isn't shown. Import `NbShownBelowDirective`
- * into your standalone component, or `NbLayoutModule`, which has it.
+ * into your standalone component.
  */
 @Directive({ selector: '[nbShownBelow]' })
 export class NbShownBelowDirective extends NbBaseBreakpointDirective {
@@ -55,7 +55,7 @@ export class NbShownBelowDirective extends NbBaseBreakpointDirective {
  * ```
  *
  * Until `nb-layout` measures the window, e.g. on the server, the content is shown. Import `NbShownAboveDirective`
- * into your standalone component, or `NbLayoutModule`, which has it.
+ * into your standalone component.
  */
 @Directive({ selector: '[nbShownAbove]' })
 export class NbShownAboveDirective extends NbBaseBreakpointDirective {

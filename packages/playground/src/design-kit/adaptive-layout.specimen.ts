@@ -6,15 +6,21 @@ import {
     NbButtonComponent,
     NbIconComponent,
     NbMediaBreakpointsService,
-    NbLayoutModule,
     NbMenuComponent,
     NbRouteTabsetComponent,
-    NbSidebarModule,
     NbSidebarService,
     NbThemeService,
     NbUserComponent,
     type NbMenuItem,
-    type NbRouteTab
+    type NbRouteTab,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent,
+    NbLayoutHeaderComponent,
+    NbShownBelowDirective,
+    NbShownAboveDirective,
+    NbSidebarComponent,
+    NbSidebarHeaderComponent
 } from '@liquid-js/lyr-core'
 
 import { loadPlaygroundTheme } from '../playground/playground-theme'
@@ -112,8 +118,14 @@ import { kit } from './specimen'
     `,
     encapsulation: ViewEncapsulation.None,
     imports: [
-        NbLayoutModule,
-        NbSidebarModule,
+        NbLayoutComponent,
+        NbLayoutColumnComponent,
+        NbLayoutFooterComponent,
+        NbLayoutHeaderComponent,
+        NbShownBelowDirective,
+        NbShownAboveDirective,
+        NbSidebarComponent,
+        NbSidebarHeaderComponent,
         NbMenuComponent,
         NbActionsComponent,
         NbActionComponent,

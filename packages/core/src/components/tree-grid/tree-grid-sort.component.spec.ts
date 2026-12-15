@@ -5,8 +5,9 @@ import {
     NbSortDirection,
     NbSortRequest,
     NbSortState,
-    NbThemeModule,
-    NbTreeGridModule
+    NbSortDirective,
+    NbSortHeaderComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -16,7 +17,7 @@ import {
     </div>
   `,
     providers: [{ provide: NB_SORT_HEADER_COLUMN_DEF, useValue: { name: 'name' } }],
-    imports: [NbTreeGridModule]
+    imports: [NbSortDirective, NbSortHeaderComponent]
 })
 class NbSortHeaderTestComponent {
     requests = new Array<NbSortRequest>()
@@ -25,7 +26,8 @@ class NbSortHeaderTestComponent {
 describe('nbSortHeader', () => {
     it('should emit one sort request per click', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbTreeGridModule, NbSortHeaderTestComponent]
+            imports: [NbSortHeaderTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbSortHeaderTestComponent)
         fixture.detectChanges()
@@ -58,7 +60,7 @@ class SortState implements NbSortState {
     </table>
   `,
     providers: [{ provide: NB_SORT_HEADER_COLUMN_DEF, useValue: { name: 'name' } }],
-    imports: [NbTreeGridModule]
+    imports: [NbSortDirective, NbSortHeaderComponent]
 })
 class NbSortStateTestComponent {
     readonly state = new SortState()
@@ -67,7 +69,8 @@ class NbSortStateTestComponent {
 describe('nbSortHeader with something that tells its order', () => {
     it('should sort it, show its direction, and mark the sorted header for assistive technologies', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbTreeGridModule, NbSortStateTestComponent]
+            imports: [NbSortStateTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbSortStateTestComponent)
         fixture.detectChanges()

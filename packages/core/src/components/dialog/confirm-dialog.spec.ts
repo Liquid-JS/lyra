@@ -4,12 +4,12 @@ import { TestBed } from '@angular/core/testing'
 import { Subject } from 'rxjs'
 
 import {
-    NbDialogModule,
     NbDialogService,
     NbOverlayContainerAdapter,
-    NbThemeModule,
     NbViewportRulerAdapter,
-    provideNbConfirmDialog
+    provideNbConfirmDialog,
+    provideNbTheme,
+    provideNbDialog
 } from '@liquid-js/lyr-core'
 
 @Service({ autoProvided: false })
@@ -49,8 +49,9 @@ describe('NbDialogService.confirm', () => {
     const setup = (providers = new Array<unknown>()) => {
         errorHandler = { handleError: vi.fn() }
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbDialogModule.forRoot()],
             providers: [
+                provideNbTheme(),
+                provideNbDialog(),
                 { provide: ErrorHandler, useValue: errorHandler },
                 { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter },
                 ...(providers as [])

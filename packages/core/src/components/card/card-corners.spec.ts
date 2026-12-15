@@ -2,7 +2,14 @@ import { assert } from 'vitest'
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCardModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbCardMediaDirective,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -37,7 +44,7 @@ import { NbCardModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './card-actions.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCardModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent, NbCardMediaDirective]
 })
 class CardCornersHostComponent {}
 
@@ -45,7 +52,8 @@ describe('NbCardComponent corners', () => {
     // Images and backgrounds in a card's first or last row stay within its rounded corners.
     it('should round its first and last rows to the corners inside its border', () => {
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), CardCornersHostComponent]
+            imports: [CardCornersHostComponent],
+            providers: [provideNbTheme()]
         }).createComponent(CardCornersHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -66,7 +74,8 @@ describe('NbCardComponent corners', () => {
     // Media reaches the card's edges, in front of its border: no border shows around it, or next to the content.
     it('should put media at the edges, in front of the border', () => {
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), CardCornersHostComponent]
+            imports: [CardCornersHostComponent],
+            providers: [provideNbTheme()]
         }).createComponent(CardCornersHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -90,7 +99,8 @@ describe('NbCardComponent corners', () => {
     // Inset, media stays inside the border, which frames it, rounded to the corners within it.
     it('should keep inset media inside the border', () => {
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), CardCornersHostComponent]
+            imports: [CardCornersHostComponent],
+            providers: [provideNbTheme()]
         }).createComponent(CardCornersHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -109,7 +119,8 @@ describe('NbCardComponent corners', () => {
     // A coloured header covers the border: none shows around it or below it; under an accent, it meets the band.
     it('should put a coloured header in front of the border', () => {
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), CardCornersHostComponent]
+            imports: [CardCornersHostComponent],
+            providers: [provideNbTheme()]
         }).createComponent(CardCornersHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -141,7 +152,8 @@ describe('NbCardComponent corners', () => {
     // The band is a layer of its own, shaped like the card: the borders stay the card's, so a hover can change them.
     it('should draw an accent as a band over the top, apart from the borders', () => {
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), CardCornersHostComponent]
+            imports: [CardCornersHostComponent],
+            providers: [provideNbTheme()]
         }).createComponent(CardCornersHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

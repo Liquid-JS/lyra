@@ -2,7 +2,16 @@ import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { userEvent } from 'vitest/browser'
 
-import { NbButtonModule, NbListItemLinkDirective, NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbListItemLinkDirective,
+    NbListComponent,
+    NbListItemComponent,
+    NbListItemTitleComponent,
+    NbListItemDescriptionComponent,
+    NbListItemActionsComponent,
+    NbButtonComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -26,7 +35,7 @@ import { NbButtonModule, NbListItemLinkDirective, NbListModule, NbThemeModule } 
   `,
     styleUrl: './list-item-layout.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbListModule, NbListItemLinkDirective, NbButtonModule]
+    imports: [NbListComponent, NbListItemComponent, NbListItemTitleComponent, NbListItemDescriptionComponent, NbListItemActionsComponent, NbListItemLinkDirective, NbButtonComponent]
 })
 class ListItemHostComponent {}
 
@@ -42,7 +51,7 @@ describe('nb-list-item layout and nbListItemLink', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(ListItemHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

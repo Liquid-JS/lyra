@@ -1,19 +1,18 @@
 import { assert } from 'vitest'
 import { ApplicationRef } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { NbIconLibraries, NbThemeModule, provideNbSvgIcons, provideNbTheme } from '@liquid-js/lyr-core'
+import { NbIconLibraries, provideNbSvgIcons, provideNbTheme } from '@liquid-js/lyr-core'
 
 import { NbAnimatedSvgIcon, provideNbIconSet } from './icons.module'
-import { NbIconsModule, provideNbIcons } from './icons-all'
+import { provideNbIcons } from './icons-all'
 import { NB_ICON_KEYWORDS, NB_ICONS, nbIconStar } from './generated/icons'
 import { NB_ICON_LOADERS } from './generated/loaders'
 
-describe('NbIconsModule', () => {
+describe('provideNbIcons', () => {
     let iconLibraries: NbIconLibraries
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbIconsModule] })
-        TestBed.inject(NbIconsModule)
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbIcons()] })
         iconLibraries = TestBed.inject(NbIconLibraries)
         iconLibraries.getSvgIcon('star')
         await TestBed.inject(ApplicationRef).whenStable()

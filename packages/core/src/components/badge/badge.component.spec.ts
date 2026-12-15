@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbBadgeComponent, NbBadgeModule, NbBadgePosition, NbComponentStatus, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbBadgeComponent, NbBadgePosition, NbComponentStatus, provideNbTheme } from '@liquid-js/lyr-core'
 
 describe('NbBadgeComponent', () => {
     let fixture: ComponentFixture<NbBadgeComponent>
@@ -8,7 +8,7 @@ describe('NbBadgeComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbBadgeModule]
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbBadgeComponent)

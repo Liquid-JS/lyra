@@ -378,7 +378,7 @@ export abstract class NbBasePicker<D, T, P> extends NbDatepicker<T, D> {
     protected checkFormat() {
         const isFormatSet = this.format || (this.dateServiceOptions && this.dateServiceOptions.format)
         if (this.dateService.getId() === 'date-fns' && !isFormatSet) {
-            throw new Error('format is required when using NbDateFnsDateModule')
+            throw new Error('format is required when using provideNbDateFnsDate')
         }
     }
 }

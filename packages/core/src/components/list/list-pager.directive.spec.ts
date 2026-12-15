@@ -1,7 +1,7 @@
 import { Component, ElementRef, viewChild, signal } from '@angular/core'
 import { TestBed, ComponentFixture, ComponentFixtureAutoDetect } from '@angular/core/testing'
 import type { MockInstance } from 'vitest'
-import { NbListModule, NbListComponent } from '@liquid-js/lyr-core'
+import { NbListComponent, NbListItemComponent, NbListPageTrackerDirective } from '@liquid-js/lyr-core'
 
 function waitForSpyCall(spy: MockInstance, checkInterval: number = 40, timeout: number = 1000): Promise<any> {
     const initialCallsCount = spy.mock.calls.length
@@ -58,7 +58,7 @@ let initialItemsCount = 100
       }
     `
     ],
-    imports: [NbListModule]
+    imports: [NbListComponent, NbListItemComponent, NbListPageTrackerDirective]
 })
 class PagerTestComponent {
     readonly listElementRef = viewChild.required(NbListComponent, { read: ElementRef })
@@ -82,7 +82,7 @@ let pageChangedSpy: MockInstance
 describe('Directive: NbListPageTrackerDirective', () => {
     beforeEach(() => {
         fixture = TestBed.configureTestingModule({
-            imports: [NbListModule, PagerTestComponent],
+            imports: [PagerTestComponent],
             providers: [{ provide: ComponentFixtureAutoDetect, useValue: true }]
         }).createComponent(PagerTestComponent)
 

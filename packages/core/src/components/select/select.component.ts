@@ -98,18 +98,6 @@ export function nbSelectFormFieldControlConfigFactory() {
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbSelectModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbSelectModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * Marked `multiple`, the select works with arrays only: it accepts and emits arrays.

@@ -1,7 +1,7 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbSkeletonModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbSkeletonDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -19,7 +19,7 @@ import { NbSkeletonModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './skeleton.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbSkeletonModule]
+    imports: [NbSkeletonDirective]
 })
 class SkeletonHostComponent {
     readonly loading = signal(true)
@@ -32,7 +32,7 @@ describe('nbSkeleton', () => {
     const style = (selector: string) => getComputedStyle(element(selector))
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(SkeletonHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

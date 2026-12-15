@@ -30,30 +30,6 @@ import { fadeBackdrop, NbComponentPortal, NbComponentType, NbOverlayPositionBuil
  * In a lazy loaded route, add `provideNbWindow()` to the route's `providers` instead, so the route gets its own
  * instance.
  *
- * With NgModules:
- *
- * Import `NbWindowModule` to your app module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbWindowModule.forRoot(config),
- *   ],
- * })
- * export class AppModule { }
- * ```
- *
- * In a lazy loaded module, import `NbWindowModule.forChild()` instead:
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbWindowModule.forChild(config),
- *   ],
- * })
- * export class LazyLoadedModule { }
- * ```
- *
  * ### Usage
  *
  * `open` takes a component or template, and an optional config, and returns the window's `NbWindowRef`.
@@ -92,8 +68,7 @@ import { fadeBackdrop, NbComponentPortal, NbComponentType, NbOverlayPositionBuil
  *
  * ### Configuration
  *
- * `open` takes a window's options; the app's defaults go to `provideNbWindow({ ... })` or
- * `NbWindowModule.forRoot({ ... })`. The [API tab](components/modals-overlays/window/api#nbwindowconfig) lists them.
+ * `open` takes a window's options; the app's defaults go to `provideNbWindow({ ... })`. The [API tab](components/modals-overlays/window/api#nbwindowconfig) lists them.
  * @stacked-example(Configuration, window/windows-backdrop.component)
  *
  * A window is full screen, over the page, docked at the bottom of the page, or minimized to its header there. `states`

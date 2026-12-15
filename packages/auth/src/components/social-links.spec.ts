@@ -2,7 +2,7 @@ import { Type } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbIconLibraries, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbIconLibraries, provideNbTheme } from '@liquid-js/lyr-core'
 import { NbDummyAuthStrategy, NbLoginComponent, NbRegisterComponent, provideNbAuth } from '@liquid-js/lyr-auth'
 
 describe('Authentication social links', () => {
@@ -18,8 +18,8 @@ describe('Authentication social links', () => {
     for (const [page, component] of pages) {
         it(`should name an icon link by its title on the ${page} page`, async () => {
             TestBed.configureTestingModule({
-                imports: [NbThemeModule.forRoot()],
                 providers: [
+                    provideNbTheme(),
                     provideRouter([]),
                     provideNbAuth({
                         strategies: [NbDummyAuthStrategy.setup({ name: 'email' })],

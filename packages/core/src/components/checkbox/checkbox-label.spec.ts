@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCheckboxComponent, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCheckboxComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -17,7 +17,8 @@ class FormComponent {}
 
 describe('A checkbox\'s text', () => {
     it('should keep its own case and spacing, not the label typography\'s', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), FormComponent] })
+        TestBed.configureTestingModule({ imports: [FormComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(FormComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

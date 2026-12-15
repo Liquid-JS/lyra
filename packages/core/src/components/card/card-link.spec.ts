@@ -2,7 +2,15 @@ import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { userEvent } from 'vitest/browser'
 
-import { NbButtonModule, NbCardModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbCardLinkDirective,
+    NbButtonComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -40,7 +48,7 @@ import { NbButtonModule, NbCardModule, NbThemeModule } from '@liquid-js/lyr-core
   `,
     styleUrl: './card-actions.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCardModule, NbButtonModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent, NbCardLinkDirective, NbButtonComponent]
 })
 class CardLinkHostComponent {}
 
@@ -56,7 +64,7 @@ describe('nb-card appearance and nbCardLink', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(CardLinkHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

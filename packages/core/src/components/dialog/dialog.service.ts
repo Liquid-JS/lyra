@@ -28,30 +28,6 @@ import { NbComponentPortal, NbOverlayRef, NbScrollStrategy, NbTemplatePortal, Nb
  * ```
  * In a lazy loaded route, add `provideNbDialog()` to the route's `providers` instead, so the route gets its own instance.
  *
- * With NgModules:
- *
- * Import `NbDialogModule.forRoot()` to your app module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbDialogModule.forRoot(config),
- *   ],
- * })
- * export class AppModule { }
- * ```
- *
- * If you are using it in a lazy loaded module than you have to install it with `NbDialogModule.forChild()`:
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbDialogModule.forChild(config),
- *   ],
- * })
- * export class LazyLoadedModule { }
- * ```
- *
  * ### Usage
  *
  * ```ts
@@ -89,7 +65,7 @@ import { NbComponentPortal, NbOverlayRef, NbScrollStrategy, NbTemplatePortal, Nb
  *
  * ### Configuration
  *
- * `open` takes options, and `provideNbDialog` or `NbDialogModule.forRoot({ ... })` sets their defaults:
+ * `open` takes options, and `provideNbDialog({ ... })` sets their defaults:
  *
  * `context` - data for the content: a component gets it as its inputs, a template as `$implicit`.
  *
@@ -187,7 +163,7 @@ export class NbDialogService {
      * `onClose` emits, e.g. `open<EditComponent, Customer>(EditComponent)`.
      *
      * @param content the component or template the dialog shows
-     * @param userConfig an `NbDialogConfig`'s options over `NbDialogModule.forRoot()`'s, e.g. its `context`, `position`
+     * @param userConfig an `NbDialogConfig`'s options over `provideNbDialog()`'s, e.g. its `context`, `position`
      * or `dialogClass`
      */
     open<T, R = unknown>(content: Type<T> | TemplateRef<T>,

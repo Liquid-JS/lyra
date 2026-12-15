@@ -7,7 +7,8 @@ import {
     NbCardComponent,
     NbCheckboxComponent,
     NbInputDirective,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 import { NbPhoneInputComponent, nbPhoneNumberValidator } from '@liquid-js/lyr-extras/phone-input'
 
@@ -25,7 +26,8 @@ const OFFICES = ['US', 'GB', 'CA', 'AU', 'IE'] as const
         NbInputDirective,
         NbCheckboxComponent,
         NbButtonComponent,
-        NbValidationModule,
+        NbValidationDirective,
+        NbValidationErrorsComponent,
         NbPhoneInputComponent
     ]
 })

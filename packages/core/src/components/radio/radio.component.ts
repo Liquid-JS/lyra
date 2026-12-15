@@ -18,20 +18,6 @@ import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertTo
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbRadioModule` to your feature module.
- *
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbRadioModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
- *
  * ### Usage
  *
  * Radios go in an `nb-radio-group`, which holds the value and binds to forms:

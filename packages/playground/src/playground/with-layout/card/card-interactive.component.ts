@@ -2,7 +2,14 @@ import { Component, computed, inject, signal } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, RouterLink } from '@angular/router'
 import { map } from 'rxjs'
-import { NbButtonModule, NbCardModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbCardLinkDirective,
+    NbButtonComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-card-interactive',
@@ -14,7 +21,7 @@ import { NbButtonModule, NbCardModule } from '@liquid-js/lyr-core'
       gap: 1rem;
     }
   `,
-    imports: [RouterLink, NbCardModule, NbButtonModule]
+    imports: [RouterLink, NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent, NbCardLinkDirective, NbButtonComponent]
 })
 export class CardInteractiveComponent {
     readonly plans = [

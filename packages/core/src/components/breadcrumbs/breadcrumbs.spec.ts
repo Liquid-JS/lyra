@@ -1,7 +1,12 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbBreadcrumbsModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbBreadcrumbsComponent,
+    NbBreadcrumbComponent,
+    NbBreadcrumbSeparatorDirective,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -25,7 +30,7 @@ import { NbBreadcrumbsModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './breadcrumbs.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbBreadcrumbsModule]
+    imports: [NbBreadcrumbsComponent, NbBreadcrumbComponent, NbBreadcrumbSeparatorDirective]
 })
 class BreadcrumbsHostComponent {
     readonly trail = signal(['Home', 'Orders', 'Order #1042'])
@@ -45,7 +50,7 @@ describe('NbBreadcrumbsComponent', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(BreadcrumbsHostComponent)
         host = fixture.componentInstance
         await render()

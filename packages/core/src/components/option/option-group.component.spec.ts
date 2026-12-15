@@ -3,12 +3,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { RouterModule } from '@angular/router'
 import {
-    NbLayoutModule,
     NbOptionComponent,
     NbOptionGroupComponent,
-    NbSelectModule,
     NbSelectComponent,
-    NbThemeModule
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -25,7 +25,7 @@ import {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, NbOptionGroupComponent, RouterModule]
 })
 export class NbOptionGroupTestComponent {
     readonly selectDisabled = signal(false)
@@ -49,11 +49,9 @@ describe('NbOptionGroupComponent', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 NbOptionGroupTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbOptionGroupTestComponent)

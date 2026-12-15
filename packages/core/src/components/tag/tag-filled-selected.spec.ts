@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbTagComponent, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbTagComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -24,7 +24,8 @@ class TagsComponent {}
 
 describe('A filled tag that is selected', () => {
     it('should take its own text colour, else the tag\'s', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), TagsComponent] })
+        TestBed.configureTestingModule({ imports: [TagsComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(TagsComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

@@ -1,7 +1,7 @@
 export { NbDateTimePickerComponent } from './date-timepicker.component'
 export * from './date-timepicker.component'
 export * from './calendar-with-time.component'
-export * from './datepicker.module'
+export * from './datepicker.providers'
 export * from './datepicker.directive'
 export * from './datepicker.model'
 export * from './datepicker-adapter'

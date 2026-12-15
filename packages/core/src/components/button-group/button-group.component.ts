@@ -58,19 +58,6 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbButtonGroupModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbButtonGroupModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
- *
  * ### Usage
  *
  * A group holds `[nbButton]`s or `[nbButtonToggle]`s.

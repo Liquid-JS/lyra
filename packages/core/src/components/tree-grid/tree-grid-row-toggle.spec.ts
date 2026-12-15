@@ -1,7 +1,16 @@
 import { Component, signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbThemeModule, NbTreeGridModule } from '@liquid-js/lyr-core'
+import {
+    NbTreeGridComponent,
+    NbTreeGridRowDefDirective,
+    NbTreeGridRowComponent,
+    NbTreeGridCellDefDirective,
+    NbTreeGridCellDirective,
+    NbTreeGridColumnDefDirective,
+    NbTreeGridRowToggleDirective,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 interface Entry {
     name: string
@@ -19,7 +28,7 @@ interface Entry {
       </ng-container>
     </table>
   `,
-    imports: [NbTreeGridModule]
+    imports: [NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridColumnDefDirective, NbTreeGridRowToggleDirective]
 })
 class RowToggleHostComponent {
     readonly rows = [{ data: { name: 'Projects' } as Entry, children: [{ data: { name: 'Report' } as Entry }] }]
@@ -28,7 +37,7 @@ class RowToggleHostComponent {
 
 describe('NbTreeGridRowToggleDirective', () => {
     it('should be in the Tab order, which Safari leaves a button out of without a tabindex, and toggle its row', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(RowToggleHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
@@ -49,7 +58,7 @@ describe('NbTreeGridRowToggleDirective', () => {
 
     it('should fade in the rows it shows and out those it hides, unlike the first ones', async () => {
         // Animations run, as TestBed turns them off by default.
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], animationsEnabled: true })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()], animationsEnabled: true })
         const fixture = TestBed.createComponent(RowToggleHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
@@ -70,7 +79,7 @@ describe('NbTreeGridRowToggleDirective', () => {
     })
 
     it('should slide the rows under the ones it shows to their new places', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], animationsEnabled: true })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()], animationsEnabled: true })
         const fixture = TestBed.createComponent(RowToggleHostComponent)
         fixture.componentInstance.rows.push({ data: { name: 'Archive' }, children: [] })
         fixture.detectChanges()

@@ -6,11 +6,8 @@ import { pairwise, startWith } from 'rxjs/operators'
 import { Router, RouterModule } from '@angular/router'
 import {
     NbSidebarComponent,
-    NbMenuModule,
     NbMenuItem,
-    NbSidebarModule,
     NbMenuComponent,
-    NbThemeModule,
     NbMenuItemComponent,
     NbIconComponent,
     NbSidebarService,
@@ -18,7 +15,10 @@ import {
     NbMediaBreakpoint,
     NbThemeService,
     NbMediaBreakpointsService,
-    NbSidebarResponsiveState
+    NbSidebarResponsiveState,
+    provideNbTheme,
+    provideNbSidebar,
+    provideNbMenu
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -28,7 +28,7 @@ import {
       <nb-menu [items]="menuItems" />
     </nb-sidebar>
   `,
-    imports: [RouterModule, NbSidebarModule, NbMenuModule]
+    imports: [RouterModule, NbSidebarComponent, NbMenuComponent]
 })
 export class SidebarExpandTestComponent {
     menuItems: NbMenuItem[] = [
@@ -72,12 +72,9 @@ describe('NbSidebarComponent', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbSidebarModule.forRoot(),
-                NbMenuModule.forRoot(),
                 SidebarExpandTestComponent
             ],
-            providers: [MockThemeService, { provide: NbThemeService, useExisting: MockThemeService }]
+            providers: [provideNbTheme(), provideNbSidebar(), provideNbMenu(), MockThemeService, { provide: NbThemeService, useExisting: MockThemeService }]
         })
     })
 
@@ -308,7 +305,7 @@ class SidebarClosePageComponent {}
     <button class="toggle" (click)="sidebarService.toggle()">Toggle</button>
     <button class="outside">Outside</button>
   `,
-    imports: [NbSidebarModule, NbMenuModule]
+    imports: [NbSidebarComponent, NbMenuComponent]
 })
 class SidebarCloseTestComponent {
     readonly sidebarService = inject_1(NbSidebarService)
@@ -340,12 +337,9 @@ describe('NbSidebarComponent closing', () => {
     beforeEach(async () => {
         TestBed.configureTestingModule({
             imports: [
-                RouterModule.forRoot([{ path: '**', component: SidebarClosePageComponent }]),
-                NbThemeModule.forRoot(),
-                NbSidebarModule.forRoot(),
-                NbMenuModule.forRoot()
+                RouterModule.forRoot([{ path: '**', component: SidebarClosePageComponent }])
             ],
-            providers: [MockThemeService, { provide: NbThemeService, useExisting: MockThemeService }]
+            providers: [provideNbTheme(), provideNbSidebar(), provideNbMenu(), MockThemeService, { provide: NbThemeService, useExisting: MockThemeService }]
         })
         fixture = TestBed.createComponent(SidebarCloseTestComponent)
         host = fixture.componentInstance
@@ -434,14 +428,15 @@ describe('NbSidebarComponent closing', () => {
     <nb-sidebar left />
     <nb-sidebar right />
   `,
-    imports: [NbSidebarModule]
+    imports: [NbSidebarComponent]
 })
 class SidebarSidesTestComponent {}
 
 describe('NbSidebarComponent sides', () => {
     it('should be on the start edge unless a side is given', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), SidebarSidesTestComponent]
+            imports: [SidebarSidesTestComponent],
+            providers: [provideNbTheme(), provideNbSidebar()]
         })
         const fixture = TestBed.createComponent(SidebarSidesTestComponent)
         fixture.detectChanges()

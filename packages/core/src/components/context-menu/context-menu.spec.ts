@@ -1,24 +1,22 @@
 import { assert } from 'vitest'
-import { Component, ElementRef, NgModule, Type, viewChild, signal } from '@angular/core'
+import { Component, ElementRef, Type, viewChild, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
 import { of } from 'rxjs'
 import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.component'
 import { NbContextMenuDirective as NbContextMenuDirective_1 } from './context-menu.directive'
 import {
-    NbThemeModule,
-    NbLayoutModule,
     NbAdjustment,
     NbPosition,
     NbDynamicOverlayHandler,
     NbOverlayContent,
     NbRenderableContainer,
     NbTrigger,
-    NbMenuModule,
     NbContextMenuDirective,
     NbContextMenuComponent,
-    NbContextMenuModule,
-    NbOverlayConfig
+    NbOverlayConfig,
+    provideNbTheme,
+    provideNbMenu
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -30,7 +28,7 @@ import {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbContextMenuDirective_1, RouterModule, NbMenuModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbContextMenuDirective_1, RouterModule]
 })
 export class NbContextMenuDefaultTestComponent {
     readonly button = viewChild<ElementRef>('button')
@@ -56,7 +54,7 @@ export class NbContextMenuDefaultTestComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbContextMenuDirective_1, RouterModule, NbMenuModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbContextMenuDirective_1, RouterModule]
 })
 export class NbContextMenuBindingsTestComponent {
     readonly contextMenu = viewChild.required(NbContextMenuDirective)
@@ -84,7 +82,7 @@ export class NbContextMenuBindingsTestComponent {
 
     <ng-template>Some Template</ng-template>
   `,
-    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbContextMenuDirective_1, RouterModule, NbMenuModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbContextMenuDirective_1, RouterModule]
 })
 export class NbContextMenuInstanceTestComponent {
     readonly contextMenu = viewChild.required(NbContextMenuDirective)
@@ -184,17 +182,12 @@ export class NbDynamicOverlayHandlerMock {
     destroy() {}
 }
 
+// The test components, in the testing module so its overrides of the directives reach them.
 const TEST_COMPONENTS = [
     NbContextMenuDefaultTestComponent,
     NbContextMenuBindingsTestComponent,
     NbContextMenuInstanceTestComponent
 ]
-
-@NgModule({
-    imports: [NbLayoutModule, NbContextMenuModule, ...TEST_COMPONENTS],
-    exports: [...TEST_COMPONENTS]
-})
-class ContextMenuTestModule {}
 
 describe('Directive: NbContextMenuDirective', () => {
     const overlayHandler = new NbDynamicOverlayHandlerMock()
@@ -204,10 +197,9 @@ describe('Directive: NbContextMenuDirective', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbMenuModule.forRoot(),
-                ContextMenuTestModule
-            ]
+                ...TEST_COMPONENTS
+            ],
+            providers: [provideNbTheme(), provideNbMenu()]
         })
     })
 
@@ -342,10 +334,9 @@ describe('Directive: NbContextMenuDirective', () => {
             TestBed.configureTestingModule({
                 imports: [
                     RouterModule.forRoot([]),
-                    NbThemeModule.forRoot(),
-                    NbMenuModule.forRoot(),
-                    ContextMenuTestModule
-                ]
+                    ...TEST_COMPONENTS
+                ],
+                providers: [provideNbTheme(), provideNbMenu()]
             }).overrideDirective(NbContextMenuDirective, {
                 set: {
                     providers: [{ provide: NbDynamicOverlayHandler, useValue: overlayHandler }]

@@ -34,18 +34,6 @@ import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbInputModule` to your feature module. `nbNumberInput` isn't part of it, see `NbNumberInputDirective`.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbInputModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * @stacked-example(Showcase, input/input-showcase.component)
@@ -78,8 +66,8 @@ import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
  * @stacked-example(Input form binding, input/input-form.component)
  *
  * Add `nbValidation` to show the control's validation errors and status, and label the field with `label[nbLabel]`,
- * whose `for` takes the control's `nbValidation`; both are `NbValidationModule`'s, or `NbValidationDirective`,
- * `NbLabelComponent` and `NbValidationErrorsComponent` on their own, see [Validation](components/forms/validation):
+ * whose `for` takes the control's `nbValidation`, with `NbValidationDirective`, `NbLabelComponent` and
+ * `NbValidationErrorsComponent`, see [Validation](components/forms/validation):
  *
  * ```html
  * <label nbLabel [for]="email">Email</label>
@@ -324,7 +312,7 @@ export class NbInputDirective implements DoCheck, NbFormFieldControl {
     constructor() {
         enableTransitionsAfterRender(this.elementRef.nativeElement)
 
-        // nbNumberInput isn't in NbInputModule, so an input can ask for it without having it, and works as a plain one.
+        // nbNumberInput is in an entry point of its own, so an input can ask for it without having it, and works as a plain one.
         if ((typeof ngDevMode === 'undefined' || ngDevMode)
             && inject(new HostAttributeToken('nbNumberInput'), { optional: true }) !== null
             && !inject(NbNumberInputRef, { self: true, optional: true })) {

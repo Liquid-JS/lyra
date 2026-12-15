@@ -255,19 +255,6 @@ export class NbToastrContainerRegistry {
  * });
  * ```
  *
- * With NgModules:
- *
- * Import `NbToastrModule.forRoot()` to your app module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbToastrModule.forRoot(config),
- *   ],
- * })
- * export class AppModule { }
- * ```
- *
  * ### Usage
  *
  * `NbToastrService.show(...)` renders a toast and returns its `NbToastRef`, whose `close` method closes it:
@@ -333,7 +320,7 @@ export class NbToastrService {
      *
      * @param message the toast's text
      * @param title its title, above the text
-     * @param userConfig an `NbToastrConfig`'s options over `NbToastrModule.forRoot()`'s, e.g. its `status`, `icon`
+     * @param userConfig an `NbToastrConfig`'s options over `provideNbToastr()`'s, e.g. its `status`, `icon`
      * or `duration`; `success()` and the other statuses' methods take them too
      */
     show(message: string, title?: string, userConfig?: Partial<NbToastrConfig>): NbToastRef | undefined {

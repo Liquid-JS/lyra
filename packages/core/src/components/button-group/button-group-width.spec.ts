@@ -1,7 +1,7 @@
 import { Component, input, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbButtonGroupModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonGroupComponent, NbButtonToggleDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -16,7 +16,7 @@ import { NbButtonGroupModule, NbThemeModule } from '@liquid-js/lyr-core'
     `,
     styleUrl: './button-group-dividers.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonGroupModule]
+    imports: [NbButtonGroupComponent, NbButtonToggleDirective]
 })
 class FullWidthHostComponent {
     readonly separate = input(false)
@@ -24,7 +24,7 @@ class FullWidthHostComponent {
 
 describe('A full-width button group', () => {
     async function render(separate: boolean) {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(FullWidthHostComponent)
         fixture.componentRef.setInput('separate', separate)
         document.body.appendChild(fixture.nativeElement)

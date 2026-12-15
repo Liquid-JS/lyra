@@ -13,8 +13,8 @@ import {
     NbInputDirective,
     NbPaginationComponent,
     NbSelectComponent,
-    NbThemeModule,
-    provideNbComponentDefaults
+    provideNbComponentDefaults,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -54,8 +54,8 @@ class DefaultsTestComponent {
 
 function render(...defaults: NbComponentDefaults[]) {
     TestBed.configureTestingModule({
-        imports: [NbThemeModule.forRoot(), DefaultsTestComponent],
-        providers: defaults.length ? [provideNbComponentDefaults(defaults[0])] : []
+        imports: [DefaultsTestComponent],
+        providers: [provideNbTheme(), ...defaults.length ? [provideNbComponentDefaults(defaults[0])] : []]
     })
     if (defaults[1]) {
         TestBed.overrideComponent(DefaultsTestComponent, { set: { providers: [provideNbComponentDefaults(defaults[1])] } })
@@ -102,8 +102,8 @@ describe('provideNbComponentDefaults', () => {
     it('should follow a signal of defaults as it changes, in the same components', () => {
         const defaults = signal<NbComponentDefaults>({ shape: 'round' })
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), DefaultsTestComponent],
-            providers: [provideNbComponentDefaults(defaults)]
+            imports: [DefaultsTestComponent],
+            providers: [provideNbTheme(), provideNbComponentDefaults(defaults)]
         })
         const fixture = TestBed.createComponent(DefaultsTestComponent)
         fixture.detectChanges()
@@ -174,8 +174,8 @@ class IconStyleTestComponent {}
 describe('NbComponentDefaults.iconStyle', () => {
     function icons(iconStyle?: 'outline' | 'filled') {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), IconStyleTestComponent],
-            providers: iconStyle ? [provideNbComponentDefaults({ iconStyle })] : []
+            imports: [IconStyleTestComponent],
+            providers: [provideNbTheme(), ...iconStyle ? [provideNbComponentDefaults({ iconStyle })] : []]
         })
         TestBed.inject(NbIconLibraries).registerSvgPack('test', {
             'star': '<svg><path d="filled"/></svg>',

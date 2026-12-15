@@ -2,11 +2,17 @@ import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { page } from 'vitest/browser'
 
-import { NbDialogModule, NbDialogService, NbLayoutModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbDialogService,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    provideNbTheme,
+    provideNbDialog
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: '<nb-layout><nb-layout-column>Page</nb-layout-column></nb-layout>',
-    imports: [NbLayoutModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent]
 })
 class PageHostComponent {}
 
@@ -20,7 +26,7 @@ describe('A dialog on a phone', () => {
 
     it('should keep 1rem from the window\'s sides, while a sheet spans them', async () => {
         await page.viewport(390, 844)
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbDialogModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbDialog()] })
         const fixture = TestBed.createComponent(PageHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -47,7 +53,7 @@ describe('A dialog on a phone', () => {
 
     it('should fill the window when full screen, its content too', async () => {
         await page.viewport(390, 844)
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbDialogModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbDialog()] })
         const fixture = TestBed.createComponent(PageHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

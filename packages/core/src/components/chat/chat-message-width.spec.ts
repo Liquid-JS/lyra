@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbChatComponent, NbChatMessageComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 const LONG = 'My invoice shows the wrong address, and the one before it did too, so could you check them both?'
 
@@ -21,7 +21,7 @@ const LONG = 'My invoice shows the wrong address, and the one before it did too,
   `,
     styleUrl: './chat-form-input.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbChatModule]
+    imports: [NbChatComponent, NbChatMessageComponent]
 })
 class ChatWidthHostComponent {
     readonly long = LONG
@@ -29,7 +29,7 @@ class ChatWidthHostComponent {
 
 describe('A chat message\'s bubble', () => {
     it('should grow to the room beside the avatar, or as wide as chat-message-max-width lets it', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(ChatWidthHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(ChatWidthHostComponent)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
         const bubble = (chat: string, index = 0) => element.querySelectorAll<HTMLElement>(`.${chat} nb-chat-message-text .text`)[index]
@@ -48,7 +48,7 @@ describe('A chat message\'s bubble', () => {
     })
 
     it('should be chat-message-gap from the next message', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(ChatWidthHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(ChatWidthHostComponent)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
         const messages = element.querySelectorAll<HTMLElement>('.narrow nb-chat-message')

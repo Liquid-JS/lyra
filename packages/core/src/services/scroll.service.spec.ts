@@ -5,10 +5,11 @@ import { TestBed, ComponentFixture, inject } from '@angular/core/testing'
 import {
     NbLayoutScrollService,
     NbScrollPosition,
-    NbLayoutModule,
     NbThemeService,
-    NbThemeModule,
-    NB_WINDOW
+    NB_WINDOW,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 let currentWindow: Window
@@ -32,7 +33,7 @@ let scrollService: NbLayoutScrollService
       }
     `
     ],
-    imports: [NbLayoutModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule]
 })
 class ScrollTestComponent {
     private readonly resizeElement = viewChild.required('resize', { read: ElementRef })
@@ -61,8 +62,8 @@ class ScrollTestComponent {
 describe('NbScrollService', () => {
     beforeEach(() => {
         fixture = TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbLayoutModule, ScrollTestComponent],
-            providers: [NbLayoutScrollService, NbThemeService, { provide: APP_BASE_HREF, useValue: '/' }]
+            imports: [RouterModule.forRoot([]), ScrollTestComponent],
+            providers: [provideNbTheme(), NbLayoutScrollService, NbThemeService, { provide: APP_BASE_HREF, useValue: '/' }]
         }).createComponent(ScrollTestComponent)
 
         componentInstance = fixture.componentInstance

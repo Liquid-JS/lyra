@@ -2,7 +2,13 @@ import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbCardModule, NbTabsetModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardHeaderComponent,
+    NbTabsetComponent,
+    NbTabComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -19,13 +25,13 @@ import { NbCardModule, NbTabsetModule, NbThemeModule } from '@liquid-js/lyr-core
       </nb-tabset>
     </nb-card>
   `,
-    imports: [NbCardModule, NbTabsetModule]
+    imports: [NbCardComponent, NbCardHeaderComponent, NbTabsetComponent, NbTabComponent]
 })
 class TabsetInCardHostComponent {}
 
 describe('A tabset in a card', () => {
     it('should pad its content as the card does, or as the tabset is given', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers: [provideRouter([])] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideRouter([])] })
         const fixture = TestBed.createComponent(TabsetInCardHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

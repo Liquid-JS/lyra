@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbChatComponent, NbChatMessageComponent, NbChatFormComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -16,7 +16,7 @@ import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
       <nb-chat-form />
     </nb-chat>
   `,
-    imports: [NbChatModule]
+    imports: [NbChatComponent, NbChatMessageComponent, NbChatFormComponent]
 })
 class ChatControlFlowHostComponent {
     readonly messages = [{ text: 'Is the order on its way?', reply: false }, { text: 'It left this morning.', reply: true }]
@@ -24,7 +24,7 @@ class ChatControlFlowHostComponent {
 
 describe('A chat\'s messages', () => {
     it('should show when control flow chooses each one, e.g. an @if in an @for', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(ChatControlFlowHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(ChatControlFlowHostComponent)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
 

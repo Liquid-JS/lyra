@@ -4,7 +4,7 @@ import { By } from '@angular/platform-browser'
 
 import { HTMLVideoAdapter } from '@videojs/media/dom'
 
-import { NbIconLibraries, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbIconLibraries, provideNbTheme } from '@liquid-js/lyr-core'
 import { nbMediaPlayerTexts } from './texts'
 import {
     NB_MEDIA_PLAYER_CONFIG,
@@ -131,8 +131,8 @@ describe('NbVideoComponent', () => {
             return () => cleanups++
         }
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
             providers: [
+                provideNbTheme(),
                 provideNbMediaPlayer(
                     withMediaEngines({ hls }),
                     withMediaExtensions(() => extension)
@@ -304,7 +304,7 @@ describe('NbAudioComponent', () => {
     const audio = () => element.querySelector('.media > audio') as HTMLAudioElement | null
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         useEmptyIcons()
         fixture = TestBed.createComponent(AudioHostComponent)
         element = fixture.nativeElement.querySelector('nb-audio')

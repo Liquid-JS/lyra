@@ -46,18 +46,6 @@ import { NbOptionComponent, NbOptionGroupComponent } from '@liquid-js/lyr-core/o
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbAutocompleteModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbAutocompleteModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * The input binds to a form control or `ngModel`:

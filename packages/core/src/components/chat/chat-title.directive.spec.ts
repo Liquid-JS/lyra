@@ -1,7 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Component, signal } from '@angular/core'
 import { By } from '@angular/platform-browser'
-import { NbThemeModule, NbChatModule, NbChatComponent } from '@liquid-js/lyr-core'
+import {
+    NbChatComponent,
+    NbChatMessageComponent,
+    NbChatFormComponent,
+    NbChatCustomMessageDirective,
+    NbChatTitleDirective,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -29,7 +36,7 @@ import { NbThemeModule, NbChatModule, NbChatComponent } from '@liquid-js/lyr-cor
       <nb-chat-form [dropFiles]="false" />
     </nb-chat>
   `,
-    imports: [NbChatModule]
+    imports: [NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatCustomMessageDirective, NbChatTitleDirective]
 })
 export class NbChatTitleTemplateTestComponent {
     messages = [
@@ -70,7 +77,8 @@ describe('NbChatTitleDirective', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule, NbChatTitleTemplateTestComponent]
+            imports: [NbChatTitleTemplateTestComponent],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbChatTitleTemplateTestComponent)
@@ -98,7 +106,7 @@ describe('NbChatTitleDirective', () => {
 
 @Component({
     template: '<nb-chat title="Support" noMessagesPlaceholder="Nothing here yet" />',
-    imports: [NbChatModule]
+    imports: [NbChatComponent]
 })
 class NbChatTextTitleTestComponent {}
 
@@ -106,7 +114,8 @@ describe('NbChatComponent text title', () => {
     // The texts take their own direction, without changing how the title is aligned in the header.
     it('should isolate the direction of the title and the empty placeholder', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule, NbChatTextTitleTestComponent]
+            imports: [NbChatTextTitleTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbChatTextTitleTestComponent)
         fixture.detectChanges()
@@ -120,7 +129,7 @@ describe('NbChatComponent text title', () => {
 
 @Component({
     template: '<nb-chat [title]="title()" />',
-    imports: [NbChatModule]
+    imports: [NbChatComponent]
 })
 class NbChatMessagesRegionTestComponent {
     readonly title = signal('Support')
@@ -130,7 +139,8 @@ describe('NbChatComponent messages', () => {
     // A Tab stop, so the messages scroll by keyboard in Safari too, named for screen readers.
     it('should make the messages a named, focusable log', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule, NbChatMessagesRegionTestComponent]
+            imports: [NbChatMessagesRegionTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbChatMessagesRegionTestComponent)
         fixture.detectChanges()
@@ -148,7 +158,7 @@ describe('NbChatComponent messages', () => {
 
 @Component({
     template: '<nb-chat><nb-chat-message message="Hi" sender="Alex Taylor" /></nb-chat>',
-    imports: [NbChatModule]
+    imports: [NbChatComponent, NbChatMessageComponent]
 })
 class NbChatUntitledTestComponent {}
 
@@ -156,7 +166,8 @@ describe('NbChatComponent without a title', () => {
     // A chat in a card whose header names it draws no empty header of its own.
     it('should have no header', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule, NbChatUntitledTestComponent]
+            imports: [NbChatUntitledTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbChatUntitledTestComponent)
         fixture.detectChanges()

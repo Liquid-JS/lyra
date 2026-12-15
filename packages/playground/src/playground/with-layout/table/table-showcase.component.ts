@@ -1,13 +1,28 @@
 import { DatePipe } from '@angular/common'
 import { Component } from '@angular/core'
 import {
-    NbCardModule,
-    NbDataTableModule,
-    NbInputModule,
     NbPaginationComponent,
     NbTagComponent,
     nbTableDataSource,
-    type NbComponentStatus
+    type NbComponentStatus,
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbNoDataRowDirective,
+    NbNoDataCellDirective,
+    NbSortDirective,
+    NbSortHeaderComponent,
+    NbInputDirective
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, type TableUser } from './table-users'
@@ -23,7 +38,7 @@ import { TABLE_USERS, type TableUser } from './table-users'
       gap: 1rem;
     }
   `,
-    imports: [DatePipe, NbCardModule, NbDataTableModule, NbInputModule, NbPaginationComponent, NbTagComponent]
+    imports: [DatePipe, NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbPaginationComponent, NbTagComponent]
 })
 export class TableShowcaseComponent {
     readonly columns = ['name', 'email', 'role', 'status', 'joined']

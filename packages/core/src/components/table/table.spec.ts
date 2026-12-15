@@ -1,7 +1,29 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbDataTableModule, NbPaginationComponent, nbTableDataSource, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbPaginationComponent,
+    nbTableDataSource,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbDetailRowDefDirective,
+    NbDetailRowComponent,
+    NbExpandRowDirective,
+    NbNoDataRowDirective,
+    NbNoDataCellDirective,
+    NbSelectColumnComponent,
+    NbSortDirective,
+    NbSortHeaderComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 interface User {
     id: number
@@ -36,7 +58,7 @@ const users: User[] = ['Jane Doe', 'John Smith', 'Alex Johnson', 'Sam Taylor', '
     </table>
     <nb-pagination [for]="source" />
   `,
-    imports: [NbDataTableModule, NbPaginationComponent]
+    imports: [NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbDetailRowDefDirective, NbDetailRowComponent, NbExpandRowDirective, NbNoDataRowDirective, NbNoDataCellDirective, NbSelectColumnComponent, NbSortDirective, NbSortHeaderComponent, NbPaginationComponent]
 })
 class TableHostComponent {
     readonly data = signal(users)
@@ -59,7 +81,8 @@ describe('nbTable', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), TableHostComponent] })
+        TestBed.configureTestingModule({ imports: [TableHostComponent],
+            providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(TableHostComponent)
         host = fixture.componentInstance
         document.body.appendChild(fixture.nativeElement)

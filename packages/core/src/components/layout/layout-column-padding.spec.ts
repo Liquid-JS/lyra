@@ -2,7 +2,13 @@ import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { page } from 'vitest/browser'
 
-import { NbLayoutModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent,
+    NbLayoutHeaderComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -27,7 +33,7 @@ import { NbLayoutModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './layout-safe-area.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutFooterComponent, NbLayoutHeaderComponent]
 })
 class PagesComponent {}
 
@@ -38,7 +44,7 @@ describe('A layout column\'s padding', () => {
 
     it('should be --nb-layout-padding at the window\'s width, which a page with --nb-layout-column-padding pads itself by', async () => {
         await page.viewport(1280, 800)
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(PagesComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(PagesComponent)
         document.body.appendChild(fixture.nativeElement)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
@@ -67,7 +73,7 @@ describe('A layout column\'s padding', () => {
 
     it('should line up a site\'s header and footer with the page by --nb-layout-gutter, at the window\'s width', async () => {
         await page.viewport(1280, 800)
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(PagesComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(PagesComponent)
         document.body.appendChild(fixture.nativeElement)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement

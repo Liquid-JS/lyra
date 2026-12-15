@@ -5,10 +5,10 @@ import { expectTypeOf } from 'vitest'
 import {
     NbBooleanInput,
     NbSelectComponent,
-    NbSelectModule,
     NbSelectValue,
-    NbThemeModule,
-    NbViewportRulerAdapter
+    NbViewportRulerAdapter,
+    NbOptionComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 interface City {
@@ -34,7 +34,7 @@ const BOSTON: City = { name: 'Boston' }
  * multiple select example), since unit tests compile templates without it.
  */
 @Component({
-    imports: [NbSelectModule],
+    imports: [NbSelectComponent, NbOptionComponent],
     template: `
     <nb-select class="single" [selected]="city()" (selectedChange)="single($event)">
       <nb-option [value]="london">London</nb-option>
@@ -92,8 +92,7 @@ describe('NbSelectComponent - selectedChange types', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
         fixture = TestBed.createComponent(NbSelectValueHostComponent)
         host = fixture.componentInstance

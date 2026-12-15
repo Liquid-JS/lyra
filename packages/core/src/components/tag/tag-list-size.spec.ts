@@ -1,7 +1,13 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbComponentSize, NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbComponentSize,
+    NbTagComponent,
+    NbTagListComponent,
+    NbTagInputDirective,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 const sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']
 
@@ -17,7 +23,7 @@ const sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']
     </nb-tag-list>
     <nb-tag text="Alone" class="alone" />
   `,
-    imports: [NbTagModule]
+    imports: [NbTagComponent, NbTagListComponent, NbTagInputDirective]
 })
 class TagSizesHostComponent {}
 
@@ -35,14 +41,14 @@ class TagSizesHostComponent {}
   `,
     styleUrl: './tag-list-size.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbTagModule]
+    imports: [NbTagComponent, NbTagListComponent, NbTagInputDirective]
 })
 class TagRowHostComponent {
     readonly sizes = sizes
 }
 
 describe('NbTagListComponent sizes', () => {
-    beforeEach(() => TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }))
+    beforeEach(() => TestBed.configureTestingModule({ providers: [provideNbTheme()] }))
 
     it("should give the tags placed in it its size, or its input's, unless they set one", async () => {
         const fixture = TestBed.createComponent(TagSizesHostComponent)

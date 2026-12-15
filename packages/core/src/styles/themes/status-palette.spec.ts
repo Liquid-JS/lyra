@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbButtonModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 const themes = ['default', 'palette-default', 'palette-lyra', 'palette-material', 'palette-grey']
 const shades = [100, 200, 300, 400, 500, 600, 700, 800, 900]
@@ -16,7 +16,7 @@ const shades = [100, 200, 300, 400, 500, 600, 700, 800, 900]
   `,
     styleUrl: './status-palette.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonModule]
+    imports: [NbButtonComponent]
 })
 class PaletteHostComponent {
     readonly themes = themes
@@ -61,7 +61,7 @@ describe('nb-status-palette', () => {
     const mean = (values: number[]) => values.reduce((sum, value) => sum + value) / values.length
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(PaletteHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

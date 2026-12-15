@@ -7,11 +7,12 @@ import { userEvent } from 'vitest/browser'
 import {
     NbComponentSize,
     NbComponentStatus,
-    NbInputModule,
-    NbThemeModule,
-    NbValidationModule,
     provideNbComponentDefaults,
-    provideNbTexts
+    provideNbTexts,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 import { NbColorPickerComponent } from '@liquid-js/lyr-extras/color-picker'
 
@@ -40,7 +41,7 @@ import { NbColorPickerComponent } from '@liquid-js/lyr-extras/color-picker'
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbColorPickerComponent, NbInputModule, ReactiveFormsModule, NbValidationModule]
+    imports: [NbColorPickerComponent, NbInputDirective, ReactiveFormsModule, NbValidationDirective, NbValidationErrorsComponent]
 })
 class ColorPickerHostComponent {
     readonly color = new FormControl<string | null>('#3366ff')
@@ -86,7 +87,7 @@ describe('NbColorPickerComponent', () => {
     const create = async (providers: Provider[] = []) => {
     // The dialog is in the overlay container, at the end of the document.
         document.body.classList.add('nb-theme-default')
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), ...providers] })
         fixture = TestBed.createComponent(ColorPickerHostComponent)
         host = fixture.componentInstance
         await render()
@@ -400,7 +401,7 @@ describe('NbColorPickerComponent', () => {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbColorPickerComponent, FormsModule, NbValidationModule]
+    imports: [NbColorPickerComponent, FormsModule, NbValidationDirective, NbValidationErrorsComponent]
 })
 class TemplateDrivenHostComponent {
     color: string | null = '#3366ff'
@@ -416,7 +417,7 @@ class TemplateDrivenHostComponent {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbColorPickerComponent, FormField, NbValidationModule]
+    imports: [NbColorPickerComponent, FormField, NbValidationDirective, NbValidationErrorsComponent]
 })
 class SignalFormsHostComponent {
     readonly model = signal<{ color: string | null }>({ color: '#3366ff' })
@@ -439,7 +440,7 @@ describe('NbColorPickerComponent in other forms', () => {
     }
 
     const create = async (host: new () => unknown) => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(host)
         await render()
         await render()

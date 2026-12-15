@@ -10,7 +10,7 @@ The sidebar is at the start by default, and `end` puts it on the other side; the
 <nb-sidebar end></nb-sidebar>
 ```
 
-The document direction is the fourth argument of `provideNbTheme` (or `NbThemeModule.forRoot`, which takes the same arguments): `NbLayoutDirection.LTR`, the default, or `NbLayoutDirection.RTL`.
+The document direction is the fourth argument of `provideNbTheme`: `NbLayoutDirection.LTR`, the default, or `NbLayoutDirection.RTL`.
 
 ```typescript
 import { NbLayoutDirection, provideNbTheme } from '@liquid-js/lyr-core';

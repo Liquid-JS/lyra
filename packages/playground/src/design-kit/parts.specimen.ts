@@ -5,7 +5,6 @@ import {
     NbCardFooterComponent,
     NbCardHeaderComponent,
     NbCardMediaDirective,
-    NbDataTableModule,
     NbIconComponent,
     NbListComponent,
     NbListItemActionsComponent,
@@ -19,7 +18,19 @@ import {
     NbUserComponent,
     nbTableDataSource,
     type NbMenuItem,
-    type NbTablePage
+    type NbTablePage,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbSortDirective,
+    NbSortHeaderComponent
 } from '@liquid-js/lyr-core'
 import { NEVER, Observable, of } from 'rxjs'
 
@@ -385,7 +396,18 @@ const MENU_KINDS: Record<string, string> = {
         NbTagComponent,
         NbIconComponent,
         NbUserComponent,
-        NbDataTableModule
+        NbHeaderCellDefDirective,
+        NbHeaderRowDefDirective,
+        NbColumnDefDirective,
+        NbCellDefDirective,
+        NbRowDefDirective,
+        NbHeaderCellDirective,
+        NbCellDirective,
+        NbHeaderRowComponent,
+        NbRowComponent,
+        NbTableComponent,
+        NbSortDirective,
+        NbSortHeaderComponent
     ]
 })
 export class PartsSpecimenComponent {

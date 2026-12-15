@@ -5,9 +5,11 @@ import {
     NbCardComponent,
     NbInputDirective,
     NbValidationError,
-    NbValidationModule,
     nbValidationParam,
-    provideNbValidation
+    provideNbValidation,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbValidationErrorDirective
 } from '@liquid-js/lyr-core'
 
 const reserved = ['admin', 'root']
@@ -29,7 +31,7 @@ function notReserved(control: AbstractControl): ValidationErrors | null {
             }
         })
     ],
-    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent, NbValidationErrorDirective]
 })
 export class ValidationMessagesComponent {
     readonly username = new FormControl('admin', [Validators.required, Validators.minLength(3), notReserved])

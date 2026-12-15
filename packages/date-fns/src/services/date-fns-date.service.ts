@@ -40,7 +40,7 @@ export class NbDateFnsDateService extends NbNativeDateService {
     protected resolveFormat(format: string): string {
         const resolved = format || this.options.format
         if (resolved === undefined) {
-            throw new Error('format is required when using NbDateFnsDateModule')
+            throw new Error('format is required when using provideNbDateFnsDate')
         }
         return resolved
     }

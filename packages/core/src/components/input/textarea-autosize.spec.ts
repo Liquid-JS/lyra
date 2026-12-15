@@ -2,7 +2,12 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { FormsModule } from '@angular/forms'
 
-import { NbFormFieldModule, NbInputModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbInputDirective,
+    NbTextareaAutosizeDirective,
+    NbFormFieldComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -19,7 +24,7 @@ import { NbFormFieldModule, NbInputModule, NbThemeModule } from '@liquid-js/lyr-
   `,
     styleUrl: './input-alignment.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbInputModule, NbFormFieldModule, FormsModule]
+    imports: [NbInputDirective, NbTextareaAutosizeDirective, NbFormFieldComponent, FormsModule]
 })
 class AutosizeHostComponent {
     readonly text = signal('One line')
@@ -32,7 +37,7 @@ describe('NbTextareaAutosizeDirective', () => {
     afterEach(() => vi.restoreAllMocks())
 
     const create = async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(AutosizeHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(AutosizeHostComponent)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
         const height = (selector: string) => (element.querySelector(selector) as HTMLTextAreaElement).offsetHeight

@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import { userEvent } from 'vitest/browser'
 
-import { NbInputModule, NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbInputDirective, NbTagListComponent, NbTagInputDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -19,7 +19,7 @@ import { NbInputModule, NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './tag-list-size.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbInputModule, NbTagModule, ReactiveFormsModule]
+    imports: [NbInputDirective, NbTagListComponent, NbTagInputDirective, ReactiveFormsModule]
 })
 class TagStatesHostComponent {
     readonly tags = new FormControl<string[]>(['Design'])
@@ -49,7 +49,7 @@ describe('nb-tag-list with an input, by state', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(TagStatesHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

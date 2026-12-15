@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCalendarModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCalendarComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -11,7 +11,7 @@ import { NbCalendarModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './calendar-corners.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCalendarModule]
+    imports: [NbCalendarComponent]
 })
 class WeekdaysHostComponent {
     readonly date = new Date(2026, 11, 5)
@@ -19,7 +19,7 @@ class WeekdaysHostComponent {
 
 describe('A calendar\'s weekday names', () => {
     it('should take their font, case and letter spacing from the theme', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(WeekdaysHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(WeekdaysHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         const day = getComputedStyle((fixture.nativeElement as HTMLElement).querySelector('nb-calendar-days-names .day') as HTMLElement)

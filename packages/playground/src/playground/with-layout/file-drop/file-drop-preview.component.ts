@@ -4,8 +4,9 @@ import {
     NbButtonComponent,
     NbCardBodyComponent,
     NbCardComponent,
-    NbFileDropModule,
-    NbIconComponent
+    NbIconComponent,
+    NbFileDropComponent,
+    NbFileDropPreviewDirective
 } from '@liquid-js/lyr-core'
 
 const uploadedLogo =
@@ -23,7 +24,8 @@ const uploadedLogo =
         ReactiveFormsModule,
         NbCardComponent,
         NbCardBodyComponent,
-        NbFileDropModule,
+        NbFileDropComponent,
+        NbFileDropPreviewDirective,
         NbButtonComponent,
         NbIconComponent
     ]

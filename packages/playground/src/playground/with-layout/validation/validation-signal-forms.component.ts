@@ -1,6 +1,13 @@
 import { Component, signal } from '@angular/core'
 import { email, form, FormField, FormRoot, required } from '@angular/forms/signals'
-import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbInputDirective, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-validation-signal-forms',
@@ -13,7 +20,8 @@ import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbInputDirecti
         NbCardBodyComponent,
         NbInputDirective,
         NbButtonComponent,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent
     ]
 })
 export class ValidationSignalFormsComponent {

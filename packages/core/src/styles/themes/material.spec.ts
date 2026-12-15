@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbButtonModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 const themes = ['material-light', 'material-dark']
 const statuses = ['primary', 'success', 'info', 'warning', 'danger']
@@ -19,7 +19,7 @@ const statuses = ['primary', 'success', 'info', 'warning', 'danger']
   `,
     styleUrl: './material.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonModule]
+    imports: [NbButtonComponent]
 })
 class MaterialHostComponent {
     readonly themes = themes
@@ -43,7 +43,7 @@ describe('Material themes', () => {
     let fixture: ComponentFixture<MaterialHostComponent>
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(MaterialHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

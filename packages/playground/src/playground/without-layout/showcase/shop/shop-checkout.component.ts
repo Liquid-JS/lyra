@@ -18,7 +18,8 @@ import {
     NbStepperComponent,
     NbStepperNextDirective,
     NbStepperPreviousDirective,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 import { NbMaskDirective } from '@liquid-js/lyr-extras/mask'
 
@@ -51,7 +52,8 @@ import { ShopPictureComponent } from './parts/shop-picture.component'
         NbStepperComponent,
         NbStepperNextDirective,
         NbStepperPreviousDirective,
-        NbValidationModule,
+        NbValidationDirective,
+        NbValidationErrorsComponent,
         ReactiveFormsModule,
         RouterLink,
         ShopOrderSummaryComponent,

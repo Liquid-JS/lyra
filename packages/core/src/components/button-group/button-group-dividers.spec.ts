@@ -1,7 +1,7 @@
 import { Component, input, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbButtonGroupModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonGroupComponent, NbButtonToggleDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -16,7 +16,7 @@ import { NbButtonGroupModule, NbThemeModule } from '@liquid-js/lyr-core'
     `,
     styleUrl: './button-group-dividers.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonGroupModule]
+    imports: [NbButtonGroupComponent, NbButtonToggleDirective]
 })
 class GroupHostComponent {
     readonly dir = input('ltr')
@@ -24,7 +24,7 @@ class GroupHostComponent {
 
 describe('A button group\'s dividers', () => {
     async function render(dir: string) {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(GroupHostComponent)
         fixture.componentRef.setInput('dir', dir)
         document.body.appendChild(fixture.nativeElement)

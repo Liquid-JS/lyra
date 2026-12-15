@@ -2,7 +2,7 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { page } from 'vitest/browser'
 
-import { NbStepperModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbStepperComponent, NbStepComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -17,7 +17,7 @@ import { NbStepperModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './stepper-compact.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbStepperModule]
+    imports: [NbStepperComponent, NbStepComponent]
 })
 class CompactHostComponent {
     readonly compact = signal(true)
@@ -28,7 +28,7 @@ describe('A stepper on a phone', () => {
 
     async function render(compact: boolean) {
         await page.viewport(390, 844)
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(CompactHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(CompactHostComponent)
         fixture.componentInstance.compact.set(compact)
         fixture.detectChanges()
         await fixture.whenStable()

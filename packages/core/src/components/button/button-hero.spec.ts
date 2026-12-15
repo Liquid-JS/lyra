@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbButtonModule, NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonComponent, NbTagComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // Each theme applies in an element with its class.
@@ -17,7 +17,7 @@ import { NbButtonModule, NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './button-hero.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonModule, NbTagModule]
+    imports: [NbButtonComponent, NbTagComponent]
 })
 class HeroHostComponent {}
 
@@ -27,7 +27,7 @@ describe('Hero gradient', () => {
     const backgroundImage = (selector: string) => getComputedStyle(element.querySelector(selector) as HTMLElement).backgroundImage
 
     beforeEach(async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(HeroHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(HeroHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         element = fixture.nativeElement as HTMLElement

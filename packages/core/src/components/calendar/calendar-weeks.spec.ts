@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCalendarModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCalendarComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -11,7 +11,7 @@ import { NbCalendarModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './calendar-corners.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCalendarModule]
+    imports: [NbCalendarComponent]
 })
 class WeeksHostComponent {
     readonly date = new Date(2026, 10, 25)
@@ -19,7 +19,7 @@ class WeeksHostComponent {
 
 describe('A calendar of weeks', () => {
     it('should show the weeks from the visible date\'s, across months, and move by them', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(WeeksHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(WeeksHostComponent)
         await fixture.whenStable()
         fixture.detectChanges()
         const element = fixture.nativeElement as HTMLElement

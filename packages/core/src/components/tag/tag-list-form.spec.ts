@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'
 
 import { COMMA, ENTER } from '@angular/cdk/keycodes'
-import { NbTagModule, NbThemeModule, NbValidationModule } from '@liquid-js/lyr-core'
+import { NbTagListComponent, NbTagInputDirective, NbValidationDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -11,7 +11,7 @@ import { NbTagModule, NbThemeModule, NbValidationModule } from '@liquid-js/lyr-c
       <input nbTagInput aria-label="Emails" [separatorKeys]="separators" />
     </nb-tag-list>
   `,
-    imports: [ReactiveFormsModule, NbTagModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbTagListComponent, NbTagInputDirective, NbValidationDirective]
 })
 class TagFormHostComponent {
     readonly control = new FormControl<string[]>(['a@example.com'], Validators.required)
@@ -45,7 +45,7 @@ describe('NbTagListComponent as a form control', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(TagFormHostComponent)
         host = fixture.componentInstance
         await render()

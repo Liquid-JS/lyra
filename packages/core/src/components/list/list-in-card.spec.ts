@@ -1,7 +1,14 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCardModule, NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardHeaderComponent,
+    NbListComponent,
+    NbListItemComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -38,13 +45,13 @@ import { NbCardModule, NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './list-item-layout.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCardModule, NbListModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent]
 })
 class ListInCardHostComponent {}
 
 describe('nb-list in a card', () => {
     async function borders(list: string) {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(
             ListInCardHostComponent
         )
         fixture.detectChanges()
@@ -73,7 +80,7 @@ describe('nb-list in a card', () => {
     })
 
     it('should start its items where the card\'s header text does, also in a card in another card\'s body', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(
             ListInCardHostComponent
         )
         fixture.detectChanges()

@@ -3,12 +3,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 
 import {
-    NbCheckboxModule,
-    NbFileDropModule,
-    NbSliderModule,
-    NbTagModule,
-    NbThemeModule,
-    NbToggleModule
+    NbCheckboxComponent,
+    NbToggleComponent,
+    NbSliderComponent,
+    NbFileDropComponent,
+    NbTagListComponent,
+    NbTagInputDirective,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 // The same control with both a `disabled` input and a form control: whichever changed last wins, in every control.
@@ -20,7 +21,7 @@ import {
     <nb-file-drop [formControl]="files" [disabled]="disabled()" />
     <nb-tag-list [formControl]="tags" [disabled]="disabled()"><input nbTagInput /></nb-tag-list>
   `,
-    imports: [ReactiveFormsModule, NbCheckboxModule, NbToggleModule, NbSliderModule, NbFileDropModule, NbTagModule]
+    imports: [ReactiveFormsModule, NbCheckboxComponent, NbToggleComponent, NbSliderComponent, NbFileDropComponent, NbTagListComponent, NbTagInputDirective]
 })
 class DisabledHostComponent {
     readonly disabled = signal(false)
@@ -55,7 +56,8 @@ describe('disabled controls', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), DisabledHostComponent] })
+        TestBed.configureTestingModule({ imports: [DisabledHostComponent],
+            providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(DisabledHostComponent)
         await render()
     })

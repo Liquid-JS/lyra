@@ -5,10 +5,10 @@ import {
     NB_PREFERENCE_STORAGE,
     NbPreferenceStorage,
     NbContentSizeSwitcherComponent,
-    NbThemeModule,
     NbThemeSelectComponent,
     NbThemeService,
-    NbThemeOptions
+    NbThemeOptions,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 const themes: NbThemeOptions['themes'] = [
@@ -59,8 +59,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve))
 
 function createService(options: NbThemeOptions, storage = fakeStorage()) {
     TestBed.configureTestingModule({
-        imports: [NbThemeModule.forRoot(options)],
-        providers: [{ provide: NB_PREFERENCE_STORAGE, useValue: storage }]
+        providers: [provideNbTheme(options), { provide: NB_PREFERENCE_STORAGE, useValue: storage }]
     })
     return TestBed.inject(NbThemeService)
 }
@@ -155,8 +154,8 @@ describe('nb-theme-select', () => {
     it('should offer System and the declared themes, named, and change the theme', async () => {
         fakeSystem(false)
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot({ name: 'default', themes }), ThemeSelectHostComponent],
-            providers: [{ provide: NB_PREFERENCE_STORAGE, useValue: fakeStorage() }]
+            imports: [ThemeSelectHostComponent],
+            providers: [provideNbTheme({ name: 'default', themes }), { provide: NB_PREFERENCE_STORAGE, useValue: fakeStorage() }]
         })
         const fixture = TestBed.createComponent(ThemeSelectHostComponent)
         document.body.appendChild(fixture.nativeElement)
@@ -194,8 +193,8 @@ describe('nb-content-size-switcher', () => {
 
     it('should offer each size as a named button with an "A" in its size, and set it', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), ContentSizeHostComponent],
-            providers: [{ provide: NB_PREFERENCE_STORAGE, useValue: fakeStorage() }]
+            imports: [ContentSizeHostComponent],
+            providers: [provideNbTheme(), { provide: NB_PREFERENCE_STORAGE, useValue: fakeStorage() }]
         })
         const fixture = TestBed.createComponent(ContentSizeHostComponent)
         fixture.detectChanges()

@@ -8,8 +8,7 @@ import {
     NbCalendarPickerRowComponent,
     NbCalendarDayCellComponent,
     NbDateService,
-    NbNativeDateService,
-    NbCalendarKitModule
+    NbNativeDateService
 } from '@liquid-js/lyr-core'
 
 describe('Component: NbCalendarPickerRow', () => {
@@ -21,7 +20,6 @@ describe('Component: NbCalendarPickerRow', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbCalendarKitModule],
             providers: [DatePipe, { provide: NbDateService, useClass: NbNativeDateService }],
             schemas: [NO_ERRORS_SCHEMA]
         })

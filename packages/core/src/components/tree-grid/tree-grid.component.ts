@@ -45,26 +45,25 @@ import { injectNbDefaults, NbContainerAppearance, NB_WINDOW, NbPlatform, ɵconve
  *
  * ### Installation
  *
- * Import `NbTreeGridModule` into your standalone component:
+ * Import the parts your template uses into your standalone component, e.g. for a grid with a header row:
  * ```ts
  * @Component({
- *   imports: [NbTreeGridModule],
+ *   imports: [
+ *     NbTreeGridComponent,
+ *     NbTreeGridHeaderRowDefDirective,
+ *     NbTreeGridHeaderRowComponent,
+ *     NbTreeGridRowDefDirective,
+ *     NbTreeGridRowComponent,
+ *     NbTreeGridColumnDefDirective,
+ *     NbTreeGridHeaderCellDefDirective,
+ *     NbTreeGridHeaderCellDirective,
+ *     NbTreeGridCellDefDirective,
+ *     NbTreeGridCellDirective,
+ *   ],
  * })
  * export class PageComponent { }
  * ```
- *
- * With NgModules:
- *
- * Import `NbTreeGridModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbTreeGridModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
+ * Sorting and filtering add `NbSortDirective` and `NbSortHeaderComponent`, and `NbFilterInputDirective`.
  *
  * ### Usage
  *

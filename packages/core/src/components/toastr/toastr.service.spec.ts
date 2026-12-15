@@ -10,9 +10,6 @@ import {
     NbGlobalLogicalPosition,
     NbGlobalPhysicalPosition,
     NbToast,
-    NbToastrModule,
-    NbThemeModule,
-    NbLayoutModule,
     NbToastrConfig,
     NB_TOASTR_CONFIG,
     NbOverlayService,
@@ -20,7 +17,11 @@ import {
     NbPositionHelper,
     NB_DOCUMENT,
     NbLayoutDirection,
-    NbLayoutDirectionService
+    NbLayoutDirectionService,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    provideNbTheme,
+    provideNbToastr
 } from '@liquid-js/lyr-core'
 
 function query<T extends Element>(selector: string) {
@@ -38,7 +39,7 @@ function query<T extends Element>(selector: string) {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule, NbToastrModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule]
 })
 export class NbToastrTestComponent {
     private readonly toastrService = inject(NbToastrService)
@@ -59,11 +60,9 @@ describe('toastr-component', () => {
         await TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbToastrModule.forRoot(),
                 NbToastrTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbToastr()]
         }).compileComponents()
 
         fixture = TestBed.createComponent(NbToastrTestComponent)
@@ -220,12 +219,9 @@ describe('toastr actions', () => {
         await TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbToastrModule.forRoot(),
                 NbToastrTestComponent
             ],
-            providers: [{ provide: ErrorHandler, useValue: { handleError: (error: unknown) => errors.push(error) } }]
+            providers: [provideNbTheme(), provideNbToastr(), { provide: ErrorHandler, useValue: { handleError: (error: unknown) => errors.push(error) } }]
         }).compileComponents()
         fixture = TestBed.createComponent(NbToastrTestComponent)
     })

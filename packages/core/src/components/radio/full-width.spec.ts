@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCheckboxComponent, NbRadioComponent, NbRadioGroupComponent, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCheckboxComponent, NbRadioComponent, NbRadioGroupComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -21,7 +21,8 @@ class RowsComponent {}
 
 describe('A full-width radio or checkbox', () => {
     it('should span its row, its content reaching the row\'s end, and be checked from there', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), RowsComponent] })
+        TestBed.configureTestingModule({ imports: [RowsComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(RowsComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

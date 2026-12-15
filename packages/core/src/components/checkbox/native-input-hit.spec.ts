@@ -1,7 +1,13 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCheckboxModule, NbRadioModule, NbThemeModule, NbToggleModule } from '@liquid-js/lyr-core'
+import {
+    NbCheckboxComponent,
+    NbRadioComponent,
+    NbRadioGroupComponent,
+    NbToggleComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -15,13 +21,13 @@ import { NbCheckboxModule, NbRadioModule, NbThemeModule, NbToggleModule } from '
   `,
     styleUrl: './native-input-hit.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCheckboxModule, NbRadioModule, NbToggleModule]
+    imports: [NbCheckboxComponent, NbRadioComponent, NbRadioGroupComponent, NbToggleComponent]
 })
 class NativeInputHostComponent {}
 
 describe('A checkbox\'s, radio button\'s and switch\'s native input', () => {
     it('should take a click at its own middle, as a test clicking it by its role does', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NativeInputHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

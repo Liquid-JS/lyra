@@ -1,6 +1,26 @@
 import { Component } from '@angular/core'
 import { delay, Observable, of } from 'rxjs'
-import { NbCardModule, NbDataTableModule, NbListModule, nbTableDataSource, NbTablePage, NbTableQuery } from '@liquid-js/lyr-core'
+import {
+    nbTableDataSource,
+    NbTablePage,
+    NbTableQuery,
+    NbCardComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbNoDataRowDirective,
+    NbNoDataCellDirective,
+    NbSortDirective,
+    NbSortHeaderComponent,
+    NbInfiniteListDirective
+} from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, TableUser } from './table-users'
 
@@ -49,7 +69,7 @@ function fetchUsers({ page, pageSize, sort }: NbTableQuery<void>): Observable<Nb
       overflow: auto;
     }
   `,
-    imports: [NbCardModule, NbDataTableModule, NbListModule]
+    imports: [NbCardComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInfiniteListDirective]
 })
 export class TableInfiniteComponent {
     readonly columns = ['name', 'city', 'role']

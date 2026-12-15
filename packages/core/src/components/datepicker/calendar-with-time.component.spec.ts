@@ -2,11 +2,16 @@ import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { RouterModule } from '@angular/router'
-import { NbDatepickerModule, NbThemeModule, NbTimepickerModule } from '@liquid-js/lyr-core'
+import {
+    NbCalendarWithTimeComponent,
+    provideNbTheme,
+    provideNbDatepicker,
+    provideNbTimepicker
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: '<nb-calendar-with-time [(date)]="date" />',
-    imports: [RouterModule, NbDatepickerModule, NbTimepickerModule]
+    imports: [RouterModule, NbCalendarWithTimeComponent]
 })
 class NbCalendarWithTimeTestComponent {
     date = new Date(2025, 9, 23, 9, 15)
@@ -17,11 +22,9 @@ describe('Component: NbCalendarWithTimeComponent', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbDatepickerModule.forRoot(),
-                NbTimepickerModule.forRoot(),
                 NbCalendarWithTimeTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbDatepicker(), provideNbTimepicker()]
         })
         const fixture = TestBed.createComponent(NbCalendarWithTimeTestComponent)
         fixture.detectChanges()

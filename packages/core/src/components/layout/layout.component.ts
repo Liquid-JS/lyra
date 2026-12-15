@@ -46,18 +46,6 @@ import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThe
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbLayoutModule` to your app module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbLayoutModule,
- *   ],
- * })
- * export class AppModule { }
- * ```
  * ### Usage
  * The layout is at least as tall as the view port (`layout-min-height`). The page scrolls as a whole by default;
  * with `withScroll`, the layout's own container scrolls instead, so the body has no scrollbar. `windowMode` turns

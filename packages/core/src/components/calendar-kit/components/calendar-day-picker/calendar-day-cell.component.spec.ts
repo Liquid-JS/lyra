@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { DatePipe } from '@angular/common'
 
-import { NbCalendarDayCellComponent, NbDateService, NbNativeDateService, NbCalendarKitModule } from '@liquid-js/lyr-core'
+import { NbCalendarDayCellComponent, NbDateService, NbNativeDateService } from '@liquid-js/lyr-core'
 
 describe('Component: NbCalendarDayCell', () => {
     let component: NbCalendarDayCellComponent<Date>
@@ -11,7 +11,6 @@ describe('Component: NbCalendarDayCell', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbCalendarKitModule],
             providers: [DatePipe, NbNativeDateService, { provide: NbDateService, useExisting: NbNativeDateService }]
         })
         fixture = TestBed.createComponent<NbCalendarDayCellComponent<Date>>(NbCalendarDayCellComponent)

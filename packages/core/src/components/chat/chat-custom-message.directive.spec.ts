@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { NbChatModule, NbThemeModule, NbChatCustomMessageService } from '@liquid-js/lyr-core'
+import { NbChatCustomMessageService, NbChatCustomMessageDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-custom-message-directive-test',
@@ -9,7 +9,7 @@ import { NbChatModule, NbThemeModule, NbChatCustomMessageService } from '@liquid
       <p>Hello world</p>
     </div>
   `,
-    imports: [NbChatModule]
+    imports: [NbChatCustomMessageDirective]
 })
 export class NbCustomMessageTestComponent {
     customMessageType = 'simpleMessageType'
@@ -21,8 +21,8 @@ describe('Directive chat-custom-message-directive: NbCustomMessageTestComponent'
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule, NbCustomMessageTestComponent],
-            providers: [NbChatCustomMessageService]
+            imports: [NbCustomMessageTestComponent],
+            providers: [provideNbTheme(), NbChatCustomMessageService]
         })
 
         fixture = TestBed.createComponent(NbCustomMessageTestComponent)

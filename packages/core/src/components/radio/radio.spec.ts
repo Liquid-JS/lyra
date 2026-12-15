@@ -13,7 +13,7 @@ import {
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import { By } from '@angular/platform-browser'
 
-import { NbThemeModule, NbRadioModule, NbRadioComponent, NbRadioGroupComponent, NB_DOCUMENT } from '@liquid-js/lyr-core'
+import { NbRadioComponent, NbRadioGroupComponent, NB_DOCUMENT, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-radio-test',
@@ -24,7 +24,7 @@ import { NbThemeModule, NbRadioModule, NbRadioComponent, NbRadioGroupComponent, 
       <nb-radio value="3" disabled>3</nb-radio>
     </nb-radio-group>
   `,
-    imports: [NbRadioModule]
+    imports: [NbRadioComponent, NbRadioGroupComponent]
 })
 export class NbRadioTestComponent {
     readonly value = input<any>()
@@ -41,7 +41,7 @@ export class NbRadioTestComponent {
       }
     </nb-radio-group>
   `,
-    imports: [NbRadioModule, ReactiveFormsModule]
+    imports: [NbRadioComponent, NbRadioGroupComponent, ReactiveFormsModule]
 })
 export class NbRadioWithDynamicValuesTestComponent {
     readonly radioValues = signal<number[]>([])
@@ -64,7 +64,7 @@ export class NbRadioWithDynamicValuesTestComponent {
       <nb-radio checked value="2" />
     </nb-radio-group>
   `,
-    imports: [NbRadioModule, ReactiveFormsModule]
+    imports: [NbRadioComponent, NbRadioGroupComponent, ReactiveFormsModule]
 })
 export class NbTwoRadioGroupsComponent {
     readonly firstGroup = viewChild.required('firstGroup', { read: NbRadioGroupComponent })
@@ -79,7 +79,7 @@ export class NbTwoRadioGroupsComponent {
       <nb-radio value="2" />
     </nb-radio-group>
   `,
-    imports: [NbRadioModule, ReactiveFormsModule]
+    imports: [NbRadioComponent, NbRadioGroupComponent, ReactiveFormsModule]
 })
 export class NbFormsIntegrationComponent {
     readonly radioGroup = viewChild.required(NbRadioGroupComponent)
@@ -92,8 +92,8 @@ describe('radio', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbRadioModule, NbRadioTestComponent],
-            providers: [{ provide: NB_DOCUMENT, useValue: document }]
+            imports: [NbRadioTestComponent],
+            providers: [provideNbTheme(), { provide: NB_DOCUMENT, useValue: document }]
         })
 
         fixture = TestBed.createComponent(NbRadioTestComponent)
@@ -126,14 +126,12 @@ describe('NbRadioGroupComponent', () => {
     beforeEach(async () => {
         TestBed.configureTestingModule({
             imports: [
-                NbThemeModule.forRoot(),
-                NbRadioModule,
                 ReactiveFormsModule,
                 NbRadioWithDynamicValuesTestComponent,
                 NbTwoRadioGroupsComponent,
                 NbFormsIntegrationComponent
             ],
-            providers: [{ provide: NB_DOCUMENT, useValue: document }]
+            providers: [provideNbTheme(), { provide: NB_DOCUMENT, useValue: document }]
         })
 
         fixture = TestBed.createComponent(NbRadioWithDynamicValuesTestComponent)
@@ -346,7 +344,7 @@ class NbRadioGroupLoopTestComponent {
 
 describe('NbRadioGroupComponent with radios rendered in a loop', () => {
     it('should render the group name in its radios from the first change detection', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbRadioGroupLoopTestComponent)
         fixture.detectChanges()
         // The group applies its value to the radios in a microtask, which schedules the next render.
@@ -377,7 +375,7 @@ class NbRadioGroupTwiceTestComponent {
 
 describe('NbRadioGroupComponent without a name', () => {
     it('should give its radios a name of its own, so a copy of it checks its radios too', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbRadioGroupTwiceTestComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -418,7 +416,7 @@ class NbRadioCheckedTestComponent {
 
 describe('NbRadioComponent checkedChange', () => {
     it('should tell when it is checked, and when another radio of its group unchecks it', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbRadioCheckedTestComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

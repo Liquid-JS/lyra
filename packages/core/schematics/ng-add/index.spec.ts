@@ -170,32 +170,36 @@ describe('ng-add', () => {
         })
     })
 
-    it('should register NbThemeModule.forRoot()', async () => {
+    it('should provide the theme in the root module', async () => {
         const tree = await runSetupSchematic()
         const appModuleContent = await getAppModuleContent(tree)
-        expect(appModuleContent).toContain('NbThemeModule.forRoot({ name: \'default\' })')
+        expect(appModuleContent).toContain('provideNbTheme({ name: \'default\' })')
+        expect(appModuleContent).toMatch(/import \{ provideNbTheme\b[^}]*\} from '@liquid-js\/lyr-core';/)
     })
 
-    it('should register NbThemeModule with specified theme', async () => {
+    it('should provide the specified theme in the root module', async () => {
         const tree = await runSetupSchematic({ theme: 'cosmic' })
         const appModuleContent = await getAppModuleContent(tree)
 
-        expect(appModuleContent).toContain('NbThemeModule.forRoot({ name: \'cosmic\' })')
+        expect(appModuleContent).toContain('provideNbTheme({ name: \'cosmic\' })')
     })
 
-    it('should register NbLayoutModule', async () => {
+    it('should provide the icons and the router in the root module', async () => {
         const tree = await runSetupSchematic()
         const appModuleContent = await getAppModuleContent(tree)
 
-        expect(appModuleContent).toContain('NbLayoutModule')
+        expect(appModuleContent).toContain('provideNbIcons()')
+        expect(appModuleContent).toContain('provideRouter([])')
     })
 
-    it('should create AppRoutingModule if no Router already registered', async () => {
+    it('should import the layout components in the root module, and no Lyra module', async () => {
         const tree = await runSetupSchematic()
         const appModuleContent = await getAppModuleContent(tree)
 
-        expect(appModuleContent).toContain('AppRoutingModule')
-        expect(tree.files).toContain('/projects/app/src/app/app-routing.module.ts')
+        expect(appModuleContent).toContain('NbLayoutComponent')
+        expect(appModuleContent).toContain('NbLayoutColumnComponent')
+        expect(appModuleContent).not.toMatch(/Nb\w*Module/)
+        expect(tree.files).not.toContain('/projects/app/src/app/app-routing.module.ts')
     })
 
     it('should register inline theme if no theme already registered', async () => {

@@ -2,8 +2,16 @@ import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
 import { config } from 'rxjs'
-import { NbDatepickerModule, NbLayoutModule, NbThemeModule } from '@liquid-js/lyr-core'
-import { NbDateFnsDateModule } from '@liquid-js/lyr-date-fns'
+import {
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbDatepickerDirective,
+    NbDatepickerComponent,
+    NbRangepickerComponent,
+    provideNbTheme,
+    provideNbDatepicker
+} from '@liquid-js/lyr-core'
+import { provideNbDateFnsDate } from '@liquid-js/lyr-date-fns'
 
 @Component({
     selector: 'nb-datepicker-format-test',
@@ -15,7 +23,7 @@ import { NbDateFnsDateModule } from '@liquid-js/lyr-date-fns'
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule, NbDatepickerModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule, NbDatepickerDirective, NbDatepickerComponent]
 })
 class NbDatepickerFormatTestComponent {
     readonly format = signal('MM/dd/yyyy')
@@ -31,7 +39,7 @@ class NbDatepickerFormatTestComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule, NbDatepickerModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule, NbDatepickerDirective, NbRangepickerComponent]
 })
 class NbRangepickerFormatTestComponent {
     readonly format = signal('MM/dd/yyyy')
@@ -45,12 +53,10 @@ describe('nb-datepicker format change with date-fns', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbDatepickerModule.forRoot(),
-                NbDateFnsDateModule.forRoot({}),
-                NbDatepickerFormatTestComponent, NbRangepickerFormatTestComponent
-            ]
+                NbDatepickerFormatTestComponent,
+                NbRangepickerFormatTestComponent
+            ],
+            providers: [provideNbTheme(), provideNbDatepicker(), provideNbDateFnsDate({})]
         })
         fixture = TestBed.createComponent(NbDatepickerFormatTestComponent)
         fixture.detectChanges()

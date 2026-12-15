@@ -48,18 +48,6 @@ export interface NbBadge {
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbBadgeModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbBadgeModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * Badge with default position and status(color):

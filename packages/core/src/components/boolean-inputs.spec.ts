@@ -4,16 +4,15 @@ import { RouterModule } from '@angular/router'
 
 import {
     NbCalendarComponent,
-    NbCalendarModule,
-    NbCardModule,
     NbChatFormComponent,
-    NbChatModule,
     NbFlipCardComponent,
     NbPopoverDirective,
-    NbPopoverModule,
-    NbThemeModule,
     NbTooltipDirective,
-    NbTooltipModule
+    NbCardComponent,
+    NbCardFrontComponent,
+    NbCardBackComponent,
+    provideNbTheme,
+    provideNbChat
 } from '@liquid-js/lyr-core'
 
 // Flags written as plain attributes: on their own they turn on, and "false" turns them off.
@@ -28,7 +27,7 @@ import {
     <button nbTooltip="Tip" nbTooltipDisabled>Tooltip</button>
     <button nbPopover="Popover" nbPopoverDisabled>Popover</button>
   `,
-    imports: [NbChatModule, NbCalendarModule, NbCardModule, NbTooltipModule, NbPopoverModule]
+    imports: [NbChatFormComponent, NbCalendarComponent, NbCardComponent, NbFlipCardComponent, NbCardFrontComponent, NbCardBackComponent, NbTooltipDirective, NbPopoverDirective]
 })
 class BooleanAttributesHostComponent {
     readonly chatForm = viewChild.required(NbChatFormComponent)
@@ -41,7 +40,8 @@ class BooleanAttributesHostComponent {
 describe('boolean inputs', () => {
     it('should read plain attributes as flags', async () => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbChatModule.forRoot()]
+            imports: [RouterModule.forRoot([])],
+            providers: [provideNbTheme(), provideNbChat()]
         })
         const fixture = TestBed.createComponent(BooleanAttributesHostComponent)
         fixture.detectChanges()

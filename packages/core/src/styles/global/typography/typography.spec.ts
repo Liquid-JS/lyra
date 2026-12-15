@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbThemeModule } from '@liquid-js/lyr-core'
+import { provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -19,7 +19,7 @@ class CodeHostComponent {}
 
 describe('Code', () => {
     it('should be in the theme\'s code font: inline in its text\'s size, a block in the code typography', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(CodeHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(CodeHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
@@ -56,7 +56,7 @@ class LabelHostComponent {}
 
 describe('Label', () => {
     it('should be in the label colour, the hint colour unless a theme sets its own', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(LabelHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(LabelHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement

@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbButtonModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -18,7 +18,7 @@ import { NbButtonModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './shared-aliases.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonModule]
+    imports: [NbButtonComponent]
 })
 class SharedAliasesHostComponent {}
 
@@ -42,7 +42,8 @@ describe('theme variables shared between themes', () => {
         getComputedStyle(element(selector)).getPropertyValue(`--${name}`).trim()
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), SharedAliasesHostComponent] })
+        TestBed.configureTestingModule({ imports: [SharedAliasesHostComponent],
+            providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(SharedAliasesHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

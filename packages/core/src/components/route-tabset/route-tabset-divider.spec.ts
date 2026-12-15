@@ -2,7 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbRouteTab, NbRouteTabsetModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbRouteTab, NbRouteTabsetComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -14,7 +14,7 @@ import { NbRouteTab, NbRouteTabsetModule, NbThemeModule } from '@liquid-js/lyr-c
     `,
     styleUrl: './route-tabset-divider.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbRouteTabsetModule]
+    imports: [NbRouteTabsetComponent]
 })
 class RouteDividerHostComponent {
     readonly tabs: NbRouteTab[] = [
@@ -25,7 +25,7 @@ class RouteDividerHostComponent {
 
 describe('A route tabset\'s divider', () => {
     it('should run under the tabs, which sit on the list when there is none', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers: [provideRouter([])] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideRouter([])] })
         const fixture = TestBed.createComponent(RouteDividerHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

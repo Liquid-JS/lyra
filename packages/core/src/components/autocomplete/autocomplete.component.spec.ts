@@ -8,16 +8,17 @@ import { RouterModule } from '@angular/router'
 import {
     NB_DOCUMENT,
     NbOptionComponent,
-    NbAutocompleteModule,
-    NbThemeModule,
-    NbLayoutModule,
     NbOverlayContainerAdapter,
     NbAutocompleteComponent,
     NbAutocompleteDirective,
     NbTriggerStrategyBuilderService,
     NbOverlayService,
     NbOverlayConfig,
-    NbOverlayRef
+    NbOverlayRef,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbOptionGroupComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 const TEST_GROUPS = [
@@ -92,7 +93,7 @@ class OverlayServiceWithManualKeyDownTrigger extends NbOverlayService {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [FormsModule, ReactiveFormsModule, NbLayoutModule, NbAutocompleteModule, RouterModule]
+    imports: [FormsModule, ReactiveFormsModule, NbLayoutComponent, NbLayoutColumnComponent, NbAutocompleteComponent, NbAutocompleteDirective, NbOptionComponent, NbOptionGroupComponent, RouterModule]
 })
 export class NbAutocompleteTestComponent {
     readonly selectedChange = output<any>()
@@ -175,12 +176,10 @@ describe('Component: NbAutocompleteComponent', () => {
                 RouterModule.forRoot([]),
                 FormsModule,
                 ReactiveFormsModule,
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbAutocompleteModule,
                 NbAutocompleteTestComponent
             ],
             providers: [
+                provideNbTheme(),
                 { provide: NbTriggerStrategyBuilderService, useValue: triggerBuilderStub },
                 { provide: NbOverlayService, useClass: OverlayServiceWithManualKeyDownTrigger }
             ]
@@ -346,7 +345,7 @@ describe('Component: NbAutocompleteComponent', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbAutocompleteModule, ReactiveFormsModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbAutocompleteComponent, NbAutocompleteDirective, NbOptionComponent, ReactiveFormsModule, RouterModule]
 })
 class NbAutocompleteInitialValueTestComponent {
     options = [
@@ -362,12 +361,10 @@ describe('NbAutocompleteDirective - initial value', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbAutocompleteModule,
                 ReactiveFormsModule,
                 NbAutocompleteInitialValueTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbAutocompleteInitialValueTestComponent)
         fixture.detectChanges()

@@ -5,10 +5,11 @@ import { TestBed, ComponentFixture, inject } from '@angular/core/testing'
 import {
     NbLayoutRulerService,
     NbLayoutDimensions,
-    NbLayoutModule,
     NbThemeService,
-    NbThemeModule,
-    NB_DOCUMENT
+    NB_DOCUMENT,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 let currentDocument: Document
@@ -24,7 +25,7 @@ let rulerService: NbLayoutRulerService
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule]
 })
 class RulerTestComponent {
     private readonly resizeElement = viewChild.required('resize', { read: ElementRef })
@@ -54,8 +55,8 @@ class RulerTestComponent {
 describe('NbLayoutRulerService', () => {
     beforeEach(() => {
         fixture = TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbLayoutModule, RulerTestComponent],
-            providers: [NbLayoutRulerService, NbThemeService, { provide: APP_BASE_HREF, useValue: '/' }]
+            imports: [RouterModule.forRoot([]), RulerTestComponent],
+            providers: [provideNbTheme(), NbLayoutRulerService, NbThemeService, { provide: APP_BASE_HREF, useValue: '/' }]
         }).createComponent(RulerTestComponent)
 
         componentInstance = fixture.componentInstance

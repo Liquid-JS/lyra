@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { ChartData, ChartType, Plugin } from 'chart.js'
 
-import { NbThemeModule, NbThemeService } from '@liquid-js/lyr-core'
+import { NbThemeService, provideNbTheme } from '@liquid-js/lyr-core'
 import {
     NB_BAR_CHART_PARTS,
     NB_LINE_CHART_PARTS,
@@ -96,8 +96,8 @@ describe('nb-chart', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot({ name: 'default' }), ChartHostComponent],
-            providers: [provideNbCharts(...NB_LINE_CHART_PARTS, ...NB_BAR_CHART_PARTS, ...NB_PIE_CHART_PARTS)]
+            imports: [ChartHostComponent],
+            providers: [provideNbTheme({ name: 'default' }), provideNbCharts(...NB_LINE_CHART_PARTS, ...NB_BAR_CHART_PARTS, ...NB_PIE_CHART_PARTS)]
         })
         fixture = TestBed.createComponent(ChartHostComponent)
         host = fixture.componentInstance

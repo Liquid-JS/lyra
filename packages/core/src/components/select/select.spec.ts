@@ -20,19 +20,20 @@ import { DOWN_ARROW, ENTER } from '@angular/cdk/keycodes'
 import { RouterModule } from '@angular/router'
 import {
     NbComponentSize,
-    NbSelectModule,
-    NbThemeModule,
     NbOverlayContainerAdapter,
     NB_DOCUMENT,
     NbSelectComponent,
-    NbLayoutModule,
     NbOptionComponent,
     NbOptionGroupComponent,
     NbTriggerStrategyBuilderService,
     NbFocusKeyManagerFactoryService,
     NbViewportRulerAdapter,
     nbSelectSearchFn,
-    provideNbTexts
+    provideNbTexts,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbSelectLabelComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 function query(root: ParentNode, selector: string) {
@@ -107,7 +108,7 @@ const TEST_GROUPS = [
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [FormsModule, ReactiveFormsModule, NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [FormsModule, ReactiveFormsModule, NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbSelectLabelComponent, NbOptionComponent, NbOptionGroupComponent, RouterModule]
 })
 export class NbSelectTestComponent {
     readonly selected = signal<any>(null)
@@ -130,7 +131,7 @@ export class NbSelectTestComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 export class BasicSelectTestComponent {}
 
@@ -146,7 +147,7 @@ export class BasicSelectTestComponent {}
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [FormsModule, ReactiveFormsModule, NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [FormsModule, ReactiveFormsModule, NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 export class NbSelectWithOptionsObjectsComponent {
     readonly compareFn = input((o1: any, o2: any) => JSON.stringify(o1) === JSON.stringify(o2))
@@ -168,7 +169,7 @@ export class NbSelectWithOptionsObjectsComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [FormsModule, ReactiveFormsModule, NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [FormsModule, ReactiveFormsModule, NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 export class NbSelectWithInitiallySelectedOptionComponent {
     readonly selected = signal(1)
@@ -189,7 +190,7 @@ export class NbSelectWithInitiallySelectedOptionComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [FormsModule, ReactiveFormsModule, NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [FormsModule, ReactiveFormsModule, NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 export class NbReactiveFormSelectComponent {
     readonly options = signal<number[]>([1])
@@ -212,7 +213,7 @@ export class NbReactiveFormSelectComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [FormsModule, ReactiveFormsModule, NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [FormsModule, ReactiveFormsModule, NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 export class NbNgModelSelectComponent {
     readonly options = signal<number[]>([1])
@@ -238,7 +239,7 @@ export class NbNgModelSelectComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 export class NbSelectWithFalsyOptionValuesComponent {
     nanValue = NaN
@@ -313,7 +314,7 @@ export class NbSelectWithFalsyOptionValuesComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 export class NbMultipleSelectWithFalsyOptionValuesComponent extends NbSelectWithFalsyOptionValuesComponent {}
 
@@ -327,7 +328,7 @@ export class NbMultipleSelectWithFalsyOptionValuesComponent extends NbSelectWith
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 export class NbSizedMultipleSelectComponent {
     readonly size = signal<NbComponentSize>('small')
@@ -345,7 +346,7 @@ export class NbSizedMultipleSelectComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, NbOptionGroupComponent, RouterModule]
 })
 export class NbOptionDisabledTestComponent {
     readonly optionGroupDisabled = signal(false)
@@ -375,15 +376,13 @@ describe('Component: NbSelectComponent', () => {
                 RouterModule.forRoot([]),
                 FormsModule,
                 ReactiveFormsModule,
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 NbSelectTestComponent,
                 NbSelectWithOptionsObjectsComponent,
                 NbSelectWithInitiallySelectedOptionComponent,
                 NbReactiveFormSelectComponent,
                 NbNgModelSelectComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbSelectTestComponent)
@@ -776,12 +775,10 @@ describe('NbSelectComponent - falsy values', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 NbSelectWithFalsyOptionValuesComponent,
                 NbMultipleSelectWithFalsyOptionValuesComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbSelectWithFalsyOptionValuesComponent)
@@ -952,11 +949,9 @@ describe('NbSelectComponent - Triggers', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 BasicSelectTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         TestBed.overrideProvider(NbTriggerStrategyBuilderService, { useValue: triggerBuilderStub })
 
@@ -1028,11 +1023,9 @@ describe('NbSelectComponent - Key manager', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 BasicSelectTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         TestBed.overrideProvider(NbFocusKeyManagerFactoryService, { useValue: keyManagerFactoryStub })
 
@@ -1066,11 +1059,11 @@ describe('NbOptionComponent', () => {
                 RouterModule.forRoot([]),
                 FormsModule,
                 ReactiveFormsModule,
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
-                NbNgModelSelectComponent, NbSelectTestComponent, NbReactiveFormSelectComponent
-            ]
+                NbNgModelSelectComponent,
+                NbSelectTestComponent,
+                NbReactiveFormSelectComponent
+            ],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbReactiveFormSelectComponent)
@@ -1133,11 +1126,9 @@ describe('NbOptionComponent disabled', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 NbOptionDisabledTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbOptionDisabledTestComponent)
@@ -1179,11 +1170,9 @@ describe('NbSelect - dynamic options', () => {
                 RouterModule.forRoot([]),
                 FormsModule,
                 ReactiveFormsModule,
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 NbReactiveFormSelectComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbReactiveFormSelectComponent)
@@ -1368,7 +1357,7 @@ describe('NbSelect - dynamic options', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, FormsModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, FormsModule, RouterModule]
 })
 class NbMultipleSelectBareNgModelComponent {}
 
@@ -1377,12 +1366,10 @@ describe('NbSelectComponent - multiple with a bare ngModel', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 FormsModule,
                 NbMultipleSelectBareNgModelComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbMultipleSelectBareNgModelComponent)
         await expect((async () => {
@@ -1411,7 +1398,7 @@ describe('NbSelectComponent - multiple with a bare ngModel', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 class NbDisabledSelectTestComponent {
     disabled = true
@@ -1422,11 +1409,9 @@ describe('NbSelectComponent - disabled', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 NbDisabledSelectTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbDisabledSelectTestComponent)
         fixture.detectChanges()
@@ -1453,7 +1438,7 @@ describe('NbSelectComponent - disabled', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 class NbTabIndexSelectTestComponent {}
 
@@ -1462,11 +1447,9 @@ describe('NbSelectComponent - tabIndex', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 NbTabIndexSelectTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbTabIndexSelectTestComponent)
         fixture.detectChanges()
@@ -1488,7 +1471,7 @@ describe('NbSelectComponent - tabIndex', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSelectModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSelectComponent, NbOptionComponent, RouterModule]
 })
 class NbSelectDynamicOptionsTestComponent {
     readonly select = viewChild.required(NbSelectComponent)
@@ -1524,11 +1507,9 @@ describe('NbSelectComponent - stale selection', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSelectModule,
                 NbSelectDynamicOptionsTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         fixture = TestBed.createComponent(NbSelectDynamicOptionsTestComponent)
         assign(change)
@@ -1584,13 +1565,13 @@ describe('NbSelectComponent - stale selection', () => {
       <nb-option value="date">Date</nb-option>
     </nb-select>
   `,
-    imports: [NbSelectModule]
+    imports: [NbSelectComponent, NbOptionComponent]
 })
 class NbLabelledSelectComponent {}
 
 describe('NbSelectComponent - label', () => {
     it('should label its button with the given label and its own text', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbLabelledSelectComponent)
         fixture.detectChanges()
         await fixture.whenStable()
@@ -1603,7 +1584,7 @@ describe('NbSelectComponent - label', () => {
     })
 
     it('should name its button with its aria-label and its own text', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbLabelledSelectComponent)
         fixture.detectChanges()
         await fixture.whenStable()
@@ -1618,8 +1599,7 @@ describe('NbSelectComponent - label', () => {
 
     it('should say that its button opens a list, and whether the list is open', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
         const fixture = TestBed.createComponent(NbLabelledSelectComponent)
         fixture.detectChanges()
@@ -1641,7 +1621,7 @@ describe('NbSelectComponent - label', () => {
     })
 
     it('should take the ghost appearance', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbLabelledSelectComponent)
         fixture.detectChanges()
         await fixture.whenStable()
@@ -1671,7 +1651,7 @@ class NbViewportRulerMockAdapter extends NbViewportRulerAdapter {
       }
     </nb-select>
   `,
-    imports: [NbSelectModule, ReactiveFormsModule]
+    imports: [NbSelectComponent, NbOptionComponent, ReactiveFormsModule]
 })
 class NbNullableSelectComponent {
     readonly control = new FormControl<unknown>(null)
@@ -1708,8 +1688,7 @@ describe('NbSelectComponent - nullable', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
         fixture = TestBed.createComponent(NbNullableSelectComponent)
         host = fixture.componentInstance
@@ -1793,7 +1772,7 @@ describe('NbSelectComponent - nullable', () => {
       <nb-option value="milk">Milk</nb-option>
     </nb-select>
   `,
-    imports: [NbSelectModule]
+    imports: [NbSelectComponent, NbOptionComponent]
 })
 class NbChipsSelectComponent {
     readonly selected = signal(['milk', 'nuts'])
@@ -1801,7 +1780,7 @@ class NbChipsSelectComponent {
 
 describe('NbSelectComponent - chips', () => {
     it('should show the selected options of a multiple select as tags', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbChipsSelectComponent)
         fixture.detectChanges()
         await fixture.whenStable()
@@ -1830,15 +1809,14 @@ describe('NbSelectComponent - chips', () => {
       </nb-option-group>
     </nb-select>
   `,
-    imports: [NbSelectModule]
+    imports: [NbSelectComponent, NbOptionComponent, NbOptionGroupComponent]
 })
 class NbSelectRolesComponent {}
 
 describe('NbSelectComponent - roles', () => {
     it('should expose the list, groups and options to assistive technology', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
         const fixture = TestBed.createComponent(NbSelectRolesComponent)
         fixture.detectChanges()
@@ -1870,7 +1848,7 @@ describe('NbSelectComponent - roles', () => {
       </nb-option-group>
     </nb-select>
   `,
-    imports: [NbSelectModule, ReactiveFormsModule]
+    imports: [NbSelectComponent, NbOptionComponent, NbOptionGroupComponent, ReactiveFormsModule]
 })
 class NbSearchableSelectComponent {
     readonly control = new FormControl<string | null>(null)
@@ -1911,8 +1889,7 @@ describe('NbSelectComponent - search', () => {
 
     const setup = async (providers = new Array<unknown>()) => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }, ...(providers as [])]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }, ...(providers as [])]
         })
         fixture = TestBed.createComponent(NbSearchableSelectComponent)
         await render()
@@ -2005,7 +1982,7 @@ describe('NbSelectComponent - search', () => {
       <nb-option value="d" disabled>Date</nb-option>
     </nb-select>
   `,
-    imports: [NbSelectModule, ReactiveFormsModule]
+    imports: [NbSelectComponent, NbOptionComponent, ReactiveFormsModule]
 })
 class NbSelectAllComponent {
     readonly control = new FormControl(new Array<string>())
@@ -2026,8 +2003,7 @@ describe('NbSelectComponent - select all and maxSelections', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
         fixture = TestBed.createComponent(NbSelectAllComponent)
         host = fixture.componentInstance
@@ -2121,7 +2097,7 @@ describe('NbSelectComponent - select all and maxSelections', () => {
       }
     </nb-select>
   `,
-    imports: [NbSelectModule, ReactiveFormsModule]
+    imports: [NbSelectComponent, NbOptionComponent, ReactiveFormsModule]
 })
 class NbLongSelectComponent {
     readonly control = new FormControl<number | null>(null)
@@ -2160,8 +2136,7 @@ describe('NbSelectComponent - long lists', () => {
     `
         document.head.appendChild(themeStyles)
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
         fixture = TestBed.createComponent(NbLongSelectComponent)
         await render()

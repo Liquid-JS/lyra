@@ -1,5 +1,5 @@
 export * from './auth.options'
-export * from './auth.module'
+export * from './auth.providers'
 export * from './auth.routes'
 export * from './texts'
 

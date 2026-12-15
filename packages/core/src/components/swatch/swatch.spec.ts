@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import { userEvent } from 'vitest/browser'
 
-import { NbSwatchModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbSwatchGroupComponent, NbSwatchComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -20,7 +20,7 @@ import { NbSwatchModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './swatch.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbSwatchModule, ReactiveFormsModule]
+    imports: [NbSwatchGroupComponent, NbSwatchComponent, ReactiveFormsModule]
 })
 class SwatchHostComponent {
     readonly multiple = signal(false)
@@ -32,7 +32,7 @@ describe('nb-swatch-group', () => {
     let fixture: ComponentFixture<SwatchHostComponent>
 
     async function render(change?: (host: SwatchHostComponent) => void) {
-        fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(SwatchHostComponent)
+        fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(SwatchHostComponent)
         change?.(fixture.componentInstance)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

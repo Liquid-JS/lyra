@@ -4,6 +4,7 @@ import * as ts from 'typescript'
 
 import {
     addImportsToComponent,
+    addImportsToRootModule,
     getAppComponentPath,
     getBootstrappedComponentPath,
     getComponentTemplateDescriptor,
@@ -15,13 +16,13 @@ import {
 import { Schema } from '../schema.js'
 import { wrapHtmlFileTemplateInLayout, wrapInlineTemplateInLayout } from './layout-content.js'
 
-/** The layout components the wrapped template uses, which a standalone root component imports. */
+/** The layout components the wrapped template uses, which the root component or NgModule imports. */
 const LAYOUT_COMPONENTS = ['NbLayoutComponent', 'NbLayoutHeaderComponent', 'NbLayoutColumnComponent', 'NbLayoutFooterComponent']
 
 /**
  * Wraps the root component's template, inline or in its own file, in `nb-layout` with a header, a column and a
- * footer; Lyra's components need a layout around them. A standalone root component also gets the layout components
- * in its `imports`.
+ * footer; Lyra's components need a layout around them. The root component, or the root NgModule of an app with one,
+ * also gets the layout components in its `imports`.
  */
 export function wrapRootComponentInLayout(options: Schema): Rule {
     return async (tree: Tree, context: SchematicContext) => {
@@ -38,7 +39,9 @@ export function wrapRootComponentInLayout(options: Schema): Rule {
         }
 
         // After wrapping, which edits the component file by the positions of its first parse.
-        if (standalone && !addImportsToComponent(tree, componentPath, LAYOUT_COMPONENTS, '@liquid-js/lyr-core')) {
+        if (!standalone) {
+            addImportsToRootModule(tree, LAYOUT_COMPONENTS, '@liquid-js/lyr-core', project)
+        } else if (!addImportsToComponent(tree, componentPath, LAYOUT_COMPONENTS, '@liquid-js/lyr-core')) {
             context.logger.warn(`Could not add ${LAYOUT_COMPONENTS.join(', ')} to the imports of ${componentPath}; ` +
         'please import them there yourself.')
         }

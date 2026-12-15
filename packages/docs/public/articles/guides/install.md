@@ -106,21 +106,10 @@ installs beside it:
 | `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                                      |
 | `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                                     |
 
-With NgModules, import `NbThemeModule.forRoot()` in the app module and the component modules in your feature modules:
+An app bootstrapped with an NgModule adds the same providers to its root module's `providers`, and imports the
+components, directives and pipes it uses into its modules or components, as a standalone component does.
 
-```ts
-import { NbThemeModule } from '@liquid-js/lyr-core';
-
-@NgModule({
-  imports: [
-    // ...
-    NbThemeModule.forRoot(),
-  ],
-})
-export class AppModule {}
-```
-
-In the same way, `provideNbAuth()` (or `NbAuthModule.forRoot()`) sets up Auth, see [Auth Module](extras/auth/introduction) and its [installation](extras/auth/installation).
+In the same way, `provideNbAuth()` sets up Auth, see [Auth Module](extras/auth/introduction) and its [installation](extras/auth/installation).
 
 ### Install Styles
 

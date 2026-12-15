@@ -57,17 +57,6 @@ function throwNoDatepickerAdapter(): never {
  * export class PageComponent { }
  * ```
  *
- * With NgModules, import `NbDatepickerModule` to your feature module:
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbDatepickerModule,
- *   ],
- * })
- *
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * `NbRangepickerComponent` picks a range, written as `start – end` with an en dash and typed with a hyphen too. With
@@ -130,12 +119,13 @@ function throwNoDatepickerAdapter(): never {
  *
  * - `@liquid-js/lyr-moment` - provides moment date adapter that uses moment for date objects. This means datepicker than
  * will operate only moment date objects. If you want to use it you have to install it: `npm i @liquid-js/lyr-moment`, and
- * import `NbMomentDateModule` from this package. moment is only published as CommonJS, so add it to the
+ * add `provideNbMomentDate()` from this package to the app's providers. moment is only published as CommonJS, so add it to the
  * `allowedCommonJsDependencies` build option to silence the Angular CLI warning.
  *
  * - `@liquid-js/lyr-date-fns` - adapter for popular date-fns library. This way is preferred if you need only date formatting.
  * Because date-fns is treeshakable, tiny and operates native date objects. If you want to use it you have to
- * install it: `npm i @liquid-js/lyr-date-fns date-fns`, and import `NbDateFnsDateModule` from this package.
+ * install it: `npm i @liquid-js/lyr-date-fns date-fns`, and add `provideNbDateFnsDate()` from this package to the
+ * app's providers.
  *
  * Today, which the calendars mark, is the date service's `today()`. For sample data of a day of its own, e.g. a
  * design's, extend the date service and provide it after `provideNbTheme`:
@@ -150,21 +140,21 @@ function throwNoDatepickerAdapter(): never {
  * providers: [provideNbTheme(), { provide: NbDateService, useClass: DemoDateService }]
  * ```
  *
- * ### NbDateFnsDateModule
+ * ### date-fns
  *
- * Format is required when using `NbDateFnsDateModule`. You can set it via `format` input on datepicker component:
+ * Format is required when using `provideNbDateFnsDate()`. You can set it via `format` input on datepicker component:
  * ```html
  * <nb-datepicker format="dd.MM.yyyy"></nb-datepicker>
  * ```
- * Also format can be set globally with `NbDateFnsDateModule.forRoot({ format: 'dd.MM.yyyy' })` and
- * `NbDateFnsDateModule.forChild({ format: 'dd.MM.yyyy' })` methods.
+ * Also format can be set for the app with `provideNbDateFnsDate({ format: 'dd.MM.yyyy' })`, or for a lazy loaded
+ * route with the same in its `providers`.
  *
  * Please note to use some of the formatting tokens you also need to pass
  * `{ useAdditionalWeekYearTokens: true, useAdditionalDayOfYearTokens: true }` to date-fns parse and format functions.
  * You can configure options passed this functions by setting `formatOptions` and
- * `parseOptions` of options object passed to `NbDateFnsDateModule.forRoot` and `NbDateFnsDateModule.forChild` methods.
+ * `parseOptions` of the options passed to `provideNbDateFnsDate`.
  * ```ts
- * NbDateFnsDateModule.forRoot({
+ * provideNbDateFnsDate({
  *   parseOptions: { useAdditionalWeekYearTokens: true, useAdditionalDayOfYearTokens: true },
  *   formatOptions: { useAdditionalWeekYearTokens: true, useAdditionalDayOfYearTokens: true },
  * })
@@ -176,14 +166,14 @@ function throwNoDatepickerAdapter(): never {
  * ```ts
  * import { eo } from 'date-fns/locale';
  *
- * @NgModule({
- *   imports: [
- *     NbDateFnsDateModule.forRoot({
+ * bootstrapApplication(AppComponent, {
+ *   providers: [
+ *     provideNbDateFnsDate({
  *       parseOptions: { locale: eo },
  *       formatOptions: { locale: eo },
  *     }),
  *   ],
- * })
+ * });
  * ```
  * @styles
  *

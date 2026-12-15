@@ -1,7 +1,7 @@
 import { Component, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbThemeModule, NbWindowModule, NbWindowService } from '@liquid-js/lyr-core'
+import { NbWindowService, provideNbTheme, provideNbWindow } from '@liquid-js/lyr-core'
 
 @Component({
     template: '<ng-template #content>Notes</ng-template>',
@@ -33,7 +33,8 @@ describe('nb-window frame', () => {
         document.body.classList.add('nb-theme-default')
         Object.entries(THEME).forEach(([name, value]) => document.body.style.setProperty(name, value))
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbWindowModule.forRoot(), WindowFrameHostComponent]
+            imports: [WindowFrameHostComponent],
+            providers: [provideNbTheme(), provideNbWindow()]
         }).createComponent(WindowFrameHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

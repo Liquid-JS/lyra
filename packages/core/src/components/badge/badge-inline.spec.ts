@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbBadgeModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbBadgeComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -19,7 +19,7 @@ import { NbBadgeModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './badge-inline.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbBadgeModule]
+    imports: [NbBadgeComponent]
 })
 class BadgeInlineHostComponent {}
 
@@ -30,7 +30,7 @@ describe('NbBadgeComponent inline', () => {
         (fixture.nativeElement.querySelector(selector) as HTMLElement).getBoundingClientRect()
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(BadgeInlineHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

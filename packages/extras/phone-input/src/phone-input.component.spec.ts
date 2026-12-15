@@ -7,10 +7,11 @@ import { userEvent } from 'vitest/browser'
 
 import {
     NbComponentStatus,
-    NbThemeModule,
-    NbValidationModule,
     provideNbComponentDefaults,
-    provideNbTexts
+    provideNbTexts,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 import {
     NbPhoneInputComponent,
@@ -40,7 +41,7 @@ import {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbPhoneInputComponent, ReactiveFormsModule, NbValidationModule]
+    imports: [NbPhoneInputComponent, ReactiveFormsModule, NbValidationDirective, NbValidationErrorsComponent]
 })
 class PhoneHostComponent {
     readonly phone = new FormControl<string | null>(null)
@@ -72,7 +73,7 @@ describe('NbPhoneInputComponent', () => {
     const errors = () => (fixture.nativeElement.querySelector('nb-validation-errors') as HTMLElement).textContent?.trim()
 
     const create = async (providers: Provider[] = []) => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), ...providers] })
         fixture = TestBed.createComponent(PhoneHostComponent)
         host = fixture.componentInstance
         element = fixture.nativeElement.querySelector('nb-phone-input')
@@ -332,7 +333,7 @@ describe('NbPhoneInputComponent', () => {
     })
 
     it('should keep the country the app gives', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(PhoneHostComponent)
         host = fixture.componentInstance
         element = fixture.nativeElement.querySelector('nb-phone-input')
@@ -387,7 +388,7 @@ describe('NbPhoneInputComponent', () => {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbPhoneInputComponent, NbPhoneNumberValidatorDirective, FormsModule, NbValidationModule]
+    imports: [NbPhoneInputComponent, NbPhoneNumberValidatorDirective, FormsModule, NbValidationDirective, NbValidationErrorsComponent]
 })
 class TemplateDrivenHostComponent {
     phone: string | null = '+12015550123'
@@ -403,7 +404,7 @@ class TemplateDrivenHostComponent {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbPhoneInputComponent, FormField, NbValidationModule]
+    imports: [NbPhoneInputComponent, FormField, NbValidationDirective, NbValidationErrorsComponent]
 })
 class SignalFormsHostComponent {
     readonly model = signal<{ phone: string | null }>({ phone: '+12015550123' })
@@ -422,7 +423,7 @@ class SignalFormsHostComponent {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbPhoneInputComponent, FormField, NbValidationModule]
+    imports: [NbPhoneInputComponent, FormField, NbValidationDirective, NbValidationErrorsComponent]
 })
 class SignalFormsCountriesHostComponent {
     readonly model = signal<{ phone: string | null }>({ phone: '+12015550123' })
@@ -447,8 +448,7 @@ describe('NbPhoneInputComponent in other forms', () => {
 
     const create = async (host: new () => unknown) => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: LOCALE_ID, useValue: 'en-US' }]
+            providers: [provideNbTheme(), { provide: LOCALE_ID, useValue: 'en-US' }]
         })
         fixture = TestBed.createComponent(host)
         await render()

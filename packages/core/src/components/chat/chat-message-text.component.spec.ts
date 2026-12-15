@@ -1,13 +1,13 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbChatMessageTextComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-chat-message-text-test',
     template: `
     <nb-chat-message-text [sender]="sender()" [date]="date()" [dateFormat]="dateFormat()" [message]="message()" />
   `,
-    imports: [NbChatModule]
+    imports: [NbChatMessageTextComponent]
 })
 export class NbChatMessageTextTestComponent {
     readonly sender = signal<string | undefined>(undefined)
@@ -22,7 +22,8 @@ describe('Chat-message-text component: NbChatMessageTextTestComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule, NbChatMessageTextTestComponent]
+            imports: [NbChatMessageTextTestComponent],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbChatMessageTextTestComponent)

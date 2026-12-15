@@ -1,7 +1,14 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbButtonModule, NbCardModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbCardActionsComponent,
+    NbButtonComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -38,7 +45,7 @@ import { NbButtonModule, NbCardModule, NbThemeModule } from '@liquid-js/lyr-core
   `,
     styleUrl: './card-actions.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCardModule, NbButtonModule]
+    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbCardActionsComponent, NbButtonComponent]
 })
 class CardActionsHostComponent {
     readonly dir = signal('ltr')
@@ -52,7 +59,7 @@ describe('NbCardActionsComponent', () => {
     const paddingEnd = (selector: string) => parseFloat(getComputedStyle(element(selector)).paddingInlineEnd)
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(CardActionsHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

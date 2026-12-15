@@ -1,4 +1,3 @@
-export * from './tree-grid.module'
 export * from './tree-grid.component'
 export * from './tree-grid-row.component'
 export * from './tree-grid-injection-tokens'

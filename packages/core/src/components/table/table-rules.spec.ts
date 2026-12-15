@@ -1,7 +1,20 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbDataTableModule, nbTableDataSource, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    nbTableDataSource,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -24,7 +37,7 @@ import { NbDataTableModule, nbTableDataSource, NbThemeModule } from '@liquid-js/
   `,
     styleUrl: './table-rules.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbDataTableModule]
+    imports: [NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent]
 })
 class TableRulesHostComponent {
     readonly columns = ['title', 'time']
@@ -33,7 +46,8 @@ class TableRulesHostComponent {
 
 describe('nbTable rules', () => {
     it('should draw lines around every cell by default, and only between the rows with rules="rows"', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), TableRulesHostComponent] })
+        TestBed.configureTestingModule({ imports: [TableRulesHostComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(TableRulesHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

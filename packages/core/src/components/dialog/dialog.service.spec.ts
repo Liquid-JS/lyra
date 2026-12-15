@@ -1,5 +1,5 @@
 import { assert } from 'vitest'
-import { ApplicationRef, Component, computed, input, NgModule, Service, signal } from '@angular/core'
+import { ApplicationRef, Component, computed, input, Service, signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
@@ -8,11 +8,11 @@ import {
     NbViewportRulerAdapter,
     NbOverlayService,
     NbDialogService,
-    NbDialogModule,
-    NbThemeModule,
     NB_DOCUMENT,
     NbLayoutDirection,
-    NbLayoutDirectionService
+    NbLayoutDirectionService,
+    provideNbTheme,
+    provideNbDialog
 } from '@liquid-js/lyr-core'
 
 @Service({ autoProvided: false })
@@ -28,7 +28,7 @@ export class NbViewportRulerMockAdapter extends NbViewportRulerAdapter {
 @Component({
     selector: 'nb-test-dialog',
     template: '<button aria-label="Test" class="test-focusable-button"></button>',
-    imports: [NbDialogModule]
+    imports: []
 })
 class NbTestDialogComponent {}
 
@@ -50,18 +50,13 @@ class NbRenderedContentTestDialogComponent {
     <span class="test-input-signal"> {{ number() }}</span>
     <span class="test-computed-signal">{{ squared() }}</span>
   `,
-    imports: [NbDialogModule]
+    imports: []
 })
 class NbSignalInputTestDialogComponent {
     value?: number
     number = input<number>(0)
     squared = computed(() => this.number() * this.number())
 }
-
-@NgModule({
-    imports: [NbTestDialogComponent, NbSignalInputTestDialogComponent, NbRenderedContentTestDialogComponent]
-})
-class NbTestDialogModule {}
 
 describe('dialog-service', () => {
     let dialog: NbDialogService
@@ -79,8 +74,7 @@ describe('dialog-service', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbTestDialogModule, NbThemeModule.forRoot(), NbDialogModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), provideNbDialog(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
 
         dialog = TestBed.inject(NbDialogService)
@@ -391,8 +385,9 @@ describe('dialog-service closeOnNavigation', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbTestDialogModule, NbThemeModule.forRoot(), NbDialogModule.forRoot()],
             providers: [
+                provideNbTheme(),
+                provideNbDialog(),
                 { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter },
                 provideRouter([
                     { path: 'first', component: NbTestPageComponent },

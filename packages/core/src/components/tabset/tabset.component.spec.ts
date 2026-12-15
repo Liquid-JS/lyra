@@ -3,7 +3,7 @@ import { Component, viewChild, viewChildren, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { ActivatedRoute, Params, RouterModule } from '@angular/router'
 import { BehaviorSubject } from 'rxjs'
-import { NbTabComponent, NbTabsetComponent, NbTabsetModule } from '@liquid-js/lyr-core'
+import { NbTabComponent, NbTabsetComponent, NbTabContentDirective } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -19,7 +19,7 @@ import { NbTabComponent, NbTabsetComponent, NbTabsetModule } from '@liquid-js/ly
       }
     </nb-tabset>
   `,
-    imports: [NbTabsetModule, RouterModule]
+    imports: [NbTabsetComponent, NbTabComponent, RouterModule]
 })
 export class TabsetTestComponent {
     readonly showTabs = signal(true)
@@ -56,7 +56,7 @@ describe('NbTabsetComponent', () => {
         activatedRouteStub = new ActivatedRouteStub()
 
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbTabsetModule, TabsetTestComponent],
+            imports: [RouterModule.forRoot([]), TabsetTestComponent],
             providers: [{ provide: ActivatedRoute, useValue: activatedRouteStub }]
         })
 
@@ -171,7 +171,7 @@ describe('NbTabsetComponent', () => {
       </nb-tab>
     </nb-tabset>
   `,
-    imports: [NbTabsetModule, RouterModule]
+    imports: [NbTabsetComponent, NbTabComponent, NbTabContentDirective, RouterModule]
 })
 class NbLazyTabTestComponent {
     readonly tabset = viewChild.required(NbTabsetComponent)
@@ -181,7 +181,7 @@ class NbLazyTabTestComponent {
 describe('nb-tab with nbTabContent', () => {
     it('should create the content when the tab is first selected and keep it', () => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbTabsetModule, NbLazyTabTestComponent]
+            imports: [RouterModule.forRoot([]), NbLazyTabTestComponent]
         })
         const fixture = TestBed.createComponent(NbLazyTabTestComponent)
         fixture.detectChanges()

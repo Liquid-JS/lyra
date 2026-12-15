@@ -3,13 +3,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { Router, RouterModule } from '@angular/router'
 import {
-    NbLayoutModule,
     NbSearchComponent,
     NbSearchFieldComponent,
-    NbSearchModule,
     NbSearchService,
-    NbThemeModule,
-    NbLayoutComponent
+    NbLayoutComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 describe('NbSearchFieldComponent', () => {
@@ -25,10 +23,9 @@ describe('NbSearchFieldComponent', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [
-                RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbSearchModule
-            ]
+                RouterModule.forRoot([])
+            ],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbSearchFieldComponent)
@@ -101,11 +98,9 @@ describe('NbSearchComponent', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             imports: [
-                RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbSearchModule
-            ]
+                RouterModule.forRoot([])
+            ],
+            providers: [provideNbTheme()]
         })
 
         layout = TestBed.createComponent(NbLayoutComponent).nativeElement as HTMLElement

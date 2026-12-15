@@ -80,7 +80,7 @@ export class NbWindowConfig {
 
     /**
      * Whether a click on the backdrop closes every open window (true, the default) or none (false). Windows share one
-     * backdrop, so it's the app's setting, in `provideNbWindow()` or `NbWindowModule.forRoot()`, not a window's own.
+     * backdrop, so it's the app's setting, in `provideNbWindow()`, not a window's own.
      *
      * @control none
      */

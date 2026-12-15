@@ -2,7 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 
-import { NbInputModule, NbThemeModule, NbValidationModule } from '@liquid-js/lyr-core'
+import { NbInputDirective, NbValidationDirective, NbLabelComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -20,7 +20,7 @@ import { NbInputModule, NbThemeModule, NbValidationModule } from '@liquid-js/lyr
     styles: '.row .label { display: inline; margin: 0; }',
     styleUrl: './label-layout.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [ReactiveFormsModule, NbInputModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbInputDirective, NbValidationDirective, NbLabelComponent]
 })
 class LabelLayoutHostComponent {
     readonly control = new FormControl('')
@@ -28,7 +28,7 @@ class LabelLayoutHostComponent {
 
 describe('An nbLabel', () => {
     it('should sit above its control, label-margin from it, unless a form lays it out otherwise', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(LabelLayoutHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(LabelLayoutHostComponent)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
         const above = getComputedStyle(element.querySelector('.above') as HTMLElement)

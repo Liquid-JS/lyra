@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms'
 import { form, FormField, required } from '@angular/forms/signals'
 
-import { NbCalendarModule, NbCalendarRange, NbCalendarRangeModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCalendarRange, NbCalendarComponent, NbCalendarRangeComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -12,7 +12,7 @@ import { NbCalendarModule, NbCalendarRange, NbCalendarRangeModule, NbThemeModule
     <nb-calendar class="signal" [formField]="dayForm.day" />
     <nb-calendar-range class="range" [formControl]="stay" />
   `,
-    imports: [NbCalendarModule, NbCalendarRangeModule, ReactiveFormsModule, FormsModule, FormField]
+    imports: [NbCalendarComponent, NbCalendarRangeComponent, ReactiveFormsModule, FormsModule, FormField]
 })
 class CalendarFormsHostComponent {
     readonly day = new FormControl<Date | null>(new Date(2026, 10, 9), Validators.required)
@@ -36,7 +36,8 @@ describe('calendars in forms', () => {
     const selected = (name: string) => Array.from(calendar(name).querySelectorAll('[role="gridcell"][aria-selected="true"]')).map((element) => element.getAttribute('aria-label'))
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), CalendarFormsHostComponent] })
+        TestBed.configureTestingModule({ imports: [CalendarFormsHostComponent],
+            providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(CalendarFormsHostComponent)
         host = fixture.componentInstance
         await render()

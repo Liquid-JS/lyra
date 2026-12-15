@@ -3,7 +3,6 @@ import {
     ApplicationRef,
     Component,
     ElementRef,
-    NgModule,
     TemplateRef,
     inject as inject_1,
     viewChild
@@ -11,24 +10,24 @@ import {
 import { TestBed } from '@angular/core/testing'
 import {
     NbWindowService,
-    NbWindowModule,
     NbViewportRulerAdapter,
     NbOverlayContainerAdapter,
     NB_DOCUMENT,
-    NbThemeModule,
     NbWindowOpenConfig,
     NbWindowState,
     NbOverlayService,
     NbComponentPortal,
     NbLayoutDirection,
-    NbLayoutDirectionService
+    NbLayoutDirectionService,
+    provideNbTheme,
+    provideNbWindow
 } from '@liquid-js/lyr-core'
 
 const WINDOW_CONTENT = 'window content'
 @Component({
     selector: 'nb-test-window',
     template: WINDOW_CONTENT,
-    imports: [NbWindowModule]
+    imports: []
 })
 class NbTestWindowComponent {}
 
@@ -39,7 +38,7 @@ class NbTestWindowComponent {}
       <p>Static text: {{ data.text }}</p>
     </ng-template>
   `,
-    imports: [NbWindowModule]
+    imports: []
 })
 class NbTestWindowWithTemplateComponent {
     private ws = inject_1(NbWindowService)
@@ -58,16 +57,11 @@ class NbTestWindowWithTemplateComponent {
     selector: 'nb-test-window-with-component',
     template: `<p id="window-content">window content {{ componentInput }}</p>
     <p></p>`,
-    imports: [NbWindowModule]
+    imports: []
 })
 export class TestWindowComponent {
     componentInput?: string
 }
-
-@NgModule({
-    imports: [NbTestWindowComponent, NbTestWindowWithTemplateComponent, TestWindowComponent]
-})
-class NbTestWindowModule {}
 
 let overlayContainerService: NbOverlayContainerAdapter
 let overlayContainer: HTMLElement
@@ -94,8 +88,7 @@ class NbViewportRulerAdapterMock {
 describe('window-service', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbWindowModule.forRoot(), NbTestWindowModule],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerAdapterMock }]
+            providers: [provideNbTheme(), provideNbWindow(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerAdapterMock }]
         })
         windowService = TestBed.inject(NbWindowService)
         overlayContainerService = TestBed.inject(NbOverlayContainerAdapter)
@@ -593,8 +586,7 @@ describe('window-service', () => {
 describe('window-service with backdrop clicks off', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbWindowModule.forRoot({ closeOnBackdropClick: false }), NbTestWindowModule],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerAdapterMock }]
+            providers: [provideNbTheme(), provideNbWindow({ closeOnBackdropClick: false }), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerAdapterMock }]
         })
         windowService = TestBed.inject(NbWindowService)
         overlayContainerService = TestBed.inject(NbOverlayContainerAdapter)
@@ -624,8 +616,7 @@ describe('window-service with backdrop clicks off', () => {
 describe('window-service with other overlays', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbWindowModule.forRoot(), NbTestWindowModule],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerAdapterMock }]
+            providers: [provideNbTheme(), provideNbWindow(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerAdapterMock }]
         })
         windowService = TestBed.inject(NbWindowService)
         overlayContainerService = TestBed.inject(NbOverlayContainerAdapter)

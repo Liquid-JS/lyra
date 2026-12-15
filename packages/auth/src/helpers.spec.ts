@@ -1,6 +1,6 @@
 import { HttpHeaders } from '@angular/common/http'
 
-import { nbOptionsFactory } from './auth.module'
+import { nbOptionsFactory } from './auth.providers'
 import { defaultAuthOptions } from './auth.options'
 import { deepExtend } from './helpers'
 

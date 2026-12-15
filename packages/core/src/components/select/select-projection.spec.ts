@@ -1,7 +1,13 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbSelectModule, NbThemeModule, NbViewportRulerAdapter } from '@liquid-js/lyr-core'
+import {
+    NbViewportRulerAdapter,
+    NbSelectComponent,
+    NbSelectLabelComponent,
+    NbOptionComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 class NbViewportRulerMockAdapter extends NbViewportRulerAdapter {
     override getViewportSize(): Readonly<{ width: number, height: number }> {
@@ -14,7 +20,7 @@ class NbViewportRulerMockAdapter extends NbViewportRulerAdapter {
 
 // Options in control flow nested in another, which a slot for options by their selector wouldn't take.
 @Component({
-    imports: [NbSelectModule],
+    imports: [NbSelectComponent, NbSelectLabelComponent, NbOptionComponent],
     template: `
     <nb-select [selected]="guests()" (selectedChange)="guests.set($event ?? 1)">
       <nb-select-label>Guests</nb-select-label>
@@ -43,8 +49,7 @@ describe('NbSelectComponent - projected options', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
         fixture = TestBed.createComponent(NbSelectProjectionHostComponent)
         document.body.appendChild(fixture.nativeElement)

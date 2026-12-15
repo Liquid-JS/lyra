@@ -16,7 +16,8 @@ import {
     NbStepperPreviousDirective,
     NbTagComponent,
     NbToastrService,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 import { NbMaskDirective } from '@liquid-js/lyr-extras/mask'
 
@@ -57,7 +58,8 @@ const SAMPLE_ATTENDEES = [
         NbStepperNextDirective,
         NbStepperPreviousDirective,
         NbTagComponent,
-        NbValidationModule,
+        NbValidationDirective,
+        NbValidationErrorsComponent,
         ReactiveFormsModule,
         RouterLink
     ]

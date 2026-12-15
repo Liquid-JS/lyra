@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbThemeModule, NbSpinnerModule, NbSpinnerComponent } from '@liquid-js/lyr-core'
+import { NbSpinnerComponent, provideNbTheme, NbSpinnerDirective } from '@liquid-js/lyr-core'
 
 describe('Component: NbSpinner', () => {
 
@@ -10,7 +10,7 @@ describe('Component: NbSpinner', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbSpinnerModule]
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbSpinnerComponent)
@@ -69,7 +69,7 @@ describe('Component: NbSpinner', () => {
 
 @Component({
     template: '<div [nbSpinner]="loading()" [nbSpinnerMessage]="message()" nbSpinnerStatus="danger"></div>',
-    imports: [NbSpinnerModule]
+    imports: [NbSpinnerDirective]
 })
 class NbSpinnerDirectiveTestComponent {
     readonly loading = signal(true)
@@ -79,7 +79,8 @@ class NbSpinnerDirectiveTestComponent {
 describe('Directive: NbSpinner', () => {
     it('should apply inputs bound after nbSpinner and follow later changes', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbSpinnerModule, NbSpinnerDirectiveTestComponent]
+            imports: [NbSpinnerDirectiveTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbSpinnerDirectiveTestComponent)
         fixture.detectChanges()
@@ -94,7 +95,8 @@ describe('Directive: NbSpinner', () => {
 
     it('should show no message without one', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbSpinnerModule, NbSpinnerDirectiveTestComponent]
+            imports: [NbSpinnerDirectiveTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbSpinnerDirectiveTestComponent)
         fixture.componentInstance.message.set(undefined)
@@ -105,7 +107,8 @@ describe('Directive: NbSpinner', () => {
 
     it('should mark what it covers as busy while it shows', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbSpinnerModule, NbSpinnerDirectiveTestComponent]
+            imports: [NbSpinnerDirectiveTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbSpinnerDirectiveTestComponent)
         fixture.detectChanges()

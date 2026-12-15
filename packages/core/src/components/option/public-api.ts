@@ -1,4 +1,3 @@
-export * from './option-list.module'
 export * from './option.component'
 export * from './option-group.component'
 export * from './option-nested.component'

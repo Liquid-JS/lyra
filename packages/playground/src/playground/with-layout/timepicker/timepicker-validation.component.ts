@@ -6,7 +6,8 @@ import {
     NbInputDirective,
     NbTimePickerComponent,
     NbTimePickerDirective,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 
 const at = (hours: number, minutes: number) => {
@@ -38,7 +39,8 @@ const at = (hours: number, minutes: number) => {
         NbInputDirective,
         NbTimePickerComponent,
         NbTimePickerDirective,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent
     ]
 })
 export class TimepickerValidationComponent {

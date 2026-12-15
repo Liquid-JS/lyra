@@ -1,15 +1,31 @@
 import { Component, computed, signal } from '@angular/core'
 import { delay, Observable, of } from 'rxjs'
 import {
-    NbCardModule,
-    NbDataTableModule,
-    NbInputModule,
     NbPaginationComponent,
-    NbSelectModule,
-    NbSpinnerModule,
     nbTableDataSource,
     NbTablePage,
-    NbTableQuery
+    NbTableQuery,
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbNoDataRowDirective,
+    NbNoDataCellDirective,
+    NbSortDirective,
+    NbSortHeaderComponent,
+    NbInputDirective,
+    NbSelectComponent,
+    NbOptionComponent,
+    NbSpinnerDirective
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, TableUser } from './table-users'
@@ -41,7 +57,7 @@ function fetchUsers({ page, pageSize, sort, filters, params }: NbTableQuery<{ ci
       gap: 1rem;
     }
   `,
-    imports: [NbCardModule, NbDataTableModule, NbInputModule, NbSelectModule, NbSpinnerModule, NbPaginationComponent]
+    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbSelectComponent, NbOptionComponent, NbSpinnerDirective, NbPaginationComponent]
 })
 export class TableServerComponent {
     readonly cities = ['London', 'New York', 'Chicago', 'Manchester', 'Boston', 'Leeds']

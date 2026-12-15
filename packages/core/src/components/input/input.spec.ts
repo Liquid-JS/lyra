@@ -1,7 +1,14 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
-import { NbThemeModule, NbComponentStatus, NbComponentSize, NbComponentShape, NbInputModule, NbNumberInputDirective } from '@liquid-js/lyr-core'
+import {
+    NbComponentStatus,
+    NbComponentSize,
+    NbComponentShape,
+    NbNumberInputDirective,
+    NbInputDirective,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -9,7 +16,7 @@ import { NbThemeModule, NbComponentStatus, NbComponentSize, NbComponentShape, Nb
     <textarea #textareaEl nbInput [fieldSize]="size()" [status]="status()" [shape]="shape()" [fullWidth]="fullWidth()" [ghost]="ghost()">
     </textarea>
   `,
-    imports: [NbInputModule]
+    imports: [NbInputDirective]
 })
 class InputTestComponent {
     readonly size = signal<NbComponentSize>('medium')
@@ -27,7 +34,8 @@ describe('Directive: NbInput', () => {
 
     beforeEach(() => {
         fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbInputModule, InputTestComponent]
+            imports: [InputTestComponent],
+            providers: [provideNbTheme()]
         }).createComponent(InputTestComponent)
 
         inputTestComponent = fixture.componentInstance
@@ -79,13 +87,13 @@ describe('Directive: NbInput', () => {
 
 @Component({
     template: '<input nbInput nbNumberInput />',
-    imports: [NbInputModule]
+    imports: [NbInputDirective]
 })
 class WithoutNumberInputComponent {}
 
 @Component({
     template: '<input nbInput nbNumberInput />',
-    imports: [NbInputModule, NbNumberInputDirective]
+    imports: [NbInputDirective, NbNumberInputDirective]
 })
 class WithNumberInputComponent {}
 

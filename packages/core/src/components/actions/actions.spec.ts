@@ -6,13 +6,11 @@ import { RouterLink, RouterModule } from '@angular/router'
 import {
     NbActionComponent,
     NbActionsComponent,
-    NbActionsModule,
     NbBadgeComponent,
-    NbBadgeModule,
     NbComponentSize,
     NbIconComponent,
     NbIconLibraries,
-    NbThemeModule
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 const ICON_NAME = 'chevron-left-outline'
@@ -25,7 +23,7 @@ const ICON_NAME = 'chevron-left-outline'
       </nb-action>
     </nb-actions>
   `,
-    imports: [NbActionsModule, RouterModule]
+    imports: [NbActionComponent, NbActionsComponent, RouterModule]
 })
 export class NbActionsTestComponent {
     readonly projectContent = signal<boolean>(false)
@@ -43,7 +41,8 @@ describe('NbActionComponent link with icon', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbBadgeModule, NbActionsModule]
+            imports: [RouterModule.forRoot([])],
+            providers: [provideNbTheme()]
         })
         const iconLibs: NbIconLibraries = TestBed.inject(NbIconLibraries)
         iconLibs.setDefaultPack('essentials')
@@ -192,7 +191,8 @@ describe('NbActionComponent content projection', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbActionsModule, NbActionsTestComponent]
+            imports: [RouterModule.forRoot([]), NbActionsTestComponent],
+            providers: [provideNbTheme()]
         })
         const iconLibs: NbIconLibraries = TestBed.inject(NbIconLibraries)
         iconLibs.setDefaultPack('essentials')
@@ -235,9 +235,7 @@ describe('NbActionsComponent', () => {
     let fixture: ComponentFixture<NbActionsComponent>
 
     beforeEach(() => {
-        TestBed.configureTestingModule({
-            imports: [NbActionsModule]
-        })
+        TestBed.configureTestingModule({})
 
         fixture = TestBed.createComponent(NbActionsComponent)
 

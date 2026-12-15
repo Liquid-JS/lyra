@@ -39,19 +39,6 @@ export interface NbCalendarRange<D> {
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbCalendarRangeModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbCalendarRangeModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
- *
  * ### Usage
  *
  * It has the calendar's inputs; see the [Calendar component docs](components/more/calendar).

@@ -31,7 +31,7 @@ provideNbAuth({
 }),
 ```
 
-`provideNbAuth` is `NbAuthModule.forRoot` in an NgModule app. The strategy's `name`, `google`, is how it's called
+The strategy's `name`, `google`, is how it's called
 later.
 
 ---

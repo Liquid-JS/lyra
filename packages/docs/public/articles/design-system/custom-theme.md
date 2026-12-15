@@ -36,7 +36,7 @@ Register the theme in `themes.scss`:
 $nb-themes: nb-register-theme((), aquamarine, dark); // <- theme name and a parent theme
 ```
 
-Then name it in your `provideNbTheme` call (or `NbThemeModule.forRoot` in an NgModule app):
+Then name it in your `provideNbTheme` call:
 
 ```ts
 bootstrapApplication(AppComponent, {

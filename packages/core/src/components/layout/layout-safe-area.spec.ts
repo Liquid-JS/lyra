@@ -1,7 +1,17 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbLayoutModule, NbSidebarModule, NbThemeModule, NbToastrModule, NbToastrService } from '@liquid-js/lyr-core'
+import {
+    NbToastrService,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent,
+    NbLayoutHeaderComponent,
+    NbSidebarComponent,
+    provideNbTheme,
+    provideNbSidebar,
+    provideNbToastr
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -16,7 +26,7 @@ import { NbLayoutModule, NbSidebarModule, NbThemeModule, NbToastrModule, NbToast
   `,
     styleUrl: './layout-safe-area.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule, NbSidebarModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutFooterComponent, NbLayoutHeaderComponent, NbSidebarComponent]
 })
 class PhoneHostComponent {
     readonly state = signal<'expanded' | 'collapsed'>('collapsed')
@@ -39,7 +49,8 @@ describe('A layout on a phone that draws under its notch and home bar', () => {
     })
 
     const create = async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), NbToastrModule.forRoot(), PhoneHostComponent] })
+        TestBed.configureTestingModule({ imports: [PhoneHostComponent],
+            providers: [provideNbTheme(), provideNbSidebar(), provideNbToastr()] })
         const fixture = TestBed.createComponent(PhoneHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

@@ -1,7 +1,7 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbPageIndicatorModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbPageIndicatorComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -12,7 +12,7 @@ import { NbPageIndicatorModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './page-indicator.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbPageIndicatorModule]
+    imports: [NbPageIndicatorComponent]
 })
 class PageIndicatorHostComponent {
     readonly dir = signal('ltr')
@@ -36,7 +36,7 @@ describe('nb-page-indicator', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(PageIndicatorHostComponent)
         host = fixture.componentInstance
         document.body.appendChild(fixture.nativeElement)

@@ -2,20 +2,20 @@ import { Component, signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
 import {
-    NbBreadcrumbsModule,
     nbLocalizeFallback,
-    NbPaginationModule,
-    NbSpinnerModule,
-    NbUserModule,
     NbTextsService,
-    NbThemeModule,
-    provideNbTexts
+    provideNbTexts,
+    NbPaginationComponent,
+    NbBreadcrumbsComponent,
+    NbUserComponent,
+    NbSpinnerComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-texts-subtree',
     template: '<nb-pagination class="inner" [length]="57" />',
-    imports: [NbPaginationModule],
+    imports: [NbPaginationComponent],
     providers: [provideNbTexts({ pagination: { next: 'Naslednja' } })]
 })
 class TextsSubtreeComponent {}
@@ -27,7 +27,7 @@ class TextsSubtreeComponent {}
       <nb-texts-subtree />
     }
   `,
-    imports: [NbPaginationModule, TextsSubtreeComponent]
+    imports: [NbPaginationComponent, TextsSubtreeComponent]
 })
 class TextsHostComponent {
     readonly inner = signal(false)
@@ -42,7 +42,7 @@ class TextsHostComponent {
     <nb-spinner class="default" />
     <nb-spinner class="none" message="" />
   `,
-    imports: [NbBreadcrumbsModule, NbUserModule, NbSpinnerModule]
+    imports: [NbBreadcrumbsComponent, NbUserComponent, NbSpinnerComponent]
 })
 class TextsInputsHostComponent {}
 
@@ -51,7 +51,7 @@ describe('NbTextsService', () => {
         [...root.querySelectorAll(`${selector} .navigation button`)].map((button) => button.getAttribute('aria-label'))
 
     const create = async (providers: unknown[] = []) => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers: providers as never[] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), ...providers as never[]] })
         const fixture = TestBed.createComponent(TextsHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
@@ -86,8 +86,7 @@ describe('NbTextsService', () => {
 
     it("should take components' texts, under the texts their inputs give", async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [provideNbTexts({ breadcrumbs: { label: 'Drobtine' }, user: { anonymous: 'Neznan' } })]
+            providers: [provideNbTheme(), provideNbTexts({ breadcrumbs: { label: 'Drobtine' }, user: { anonymous: 'Neznan' } })]
         })
         const fixture = TestBed.createComponent(TextsInputsHostComponent)
         fixture.detectChanges()

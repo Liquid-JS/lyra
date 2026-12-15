@@ -1,7 +1,7 @@
 import { Component, effect, viewChild } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbSelectComponent, NbSelectModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbSelectComponent, NbOptionComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 interface City {
     name: string
@@ -11,7 +11,7 @@ const LONDON: City = { name: 'London' }
 const BOSTON: City = { name: 'Boston' }
 
 @Component({
-    imports: [NbSelectModule],
+    imports: [NbSelectComponent, NbOptionComponent],
     template: `
     <nb-select>
       <nb-option [value]="london">London</nb-option>
@@ -35,7 +35,7 @@ describe('NbSelectComponent - writeValue', () => {
     let select: NbSelectComponent<City>
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(NbSelectWriteValueHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

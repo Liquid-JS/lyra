@@ -2,11 +2,14 @@ import { Component, inject, ViewEncapsulation } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import {
     NbButtonComponent,
-    NbLayoutModule,
     NbRouteTabsetComponent,
     NbShownAboveDirective,
     NbThemeService,
-    type NbRouteTab
+    type NbRouteTab,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent,
+    NbLayoutHeaderComponent
 } from '@liquid-js/lyr-core'
 
 import { loadPlaygroundTheme } from '../playground/playground-theme'
@@ -170,7 +173,7 @@ import { kit } from './specimen'
         }
     `,
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule, NbRouteTabsetComponent, NbButtonComponent, NbShownAboveDirective]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutFooterComponent, NbLayoutHeaderComponent, NbRouteTabsetComponent, NbButtonComponent, NbShownAboveDirective]
 })
 export class SiteLayoutSpecimenComponent {
     readonly kit = kit

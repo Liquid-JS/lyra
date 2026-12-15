@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbListComponent, NbListItemComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -12,7 +12,7 @@ import { NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
       }
     </nb-list>
   `,
-    imports: [NbListModule]
+    imports: [NbListComponent, NbListItemComponent]
 })
 class NbListWrappedItemsTestComponent {
     items = [
@@ -25,7 +25,8 @@ class NbListWrappedItemsTestComponent {
 describe('nb-list', () => {
     it('should render items wrapped in ng-container', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbListModule, NbListWrappedItemsTestComponent]
+            imports: [NbListWrappedItemsTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbListWrappedItemsTestComponent)
         fixture.detectChanges()
@@ -43,7 +44,7 @@ describe('nb-list', () => {
       }
     </nb-list>
   `,
-    imports: [NbListModule]
+    imports: [NbListComponent, NbListItemComponent]
 })
 class NbScrollableListTestComponent {
     readonly items = signal(['First'])
@@ -54,7 +55,8 @@ describe('nb-list keyboard access', () => {
 
     it('should take focus only while it scrolls', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbListModule, NbScrollableListTestComponent]
+            imports: [NbScrollableListTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbScrollableListTestComponent)
         document.body.appendChild(fixture.nativeElement)

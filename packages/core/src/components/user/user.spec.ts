@@ -3,9 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import {
     NbComponentSize,
     NbLayoutDirectionService,
-    NbThemeModule,
     NbUserComponent,
-    NbUserModule
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 const NAME_SELECTOR = '.user-name'
@@ -22,8 +21,7 @@ describe('NbUserComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbUserModule],
-            providers: [NbLayoutDirectionService]
+            providers: [provideNbTheme(), NbLayoutDirectionService]
         })
 
         fixture = TestBed.createComponent(NbUserComponent)

@@ -37,9 +37,9 @@ in the table above covers both:
 
 ```ts
 // before
-import { NbThemeModule } from '@nebular/theme';
+import { NbCardComponent } from '@nebular/theme';
 // after
-import { NbThemeModule } from '@liquid-js/lyr-core';
+import { NbCardComponent } from '@liquid-js/lyr-core';
 ```
 
 ```scss
@@ -70,10 +70,13 @@ works across them.
 
 ## Standalone components
 
-Every component, directive and pipe is standalone. Import them into your components, and replace each `forRoot()`
-with its provide function in the application providers:
+Every component, directive and pipe is standalone, and there are no NgModules. Import the ones a template uses into
+its component, or into an NgModule app's own module, in place of Nebular's module: `NbCardModule` becomes
+`NbCardComponent`, `NbCardHeaderComponent`, `NbCardBodyComponent` and the card's other parts the template has. Replace
+each `forRoot()` with its provide function in the application providers, or an NgModule app's root module's
+`providers`:
 
-| Module                                 | Provide function                |
+| Nebular                                | Provide function                |
 | -------------------------------------- | ------------------------------- |
 | `NbThemeModule.forRoot(...)`           | `provideNbTheme(...)`           |
 | `NbMenuModule.forRoot()`               | `provideNbMenu()`               |
@@ -91,8 +94,7 @@ with its provide function in the application providers:
 | `NbEvaIconsModule`                     | `provideNbIcons()`              |
 | `NbFirebaseAuthModule`                 | `provideNbFirebaseAuth()`       |
 
-For `forChild()`, add the same function to the lazy route's `providers`. The NgModules still work, so an app can
-migrate one feature at a time.
+For `forChild()`, add the same function to the lazy route's `providers`.
 
 ## Zoneless change detection
 
@@ -154,8 +156,7 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
   (shared by the app's tabs) instead of `localStorage`. `NbTokenStorage.set` takes `{ remember }`, and storages can
   have `changes`.
 - `[nbSkeleton]="loading"` shows an element as a shimmering placeholder in the shape of its content while it loads.
-- `NbMenuService` and `NbMenuInternalService` are provided in root, so `NbMenuModule.forRoot()` is no longer required
-  for menus inside overlays.
+- `NbMenuService` and `NbMenuInternalService` are provided in root, so menus inside overlays need no provider.
 - A menu item with children can have its own page (`link` or `url`): its title goes there and opens its submenu, and a
   separate button, named "{title} submenu", opens and closes it. Menus also select from the URL after a navigation to
   the URL already shown.
@@ -169,17 +170,14 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
 - `NbSidebarService`, `NbSearchService`, the calendar model services and the tree grid services are provided in root.
   `NbSearchService` is one instance for the app, so a search field and its listeners connect across lazy modules.
 - The `essentials` icon pack, Nebular's `nebular-essentials`, is registered by `NbIconLibraries` itself, not by
-  `NbIconModule`.
+  Nebular's `NbIconModule`.
 - `NbDateService` is the native date service unless the app provides another, as the date-fns and moment packages do;
-  neither `NbThemeModule.forRoot()` nor the calendar modules provide it.
-- `NbCalendarKitModule`, and through it the calendar and datepicker modules, no longer provide `NbDateService` and
-  `DatePipe`. A standalone component importing them would get its own native date service and ignore the app's
-  date-fns or moment one.
-- The datepicker has its adapters without `NbDatepickerModule.forRoot()` or `provideNbDatepicker()`, which an app needs
+  neither `provideNbTheme()` nor the calendars provide it.
+- The datepicker has its adapters without `provideNbDatepicker()`, which an app needs
   only to add an adapter of its own beside them.
-- `NbThemeModule.forRoot()` no longer replaces the CDK's own overlay services: Lyra's overlays go in the layout and
+- `provideNbTheme()` no longer replaces the CDK's own overlay services: Lyra's overlays go in the layout and
   follow its scroll by themselves. An app that opens overlays with the CDK's `Overlay` and wants the same calls
-  `provideNbCdkAdapters()`, or imports `NbCdkAdapterModule.forRoot()`.
+  `provideNbCdkAdapters()`.
 - A layout registers with `NbOverlayHosts` instead of `NbOverlayContainerAdapter.setContainer()`, which still works.
 - Templates use the block control flow (`@if`, `@for`).
 - `nb-radio-group` has `role="radiogroup"`.
@@ -321,7 +319,7 @@ The icon pack, its classes and a few theming names no longer carry Nebular's nam
 
 | Nebular                                                                     | Lyra                                                                                                  |
 | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `NbEvaIconsModule`                                                          | `provideNbIcons()`, or `NbIconsModule`                                                                |
+| `NbEvaIconsModule`                                                          | `provideNbIcons()`                                                                                    |
 | `NbEvaSvgIcon`                                                              | `NbAnimatedSvgIcon`                                                                                   |
 | the `eva` pack: `pack="eva"`, `registerSvgIcons('eva', …)`                  | `icons`: `pack="icons"`, `registerSvgIcons('icons', …)`                                               |
 | the `nebular-essentials` pack                                               | `essentials`                                                                                          |
@@ -592,7 +590,7 @@ in the [icon browser](icons/browse-icons).
   - More inputs are required: the calendar pickers' `visibleDate`, `month`, `year`, `cellComponent`, `row`,
     `component` and `weeks`; `date` on the month, year and range month/year cells (day cells stay optional, as empty
     cells exist); `nbCustomMessage`; `NbToastrContainerComponent.position`; `nbFilter` and `nbFilterInput`.
-  - `NbWindowService.open()`, `provideNbWindow()` and `NbWindowModule.forRoot()` take an `NbPartialWindowConfig`, and
+  - `NbWindowService.open()` and `provideNbWindow()` take an `NbPartialWindowConfig`, and
     `NbWindowConfig.states` holds every state the window can be in. `closeOnBackdropClick` is the app's setting
     (`provideNbWindow()`), not a window's: `open()` takes an `NbWindowOpenConfig` without it, and a click on the
     shared backdrop closes every open window.

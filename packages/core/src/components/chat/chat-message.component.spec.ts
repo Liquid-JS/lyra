@@ -1,6 +1,13 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { NbChatMessageComponent, NbChatModule, NbThemeModule, NbChatCustomMessageService } from '@liquid-js/lyr-core'
+import {
+    NbChatMessageComponent,
+    NbChatCustomMessageService,
+    NbChatComponent,
+    NbChatFormComponent,
+    NbChatCustomMessageDirective,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 interface TestMessage {
     text?: string
@@ -33,7 +40,7 @@ interface TestMessage {
       <nb-chat-form [dropFiles]="false" />
     </nb-chat>
   `,
-    imports: [NbChatModule]
+    imports: [NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatCustomMessageDirective]
 })
 export class NbChatMessageTestComponent {
     readonly messages = signal(new Array<TestMessage>())
@@ -74,7 +81,8 @@ describe('Chat-message component: NbChatMessageTestComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule, NbChatMessageTestComponent]
+            imports: [NbChatMessageTestComponent],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbChatMessageTestComponent)
@@ -107,8 +115,7 @@ describe('Component: NbChatMessageComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule],
-            providers: [NbChatCustomMessageService]
+            providers: [provideNbTheme(), NbChatCustomMessageService]
         })
 
         fixture = TestBed.createComponent(NbChatMessageComponent)

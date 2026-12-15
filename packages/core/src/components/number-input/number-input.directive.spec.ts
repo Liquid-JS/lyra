@@ -3,7 +3,15 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField } from '@angular/forms/signals'
 
-import { NbInputModule, NbNumberInputDirective, NbThemeModule, NbValidationModule, provideNbValidation, nbValidationParam } from '@liquid-js/lyr-core'
+import {
+    NbNumberInputDirective,
+    provideNbValidation,
+    nbValidationParam,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -15,7 +23,7 @@ import { NbInputModule, NbNumberInputDirective, NbThemeModule, NbValidationModul
       step="any"
       [formControl]="control" />
   `,
-    imports: [NbInputModule, NbNumberInputDirective, ReactiveFormsModule]
+    imports: [NbInputDirective, NbNumberInputDirective, ReactiveFormsModule]
 })
 class NumberInputHostComponent {
     readonly scale = signal(100)
@@ -152,7 +160,7 @@ describe('NbNumberInputDirective', () => {
       <nb-validation-errors [for]="validation" />
     </form>
   `,
-    imports: [NbInputModule, NbNumberInputDirective, NbValidationModule, ReactiveFormsModule]
+    imports: [NbInputDirective, NbNumberInputDirective, NbValidationDirective, NbValidationErrorsComponent, ReactiveFormsModule]
 })
 class NumberReactiveHostComponent {
     readonly control = new FormControl<number | null>(0.5)
@@ -166,7 +174,7 @@ class NumberReactiveHostComponent {
       <nb-validation-errors [for]="validation" />
     </form>
   `,
-    imports: [NbInputModule, NbNumberInputDirective, NbValidationModule, FormsModule]
+    imports: [NbInputDirective, NbNumberInputDirective, NbValidationDirective, NbValidationErrorsComponent, FormsModule]
 })
 class NumberTemplateDrivenHostComponent {
     share: number | null = 0.5
@@ -180,7 +188,7 @@ class NumberTemplateDrivenHostComponent {
       <nb-validation-errors [for]="validation" />
     </form>
   `,
-    imports: [NbInputModule, NbNumberInputDirective, NbValidationModule, FormField]
+    imports: [NbInputDirective, NbNumberInputDirective, NbValidationDirective, NbValidationErrorsComponent, FormField]
 })
 class NumberSignalFormsHostComponent {
     readonly model = signal<{ share: number | null }>({ share: 0.5 })
@@ -197,7 +205,8 @@ describe('NbNumberInputDirective in forms', () => {
 
     for (const [name, host] of hosts) {
         it(`should keep the value for text that isn't a number, and check its limits, in ${name} forms`, async () => {
-            TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), host] })
+            TestBed.configureTestingModule({ imports: [host],
+                providers: [provideNbTheme()] })
             const fixture = TestBed.createComponent<{ value: () => number | null }>(host)
             const render = async () => {
                 fixture.detectChanges()
@@ -238,8 +247,8 @@ describe('NbNumberInputDirective in forms', () => {
 describe('NbNumberInputDirective messages', () => {
     it('should carry the messages the app sets in its errors', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NumberReactiveHostComponent],
-            providers: [provideNbValidation({ messages: { max: (error) => `No more than ${String(nbValidationParam(error, 'max'))}%` } })]
+            imports: [NumberReactiveHostComponent],
+            providers: [provideNbTheme(), provideNbValidation({ messages: { max: (error) => `No more than ${String(nbValidationParam(error, 'max'))}%` } })]
         })
         const fixture = TestBed.createComponent(NumberReactiveHostComponent)
         fixture.detectChanges()

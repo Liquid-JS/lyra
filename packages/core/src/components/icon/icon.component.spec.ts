@@ -2,11 +2,11 @@ import { Component, ElementRef, input } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 
-import { NbThemeModule, NbIconModule, NbIconLibraries, NbIconComponent } from '@liquid-js/lyr-core'
+import { NbIconLibraries, NbIconComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: ' <nb-icon #iconEl [icon]="icon()" /> ',
-    imports: [NbIconModule]
+    imports: [NbIconComponent]
 })
 class IconTestComponent {
     readonly icon = input(undefined)
@@ -19,8 +19,8 @@ describe('Component: NbIcon', () => {
 
     beforeEach(() => {
         const bed = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbIconModule, IconTestComponent],
-            providers: [NbIconLibraries]
+            imports: [IconTestComponent],
+            providers: [provideNbTheme(), NbIconLibraries]
         })
 
         fixture = bed.createComponent(IconTestComponent)

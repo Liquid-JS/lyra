@@ -3,16 +3,23 @@ import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/test
 import { provideRouter, Router } from '@angular/router'
 
 import {
-    NbActionsModule,
-    NbDialogModule,
     NbDialogService,
     NbIconLibraries,
-    NbLayoutModule,
     NbRouteTab,
-    NbRouteTabsetModule,
-    NbSidebarModule,
-    NbThemeModule,
-    NbThemeService
+    NbThemeService,
+    NbRouteTabsetComponent,
+    NbActionComponent,
+    NbActionsComponent,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent,
+    NbLayoutHeaderComponent,
+    NbShownBelowDirective,
+    NbShownAboveDirective,
+    NbSidebarComponent,
+    provideNbTheme,
+    provideNbSidebar,
+    provideNbDialog
 } from '@liquid-js/lyr-core'
 
 const tabs: NbRouteTab[] = [
@@ -29,7 +36,7 @@ const tabs: NbRouteTab[] = [
             <nb-action class="own"><span>JD</span></nb-action>
         </nb-actions>
     `,
-    imports: [NbRouteTabsetModule, NbActionsModule]
+    imports: [NbRouteTabsetComponent, NbActionComponent, NbActionsComponent]
 })
 class NavigationHostComponent {
     readonly tabs = tabs
@@ -46,7 +53,7 @@ class NavigationHostComponent {
             <nb-layout-header><span class="wide" *nbShownAbove="'md'">Tabs</span></nb-layout-header>
         </nb-layout>
     `,
-    imports: [NbLayoutModule, NbSidebarModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutFooterComponent, NbLayoutHeaderComponent, NbShownBelowDirective, NbShownAboveDirective, NbSidebarComponent]
 })
 class LayoutHostComponent {}
 
@@ -58,8 +65,7 @@ describe('responsive navigation', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), NbDialogModule.forRoot()],
-            providers: [provideRouter([])]
+            providers: [provideNbTheme(), provideNbSidebar(), provideNbDialog(), provideRouter([])]
         })
         TestBed.inject(NbIconLibraries).setDefaultPack('essentials')
     })
@@ -124,8 +130,7 @@ describe('responsive navigation', () => {
     it('should open the folded actions\' menu pressed before it loaded, once it has', async () => {
         TestBed.resetTestingModule()
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), NbDialogModule.forRoot()],
-            providers: [provideRouter([])],
+            providers: [provideNbTheme(), provideNbSidebar(), provideNbDialog(), provideRouter([])],
             deferBlockBehavior: DeferBlockBehavior.Manual
         })
         TestBed.inject(NbIconLibraries).setDefaultPack('essentials')

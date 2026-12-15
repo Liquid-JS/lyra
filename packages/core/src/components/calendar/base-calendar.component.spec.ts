@@ -4,10 +4,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import {
     NbBaseCalendarComponent,
     NbCalendarComponent,
-    NbCalendarModule,
     NbCalendarViewMode,
     NbCalendarYearModelService,
-    NbThemeModule
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 describe('NbBaseCalendarComponent', () => {
@@ -22,7 +21,7 @@ describe('NbBaseCalendarComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbCalendarModule, NbThemeModule.forRoot()]
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent<NbBaseCalendarComponent<Date, Date>>(NbBaseCalendarComponent)
@@ -123,7 +122,7 @@ describe('NbBaseCalendarComponent', () => {
       <nb-calendar />
     </form>
   `,
-    imports: [NbCalendarModule]
+    imports: [NbCalendarComponent]
 })
 class NbCalendarInFormTestComponent {
     submitted = 0
@@ -132,7 +131,8 @@ class NbCalendarInFormTestComponent {
 describe('nb-calendar inside a form', () => {
     it('should not submit the form when navigating', () => {
         TestBed.configureTestingModule({
-            imports: [NbCalendarModule, NbThemeModule.forRoot(), NbCalendarInFormTestComponent]
+            imports: [NbCalendarInFormTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbCalendarInFormTestComponent)
         fixture.detectChanges()
@@ -148,7 +148,7 @@ describe('nb-calendar inside a form', () => {
 describe('nb-calendar initial month', () => {
     it('should open on the month of the bound date', () => {
         TestBed.configureTestingModule({
-            imports: [NbCalendarModule, NbThemeModule.forRoot()]
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbCalendarComponent)
         fixture.componentRef.setInput('date', new Date(2020, 4, 17))

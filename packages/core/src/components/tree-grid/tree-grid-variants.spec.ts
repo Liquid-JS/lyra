@@ -3,11 +3,24 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import {
     NB_WINDOW,
-    NbCardModule,
-    NbThemeModule,
     NbTreeGridDataSource,
     NbTreeGridDataSourceBuilder,
-    NbTreeGridModule
+    NbTreeGridComponent,
+    NbTreeGridRowDefDirective,
+    NbTreeGridRowComponent,
+    NbTreeGridCellDefDirective,
+    NbTreeGridCellDirective,
+    NbTreeGridHeaderRowDefDirective,
+    NbTreeGridHeaderRowComponent,
+    NbTreeGridHeaderCellDefDirective,
+    NbTreeGridHeaderCellDirective,
+    NbTreeGridColumnDefDirective,
+    NbTreeGridNoDataRowDefDirective,
+    NbTreeGridNoDataCellDirective,
+    NbTreeGridRowToggleComponent,
+    NbCardComponent,
+    NbCardHeaderComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 interface Entry {
@@ -59,7 +72,7 @@ const template = `
     template,
     styleUrl: './tree-grid-variants.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbTreeGridModule, NbCardModule]
+    imports: [NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective, NbTreeGridNoDataRowDefDirective, NbTreeGridNoDataCellDirective, NbCardComponent, NbCardHeaderComponent]
 })
 class TreeGridVariantsHostComponent {
     readonly columns = ['a', 'b', 'c']
@@ -85,8 +98,8 @@ describe('NbTreeGridComponent no-data row and variants', () => {
     beforeEach(async () => {
         width = 1280
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
             providers: [
+                provideNbTheme(),
                 {
                     provide: NB_WINDOW,
                     // The real window, with the width the test sets.
@@ -214,7 +227,7 @@ describe('NbTreeGridComponent no-data row and variants', () => {
       </table>
     </div>
   `,
-    imports: [NbTreeGridModule]
+    imports: [NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridColumnDefDirective, NbTreeGridRowToggleComponent]
 })
 class TreeGridToggleHostComponent {
     readonly dir = signal('ltr')
@@ -223,7 +236,7 @@ class TreeGridToggleHostComponent {
 
 describe('NbTreeGridRowToggleComponent', () => {
     it("should point a collapsed row's arrow to the row's end in RTL", async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(TreeGridToggleHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

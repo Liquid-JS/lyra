@@ -28,18 +28,6 @@ import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbListModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbListModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  * @stacked-example(Users list, list/users-list-showcase.component)
  *

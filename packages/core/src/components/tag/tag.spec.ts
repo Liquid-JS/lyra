@@ -4,13 +4,16 @@ import { By } from '@angular/platform-browser'
 import { RouterModule } from '@angular/router'
 import {
     NbAutocompleteDirective,
-    NbAutocompleteModule,
     NbIconComponent,
     NbIconLibraries,
-    NbLayoutModule,
     NbTagComponent,
-    NbTagModule,
-    NbThemeModule
+    NbTagListComponent,
+    NbTagInputDirective,
+    provideNbTheme,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbAutocompleteComponent,
+    NbOptionComponent
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -21,7 +24,7 @@ import {
     [removeIcon]="removeIcon()"
     [removeIconPack]="removeIconPack()"
    />`,
-    imports: [NbTagModule, RouterModule]
+    imports: [NbTagComponent, RouterModule]
 })
 export class NbTagTestComponent {
     readonly nbTag = viewChild.required(NbTagComponent)
@@ -37,7 +40,8 @@ describe('Component: NbTagComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbTagModule, NbTagTestComponent]
+            imports: [NbTagTestComponent],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbTagComponent)
@@ -81,7 +85,8 @@ describe('Component: NbTagComponent bindings', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbTagModule, NbTagTestComponent]
+            imports: [NbTagTestComponent],
+            providers: [provideNbTheme()]
         })
         fixture = TestBed.createComponent(NbTagTestComponent)
         fixture.detectChanges()
@@ -197,7 +202,7 @@ describe('Component: NbTagComponent bindings', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbTagModule, NbAutocompleteModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbTagListComponent, NbTagInputDirective, NbAutocompleteComponent, NbAutocompleteDirective, NbOptionComponent, RouterModule]
 })
 class NbTagInputWithAutocompleteTestComponent {
     added = new Array<string>()
@@ -214,12 +219,9 @@ describe('Directive: NbTagInputDirective with autocomplete', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbTagModule,
-                NbAutocompleteModule,
                 NbTagInputWithAutocompleteTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbTagInputWithAutocompleteTestComponent)
         fixture.detectChanges()
@@ -241,12 +243,9 @@ describe('Directive: NbTagInputDirective with autocomplete', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbTagModule,
-                NbAutocompleteModule,
                 NbTagInputWithAutocompleteTestComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbTagInputWithAutocompleteTestComponent)
         fixture.detectChanges()

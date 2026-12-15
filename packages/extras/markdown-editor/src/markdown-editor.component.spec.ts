@@ -7,11 +7,13 @@ import { userEvent } from 'vitest/browser'
 import {
     NbComponentOrCustomStatus,
     NbIconLibraries,
-    NbInputModule,
-    NbThemeModule,
-    NbValidationModule,
     provideNbComponentDefaults,
-    provideNbTexts
+    provideNbTexts,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbLabelComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 import type { EditorType, PreviewStyle } from '@liquid-js/underflow'
 import { NbMarkdownEditorComponent } from '@liquid-js/lyr-extras/markdown-editor'
@@ -37,7 +39,7 @@ import { NbMarkdownEditorComponent } from '@liquid-js/lyr-extras/markdown-editor
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbInputModule, NbMarkdownEditorComponent, ReactiveFormsModule]
+    imports: [NbInputDirective, NbMarkdownEditorComponent, ReactiveFormsModule]
 })
 class EditorHostComponent {
     readonly text = new FormControl('# Title\n\nSome **bold** text')
@@ -59,7 +61,7 @@ class EditorHostComponent {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbMarkdownEditorComponent, ReactiveFormsModule, NbValidationModule]
+    imports: [NbMarkdownEditorComponent, ReactiveFormsModule, NbValidationDirective, NbValidationErrorsComponent, NbLabelComponent]
 })
 class ValidatedEditorHostComponent {
     readonly text = new FormControl('', Validators.required)
@@ -110,15 +112,17 @@ describe('NbMarkdownEditorComponent', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [provideNbTexts({
-                markdownEditor: {
-                    bold: 'Fett',
-                    headingLevel: (level) => `Ebene ${level}`,
-                    scroll: 'Scrollen',
-                    autoScroll: 'Automatisch scrollen'
-                }
-            })]
+            providers: [
+                provideNbTheme(),
+                provideNbTexts({
+                    markdownEditor: {
+                        bold: 'Fett',
+                        headingLevel: (level) => `Ebene ${level}`,
+                        scroll: 'Scrollen',
+                        autoScroll: 'Automatisch scrollen'
+                    }
+                })
+            ]
         })
         fixture = TestBed.createComponent(EditorHostComponent)
         host = fixture.componentInstance
@@ -449,8 +453,7 @@ describe('NbMarkdownEditorComponent', () => {
 describe('NbMarkdownEditorComponent with the app\'s defaults', () => {
     it('should take the shape of fields, only as round as a textarea', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [provideNbComponentDefaults({ input: { shape: 'round' } })]
+            providers: [provideNbTheme(), provideNbComponentDefaults({ input: { shape: 'round' } })]
         })
         const fixture = TestBed.createComponent(EditorHostComponent)
         document.body.appendChild(fixture.nativeElement)
@@ -470,7 +473,7 @@ describe('NbMarkdownEditorComponent with the app\'s defaults', () => {
 
 describe('NbMarkdownEditorComponent with nbValidation', () => {
     it('should be named by its nbLabel, show its errors in the text and the status, and focus from the label', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(ValidatedEditorHostComponent)
         const element = fixture.nativeElement.querySelector('nb-markdown-editor') as HTMLElement
         const component = fixture.debugElement.query((node) => node.componentInstance instanceof NbMarkdownEditorComponent)
@@ -509,8 +512,8 @@ describe('NbMarkdownEditorComponent with highlight.js', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
             providers: [
+                provideNbTheme(),
                 provideHighlightOptions({
                     coreLibraryLoader: () => import('highlight.js/lib/core').then((m) => m.default),
                     languages: { typescript: () => import('highlight.js/lib/languages/typescript').then((m) => m.default) }

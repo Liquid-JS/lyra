@@ -1,21 +1,20 @@
 import { assert } from 'vitest'
 import { TestBed } from '@angular/core/testing'
-import { Component, NgModule, Service } from '@angular/core'
+import { Component, Service } from '@angular/core'
 import { OverlayRef } from '@angular/cdk/overlay'
 import { RouterModule } from '@angular/router'
 import {
-    NbThemeModule,
-    NbOverlayModule,
     NbPositionBuilderService,
     NbOverlayService,
     NbComponentPortal,
-    NbLayoutModule,
     NbLayoutComponent,
     NbAdjustableConnectedPositionStrategy,
     NbPosition,
     NbAdjustment,
     NbViewportRulerAdapter,
-    NbLayoutDirectionService
+    NbLayoutDirectionService,
+    provideNbTheme,
+    provideNbCdkAdapters
 } from '@liquid-js/lyr-core'
 
 @Service({ autoProvided: false })
@@ -27,15 +26,9 @@ export class MockViewportRulerAdapter extends NbViewportRulerAdapter {
 
 @Component({
     template: 'portal-component',
-    imports: [NbOverlayModule, RouterModule]
+    imports: []
 })
 export class PortalComponent {}
-
-@NgModule({
-    imports: [PortalComponent],
-    exports: [PortalComponent]
-})
-export class PortalModule {}
 
 describe('NbAdjustableConnectedPositionStrategy', () => {
     let strategy: NbAdjustableConnectedPositionStrategy
@@ -44,14 +37,8 @@ describe('NbAdjustableConnectedPositionStrategy', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [
-                NbThemeModule.forRoot(),
-                NbOverlayModule.forRoot(),
-                NbLayoutModule,
-                PortalModule,
-                RouterModule.forRoot([])
-            ],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: MockViewportRulerAdapter }]
+            imports: [RouterModule.forRoot([])],
+            providers: [provideNbTheme(), provideNbCdkAdapters(), { provide: NbViewportRulerAdapter, useClass: MockViewportRulerAdapter }]
         })
 
         // Have to create layout component as it's required for scroll service to work properly.

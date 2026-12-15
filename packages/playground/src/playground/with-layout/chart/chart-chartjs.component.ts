@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
 import { Chart, ChartData, ChartOptions, Plugin } from 'chart.js'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent } from '@liquid-js/lyr-core'
 import { NbChartComponent, nbReadChartTheme } from '@liquid-js/lyr-extras/chart'
 
 /** The temperatures most people find comfortable, as a band behind the chart. */
@@ -41,7 +41,7 @@ const comfortBand: Plugin<'bar' | 'line'> = {
       </nb-card-body>
     </nb-card>
   `,
-    imports: [NbCardModule, NbChartComponent]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent, NbChartComponent]
 })
 export class ChartChartjsComponent {
     // A bar chart with a line of its own on a second scale: Chart.js types a mixed chart by all its types.

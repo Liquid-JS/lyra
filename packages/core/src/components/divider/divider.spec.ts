@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbDividerModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbDividerComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -18,7 +18,7 @@ import { NbDividerModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './divider.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbDividerModule]
+    imports: [NbDividerComponent]
 })
 class DividerHostComponent {}
 
@@ -30,7 +30,7 @@ describe('nb-divider', () => {
     const line = (selector: string, pseudo = '::before') => getComputedStyle(element(selector), pseudo)
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(DividerHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

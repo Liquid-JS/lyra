@@ -2,12 +2,14 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import {
-    NbButtonModule,
-    NbFormFieldModule,
-    NbInputGroupModule,
-    NbInputModule,
-    NbSelectModule,
-    NbThemeModule
+    NbButtonComponent,
+    NbFormFieldComponent,
+    NbSuffixDirective,
+    NbInputGroupComponent,
+    NbInputDirective,
+    NbSelectComponent,
+    NbOptionComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -35,7 +37,7 @@ import {
     styleUrl: './input-group.component.spec.scss',
     styles: '.container { width: 40rem; }',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonModule, NbFormFieldModule, NbInputGroupModule, NbInputModule, NbSelectModule]
+    imports: [NbButtonComponent, NbFormFieldComponent, NbSuffixDirective, NbInputGroupComponent, NbInputDirective, NbSelectComponent, NbOptionComponent]
 })
 class InputGroupHostComponent {
     readonly dir = signal('ltr')
@@ -66,7 +68,7 @@ describe('NbInputGroupComponent', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(InputGroupHostComponent)
         await render()
     })

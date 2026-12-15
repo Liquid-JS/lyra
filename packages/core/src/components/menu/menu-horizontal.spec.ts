@@ -2,7 +2,7 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
-import { NbMenuItem, NbMenuModule, NbMenuOrientation, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbMenuItem, NbMenuOrientation, NbMenuComponent, provideNbTheme, provideNbMenu } from '@liquid-js/lyr-core'
 
 @Component({ template: '' })
 class PageComponent {}
@@ -29,7 +29,7 @@ const menuItems = (): NbMenuItem[] => [
   `,
     styleUrl: './menu-horizontal.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbMenuModule]
+    imports: [NbMenuComponent]
 })
 class HorizontalMenuHostComponent {
     readonly orientation = signal<NbMenuOrientation>('horizontal')
@@ -53,8 +53,7 @@ describe('NbMenuComponent horizontal', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
-            providers: [provideRouter(['home', 'phones', 'cases', 'contact'].map((path) => ({ path, component: PageComponent })))]
+            providers: [provideNbTheme(), provideNbMenu(), provideRouter(['home', 'phones', 'cases', 'contact'].map((path) => ({ path, component: PageComponent })))]
         })
         fixture = TestBed.createComponent(HorizontalMenuHostComponent)
         host = fixture.componentInstance

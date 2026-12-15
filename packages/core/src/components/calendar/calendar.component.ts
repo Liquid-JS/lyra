@@ -36,21 +36,9 @@ import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbCalendarModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbCalendarModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
- * `NbCalendarRangeComponent`, from `NbCalendarRangeModule` or on its own, picks a range of dates:
+ * `NbCalendarRangeComponent` picks a range of dates:
  *
  * ```html
  * <nb-calendar-range [(range)]="range"></nb-calendar-range>

@@ -2,7 +2,7 @@ import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbTabsetModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbTabsetComponent, NbTabComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -12,13 +12,13 @@ import { NbTabsetModule, NbThemeModule } from '@liquid-js/lyr-core'
       <nb-tab tabTitle="Alerts" badgeDot badgeStatus="danger">Alerts</nb-tab>
     </nb-tabset>
   `,
-    imports: [NbTabsetModule]
+    imports: [NbTabsetComponent, NbTabComponent]
 })
 class TabsetBadgeHostComponent {}
 
 describe('NbTabsetComponent badges', () => {
     it('should put a count without a position after the title, and keep positioned badges and dots on the corner', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers: [provideRouter([])] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideRouter([])] })
         const fixture = TestBed.createComponent(TabsetBadgeHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

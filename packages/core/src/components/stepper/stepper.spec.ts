@@ -7,8 +7,9 @@ import {
     NbStepChangeEvent,
     NbStepComponent,
     NbStepperComponent,
-    NbStepperModule,
-    NbThemeModule
+    NbStepperNextDirective,
+    NbStepperPreviousDirective,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -28,7 +29,7 @@ import {
       </nb-step>
     </nb-stepper>
   `,
-    imports: [NbStepperModule]
+    imports: [NbStepperComponent, NbStepComponent]
 })
 export class NbStepChangeTestComponent {
     readonly disableNavigation = signal(false)
@@ -44,7 +45,8 @@ describe('Stepper: Step Change', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbStepperModule, NbStepChangeTestComponent]
+            imports: [NbStepChangeTestComponent],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbStepChangeTestComponent)
@@ -169,7 +171,7 @@ describe('Component: NbStepper', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbStepperModule]
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbStepperComponent)
@@ -194,7 +196,7 @@ describe('Component: NbStepper', () => {
       <nb-step label="Third"><button id="third-previous" nbStepperPrevious>Previous</button></nb-step>
     </nb-stepper>
   `,
-    imports: [NbStepperModule]
+    imports: [NbStepperComponent, NbStepComponent, NbStepperNextDirective, NbStepperPreviousDirective]
 })
 class NbStepperHiddenStepTestComponent {
     readonly linear = signal(false)
@@ -205,7 +207,8 @@ class NbStepperHiddenStepTestComponent {
 describe('Stepper: hidden steps', () => {
     it('should skip hidden steps and number the visible ones', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbStepperModule, NbStepperHiddenStepTestComponent]
+            imports: [NbStepperHiddenStepTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbStepperHiddenStepTestComponent)
         fixture.detectChanges()
@@ -227,7 +230,8 @@ describe('Stepper: hidden steps', () => {
 
     it('should not block a linear stepper on a hidden step', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbStepperModule, NbStepperHiddenStepTestComponent]
+            imports: [NbStepperHiddenStepTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbStepperHiddenStepTestComponent)
         fixture.detectChanges()
@@ -252,7 +256,7 @@ describe('Stepper: hidden steps', () => {
       <nb-step label="Second">Second</nb-step>
     </nb-stepper>
   `,
-    imports: [NbStepperModule, FormsModule]
+    imports: [NbStepperComponent, NbStepComponent, NbStepperNextDirective, FormsModule]
 })
 class NbStepperFormTestComponent {
     readonly stepper = viewChild.required(NbStepperComponent)
@@ -262,7 +266,8 @@ class NbStepperFormTestComponent {
 describe('Stepper: next button in a form', () => {
     it('should submit the form before moving to the next step', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbStepperModule, FormsModule, NbStepperFormTestComponent]
+            imports: [FormsModule, NbStepperFormTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbStepperFormTestComponent)
         fixture.detectChanges()
@@ -285,7 +290,7 @@ describe('Stepper: next button in a form', () => {
       <nb-step label="Payment">Payment</nb-step>
     </nb-stepper>
   `,
-    imports: [NbStepperModule]
+    imports: [NbStepperComponent, NbStepComponent]
 })
 class NbStepperFinishedTestComponent {
     readonly finished = signal(false)
@@ -293,7 +298,8 @@ class NbStepperFinishedTestComponent {
 
 describe('Stepper: finished', () => {
     it('should show every step completed and none current once finished', () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbStepperModule, NbStepperFinishedTestComponent] })
+        TestBed.configureTestingModule({ imports: [NbStepperFinishedTestComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbStepperFinishedTestComponent)
         fixture.detectChanges()
         const element: HTMLElement = fixture.nativeElement
@@ -317,7 +323,7 @@ describe('Stepper: finished', () => {
       }
     </nb-stepper>
   `,
-    imports: [NbStepperModule]
+    imports: [NbStepperComponent, NbStepComponent]
 })
 class NbStepperPlanTestComponent {
     readonly labels = ['Steps', 'Groyne', 'Gull Rock']
@@ -326,7 +332,8 @@ class NbStepperPlanTestComponent {
 
 describe('Stepper: a plan not under way', () => {
     it('should show every step as to come until one is current', () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbStepperModule, NbStepperPlanTestComponent] })
+        TestBed.configureTestingModule({ imports: [NbStepperPlanTestComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbStepperPlanTestComponent)
         fixture.detectChanges()
         const headers = () => [...(fixture.nativeElement as HTMLElement).querySelectorAll('.step')]

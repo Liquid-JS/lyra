@@ -2,7 +2,18 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbButtonModule, NbIconLibraries, NbLayoutModule, NbMenuItem, NbMenuModule, NbMenuOrientation, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbIconLibraries,
+    NbMenuItem,
+    NbMenuOrientation,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutHeaderComponent,
+    NbMenuComponent,
+    NbButtonComponent,
+    provideNbTheme,
+    provideNbMenu
+} from '@liquid-js/lyr-core'
 
 @Component({ template: '' })
 class PageComponent {}
@@ -25,7 +36,7 @@ class PageComponent {}
   `,
     styleUrl: './menu-layout.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule, NbMenuModule, NbButtonModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutHeaderComponent, NbMenuComponent, NbButtonComponent]
 })
 class MenuLayoutHostComponent {
     readonly orientation = signal<NbMenuOrientation>('vertical')
@@ -53,8 +64,7 @@ describe('NbMenuComponent in a layout', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
-            providers: [provideRouter(['home', 'phones'].map((path) => ({ path, component: PageComponent })))]
+            providers: [provideNbTheme(), provideNbMenu(), provideRouter(['home', 'phones'].map((path) => ({ path, component: PageComponent })))]
         })
         const icons = TestBed.inject(NbIconLibraries)
         icons.registerSvgPack('test', {

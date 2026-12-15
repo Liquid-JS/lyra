@@ -64,12 +64,10 @@ const cssOf = (paint: Paint) => (paint.variable ? variables[paint.variable]?.css
 // ---- Angular classes: their selectors, from the sources ----
 
 const selectors = new Map<string, { selector: string, source: string }>()
-/** The NgModules, by their folders, with their files' text, to find which one brings a component to a template. */
-const modules = new Array<{ name: string, dir: string, text: string }>()
 /** Every exported class's file, e.g. a service's, which a component opened by a service is. */
 const classFiles = new Map<string, string>()
 /** The functions that provide a service to an app, e.g. `provideNbDialog`, by their folders. */
-const providers = new Array<{ name: string, dir: string, module: boolean }>()
+const providers = new Array<{ name: string, dir: string, main: boolean }>()
 const scan = (dir: string) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const path = join(dir, entry.name)
@@ -79,11 +77,8 @@ const scan = (dir: string) => {
             }
         } else if (path.endsWith('.ts') && !path.endsWith('.spec.ts')) {
             const text = readFileSync(path, 'utf8')
-            for (const match of path.endsWith('.module.ts') ? text.matchAll(/@NgModule\([\s\S]*?\)\s*export class (\w+)/g) : []) {
-                modules.push({ name: match[1], dir: relative(root, dir), text })
-            }
             for (const match of text.matchAll(/export function (provideNb\w+)/g)) {
-                providers.push({ name: match[1], dir: relative(root, dir), module: path.endsWith('.module.ts') })
+                providers.push({ name: match[1], dir: relative(root, dir), main: path.endsWith('.providers.ts') })
             }
             // A class's selector is in the decorator right above it.
             for (const match of text.matchAll(/export (?:abstract )?class (\w+)/g)) {
@@ -101,23 +96,18 @@ const scan = (dir: string) => {
 scan(join(root, 'packages', 'core', 'src'))
 scan(join(root, 'packages', 'extras'))
 
-/**
- * What a template's component imports to use a class: its folder's NgModule that names it, which brings the parts it's
- * used with too, e.g. a data table's rows, else the standalone class; from Lyra's core, or an extras entry point.
- */
+/** What a template's component imports to use a class: the class, from Lyra's core or an extras entry point. */
 function importOf(className: string, source: string): { name: string, from: string } {
-    const dir = source.slice(0, source.lastIndexOf('/'))
-    const module = modules.find((candidate) => (dir === candidate.dir || dir.startsWith(`${candidate.dir}/`)) && new RegExp(`\\b${className}\\b`).test(candidate.text))
     const extras = /^packages\/extras\/([^/]+)\//.exec(source)
-    return { name: module?.name ?? className, from: extras ? `@liquid-js/lyr-extras/${extras[1]}` : '@liquid-js/lyr-core' }
+    return { name: className, from: extras ? `@liquid-js/lyr-extras/${extras[1]}` : '@liquid-js/lyr-core' }
 }
 
 /** What an app's providers take to use a component a service opens, e.g. `provideNbDialog()` for a dialog. */
 function provideOf(source: string): { name: string, from: string } | undefined {
     const dir = source.slice(0, source.lastIndexOf('/'))
-    // The folder's module's, e.g. `provideNbDialog`, rather than one that sets a part's defaults, e.g. a confirm dialog's.
+    // The folder's own, e.g. `provideNbDialog`, rather than one that sets a part's defaults, e.g. a confirm dialog's.
     const inDir = providers.filter((candidate) => candidate.dir === dir)
-    const provider = inDir.find((candidate) => candidate.module) ?? inDir[0]
+    const provider = inDir.find((candidate) => candidate.main) ?? inDir[0]
     return provider ? { name: `${provider.name}()`, from: '@liquid-js/lyr-core' } : undefined
 }
 

@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbButtonGroupModule, NbButtonModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonGroupComponent, NbButtonToggleDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -13,7 +13,7 @@ import { NbButtonGroupModule, NbButtonModule, NbThemeModule } from '@liquid-js/l
       </nb-button-group>
     }
   `,
-    imports: [NbButtonGroupModule, NbButtonModule]
+    imports: [NbButtonGroupComponent, NbButtonToggleDirective]
 })
 class ForHostComponent {
     readonly shown = signal(true)
@@ -27,7 +27,7 @@ class ForHostComponent {
 
 describe('nb-button-group with toggles from @for', () => {
     it('should press the value\'s toggle and follow clicks', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(ForHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(ForHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         fixture.detectChanges()

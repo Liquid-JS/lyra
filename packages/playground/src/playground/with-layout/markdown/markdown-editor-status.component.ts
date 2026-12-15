@@ -1,13 +1,19 @@
 import { Component } from '@angular/core'
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'
-import { NbCardBodyComponent, NbCardComponent, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbLabelComponent
+} from '@liquid-js/lyr-core'
 import { NbMarkdownEditorComponent } from '@liquid-js/lyr-extras/markdown-editor'
 
 @Component({
     selector: 'nb-markdown-editor-status',
     templateUrl: './markdown-editor-status.component.html',
     styleUrls: ['./markdown-editor-status.component.scss'],
-    imports: [NbCardComponent, NbCardBodyComponent, NbMarkdownEditorComponent, ReactiveFormsModule, NbValidationModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbMarkdownEditorComponent, ReactiveFormsModule, NbValidationDirective, NbValidationErrorsComponent, NbLabelComponent]
 })
 export class MarkdownEditorStatusComponent {
     readonly description = new FormControl('', Validators.required)

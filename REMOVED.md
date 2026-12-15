@@ -62,6 +62,8 @@ and how to get it back if needed. Restore any file with `git show <commit>^:<old
 | `@angular/animations`, `provideAnimations()` / `BrowserAnimationsModule` | `animate.enter` / `animate.leave`, CSS transitions and measured-height animations | `6a76e219`, `3037c1fc` |
 | Playground and docs feature and routing NgModules | `*.routes.ts` files with route-level providers | `10b91aa1`, `09d7fded` |
 | NgModule bootstrap of the apps and the smoke project | `bootstrapApplication` with the `provideNb*()` functions | `0fb92b59`, `c7ba4597` |
+| The libraries' NgModules (`Nb*Module`, with their `forRoot()` and `forChild()`) | The standalone components, directives and pipes, and the `provideNb*()` functions | standalone only |
+| ng-packagr and the `ng-package.json` files | `@angular/build:library`, with the entry points in each package's `exports` | `03af57c2b` |
 
 Removed root scripts: `build:packages*`, `build:prod`, `build:wp`, `start:prod`, `test:packages`, `test:wp`,
 `test:coverage`, `ci:lint`, `docs:gh-pages`, `docs:prod`, `docs:start`, `docs:copy-index`, `docs:dirs`,

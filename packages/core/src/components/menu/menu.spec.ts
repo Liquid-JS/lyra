@@ -19,23 +19,23 @@ import { NbMenuInternalService } from './menu.service'
 import {
     NbIconComponent,
     NbIconLibraries,
-    NbMenuModule,
     NbMenuBag,
     NbMenuItem,
     NbMenuService,
     NbMenuComponent,
-    NbThemeModule
+    provideNbTheme,
+    provideNbMenu
 } from '@liquid-js/lyr-core'
 
 @Component({
     template: '',
-    imports: [NbMenuModule, RouterModule]
+    imports: [RouterModule]
 })
 export class NoopComponent {}
 
 @Component({
     template: '<nb-menu [items]="items()" [tag]="menuTag()" [highlightParents]="highlightParents()" />',
-    imports: [NbMenuModule, RouterModule]
+    imports: [NbMenuComponent, RouterModule]
 })
 export class SingleMenuTestComponent {
     menuPublicService = inject_1(NbMenuService)
@@ -51,7 +51,7 @@ export class SingleMenuTestComponent {
     <nb-menu [items]="firstMenuItems()" [tag]="firstMenuTag()" />
     <nb-menu [items]="secondMenuItems()" [tag]="secondMenuTag()" />
   `,
-    imports: [NbMenuModule, RouterModule]
+    imports: [NbMenuComponent, RouterModule]
 })
 export class DoubleMenusTestComponent {
     menuPublicService = inject_1(NbMenuService)
@@ -83,12 +83,12 @@ function createTestBed(routes: Routes = [], animationsEnabled = false) {
     TestBed.configureTestingModule({
         animationsEnabled,
         imports: [
-            NbThemeModule.forRoot(),
-            NbMenuModule.forRoot(),
             RouterModule.forRoot(routes),
-            SingleMenuTestComponent, DoubleMenusTestComponent, NoopComponent
+            SingleMenuTestComponent,
+            DoubleMenusTestComponent,
+            NoopComponent
         ],
-        providers: [NbMenuService]
+        providers: [provideNbTheme(), provideNbMenu(), NbMenuService]
     })
 
     TestBed.overrideProvider(Location, { useValue: new SpyLocationPathParameter() })

@@ -5,12 +5,12 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import {
     NbComponentSize,
     NbSliderComponent,
-    NbSliderModule,
     NbSliderRange,
     NbSliderValue,
-    NbThemeModule,
-    NbValidationModule,
-    provideNbComponentDefaults
+    provideNbComponentDefaults,
+    NbValidationDirective,
+    NbLabelComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -42,7 +42,7 @@ import {
   `,
     styleUrl: './slider.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [ReactiveFormsModule, NbSliderModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbSliderComponent, NbValidationDirective, NbLabelComponent]
 })
 class SliderHostComponent {
     readonly dir = signal('ltr')
@@ -85,7 +85,7 @@ describe('nb-slider', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(SliderHostComponent)
         host = fixture.componentInstance
         document.body.appendChild(fixture.nativeElement)
@@ -339,7 +339,7 @@ class SliderSizesHostComponent {
 
 describe('nb-slider sizes', () => {
     it('should scale its thumb and track with its size, and take the app\'s size, as the other controls do', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(SliderSizesHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

@@ -3,11 +3,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RouterModule } from '@angular/router'
 
 import {
-    NbCalendarModule,
     NbDatepickerComponent,
-    NbDatepickerModule,
-    NbLayoutModule,
-    NbThemeModule
+    NbCalendarComponent,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbDatepickerDirective,
+    provideNbTheme,
+    provideNbDatepicker
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -22,7 +24,7 @@ import {
     </div>
     <button class="after">After</button>
   `,
-    imports: [NbCalendarModule]
+    imports: [NbCalendarComponent]
 })
 class CalendarHostComponent {
     readonly date = signal<Date | undefined>(new Date(2026, 10, 9))
@@ -41,7 +43,7 @@ class CalendarHostComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule, NbDatepickerModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule, NbDatepickerDirective, NbDatepickerComponent]
 })
 class DatepickerHostComponent {
     readonly datepicker = viewChild.required(NbDatepickerComponent)
@@ -64,7 +66,8 @@ describe('calendar keyboard and ARIA', () => {
     const cellNamed = (name: string) => grid().querySelector(`[aria-label="${name}"]`) as HTMLElement
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), CalendarHostComponent] })
+        TestBed.configureTestingModule({ imports: [CalendarHostComponent],
+            providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(CalendarHostComponent)
         host = fixture.componentInstance
         document.body.appendChild(fixture.nativeElement)
@@ -222,11 +225,9 @@ describe('datepicker keyboard', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbDatepickerModule.forRoot(),
                 DatepickerHostComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbDatepicker()]
         })
         fixture = TestBed.createComponent(DatepickerHostComponent)
         document.body.appendChild(fixture.nativeElement)

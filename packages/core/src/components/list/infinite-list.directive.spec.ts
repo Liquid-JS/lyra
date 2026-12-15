@@ -4,13 +4,13 @@ import { RouterModule } from '@angular/router'
 import { By } from '@angular/platform-browser'
 import { TestBed, ComponentFixture } from '@angular/core/testing'
 import {
-    NbThemeModule,
-    NbLayoutModule,
     NbLayoutComponent,
     NbLayoutScrollService,
-    NbListModule,
     NbListComponent,
-    NbInfiniteListDirective
+    NbInfiniteListDirective,
+    NbLayoutColumnComponent,
+    NbListItemComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 const CONTENT_PADDING = 20
@@ -78,7 +78,7 @@ async function setup() {
       }
     `
     ],
-    imports: [NbLayoutModule, NbListModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbListComponent, NbListItemComponent, NbInfiniteListDirective, RouterModule]
 })
 class ScrollTestComponent {
     readonly listenWindowScroll = signal(false)
@@ -102,8 +102,8 @@ describe('Directive: NbScrollDirective', () => {
     beforeEach(() => {
         window.addEventListener('scroll', dropNativeScroll, true)
         fixture = TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbLayoutModule, NbListModule, ScrollTestComponent],
-            providers: [NbLayoutScrollService, { provide: APP_BASE_HREF, useValue: '/' }]
+            imports: [RouterModule.forRoot([]), ScrollTestComponent],
+            providers: [provideNbTheme(), NbLayoutScrollService, { provide: APP_BASE_HREF, useValue: '/' }]
         }).createComponent(ScrollTestComponent)
     })
 

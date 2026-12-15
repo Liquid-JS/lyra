@@ -48,18 +48,3 @@ export function getDecoratorMetadata(source: ts.SourceFile, name: string, module
     visit(source)
     return found
 }
-
-/** Whether the NgModule in the file lists the given class, as written, in its `imports`. */
-export function hasNgModuleImport(tree: Tree, modulePath: string, className: string): boolean {
-    const [metadata] = getDecoratorMetadata(parseSourceFile(tree, modulePath), 'NgModule', '@angular/core')
-    if (!metadata) {
-        throw new SchematicsException(`Could not find NgModule declaration inside: "${modulePath}"`)
-    }
-    const imports = metadata.properties.find(
-        (property): property is ts.PropertyAssignment => ts.isPropertyAssignment(property) && property.name.getText() === 'imports'
-    )
-    if (!imports || !ts.isArrayLiteralExpression(imports.initializer)) {
-        return false
-    }
-    return imports.initializer.elements.some((element) => element.getText() === className)
-}

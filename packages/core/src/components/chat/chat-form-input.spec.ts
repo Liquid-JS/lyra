@@ -1,7 +1,7 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbChatFormComponent, provideNbTheme, provideNbChat } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -12,7 +12,7 @@ import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './chat-form-input.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbChatModule]
+    imports: [NbChatFormComponent]
 })
 class ChatFormHostComponent {
     readonly dropFiles = signal(true)
@@ -50,7 +50,7 @@ describe('NbChatFormComponent message field', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbChatModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbChat()] })
         fixture = TestBed.createComponent(ChatFormHostComponent)
         host = fixture.componentInstance
         await render()
@@ -184,7 +184,7 @@ describe('NbChatFormComponent message field', () => {
     @keyframes nb-chat-form-spec-hold { to { opacity: 1; } }
   `,
     encapsulation: ViewEncapsulation.None,
-    imports: [NbChatModule]
+    imports: [NbChatFormComponent]
 })
 class ChatFormLeavingHostComponent {
     readonly shown = signal(true)
@@ -192,7 +192,7 @@ class ChatFormLeavingHostComponent {
 
 describe('NbChatFormComponent leaving', () => {
     it('should keep its text clear of the send button while it leaves with an animation', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbChatModule.forRoot()], animationsEnabled: true })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbChat()], animationsEnabled: true })
         const fixture = TestBed.createComponent(ChatFormLeavingHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

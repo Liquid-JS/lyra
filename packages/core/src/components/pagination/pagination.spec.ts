@@ -4,10 +4,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import {
     NbPageable,
     NbPaginationComponent,
-    NbThemeModule,
     NbViewportRulerAdapter,
     provideNbComponentDefaults,
-    provideNbTexts
+    provideNbTexts,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 // The page size select opens an overlay, whose scroll blocking measures the viewport.
@@ -65,8 +65,7 @@ describe('NbPaginationComponent', () => {
 
     const setup = async (providers = new Array<unknown>()) => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }, ...(providers as [])]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }, ...(providers as [])]
         })
         fixture = TestBed.createComponent(PaginationHostComponent)
         host = fixture.componentInstance
@@ -229,7 +228,8 @@ class PaginationForHostComponent {
 
 describe('NbPaginationComponent for something with pages', () => {
     it('should show its pages and total, change its page, and be busy while it loads', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), PaginationForHostComponent] })
+        TestBed.configureTestingModule({ imports: [PaginationForHostComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(PaginationForHostComponent)
         const host = fixture.componentInstance
         fixture.detectChanges()
@@ -255,7 +255,8 @@ describe('NbPaginationComponent for something with pages', () => {
     })
 
     it('should page one that shows all its items by its own page size', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), PaginationForHostComponent] })
+        TestBed.configureTestingModule({ imports: [PaginationForHostComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(PaginationForHostComponent)
         const host = fixture.componentInstance
         host.pages.pageSize.set(Infinity)

@@ -6,8 +6,8 @@ import {
     NbComponentSize,
     NbRadioComponent,
     NbRadioGroupComponent,
-    NbThemeModule,
-    NbToggleComponent
+    NbToggleComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 const sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']
@@ -47,7 +47,7 @@ describe('toggle, checkbox and radio sizes', () => {
         parseFloat(getComputedStyle(fixture.nativeElement.querySelector(selector)).fontSize)
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(ControlSizesHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

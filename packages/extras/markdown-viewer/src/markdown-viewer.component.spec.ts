@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { RemarkModule } from 'ngx-remark'
 import { provideHighlightOptions } from 'nxt-highlightjs'
 
-import { NbThemeModule } from '@liquid-js/lyr-core'
+import { provideNbTheme } from '@liquid-js/lyr-core'
 import { NbMarkdownViewerComponent } from '@liquid-js/lyr-extras/markdown-viewer'
 
 @Component({
@@ -53,8 +53,7 @@ describe('NbMarkdownViewerComponent', () => {
 
     const setup = async (platform: string, providers = new Array<Provider | EnvironmentProviders>()) => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: PLATFORM_ID, useValue: platform }, ...providers]
+            providers: [provideNbTheme(), { provide: PLATFORM_ID, useValue: platform }, ...providers]
         })
         fixture = TestBed.createComponent(ViewerHostComponent)
         host = fixture.componentInstance

@@ -245,28 +245,6 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * });
  * ```
  *
- * With NgModules:
- *
- * Import `NbMenuModule.forRoot()` to your app module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbMenuModule.forRoot(),
- *   ],
- * })
- * export class AppModule { }
- * ```
- * and `NbMenuModule` to your feature module where the component should be shown:
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbMenuModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * Two-level menu example

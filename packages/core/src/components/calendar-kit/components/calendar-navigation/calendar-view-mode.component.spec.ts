@@ -1,7 +1,7 @@
 import { assert } from 'vitest'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbCalendarViewMode, NbCalendarViewModeComponent, NbCalendarKitModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCalendarViewMode, NbCalendarViewModeComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 describe('Component: NbCalendarViewModeComponent', () => {
     let fixture: ComponentFixture<NbCalendarViewModeComponent<Date>>
@@ -16,7 +16,7 @@ describe('Component: NbCalendarViewModeComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbCalendarKitModule]
+            providers: [provideNbTheme()]
         })
         fixture = TestBed.createComponent<NbCalendarViewModeComponent<Date>>(NbCalendarViewModeComponent)
         component = fixture.componentInstance

@@ -3,16 +3,23 @@ import { ComponentFixture, inject, TestBed } from '@angular/core/testing'
 import { EMPTY } from 'rxjs'
 import { take } from 'rxjs/operators'
 import {
-    NbThemeModule,
     NbTreeGridComponent,
     NbTreeGridDataSource,
-    NbTreeGridModule,
     NbTreeGridRowComponent,
     NB_ROW_DOUBLE_CLICK_DELAY,
     NbTreeGridDataSourceBuilder,
     NbTreeGridPresentationNode,
     NbGetters,
-    NB_WINDOW
+    NB_WINDOW,
+    NbTreeGridRowDefDirective,
+    NbTreeGridCellDefDirective,
+    NbTreeGridCellDirective,
+    NbTreeGridHeaderRowDefDirective,
+    NbTreeGridHeaderRowComponent,
+    NbTreeGridHeaderCellDefDirective,
+    NbTreeGridHeaderCellDirective,
+    NbTreeGridColumnDefDirective,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 interface TreeNode<T> {
@@ -53,7 +60,7 @@ class BaseTreeGridTestComponent {
       }
     </table>
   `,
-    imports: [NbTreeGridModule]
+    imports: [NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective]
 })
 export class TreeGridBasicTestComponent extends BaseTreeGridTestComponent {}
 
@@ -71,13 +78,14 @@ export class TreeGridBasicTestComponent extends BaseTreeGridTestComponent {}
       }
     </table>
   `,
-    imports: [NbTreeGridModule]
+    imports: [NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective]
 })
 export class TreeGridWithHeaderTestComponent extends BaseTreeGridTestComponent {}
 
 function setupFixture(componentType: Type<any>, columns: string[], data?: Array<TreeNode<any>>): ComponentFixture<any> {
     TestBed.configureTestingModule({
-        imports: [NbThemeModule.forRoot(), NbTreeGridModule, componentType]
+        imports: [componentType],
+        providers: [provideNbTheme()]
     })
 
     const fixture = TestBed.createComponent(componentType)
@@ -245,7 +253,7 @@ describe('NbTreeGridComponent', () => {
 
         beforeEach(() => {
             TestBed.configureTestingModule({
-                imports: [NbThemeModule.forRoot(), NbTreeGridModule]
+                providers: [provideNbTheme()]
             })
         })
         beforeEach(inject([NbTreeGridDataSourceBuilder], (builder: NbTreeGridDataSourceBuilder<CustomStructure>) => {
@@ -329,7 +337,7 @@ describe('NbTreeGridComponent', () => {
       </ng-container>
     </table>
   `,
-    imports: [NbTreeGridModule]
+    imports: [NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective]
 })
 class TreeGridResponsiveTestComponent {
     readonly columns = ['a', 'b', 'c']
@@ -341,8 +349,9 @@ describe('NbTreeGridComponent responsive columns', () => {
 
     const render = () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), TreeGridResponsiveTestComponent],
+            imports: [TreeGridResponsiveTestComponent],
             providers: [
+                provideNbTheme(),
                 {
                     provide: NB_WINDOW,
                     // The real window, with the width the test sets.

@@ -3,7 +3,17 @@ import {
     NbCardComponent,
     NbCardHeaderComponent,
     NbCheckboxComponent,
-    NbTreeGridModule
+    NbTreeGridComponent,
+    NbTreeGridRowDefDirective,
+    NbTreeGridRowComponent,
+    NbTreeGridCellDefDirective,
+    NbTreeGridCellDirective,
+    NbTreeGridHeaderRowDefDirective,
+    NbTreeGridHeaderRowComponent,
+    NbTreeGridHeaderCellDefDirective,
+    NbTreeGridHeaderCellDirective,
+    NbTreeGridColumnDefDirective,
+    NbTreeGridRowToggleComponent
 } from '@liquid-js/lyr-core'
 
 interface TreeNode<T> {
@@ -53,7 +63,7 @@ const files: Array<TreeNode<FSEntry>> = [
       margin-inline-end: auto;
     }
   `,
-    imports: [NbCardComponent, NbCardHeaderComponent, NbCheckboxComponent, NbTreeGridModule]
+    imports: [NbCardComponent, NbCardHeaderComponent, NbCheckboxComponent, NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective, NbTreeGridRowToggleComponent]
 })
 export class TreeGridVariantsComponent {
     readonly columns = ['name', 'kind', 'size']

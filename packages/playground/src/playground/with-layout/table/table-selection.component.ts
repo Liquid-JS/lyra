@@ -1,11 +1,25 @@
 import { Component } from '@angular/core'
 import {
-    NbButtonModule,
-    NbCardModule,
-    NbDataTableModule,
-    NbIconModule,
     NbPaginationComponent,
-    nbTableDataSource
+    nbTableDataSource,
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbDetailRowDefDirective,
+    NbDetailRowComponent,
+    NbExpandRowDirective,
+    NbSelectColumnComponent,
+    NbButtonComponent,
+    NbIconComponent
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS } from './table-users'
@@ -21,7 +35,7 @@ import { TABLE_USERS } from './table-users'
       gap: 1rem;
     }
   `,
-    imports: [NbCardModule, NbDataTableModule, NbButtonModule, NbIconModule, NbPaginationComponent]
+    imports: [NbCardComponent, NbCardFooterComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbDetailRowDefDirective, NbDetailRowComponent, NbExpandRowDirective, NbSelectColumnComponent, NbButtonComponent, NbIconComponent, NbPaginationComponent]
 })
 export class TableSelectionComponent {
     readonly columns = ['select', 'name', 'role', 'details']

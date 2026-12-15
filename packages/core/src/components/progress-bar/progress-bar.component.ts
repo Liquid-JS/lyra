@@ -22,18 +22,6 @@ declare const $localize: NbLocalize
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbProgressBarModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbProgressBarModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * `value` is a percentage, 0 to 100. It's a `progressbar` for assistive technologies, with its value; name it with

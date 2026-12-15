@@ -58,29 +58,6 @@ let lastContextMenuId = 0
  * });
  * ```
  *
- * With NgModules:
- *
- * Import `NbContextMenuModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbContextMenuModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
- * Also make sure `NbMenuModule` is imported to your `app.module`.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbMenuModule.forRoot(),
- *   ],
- * })
- * export class AppModule { }
- * ```
- *
  * ### Usage
  *
  * The menu inside is an `nb-menu`, so item clicks come through `NbMenuService`: give the menu an `nbContextMenuTag`

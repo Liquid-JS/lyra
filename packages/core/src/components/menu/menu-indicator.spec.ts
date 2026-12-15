@@ -2,7 +2,7 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
-import { NbMenuItem, NbMenuModule, NbMenuOrientation, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbMenuItem, NbMenuOrientation, NbMenuComponent, provideNbTheme, provideNbMenu } from '@liquid-js/lyr-core'
 
 @Component({ template: '' })
 class PageComponent {}
@@ -16,7 +16,7 @@ class PageComponent {}
   `,
     styleUrl: './menu-horizontal.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbMenuModule]
+    imports: [NbMenuComponent]
 })
 class MenuHostComponent {
     readonly dir = signal('ltr')
@@ -41,8 +41,7 @@ describe('NbMenuComponent selected item', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
-            providers: [provideRouter(['home', 'phones'].map((path) => ({ path, component: PageComponent })))]
+            providers: [provideNbTheme(), provideNbMenu(), provideRouter(['home', 'phones'].map((path) => ({ path, component: PageComponent })))]
         })
         fixture = TestBed.createComponent(MenuHostComponent)
         host = fixture.componentInstance

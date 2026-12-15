@@ -1,7 +1,12 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbLayoutModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -16,7 +21,7 @@ import { NbLayoutModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './layout-safe-area.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutFooterComponent]
 })
 class FooterHostComponent {
     readonly footer = signal(true)
@@ -25,7 +30,7 @@ class FooterHostComponent {
 
 describe('A fixed footer\'s height', () => {
     it('should be --nb-layout-footer-height on the layout, as it changes, and go with the footer', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(FooterHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(FooterHostComponent)
         document.body.appendChild(fixture.nativeElement)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement

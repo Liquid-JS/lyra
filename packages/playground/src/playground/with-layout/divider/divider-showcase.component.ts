@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { NbButtonModule, NbCardModule, NbDividerModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbDividerComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-divider-showcase',
@@ -17,6 +17,6 @@ import { NbButtonModule, NbCardModule, NbDividerModule } from '@liquid-js/lyr-co
       align-items: center;
     }
   `,
-    imports: [NbCardModule, NbButtonModule, NbDividerModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbDividerComponent]
 })
 export class DividerShowcaseComponent {}

@@ -1,4 +1,4 @@
-export * from './timepicker.module'
+export * from './timepicker.providers'
 export * from './model'
 export * from './timepicker.component'
 export * from './timepicker.directive'

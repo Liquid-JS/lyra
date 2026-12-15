@@ -164,18 +164,6 @@ const searchTypes: NbSearchType[] = [
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbSearchModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbSearchModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * The animations are `modal-zoomin`, `rotate-layout`, `modal-move`, `curtain`, `column-curtain`, `modal-drop` and

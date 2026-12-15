@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbChatComponent, NbChatMessageComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -10,13 +10,13 @@ import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
       <nb-chat-message class="given" message="Doors open at 18:45" sender="Cllr Owen Pryce" initials="OP" />
     </nb-chat>
   `,
-    imports: [NbChatModule]
+    imports: [NbChatComponent, NbChatMessageComponent]
 })
 class MessagesComponent {}
 
 describe('A chat message without an avatar', () => {
     it('should show its sender\'s initials, or those it\'s given', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(MessagesComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(MessagesComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         const initials = (selector: string) => (fixture.nativeElement.querySelector(`${selector} nb-chat-avatar`) as HTMLElement).textContent?.trim()

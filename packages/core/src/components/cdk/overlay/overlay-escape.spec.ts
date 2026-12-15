@@ -4,13 +4,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { userEvent } from 'vitest/browser'
 
 import {
-    NbDialogModule,
     NbDialogService,
-    NbPopoverModule,
-    NbThemeModule,
-    NbTooltipModule,
-    NbWindowModule,
-    NbWindowService
+    NbWindowService,
+    NbPopoverDirective,
+    NbTooltipDirective,
+    provideNbTheme,
+    provideNbDialog,
+    provideNbWindow
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -23,7 +23,7 @@ import {
     </ng-template>
     <ng-template #plain><button class="in-dialog">In the dialog</button></ng-template>
   `,
-    imports: [NbPopoverModule, NbTooltipModule]
+    imports: [NbPopoverDirective, NbTooltipDirective]
 })
 class EscapeHostComponent {
     readonly withPopover = viewChild.required<TemplateRef<unknown>>('withPopover')
@@ -58,11 +58,9 @@ describe('Escape with overlays open', () => {
     beforeEach(async () => {
         fixture = TestBed.configureTestingModule({
             imports: [
-                NbThemeModule.forRoot(),
-                NbDialogModule.forRoot(),
-                NbWindowModule.forRoot(),
                 EscapeHostComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbDialog(), provideNbWindow()]
         }).createComponent(EscapeHostComponent)
         document.body.appendChild(fixture.nativeElement)
         dialogs = TestBed.inject(NbDialogService)

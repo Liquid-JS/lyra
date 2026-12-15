@@ -617,7 +617,7 @@ export const structure: NgdAreaEntry[] = [
                         type: 'tabs',
                         name: 'Calendar Kit',
                         icon: 'calendar-kit.svg',
-                        source: ['NbCalendarKitModule']
+                        source: ['NbCalendarDayPickerComponent']
                     }
                 ]
             },

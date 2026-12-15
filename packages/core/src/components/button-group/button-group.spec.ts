@@ -4,15 +4,13 @@ import { Component, viewChild, viewChildren, signal } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 
 import {
-    NbButtonModule,
     NbButtonGroupComponent,
-    NbButtonGroupModule,
     NbButtonToggleDirective,
     NbComponentSize,
     NbComponentShape,
     NbComponentStatus,
     NbButtonToggleAppearance,
-    NbThemeModule
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -37,7 +35,7 @@ import {
       }
     </nb-button-group>
   `,
-    imports: [NbButtonGroupModule, NbButtonModule]
+    imports: [NbButtonGroupComponent, NbButtonToggleDirective]
 })
 export class NbButtonGroupTestComponent {
     readonly size = signal<NbComponentSize>('large')
@@ -67,7 +65,7 @@ type Track = 'design' | 'product' | 'data'
       <button nbButtonToggle value="data">Data</button>
     </nb-button-group>
   `,
-    imports: [NbButtonGroupModule, NbButtonModule]
+    imports: [NbButtonGroupComponent, NbButtonToggleDirective]
 })
 export class NbButtonGroupValueTestComponent {
     readonly track = signal<Track | null>('product')
@@ -91,7 +89,8 @@ describe('Component: NbButtonGroup with a value', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbButtonGroupValueTestComponent]
+            imports: [NbButtonGroupValueTestComponent],
+            providers: [provideNbTheme()]
         })
         fixture = TestBed.createComponent(NbButtonGroupValueTestComponent)
         fixture.detectChanges()
@@ -129,7 +128,7 @@ describe('Component: NbButtonGroup with a value', () => {
     </nb-button-group>
     <button class="after">After</button>
   `,
-    imports: [NbButtonGroupModule, NbButtonModule, ReactiveFormsModule]
+    imports: [NbButtonGroupComponent, NbButtonToggleDirective, ReactiveFormsModule]
 })
 export class NbButtonGroupFormTestComponent {
     readonly plan = new FormControl<string | null>('pro')
@@ -154,7 +153,8 @@ describe('Component: NbButtonGroup in a form', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbButtonGroupFormTestComponent] })
+        TestBed.configureTestingModule({ imports: [NbButtonGroupFormTestComponent],
+            providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(NbButtonGroupFormTestComponent)
         host = fixture.componentInstance
         document.body.appendChild(fixture.nativeElement)
@@ -205,7 +205,8 @@ describe('Component: NbButtonGroup', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbButtonGroupModule, NbButtonModule, NbButtonGroupTestComponent]
+            imports: [NbButtonGroupTestComponent],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbButtonGroupTestComponent)

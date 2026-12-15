@@ -4,11 +4,12 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'
 
 import {
     NbComponentSize,
-    NbFileDropModule,
     NbFileRejection,
-    NbThemeModule,
-    NbValidationModule,
-    provideNbTexts
+    provideNbTexts,
+    NbFileDropComponent,
+    NbFileDropPreviewDirective,
+    NbValidationDirective,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -34,7 +35,7 @@ import {
       }
     </nb-file-drop>
   `,
-    imports: [ReactiveFormsModule, NbFileDropModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbFileDropComponent, NbFileDropPreviewDirective, NbValidationDirective]
 })
 class FileDropHostComponent {
     readonly control = new FormControl<unknown>(null, Validators.required)
@@ -70,7 +71,7 @@ describe('NbFileDropComponent', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(FileDropHostComponent)
         host = fixture.componentInstance
         await render()
@@ -335,7 +336,7 @@ describe('NbFileDropComponent', () => {
       </ng-template>
     </nb-file-drop>
   `,
-    imports: [ReactiveFormsModule, NbFileDropModule]
+    imports: [ReactiveFormsModule, NbFileDropComponent, NbFileDropPreviewDirective]
 })
 class FileDropImagePreviewHostComponent {
     readonly control = new FormControl<unknown>(null)
@@ -343,7 +344,7 @@ class FileDropImagePreviewHostComponent {
 
 describe('NbFileDropComponent preview', () => {
     it('should show an image of a preview at its proportions, centred', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(FileDropImagePreviewHostComponent)
         const canvas = document.createElement('canvas')
         canvas.width = 200
@@ -364,8 +365,7 @@ describe('NbFileDropComponent preview', () => {
 describe('NbFileDropComponent texts', () => {
     it('should use provided texts', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [provideNbTexts({ fileDrop: { prompt: 'Spusti datoteko' } })]
+            providers: [provideNbTheme(), provideNbTexts({ fileDrop: { prompt: 'Spusti datoteko' } })]
         })
         const fixture = TestBed.createComponent(FileDropHostComponent)
         fixture.detectChanges()

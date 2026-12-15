@@ -7,10 +7,11 @@ import { userEvent } from 'vitest/browser'
 
 import {
     NbInputDirective,
-    NbThemeModule,
-    NbValidationModule,
     provideNbTexts,
-    provideNbValidation
+    provideNbValidation,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 import { NbMaskDirective, NbMaskOptions, NbMaskValue } from '@liquid-js/lyr-extras/mask'
 
@@ -36,7 +37,7 @@ import { NbMaskDirective, NbMaskOptions, NbMaskValue } from '@liquid-js/lyr-extr
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbMaskDirective, NbInputDirective, NbValidationModule, ReactiveFormsModule]
+    imports: [NbMaskDirective, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent, ReactiveFormsModule]
 })
 class MaskHostComponent {
     readonly phone = new FormControl<string | null>(null)
@@ -63,7 +64,7 @@ describe('NbMaskDirective', () => {
     const errors = () => (fixture.nativeElement.querySelector('nb-validation-errors') as HTMLElement).textContent?.trim()
 
     const create = async (providers = new Array<unknown>()) => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers: providers as [] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), ...providers as []] })
         fixture = TestBed.createComponent(MaskHostComponent)
         host = fixture.componentInstance
         field = fixture.nativeElement.querySelector('input')
@@ -187,7 +188,7 @@ describe('NbMaskDirective', () => {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbMaskDirective, NbInputDirective, NbValidationModule, FormsModule]
+    imports: [NbMaskDirective, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent, FormsModule]
 })
 class TemplateDrivenHostComponent {
     phone = '2015550123'
@@ -202,7 +203,7 @@ class TemplateDrivenHostComponent {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbMaskDirective, NbInputDirective, NbValidationModule, FormField]
+    imports: [NbMaskDirective, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent, FormField]
 })
 class SignalFormsHostComponent {
     readonly model = signal({ phone: '2015550123' })
@@ -226,7 +227,7 @@ describe('NbMaskDirective in other forms', () => {
     }
 
     const create = async (host: new () => unknown) => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(host)
         await render()
         await render()

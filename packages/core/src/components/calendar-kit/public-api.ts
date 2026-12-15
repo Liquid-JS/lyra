@@ -23,7 +23,6 @@ export { NbDateService, NbDayPeriod, NbNativeDateService } from './services/date
 export type { NbDateNameWidth } from './services/date.service'
 export * from './model'
 export * from './calendar-marks'
-export * from './calendar-kit.module'
 
 // Used by other entry points of the package, not part of its API.
 export { injectNbCalendarTexts as ɵinjectNbCalendarTexts } from './calendar-texts'

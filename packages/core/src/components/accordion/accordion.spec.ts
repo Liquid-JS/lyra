@@ -1,6 +1,14 @@
 import { Component, PLATFORM_ID, viewChild, viewChildren } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { NbAccordionItemComponent, NbAccordionModule, NbThemeModule, provideNbComponentDefaults } from '@liquid-js/lyr-core'
+import {
+    NbAccordionItemComponent,
+    provideNbComponentDefaults,
+    NbAccordionComponent,
+    NbAccordionItemHeaderComponent,
+    NbAccordionItemBodyComponent,
+    NbAccordionItemBodyContentDirective,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -15,7 +23,7 @@ import { NbAccordionItemComponent, NbAccordionModule, NbThemeModule, provideNbCo
       </nb-accordion-item>
     </nb-accordion>
   `,
-    imports: [NbAccordionModule]
+    imports: [NbAccordionComponent, NbAccordionItemComponent, NbAccordionItemHeaderComponent, NbAccordionItemBodyComponent]
 })
 class NbAccordionTestComponent {
     readonly items = viewChildren(NbAccordionItemComponent)
@@ -33,7 +41,7 @@ class NbAccordionTestComponent {
       </nb-accordion-item>
     </nb-accordion>
   `,
-    imports: [NbAccordionModule]
+    imports: [NbAccordionComponent, NbAccordionItemComponent, NbAccordionItemHeaderComponent, NbAccordionItemBodyComponent, NbAccordionItemBodyContentDirective]
 })
 class NbAccordionLazyTestComponent {
     readonly item = viewChild.required(NbAccordionItemComponent)
@@ -41,7 +49,8 @@ class NbAccordionLazyTestComponent {
 
 describe('nb-accordion', () => {
     it('should create nbAccordionItemBodyContent when the item first expands, and keep it', () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbAccordionLazyTestComponent] })
+        TestBed.configureTestingModule({ imports: [NbAccordionLazyTestComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbAccordionLazyTestComponent)
         fixture.detectChanges()
         const content = () => fixture.nativeElement.querySelector('.lazy-content') as HTMLElement | null
@@ -61,8 +70,8 @@ describe('nb-accordion', () => {
         const contentOn = (platform: string, renderOnServer: boolean) => {
             TestBed.resetTestingModule()
             TestBed.configureTestingModule({
-                imports: [NbThemeModule.forRoot(), NbAccordionLazyTestComponent],
-                providers: [{ provide: PLATFORM_ID, useValue: platform }, provideNbComponentDefaults({ accordion: { renderOnServer } })]
+                imports: [NbAccordionLazyTestComponent],
+                providers: [provideNbTheme(), { provide: PLATFORM_ID, useValue: platform }, provideNbComponentDefaults({ accordion: { renderOnServer } })]
             })
             const fixture = TestBed.createComponent(NbAccordionLazyTestComponent)
             fixture.detectChanges()
@@ -79,8 +88,8 @@ describe('nb-accordion', () => {
 
     it('should report each item state change once', () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbAccordionModule, NbAccordionTestComponent],
-            providers: []
+            imports: [NbAccordionTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbAccordionTestComponent)
         fixture.detectChanges()
@@ -96,7 +105,8 @@ describe('nb-accordion', () => {
     })
 
     it('should have buttons for headers, which Enter and Space toggle without scrolling the page', () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbAccordionTestComponent] })
+        TestBed.configureTestingModule({ imports: [NbAccordionTestComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(NbAccordionTestComponent)
         fixture.detectChanges()
         const header = fixture.nativeElement.querySelector('nb-accordion-item-header') as HTMLElement

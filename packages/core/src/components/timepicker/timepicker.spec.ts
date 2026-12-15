@@ -2,10 +2,11 @@ import { Component } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import {
-    NbTimepickerModule,
     NbTimePickerComponent,
-    NbThemeModule,
-    NB_TIME_PICKER_CONFIG
+    NB_TIME_PICKER_CONFIG,
+    NbTimePickerDirective,
+    provideNbTheme,
+    provideNbTimepicker
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -13,7 +14,7 @@ import {
     <input [formControl]="control" [nbTimepicker]="timepicker" />
     <nb-timepicker #timepicker />
   `,
-    imports: [ReactiveFormsModule, NbTimepickerModule]
+    imports: [ReactiveFormsModule, NbTimePickerComponent, NbTimePickerDirective]
 })
 class NbTimepickerInputTestComponent {
     control = new FormControl<Date | null>(null)
@@ -24,7 +25,7 @@ class NbTimepickerInputTestComponent {
     <input [placeholder]="placeholder" [nbTimepicker]="timepicker" />
     <nb-timepicker #timepicker />
   `,
-    imports: [ReactiveFormsModule, NbTimepickerModule]
+    imports: [ReactiveFormsModule, NbTimePickerComponent, NbTimePickerDirective]
 })
 class NbTimepickerPlaceholderTestComponent {
     placeholder = 'Pick a time'
@@ -36,8 +37,7 @@ describe('NbTimePickerComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbTimepickerModule, NbThemeModule.forRoot()],
-            providers: [NbTimePickerComponent, { provide: NB_TIME_PICKER_CONFIG, useValue: {} }]
+            providers: [provideNbTheme(), NbTimePickerComponent, { provide: NB_TIME_PICKER_CONFIG, useValue: {} }]
         })
 
         fixture = TestBed.createComponent<NbTimePickerComponent<Date>>(NbTimePickerComponent)
@@ -65,11 +65,10 @@ describe('nbTimepicker with the native date service', () => {
         vi.setSystemTime(new Date(2026, 0, 15, 8, 0))
         TestBed.configureTestingModule({
             imports: [
-                NbThemeModule.forRoot(),
-                NbTimepickerModule.forRoot(),
                 ReactiveFormsModule,
                 NbTimepickerInputTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbTimepicker()]
         })
         const fixture = TestBed.createComponent(NbTimepickerInputTestComponent)
         fixture.detectChanges()
@@ -89,8 +88,7 @@ describe('nbTimepicker with the native date service', () => {
 describe('nbTimepicker localization and placeholder', () => {
     it('should use the configured time header text', () => {
         TestBed.configureTestingModule({
-            imports: [NbTimepickerModule, NbThemeModule.forRoot()],
-            providers: [{ provide: NB_TIME_PICKER_CONFIG, useValue: { localization: { timeText: 'Zeit' } } }]
+            providers: [provideNbTheme(), { provide: NB_TIME_PICKER_CONFIG, useValue: { localization: { timeText: 'Zeit' } } }]
         })
         const fixture = TestBed.createComponent<NbTimePickerComponent<Date>>(NbTimePickerComponent)
         fixture.componentRef.setInput('singleColumn', true)
@@ -103,11 +101,10 @@ describe('nbTimepicker localization and placeholder', () => {
     it('should keep a bound placeholder', () => {
         TestBed.configureTestingModule({
             imports: [
-                NbThemeModule.forRoot(),
-                NbTimepickerModule.forRoot(),
                 ReactiveFormsModule,
                 NbTimepickerPlaceholderTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbTimepicker()]
         })
         const fixture = TestBed.createComponent(NbTimepickerPlaceholderTestComponent)
         fixture.detectChanges()

@@ -2,7 +2,12 @@ import { assert } from 'vitest'
 import { Component, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbThemeModule, NbTimepickerModule } from '@liquid-js/lyr-core'
+import {
+    NbTimePickerComponent,
+    NbTimePickerDirective,
+    provideNbTheme,
+    provideNbTimepicker
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -11,7 +16,7 @@ import { NbThemeModule, NbTimepickerModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './timepicker-frame.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbTimepickerModule]
+    imports: [NbTimePickerComponent, NbTimePickerDirective]
 })
 class TimepickerFrameHostComponent {}
 
@@ -34,7 +39,8 @@ describe('nbTimepicker frame', () => {
         document.body.classList.add('nb-theme-default')
         Object.entries(THEME).forEach(([name, value]) => document.body.style.setProperty(name, value))
         fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbTimepickerModule.forRoot(), TimepickerFrameHostComponent]
+            imports: [TimepickerFrameHostComponent],
+            providers: [provideNbTheme(), provideNbTimepicker()]
         }).createComponent(TimepickerFrameHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

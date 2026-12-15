@@ -4,15 +4,18 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { form, FormField, required } from '@angular/forms/signals'
 
 import {
-    NbCheckboxModule,
-    NbFileDropModule,
-    NbInputModule,
-    NbSelectModule,
-    NbTagModule,
-    NbThemeModule,
-    NbToggleModule,
-    NbValidationModule,
-    provideNbValidation
+    provideNbValidation,
+    NbInputDirective,
+    NbSelectComponent,
+    NbOptionComponent,
+    NbValidationDirective,
+    NbLabelComponent,
+    NbCheckboxComponent,
+    NbToggleComponent,
+    NbFileDropComponent,
+    NbTagListComponent,
+    NbTagInputDirective,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -30,7 +33,7 @@ import {
       </nb-select>
     </form>
   `,
-    imports: [ReactiveFormsModule, NbInputModule, NbSelectModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbInputDirective, NbSelectComponent, NbOptionComponent, NbValidationDirective, NbLabelComponent]
 })
 class ReactiveHostComponent {
     readonly form = new FormGroup({
@@ -59,7 +62,7 @@ class ReactiveHostComponent {
       </nb-tag-list>
     </form>
   `,
-    imports: [ReactiveFormsModule, NbCheckboxModule, NbToggleModule, NbFileDropModule, NbTagModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCheckboxComponent, NbToggleComponent, NbFileDropComponent, NbTagListComponent, NbTagInputDirective, NbValidationDirective, NbLabelComponent]
 })
 class InnerFieldHostComponent {
     readonly form = new FormGroup({
@@ -77,7 +80,7 @@ class InnerFieldHostComponent {
       <input nbInput name="name" [(ngModel)]="name" required nbValidation #name="nbValidation" />
     </form>
   `,
-    imports: [FormsModule, NbInputModule, NbValidationModule]
+    imports: [FormsModule, NbInputDirective, NbValidationDirective, NbLabelComponent]
 })
 class TemplateDrivenHostComponent {
     name = ''
@@ -88,7 +91,7 @@ class TemplateDrivenHostComponent {
     <label nbLabel [for]="city">City</label>
     <input nbInput [formField]="address.city" nbValidation #city="nbValidation" />
   `,
-    imports: [FormField, NbInputModule, NbValidationModule]
+    imports: [FormField, NbInputDirective, NbValidationDirective, NbLabelComponent]
 })
 class SignalFormsHostComponent {
     readonly model = signal({ city: '' })
@@ -97,7 +100,8 @@ class SignalFormsHostComponent {
 
 describe('nbLabel', () => {
     const create = async <T>(host: new () => T): Promise<ComponentFixture<T>> => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), host] })
+        TestBed.configureTestingModule({ imports: [host],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(host)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

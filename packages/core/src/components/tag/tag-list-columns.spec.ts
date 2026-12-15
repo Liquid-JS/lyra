@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbTagComponent, NbTagListComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -16,7 +16,7 @@ import { NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './tag-list-size.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbTagModule]
+    imports: [NbTagComponent, NbTagListComponent]
 })
 class TagColumnsHostComponent {
     readonly times = ['10:00', '10:30', '11:00', '11:30', '12:00 · 4 left', '13:00']
@@ -24,7 +24,7 @@ class TagColumnsHostComponent {
 
 describe('nb-tag-list columns', () => {
     it('should lay its tags out in columns of one width, each tag filling its column', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(TagColumnsHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

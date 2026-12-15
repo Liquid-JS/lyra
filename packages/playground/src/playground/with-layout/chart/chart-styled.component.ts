@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent } from '@liquid-js/lyr-core'
 import { NbChartSeries, NbLineChartComponent } from '@liquid-js/lyr-extras/chart'
 
 @Component({
@@ -26,7 +26,7 @@ import { NbChartSeries, NbLineChartComponent } from '@liquid-js/lyr-extras/chart
       --chart-axis-text-color: var(--text-disabled-color);
     }
   `,
-    imports: [NbCardModule, NbLineChartComponent]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent, NbLineChartComponent]
 })
 export class ChartStyledComponent {
     readonly weeks = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8']

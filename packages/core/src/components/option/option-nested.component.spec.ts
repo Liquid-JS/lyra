@@ -3,7 +3,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 
 import { DOWN_ARROW, ENTER, LEFT_ARROW, RIGHT_ARROW } from '@angular/cdk/keycodes'
-import { NbSelectModule, NbThemeModule, NbViewportRulerAdapter } from '@liquid-js/lyr-core'
+import {
+    NbViewportRulerAdapter,
+    NbSelectComponent,
+    NbOptionComponent,
+    NbOptionNestedComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 // The list opens in an overlay, whose scroll blocking measures the viewport.
 @Service({ autoProvided: false })
@@ -45,7 +51,7 @@ class NbViewportRulerMockAdapter extends NbViewportRulerAdapter {
       <nb-option value="browse">Browse</nb-option>
     </nb-select>
   `,
-    imports: [NbSelectModule, ReactiveFormsModule]
+    imports: [NbSelectComponent, NbOptionComponent, NbOptionNestedComponent, ReactiveFormsModule]
 })
 class NestedSelectHostComponent {
     readonly control = new FormControl<string | string[] | null>(null)
@@ -106,8 +112,7 @@ describe('NbOptionNestedComponent', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
+            providers: [provideNbTheme(), { provide: NbViewportRulerAdapter, useClass: NbViewportRulerMockAdapter }]
         })
         fixture = TestBed.createComponent(NestedSelectHostComponent)
         host = fixture.componentInstance

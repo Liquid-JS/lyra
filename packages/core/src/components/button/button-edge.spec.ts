@@ -2,7 +2,7 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { assert } from 'vitest'
 
-import { NbButtonModule, NbIconModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonComponent, NbIconComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class; a row of each size and appearance, its padding the content's edge.
@@ -31,7 +31,7 @@ import { NbButtonModule, NbIconModule, NbThemeModule } from '@liquid-js/lyr-core
   `,
     styleUrl: './button-edge.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonModule, NbIconModule]
+    imports: [NbButtonComponent, NbIconComponent]
 })
 class EdgeHostComponent {
     readonly sizes = ['tiny', 'small', 'medium', 'large', 'giant'] as const
@@ -42,7 +42,7 @@ class EdgeHostComponent {
 describe('A button with an edge', () => {
     async function render(dir: 'ltr' | 'rtl') {
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbIconModule]
+            providers: [provideNbTheme()]
         }).createComponent(EdgeHostComponent)
         fixture.componentInstance.dir.set(dir)
         fixture.detectChanges()

@@ -9,9 +9,10 @@ import {
     NbDatepickerAdapter,
     NbDatepickerComponent,
     NbDatepickerDirective,
-    NbLayoutModule,
     NbRangepickerComponent,
-    NbThemeModule
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -25,7 +26,7 @@ import {
             </nb-layout-column>
         </nb-layout>
     `,
-    imports: [NbLayoutModule, ReactiveFormsModule, NbDatepickerDirective, NbDatepickerComponent, NbRangepickerComponent]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, ReactiveFormsModule, NbDatepickerDirective, NbDatepickerComponent, NbRangepickerComponent]
 })
 class OwnAdaptersTestComponent {
     readonly date = new FormControl<Date | null>(null)
@@ -49,8 +50,7 @@ class DayAdapter extends NbDatepickerAdapter<Date> {
 describe('datepicker adapters', () => {
     function render(providers: unknown[] = []) {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [provideRouter([]), ...providers as []]
+            providers: [provideNbTheme(), provideRouter([]), ...providers as []]
         })
         const fixture = TestBed.createComponent(OwnAdaptersTestComponent)
         fixture.detectChanges()

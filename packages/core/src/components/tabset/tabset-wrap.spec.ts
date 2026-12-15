@@ -2,7 +2,7 @@ import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbTabsetComponent, NbTabsetModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbTabsetComponent, NbTabComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 const DAYS = ['Monday 23', 'Tuesday 24', 'Wednesday 25', 'Thursday 26', 'Friday 27', 'Saturday 28', 'Sunday 29']
 
@@ -19,7 +19,7 @@ const DAYS = ['Monday 23', 'Tuesday 24', 'Wednesday 25', 'Thursday 26', 'Friday 
       }
     </nb-tabset>
   `,
-    imports: [NbTabsetModule]
+    imports: [NbTabsetComponent, NbTabComponent]
 })
 class TabsetWrapHostComponent {
     readonly days = DAYS
@@ -27,7 +27,7 @@ class TabsetWrapHostComponent {
 
 describe('NbTabsetComponent wrap', () => {
     it('should keep its tabs on one line that scrolls, with the selected tab in view, with wrap off', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers: [provideRouter([])] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideRouter([])] })
         const fixture = TestBed.createComponent(TabsetWrapHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

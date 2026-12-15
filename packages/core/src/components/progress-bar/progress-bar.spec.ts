@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 
-import { NbThemeModule, NbProgressBarModule, NbProgressBarComponent } from '@liquid-js/lyr-core'
+import { NbProgressBarComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 describe('Component: NbProgressBar', () => {
 
@@ -9,7 +9,7 @@ describe('Component: NbProgressBar', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbProgressBarModule]
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbProgressBarComponent)

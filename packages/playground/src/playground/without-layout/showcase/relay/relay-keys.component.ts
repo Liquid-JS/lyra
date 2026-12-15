@@ -7,13 +7,22 @@ import {
     NbCardComponent,
     NbCardHeaderComponent,
     NbContextMenuDirective,
-    NbDataTableModule,
     NbDialogService,
     NbIconComponent,
     NbMenuItem,
     nbTableDataSource,
     NbTagComponent,
-    NbToastrService
+    NbToastrService,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent
 } from '@liquid-js/lyr-core'
 
 import { NewKey, RelayCreateKeyDialogComponent } from './parts/relay-create-key-dialog.component'
@@ -31,7 +40,16 @@ import { ApiKey, KEYS, newKeySecret } from './relay-data'
         NbCardComponent,
         NbCardHeaderComponent,
         NbContextMenuDirective,
-        NbDataTableModule,
+        NbHeaderCellDefDirective,
+        NbHeaderRowDefDirective,
+        NbColumnDefDirective,
+        NbCellDefDirective,
+        NbRowDefDirective,
+        NbHeaderCellDirective,
+        NbCellDirective,
+        NbHeaderRowComponent,
+        NbRowComponent,
+        NbTableComponent,
         NbIconComponent,
         NbTagComponent
     ]

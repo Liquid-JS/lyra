@@ -2,7 +2,13 @@ import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbRouteTab, NbRouteTabsetModule, NbTabsetModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbRouteTab,
+    NbTabsetComponent,
+    NbTabComponent,
+    NbRouteTabsetComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -22,7 +28,7 @@ import { NbRouteTab, NbRouteTabsetModule, NbTabsetModule, NbThemeModule } from '
   `,
     styleUrl: './tabset-underline.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbTabsetModule, NbRouteTabsetModule]
+    imports: [NbTabsetComponent, NbTabComponent, NbRouteTabsetComponent]
 })
 class TabsetUnderlineHostComponent {
     readonly tabs: NbRouteTab[] = [
@@ -34,7 +40,7 @@ class TabsetUnderlineHostComponent {
 describe('A tabset\'s underline on one scrolling line', () => {
     for (const [tabset, list, tab] of [['nb-tabset', '.tabset', '.tab'], ['nb-route-tabset', '.route-tabset', '.route-tab']]) {
         it(`should show whole, over the divider where a wrapping ${tabset}'s is, at the same height`, async () => {
-            TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()], providers: [provideRouter([])] })
+            TestBed.configureTestingModule({ providers: [provideNbTheme(), provideRouter([])] })
             const fixture = TestBed.createComponent(TabsetUnderlineHostComponent)
             document.body.appendChild(fixture.nativeElement)
             fixture.detectChanges()

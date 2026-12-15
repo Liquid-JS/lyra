@@ -1,4 +1,4 @@
-export * from './icon.module'
+export * from './icon.providers'
 export * from './icon.component'
 export * from './icon'
 export * from './icon-pack'

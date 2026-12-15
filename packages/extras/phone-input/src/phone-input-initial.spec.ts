@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms'
-import { NbThemeModule } from '@liquid-js/lyr-core'
+import { provideNbTheme } from '@liquid-js/lyr-core'
 import { NbPhoneInputComponent } from '@liquid-js/lyr-extras/phone-input'
 
 @Component({
@@ -18,7 +18,8 @@ class InitialHostComponent {
 
 describe('A phone input with a value from the start', () => {
     it('should show it in its country\'s format', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), InitialHostComponent] })
+        TestBed.configureTestingModule({ imports: [InitialHostComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(InitialHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()

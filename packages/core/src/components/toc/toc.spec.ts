@@ -2,7 +2,7 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideRouter, Router, RouterOutlet } from '@angular/router'
 
-import { NbThemeModule, NbTocComponent } from '@liquid-js/lyr-core'
+import { NbTocComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({ template: '' })
 class PageComponent {}
@@ -65,8 +65,7 @@ describe('NbTocComponent', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [provideRouter([{ path: '**', component: PageComponent }])]
+            providers: [provideNbTheme(), provideRouter([{ path: '**', component: PageComponent }])]
         })
         fixture = TestBed.createComponent(TocHostComponent)
         host = fixture.componentInstance
@@ -215,8 +214,7 @@ describe('NbTocComponent, flat and with long names', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [provideRouter([{ path: '**', component: PageComponent }])]
+            providers: [provideNbTheme(), provideRouter([{ path: '**', component: PageComponent }])]
         })
         fixture = TestBed.createComponent(TocFlatHostComponent)
         await render()

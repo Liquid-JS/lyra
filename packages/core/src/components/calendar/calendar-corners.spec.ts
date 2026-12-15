@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCalendarModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCalendarComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -12,7 +12,7 @@ import { NbCalendarModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './calendar-corners.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCalendarModule]
+    imports: [NbCalendarComponent]
 })
 class CalendarCornersHostComponent {
     readonly date = new Date(2026, 10, 18)
@@ -20,7 +20,7 @@ class CalendarCornersHostComponent {
 
 describe('A calendar\'s corners', () => {
     it('should round the calendar with calendar-border-radius, and its days with calendar-cell-border-radius', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(CalendarCornersHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(CalendarCornersHostComponent)
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
         const radius = (selector: string) => getComputedStyle(element.querySelector(selector) as HTMLElement).borderTopLeftRadius

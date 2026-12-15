@@ -17,6 +17,22 @@ import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from
 
 /**
  * A month of days to pick from: the weekday names, the grid of days and, with `showWeekNumber`, the week numbers.
+ *
+ * It's one of the parts the calendars are built from, for building a calendar of your own, with the month and year
+ * pickers and their cells, the weekday names, the week numbers, the view mode and previous/next navigation, and the
+ * actions of a time picker.
+ *
+ * For example, a full calendar:
+ *
+ * @stacked-example(Full calendar, calendar-kit/calendar-kit-full-calendar.component)
+ * @playground
+ * ```html
+ * <nb-card>
+ *   <nb-card-body>
+ *     <nb-calendar-day-picker [visibleDate]="story.today" [date]="story.today" (dateChange) />
+ *   </nb-card-body>
+ * </nb-card>
+ * ```
  */
 @Component({
     selector: 'nb-calendar-day-picker',

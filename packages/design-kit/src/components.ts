@@ -448,7 +448,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             },
             notes: [
                 'Its label is above the control, `label-margin` from it, as `label[nbLabel]` is in code; a label beside its control, e.g. in a horizontal form, is the form\'s own CSS.',
-                'In code: `<label nbLabel [for]="email">Email</label>`, `<input nbInput formControlName="email" nbValidation #email="nbValidation" />` and `<nb-validation-errors [for]="email">` with the hint as its content. `for` takes the control\'s `nbValidation`, not an id (`<label nbLabel for="email">` doesn\'t compile), and a required control gets the label\'s marker. They\'re `NbValidationModule`\'s: `NbLabelComponent`, `NbValidationDirective` and `NbValidationErrorsComponent`; without them a label is plain.'
+                'In code: `<label nbLabel [for]="email">Email</label>`, `<input nbInput formControlName="email" nbValidation #email="nbValidation" />` and `<nb-validation-errors [for]="email">` with the hint as its content. `for` takes the control\'s `nbValidation`, not an id (`<label nbLabel for="email">` doesn\'t compile), and a required control gets the label\'s marker. The template imports `NbLabelComponent`, `NbValidationDirective` and `NbValidationErrorsComponent`; without them a label is plain.'
             ]
         },
         page: 'Form controls',

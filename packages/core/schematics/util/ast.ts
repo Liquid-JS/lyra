@@ -6,26 +6,22 @@ import { getAppModulePath as getAngularAppModulePath, isStandaloneApp } from '@s
 import { findAppConfig } from '@schematics/angular/utility/standalone/app_config'
 import { resolveBootstrappedComponentData } from '@schematics/angular/utility/standalone/app_component'
 import { findBootstrapApplicationCall } from '@schematics/angular/utility/standalone/util'
-import { hasNgModuleImport, parseSourceFile } from './source.js'
+import { parseSourceFile } from './source.js'
 import { getProjectMainFile } from './project.js'
-
-export function isImportedInMainModule(tree: Tree, project: workspaces.ProjectDefinition, moduleName: string): boolean {
-    const appModulePath = getAppModulePath(tree, getProjectMainFile(project))
-
-    return hasNgModuleImport(tree, appModulePath, moduleName)
-}
 
 export function getAppModulePath(host: Tree, mainPath: string): string {
     return getAngularAppModulePath(host, mainPath)
 }
 
-/** Adds a module, e.g. `NbLayoutModule`, to the `imports` of the project's root NgModule, imported from `src`. */
-export function addModuleImportToRootModule(tree: Tree, moduleName: string, src: string, project: workspaces.ProjectDefinition) {
+/** Adds classes, e.g. `NbLayoutComponent`, to the `imports` of the project's root NgModule, imported from `src`. */
+export function addImportsToRootModule(tree: Tree, names: string[], src: string, project: workspaces.ProjectDefinition) {
     const modulePath = getAppModulePath(tree, getProjectMainFile(project))
-    const changes = addImportToModule(parseSourceFile(tree, modulePath), modulePath, moduleName, src)
-    const recorder = tree.beginUpdate(modulePath)
-    applyToUpdateRecorder(recorder, changes)
-    tree.commitUpdate(recorder)
+    for (const name of names) {
+        const changes = addImportToModule(parseSourceFile(tree, modulePath), modulePath, name, src)
+        const recorder = tree.beginUpdate(modulePath)
+        applyToUpdateRecorder(recorder, changes)
+        tree.commitUpdate(recorder)
+    }
 }
 
 /** Whether the project bootstraps a standalone component with `bootstrapApplication`, rather than an NgModule. */
@@ -34,14 +30,18 @@ export function isStandaloneProject(tree: Tree, project: workspaces.ProjectDefin
 }
 
 /**
- * Whether the root providers of a standalone app, in its app config or its `bootstrapApplication` call, mention any
- * of the given names.
+ * Whether the app's root providers mention any of the given names: a standalone app's, in its app config or its
+ * `bootstrapApplication` call, or those of its root NgModule, imports included.
  */
 export function hasRootProvider(tree: Tree, project: workspaces.ProjectDefinition, names: string[]): boolean {
     const mainPath = getProjectMainFile(project)
-    const bootstrapCall = findBootstrapApplicationCall(tree, mainPath)
-    const appConfig = findAppConfig(bootstrapCall, tree, mainPath)
-    const text = (appConfig?.node ?? bootstrapCall).getText()
+    let text: string
+    if (isStandaloneProject(tree, project)) {
+        const bootstrapCall = findBootstrapApplicationCall(tree, mainPath)
+        text = (findAppConfig(bootstrapCall, tree, mainPath)?.node ?? bootstrapCall).getText()
+    } else {
+        text = parseSourceFile(tree, getAppModulePath(tree, mainPath)).getText()
+    }
 
     return names.some((name) => new RegExp(`\\b${name}\\b`).test(text))
 }

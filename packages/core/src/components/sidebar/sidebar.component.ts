@@ -65,28 +65,6 @@ export class NbSidebarFooterComponent {}
  * });
  * ```
  *
- * With NgModules:
- *
- * Import `NbSidebarModule.forRoot()` to your app module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbSidebarModule.forRoot(),
- *   ],
- * })
- * export class AppModule { }
- * ```
- * and `NbSidebarModule` to your feature module where the component should be shown:
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbSidebarModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * The sidebar is placed on the start edge of the layout by default: on the left in a left to right document and on

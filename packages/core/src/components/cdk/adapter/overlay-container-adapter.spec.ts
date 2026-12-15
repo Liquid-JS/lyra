@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing'
-import { NbOverlayContainerAdapter, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbOverlayContainerAdapter, provideNbTheme } from '@liquid-js/lyr-core'
 
 describe('NbOverlayContainerAdapter', () => {
     let adapter: NbOverlayContainerAdapter
@@ -7,7 +7,7 @@ describe('NbOverlayContainerAdapter', () => {
     let inner: HTMLElement
 
     beforeEach(() => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         adapter = TestBed.inject(NbOverlayContainerAdapter)
         outer = document.body.appendChild(document.createElement('div'))
         inner = outer.appendChild(document.createElement('div'))
@@ -45,7 +45,7 @@ describe('NbOverlayContainerAdapter', () => {
 
 describe('NbOverlayContainerAdapter without a layout', () => {
     it('should use the document body, and a layout once there is one', () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const adapter = TestBed.inject(NbOverlayContainerAdapter)
         adapter.clearContainer()
 

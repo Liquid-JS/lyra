@@ -1,7 +1,18 @@
 import { JsonPipe } from '@angular/common'
 import { Component, signal } from '@angular/core'
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'
-import { NbButtonModule, NbCardModule, NbSwatchModule, NbToggleModule, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbButtonComponent,
+    NbSwatchGroupComponent,
+    NbSwatchComponent,
+    NbToggleComponent,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbLabelComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-swatch-form',
@@ -43,7 +54,7 @@ import { NbButtonModule, NbCardModule, NbSwatchModule, NbToggleModule, NbValidat
       gap: 0.5rem;
     }
   `,
-    imports: [NbCardModule, NbButtonModule, NbSwatchModule, NbToggleModule, NbValidationModule, ReactiveFormsModule, JsonPipe]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbButtonComponent, NbSwatchGroupComponent, NbSwatchComponent, NbToggleComponent, NbValidationDirective, NbValidationErrorsComponent, NbLabelComponent, ReactiveFormsModule, JsonPipe]
 })
 export class SwatchFormComponent {
     readonly options = [

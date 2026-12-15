@@ -2,7 +2,7 @@ import { assert } from 'vitest'
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbStepperModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbStepperComponent, NbStepComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -27,13 +27,13 @@ import { NbStepperModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './stepper-layout.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbStepperModule]
+    imports: [NbStepperComponent, NbStepComponent]
 })
 class StepperHostComponent {}
 
 describe('A horizontal stepper\'s layout', () => {
     async function render() {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(StepperHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(StepperHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
         await fixture.whenStable()

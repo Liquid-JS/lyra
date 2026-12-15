@@ -24,7 +24,7 @@ import { ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationError
 import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, NbComponentSize, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbAdjustment, nbCreateDynamicOverlayHandler, NbDynamicOverlay, NbPosition, NbTrigger } from '@liquid-js/lyr-core/cdk'
-import { NbFormFieldModule } from '@liquid-js/lyr-core/form-field'
+import { NbFormFieldComponent, NbPrefixDirective, NbSuffixDirective } from '@liquid-js/lyr-core/form-field'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbInputDirective } from '@liquid-js/lyr-core/input'
 import { injectNbValidationMessage } from '@liquid-js/lyr-core/validation'
@@ -218,7 +218,7 @@ function cssColor(text: string | null): string | undefined {
       --nxt-color-picker-button-font-weight: var(--button-text-font-weight);
     }
   `,
-    imports: [ColorPickerDirective, NbButtonComponent, NbFormFieldModule, NbIconComponent, NbInputDirective],
+    imports: [ColorPickerDirective, NbButtonComponent, NbFormFieldComponent, NbPrefixDirective, NbSuffixDirective, NbIconComponent, NbInputDirective],
     providers: [
         { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => NbColorPickerComponent), multi: true },
         { provide: NG_VALIDATORS, useExisting: forwardRef(() => NbColorPickerComponent), multi: true },

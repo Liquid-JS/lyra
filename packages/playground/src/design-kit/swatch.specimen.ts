@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { NbSwatchModule } from '@liquid-js/lyr-core'
+import { NbSwatchGroupComponent, NbSwatchComponent } from '@liquid-js/lyr-core'
 
 import { combinations, kit, SIZES } from './specimen'
 
@@ -64,7 +64,7 @@ const SIZE_PX: Record<string, number> = { tiny: 16, small: 24, medium: 32, large
             border: var(--swatch-border-width) solid var(--swatch-border-color);
         }
     `,
-    imports: [NbSwatchModule]
+    imports: [NbSwatchGroupComponent, NbSwatchComponent]
 })
 export class SwatchSpecimenComponent {
     readonly kit = kit

@@ -2,8 +2,8 @@ import { assert } from 'vitest'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { RouterModule } from '@angular/router'
-import { NbLayoutModule, NbThemeModule } from '@liquid-js/lyr-core'
-import { NbAuthModule, NbDummyAuthStrategy, NbRegisterComponent } from '@liquid-js/lyr-auth'
+import { provideNbTheme } from '@liquid-js/lyr-core'
+import { NbDummyAuthStrategy, NbRegisterComponent, provideNbAuth } from '@liquid-js/lyr-auth'
 
 describe('NbRegisterComponent', () => {
     let fixture: ComponentFixture<NbRegisterComponent>
@@ -12,12 +12,9 @@ describe('NbRegisterComponent', () => {
     beforeEach(async () => {
         TestBed.configureTestingModule({
             imports: [
-                RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbAuthModule.forRoot({ strategies: [NbDummyAuthStrategy.setup({ name: 'email' })] })
+                RouterModule.forRoot([])
             ],
-            providers: [provideHttpClient()]
+            providers: [provideNbTheme(), provideNbAuth({ strategies: [NbDummyAuthStrategy.setup({ name: 'email' })] }), provideHttpClient()]
         })
         fixture = TestBed.createComponent(NbRegisterComponent)
         element = fixture.nativeElement

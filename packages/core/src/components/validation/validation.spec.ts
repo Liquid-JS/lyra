@@ -21,12 +21,15 @@ import {
     NbSelectComponent,
     NbValidationDirective,
     NbValidationError,
-    NbValidationModule,
     NbValidationTrigger,
     provideNbTheme,
     provideNbTexts,
     provideNbValidation,
-    nbValidationParam
+    nbValidationParam,
+    NbValidationErrorsComponent,
+    NbValidationErrorDirective,
+    NbValidationErrorsPipe,
+    NbValidationMessagePipe
 } from '@liquid-js/lyr-core'
 
 const matching = (group: AbstractControl): ValidationErrors | null =>
@@ -83,7 +86,9 @@ const matching = (group: AbstractControl): ValidationErrors | null =>
         NbSelectComponent,
         NbOptionComponent,
         NbCheckboxComponent,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent,
+        NbValidationErrorDirective
     ]
 })
 class ReactiveHostComponent {
@@ -109,7 +114,7 @@ class ReactiveHostComponent {
       <nb-validation-errors data-errors="name" [for]="model" />
     </form>
   `,
-    imports: [FormsModule, NbInputDirective, NbValidationModule]
+    imports: [FormsModule, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent]
 })
 class TemplateDrivenHostComponent {
     name = ''
@@ -120,7 +125,7 @@ class TemplateDrivenHostComponent {
     <input nbInput data-control="name" [formField]="form.name" nbValidation #name="nbValidation" />
     <nb-validation-errors data-errors="name" [for]="name" />
   `,
-    imports: [FormField, NbInputDirective, NbValidationModule]
+    imports: [FormField, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent]
 })
 class SignalFormsHostComponent {
     readonly model = signal({ name: '' })
@@ -161,7 +166,7 @@ class TestCodeDirective implements ControlValueAccessor, Validator {
     <input data-control="code" nbTestCode [formField]="form.code" nbValidation #code="nbValidation" />
     <nb-validation-errors data-errors="code" [for]="code" />
   `,
-    imports: [FormField, TestCodeDirective, NbValidationModule]
+    imports: [FormField, TestCodeDirective, NbValidationDirective, NbValidationErrorsComponent]
 })
 class SignalFormsControlHostComponent {
     readonly model = signal({ code: '' })
@@ -173,7 +178,7 @@ class SignalFormsControlHostComponent {
     <input data-control="code" nbTestCode [formField]="form.code" nbValidation #code="nbValidation" />
     <nb-validation-errors data-errors="code" [for]="code" />
   `,
-    imports: [FormField, TestCodeDirective, NbValidationModule]
+    imports: [FormField, TestCodeDirective, NbValidationDirective, NbValidationErrorsComponent]
 })
 class SignalFormsRuleHostComponent {
     readonly model = signal({ code: '' })
@@ -194,7 +199,7 @@ class SignalFormsRuleHostComponent {
       }
     </ul>
   `,
-    imports: [ReactiveFormsModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbValidationErrorsPipe, NbValidationMessagePipe]
 })
 class OwnDisplayReactiveHostComponent {
     readonly code = new FormControl('', [Validators.required, Validators.minLength(3)])
@@ -209,7 +214,7 @@ class OwnDisplayReactiveHostComponent {
       }
     </ul>
   `,
-    imports: [FormField, TestCodeDirective, NbValidationModule]
+    imports: [FormField, TestCodeDirective, NbValidationErrorsPipe, NbValidationMessagePipe]
 })
 class OwnDisplaySignalHostComponent {
     readonly model = signal({ code: '' })
@@ -229,7 +234,7 @@ class OwnDisplaySignalHostComponent {
     <input nbInput data-control="empty" [formControl]="empty" nbValidation #emptyValidation="nbValidation" />
     <nb-validation-errors data-errors="empty" [for]="emptyValidation" />
   `,
-    imports: [ReactiveFormsModule, NbInputDirective, NbValidationModule]
+    imports: [ReactiveFormsModule, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent, NbValidationErrorDirective]
 })
 class ParsedTextHostComponent {
     readonly date = new FormControl<string | null>(null, [Validators.required, () => ({ nbTestParse: true })])

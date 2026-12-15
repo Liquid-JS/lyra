@@ -1,7 +1,14 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbLayoutModule, NbSidebarModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutHeaderComponent,
+    NbSidebarComponent,
+    provideNbTheme,
+    provideNbSidebar
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -15,7 +22,7 @@ import { NbLayoutModule, NbSidebarModule, NbThemeModule } from '@liquid-js/lyr-c
   `,
     styleUrl: './sidebar-drawer.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule, NbSidebarModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutHeaderComponent, NbSidebarComponent]
 })
 class DrawerHostComponent {
     readonly state = signal<'expanded' | 'collapsed'>('expanded')
@@ -33,7 +40,7 @@ class DrawerHostComponent {
   `,
     styleUrl: './sidebar-drawer.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule, NbSidebarModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutHeaderComponent, NbSidebarComponent]
 })
 class OverlayHostComponent {
     readonly state = signal<'expanded' | 'collapsed'>('collapsed')
@@ -42,7 +49,8 @@ class OverlayHostComponent {
 
 describe('nb-sidebar drawer', () => {
     it('should lie over a fixed header while it\'s open, from the top of the screen', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), DrawerHostComponent] })
+        TestBed.configureTestingModule({ imports: [DrawerHostComponent],
+            providers: [provideNbTheme(), provideNbSidebar()] })
         const fixture = TestBed.createComponent(DrawerHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -67,7 +75,8 @@ describe('nb-sidebar drawer', () => {
     })
 
     it('should close on Escape, giving the focus back to its toggle', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), DrawerHostComponent] })
+        TestBed.configureTestingModule({ imports: [DrawerHostComponent],
+            providers: [provideNbTheme(), provideNbSidebar()] })
         const fixture = TestBed.createComponent(DrawerHostComponent)
         fixture.componentInstance.state.set('collapsed')
         document.body.appendChild(fixture.nativeElement)
@@ -93,7 +102,8 @@ describe('nb-sidebar drawer', () => {
     })
 
     it('should close a fixed sidebar that closes itself on navigation on Escape too, and only such a one', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), OverlayHostComponent] })
+        TestBed.configureTestingModule({ imports: [OverlayHostComponent],
+            providers: [provideNbTheme(), provideNbSidebar()] })
         const fixture = TestBed.createComponent(OverlayHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

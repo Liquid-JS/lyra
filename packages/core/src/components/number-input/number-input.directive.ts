@@ -30,8 +30,7 @@ const optionalNumber = (value: unknown) => (value == null || value === '' ? unde
  *
  * @stacked-example(Number input, input/input-number.component)
  *
- * It's in an entry point of its own, as it brings `@angular/forms` with it, and isn't part of `NbInputModule`: import
- * `NbNumberInputDirective` from `@liquid-js/lyr-core/number-input` beside `NbInputDirective`.
+ * It's in an entry point of its own, as it brings `@angular/forms` with it: import `NbNumberInputDirective` from `@liquid-js/lyr-core/number-input` beside `NbInputDirective`.
  *
  * It sets the input's type; leave the `type` attribute out, as Angular's own `min` and `max` validators apply to
  * inputs with it, and they compare the value without its scale.

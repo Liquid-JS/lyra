@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { NbChatFormComponent, NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbChatFormComponent, provideNbTheme, provideNbChat } from '@liquid-js/lyr-core'
 
 describe('NbChatFormComponent', () => {
     let fixture: ComponentFixture<NbChatFormComponent>
@@ -7,7 +7,7 @@ describe('NbChatFormComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule.forRoot()]
+            providers: [provideNbTheme(), provideNbChat()]
         })
 
         fixture = TestBed.createComponent(NbChatFormComponent)

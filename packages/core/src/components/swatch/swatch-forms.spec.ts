@@ -4,7 +4,13 @@ import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { form, FormField, required } from '@angular/forms/signals'
 import { userEvent } from 'vitest/browser'
 
-import { NbSwatchModule, NbThemeModule, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbSwatchGroupComponent,
+    NbSwatchComponent,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 // A colour the shopper has to choose, as each kind of form has it.
 @Component({
@@ -19,7 +25,7 @@ import { NbSwatchModule, NbThemeModule, NbValidationModule } from '@liquid-js/ly
   `,
     styleUrl: './swatch.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbSwatchModule, NbValidationModule, ReactiveFormsModule]
+    imports: [NbSwatchGroupComponent, NbSwatchComponent, NbValidationDirective, NbValidationErrorsComponent, ReactiveFormsModule]
 })
 class ReactiveHostComponent {
     readonly control = new FormControl<string | null>(null, Validators.required)
@@ -38,7 +44,7 @@ class ReactiveHostComponent {
   `,
     styleUrl: './swatch.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbSwatchModule, NbValidationModule, FormsModule]
+    imports: [NbSwatchGroupComponent, NbSwatchComponent, NbValidationDirective, NbValidationErrorsComponent, FormsModule]
 })
 class TemplateHostComponent {
     colour: string | null = null
@@ -57,7 +63,7 @@ class TemplateHostComponent {
   `,
     styleUrl: './swatch.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbSwatchModule, NbValidationModule, FormField]
+    imports: [NbSwatchGroupComponent, NbSwatchComponent, NbValidationDirective, NbValidationErrorsComponent, FormField]
 })
 class SignalHostComponent {
     readonly model = signal<{ colour: string | null }>({ colour: null })
@@ -74,7 +80,8 @@ describe('nb-swatch-group in forms', () => {
 
     for (const [name, host] of hosts) {
         it(`should require a choice, and take it, in ${name} forms`, async () => {
-            TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), host] })
+            TestBed.configureTestingModule({ imports: [host],
+                providers: [provideNbTheme()] })
             const fixture = TestBed.createComponent<{ value: () => string | null }>(host)
             document.body.appendChild(fixture.nativeElement)
             const render = async () => {
@@ -121,7 +128,7 @@ interface Colour {
   `,
     styleUrl: './swatch.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbSwatchModule, ReactiveFormsModule]
+    imports: [NbSwatchGroupComponent, NbSwatchComponent, ReactiveFormsModule]
 })
 class RestoreHostComponent {
     multiple = true
@@ -133,7 +140,8 @@ class RestoreHostComponent {
 
 describe('nb-swatch-group restoring a value', () => {
     async function render(change?: (host: RestoreHostComponent) => void) {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), RestoreHostComponent] })
+        TestBed.configureTestingModule({ imports: [RestoreHostComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(RestoreHostComponent)
         change?.(fixture.componentInstance)
         document.body.appendChild(fixture.nativeElement)

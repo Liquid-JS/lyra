@@ -2,7 +2,7 @@ import { Component } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbContextMenuModule, NbMenuModule, NbPopoverModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbPopoverDirective, NbContextMenuDirective, provideNbTheme, provideNbMenu } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -11,7 +11,7 @@ import { NbContextMenuModule, NbMenuModule, NbPopoverModule, NbThemeModule } fro
     <button class="hint-host" nbPopover="A hint" nbPopoverTrigger="hint">Hint</button>
     <button class="menu-off" [nbContextMenu]="items" nbContextMenuDisabled>Off</button>
   `,
-    imports: [NbPopoverModule, NbContextMenuModule]
+    imports: [NbPopoverDirective, NbContextMenuDirective]
 })
 class DisclosureHostComponent {
     readonly items = [{ title: 'Edit' }, { title: 'Delete' }]
@@ -29,8 +29,8 @@ describe('popover and context menu hosts', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot(), DisclosureHostComponent],
-            providers: [provideRouter([])]
+            imports: [DisclosureHostComponent],
+            providers: [provideNbTheme(), provideNbMenu(), provideRouter([])]
         })
         fixture = TestBed.createComponent(DisclosureHostComponent)
         document.body.appendChild(fixture.nativeElement)

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbChatMessageQuoteComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-chat-message-quote-test',
@@ -12,7 +12,7 @@ import { NbChatModule, NbThemeModule } from '@liquid-js/lyr-core'
       [quote]="quote()"
      />
   `,
-    imports: [NbChatModule]
+    imports: [NbChatMessageQuoteComponent]
 })
 export class NbChatMessageQuoteTestComponent {
     readonly sender = signal<string | undefined>(undefined)
@@ -28,7 +28,8 @@ describe('Chat-message-quote component: NbChatMessageQuoteTestComponent', () => 
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbChatModule, NbChatMessageQuoteTestComponent]
+            imports: [NbChatMessageQuoteTestComponent],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbChatMessageQuoteTestComponent)

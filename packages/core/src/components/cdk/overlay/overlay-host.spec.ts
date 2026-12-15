@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { userEvent } from 'vitest/browser'
 
-import { NbOverlayHostDirective, NbSelectModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbOverlayHostDirective, NbSelectComponent, NbOptionComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -15,7 +15,7 @@ import { NbOverlayHostDirective, NbSelectModule, NbThemeModule } from '@liquid-j
       <nb-select placeholder="Fruit"><nb-option value="pear">Pear</nb-option></nb-select>
     </dialog>
   `,
-    imports: [NbOverlayHostDirective, NbSelectModule]
+    imports: [NbOverlayHostDirective, NbSelectComponent, NbOptionComponent]
 })
 class OverlayHostTestComponent {
     readonly hosted = signal(true)
@@ -42,7 +42,7 @@ describe('NbOverlayHostDirective', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(OverlayHostTestComponent)
         await render()
     })

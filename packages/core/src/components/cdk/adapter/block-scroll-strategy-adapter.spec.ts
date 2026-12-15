@@ -4,8 +4,8 @@ import {
     NB_LAYOUT_SCROLL_BLOCK_CLASS,
     NbBlockScrollStrategyAdapter,
     NbLayoutScrollService,
-    NbThemeModule,
-    NbViewportRulerAdapter
+    NbViewportRulerAdapter,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 describe('NbBlockScrollStrategyAdapter', () => {
@@ -22,7 +22,7 @@ describe('NbBlockScrollStrategyAdapter', () => {
 
     beforeEach(() => {
         unlock()
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         scrollService = TestBed.inject(NbLayoutScrollService)
         // A short viewport scrolled down, so the document lock applies.
         const ruler = {

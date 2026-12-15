@@ -2,7 +2,23 @@ import { NgTemplateOutlet } from '@angular/common'
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCardModule, NbDataTableModule, nbTableDataSource, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    nbTableDataSource,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardHeaderComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -37,7 +53,7 @@ import { NbCardModule, NbDataTableModule, nbTableDataSource, NbThemeModule } fro
   `,
     styleUrl: './table-rules.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCardModule, NbDataTableModule, NgTemplateOutlet]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NgTemplateOutlet]
 })
 class TablesInCardsComponent {
     readonly columns = ['title', 'time']
@@ -46,7 +62,8 @@ class TablesInCardsComponent {
 
 describe('A table in a card', () => {
     it('should leave its outer lines to the card, also in a frame that scrolls it, and keep them in a card\'s body', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), TablesInCardsComponent] })
+        TestBed.configureTestingModule({ imports: [TablesInCardsComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(TablesInCardsComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

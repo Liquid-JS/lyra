@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbButtonModule, NbCardModule, NbInputModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonComponent, NbInputDirective, NbCardComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -15,7 +15,7 @@ import { NbButtonModule, NbCardModule, NbInputModule, NbThemeModule } from '@liq
   `,
     styleUrl: './components.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonModule, NbInputModule, NbCardModule]
+    imports: [NbButtonComponent, NbInputDirective, NbCardComponent]
 })
 class ComponentsHostComponent {}
 
@@ -25,7 +25,7 @@ describe('nb-theme-global with a list of components', () => {
     const style = (selector: string) => getComputedStyle(element.querySelector(selector) as HTMLElement)
 
     beforeEach(async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(ComponentsHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(ComponentsHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         element = fixture.nativeElement as HTMLElement

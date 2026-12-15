@@ -35,18 +35,6 @@ let lastTooltipId = 0
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbTooltipModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbTooltipModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * @stacked-example(Showcase, tooltip/tooltip-showcase.component)

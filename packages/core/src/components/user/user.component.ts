@@ -34,18 +34,6 @@ function firstGrapheme(word: string): string {
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbUserModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbUserModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * `size` sizes it:

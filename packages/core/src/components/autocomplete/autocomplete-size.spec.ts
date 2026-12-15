@@ -2,11 +2,13 @@ import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import {
-    NbAutocompleteModule,
     NbComponentSize,
     NbInputDirective,
-    NbThemeModule,
-    provideNbComponentDefaults
+    provideNbComponentDefaults,
+    NbAutocompleteComponent,
+    NbAutocompleteDirective,
+    NbOptionComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -20,7 +22,7 @@ import {
       <nb-option value="two">Two</nb-option>
     </nb-autocomplete>
   `,
-    imports: [NbAutocompleteModule, NbInputDirective]
+    imports: [NbAutocompleteComponent, NbAutocompleteDirective, NbOptionComponent, NbInputDirective]
 })
 class AutocompleteSizeHostComponent {
     readonly fieldSize = signal<NbComponentSize | undefined>(undefined)
@@ -40,8 +42,8 @@ describe('nb-autocomplete size', () => {
 
     beforeEach(() => {
         fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), AutocompleteSizeHostComponent],
-            providers: [provideNbComponentDefaults({ input: { size: 'small' } })]
+            imports: [AutocompleteSizeHostComponent],
+            providers: [provideNbTheme(), provideNbComponentDefaults({ input: { size: 'small' } })]
         }).createComponent(AutocompleteSizeHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

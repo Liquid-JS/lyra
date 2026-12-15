@@ -1,7 +1,19 @@
 import { assert } from 'vitest'
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { NbCardModule, NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbRevealCardComponent,
+    NbFlipCardComponent,
+    NbCardFrontComponent,
+    NbCardBackComponent,
+    provideNbTheme,
+    NbListComponent,
+    NbListItemComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -29,7 +41,7 @@ import { NbCardModule, NbListModule, NbThemeModule } from '@liquid-js/lyr-core'
       </nb-card-back>
     </nb-flip-card>
   `,
-    imports: [NbCardModule]
+    imports: [NbCardComponent, NbRevealCardComponent, NbFlipCardComponent, NbCardFrontComponent, NbCardBackComponent]
 })
 class NbNestedCardsTestComponent {}
 
@@ -44,7 +56,8 @@ describe('nested reveal and flip cards', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbCardModule, NbNestedCardsTestComponent]
+            imports: [NbNestedCardsTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbNestedCardsTestComponent)
         fixture.detectChanges()
@@ -104,7 +117,7 @@ describe('nested reveal and flip cards', () => {
     // The default theme's card styles, which specs don't load otherwise.
     styleUrl: './card-actions.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCardModule, NbListModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent]
 })
 class NbCardContentTestComponent {}
 
@@ -119,7 +132,8 @@ describe('a card\'s content', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbCardContentTestComponent]
+            imports: [NbCardContentTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbCardContentTestComponent)
         fixture.detectChanges()

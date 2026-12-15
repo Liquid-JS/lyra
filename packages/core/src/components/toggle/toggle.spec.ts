@@ -3,11 +3,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { ReactiveFormsModule, FormControl } from '@angular/forms'
 import {
-    NbThemeModule,
     NbLayoutDirectionService,
     NbLayoutDirection,
-    NbToggleModule,
-    NbToggleComponent
+    NbToggleComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 describe('Component: NbToggle', () => {
@@ -18,8 +17,7 @@ describe('Component: NbToggle', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbToggleModule],
-            providers: [NbLayoutDirectionService]
+            providers: [provideNbTheme(), NbLayoutDirectionService]
         })
 
         fixture = TestBed.createComponent(NbToggleComponent)
@@ -115,7 +113,7 @@ describe('Component: NbToggle', () => {
 // Test component with reactive forms
 @Component({
     template: '<nb-toggle [formControl]="formControl" />',
-    imports: [ReactiveFormsModule, NbToggleModule]
+    imports: [ReactiveFormsModule, NbToggleComponent]
 })
 class ToggleWithFormControlComponent {
     formControl = new FormControl()
@@ -132,11 +130,9 @@ describe('Component: NbToggle with form control', () => {
         TestBed.configureTestingModule({
             imports: [
                 ReactiveFormsModule,
-                NbThemeModule.forRoot(),
-                NbToggleModule,
                 ToggleWithFormControlComponent
             ],
-            providers: [NbLayoutDirectionService]
+            providers: [provideNbTheme(), NbLayoutDirectionService]
         })
 
         fixture = TestBed.createComponent(ToggleWithFormControlComponent)

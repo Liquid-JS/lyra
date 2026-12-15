@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { assert } from 'vitest'
 
-import { NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbTagComponent, NbTagListComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -12,7 +12,7 @@ import { NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
       }
     </nb-tag-list>
   `,
-    imports: [NbTagModule]
+    imports: [NbTagComponent, NbTagListComponent]
 })
 class TagClickTestComponent {
     readonly items = ['Bags', 'Shoes']
@@ -22,7 +22,8 @@ class TagClickTestComponent {
 
 describe('NbTagListComponent clicks', () => {
     function render() {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), TagClickTestComponent] })
+        TestBed.configureTestingModule({ imports: [TagClickTestComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(TagClickTestComponent)
         fixture.detectChanges()
         const tag: HTMLElement | null = fixture.nativeElement.querySelector('nb-tag')

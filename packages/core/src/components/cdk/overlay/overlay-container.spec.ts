@@ -1,11 +1,13 @@
-import { Component, NgModule, OnInit, viewChild } from '@angular/core'
+import { Component, OnInit, viewChild } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { OverlayModule } from '@angular/cdk/overlay'
+import { PortalModule } from '@angular/cdk/portal'
 import { NbOverlayContainerComponent as NbOverlayContainerComponent_1 } from './overlay-container'
-import { NbComponentPortal, NbOverlayContainerComponent, NbOverlayModule } from '@liquid-js/lyr-core'
+import { NbComponentPortal, NbOverlayContainerComponent, provideNbCdkAdapters } from '@liquid-js/lyr-core'
 
 @Component({
     template: ' <nb-overlay-container /> ',
-    imports: [NbOverlayContainerComponent_1, NbOverlayModule]
+    imports: [NbOverlayContainerComponent_1, OverlayModule, PortalModule, NbOverlayContainerComponent]
 })
 export class NbOverlayContainerTestComponent {
     readonly overlayContainer = viewChild.required(NbOverlayContainerComponent)
@@ -13,7 +15,7 @@ export class NbOverlayContainerTestComponent {
 
 @Component({
     template: '{{ contextProperty }}',
-    imports: [NbOverlayModule]
+    imports: [OverlayModule, PortalModule]
 })
 export class NbOverlayTestComponent implements OnInit {
     contextProperty?: string
@@ -28,19 +30,12 @@ export class NbOverlayTestComponent implements OnInit {
     }
 }
 
-// Has to define test module since there is no way to specify entry components
-// in 'TestBed.configureTestingModule'.
-@NgModule({
-    imports: [NbOverlayModule.forRoot(), NbOverlayContainerTestComponent, NbOverlayTestComponent]
-})
-export class NbOverlayTestModule {}
-
 describe('NbOverlayContainerComponent', () => {
     let fixture: ComponentFixture<NbOverlayContainerTestComponent>
     let overlayContainer: NbOverlayContainerComponent
 
     beforeEach(() => {
-        TestBed.configureTestingModule({ imports: [NbOverlayTestModule] })
+        TestBed.configureTestingModule({ providers: [provideNbCdkAdapters()] })
 
         fixture = TestBed.createComponent(NbOverlayContainerTestComponent)
         fixture.detectChanges()

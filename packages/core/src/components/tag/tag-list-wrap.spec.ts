@@ -2,7 +2,7 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { userEvent } from 'vitest/browser'
 
-import { NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbTagComponent, NbTagListComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class.
@@ -17,7 +17,7 @@ import { NbTagModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './tag-list-size.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbTagModule]
+    imports: [NbTagComponent, NbTagListComponent]
 })
 class TagWrapHostComponent {
     readonly wrap = signal(false)
@@ -32,7 +32,7 @@ describe('nb-tag-list wrap', () => {
     const tags = () => Array.from(fixture.nativeElement.querySelectorAll('nb-tag')) as HTMLElement[]
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(TagWrapHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

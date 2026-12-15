@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Component, signal } from '@angular/core'
 import { provideRouter, Router, RouterLink, RouterLinkActive } from '@angular/router'
 
-import { NbButtonGroupModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonGroupComponent, NbButtonToggleDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({ template: '' })
 class NbEmptyPageComponent {}
@@ -22,7 +22,7 @@ class NbEmptyPageComponent {}
       }
     </nb-button-group>
   `,
-    imports: [NbButtonGroupModule, RouterLink, RouterLinkActive]
+    imports: [NbButtonGroupComponent, NbButtonToggleDirective, RouterLink, RouterLinkActive]
 })
 class NbButtonGroupLinksTestComponent {
     readonly current = signal('url')
@@ -46,8 +46,8 @@ describe('Component: NbButtonGroup with links', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbButtonGroupLinksTestComponent],
-            providers: [provideRouter([{ path: '**', component: NbEmptyPageComponent }])]
+            imports: [NbButtonGroupLinksTestComponent],
+            providers: [provideNbTheme(), provideRouter([{ path: '**', component: NbEmptyPageComponent }])]
         })
         fixture = TestBed.createComponent(NbButtonGroupLinksTestComponent)
         await render()

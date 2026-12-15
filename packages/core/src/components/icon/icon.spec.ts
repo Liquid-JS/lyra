@@ -1,13 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import {
-    NbIconModule,
     NbIconComponent,
     NbIconConfig,
     NbIconLibraries,
-    NbThemeModule,
     NbFontIcon,
-    NbSvgIcon
+    NbSvgIcon,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 describe('icon', () => {
@@ -89,7 +88,7 @@ describe('NbIconComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbIconModule]
+            providers: [provideNbTheme()]
         })
         const libraries = TestBed.inject(NbIconLibraries)
         libraries.registerSvgPack('svg-pack', { 'svg-icon': '<svg class="svg-content"></svg>' })

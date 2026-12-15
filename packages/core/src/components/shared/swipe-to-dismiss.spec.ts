@@ -1,7 +1,16 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbDialogModule, NbDialogService, NbLayoutModule, NbSidebarModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbDialogService,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutHeaderComponent,
+    NbSidebarComponent,
+    provideNbTheme,
+    provideNbSidebar,
+    provideNbDialog
+} from '@liquid-js/lyr-core'
 import { ɵnbSwipeToDismiss as nbSwipeToDismiss } from '@liquid-js/lyr-core/base'
 
 /** A finger on `target` at each point in turn, 16 ms apart, unless `pause` waits before it lifts. */
@@ -97,7 +106,7 @@ describe('nbSwipeToDismiss', () => {
   `,
     styleUrl: './swipe-to-dismiss.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbLayoutModule, NbSidebarModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutHeaderComponent, NbSidebarComponent]
 })
 class PhoneHostComponent {
     readonly state = signal<'expanded' | 'collapsed'>('collapsed')
@@ -112,7 +121,8 @@ class SheetContentComponent {}
 describe('Swiping a sheet and a drawer away', () => {
     const create = async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), NbDialogModule.forRoot(), PhoneHostComponent]
+            imports: [PhoneHostComponent],
+            providers: [provideNbTheme(), provideNbSidebar(), provideNbDialog()]
         })
         const fixture = TestBed.createComponent(PhoneHostComponent)
         document.body.appendChild(fixture.nativeElement)

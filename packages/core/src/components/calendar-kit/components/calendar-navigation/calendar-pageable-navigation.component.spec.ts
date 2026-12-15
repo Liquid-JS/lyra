@@ -2,12 +2,11 @@ import { assert } from 'vitest'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { DatePipe } from '@angular/common'
 import {
-    NbIconModule,
     NbCalendarViewModeComponent,
     NbCalendarPageableNavigationComponent,
     NbDateService,
     NbNativeDateService,
-    NbThemeModule
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 describe('Component: NbCalendarPageableNavigation', () => {
@@ -19,11 +18,9 @@ describe('Component: NbCalendarPageableNavigation', () => {
         TestBed.configureTestingModule({
             imports: [
                 NbCalendarViewModeComponent,
-                NbCalendarPageableNavigationComponent,
-                NbThemeModule.forRoot(),
-                NbIconModule
+                NbCalendarPageableNavigationComponent
             ],
-            providers: [{ provide: NbDateService, useClass: NbNativeDateService }, DatePipe]
+            providers: [provideNbTheme(), { provide: NbDateService, useClass: NbNativeDateService }, DatePipe]
         })
         fixture = TestBed.createComponent<NbCalendarPageableNavigationComponent>(
             NbCalendarPageableNavigationComponent

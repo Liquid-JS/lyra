@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbComponentSize, NbInputModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbComponentSize, NbInputDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 const sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']
 
@@ -16,7 +16,7 @@ const sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']
   `,
     styleUrl: './input-direction.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbInputModule]
+    imports: [NbInputDirective]
 })
 class InputPlaceholderHostComponent {
     readonly sizes = sizes
@@ -25,7 +25,8 @@ class InputPlaceholderHostComponent {
 describe('NbInputDirective placeholder', () => {
     it('should be the size of the field\'s text, in every size', () => {
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), InputPlaceholderHostComponent]
+            imports: [InputPlaceholderHostComponent],
+            providers: [provideNbTheme()]
         }).createComponent(InputPlaceholderHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

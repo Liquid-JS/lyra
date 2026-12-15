@@ -6,7 +6,8 @@ The first release as Lyra. [Migrating from Nebular](https://liquid-js.github.io/
 lists every change in detail.
 
 - **all**: publish the packages as `@liquid-js/lyr-*`; components, selectors and theme variables keep the `nb-` prefix
-- **all**: convert to standalone components and provide functions; the modules remain for NgModule apps
+- **all**: convert to standalone components and provide functions, and remove the NgModules; import the components,
+  directives and pipes a template uses, and replace each `forRoot()` with its `provideNb*()` function
 - **all**: convert to signal inputs, models and queries, for zoneless change detection
 - **all**: inject dependencies with `inject()`; subclasses call `super()` without arguments
 - **all**: type public APIs without `any`, and with `strictNullChecks`; unset values are `undefined` instead of `null`

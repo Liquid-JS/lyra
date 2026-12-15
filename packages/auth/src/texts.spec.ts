@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 import { firstValueFrom } from 'rxjs'
 
-import { NbTextsService, NbThemeModule, provideNbTexts } from '@liquid-js/lyr-core'
+import { NbTextsService, provideNbTexts, provideNbTheme } from '@liquid-js/lyr-core'
 import {
     NbDummyAuthStrategy,
     NbLoginComponent,
@@ -15,8 +15,8 @@ import {
 describe('Authentication texts', () => {
     const configure = (texts: Parameters<typeof provideNbTexts>[0]) =>
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
             providers: [
+                provideNbTheme(),
                 provideHttpClient(),
                 provideHttpClientTesting(),
                 provideRouter([]),

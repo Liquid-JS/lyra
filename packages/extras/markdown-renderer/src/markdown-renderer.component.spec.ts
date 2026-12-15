@@ -4,7 +4,7 @@ import { RemarkModule } from 'ngx-remark'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 
-import { NbThemeModule } from '@liquid-js/lyr-core'
+import { provideNbTheme } from '@liquid-js/lyr-core'
 import { NbMarkdownProcessor, NbMarkdownRendererComponent } from '@liquid-js/lyr-extras/markdown-renderer'
 
 const withTables: NbMarkdownProcessor = remark().use(remarkGfm).freeze()
@@ -59,8 +59,7 @@ describe('NbMarkdownRendererComponent', () => {
 
     const setup = async (platform: string) => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: PLATFORM_ID, useValue: platform }]
+            providers: [provideNbTheme(), { provide: PLATFORM_ID, useValue: platform }]
         })
         fixture = TestBed.createComponent(RendererHostComponent)
         element = fixture.nativeElement.querySelector('nb-markdown-renderer')
@@ -111,7 +110,7 @@ describe('NbMarkdownRendererComponent', () => {
     })
 
     it('should draw the code with the app\'s codeBlock template, beside the copy button with copyCode', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         const host = TestBed.createComponent(CodeBlockHostComponent)
         await render(host)
         const root = host.nativeElement as HTMLElement

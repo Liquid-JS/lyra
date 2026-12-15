@@ -2,11 +2,12 @@ import { Component, computed, inject } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, RouterLink } from '@angular/router'
 import {
-    NbBreadcrumbsModule,
     NbCardComponent,
     NbCardHeaderComponent,
     NbListComponent,
-    NbListItemComponent
+    NbListItemComponent,
+    NbBreadcrumbsComponent,
+    NbBreadcrumbComponent
 } from '@liquid-js/lyr-core'
 import { map } from 'rxjs'
 
@@ -27,7 +28,8 @@ const files: Folder = {
     templateUrl: './breadcrumbs-showcase.component.html',
     styleUrls: ['./breadcrumbs-showcase.component.scss'],
     imports: [
-        NbBreadcrumbsModule,
+        NbBreadcrumbsComponent,
+        NbBreadcrumbComponent,
         NbCardComponent,
         NbCardHeaderComponent,
         NbListComponent,

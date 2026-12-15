@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbCalendarModule, NbCalendarRangeModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCalendarComponent, NbCalendarRangeComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -12,7 +12,7 @@ import { NbCalendarModule, NbCalendarRangeModule, NbThemeModule } from '@liquid-
   `,
     styleUrl: './calendar-corners.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbCalendarModule, NbCalendarRangeModule]
+    imports: [NbCalendarComponent, NbCalendarRangeComponent]
 })
 class MarkedHostComponent {
     readonly date = new Date(2026, 10, 18)
@@ -21,7 +21,7 @@ class MarkedHostComponent {
 
 describe('A calendar\'s marked days', () => {
     it('should show a dot on the days marked, named for screen readers with what it means', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbCalendarRangeModule] }).createComponent(MarkedHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(MarkedHostComponent)
         await fixture.whenStable()
         fixture.detectChanges()
         const element = fixture.nativeElement as HTMLElement

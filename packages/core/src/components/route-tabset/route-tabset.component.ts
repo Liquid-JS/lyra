@@ -138,19 +138,6 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbRouteTabsetModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbRouteTabsetModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
- *
  * @stacked-example(Route Tabset, tabset/route-tabset-showcase.component)
  * @styles
  *

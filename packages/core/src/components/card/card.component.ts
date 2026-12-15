@@ -101,18 +101,6 @@ export class NbCardActionsComponent {}
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbCardModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbCardModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * Card with header and footer:

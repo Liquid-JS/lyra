@@ -43,7 +43,7 @@ const SPECIAL: Record<string, { entry: string, include: string[] }> = {
             'components/cdk/platform/'
         ]
     },
-    'theme': { entry: 'theme.public-api.ts', include: ['theme.module.ts'] },
+    'theme': { entry: 'theme.public-api.ts', include: ['theme.providers.ts'] },
     'cdk': {
         entry: 'components/cdk/public-api.ts',
         include: ['components/cdk/a11y/', 'components/cdk/adapter/', 'components/cdk/overlay/']

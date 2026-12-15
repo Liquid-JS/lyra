@@ -5,7 +5,7 @@ is set at startup and can be changed at run time.
 
 ## Set the Theme
 
-Change the `name` setting of your `provideNbTheme` call (or `NbThemeModule.forRoot` in an NgModule app):
+Change the `name` setting of your `provideNbTheme` call:
 
 ```ts
 bootstrapApplication(AppComponent, {

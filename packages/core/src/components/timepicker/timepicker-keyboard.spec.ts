@@ -2,14 +2,19 @@ import { Component } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 
-import { NbThemeModule, NbTimepickerModule } from '@liquid-js/lyr-core'
+import {
+    NbTimePickerComponent,
+    NbTimePickerDirective,
+    provideNbTheme,
+    provideNbTimepicker
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
     <input [formControl]="control" [nbTimepicker]="timepicker" />
     <nb-timepicker #timepicker />
   `,
-    imports: [ReactiveFormsModule, NbTimepickerModule]
+    imports: [ReactiveFormsModule, NbTimePickerComponent, NbTimePickerDirective]
 })
 class TimepickerHostComponent {
     readonly control = new FormControl<Date | null>(new Date(2026, 0, 15, 10, 30))
@@ -33,7 +38,8 @@ describe('nbTimepicker by keyboard', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbTimepickerModule.forRoot(), TimepickerHostComponent]
+            imports: [TimepickerHostComponent],
+            providers: [provideNbTheme(), provideNbTimepicker()]
         })
         fixture = TestBed.createComponent(TimepickerHostComponent)
         document.body.appendChild(fixture.nativeElement)

@@ -46,18 +46,6 @@ export interface NbStepChangeEvent {
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbStepperModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbStepperModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * A step's `label` is text, or a template for anything else, inside its `nb-step`, so steps made with `@for` are a step

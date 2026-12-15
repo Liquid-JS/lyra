@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbInputModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbInputDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 @Component({
     // The theme applies in an element with its class; a field's parts, each on its own line.
@@ -13,13 +13,13 @@ import { NbInputModule, NbThemeModule } from '@liquid-js/lyr-core'
   `,
     styleUrl: './input-alignment.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbInputModule]
+    imports: [NbInputDirective]
 })
 class TextareaHostComponent {}
 
 describe('A full-width textarea', () => {
     it('should leave no room under it before the next line', async () => {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(TextareaHostComponent)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(TextareaHostComponent)
         fixture.detectChanges()
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement

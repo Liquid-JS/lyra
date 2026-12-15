@@ -1,4 +1,4 @@
-import { Component, ElementRef, NgModule, Type, viewChild, viewChildren, signal } from '@angular/core'
+import { Component, ElementRef, Type, viewChild, viewChildren, signal } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Subject } from 'rxjs'
@@ -6,8 +6,6 @@ import { RouterModule } from '@angular/router'
 import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.component'
 import { NbTooltipDirective as NbTooltipDirective_1 } from './tooltip.directive'
 import {
-    NbThemeModule,
-    NbLayoutModule,
     NbAdjustment,
     NbPosition,
     NbDynamicOverlayHandler,
@@ -15,11 +13,11 @@ import {
     NbRenderableContainer,
     NbTrigger,
     NbTooltipDirective,
-    NbTooltipModule,
     NbTooltipComponent,
     NbIconLibraries,
     NbOverlayConfig,
-    NbValidationModule
+    NbValidationDirective,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -104,7 +102,7 @@ export class NbTooltipTemplateTestComponent {
         NbTooltipDirective_1,
         RouterModule,
         ReactiveFormsModule,
-        NbValidationModule
+        NbValidationDirective
     ]
 })
 export class NbTooltipDescribedTestComponent {
@@ -246,6 +244,7 @@ export class NbTooltipContentTestComponent {
     readonly content = signal('')
 }
 
+// The test components, in the testing module so its overrides of the directives reach them.
 const TEST_COMPONENTS = [
     NbTooltipDefaultTestComponent,
     NbTooltipBindingsTestComponent,
@@ -253,19 +252,14 @@ const TEST_COMPONENTS = [
     NbTooltipContentTestComponent
 ]
 
-@NgModule({
-    imports: [NbLayoutModule, NbTooltipModule, ...TEST_COMPONENTS],
-    exports: [...TEST_COMPONENTS]
-})
-class PopoverTestModule {}
-
 describe('Directive: NbTooltipDirective', () => {
     const overlayHandler = new NbDynamicOverlayHandlerMock()
 
     beforeEach(() => {
         TestBed.resetTestingModule()
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), PopoverTestModule]
+            imports: [RouterModule.forRoot([]), ...TEST_COMPONENTS],
+            providers: [provideNbTheme()]
         })
 
         const iconLibs: NbIconLibraries = TestBed.inject(NbIconLibraries)
@@ -467,7 +461,8 @@ describe('Directive: NbTooltipDirective', () => {
         beforeEach(() => {
             TestBed.resetTestingModule()
             TestBed.configureTestingModule({
-                imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), PopoverTestModule]
+                imports: [RouterModule.forRoot([]), ...TEST_COMPONENTS],
+                providers: [provideNbTheme()]
             }).overrideDirective(NbTooltipDirective, {
                 set: {
                     providers: [{ provide: NbDynamicOverlayHandler, useValue: overlayHandler }]

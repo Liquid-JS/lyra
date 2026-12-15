@@ -2,7 +2,15 @@ import { Component, signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 
-import { NbLayoutModule, NbSidebarModule, NbTabsetModule, NbThemeModule } from '@liquid-js/lyr-core'
+import {
+    NbTabsetComponent,
+    NbTabComponent,
+    provideNbTheme,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbSidebarComponent,
+    provideNbSidebar
+} from '@liquid-js/lyr-core'
 
 /** A finger on `target` at each point in turn, 16 ms apart. */
 function swipe(target: Element, points: Array<[number, number]>) {
@@ -34,7 +42,7 @@ function swipe(target: Element, points: Array<[number, number]>) {
       </nb-tabset>
     </div>
   `,
-    imports: [NbTabsetModule]
+    imports: [NbTabsetComponent, NbTabComponent]
 })
 class TabsHostComponent {
     readonly swipe = signal(true)
@@ -43,7 +51,7 @@ class TabsHostComponent {
 
 describe('Swiping a tabset', () => {
     const create = async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), TabsHostComponent], providers: [provideRouter([])] })
+        TestBed.configureTestingModule({ imports: [TabsHostComponent], providers: [provideNbTheme(), provideRouter([])] })
         const fixture = TestBed.createComponent(TabsHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()
@@ -110,7 +118,7 @@ describe('Swiping a tabset', () => {
       <nb-layout-column>Page</nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbSidebarModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbSidebarComponent]
 })
 class DrawerHostComponent {
     readonly swipeToOpen = signal(true)
@@ -119,7 +127,8 @@ class DrawerHostComponent {
 
 describe('Swiping a drawer open', () => {
     const create = async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbSidebarModule.forRoot(), DrawerHostComponent] })
+        TestBed.configureTestingModule({ imports: [DrawerHostComponent],
+            providers: [provideNbTheme(), provideNbSidebar()] })
         const fixture = TestBed.createComponent(DrawerHostComponent)
         document.body.appendChild(fixture.nativeElement)
         fixture.detectChanges()

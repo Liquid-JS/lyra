@@ -140,18 +140,6 @@ export class NbTabComponent {
  * export class PageComponent { }
  * ```
  *
- * With NgModules:
- *
- * Import `NbTabsetModule` to your feature module.
- * ```ts
- * @NgModule({
- *   imports: [
- *     // ...
- *     NbTabsetModule,
- *   ],
- * })
- * export class PageModule { }
- * ```
  * ### Usage
  *
  * A tab can carry a badge, e.g. a count (`badgeText`) or a dot (`badgeDot`):

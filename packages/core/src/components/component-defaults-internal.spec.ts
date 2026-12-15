@@ -7,9 +7,9 @@ import {
     NbChatFormComponent,
     NbContentSizeSwitcherComponent,
     NbPaginationComponent,
-    NbThemeModule,
     NbThemeSelectComponent,
-    provideNbComponentDefaults
+    provideNbComponentDefaults,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 // Components that render controls of their own, under app defaults far from the built-in ones.
@@ -44,8 +44,8 @@ describe('The controls inside components, under the app\'s defaults', () => {
 
     beforeEach(async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
             providers: [
+                provideNbTheme(),
                 provideNbComponentDefaults({
                     shape: 'round',
                     size: 'giant',

@@ -11,7 +11,7 @@ export const getSidebarResponsiveState$ = new Subject<{
 
 /**
  * Controls the sidebars from anywhere in the app, e.g. a toggle button in the header. Provided by
- * `provideNbSidebar()` or `NbSidebarModule.forRoot()`.
+ * `provideNbSidebar()`.
  *
  * A call with a `tag` reaches the sidebar with that tag, and the sidebars without one; a call without a tag reaches
  * only the sidebars without one.

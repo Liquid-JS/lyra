@@ -3,11 +3,12 @@ import { TestBed } from '@angular/core/testing'
 import { assert } from 'vitest'
 
 import {
-    NbButtonGroupModule,
-    NbButtonModule,
-    NbInputModule,
-    NbSelectModule,
-    NbThemeModule
+    NbInputDirective,
+    NbButtonComponent,
+    NbSelectComponent,
+    NbButtonGroupComponent,
+    NbButtonToggleDirective,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -30,7 +31,7 @@ import {
   `,
     styleUrl: './input-alignment.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbInputModule, NbButtonModule, NbSelectModule, NbButtonGroupModule]
+    imports: [NbInputDirective, NbButtonComponent, NbSelectComponent, NbButtonGroupComponent, NbButtonToggleDirective]
 })
 class AlignmentHostComponent {
     readonly sizes = ['tiny', 'small', 'medium', 'large', 'giant'] as const
@@ -41,7 +42,7 @@ class AlignmentHostComponent {
 
 describe('Fields and buttons in a line', () => {
     async function render(change?: (host: AlignmentHostComponent) => void) {
-        const fixture = TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] }).createComponent(
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(
             AlignmentHostComponent
         )
         change?.(fixture.componentInstance)

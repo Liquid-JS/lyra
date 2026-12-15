@@ -1,7 +1,7 @@
 import { Component, PLATFORM_ID, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbThemeModule, NbThemeService } from '@liquid-js/lyr-core'
+import { NbThemeService, provideNbTheme } from '@liquid-js/lyr-core'
 import { NbQrCodeComponent, NbQrCodeOptions } from '@liquid-js/lyr-extras/qr-code'
 
 @Component({
@@ -33,7 +33,7 @@ describe('NbQrCodeComponent', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(QrCodeHostComponent)
         host = fixture.componentInstance
         element = fixture.nativeElement.querySelector('nb-qr-code')
@@ -136,8 +136,7 @@ describe('NbQrCodeComponent with a logo', () => {
 
     const render = async (platform: 'browser' | 'server') => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: PLATFORM_ID, useValue: platform }]
+            providers: [provideNbTheme(), { provide: PLATFORM_ID, useValue: platform }]
         })
         const fixture = TestBed.createComponent(QrCodeHostComponent)
         fixture.componentInstance.options.set({ image: logo })

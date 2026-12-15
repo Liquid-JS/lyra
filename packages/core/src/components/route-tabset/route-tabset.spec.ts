@@ -2,7 +2,14 @@ import { Component, signal } from '@angular/core'
 import { ComponentFixture, DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
-import { NbIconLibraries, NbMenuModule, NbRouteTab, NbRouteTabsetModule, NbThemeModule, NbThemeService } from '@liquid-js/lyr-core'
+import {
+    NbIconLibraries,
+    NbRouteTab,
+    NbThemeService,
+    NbRouteTabsetComponent,
+    provideNbTheme,
+    provideNbMenu
+} from '@liquid-js/lyr-core'
 
 /** The menu button the tabs fold into, once its menu has loaded: the page has to be idle for it, or the button used. */
 async function loadedMenuButton(fixture: ComponentFixture<unknown>): Promise<HTMLButtonElement> {
@@ -15,7 +22,7 @@ async function loadedMenuButton(fixture: ComponentFixture<unknown>): Promise<HTM
 
 @Component({
     template: '<nb-route-tabset [tabs]="tabs" />',
-    imports: [NbRouteTabsetModule]
+    imports: [NbRouteTabsetComponent]
 })
 class RouteTabsetTestComponent {
     readonly tabs: NbRouteTab[] = [
@@ -26,7 +33,7 @@ class RouteTabsetTestComponent {
 
 @Component({
     template: '<nb-route-tabset [tabs]="tabs" outlet="false" />',
-    imports: [NbRouteTabsetModule]
+    imports: [NbRouteTabsetComponent]
 })
 class RouteNavigationTestComponent {
     readonly tabs: NbRouteTab[] = [
@@ -40,7 +47,7 @@ class RouteNavigationTestComponent {
     <nb-route-tabset class="header" [tabs]="tabs" outlet="false" showIcons="false" />
     <nb-route-tabset class="bar" [tabs]="tabs" outlet="false" appearance="bar" />
   `,
-    imports: [NbRouteTabsetModule]
+    imports: [NbRouteTabsetComponent]
 })
 class RouteIconsTestComponent {
     readonly tabs: NbRouteTab[] = [
@@ -51,7 +58,7 @@ class RouteIconsTestComponent {
 
 @Component({
     template: '<nb-route-tabset [tabs]="tabs" outlet="false" collapse="menu" below="md" />',
-    imports: [NbRouteTabsetModule]
+    imports: [NbRouteTabsetComponent]
 })
 class RouteMenuTestComponent {
     readonly tabs: NbRouteTab[] = [
@@ -62,7 +69,7 @@ class RouteMenuTestComponent {
 
 @Component({
     template: '<nb-route-tabset [tabs]="tabs" outlet="false" />',
-    imports: [NbRouteTabsetModule]
+    imports: [NbRouteTabsetComponent]
 })
 class RouteResponsiveTestComponent {
     readonly tabs: NbRouteTab[] = [
@@ -169,8 +176,7 @@ describe('nb-route-tabset', () => {
     })
     it('should mark the active tab\'s item in the menu the tabs fold into, by its options, and show a close icon while open', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
-            providers: [provideRouter([{ path: 'orders/:id', component: RouteMenuTestComponent }])]
+            providers: [provideNbTheme(), provideNbMenu(), provideRouter([{ path: 'orders/:id', component: RouteMenuTestComponent }])]
         })
         TestBed.inject(NbThemeService).changeWindowWidth(390)
         const fixture = TestBed.createComponent(RouteMenuTestComponent)
@@ -197,8 +203,7 @@ describe('nb-route-tabset', () => {
 
     it('should open the menu the tabs fold into once it has loaded, for a press before', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
-            providers: [provideRouter([])],
+            providers: [provideNbTheme(), provideNbMenu(), provideRouter([])],
             deferBlockBehavior: DeferBlockBehavior.Manual
         })
         TestBed.inject(NbThemeService).changeWindowWidth(390)
@@ -221,8 +226,7 @@ describe('nb-route-tabset', () => {
 
     it('should dim the page under the menu the tabs fold into, which a click on it closes', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
-            providers: [provideRouter([])]
+            providers: [provideNbTheme(), provideNbMenu(), provideRouter([])]
         })
         TestBed.inject(NbThemeService).changeWindowWidth(390)
         const fixture = TestBed.createComponent(RouteMenuTestComponent)
@@ -245,7 +249,7 @@ describe('nb-route-tabset', () => {
 
 @Component({
     template: '<nb-route-tabset [tabs]="tabs" outlet="false" collapse="menu" below="md" (tabChange)="picked.set($event.title)" />',
-    imports: [NbRouteTabsetModule]
+    imports: [NbRouteTabsetComponent]
 })
 class RouteExternalTestComponent {
     readonly tabs: NbRouteTab[] = [
@@ -261,8 +265,7 @@ describe('nb-route-tabset with a url', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbMenuModule.forRoot()],
-            providers: [provideRouter([{ path: 'orders', component: RouteExternalTestComponent }])]
+            providers: [provideNbTheme(), provideNbMenu(), provideRouter([{ path: 'orders', component: RouteExternalTestComponent }])]
         })
         TestBed.inject(NbIconLibraries).setDefaultPack('essentials')
     })

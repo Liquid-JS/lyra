@@ -3,10 +3,12 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import {
     NbCardBodyComponent,
     NbCardComponent,
-    NbFormFieldModule,
-    NbInputModule,
     NbNumberInputDirective,
-    NbValidationModule
+    NbFormFieldComponent,
+    NbSuffixDirective,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -16,10 +18,12 @@ import {
         ReactiveFormsModule,
         NbCardComponent,
         NbCardBodyComponent,
-        NbFormFieldModule,
-        NbInputModule,
+        NbFormFieldComponent,
+        NbSuffixDirective,
+        NbInputDirective,
         NbNumberInputDirective,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent
     ]
 })
 export class InputNumberComponent {

@@ -1,7 +1,6 @@
 import {
     Component,
     ElementRef,
-    NgModule,
     TemplateRef,
     Type,
     viewChild,
@@ -15,8 +14,6 @@ import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.com
 import { NbTooltipDirective as NbTooltipDirective_1 } from '../tooltip/tooltip.directive'
 import { NbPopoverDirective as NbPopoverDirective_1 } from './popover.directive'
 import {
-    NbThemeModule,
-    NbLayoutModule,
     NbAdjustment,
     NbPosition,
     NbDynamicOverlayHandler,
@@ -25,10 +22,9 @@ import {
     NbTrigger,
     NbPopoverDirective,
     NbPopoverComponent,
-    NbPopoverModule,
     NbTooltipDirective,
-    NbTooltipModule,
-    NbOverlayConfig
+    NbOverlayConfig,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -240,6 +236,7 @@ export class NbPopoverWithTooltipTestComponent {
     readonly tooltip = viewChild(NbTooltipDirective)
 }
 
+// The test components, in the testing module so its overrides of the directives reach them.
 const TEST_COMPONENTS = [
     NbPopoverWithTooltipTestComponent,
     NbPopoverDefaultTestComponent,
@@ -249,20 +246,14 @@ const TEST_COMPONENTS = [
     NbPopoverComponentContentTestComponent
 ]
 
-@NgModule({
-    imports: [NbLayoutModule, NbPopoverModule, NbTooltipModule, ...TEST_COMPONENTS],
-    exports: [...TEST_COMPONENTS]
-})
-class PopoverTestModule {}
-
 describe('Directive: NbPopoverDirective', () => {
     const overlayHandler = new NbDynamicOverlayHandlerMock()
 
     beforeEach(() => {
         TestBed.resetTestingModule()
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), PopoverTestModule],
-            providers: []
+            imports: [RouterModule.forRoot([]), ...TEST_COMPONENTS],
+            providers: [provideNbTheme()]
         })
     })
 
@@ -394,7 +385,8 @@ describe('Directive: NbPopoverDirective', () => {
         beforeEach(() => {
             TestBed.resetTestingModule()
             TestBed.configureTestingModule({
-                imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), PopoverTestModule]
+                imports: [RouterModule.forRoot([]), ...TEST_COMPONENTS],
+                providers: [provideNbTheme()]
             }).overrideDirective(NbPopoverDirective, {
                 set: {
                     providers: [{ provide: NbDynamicOverlayHandler, useValue: overlayHandler }]

@@ -8,7 +8,6 @@ import {
     DestroyRef,
     EnvironmentInjector,
     getDebugNode,
-    importProvidersFrom,
     output,
     signal,
     viewChild
@@ -21,14 +20,16 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField } from '@angular/forms/signals'
 import {
     NbDatepickerDirective,
-    NbTimepickerModule,
     NbDateTimePickerComponent,
-    NbDatepickerModule,
-    NbThemeModule,
-    NbLayoutModule,
     NbDatepickerComponent,
     NbRangepickerComponent,
-    NbValidationModule
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    provideNbTheme,
+    provideNbDatepicker,
+    provideNbTimepicker,
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 
 function query(root: ParentNode, selector: string) {
@@ -47,7 +48,7 @@ function query(root: ParentNode, selector: string) {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule, NbDatepickerModule, NbTimepickerModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule, NbDatepickerDirective, NbDatepickerComponent]
 })
 export class NbDatepickerTestComponent {
     readonly dayCellComponent = signal<any>(undefined)
@@ -65,7 +66,7 @@ export class NbDatepickerTestComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule, NbDatepickerModule, NbTimepickerModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule, NbDatepickerDirective, NbRangepickerComponent]
 })
 export class NbRangepickerTestComponent {
     readonly rangepicker = viewChild.required(NbRangepickerComponent)
@@ -82,7 +83,7 @@ export class NbRangepickerTestComponent {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule, NbDatepickerModule, NbTimepickerModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule, NbDatepickerDirective, NbDateTimePickerComponent]
 })
 export class NbDateTimepickerTestComponent {
     readonly dateTimepicker = viewChild.required(NbDateTimePickerComponent)
@@ -121,11 +122,9 @@ describe('nb-datepicker', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbDatepickerModule.forRoot(),
                 NbDatepickerTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbDatepicker()]
         })
 
         fixture = TestBed.createComponent(NbDatepickerTestComponent)
@@ -348,11 +347,9 @@ describe('nb-rangepicker', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbDatepickerModule.forRoot(),
                 NbRangepickerTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbDatepicker()]
         })
 
         fixture = TestBed.createComponent(NbRangepickerTestComponent)
@@ -506,12 +503,9 @@ describe('nb-date-timepicker', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbTimepickerModule.forRoot(),
-                NbDatepickerModule.forRoot(),
                 NbDateTimepickerTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbTimepicker(), provideNbDatepicker()]
         })
 
         fixture = TestBed.createComponent(NbDateTimepickerTestComponent)
@@ -555,7 +549,7 @@ describe('nb-date-timepicker', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, ReactiveFormsModule, RouterModule, NbDatepickerModule, NbTimepickerModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, ReactiveFormsModule, RouterModule, NbDatepickerDirective, NbRangepickerComponent]
 })
 export class NbRangepickerValidationTestComponent {
     control = new FormControl()
@@ -571,12 +565,10 @@ describe('nb-rangepicker validation', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbLayoutModule,
-                NbDatepickerModule.forRoot(),
                 ReactiveFormsModule,
                 NbRangepickerValidationTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbDatepicker()]
         })
         fixture = TestBed.createComponent(NbRangepickerValidationTestComponent)
         fixture.detectChanges()
@@ -627,7 +619,7 @@ describe('nb-rangepicker validation', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, NbDatepickerModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbDatepickerDirective, NbDatepickerComponent]
 })
 export class NbDatepickerLazyTestComponent {
     readonly datepicker = viewChild.required(NbDatepickerComponent)
@@ -636,11 +628,12 @@ export class NbDatepickerLazyTestComponent {
 describe('nb-datepicker in a lazily provided module', () => {
     it('should render the calendar with date services provided only by that module', () => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot()]
+            imports: [RouterModule.forRoot([])],
+            providers: [provideNbTheme()]
         })
         const appRef = TestBed.inject(ApplicationRef)
         const lazyInjector = createEnvironmentInjector(
-            [importProvidersFrom(NbDatepickerModule.forRoot())],
+            [provideNbDatepicker()],
             TestBed.inject(EnvironmentInjector)
         )
         const hostElement = document.createElement('div')
@@ -664,7 +657,8 @@ describe('nb-datepicker in a lazily provided module', () => {
 describe('nb-datepicker without provideNbDatepicker()', () => {
     it('reads and writes its text with the built-in adapters', () => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbDatepickerTestComponent]
+            imports: [RouterModule.forRoot([]), NbDatepickerTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbDatepickerTestComponent)
         fixture.detectChanges()
@@ -683,7 +677,8 @@ describe('nb-datepicker without provideNbDatepicker()', () => {
 
     it('reads a date and time with the built-in adapters', () => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbDateTimepickerTestComponent]
+            imports: [RouterModule.forRoot([]), NbDateTimepickerTestComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(NbDateTimepickerTestComponent)
         fixture.detectChanges()
@@ -692,7 +687,7 @@ describe('nb-datepicker without provideNbDatepicker()', () => {
     })
 })
 
-const validationImports = [NbLayoutModule, RouterModule, NbDatepickerModule, NbValidationModule]
+const validationImports = [NbLayoutComponent, NbLayoutColumnComponent, RouterModule, NbDatepickerDirective, NbDatepickerComponent, NbValidationDirective, NbValidationErrorsComponent]
 const first = new Date(2026, 0, 10)
 
 @Component({
@@ -766,7 +761,8 @@ describe('nb-datepicker in forms', () => {
     for (const [name, host] of hosts) {
         it(`should keep the last date for text that isn't one, and check min, in ${name} forms`, async () => {
             TestBed.configureTestingModule({
-                imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbDatepickerModule.forRoot(), host]
+                imports: [RouterModule.forRoot([]), host],
+                providers: [provideNbTheme(), provideNbDatepicker()]
             })
             const fixture = TestBed.createComponent<{ value: () => Date | null }>(host)
             const render = async () => {
@@ -809,7 +805,7 @@ describe('nb-datepicker in forms', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule, NbDatepickerModule, ReactiveFormsModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule, NbDatepickerDirective, NbDatepickerComponent, ReactiveFormsModule]
 })
 class NbDatepickerFormTestComponent {
     readonly mode = signal<'date' | 'month' | 'year'>('date')
@@ -828,10 +824,9 @@ describe('nb-datepicker with a form value, and picker modes', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot(),
-                NbDatepickerModule.forRoot(),
                 NbDatepickerFormTestComponent
-            ]
+            ],
+            providers: [provideNbTheme(), provideNbDatepicker()]
         })
         fixture = TestBed.createComponent(NbDatepickerFormTestComponent)
         host = fixture.componentInstance

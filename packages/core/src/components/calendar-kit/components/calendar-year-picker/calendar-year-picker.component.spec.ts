@@ -3,7 +3,6 @@ import { DatePipe } from '@angular/common'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import {
     NbCalendarYearPickerComponent,
-    NbCalendarKitModule,
     NbDateService,
     NbNativeDateService
 } from '@liquid-js/lyr-core'
@@ -15,7 +14,6 @@ describe('Component: NbCalendarYearPicker', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbCalendarKitModule],
             providers: [DatePipe, { provide: NbDateService, useClass: NbNativeDateService }]
         })
         fixture = TestBed.createComponent<NbCalendarYearPickerComponent<Date>>(NbCalendarYearPickerComponent)

@@ -6,11 +6,12 @@ import type { CountryCode } from 'libphonenumber-js'
 
 import {
     NbInputDirective,
-    NbThemeModule,
-    NbValidationModule,
     provideNbTexts,
     nbValidationParam,
-    provideNbValidation
+    provideNbValidation,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 import { nbPhoneNumber, nbPhoneNumberValidator } from '@liquid-js/lyr-extras/phone-input'
 
@@ -109,7 +110,7 @@ describe('nbPhoneNumberValidator', () => {
   `,
     styleUrl: '../../styles/spec-theme.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [FormField, NbInputDirective, NbValidationModule]
+    imports: [FormField, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent]
 })
 class SignalFormsHostComponent {
     readonly model = signal({ phone: '' })
@@ -121,8 +122,7 @@ class SignalFormsHostComponent {
 describe('nbPhoneNumber', () => {
     it('should validate a phone number in signal forms, with its message', async () => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()],
-            providers: [{ provide: LOCALE_ID, useValue: 'en-GB' }]
+            providers: [provideNbTheme(), { provide: LOCALE_ID, useValue: 'en-GB' }]
         })
         const fixture = TestBed.createComponent(SignalFormsHostComponent)
         const host = fixture.componentInstance

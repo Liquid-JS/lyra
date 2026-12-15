@@ -3,7 +3,7 @@ import { Component, DebugElement } from '@angular/core'
 import { By } from '@angular/platform-browser'
 import { ReactiveFormsModule, FormControl } from '@angular/forms'
 
-import { NbIconModule, NbCheckboxModule, NbCheckboxComponent, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbCheckboxComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 describe('Component: NbCheckbox', () => {
     let checkbox: NbCheckboxComponent
@@ -14,7 +14,7 @@ describe('Component: NbCheckbox', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbIconModule, NbCheckboxModule]
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbCheckboxComponent)
@@ -148,7 +148,7 @@ describe('Component: NbCheckbox', () => {
 /** Test component with reactive forms */
 @Component({
     template: '<nb-checkbox [formControl]="formControl" />',
-    imports: [NbCheckboxComponent, ReactiveFormsModule, NbIconModule, NbCheckboxModule]
+    imports: [NbCheckboxComponent, ReactiveFormsModule]
 })
 class CheckboxWithFormControlComponent {
     formControl = new FormControl()
@@ -166,11 +166,9 @@ describe('Component: NbCheckbox with form control', () => {
             imports: [
                 NbCheckboxComponent,
                 ReactiveFormsModule,
-                NbThemeModule.forRoot(),
-                NbIconModule,
-                NbCheckboxModule,
                 CheckboxWithFormControlComponent
-            ]
+            ],
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(CheckboxWithFormControlComponent)

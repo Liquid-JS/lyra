@@ -6,12 +6,13 @@ import { Subject } from 'rxjs'
 import {
     NbLayoutComponent,
     NbLayoutScrollService,
-    NbLayoutModule,
-    NbThemeModule,
     NbLayoutDirectionService,
     NbLayoutDirection,
     NbOverlayService,
-    NbThemeService
+    NbThemeService,
+    NbLayoutColumnComponent,
+    NbLayoutHeaderComponent,
+    provideNbTheme
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -22,7 +23,7 @@ import {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule]
 })
 export class LayoutWithScrollModeComponent {
     contentHeight = '200vh'
@@ -31,7 +32,8 @@ export class LayoutWithScrollModeComponent {
 describe('NbLayoutComponent', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbLayoutModule, LayoutWithScrollModeComponent]
+            imports: [RouterModule.forRoot([]), LayoutWithScrollModeComponent],
+            providers: [provideNbTheme()]
         })
     })
 
@@ -108,7 +110,7 @@ describe('NbLayoutComponent', () => {
       <nb-layout-column>Content</nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutHeaderComponent, RouterModule]
 })
 class LayoutHeaderSubheaderComponent {
     readonly subheader = signal(true)
@@ -117,7 +119,8 @@ class LayoutHeaderSubheaderComponent {
 describe('nb-layout-header', () => {
     it('should be fixed again when subheader is turned off', () => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbLayoutModule, LayoutHeaderSubheaderComponent]
+            imports: [RouterModule.forRoot([]), LayoutHeaderSubheaderComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(LayoutHeaderSubheaderComponent)
         fixture.detectChanges()
@@ -134,7 +137,7 @@ describe('nb-layout-header', () => {
     template: `@if (shown()) {
     <nb-layout><nb-layout-column></nb-layout-column></nb-layout>
   }`,
-    imports: [NbLayoutModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule]
 })
 class LayoutShownComponent {
     readonly shown = signal(true)
@@ -145,10 +148,9 @@ describe('nb-layout theme', () => {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
-                NbThemeModule.forRoot({ name: 'default' }),
-                NbLayoutModule,
                 LayoutShownComponent
-            ]
+            ],
+            providers: [provideNbTheme({ name: 'default' })]
         })
         const fixture = TestBed.createComponent(LayoutShownComponent)
         fixture.detectChanges()
@@ -180,14 +182,15 @@ describe('nb-layout theme', () => {
       </nb-layout-column>
     </nb-layout>
   `,
-    imports: [NbLayoutModule, RouterModule]
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, RouterModule]
 })
 class LayoutTextComponent {}
 
 describe('nb-layout text', () => {
     it('should align text to the start of its own direction', () => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbLayoutModule, LayoutTextComponent]
+            imports: [RouterModule.forRoot([]), LayoutTextComponent],
+            providers: [provideNbTheme()]
         })
         const fixture = TestBed.createComponent(LayoutTextComponent)
         document.body.appendChild(fixture.nativeElement)
@@ -208,7 +211,8 @@ describe('nb-layout text', () => {
 describe('NbOverlayService', () => {
     it('should stop following the layout direction once an overlay is disposed', () => {
         TestBed.configureTestingModule({
-            imports: [RouterModule.forRoot([]), NbThemeModule.forRoot(), NbLayoutModule, LayoutWithScrollModeComponent]
+            imports: [RouterModule.forRoot([]), LayoutWithScrollModeComponent],
+            providers: [provideNbTheme()]
         })
         // The overlay container lives in a layout.
         TestBed.createComponent(LayoutWithScrollModeComponent).detectChanges()

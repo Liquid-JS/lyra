@@ -2,7 +2,26 @@ import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Subject } from 'rxjs'
 
-import { NbDataTableModule, NbListModule, nbTableDataSource, NbTablePage, NbThemeModule, NbTreeGridModule } from '@liquid-js/lyr-core'
+import {
+    nbTableDataSource,
+    NbTablePage,
+    NbListComponent,
+    NbListItemComponent,
+    NbInfiniteListDirective,
+    provideNbTheme,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbCellDirective,
+    NbRowComponent,
+    NbTableComponent,
+    NbTreeGridComponent,
+    NbTreeGridRowDefDirective,
+    NbTreeGridRowComponent,
+    NbTreeGridCellDefDirective,
+    NbTreeGridCellDirective,
+    NbTreeGridColumnDefDirective
+} from '@liquid-js/lyr-core'
 
 const wait = () => new Promise((resolve) => setTimeout(resolve, 20))
 
@@ -18,7 +37,7 @@ const wait = () => new Promise((resolve) => setTimeout(resolve, 20))
       }
     </nb-list>
   `,
-    imports: [NbListModule]
+    imports: [NbListComponent, NbListItemComponent, NbInfiniteListDirective]
 })
 class ListHostComponent {
     readonly items = signal([1])
@@ -38,7 +57,8 @@ describe('nbInfiniteList with nb-list', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), ListHostComponent] })
+        TestBed.configureTestingModule({ imports: [ListHostComponent],
+            providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(ListHostComponent)
         host = fixture.componentInstance
         document.body.appendChild(fixture.nativeElement)
@@ -153,7 +173,7 @@ interface Row {
       </table>
     </div>
   `,
-    imports: [NbDataTableModule, NbListModule]
+    imports: [NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbCellDirective, NbRowComponent, NbTableComponent, NbInfiniteListDirective]
 })
 class TableHostComponent {
     readonly pages = new Array<Subject<NbTablePage<Row>>>()
@@ -174,7 +194,8 @@ class TableHostComponent {
 
 describe('nbInfiniteList around an infinite nbTable', () => {
     it('should load more rows while they don\'t fill it, with a spinner row while they load', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), TableHostComponent] })
+        TestBed.configureTestingModule({ imports: [TableHostComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(TableHostComponent)
         const host = fixture.componentInstance
         document.body.appendChild(fixture.nativeElement)
@@ -218,7 +239,7 @@ describe('nbInfiniteList around an infinite nbTable', () => {
       </ng-container>
     </table>
   `,
-    imports: [NbTreeGridModule]
+    imports: [NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridColumnDefDirective]
 })
 class TreeGridHostComponent {
     readonly rows = [{ data: { name: 'notes.txt', size: '10 KB' } }]
@@ -227,7 +248,8 @@ class TreeGridHostComponent {
 
 describe('nbTreeGrid loading', () => {
     it('should show a spinner row across the columns after the rows while loading', async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), TreeGridHostComponent] })
+        TestBed.configureTestingModule({ imports: [TreeGridHostComponent],
+            providers: [provideNbTheme()] })
         const fixture = TestBed.createComponent(TreeGridHostComponent)
         fixture.detectChanges()
         const table = fixture.nativeElement.querySelector('table') as HTMLElement

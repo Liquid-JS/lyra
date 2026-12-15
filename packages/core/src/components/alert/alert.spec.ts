@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbAlertComponent, NbAlertModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbAlertComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 describe('Component: NbAlert', () => {
 
@@ -9,7 +9,7 @@ describe('Component: NbAlert', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbAlertModule]
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbAlertComponent)
@@ -60,7 +60,8 @@ describe('Component: NbAlert', () => {
 
     it('should keep inline markup in its line of text', () => {
         TestBed.resetTestingModule()
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot(), NbAlertModule, InlineAlertComponent] })
+        TestBed.configureTestingModule({ imports: [InlineAlertComponent],
+            providers: [provideNbTheme()] })
         const host = TestBed.createComponent(InlineAlertComponent)
         document.body.appendChild(host.nativeElement)
         host.detectChanges()
@@ -75,7 +76,7 @@ describe('Component: NbAlert', () => {
 
 @Component({
     template: '<nb-alert size="tiny" style="height: auto; width: 40rem">Check <strong>your email</strong> and the safety rules.</nb-alert>',
-    imports: [NbAlertModule]
+    imports: [NbAlertComponent]
 })
 class InlineAlertComponent {}
 

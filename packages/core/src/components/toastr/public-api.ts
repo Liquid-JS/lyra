@@ -1,4 +1,4 @@
-export * from './toastr.module'
+export * from './toastr.providers'
 export * from './toastr.service'
 export * from './model'
 export * from './toast.component'

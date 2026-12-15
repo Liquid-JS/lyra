@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing'
 import { assert } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
-import { NbButtonModule, NbInputModule, NbThemeModule } from '@liquid-js/lyr-core'
+import { NbButtonComponent, NbInputDirective, provideNbTheme } from '@liquid-js/lyr-core'
 
 const appearances = ['filled', 'outline', 'ghost', 'hero'] as const
 const statuses = ['basic', 'primary', 'success', 'info', 'warning', 'danger', 'control'] as const
@@ -82,7 +82,7 @@ const inputs: InputLook[] = [
   `,
     styleUrl: './looks.spec.scss',
     encapsulation: ViewEncapsulation.None,
-    imports: [NbButtonModule, NbInputModule],
+    imports: [NbButtonComponent, NbInputDirective],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 class LooksHostComponent {
@@ -131,7 +131,7 @@ function look(element: HTMLElement) {
 describe('Lyra looks for other elements', () => {
     async function render(disabled = false) {
         const fixture = TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot()]
+            providers: [provideNbTheme()]
         }).createComponent(LooksHostComponent)
         fixture.componentInstance.disabled.set(disabled)
         fixture.detectChanges()

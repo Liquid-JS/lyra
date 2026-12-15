@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { NbThemeModule, NbButtonModule, NbButtonComponent, NbIconComponent } from '@liquid-js/lyr-core'
+import { NbButtonComponent, NbIconComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
 describe('Component: NbButton', () => {
 
@@ -9,7 +9,7 @@ describe('Component: NbButton', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [NbThemeModule.forRoot(), NbButtonModule]
+            providers: [provideNbTheme()]
         })
 
         fixture = TestBed.createComponent(NbButtonComponent)
@@ -84,7 +84,7 @@ describe('Component: NbButton loading', () => {
     }
 
     beforeEach(async () => {
-        TestBed.configureTestingModule({ imports: [NbThemeModule.forRoot()] })
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
         fixture = TestBed.createComponent(LoadingButtonHostComponent)
         await render()
         button = fixture.nativeElement.querySelector('button')
