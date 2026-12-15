@@ -9,7 +9,8 @@ import * as ts from 'typescript'
  * them. A prerendered page has the examples' markup, which the browser hydrates rather than renders again.
  *
  * An example with routes of its own, or that follows the address, has a router of its own, which starts at the
- * example's address; the others' links don't navigate. The folders listed below, and the apps in `without-layout`,
+ * example's address, and whose routes have the components the page bundles rather than load them; the others' links
+ * don't navigate. The folders listed below, and the apps in `without-layout`,
  * are shown in a frame instead; the playground's tests aren't shown. With `--check`, it fails instead when the files
  * aren't up to date.
  */
@@ -51,6 +52,11 @@ interface Example {
     selector: string
     /** Whether a router of its own shows it, at its address. */
     routed: boolean
+    /**
+     * A routed example's components, its own and its routes', by the paths from the folder's routes to theirs, e.g.
+     * `route-tabset-showcase.component/tab1`, which its router has rather than loads.
+     */
+    components: Array<{ path: string, file: string, className: string }>
     /**
      * Whether it scrolls the window, with an infinite list's `listenWindowScroll`, which a box of its own scrolls in
      * place of (see `NgdExampleScrollDirective`).
@@ -125,7 +131,20 @@ function readFolder(dir: string, name: string): Folder | undefined {
         throw new Error(`${routes}: no routes`)
     }
     const folder: Folder = { name, dir, examples: [], routes: constant }
-    const add = (route: ts.ObjectLiteralExpression) => {
+    const components = (route: ts.ObjectLiteralExpression, path: string): Example['components'] => {
+        const load = property(route, 'loadComponent')
+        const children = property(route, 'children')
+        return [
+            ...(load ? [{ path, ...loaded(load, routes) }] : []),
+            ...(children && ts.isArrayLiteralExpression(children)
+                ? children.elements.filter(ts.isObjectLiteralExpression).flatMap((child) => {
+                    const childPath = property(child, 'path')
+                    return components(child, `${path}/${childPath && ts.isStringLiteral(childPath) ? childPath.text : ''}`)
+                })
+                : [])
+        ]
+    }
+    const add = (route: ts.ObjectLiteralExpression, parent?: string) => {
         const path = property(route, 'path')
         const load = property(route, 'loadComponent')
         if (!path || !ts.isStringLiteral(path) || !load) {
@@ -140,7 +159,18 @@ function readFolder(dir: string, name: string): Folder | undefined {
         const routed = ROUTED_EXAMPLES.has(id) || !!property(route, 'children')
         const html = component.replace(/\.ts$/, '.html')
         const scrolls = [component, html].some((candidate) => existsSync(candidate) && readFileSync(candidate, 'utf8').includes('listenWindowScroll'))
-        folder.examples.push({ id, className, file: component, selector: routed ? '' : selectorOf(component, className), routed, scrolls })
+        folder.examples.push({
+            id,
+            className,
+            file: component,
+            selector: routed ? '' : selectorOf(component, className),
+            routed,
+            components: routed
+                ? components(route, parent === undefined ? path.text : `${parent}/${path.text}`)
+                    .map((c) => ({ ...c, file: join(dir, name, `${c.file}.ts`) }))
+                : [],
+            scrolls
+        })
     }
     for (const [index, element] of list.elements.entries()) {
         if (!ts.isObjectLiteralExpression(element)) {
@@ -152,7 +182,7 @@ function readFolder(dir: string, name: string): Folder | undefined {
             if (property(element, 'providers')) {
                 folder.providers = { constant, index }
             }
-            children.elements.filter(ts.isObjectLiteralExpression).forEach(add)
+            children.elements.filter(ts.isObjectLiteralExpression).forEach((child) => add(child, ''))
         } else if (property(element, 'providers')) {
             throw new Error(`${routes}: providers on an example's own route; give them to a route around the examples`)
         } else {
@@ -174,6 +204,12 @@ function folderFile(folder: Folder): string {
     const routes = join(folder.dir, folder.name, `${folder.name}.routes.ts`)
     const own = folder.examples.filter((e) => !e.routed)
     const routed = folder.examples.some((e) => e.routed)
+    const routedComponents = folder.examples.flatMap((e) => e.components)
+    // Each file's classes in one import, each once, e.g. a file's several children's.
+    const importsByFile = new Map<string, Set<string>>()
+    for (const { file, className } of [...own, ...routedComponents]) {
+        importsByFile.set(file, (importsByFile.get(file) ?? new Set()).add(className))
+    }
     const scrolling = folder.examples.some((e) => e.scrolls)
     const docsProviders = folder.dir === withoutLayout
         ? { name: 'provideExampleLayout', from: '../example-layout' }
@@ -183,11 +219,11 @@ function folderFile(folder: Folder): string {
         'import { Component, input } from \'@angular/core\'',
         ...(routed ? ['import { RouterOutlet, Routes } from \'@angular/router\''] : []),
         ...(constants.length ? [`import { ${constants.join(', ')} } from '${importPath(routes)}'`] : []),
-        ...own.map((e) => `import { ${e.className} } from '${importPath(e.file)}'`),
+        ...[...importsByFile].map(([file, classes]) => `import { ${[...classes].join(', ')} } from '${importPath(file)}'`),
         'import { NgdExampleEnvironmentDirective } from \'../example-environment.directive\'',
         ...(scrolling ? ['import { NgdExampleScrollDirective } from \'../example-scroll.directive\''] : []),
         ...(docsProviders ? [`import { ${docsProviders.name} } from '${docsProviders.from}'`] : []),
-        ...(routed ? ['import { NgdExampleRouterDirective } from \'../example-router\''] : [])
+        ...(routed ? ['import { NgdExampleRouterDirective, withComponents } from \'../example-router\''] : [])
     ]
     const routeProviders = folder.providers ? `${folder.providers.constant}[${folder.providers.index}].providers ?? []` : '[]'
     const ownProviders = docsProviders ? `${docsProviders.name}()` : undefined
@@ -217,8 +253,16 @@ export class ${name} {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = ${providers}
-${routed ? `    /** The examples' routes, at the address they have in the playground, which their routers start at. */
-    protected readonly routes: Routes = [{ path: '${folder.name}', children: ${folder.routes} }]
+${routed ? `    /**
+     * The examples' routes, at the address they have in the playground, which their routers start at, with the
+     * components the page bundles: they show as it hydrates, rather than once they load.
+     */
+    protected readonly routes: Routes = [{
+        path: '${folder.name}',
+        children: withComponents(${folder.routes}, {
+${routedComponents.map((c) => `            '${c.path}': ${c.className}`).join(',\n')}
+        })
+    }]
 ` : ''}}
 `
 }

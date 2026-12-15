@@ -12,8 +12,9 @@ import { ButtonGroupInteractiveComponent } from '../../../../../playground/src/p
 import { ButtonGroupDisabledComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-disabled.component'
 import { ButtonGroupStatusesComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-statuses.component'
 import { ButtonGroupValueChangeComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-value-change.component'
+import { ButtonGroupLinksComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-links.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
-import { NgdExampleRouterDirective } from '../example-router'
+import { NgdExampleRouterDirective, withComponents } from '../example-router'
 
 /** The button-group examples, by id, with the providers their routes give them. */
 @Component({
@@ -78,6 +79,14 @@ export class NgdButtonGroupExamplesComponent {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = []
-    /** The examples' routes, at the address they have in the playground, which their routers start at. */
-    protected readonly routes: Routes = [{ path: 'button-group', children: BUTTON_GROUP_ROUTES }]
+    /**
+     * The examples' routes, at the address they have in the playground, which their routers start at, with the
+     * components the page bundles: they show as it hydrates, rather than once they load.
+     */
+    protected readonly routes: Routes = [{
+        path: 'button-group',
+        children: withComponents(BUTTON_GROUP_ROUTES, {
+            'button-group-links.component': ButtonGroupLinksComponent
+        })
+    }]
 }

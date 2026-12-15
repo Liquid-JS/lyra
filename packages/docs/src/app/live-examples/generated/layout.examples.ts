@@ -8,9 +8,10 @@ import { LayoutShowcaseComponent } from '../../../../../playground/src/playgroun
 import { LayoutSidebarSubheaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-sidebar-subheader.component'
 import { LayoutSubheaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-subheader.component'
 import { LayoutWFooterComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-w-footer.component'
+import { LayoutAdaptiveComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-adaptive.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 import { provideExampleLayout } from '../example-layout'
-import { NgdExampleRouterDirective } from '../example-router'
+import { NgdExampleRouterDirective, withComponents } from '../example-router'
 
 /** The layout examples, by id, with the providers their routes give them. */
 @Component({
@@ -59,6 +60,14 @@ export class NgdLayoutExamplesComponent {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = [...provideExampleLayout(), ...(LAYOUT_ROUTES[0].providers ?? [])]
-    /** The examples' routes, at the address they have in the playground, which their routers start at. */
-    protected readonly routes: Routes = [{ path: 'layout', children: LAYOUT_ROUTES }]
+    /**
+     * The examples' routes, at the address they have in the playground, which their routers start at, with the
+     * components the page bundles: they show as it hydrates, rather than once they load.
+     */
+    protected readonly routes: Routes = [{
+        path: 'layout',
+        children: withComponents(LAYOUT_ROUTES, {
+            '/layout-adaptive.component': LayoutAdaptiveComponent
+        })
+    }]
 }

@@ -8,8 +8,10 @@ import { TabsetShowcaseComponent } from '../../../../../playground/src/playgroun
 import { TabsetWidthComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-width.component'
 import { TabsetDisabledComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-disabled.component'
 import { TabsetTemplateTitleComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-template-title.component'
+import { RouteTabsetShowcaseComponent } from '../../../../../playground/src/playground/with-layout/tabset/route-tabset-showcase.component'
+import { RouteTabsetShowcaseChild1Component, RouteTabsetShowcaseChild2Component, RouteTabsetShowcaseChild3Component } from '../../../../../playground/src/playground/with-layout/tabset/components/route-tabset-children.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
-import { NgdExampleRouterDirective } from '../example-router'
+import { NgdExampleRouterDirective, withComponents } from '../example-router'
 
 /** The tabset examples, by id, with the providers their routes give them. */
 @Component({
@@ -58,6 +60,17 @@ export class NgdTabsetExamplesComponent {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = []
-    /** The examples' routes, at the address they have in the playground, which their routers start at. */
-    protected readonly routes: Routes = [{ path: 'tabset', children: TABSET_ROUTES }]
+    /**
+     * The examples' routes, at the address they have in the playground, which their routers start at, with the
+     * components the page bundles: they show as it hydrates, rather than once they load.
+     */
+    protected readonly routes: Routes = [{
+        path: 'tabset',
+        children: withComponents(TABSET_ROUTES, {
+            'route-tabset-showcase.component': RouteTabsetShowcaseComponent,
+            'route-tabset-showcase.component/tab1': RouteTabsetShowcaseChild1Component,
+            'route-tabset-showcase.component/tab2': RouteTabsetShowcaseChild2Component,
+            'route-tabset-showcase.component/tab3': RouteTabsetShowcaseChild3Component
+        })
+    }]
 }

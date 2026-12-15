@@ -3,8 +3,9 @@ import { Component, input } from '@angular/core'
 import { RouterOutlet, Routes } from '@angular/router'
 import { BREADCRUMBS_ROUTES } from '../../../../../playground/src/playground/with-layout/breadcrumbs/breadcrumbs.routes'
 import { BreadcrumbsSeparatorComponent } from '../../../../../playground/src/playground/with-layout/breadcrumbs/breadcrumbs-separator.component'
+import { BreadcrumbsShowcaseComponent } from '../../../../../playground/src/playground/with-layout/breadcrumbs/breadcrumbs-showcase.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
-import { NgdExampleRouterDirective } from '../example-router'
+import { NgdExampleRouterDirective, withComponents } from '../example-router'
 
 /** The breadcrumbs examples, by id, with the providers their routes give them. */
 @Component({
@@ -33,6 +34,14 @@ export class NgdBreadcrumbsExamplesComponent {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = []
-    /** The examples' routes, at the address they have in the playground, which their routers start at. */
-    protected readonly routes: Routes = [{ path: 'breadcrumbs', children: BREADCRUMBS_ROUTES }]
+    /**
+     * The examples' routes, at the address they have in the playground, which their routers start at, with the
+     * components the page bundles: they show as it hydrates, rather than once they load.
+     */
+    protected readonly routes: Routes = [{
+        path: 'breadcrumbs',
+        children: withComponents(BREADCRUMBS_ROUTES, {
+            'breadcrumbs-showcase.component': BreadcrumbsShowcaseComponent
+        })
+    }]
 }

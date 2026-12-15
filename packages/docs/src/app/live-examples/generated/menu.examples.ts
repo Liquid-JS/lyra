@@ -8,8 +8,10 @@ import { MenuShowcaseComponent } from '../../../../../playground/src/playground/
 import { MenuAutoCollapseComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-autocollapse.component'
 import { MenuLinkParamsComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-link-params.component'
 import { MenuBadgeComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-badge.component'
+import { MenuServiceComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-service.component'
+import { MenuServiceItem2Component, MenuServiceItem3Component, MenuServiceItem31Component, MenuServiceItem32Component, MenuServiceItem33Component, MenuServiceItem331Component, MenuServiceItem332Component, MenuServiceItem1Component } from '../../../../../playground/src/playground/with-layout/menu/menu-service-children'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
-import { NgdExampleRouterDirective } from '../example-router'
+import { NgdExampleRouterDirective, withComponents } from '../example-router'
 
 /** The menu examples, by id, with the providers their routes give them. */
 @Component({
@@ -58,6 +60,22 @@ export class NgdMenuExamplesComponent {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = MENU_ROUTES[0].providers ?? []
-    /** The examples' routes, at the address they have in the playground, which their routers start at. */
-    protected readonly routes: Routes = [{ path: 'menu', children: MENU_ROUTES }]
+    /**
+     * The examples' routes, at the address they have in the playground, which their routers start at, with the
+     * components the page bundles: they show as it hydrates, rather than once they load.
+     */
+    protected readonly routes: Routes = [{
+        path: 'menu',
+        children: withComponents(MENU_ROUTES, {
+            '/menu-service.component': MenuServiceComponent,
+            '/menu-service.component/2': MenuServiceItem2Component,
+            '/menu-service.component/3': MenuServiceItem3Component,
+            '/menu-service.component/3/1': MenuServiceItem31Component,
+            '/menu-service.component/3/2': MenuServiceItem32Component,
+            '/menu-service.component/3/3': MenuServiceItem33Component,
+            '/menu-service.component/3/3/1': MenuServiceItem331Component,
+            '/menu-service.component/3/3/2': MenuServiceItem332Component,
+            '/menu-service.component/': MenuServiceItem1Component
+        })
+    }]
 }

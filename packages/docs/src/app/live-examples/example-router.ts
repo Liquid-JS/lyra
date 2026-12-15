@@ -34,6 +34,24 @@ export function provideBlockedNavigation(): Provider {
     return { provide: Router, useFactory: () => withoutNavigation(inject(Router, { skipSelf: true })) }
 }
 
+/**
+ * The routes with the components given, by the paths from the routes to theirs, e.g. `tabs.component/tab1`, in place
+ * of those they load: a docs page bundles its examples' components, so its examples show as it hydrates.
+ *
+ * ```ts
+ * withComponents(TABSET_ROUTES, { 'tabs.component': TabsComponent, 'tabs.component/tab1': TabOneComponent })
+ * ```
+ */
+export function withComponents(routes: Routes, components: Readonly<Record<string, Type<unknown>>>, parent?: string): Routes {
+    return routes.map((route) => {
+        const path = parent === undefined ? (route.path ?? '') : `${parent}/${route.path ?? ''}`
+        const component = components[path]
+        const children = route.children && withComponents(route.children, components, path)
+        const { loadComponent: _loadComponent, ...eager } = route
+        return { ...(component ? { ...eager, component } : route), ...(children ? { children } : {}) }
+    })
+}
+
 /** An address that only an example's router knows: it starts where the example does, and keeps its history. */
 class NgdMemoryLocationStrategy extends LocationStrategy {
     private readonly entries: Array<{ url: string, state: unknown }>
