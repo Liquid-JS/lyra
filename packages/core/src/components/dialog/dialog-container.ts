@@ -23,8 +23,9 @@ const NB_DIALOG_TITLE = 'nb-card-header, h1, h2, h3, h4, h5, h6'
 let lastDialogTitleId = 0
 
 /**
- * The element a dialog's content renders in: it carries the dialog's role and ARIA attributes, and traps and
- * restores the focus with `autoFocus`.
+ * The element a dialog's content renders in: it carries the dialog's role and ARIA attributes, and traps the focus
+ * while it's open, returning it when it closes. With `autoFocus` it gives the focus to its first focusable element;
+ * without, a modal one takes it itself and one without a backdrop leaves it where it is.
  */
 @Component({
     selector: 'nb-dialog-container',
@@ -35,6 +36,8 @@ let lastDialogTitleId = 0
     // A full-screen dialog fills the window, its content stretched as a flex item, whatever its own display.
     styles: `
         :host { display: block; max-width: 100%; max-height: 100%; overflow: auto; overscroll-behavior: contain; }
+        /* It takes the focus itself only so that the focus is in it, with nothing to show the keyboard there. */
+        :host:focus { outline: none; }
         :host(:not(.sheet):not(.full-screen)) { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
         :host(.full-screen) { display: flex; flex-direction: column; width: 100vw; height: 100dvh; }
         :host(.full-screen) ::ng-deep > * { flex: 1 0 auto; margin: 0; border-radius: 0; }
@@ -53,7 +56,8 @@ let lastDialogTitleId = 0
         '[attr.aria-modal]': 'config.hasBackdrop',
         '[attr.role]': 'config.role',
         '[attr.aria-labelledby]': 'config.ariaLabelledBy ?? titleId()',
-        '[attr.aria-describedby]': 'config.ariaDescribedBy'
+        '[attr.aria-describedby]': 'config.ariaDescribedBy',
+        'tabindex': '-1'
     },
     // Hosted content may not use signals, so it's checked on every change detection.
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -87,20 +91,26 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-        if (this.config.autoFocus) {
-            const focusTrap = this.focusTrapFactory.create(this.elementRef.nativeElement)
-            this.focusTrap = focusTrap
-            focusTrap.blurPreviouslyFocusedElement()
-            // The dialog's content is attached after the container starts, and renders with the next change detection, so
-            // its first focusable element is there to take focus only once that has run.
-            afterNextRender(() => focusTrap.focusInitialElement(), { injector: this.injector })
+        // A dialog without a backdrop leaves the page usable, so without `autoFocus` it leaves the focus there.
+        if (!this.config.autoFocus && !this.config.hasBackdrop) {
+            return
         }
+        const element = this.elementRef.nativeElement as HTMLElement
+        const focusTrap = this.focusTrapFactory.create(element)
+        this.focusTrap = focusTrap
+        focusTrap.blurPreviouslyFocusedElement()
+        // The dialog's content is attached after the container starts, and renders with the next change detection, so
+        // its first focusable element is there to take focus only once that has run. Without `autoFocus` the dialog
+        // takes it: the element that opened it, behind it, doesn't keep it, e.g. for Space to open another.
+        afterNextRender(() => {
+            if (!this.config.autoFocus || !focusTrap.focusInitialElement()) {
+                element.focus({ preventScroll: true })
+            }
+        }, { injector: this.injector })
     }
 
     ngOnDestroy() {
-        if (this.config.autoFocus && this.focusTrap) {
-            this.focusTrap.restoreFocus()
-        }
+        this.focusTrap?.restoreFocus()
     }
 
     attachComponentPortal<T>(portal: NbComponentPortal<T>): ComponentRef<T> {

@@ -99,13 +99,13 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  * false.
  *
  * `hasScroll` - lets the page scroll under the dialog. Default is false: the page can't scroll while a dialog is
- * open. Open the dialogs in a separate window and try to scroll.
+ * open. Open each dialog and try to scroll the page.
  * @stacked-example(Scroll, dialog/dialog-scroll.component)
  *
- * `autoFocus` - focuses the dialog's first focusable element once it opens, or at least takes the focus off the
- * element that opened it, and returns the focus when it closes. Default is true. Without it the focus stays on the
- * opener, so Space opens the same dialog again: open the dialogs in a separate window, click the button without
- * focus and press Space a few times.
+ * `autoFocus` - focuses the dialog's first focusable element once it opens. Default is true. Without it a modal
+ * dialog takes the focus itself, e.g. so a phone doesn't open its keyboard for a field, and Tab goes to its first
+ * element; either way the focus stays in it while it's open, and returns to the element that opened it when it
+ * closes. A dialog without a backdrop, e.g. a notice, leaves the focus where it is without it.
  * @stacked-example(Auto focus, dialog/dialog-auto-focus.component)
  *
  * `position` - where the dialog appears: `center` (default), `top`, `bottom`, or a corner such as `bottom-start` or

@@ -50,8 +50,9 @@ export class NbDialogConfig<D = unknown> {
     hasScroll = false
 
     /**
-     * Focuses the dialog's first focusable element once it opens, and returns the focus when it closes; `true` by
-     * default. Otherwise the focus stays where it was.
+     * Focuses the dialog's first focusable element once it opens; `true` by default. Otherwise a modal dialog takes
+     * the focus itself, and one without a backdrop leaves it where it was. A dialog with the focus keeps it while it's
+     * open, and returns it where it was when it closes.
      */
     autoFocus = true
 

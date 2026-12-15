@@ -274,6 +274,21 @@ describe('dialog-service', () => {
         overlayContainer.remove()
     })
 
+    it('should take the focus itself without autoFocus, keep it while open and return it when closed', async () => {
+        document.body.appendChild(overlayContainer)
+        const opener = document.createElement('button')
+        document.body.appendChild(opener)
+        opener.focus()
+        const ref = dialog.open(NbRenderedContentTestDialogComponent, { autoFocus: false })
+        await TestBed.inject(ApplicationRef).whenStable()
+        expect(document.activeElement?.tagName.toLowerCase()).toBe('nb-dialog-container')
+        ref.close()
+        await new Promise((resolve) => setTimeout(resolve, 200))
+        expect(document.activeElement).toBe(opener)
+        opener.remove()
+        overlayContainer.remove()
+    })
+
     it('should close with a result of the type it was opened with', async () => {
         const ref = dialog.open<NbTestDialogComponent, { saved: boolean }>(NbTestDialogComponent, { autoFocus: false })
         const result = new Promise<{ saved: boolean } | undefined>((resolve) => ref.onClose.subscribe(resolve))
