@@ -4,9 +4,9 @@ import * as ts from 'typescript'
 
 /**
  * Writes the docs' live examples from the playground's routes: for each folder of examples in `with-layout`, a
- * component that shows any of them by id, with the providers their routes give them, and the component that shows any
- * example, each folder's code loaded once one of its examples scrolls into view. A prerendered page has the examples'
- * markup, which the browser hydrates rather than renders again.
+ * component that shows any of them by id, with the providers their routes give them, which the pages that show them
+ * bundle (see pages.ts), and the list of them. A prerendered page has the examples' markup, which the browser hydrates
+ * rather than renders again.
  *
  * An example with routes of its own, or that follows the address, has a router of its own, which starts at the
  * example's address; the others' links don't navigate. The examples listed below are shown in a frame instead, as the
@@ -195,36 +195,14 @@ ${routed ? `    /** The examples' routes, at the address they have in the playgr
 
 function indexFile(list: Folder[]): string {
     const ids = list.flatMap((f) => f.examples.map((e) => e.id))
-    return `${HEADER}import { Component, computed, input } from '@angular/core'
-${list.map((f) => `import { Ngd${pascal(f.name)}ExamplesComponent } from './${f.name}.examples'`).join('\n')}
-
-/** The examples a docs page shows in itself rather than in a frame, by id, e.g. \`button/button-showcase.component\`. */
+    return `${HEADER}
+/**
+ * The examples a docs page shows in itself rather than in a frame, by id, e.g. \`button/button-showcase.component\`:
+ * each page bundles their folders' components, e.g. \`NgdButtonExamplesComponent\` (see scripts/docs/pages.ts).
+ */
 export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
 ${ids.map((id) => `    '${id}'`).join(',\n')}
 ])
-
-/**
- * One of them, by id. A prerendered page has its markup; the code of its folder's examples loads, and the markup is
- * hydrated, once it scrolls into view.
- */
-@Component({
-    selector: 'ngd-live-examples',
-    host: { class: 'ngd-examples' },
-    template: \`
-    @switch (folder()) {
-${list.map((f) => `      @case ('${f.name}') {\n        @defer (hydrate on viewport) {\n          <ngd-${f.name}-examples [id]="id()" [host]="host()" />\n        }\n      }`).join('\n')}
-    }
-  \`,
-    imports: [
-${list.map((f) => `        Ngd${pascal(f.name)}ExamplesComponent`).join(',\n')}
-    ]
-})
-export class NgdLiveExamplesComponent {
-    readonly id = input.required<string>()
-    /** Where the example's overlays, dialogs, windows and toasts show, so they take its theme. */
-    readonly host = input.required<HTMLElement>()
-    protected readonly folder = computed(() => this.id().split('/')[0])
-}
 `
 }
 

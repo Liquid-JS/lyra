@@ -44,8 +44,10 @@
     class="example"
     data-example
     [ngdExampleDefaults]="themeDefaults()">
-    <ngd-live-examples [id]="content().id"
-        [host]="host" />
+    <!-- Shown at once where the page wasn't prerendered; hydrated as it scrolls into view where it was. -->
+    @defer (on immediate; hydrate on viewport) {
+    <ng-container *ngTemplateOutlet="pageExamples?.() ?? null; context: { $implicit: content().id, host }" />
+    }
 </div>
 } @else {
 <div class="iframe-container">

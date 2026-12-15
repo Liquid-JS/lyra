@@ -1,6 +1,5 @@
 import {
     Component,
-    inject,
     input,
     output
 } from '@angular/core'
@@ -8,7 +7,7 @@ import { forkJoin, of as observableOf, Observable } from 'rxjs'
 import { toObservable, toSignal } from '@angular/core/rxjs-interop'
 import { map, catchError, switchMap } from 'rxjs/operators'
 import { NbIconComponent, NbTabsetComponent, NbTabComponent } from '@liquid-js/lyr-core'
-import { NgdCodeLoaderService } from '../../../@theme/services/code-loader.service'
+import { injectExampleCode } from '../../../live-examples/page-examples'
 import { NgdExampleView } from '../../enum.example-view'
 import { NgdCodeBlockComponent } from '../code-block/code-block.component'
 
@@ -26,7 +25,8 @@ interface NgdLoadedExample {
     imports: [NbIconComponent, NbTabsetComponent, NbTabComponent, NgdCodeBlockComponent]
 })
 export class NgdTabbedExampleBlockComponent {
-    private readonly codeLoader = inject(NgdCodeLoaderService)
+    // The page's example files, or the docs' assets'.
+    private readonly loadCode = injectExampleCode()
 
     readonly hasViewSwitch = input(false)
     readonly changeView = output<NgdExampleView>()
@@ -46,7 +46,7 @@ export class NgdTabbedExampleBlockComponent {
 
     private load(path: string): Observable<NgdLoadedExample> {
         const extension = path.split('.').pop()
-        return this.codeLoader.load(path)
+        return this.loadCode(path)
             .pipe(
                 map((code) => ({ code, path, extension })),
                 catchError(() => observableOf({ code: '', path, extension }))

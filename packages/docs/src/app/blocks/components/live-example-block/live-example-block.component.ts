@@ -17,7 +17,7 @@ import {
     untracked,
     viewChild
 } from '@angular/core'
-import { DOCUMENT, Location } from '@angular/common'
+import { DOCUMENT, Location, NgTemplateOutlet } from '@angular/common'
 import { takeUntil } from 'rxjs/operators'
 import { Subject } from 'rxjs'
 import { FormsModule } from '@angular/forms'
@@ -25,7 +25,8 @@ import { NbIconComponent } from '@liquid-js/lyr-core'
 import { NgdAnalytics, NgdIframeCommunicatorService } from '../../../@theme/services'
 import { NgdExampleView } from '../../enum.example-view'
 import { NgdExampleContent } from '../../../docs.model'
-import { LIVE_EXAMPLES, NgdLiveExamplesComponent } from '../../../live-examples/generated/live-examples'
+import { LIVE_EXAMPLES } from '../../../live-examples/generated/live-examples'
+import { NgdPageExamples } from '../../../live-examples/page-examples'
 import { NgdExampleTheme, loadExampleTheme } from '../../../live-examples/example-themes'
 import { NgdExampleDefaultsDirective } from '../../../live-examples/example-defaults.directive'
 import type { NgdCustomTheme } from '../../../live-examples/custom-themes'
@@ -41,7 +42,7 @@ import { withTrailingSlash } from '../../../@theme/services/trailing-slash-url-s
         '[class]': '\'nb-theme-\' + appliedTheme()',
         '[style]': 'themeStyle()'
     },
-    imports: [FormsModule, NbIconComponent, NgdLiveExamplesComponent, NgdExampleDefaultsDirective]
+    imports: [FormsModule, NbIconComponent, NgTemplateOutlet, NgdExampleDefaultsDirective]
 })
 export class NgdLiveExampleBlockComponent implements OnInit, OnDestroy {
     private readonly changeDetection = inject(ChangeDetectorRef)
@@ -65,7 +66,10 @@ export class NgdLiveExampleBlockComponent implements OnInit, OnDestroy {
      * Shown in the page rather than in a frame, so a prerendered page has its markup: every example that doesn't need
      * a window of its own, e.g. to navigate.
      */
-    protected readonly inPage = computed(() => LIVE_EXAMPLES.has(this.content().id))
+    /** The template showing the page's examples, with their code bundled with the page's (see scripts/docs/pages.ts). */
+    protected readonly pageExamples = inject(NgdPageExamples, { optional: true })?.template
+    /** Whether the example shows in the page, rather than in a frame. */
+    protected readonly inPage = computed(() => LIVE_EXAMPLES.has(this.content().id) && !!this.pageExamples?.())
     /** The Theme Editor's saved themes, which the picker offers after the built-in ones. */
     protected readonly savedThemes = themeEditorState.signal('drafts')
     /** The built-in theme picked, once its variables have loaded. */

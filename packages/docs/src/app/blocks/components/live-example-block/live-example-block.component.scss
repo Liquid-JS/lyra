@@ -101,16 +101,12 @@
         line-height: var(--layout-text-line-height);
 
         // The container the example's sizes are shares of, and what it fixes to the screen is in, e.g. a floating chat.
-        // Not the element around it, whose overlays, e.g. a select's options, are where the screen puts them.
-        > ngd-live-examples {
+        // Not the element around it, whose overlays, e.g. a select's options, are where the screen puts them. The page
+        // declares the element that picks the example, so it isn't this component's.
+        > ::ng-deep .ngd-examples {
+            display: block;
             padding: 1rem;
             container-type: inline-size;
-        }
-
-        // The elements that pick the example are blocks, which the page watches to load the example as it scrolls into
-        // view.
-        ::ng-deep .ngd-examples {
-            display: block;
         }
     }
 

@@ -19,6 +19,7 @@ import type {
 } from '../../packages/docs/src/app/docs.model.ts'
 import { pageTabs, type NgdMdSection, type NgdPageFrame } from '../../packages/docs/src/app/documentation/page-data.ts'
 import { slug } from '../../packages/docs/src/pages.ts'
+import { LIVE_EXAMPLES } from '../../packages/docs/src/app/live-examples/generated/live-examples.ts'
 import { structure } from '../../packages/docs/src/structure.ts'
 import { collectSourceFiles, extractApi } from './api.ts'
 import { exportThemes } from './themes.ts'
@@ -36,6 +37,8 @@ import { exportThemes } from './themes.ts'
 const root = resolve(import.meta.dirname, '..', '..')
 export const PAGES_DIR = join(root, 'packages', 'docs', 'src', 'app', 'documentation', 'generated')
 const ARTICLES = join(root, 'packages', 'docs', 'public', 'articles')
+// The examples' files, which docs:prepare copies from the playground before it writes the pages.
+const EXAMPLES = join(root, 'packages', 'docs', 'public', 'assets', 'examples')
 const HEADER = '// Written by scripts/docs/pages.ts from the docs structure, the API data and the articles; git ignores it.\n'
 
 /** Where the generated files import the app's from, relative to the app's folder. */
@@ -156,6 +159,7 @@ function tabsOf(entry: NgdTabsEntry, docs: NgdDocs) {
 function tabsPage(page: Page, entry: NgdTabsEntry, docs: NgdDocs) {
     const dir = [page.area, ...page.segments].join('/')
     const { components, tabs } = tabsOf(entry, docs)
+    const examples = pageExamples(components)
     // A component's summary is the first text of its overview.
     const summary = components[0]?.overview.find((node) => node.type === 'text')
     const frame: NgdPageFrame = {
@@ -172,12 +176,13 @@ function tabsPage(page: Page, entry: NgdTabsEntry, docs: NgdDocs) {
         `import type { NgdPageFrame } from '${importFrom(dir, 'documentation/page-data')}'`,
         '',
         constant('frame', 'NgdPageFrame', frame),
-        constant('components', 'NgdPreparedComponent[]', components)
+        constant('components', 'NgdPreparedComponent[]', components),
+        ...examplesConstant(examples)
     ].join('\n')
     const block = BLOCKS['tabbed']
     const component = pageComponent(page, [block], ['components'], [
         `<${block.selector} [source]="components" [tabs]="frame.tabs" [tab]="tab" />`
-    ])
+    ], examples)
     return { data, component }
 }
 
@@ -186,6 +191,8 @@ function articlePage(page: Page, entry: NgdPageEntry, docs: NgdDocs) {
     const constants = new Array<string>()
     const types = new Set<string>()
     const markup = new Array<string>()
+    // The classes its component blocks show, whose examples it has.
+    const shown = new Array<NgdPreparedComponent>()
     let article: string | undefined
     entry.children.forEach((child: NgdBlockEntry, i) => {
         const { selector } = BLOCKS[child.block]
@@ -203,7 +210,9 @@ function articlePage(page: Page, entry: NgdPageEntry, docs: NgdDocs) {
                 if (!cls) {
                     throw new Error(`structure.ts names ${child.source}, which the API docs don't have.`)
                 }
-                constants.push(constant(`component${i}`, 'NgdPreparedComponent', prepareComponent(cls)))
+                const prepared = prepareComponent(cls)
+                shown.push(prepared)
+                constants.push(constant(`component${i}`, 'NgdPreparedComponent', prepared))
                 types.add('NgdPreparedComponent')
                 markup.push(`<${selector} [source]="component${i}" />`)
                 break
@@ -235,6 +244,7 @@ function articlePage(page: Page, entry: NgdPageEntry, docs: NgdDocs) {
             }
             : undefined
     }
+    const examples = pageExamples(shown)
     const modelTypes = [...types].filter((type) => type !== 'NgdMdSection')
     const data = [
         HEADER,
@@ -242,24 +252,77 @@ function articlePage(page: Page, entry: NgdPageEntry, docs: NgdDocs) {
         `import type { ${['NgdPageFrame', ...(types.has('NgdMdSection') ? ['NgdMdSection'] : [])].sort().join(', ')} } from '${importFrom(dir, 'documentation/page-data')}'`,
         '',
         constant('frame', 'NgdPageFrame', frame),
-        ...constants
+        ...constants,
+        ...examplesConstant(examples)
     ].join('\n')
     const blocks = [...new Set(kinds)].map((kind) => BLOCKS[kind])
     const names = constants.map((text) => /^export const (\w+)/.exec(text)?.[1] ?? '')
-    return { data, component: pageComponent(page, blocks, names, markup) }
+    return { data, component: pageComponent(page, blocks, names, markup, examples) }
 }
 
-/** The page's component: its frame around its blocks, with what they show. */
-function pageComponent(page: Page, blocks: Array<(typeof BLOCKS)[string]>, names: string[], markup: string[]): string {
+/** A page's examples: the folders of those it shows in itself, and the sources of all their files. */
+interface PageExamples {
+    folders: string[]
+    sources: Record<string, string>
+}
+
+/** The examples the classes a page shows have, in their overviews and examples, if any. */
+function pageExamples(components: NgdPreparedComponent[]): PageExamples | undefined {
+    const nodes = components.flatMap((component) => [
+        ...component.overview.filter((node) => node.type !== 'text'),
+        ...component.liveExamples
+    ])
+    if (!nodes.length) {
+        return undefined
+    }
+    const folders = [...new Set(nodes.map(({ content }) => content.id).filter((id) => LIVE_EXAMPLES.has(id)).map((id) => id.split('/')[0]))]
+    const sources: Record<string, string> = {}
+    for (const file of nodes.flatMap(({ content }) => content.files)) {
+        const path = join(EXAMPLES, file)
+        // On its own, as lint runs it, docs:prepare may not have copied them.
+        if (existsSync(path)) {
+            sources[file] = readFileSync(path, 'utf8')
+        }
+    }
+    return { folders, sources }
+}
+
+function examplesConstant(examples?: PageExamples): string[] {
+    return examples ? [constant('sources', 'Readonly<Record<string, string>>', examples.sources)] : []
+}
+
+/** A folder's examples' component, which live-examples.ts writes, e.g. `NgdButtonGroupExamplesComponent`. */
+function folderComponent(folder: string): string {
+    return `Ngd${folder.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase())}ExamplesComponent`
+}
+
+/**
+ * The page's component: its frame around its blocks, with what they show, and the template that shows its examples, with
+ * their folders' code bundled with the page's.
+ */
+function pageComponent(page: Page, blocks: Array<(typeof BLOCKS)[string]>, names: string[], markup: string[], examples?: PageExamples): string {
     const dir = [page.area, ...page.segments].join('/')
     const tabs = page.entry.type === 'tabs'
+    const folders = examples?.folders ?? []
+    const live = folders.length ? ['NgdPageExamplesDirective', 'providePageExamples'] : ['providePageExamples']
     const imports = [
         'import { Component } from \'@angular/core\'',
         `import { NgdPageComponent${tabs ? ', routeTab' : ''} } from '${importFrom(dir, 'documentation/page/page.component')}'`,
         ...blocks.map((block) => `import { ${block.name} } from '${importFrom(dir, block.module)}'`),
-        `import { ${['frame', ...names].join(', ')} } from './data'`
+        ...(examples ? [`import { ${live.join(', ')} } from '${importFrom(dir, 'live-examples/page-examples')}'`] : []),
+        ...folders.map((folder) => `import { ${folderComponent(folder)} } from '${importFrom(dir, `live-examples/generated/${folder}.examples`)}'`),
+        `import { ${['frame', ...names, ...(examples ? ['sources'] : [])].join(', ')} } from './data'`
     ]
     const frameInputs = tabs ? '[frame]="frame" [tab]="tab"' : '[frame]="frame"'
+    const template = folders.length
+        ? `<ng-template ngdPageExamples let-id let-host="host">
+            @switch (id.split('/')[0]) {
+${folders.map((folder) => `                @case ('${folder}') {\n                    <ngd-${folder}-examples [id]="id" [host]="host" />\n                }`).join('\n')}
+            }
+        </ng-template>
+        `
+        : ''
+    const componentImports = ['NgdPageComponent', ...blocks.map((block) => block.name), ...(folders.length ? ['NgdPageExamplesDirective'] : []), ...folders.map(folderComponent)]
     return `${HEADER}${imports.join('\n')}
 
 /** The ${page.entry.name} page${tabs ? ', on the tab its route names' : ''}. */
@@ -268,9 +331,9 @@ function pageComponent(page: Page, blocks: Array<(typeof BLOCKS)[string]>, names
     selector: '${selectorOf(page)}',
     // As if the page's frame were the router's, the outlet's next element.
     host: { style: 'display: contents' },
-    imports: [${['NgdPageComponent', ...blocks.map((block) => block.name)].join(', ')}],
+    imports: [${componentImports.join(', ')}],${examples ? '\n    providers: [providePageExamples(sources)],' : ''}
     template: \`
-        <ngd-page ${frameInputs}>
+        ${template}<ngd-page ${frameInputs}>
             ${markup.join('\n            ')}
         </ngd-page>
     \`
