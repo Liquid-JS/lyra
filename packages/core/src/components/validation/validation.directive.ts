@@ -15,9 +15,12 @@ import { AbstractControl, FormControl, FormGroupDirective, NgControl, NgForm } f
 import { FormField } from '@angular/forms/signals'
 import { EMPTY, merge, Observable } from 'rxjs'
 
-import { toNbValidationErrors } from './validation-messages'
+import { convertToOptionalBoolProperty, NbBooleanInput } from '../helpers'
+import { NbComponentStatus } from '../component-status'
+import { type NbValidationError } from '../component-validation'
+import { NbValidationRef } from '../validation-ref'
 import { NB_VALIDATION_OPTIONS, NbValidationTrigger } from './validation-options'
-import { ɵconvertToOptionalBoolProperty as convertToOptionalBoolProperty, NbBooleanInput, NbComponentStatus, type NbValidationError, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
+import { toNbValidationErrors } from './validation-messages'
 
 /** What a control's label focuses inside it. */
 const FOCUSABLE = 'input:not([type="hidden"]), select, textarea, button, [tabindex]:not([tabindex="-1"])'

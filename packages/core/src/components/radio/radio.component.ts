@@ -1,7 +1,12 @@
 import { Component, computed, effect, inject, input, linkedSignal, output, untracked } from '@angular/core'
 
+import { injectNbDefaults } from '../component-defaults'
+import { NbStatusService } from '../../services/status.service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { focusOnClick } from '../shared/focus'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NbComponentSize } from '../component-size'
 import { NB_RADIO_GROUP } from './radio-group-token'
-import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵfocusOnClick as focusOnClick, NbComponentOrCustomStatus, NbComponentSize } from '@liquid-js/lyr-core/base'
 
 /**
  * A radio button, styled like the design system's; a native `<input type="radio">` underneath.

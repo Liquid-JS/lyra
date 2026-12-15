@@ -1,5 +1,5 @@
 import { Directive, effect, inject, TemplateRef, untracked, ViewContainerRef } from '@angular/core'
-import { NbLayoutDirection, NbLayoutDirectionService } from '@liquid-js/lyr-core/base'
+import { NbLayoutDirection, NbLayoutDirectionService } from '../../services/direction.service'
 
 @Directive()
 abstract class NbBaseLayoutDirectionDirective {

@@ -24,10 +24,20 @@ import { EMPTY, fromEvent, merge } from 'rxjs'
 import { filter, map, switchMap } from 'rxjs/operators'
 
 import { COMMA, ENTER, SEMICOLON, SPACE, TAB } from '@angular/cdk/keycodes'
+import { injectNbDefaults } from '../component-defaults'
+import { NbLayoutDirectionService } from '../../services/direction.service'
+import { NbStatusService } from '../../services/status.service'
+import { isComposing } from '../cdk/keycodes/keycodes'
+import { convertToBoolProperty, NbBooleanInput, sameControlValue } from '../helpers'
+import { NbComponentSize } from '../component-size'
+import { enableTransitionsAfterRender } from '../shared/transition'
+import { NbValidationRef } from '../validation-ref'
+import { NbFocusMonitor } from '../focus-monitor'
+import { NbAutocompleteRef } from '../autocomplete-ref'
+import { NbActiveDescendantKeyManager, NbActiveDescendantKeyManagerFactoryService } from '../cdk/a11y/descendant-key-manager'
 import { NbTagInputDirective } from './tag-input.directive'
-import { injectNbDefaults, NbLayoutDirectionService, NbStatusService, ɵisComposing as isComposing, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵsameControlValue as sameControlValue, ɵNbValidationRef as NbValidationRef, NbFocusMonitor, ɵNbAutocompleteRef as NbAutocompleteRef } from '@liquid-js/lyr-core/base'
-import { ɵNbActiveDescendantKeyManager as NbActiveDescendantKeyManager, ɵNbActiveDescendantKeyManagerFactoryService as NbActiveDescendantKeyManagerFactoryService } from '@liquid-js/lyr-core/cdk'
-import { NbTagComponent, ɵNB_TAG_LIST_SIZE as NB_TAG_LIST_SIZE } from '@liquid-js/lyr-core/tag'
+import { NbTagComponent } from './tag.component'
+import { NB_TAG_LIST_SIZE } from './tag-list-size'
 
 // The characters separator keys type, which also split pasted or blurred text into tags.
 const SEPARATOR_CHARACTERS: Record<number, string> = { [COMMA]: ',', [SEMICOLON]: ';', [SPACE]: ' ', [TAB]: '\t', [ENTER]: '\n' }

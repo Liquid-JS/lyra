@@ -11,10 +11,17 @@ import {
 } from '@angular/core'
 import { Observable, Subject } from 'rxjs'
 
+import { injectNbDefaults } from '../component-defaults'
+import { NbStatusService } from '../../services/status.service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NbComponentSize } from '../component-size'
+import { enableTransitionsAfterRender } from '../shared/transition'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { type NbTagAppearance } from '../component-appearance'
+import { NbHighlightableOption } from '../cdk/a11y/descendant-key-manager'
+import { NbIconComponent } from '../icon/icon.component'
 import { NB_TAG_LIST_SIZE } from './tag-list-size'
-import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentOrCustomStatus, NbComponentSize, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, injectNbTexts, NbLocalize, type NbTagAppearance } from '@liquid-js/lyr-core/base'
-import { ɵNbHighlightableOption as NbHighlightableOption } from '@liquid-js/lyr-core/cdk'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 
 /** @internal */
 declare const $localize: NbLocalize

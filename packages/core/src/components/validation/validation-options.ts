@@ -1,5 +1,5 @@
 import { inject, InjectionToken, Provider } from '@angular/core'
-import type { NbValidationError, NbValidationMessage } from '@liquid-js/lyr-core/base'
+import type { NbValidationError, NbValidationMessage } from '../component-validation'
 
 /**
  * A value in the params of an error, e.g. `nbValidationParam(error, 'requiredLength')` of `minlength`; `undefined`

@@ -1,6 +1,8 @@
 import { Component, input, computed } from '@angular/core'
 
-import { NbComponentSize, NbComponentOrCustomStatus, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 
 /** @internal */
 declare const $localize: NbLocalize

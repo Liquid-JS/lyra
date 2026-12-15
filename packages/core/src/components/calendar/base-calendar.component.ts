@@ -11,9 +11,17 @@ import {
     Type
 } from '@angular/core'
 
-import { NbCalendarYearModelService, NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode, NbDateService, NbCalendarViewModeComponent, NbCalendarPageableNavigationComponent, NbCalendarDayPickerComponent, NbCalendarYearPickerComponent, NbCalendarMonthPickerComponent, ɵNB_CALENDAR_KEYBOARD as NB_CALENDAR_KEYBOARD, ɵNbCalendarKeyboard as NbCalendarKeyboard } from '@liquid-js/lyr-core/calendar-kit'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent } from '@liquid-js/lyr-core/card'
+import { NbCalendarYearModelService } from '../calendar-kit/services/calendar-year-model.service'
+import { NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode } from '../calendar-kit/model'
+import { NbDateService } from '../calendar-kit/services/date.service'
+import { NbCalendarViewModeComponent } from '../calendar-kit/components/calendar-navigation/calendar-view-mode.component'
+import { NbCalendarPageableNavigationComponent } from '../calendar-kit/components/calendar-navigation/calendar-pageable-navigation.component'
+import { NbCalendarDayPickerComponent } from '../calendar-kit/components/calendar-day-picker/calendar-day-picker.component'
+import { NbCalendarYearPickerComponent } from '../calendar-kit/components/calendar-year-picker/calendar-year-picker.component'
+import { NbCalendarMonthPickerComponent } from '../calendar-kit/components/calendar-month-picker/calendar-month-picker.component'
+import { NB_CALENDAR_KEYBOARD, NbCalendarKeyboard } from '../calendar-kit/components/calendar-picker/calendar-picker.component'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent } from '../card/card.component'
 
 /**
  * What `nb-calendar` and `nb-calendar-range` are built on: it keeps the view and the date shown, and moves between

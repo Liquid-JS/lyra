@@ -1,5 +1,5 @@
 import { computed, Directive, effect, inject, input, TemplateRef, untracked, ViewContainerRef } from '@angular/core'
-import { ɵbelowBreakpoint as belowBreakpoint } from '@liquid-js/lyr-core/base'
+import { belowBreakpoint } from '../shared/breakpoint'
 
 @Directive()
 abstract class NbBaseBreakpointDirective {

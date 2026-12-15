@@ -13,15 +13,17 @@ import { Observable, Subject } from 'rxjs'
 // Component class scoped counter for aria attributes.
 let lastOptionId = 0
 
+import { NbCheckboxComponent } from '../checkbox/checkbox.component'
+import { NbFocusableOption } from '../cdk/a11y/focus-key-manager'
+import { NbHighlightableOption } from '../cdk/a11y/descendant-key-manager'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { enableTransitionsAfterRender } from '../shared/transition'
 import { NB_SELECT_INJECTION_TOKEN } from './select-injection-tokens'
 import { NB_OPTION_REVEAL_EVENT } from './option-reveal'
 import { NbOptionGroupComponent } from './option-group.component'
 import { NbOptionNestedComponent } from './option-nested.component'
 import { setLevel } from './option-level'
 import { NB_OPTION_LIST_ITEM, NbOptionListItem } from './option-list-item'
-import { NbCheckboxComponent } from '@liquid-js/lyr-core/checkbox'
-import { NbFocusableOption, ɵNbHighlightableOption as NbHighlightableOption } from '@liquid-js/lyr-core/cdk'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵenableTransitionsAfterRender as enableTransitionsAfterRender } from '@liquid-js/lyr-core/base'
 
 /**
  * An option of an `nb-select` or `nb-autocomplete`, with the `value` it selects; its content is its label. A

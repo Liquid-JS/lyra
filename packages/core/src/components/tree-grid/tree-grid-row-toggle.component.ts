@@ -1,7 +1,8 @@
 import { Component, inject, input } from '@angular/core'
+import { NbIconComponent } from '../icon/icon.component'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { convertToOptionalBoolProperty, NbBooleanInput } from '../helpers'
 import { NbTreeGridCellDirective } from './tree-grid-cell.component'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { injectNbTexts, NbLocalize, ɵconvertToOptionalBoolProperty as convertToOptionalBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /** @internal */
 declare const $localize: NbLocalize

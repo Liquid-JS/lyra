@@ -1,6 +1,6 @@
 import { InjectionToken, Signal } from '@angular/core'
 
-import { NbComponentSize } from '@liquid-js/lyr-core/base'
+import { NbComponentSize } from '../component-size'
 
 /**
  * The size of the tags in a tag list, which tags placed in it take unless they set their own.

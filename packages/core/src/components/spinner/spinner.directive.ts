@@ -12,8 +12,10 @@ import {
     untracked
 } from '@angular/core'
 
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { setComponentContext } from '../component-context'
 import { NbSpinnerComponent } from './spinner.component'
-import { NbComponentSize, NbComponentOrCustomStatus, setComponentContext } from '@liquid-js/lyr-core/base'
 
 /**
  * Covers its host with a spinner while something loads; the host is `aria-busy` meanwhile.

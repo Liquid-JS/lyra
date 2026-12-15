@@ -1,6 +1,7 @@
 import { Component, input, model } from '@angular/core'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { NbIconComponent } from '../../icon/icon.component'
+import { injectNbTexts, NbLocalize } from '../../../services/texts.service'
+import { convertToBoolProperty, NbBooleanInput } from '../../helpers'
 
 /** @internal */
 declare const $localize: NbLocalize

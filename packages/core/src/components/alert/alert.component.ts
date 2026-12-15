@@ -1,8 +1,13 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core'
-import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbButtonComponent } from '../button/button.component'
+import { NbIconComponent } from '../icon/icon.component'
 
-import { injectNbDefaults, NbComponentSize, NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, injectNbTexts, NbLocalize, type NbAlertAppearance } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults } from '../component-defaults'
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { type NbAlertAppearance } from '../component-appearance'
 
 /** @internal */
 declare const $localize: NbLocalize

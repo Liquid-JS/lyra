@@ -1,9 +1,9 @@
 import { InjectionToken } from '@angular/core'
 
+import { NbGlobalLogicalPosition, NbGlobalPosition } from '../cdk/overlay/position-helper'
+import { NbComponentOrCustomStatus, NbComponentStatus } from '../component-status'
+import { NbIconConfig } from '../icon/icon.component'
 import type { NbToastAction } from './model'
-import { NbGlobalLogicalPosition, NbGlobalPosition } from '@liquid-js/lyr-core/cdk'
-import { NbComponentOrCustomStatus, NbComponentStatus } from '@liquid-js/lyr-core/base'
-import { NbIconConfig } from '@liquid-js/lyr-core/icon'
 
 /** Each status's icon, from the `essentials` pack, written out whole so `scripts/essential-icons.ts` adds it. */
 type StatusIcons = {

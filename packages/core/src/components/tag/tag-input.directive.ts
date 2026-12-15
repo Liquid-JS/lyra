@@ -1,9 +1,9 @@
 import { Directive, ElementRef, inject, input, output } from '@angular/core'
 
 import { ENTER } from '@angular/cdk/keycodes'
-import { ɵNbAutocompleteRef as NbAutocompleteRef } from '@liquid-js/lyr-core/base'
-import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
-import { NbInputDirective } from '@liquid-js/lyr-core/input'
+import { NbAutocompleteRef } from '../autocomplete-ref'
+import { NbFormFieldControl } from '../form-field/form-field-control'
+import { NbInputDirective } from '../input/input.directive'
 
 /** A tag to add, as the tag input's `tagAdd` emits it. */
 export interface NbTagInputAddEvent {

@@ -22,13 +22,19 @@ import { outputToObservable, takeUntilDestroyed } from '@angular/core/rxjs-inter
 import { EMPTY, Observable, ReplaySubject, Subject } from 'rxjs'
 import { filter } from 'rxjs/operators'
 
-import { NB_DATE_SERVICE_OPTIONS, NbDatepicker, NbPickerValidatorConfig } from './datepicker.model'
-import { NbDatepickerContainerComponent } from './datepicker-container.component'
+import { NbComponentPortal, NbOverlayRef } from '../cdk/overlay/mapping'
+import { NbAdjustableConnectedPositionStrategy, NbAdjustment, NbAdjustmentValues, NbPosition, NbPositionBuilderService } from '../cdk/overlay/overlay-position'
+import { NbOverlayService, patch } from '../cdk/overlay/overlay-service'
+import { NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService } from '../cdk/overlay/overlay-trigger'
+import { NbCalendarRange, NbCalendarRangeComponent } from '../calendar/calendar-range.component'
+import { NbCalendarComponent } from '../calendar/calendar.component'
+import { NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode } from '../calendar-kit/model'
+import { NbDateService } from '../calendar-kit/services/date.service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { setComponentContext } from '../component-context'
 import { NbDateAdapterService, NbRangeAdapterService } from './datepicker-adapter'
-import { NbComponentPortal, NbOverlayRef, NbAdjustableConnectedPositionStrategy, NbAdjustment, NbAdjustmentValues, NbPosition, NbPositionBuilderService, NbOverlayService, patch, NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService } from '@liquid-js/lyr-core/cdk'
-import { NbCalendarRange, NbCalendarRangeComponent, NbCalendarComponent } from '@liquid-js/lyr-core/calendar'
-import { NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode, NbDateService } from '@liquid-js/lyr-core/calendar-kit'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, setComponentContext } from '@liquid-js/lyr-core/base'
+import { NbDatepickerContainerComponent } from './datepicker-container.component'
+import { NB_DATE_SERVICE_OPTIONS, NbDatepicker, NbPickerValidatorConfig } from './datepicker.model'
 
 /**
  * What the pickers are built on: it opens the calendar in an overlay under the input, passes its options on, and

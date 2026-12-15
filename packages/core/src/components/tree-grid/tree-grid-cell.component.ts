@@ -1,11 +1,13 @@
 import { computed, Directive, ElementRef, inject, OnInit } from '@angular/core'
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser'
 
-import { NB_TREE_GRID } from './tree-grid-injection-tokens'
-import { NbTreeGridColumnDefDirective } from './tree-grid-column-def.directive'
+import { NbCellDirective, NbFooterCellDirective, NbHeaderCellDirective } from '../cdk/table/cell'
+import { NbCdkCell, NbCdkFooterCell, NbCdkHeaderCell } from '../cdk/table/type-mappings'
+import { NbLayoutDirectionService } from '../../services/direction.service'
+import { NB_WINDOW } from '../../theme.options'
 import { NB_DEFAULT_ROW_LEVEL } from './data-source/tree-grid.model'
-import { NbCellDirective, NbFooterCellDirective, NbHeaderCellDirective, ɵNbCdkCell as NbCdkCell, ɵNbCdkFooterCell as NbCdkFooterCell, ɵNbCdkHeaderCell as NbCdkHeaderCell } from '@liquid-js/lyr-core/cdk-table'
-import { NbLayoutDirectionService, NB_WINDOW } from '@liquid-js/lyr-core/base'
+import { NbTreeGridColumnDefDirective } from './tree-grid-column-def.directive'
+import { NB_TREE_GRID } from './tree-grid-injection-tokens'
 
 /**
  * A data cell. In the first shown column, a nested row's cell is indented by its level (see the grid's

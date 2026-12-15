@@ -20,11 +20,18 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { merge } from 'rxjs'
 import { filter, skip, switchMap } from 'rxjs/operators'
 
+import { NbOverlayRef, NbScrollStrategy } from '../cdk/overlay/mapping'
+import { NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService } from '../cdk/overlay/overlay-trigger'
+import { NbOverlayService } from '../cdk/overlay/overlay-service'
+import { NbAdjustableConnectedPositionStrategy, NbAdjustment, NbPosition, NbPositionBuilderService } from '../cdk/overlay/overlay-position'
+import { NbActiveDescendantKeyManager, NbActiveDescendantKeyManagerFactoryService, NbKeyManagerActiveItemMode } from '../cdk/a11y/descendant-key-manager'
+import { NbScrollStrategies } from '../cdk/adapter/block-scroll-strategy-adapter'
+import { isComposing } from '../cdk/keycodes/keycodes'
+import { NbAutocompleteRef } from '../autocomplete-ref'
+import { NbFormFieldControl } from '../form-field/form-field-control'
+import { NbOptionComponent } from '../option/option.component'
+import { NbOptionGroupComponent } from '../option/option-group.component'
 import { NbAutocompleteComponent } from './autocomplete.component'
-import { NbOverlayRef, NbScrollStrategy, NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService, NbOverlayService, NbAdjustableConnectedPositionStrategy, NbAdjustment, NbPosition, NbPositionBuilderService, ɵNbActiveDescendantKeyManager as NbActiveDescendantKeyManager, ɵNbActiveDescendantKeyManagerFactoryService as NbActiveDescendantKeyManagerFactoryService, ɵNbKeyManagerActiveItemMode as NbKeyManagerActiveItemMode, NbScrollStrategies } from '@liquid-js/lyr-core/cdk'
-import { ɵisComposing as isComposing, ɵNbAutocompleteRef as NbAutocompleteRef } from '@liquid-js/lyr-core/base'
-import { NbFormFieldControl } from '@liquid-js/lyr-core/form-field'
-import { NbOptionComponent, NbOptionGroupComponent } from '@liquid-js/lyr-core/option'
 
 /**
  * Attaches an `nb-autocomplete` to an input: its options open below the input when the user focuses or

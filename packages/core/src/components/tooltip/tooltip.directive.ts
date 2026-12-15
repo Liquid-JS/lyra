@@ -15,10 +15,16 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { skip } from 'rxjs/operators'
 
+import { NbComponentOrCustomStatus } from '../component-status'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbValidationRef } from '../validation-ref'
+import { NbAdjustment, NbPosition, NbPositionValues, NbAdjustmentValues } from '../cdk/overlay/overlay-position'
+import { NbTrigger, NbTriggerValues } from '../cdk/overlay/overlay-trigger'
+import { NbDynamicOverlay } from '../cdk/overlay/dynamic/dynamic-overlay'
+import { NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler } from '../cdk/overlay/dynamic/dynamic-overlay-handler'
+import { NbOverlayConfig } from '../cdk/overlay/mapping'
+import { NbIconConfig } from '../icon/icon.component'
 import { NbTooltipComponent } from './tooltip.component'
-import { NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
-import { NbAdjustment, NbPosition, NbPositionValues, NbAdjustmentValues, NbTrigger, NbTriggerValues, NbDynamicOverlay, NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler, NbOverlayConfig } from '@liquid-js/lyr-core/cdk'
-import { NbIconConfig } from '@liquid-js/lyr-core/icon'
 
 let lastTooltipId = 0
 

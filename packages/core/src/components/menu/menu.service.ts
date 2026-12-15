@@ -3,6 +3,8 @@ import { Location } from '@angular/common'
 import { Params, QueryParamsHandling } from '@angular/router'
 import { Observable, BehaviorSubject, ReplaySubject, Subject } from 'rxjs'
 import { share } from 'rxjs/operators'
+import { NbIconConfig } from '../icon/icon.component'
+import { NbBadge } from '../badge/badge.component'
 import {
     isFragmentContain,
     isFragmentEqual,
@@ -10,8 +12,6 @@ import {
     isUrlPathContain,
     isUrlPathEqual
 } from './url-matching-helpers'
-import { NbIconConfig } from '@liquid-js/lyr-core/icon'
-import { NbBadge } from '@liquid-js/lyr-core/badge'
 
 export interface NbMenuBag {
     tag?: string

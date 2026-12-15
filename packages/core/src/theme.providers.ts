@@ -1,7 +1,10 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
 import { DatePipe, isPlatformBrowser } from '@angular/common'
 
-import { NB_MEDIA_BREAKPOINTS, NbThemeOptions, NB_THEME_OPTIONS, NB_JS_THEMES, NbJSThemeOptions, DEFAULT_MEDIA_BREAKPOINTS, NbMediaBreakpoint, NbLayoutDirection, NB_LAYOUT_DIRECTION } from '@liquid-js/lyr-core/base'
+import { NB_MEDIA_BREAKPOINTS, NbThemeOptions, NB_THEME_OPTIONS, NB_JS_THEMES, DEFAULT_MEDIA_BREAKPOINTS } from './theme.options'
+import { NbJSThemeOptions } from './services/js-themes/theme.options'
+import { NbMediaBreakpoint } from './services/breakpoints.service'
+import { NbLayoutDirection, NB_LAYOUT_DIRECTION } from './services/direction.service'
 
 export function windowFactory(platformId: Parameters<typeof isPlatformBrowser>[0]): Window | undefined {
     if (isPlatformBrowser(platformId)) {

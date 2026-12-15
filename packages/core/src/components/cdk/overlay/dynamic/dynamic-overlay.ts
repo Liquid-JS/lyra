@@ -8,8 +8,8 @@ import { NbDynamicOverlayContainer } from '../overlay-container'
 import { createContainer, NbOverlayContent, NbOverlayService, patch } from '../overlay-service'
 import { NbOverlayContainer } from '../../adapter/overlay-container-adapter'
 import { NbOverlayRef, NbOverlayConfig } from '../mapping'
+import { NbComponentContext, setComponentContext } from '../../../component-context'
 import { observeMove } from './observe-move'
-import { NbComponentContext, setComponentContext } from '@liquid-js/lyr-core/base'
 
 export interface NbDynamicOverlayController {
     show(): void

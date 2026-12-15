@@ -1,7 +1,7 @@
 import { InjectionToken, ViewContainerRef } from '@angular/core'
 
-import { NbComponentContext } from '@liquid-js/lyr-core/base'
-import { NbGlobalPosition } from '@liquid-js/lyr-core/cdk'
+import { NbComponentContext } from '../component-context'
+import { NbGlobalPosition } from '../cdk/overlay/position-helper'
 
 /**
  * Where a dialog appears: `center`, `top` or `bottom` (centered horizontally), or a corner, named as for toasts,

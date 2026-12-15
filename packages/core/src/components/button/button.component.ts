@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, input, Renderer2 } from '@angular/core'
 
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbButton } from './base-button'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /**
  * Basic button component.

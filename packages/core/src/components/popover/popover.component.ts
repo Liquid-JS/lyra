@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, TemplateRef, Type, viewChild } from '@angular/core'
-import { NbComponentPortal, NbTemplatePortal, NbOverlayContainerComponent, NbPositionedContainerComponent, NbRenderableContainer, NbOverlayContent } from '@liquid-js/lyr-core/cdk'
+import { NbComponentPortal, NbTemplatePortal } from '../cdk/overlay/mapping'
+import { NbOverlayContainerComponent, NbPositionedContainerComponent, NbRenderableContainer } from '../cdk/overlay/overlay-container'
+import { NbOverlayContent } from '../cdk/overlay/overlay-service'
 
 /**
  * The container `nbPopover` opens: an arrowed overlay with the directive's content, a template, a component or a

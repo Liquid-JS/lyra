@@ -1,9 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common'
 import { Component, computed, inject, input, TemplateRef } from '@angular/core'
 
-import { NbStatusService, NbComponentOrCustomStatus } from '@liquid-js/lyr-core/base'
-import { NbRenderableContainer, NbPosition } from '@liquid-js/lyr-core/cdk'
-import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbStatusService } from '../../services/status.service'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NbRenderableContainer } from '../cdk/overlay/overlay-container'
+import { NbPosition } from '../cdk/overlay/overlay-position'
+import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
 
 /**
  * The bubble `nbTooltip` opens, with the directive's text or template and an optional icon.

@@ -11,10 +11,10 @@ import {
 } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵNbNullableInput as NbNullableInput } from '@liquid-js/lyr-core/base'
-import { NB_SORT_HEADER_COLUMN_DEF } from '@liquid-js/lyr-core/cdk-table'
+import { convertToBoolProperty, NbBooleanInput, NbNullableInput } from '../helpers'
+import { NB_SORT_HEADER_COLUMN_DEF } from '../cdk/table/cell'
 
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbIconComponent } from '../icon/icon.component'
 
 /** The column definition of an `NbSortHeaderComponent`. */
 interface NbSortHeaderColumnDef {

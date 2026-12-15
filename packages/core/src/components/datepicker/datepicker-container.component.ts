@@ -1,7 +1,8 @@
 import { Component, ComponentRef, viewChild, ChangeDetectionStrategy, input } from '@angular/core'
 
-import { NbComponentPortal, NbOverlayContainerComponent, NbPositionedContainerComponent } from '@liquid-js/lyr-core/cdk'
-import { ɵinjectNbCalendarTexts as injectNbCalendarTexts } from '@liquid-js/lyr-core/calendar-kit'
+import { NbComponentPortal } from '../cdk/overlay/mapping'
+import { NbOverlayContainerComponent, NbPositionedContainerComponent } from '../cdk/overlay/overlay-container'
+import { injectNbCalendarTexts } from '../calendar-kit/calendar-texts'
 
 @Component({
     selector: 'nb-datepicker-container',

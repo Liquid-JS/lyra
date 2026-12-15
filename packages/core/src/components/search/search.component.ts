@@ -25,11 +25,14 @@ import { of as observableOf } from 'rxjs'
 import { filter, delay } from 'rxjs/operators'
 
 import { FormsModule } from '@angular/forms'
+import { NbThemeService } from '../../services/theme.service'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbOverlayService } from '../cdk/overlay/overlay-service'
+import { NbOverlayRef, NbPortalDirective } from '../cdk/overlay/mapping'
+import { NbButtonComponent } from '../button/button.component'
+import { NbIconComponent } from '../icon/icon.component'
 import { NbSearchService } from './search.service'
-import { NbThemeService, injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NbOverlayService, NbOverlayRef, NbPortalDirective } from '@liquid-js/lyr-core/cdk'
-import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 
 /** @internal */
 declare const $localize: NbLocalize

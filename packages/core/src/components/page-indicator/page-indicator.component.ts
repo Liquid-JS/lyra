@@ -1,6 +1,9 @@
 import { Component, computed, ElementRef, inject, input, model, viewChildren } from '@angular/core'
 
-import { NbStatusService, injectNbTexts, NbLocalize, NbComponentOrCustomStatus, ɵfocusOnClick as focusOnClick } from '@liquid-js/lyr-core/base'
+import { NbStatusService } from '../../services/status.service'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { focusOnClick } from '../shared/focus'
 
 /** @internal */
 declare const $localize: NbLocalize

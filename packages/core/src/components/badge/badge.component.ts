@@ -1,6 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core'
 
-import { NbStatusService, NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { NbStatusService } from '../../services/status.service'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 
 export type NbBadgePhysicalPosition =
     | 'top left'

@@ -2,14 +2,14 @@ import { inject, Service } from '@angular/core'
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs'
 import { map } from 'rxjs/operators'
 
+import { NbSortable, NbSortRequest } from '../tree-grid-sort.component'
+import { NbDataSource } from '../../cdk/table/data-source'
+import { NbCollectionViewer } from '../../cdk/collections/collection-viewer'
 import { NbTreeGridDataService } from './tree-grid-data.service'
 import { NbTreeGridFilterService } from './tree-grid-filter.service'
 import { NbTreeGridSortService } from './tree-grid-sort.service'
 import { NbGetters, NB_DEFAULT_ROW_LEVEL, NbTreeGridPresentationNode } from './tree-grid.model'
 import { NbToggleOptions, NbTreeGridService } from './tree-grid.service'
-import { NbSortable, NbSortRequest } from '@liquid-js/lyr-core/sort'
-import { NbDataSource } from '@liquid-js/lyr-core/cdk-table'
-import { ɵNbCollectionViewer as NbCollectionViewer } from '@liquid-js/lyr-core/base'
 
 /** What `nbFilter` and `nbFilterInput` filter, e.g. a data source of your own. */
 export interface NbFilterable {

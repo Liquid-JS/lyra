@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 
 /**
  * A line that separates content: sections of a page or a card, or items in a row.

@@ -1,12 +1,12 @@
 import { Component, computed, ElementRef, inject, input, model, signal, Signal, viewChild } from '@angular/core'
 
+import { NbIconComponent } from '../icon/icon.component'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NB_SELECT_INJECTION_TOKEN } from './select-injection-tokens'
 import { NB_OPTION_LIST_ITEM, NbOptionListItem } from './option-list-item'
 import { NbOptionGroupComponent } from './option-group.component'
 import { NB_OPTION_REVEAL_EVENT } from './option-reveal'
 import { setLevel } from './option-level'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 let lastOptionNestedId = 0
 

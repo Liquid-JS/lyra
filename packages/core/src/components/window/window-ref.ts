@@ -1,8 +1,8 @@
 import { ComponentRef, signal, WritableSignal } from '@angular/core'
 import { Observable, ReplaySubject, Subject } from 'rxjs'
+import { animatePane } from '../shared/pane-animation'
 import { NbWindowComponent } from './window.component'
 import { NbWindowConfig, NbWindowState, NbWindowStateChange } from './window.options'
-import { ɵanimatePane as animatePane } from '@liquid-js/lyr-core/base'
 
 /**
  * Controls an open window: its state, its place among the others and its closing. The content rendered in the

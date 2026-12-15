@@ -18,9 +18,14 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { fromEvent, merge } from 'rxjs'
 import { filter, switchMap } from 'rxjs/operators'
 
-import { NB_RADIO_GROUP } from './radio-group-token'
+import { injectNbDefaults } from '../component-defaults'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NB_DOCUMENT } from '../../theme.options'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NbComponentSize } from '../component-size'
+import { NbValidationRef } from '../validation-ref'
 import { NbRadioComponent } from './radio.component'
-import { injectNbDefaults, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NB_DOCUMENT, NbComponentOrCustomStatus, NbComponentSize, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
+import { NB_RADIO_GROUP } from './radio-group-token'
 
 let lastRadioGroupId = 0
 

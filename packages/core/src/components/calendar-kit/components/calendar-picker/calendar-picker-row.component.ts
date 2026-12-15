@@ -11,7 +11,7 @@ import {
 } from '@angular/core'
 
 import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues } from '../../model'
-import { setComponentContext } from '@liquid-js/lyr-core/base'
+import { setComponentContext } from '../../../component-context'
 
 @Component({
     selector: 'nb-calendar-picker-row',

@@ -11,10 +11,10 @@ import {
     untracked
 } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
+import { NbIconComponent } from '../icon/icon.component'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NB_STEPPER } from './stepper-tokens'
 import { NbStepComponent } from './step.component'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 export type NbStepperOrientation = 'vertical' | 'horizontal'
 

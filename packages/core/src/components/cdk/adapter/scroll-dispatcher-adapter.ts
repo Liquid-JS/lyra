@@ -4,7 +4,7 @@ import { ScrollDispatcherTarget } from '@angular/cdk/scrolling'
 import { merge, Observable } from 'rxjs'
 import { map } from 'rxjs/operators'
 
-import { NbLayoutScrollService } from '@liquid-js/lyr-core/base'
+import { NbLayoutScrollService } from '../../../services/scroll.service'
 
 /** The CDK's scroll dispatcher, reporting the layout's scrolls too, so overlays follow a layout that scrolls. */
 @Service()

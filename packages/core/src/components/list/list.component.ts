@@ -10,8 +10,8 @@ import {
     input
 } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbSpinnerComponent } from '../spinner/spinner.component'
 
 /**
  * A list of `nb-list-item`s, each holding any content, with dividers between them.

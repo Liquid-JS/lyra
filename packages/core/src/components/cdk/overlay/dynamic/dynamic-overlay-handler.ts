@@ -13,8 +13,9 @@ import { NbRenderableContainer } from '../overlay-container'
 import { NbOverlayContent, NbOverlayService } from '../overlay-service'
 import { NbOverlayContainer, NbOverlayContainerAdapter } from '../../adapter/overlay-container-adapter'
 import { NbOverlayConfig } from '../mapping'
+import { NbLayoutDirectionService } from '../../../../services/direction.service'
+import { NbEscapeEntry, NbEscapeStack } from '../../../escape-stack'
 import { NbDynamicOverlay } from './dynamic-overlay'
-import { NbLayoutDirectionService, NbEscapeEntry, NbEscapeStack } from '@liquid-js/lyr-core/base'
 
 export class NbDynamicOverlayChange extends SimpleChange {
     constructor(previousValue: unknown, currentValue: unknown, firstChange: boolean = false) {

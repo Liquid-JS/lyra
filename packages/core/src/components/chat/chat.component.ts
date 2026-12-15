@@ -15,12 +15,17 @@ import {
 } from '@angular/core'
 
 import { NgTemplateOutlet } from '@angular/common'
-import { NbChatFormRef } from './chat-form-ref'
-import { NbChatMessageComponent } from './chat-message.component'
-import { NbChatCustomMessageService } from './chat-custom-message.service'
-import { NbChatState } from './chat-state'
+import { NbStatusService } from '../../services/status.service'
+import { injectNbDefaults, NbContainerAppearance } from '../component-defaults'
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NbChatTitleDirective } from './chat-title.directive'
-import { NbStatusService, injectNbDefaults, NbContainerAppearance, NbComponentSize, NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
+import { NbChatState } from './chat-state'
+import { NbChatCustomMessageService } from './chat-custom-message.service'
+import { NbChatMessageComponent } from './chat-message.component'
+import { NbChatFormRef } from './chat-form-ref'
 
 /** @internal */
 declare const $localize: NbLocalize

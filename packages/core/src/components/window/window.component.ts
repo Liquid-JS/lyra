@@ -17,18 +17,17 @@ import {
 } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
-import { NbWindowRef } from './window-ref'
+import { NbFocusTrap, NbFocusTrapFactoryService } from '../cdk/a11y/focus-trap'
+import { NbComponentPortal, NbComponentType, NbTemplatePortal } from '../cdk/overlay/mapping'
+import { NbOverlayContainerComponent } from '../cdk/overlay/overlay-container'
+import { NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent } from '../card/card.component'
+import { NbButtonComponent } from '../button/button.component'
+import { NbIconComponent } from '../icon/icon.component'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { animatePane } from '../shared/pane-animation'
+import { expandDuration } from '../shared/expand-animation'
 import { NB_WINDOW_CONTENT, NbWindowConfig, NbWindowState, NB_WINDOW_CONTEXT } from './window.options'
-import { NbFocusTrap, NbFocusTrapFactoryService, NbComponentPortal, NbComponentType, NbTemplatePortal, NbOverlayContainerComponent } from '@liquid-js/lyr-core/cdk'
-import { NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent } from '@liquid-js/lyr-core/card'
-import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import {
-    injectNbTexts,
-    NbLocalize,
-    ɵanimatePane as animatePane,
-    ɵexpandDuration as expandDuration
-} from '@liquid-js/lyr-core/base'
+import { NbWindowRef } from './window-ref'
 
 /** @internal */
 declare const $localize: NbLocalize

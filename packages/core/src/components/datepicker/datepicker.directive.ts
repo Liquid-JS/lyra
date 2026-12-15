@@ -22,11 +22,12 @@ import {
 import { fromEvent, merge, Subscription } from 'rxjs'
 import { distinctUntilChanged, filter, map, pairwise, startWith, take, tap } from 'rxjs/operators'
 
-import { NB_DATE_ADAPTER } from './datepicker-adapter'
+import { NB_DOCUMENT } from '../../theme.options'
+import { NbDateService } from '../calendar-kit/services/date.service'
+import { injectNbValidationMessage } from '../validation/validation-messages'
+import { nbValidationError } from '../validation/validation-texts'
 import { NbDatepicker, NbDatepickerAdapter } from './datepicker.model'
-import { NB_DOCUMENT } from '@liquid-js/lyr-core/base'
-import { NbDateService } from '@liquid-js/lyr-core/calendar-kit'
-import { injectNbValidationMessage, ɵnbValidationError as nbValidationError } from '@liquid-js/lyr-core/validation'
+import { NB_DATE_ADAPTER } from './datepicker-adapter'
 
 function throwNoDatepickerAdapter(): never {
     throw new Error('No datepickerAdapter provided for picker')

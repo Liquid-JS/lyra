@@ -2,7 +2,9 @@ import { AfterViewInit, DestroyRef, Directive, ElementRef, inject, input, output
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { Observable, asapScheduler, forkJoin, of as observableOf, interval, Subject, merge } from 'rxjs'
 import { filter, switchMap, map, observeOn, take, tap, throttle } from 'rxjs/operators'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbLayoutScrollService, NbLayoutRulerService } from '@liquid-js/lyr-core/base'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbLayoutScrollService } from '../../services/scroll.service'
+import { NbLayoutRulerService } from '../../services/ruler.service'
 
 export interface NbScrollableContainerDimensions {
     scrollTop: number

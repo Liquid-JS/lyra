@@ -10,9 +10,14 @@ import {
     viewChild
 } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵNbClassInput as NbClassInput, injectNbDefaults, NbComponentSize } from '@liquid-js/lyr-core/base'
-import { NbPosition, NbPortalDirective } from '@liquid-js/lyr-core/cdk'
-import { NbOptionComponent, NbOptionListComponent, NbOptionGroupComponent } from '@liquid-js/lyr-core/option'
+import { convertToBoolProperty, NbBooleanInput, NbClassInput } from '../helpers'
+import { injectNbDefaults } from '../component-defaults'
+import { NbComponentSize } from '../component-size'
+import { NbPosition } from '../cdk/overlay/overlay-position'
+import { NbPortalDirective } from '../cdk/overlay/mapping'
+import { NbOptionComponent } from '../option/option.component'
+import { NbOptionListComponent } from '../option/option-list.component'
+import { NbOptionGroupComponent } from '../option/option-group.component'
 
 // Component class scoped counter for aria attributes.
 let lastAutocompleteId = 0

@@ -7,7 +7,7 @@ import { HighlightDirective } from 'nxt-highlightjs'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 import remarkSmartypants from 'remark-smartypants'
-import { NbMarkdownProcessor, NbMarkdownRendering } from '@liquid-js/lyr-extras/markdown-renderer'
+import { NbMarkdownProcessor, NbMarkdownRendering } from '../../markdown-renderer/src/markdown-rendering'
 
 /** Typographic characters for the plain ones the markdown editor's Format button writes: `--` and `---` are dashes. */
 const typography = { dashes: 'oldschool' } as const

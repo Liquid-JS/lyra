@@ -18,8 +18,15 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { isPlatformBrowser } from '@angular/common'
 import { filter } from 'rxjs/operators'
 
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbThemeService } from '../../services/theme.service'
+import { NbSpinnerService } from '../../services/spinner.service'
+import { NbLayoutDirectionService } from '../../services/direction.service'
+import { NbScrollPosition, NbLayoutScrollService } from '../../services/scroll.service'
+import { NbLayoutDimensions, NbLayoutRulerService } from '../../services/ruler.service'
+import { NB_WINDOW, NB_DOCUMENT } from '../../theme.options'
+import { NB_LAYOUT_SCROLL_BLOCK_CLASS, NbOverlayHosts } from '../overlay-hosts'
 import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbSpinnerService, NbLayoutDirectionService, NbScrollPosition, NbLayoutScrollService, NbLayoutDimensions, NbLayoutRulerService, NB_WINDOW, NB_DOCUMENT, NB_LAYOUT_SCROLL_BLOCK_CLASS, NbOverlayHosts } from '@liquid-js/lyr-core/base'
 
 /**
  * The page's frame: a header, sidebars, columns and a footer. The components go inside it; it also applies the theme

@@ -1,6 +1,7 @@
+import type { NbComponentOrCustomStatus } from '../component-status'
+import type { NbButtonAppearance } from '../component-appearance'
 import { NbToastrConfig } from './toastr-config'
 import type { NbToastRef } from './toastr.service'
-import type { NbComponentOrCustomStatus, NbButtonAppearance } from '@liquid-js/lyr-core/base'
 
 /**
  * A button in a toast, e.g. to undo what the toast tells about.

@@ -1,6 +1,6 @@
 import { Directive, effect, ElementRef, inject, input, signal } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 
 // One observer for all placeholders, which tells each where it is across the viewport: the shimmer's waves move across
 // the viewport, and each placeholder shows its part of them. A placeholder that moves without changing its size, as when

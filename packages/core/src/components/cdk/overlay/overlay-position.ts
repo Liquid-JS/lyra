@@ -7,6 +7,10 @@ import { Observable } from 'rxjs'
 import { NbOverlayContainerAdapter } from '../adapter/overlay-container-adapter'
 import { NbOverlayPositionBuilder } from '../adapter/adapted-overlay'
 import { NbViewportRulerAdapter } from '../adapter/viewport-ruler-adapter'
+import { NB_DOCUMENT } from '../../../theme.options'
+import { NbPlatform } from '../platform/platform-service'
+import { NbLayoutDirection } from '../../../services/direction.service'
+import { NbGlobalLogicalPosition } from './position-helper'
 import {
     NbConnectedOverlayPositionChange,
     NbConnectedPosition,
@@ -15,8 +19,6 @@ import {
     NbOverlayRef,
     NbPositionStrategy
 } from './mapping'
-import { NbGlobalLogicalPosition } from './position-helper'
-import { NB_DOCUMENT, NbPlatform, NbLayoutDirection } from '@liquid-js/lyr-core/base'
 
 export type NbAdjustmentValues = 'noop' | 'clockwise' | 'counterclockwise' | 'vertical' | 'horizontal'
 export enum NbAdjustment {

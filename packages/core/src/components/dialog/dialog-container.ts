@@ -13,8 +13,9 @@ import {
     viewChild
 } from '@angular/core'
 
+import { NbComponentPortal, NbPortalOutletDirective, NbTemplatePortal } from '../cdk/overlay/mapping'
+import { NbFocusTrap, NbFocusTrapFactoryService } from '../cdk/a11y/focus-trap'
 import { NbDialogConfig } from './dialog-config'
-import { NbComponentPortal, NbPortalOutletDirective, NbTemplatePortal, NbFocusTrap, NbFocusTrapFactoryService } from '@liquid-js/lyr-core/cdk'
 
 /**
  * The element a dialog's content renders in: it carries the dialog's role and ARIA attributes, and traps and

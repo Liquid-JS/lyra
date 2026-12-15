@@ -8,12 +8,17 @@ import {
     linkedSignal,
     viewChild
 } from '@angular/core'
-import { NbCalendarComponent, NbBaseCalendarComponent } from '@liquid-js/lyr-core/calendar'
-import { NbSelectedTimePayload, NbTimePickerComponent } from '@liquid-js/lyr-core/timepicker'
-import { NbDateService, NbCalendarTimeModelService, NbCalendarSize, NbCalendarActionsComponent } from '@liquid-js/lyr-core/calendar-kit'
-import { NbPortalOutletDirective } from '@liquid-js/lyr-core/cdk'
-import { NbCardComponent, NbCardBodyComponent, NbCardFooterComponent } from '@liquid-js/lyr-core/card'
-import { ɵconvertToOptionalBoolProperty as convertToOptionalBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { NbCalendarComponent } from '../calendar/calendar.component'
+import { NbBaseCalendarComponent } from '../calendar/base-calendar.component'
+import { NbSelectedTimePayload } from '../timepicker/model'
+import { NbTimePickerComponent } from '../timepicker/timepicker.component'
+import { NbDateService } from '../calendar-kit/services/date.service'
+import { NbCalendarTimeModelService } from '../calendar-kit/services/calendar-time-model.service'
+import { NbCalendarSize } from '../calendar-kit/model'
+import { NbCalendarActionsComponent } from '../calendar-kit/components/calendar-actions/calendar-actions.component'
+import { NbPortalOutletDirective } from '../cdk/overlay/mapping'
+import { NbCardComponent, NbCardBodyComponent, NbCardFooterComponent } from '../card/card.component'
+import { convertToOptionalBoolProperty, NbBooleanInput } from '../helpers'
 
 /**
  * A calendar with a time picker beside it, which `nb-date-timepicker` opens: the date and time are edited together

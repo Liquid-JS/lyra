@@ -19,8 +19,16 @@ import {
 } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 
-import { injectNbDefaults, NbStatusService, NbComponentShape, NbComponentSize, NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, injectNbTexts, NbLocalize, nbFormatList, ɵsameControlValue as sameControlValue, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
-import { NbIconComponent, NbIconConfig } from '@liquid-js/lyr-core/icon'
+import { injectNbDefaults } from '../component-defaults'
+import { NbStatusService } from '../../services/status.service'
+import { NbComponentShape } from '../component-shape'
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { convertToBoolProperty, NbBooleanInput, sameControlValue } from '../helpers'
+import { enableTransitionsAfterRender } from '../shared/transition'
+import { injectNbTexts, NbLocalize, nbFormatList } from '../../services/texts.service'
+import { NbValidationRef } from '../validation-ref'
+import { NbIconComponent, NbIconConfig } from '../icon/icon.component'
 
 /** @internal */
 declare const $localize: NbLocalize

@@ -3,7 +3,7 @@ import { NavigationEnd, Router } from '@angular/router'
 import { Observable } from 'rxjs'
 
 import { filter, pairwise, startWith, map } from 'rxjs/operators'
-import { ɵgetPathPartOfUrl as getPathPartOfUrl } from '@liquid-js/lyr-core/base'
+import { getPathPartOfUrl } from '../url-path'
 
 /**
  * Tells the layout when to scroll back to the top: when a navigation ends on another path than the previous one, so

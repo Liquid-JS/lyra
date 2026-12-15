@@ -1,5 +1,6 @@
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { type NbValidationError, type NbValidationMessage } from '../component-validation'
 import { nbValidationParam } from './validation-options'
-import { injectNbTexts, NbLocalize, type NbValidationError, type NbValidationMessage } from '@liquid-js/lyr-core/base'
 
 /** @internal */
 declare const $localize: NbLocalize

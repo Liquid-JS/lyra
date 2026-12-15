@@ -1,4 +1,4 @@
-import { NbComponentOrCustomStatus } from '@liquid-js/lyr-core/base'
+import { NbComponentOrCustomStatus } from '../component-status'
 
 /**
  * An `nb-chat-form`, for the chat it's in, which gives it its status. Querying this instead of the form component keeps

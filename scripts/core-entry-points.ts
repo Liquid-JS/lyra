@@ -9,11 +9,11 @@ import * as ts from 'typescript'
  *
  * Writes what follows from the list below: the package's `exports`, which name the entry points for the library builder,
  * their paths in `tsconfig.json` and `tsconfig.dist.json`, and the root `public-api.ts`. With `--check`, it fails
- * instead when one isn't up to date, and in both modes when a file imports another entry point's file by a relative
- * path (the code would be copied into both), imports the package root from inside it, or when an entry point a page
- * with buttons alone loads imports `@angular/forms`.
+ * instead when one isn't up to date, and in both modes when a file other than an entry file imports one of the
+ * package's entry points (it imports the file that declares what it uses, so it loads only that), or when an entry point
+ * a page with buttons alone loads reaches `@angular/forms` through the files it imports.
  *
- * Code another entry point needs but apps don't is exported from its entry file with a `ɵ` prefix.
+ * The library builder puts the files several entry points import in chunks they share.
  */
 const root = resolve(import.meta.dirname, '..')
 const src = join(root, 'packages/core/src')
@@ -23,8 +23,8 @@ const PACKAGE = '@liquid-js/lyr-core'
 const MERGED: Record<string, string> = { tag: 'tag-list' }
 
 /**
- * Entry points a page with buttons, tags or a plain `nbInput` alone loads, which mustn't import `@angular/forms`: a
- * bundler can't split an entry point's code, so a form control's import there loads the forms on every such page, when
+ * Entry points a page with buttons, tags or a plain `nbInput` alone loads, which mustn't reach `@angular/forms`: the
+ * files an entry point imports load with it, so a form control's import there loads the forms on every such page, when
  * another page uses forms.
  */
 const WITHOUT_FORMS = ['base', 'icon', 'button', 'input', 'tag']
@@ -124,32 +124,58 @@ function resolveImport(from: string, specifier: string): string | undefined {
 const problems = new Array<string>()
 const check = process.argv.includes('--check')
 
-// Imports stay inside their entry point, or go through another's package name.
+const entryFiles = new Set([...eps.values()].map(({ entry }) => entry))
+/** Each file's imports of the package's other files, and the files that import `@angular/forms`, by their paths in `src`. */
+const fileImports = new Map<string, string[]>()
+const formsImporters = new Set<string>()
+
+// Files import the files that declare what they use; only entry files re-export other entry points.
 for (const path of sources(src)) {
     const file = relative(src, path)
     if (file === 'public-api.ts') {
         continue
     }
-    const own = entryPointOf(file)
-    if (!own) {
+    if (!entryPointOf(file)) {
         problems.push(`packages/core/src/${file}: belongs to no entry point.`)
         continue
     }
+    const local = new Array<string>()
     // The code's imports, and dynamic ones, not those in comments, e.g. a playground story's, which import as an app does.
     const { importedFiles } = ts.preProcessFile(readFileSync(path, 'utf8'), true, true)
     for (const { fileName: specifier } of importedFiles) {
-        if (specifier === PACKAGE) {
-            problems.push(`packages/core/src/${file}: imports ${PACKAGE} from inside it; import the entry point instead.`)
+        if (specifier === PACKAGE || (specifier.startsWith(`${PACKAGE}/`) && !entryFiles.has(file))) {
+            problems.push(`packages/core/src/${file}: imports ${specifier} from inside the package; import the file instead.`)
         } else if (specifier.startsWith('.')) {
             const target = resolveImport(path, specifier)
-            const other = target && entryPointOf(relative(src, target))
-            if (other && other !== own) {
-                problems.push(`packages/core/src/${file}: imports ${specifier}, of ${PACKAGE}/${other}, by its path; import ${PACKAGE}/${other}.`)
+            if (target) {
+                local.push(relative(src, target))
             }
-        } else if (specifier === `${PACKAGE}/${own}`) {
-            problems.push(`packages/core/src/${file}: imports its own entry point, ${specifier}; import the file.`)
-        } else if (specifier.startsWith('@angular/forms') && WITHOUT_FORMS.includes(own)) {
-            problems.push(`packages/core/src/${file}: imports ${specifier} into ${PACKAGE}/${own}, which pages without forms load.`)
+        } else if (specifier.startsWith('@angular/forms')) {
+            formsImporters.add(file)
+        }
+    }
+    fileImports.set(file, local)
+}
+
+// The entry points pages without forms load reach no file that imports @angular/forms.
+for (const name of WITHOUT_FORMS) {
+    const entry = eps.get(name)?.entry
+    const via = new Map<string, string>()
+    const queue = entry ? [entry] : []
+    for (let file = queue.shift(); file; file = queue.shift()) {
+        if (formsImporters.has(file)) {
+            const chain = [file]
+            for (let at = via.get(file); at; at = via.get(at)) {
+                chain.unshift(at)
+            }
+            problems.push(`${PACKAGE}/${name}, which pages without forms load, reaches @angular/forms: ${chain.join(' → ')}.`)
+            break
+        }
+        for (const next of fileImports.get(file) ?? []) {
+            if (next !== entry && !via.has(next)) {
+                via.set(next, file)
+                queue.push(next)
+            }
         }
     }
 }

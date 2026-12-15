@@ -12,12 +12,15 @@ import {
     WritableSignal
 } from '@angular/core'
 
-import { injectNbDefaults, NbComponentSize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
-import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { NbInputDirective } from '@liquid-js/lyr-core/input'
-import { NbOptionComponent } from '@liquid-js/lyr-core/option'
-import { NbSelectComponent } from '@liquid-js/lyr-core/select'
+import { injectNbDefaults } from '../component-defaults'
+import { NbComponentSize } from '../component-size'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { NbButtonComponent } from '../button/button.component'
+import { NbIconComponent } from '../icon/icon.component'
+import { NbInputDirective } from '../input/input.directive'
+import { NbOptionComponent } from '../option/option.component'
+import { NbSelectComponent } from '../select/select.component'
 
 /** @internal */
 declare const $localize: NbLocalize

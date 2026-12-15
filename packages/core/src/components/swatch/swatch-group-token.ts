@@ -1,5 +1,6 @@
 import { InjectionToken, Signal } from '@angular/core'
-import type { NbComponentShape, NbComponentSize } from '@liquid-js/lyr-core/base'
+import type { NbComponentShape } from '../component-shape'
+import type { NbComponentSize } from '../component-size'
 
 /** A swatch as its group sees it. */
 export interface NbSwatchOption {

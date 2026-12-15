@@ -4,19 +4,15 @@ import { filter } from 'rxjs/operators'
 
 import { RouterLink } from '@angular/router'
 import { NgTemplateOutlet } from '@angular/common'
-import {
-    ɵbelowBreakpoint as belowBreakpoint,
-    ɵconvertToBoolProperty as convertToBoolProperty,
-    injectNbTexts,
-    NbLocalize,
-    NbBooleanInput,
-    NbComponentSize,
-    NbComponentOrCustomStatus
-} from '@liquid-js/lyr-core/base'
-import { NbBadgePosition, NbBadgeComponent } from '@liquid-js/lyr-core/badge'
-import { NbContextMenuDirective } from '@liquid-js/lyr-core/context-menu'
-import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { NbMenuItem, NbMenuService } from '@liquid-js/lyr-core/menu'
+import { belowBreakpoint } from '../shared/breakpoint'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NbBadgePosition, NbBadgeComponent } from '../badge/badge.component'
+import { NbContextMenuDirective } from '../context-menu/context-menu.directive'
+import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
+import { NbMenuItem, NbMenuService } from '../menu/menu.service'
 
 declare const $localize: NbLocalize
 

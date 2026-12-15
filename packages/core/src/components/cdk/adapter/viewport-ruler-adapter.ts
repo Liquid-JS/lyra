@@ -2,7 +2,8 @@ import { inject, Service } from '@angular/core'
 import { ViewportRuler } from '@angular/cdk/overlay'
 import { map } from 'rxjs/operators'
 
-import { NbLayoutRulerService, NbLayoutScrollService, NbScrollPosition } from '@liquid-js/lyr-core/base'
+import { NbLayoutRulerService } from '../../../services/ruler.service'
+import { NbLayoutScrollService, NbScrollPosition } from '../../../services/scroll.service'
 
 /** The CDK's viewport ruler, measuring the layout's scroll container instead of the window when there's a layout. */
 @Service()

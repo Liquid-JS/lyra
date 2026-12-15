@@ -1,8 +1,9 @@
 import { ComponentRef } from '@angular/core'
 import { Observable, Subject } from 'rxjs'
 
+import { disposeAfterBackdrop } from '../cdk/overlay/overlay-backdrop'
+import { NbOverlayRef } from '../cdk/overlay/mapping'
 import { animateDialog } from './dialog-animation'
-import { disposeAfterBackdrop, NbOverlayRef } from '@liquid-js/lyr-core/cdk'
 
 /**
  * A dialog `NbDialogService.open` opened: `close` closes it with a result, which `onClose` emits, `componentRef` is

@@ -4,20 +4,16 @@ import { NgTemplateOutlet } from '@angular/common'
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router'
 import { filter } from 'rxjs/operators'
 
+import { NbBadgeComponent } from '../badge/badge.component'
+import { belowBreakpoint } from '../shared/breakpoint'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NbButtonComponent } from '../button/button.component'
+import { NbContextMenuDirective } from '../context-menu/context-menu.directive'
+import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
+import { NbMenuItem, NbMenuService } from '../menu/menu.service'
 import { activeLinkOptionsOf, NbActiveLinkOptionsPipe } from './active-link-options.pipe'
-import { NbBadgeComponent } from '@liquid-js/lyr-core/badge'
-import {
-    ɵbelowBreakpoint as belowBreakpoint,
-    ɵconvertToBoolProperty as convertToBoolProperty,
-    injectNbTexts,
-    NbLocalize,
-    NbBooleanInput,
-    NbComponentOrCustomStatus
-} from '@liquid-js/lyr-core/base'
-import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbContextMenuDirective } from '@liquid-js/lyr-core/context-menu'
-import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { NbMenuItem, NbMenuService } from '@liquid-js/lyr-core/menu'
 
 let nextMenuId = 0
 

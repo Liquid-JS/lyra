@@ -1,6 +1,6 @@
 import { Component, computed, ElementRef, inject, input, Signal, signal } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 
 let lastOptionGroupId = 0
 

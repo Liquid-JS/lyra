@@ -15,9 +15,14 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 
 import { skip } from 'rxjs/operators'
+import { NbDynamicOverlay, NbDynamicOverlayController } from '../cdk/overlay/dynamic/dynamic-overlay'
+import { NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler } from '../cdk/overlay/dynamic/dynamic-overlay-handler'
+import { NbAdjustment, NbPosition, NbPositionValues, NbAdjustmentValues } from '../cdk/overlay/overlay-position'
+import { NbOverlayContent } from '../cdk/overlay/overlay-service'
+import { NbTrigger, NbTriggerValues } from '../cdk/overlay/overlay-trigger'
+import { NbOverlayConfig } from '../cdk/overlay/mapping'
+import { convertToBoolProperty, convertToOptionalBoolProperty, NbBooleanInput } from '../helpers'
 import { NbPopoverComponent } from './popover.component'
-import { NbDynamicOverlay, NbDynamicOverlayController, NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler, NbAdjustment, NbPosition, NbPositionValues, NbAdjustmentValues, NbOverlayContent, NbTrigger, NbTriggerValues, NbOverlayConfig } from '@liquid-js/lyr-core/cdk'
-import { ɵconvertToBoolProperty as convertToBoolProperty, ɵconvertToOptionalBoolProperty as convertToOptionalBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 let lastPopoverId = 0
 

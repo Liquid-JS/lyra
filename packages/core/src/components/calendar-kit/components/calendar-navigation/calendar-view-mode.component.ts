@@ -2,9 +2,9 @@ import { Component, DestroyRef, inject, input, output } from '@angular/core'
 import { NbCalendarViewMode, NbCalendarViewModeValues } from '../../model'
 import { NbCalendarYearModelService } from '../../services/calendar-year-model.service'
 import { NbDateService } from '../../services/date.service'
-import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { NbButtonComponent } from '../../../button/button.component'
+import { NbIconComponent } from '../../../icon/icon.component'
+import { convertToBoolProperty, NbBooleanInput } from '../../../helpers'
 
 /**
  * A calendar's title: the month and year, the year or the years shown, as a button that changes the view.

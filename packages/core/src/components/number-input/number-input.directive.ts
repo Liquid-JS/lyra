@@ -1,8 +1,9 @@
 import { Directive, effect, ElementRef, forwardRef, inject, input, numberAttribute, untracked } from '@angular/core'
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms'
 
-import { ɵNbNumberInputRef as NbNumberInputRef } from '@liquid-js/lyr-core/base'
-import { injectNbValidationMessage, ɵnbValidationError as nbValidationError } from '@liquid-js/lyr-core/validation'
+import { NbNumberInputRef } from '../number-input-ref'
+import { injectNbValidationMessage } from '../validation/validation-messages'
+import { nbValidationError } from '../validation/validation-texts'
 
 // Clears floating point noise, e.g. 0.07 * 100 = 7.000000000000001.
 const round = (value: number) => Number(value.toPrecision(12))

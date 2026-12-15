@@ -1,8 +1,9 @@
 import { Component, computed, DestroyRef, inject, input, output } from '@angular/core'
 
+import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues } from '../calendar-kit/model'
+import { NbDateService } from '../calendar-kit/services/date.service'
 import { NbCalendarRange } from './calendar-range.component'
 import { NbBaseCalendarRangeCell } from './base-calendar-range-cell'
-import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues, NbDateService } from '@liquid-js/lyr-core/calendar-kit'
 
 @Component({
     selector: 'nb-calendar-range-year-cell',

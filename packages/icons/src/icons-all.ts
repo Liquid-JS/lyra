@@ -1,7 +1,7 @@
 import { EnvironmentProviders } from '@angular/core'
 
 import { NB_ICON_LOADERS } from './generated/loaders'
-import { NbIconsConfig, provideNbIconSet } from '@liquid-js/lyr-icons'
+import { NbIconsConfig, provideNbIconSet } from './icons.module'
 
 /**
  * Registers the icons as the default icon pack, named `icons`, with `extra`

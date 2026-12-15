@@ -11,7 +11,7 @@ import {
     input,
     TemplateRef
 } from '@angular/core'
-import { injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 
 /** @internal */
 declare const $localize: NbLocalize

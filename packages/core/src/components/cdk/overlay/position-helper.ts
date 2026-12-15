@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core'
 
-import { NbLayoutDirectionService } from '@liquid-js/lyr-core/base'
+import { NbLayoutDirectionService } from '../../../services/direction.service'
 
 export enum NbGlobalLogicalPosition {
     TOP_START = 'top-start',

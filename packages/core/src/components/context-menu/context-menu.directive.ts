@@ -16,10 +16,14 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { filter } from 'rxjs/operators'
 
+import { NbDynamicOverlay, NbDynamicOverlayController } from '../cdk/overlay/dynamic/dynamic-overlay'
+import { NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler } from '../cdk/overlay/dynamic/dynamic-overlay-handler'
+import { NbOverlayConfig } from '../cdk/overlay/mapping'
+import { NbAdjustment, NbAdjustmentValues, NbPosition, NbPositionValues } from '../cdk/overlay/overlay-position'
+import { NbTrigger, NbTriggerValues } from '../cdk/overlay/overlay-trigger'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbMenuItem, NbMenuService } from '../menu/menu.service'
 import { NbContextMenuComponent } from './context-menu.component'
-import { NbDynamicOverlay, NbDynamicOverlayController, NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler, NbOverlayConfig, NbAdjustment, NbAdjustmentValues, NbPosition, NbPositionValues, NbTrigger, NbTriggerValues } from '@liquid-js/lyr-core/cdk'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NbMenuItem, NbMenuService } from '@liquid-js/lyr-core/menu'
 
 export interface NbContextMenuContext {
     items: NbMenuItem[]

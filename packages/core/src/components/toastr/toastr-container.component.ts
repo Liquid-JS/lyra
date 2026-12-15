@@ -1,9 +1,9 @@
 import { AnimationCallbackEvent, Component, computed, inject, input, viewChildren } from '@angular/core'
 
+import { NbLayoutDirectionService } from '../../services/direction.service'
+import { NbGlobalPosition, NbPositionHelper } from '../cdk/overlay/position-helper'
 import { NbToastComponent } from './toast.component'
 import { NbToast } from './model'
-import { NbLayoutDirectionService } from '@liquid-js/lyr-core/base'
-import { NbGlobalPosition, NbPositionHelper } from '@liquid-js/lyr-core/cdk'
 
 const SLIDE_DURATION = 100
 

@@ -13,10 +13,10 @@ import {
     viewChild
 } from '@angular/core'
 
+import { enableTransitionsAfterRender } from '../shared/transition'
 import { NbPrefixDirective } from './prefix.directive'
 import { NbSuffixDirective } from './suffix.directive'
 import { NbFormFieldControl, NbFormControlState, NbFormFieldControlConfig } from './form-field-control'
-import { ɵenableTransitionsAfterRender as enableTransitionsAfterRender } from '@liquid-js/lyr-core/base'
 
 export type NbFormControlAddon = 'prefix' | 'suffix'
 

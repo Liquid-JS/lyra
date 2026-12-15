@@ -1,7 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common'
 import { Component, input, computed } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentOrCustomStatus, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 
 /** @internal */
 declare const $localize: NbLocalize

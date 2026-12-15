@@ -1,4 +1,4 @@
-import { injectNbTexts, NbLocalize, NbTexts } from '@liquid-js/lyr-core/base'
+import { injectNbTexts, NbLocalize, NbTexts } from '../../services/texts.service'
 
 /** @internal */
 declare const $localize: NbLocalize

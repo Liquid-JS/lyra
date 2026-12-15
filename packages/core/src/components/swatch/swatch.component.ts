@@ -1,7 +1,8 @@
 import { Component, computed, ElementRef, inject, input, OnInit, signal, viewChild } from '@angular/core'
 
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NB_SWATCH_GROUP } from './swatch-group-token'
-import { injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /** @internal */
 declare const $localize: NbLocalize

@@ -1,6 +1,9 @@
 import { Component, computed, Directive, input, linkedSignal } from '@angular/core'
 
-import { injectNbDefaults, NbBooleanInput, NbCardAppearance, NbComponentSize, NbComponentOrCustomStatus, NbComponentStatus, ɵconvertToBoolProperty as convertToBoolProperty } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbCardAppearance } from '../component-defaults'
+import { NbBooleanInput, convertToBoolProperty } from '../helpers'
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus, NbComponentStatus } from '../component-status'
 
 /**
  * The header of an `nb-card`, coloured by the card's `status`.

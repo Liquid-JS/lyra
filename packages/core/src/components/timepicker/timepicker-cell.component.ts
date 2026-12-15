@@ -9,8 +9,9 @@ import {
     untracked,
     viewChild
 } from '@angular/core'
+import { NbPlatform } from '../cdk/platform/platform-service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbSelectedTimeModel } from './model'
-import { NbPlatform, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 @Component({
     selector: 'nb-timepicker-cell',

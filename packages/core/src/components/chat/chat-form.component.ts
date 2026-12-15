@@ -12,11 +12,14 @@ import {
 } from '@angular/core'
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser'
 
+import { NbComponentOrCustomStatus } from '../component-status'
+import { isComposing } from '../cdk/keycodes/keycodes'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbIconComponent } from '../icon/icon.component'
+import { NbInputDirective } from '../input/input.directive'
+import { NbButtonComponent } from '../button/button.component'
 import { NbChatFormRef } from './chat-form-ref'
-import { NbComponentOrCustomStatus, ɵisComposing as isComposing, injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { NbInputDirective } from '@liquid-js/lyr-core/input'
-import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 
 /** @internal */
 declare const $localize: NbLocalize

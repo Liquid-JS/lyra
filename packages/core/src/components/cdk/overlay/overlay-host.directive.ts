@@ -2,9 +2,9 @@ import { DestroyRef, Directive, ElementRef, inject } from '@angular/core'
 
 import { nbAdaptedOverlayProviders } from '../adapter/adapted-overlay'
 import { NbOverlayContainerAdapter } from '../adapter/overlay-container-adapter'
+import { NbOverlayHosts } from '../../overlay-hosts'
 import { NbOverlayService } from './overlay-service'
 import { NbPositionBuilderService } from './overlay-position'
-import { NbOverlayHosts } from '@liquid-js/lyr-core/base'
 
 /**
  * Shows the overlays of the components inside it, such as select options, autocompletes, datepickers, popovers and

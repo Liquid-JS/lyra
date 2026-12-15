@@ -17,11 +17,15 @@ import {
     ViewChild
 } from '@angular/core'
 import { CDK_TABLE, CdkNoDataRow, CdkRowDef, CdkTableDataSourceInput } from '@angular/cdk/table'
+import { injectNbDefaults, NbContainerAppearance } from '../component-defaults'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbCheckboxComponent } from '../checkbox/checkbox.component'
+import { NbSpinnerComponent } from '../spinner/spinner.component'
+import { NbCellDefDirective, NbCellDirective, NbColumnDefDirective, NbHeaderCellDefDirective, NbHeaderCellDirective, NbTableRowContext } from '../cdk/table/cell'
+import { NbCellOutletDirective, NbDataRowOutletDirective, NbFooterRowOutletDirective, NbHeaderRowOutletDirective, NbNoDataRowOutletDirective } from '../cdk/table/row'
+import { NB_TABLE_PROVIDERS, NbTable } from '../cdk/table/table'
 import { NbTableDataSource } from './table-data-source'
-import { injectNbDefaults, NbContainerAppearance, injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NbCheckboxComponent } from '@liquid-js/lyr-core/checkbox'
-import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
-import { NbCellDefDirective, NbCellDirective, NbColumnDefDirective, NbHeaderCellDefDirective, NbHeaderCellDirective, NbTableRowContext, NbCellOutletDirective, NbDataRowOutletDirective, NbFooterRowOutletDirective, NbHeaderRowOutletDirective, NbNoDataRowOutletDirective, NB_TABLE_PROVIDERS, NbTable } from '@liquid-js/lyr-core/cdk-table'
 
 /** @internal */
 declare const $localize: NbLocalize

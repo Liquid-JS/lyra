@@ -1,4 +1,4 @@
-import { ɵgetPathPartOfUrl as getPathPartOfUrl } from '@liquid-js/lyr-core/base'
+import { getPathPartOfUrl } from '../url-path'
 
 export function isUrlPathEqual(path: string, link?: string) {
     // Location.path() reports the root as '' while menu links use '/'; trailing slashes don't change the page.

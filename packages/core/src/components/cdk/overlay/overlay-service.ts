@@ -9,8 +9,9 @@ import {
 
 import { NbScrollStrategyOptions } from '../adapter/block-scroll-strategy-adapter'
 import { NbOverlay } from '../adapter/adapted-overlay'
+import { NbComponentContext, setComponentContext } from '../../component-context'
+import { NbLayoutDirectionService } from '../../../services/direction.service'
 import { NbComponentPortal, NbComponentType, NbOverlayConfig, NbOverlayRef } from './mapping'
-import { NbComponentContext, NbLayoutDirectionService, setComponentContext } from '@liquid-js/lyr-core/base'
 
 export type NbOverlayContent = Type<unknown> | TemplateRef<unknown> | string
 

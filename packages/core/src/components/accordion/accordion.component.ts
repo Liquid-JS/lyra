@@ -1,5 +1,6 @@
 import { Component, input, linkedSignal } from '@angular/core'
-import { injectNbDefaults, NbContainerAppearance, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { injectNbDefaults, NbContainerAppearance } from '../component-defaults'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 
 /**
  * What the accordion needs from its items, which register themselves.

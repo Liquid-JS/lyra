@@ -1,6 +1,7 @@
 import { InjectionToken } from '@angular/core'
 
-import { NbFocusableOption, ɵNbHighlightableOption as NbHighlightableOption } from '@liquid-js/lyr-core/cdk'
+import { NbFocusableOption } from '../cdk/a11y/focus-key-manager'
+import { NbHighlightableOption } from '../cdk/a11y/descendant-key-manager'
 
 /**
  * An entry the keyboard moves through in an option list: an option, or the row of a nested option.

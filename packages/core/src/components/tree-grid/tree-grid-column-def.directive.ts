@@ -1,5 +1,6 @@
 import { Directive, Input, input, OnChanges } from '@angular/core'
-import { ɵNbCdkColumnDef as NbCdkColumnDef, NB_SORT_HEADER_COLUMN_DEF, NbColumnDefDirective } from '@liquid-js/lyr-core/cdk-table'
+import { NbCdkColumnDef } from '../cdk/table/type-mappings'
+import { NB_SORT_HEADER_COLUMN_DEF, NbColumnDefDirective } from '../cdk/table/cell'
 
 function parseViewportWidth(value?: number | string | null): number | undefined {
     return !value && value !== 0 ? undefined : parseInt(value as string, 10)

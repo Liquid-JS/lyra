@@ -11,8 +11,16 @@ import {
 } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 
-import { injectNbDefaults, NbStatusService, NbLayoutDirectionService, NbComponentOrCustomStatus, NbComponentSize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵfocusOnClick as focusOnClick, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { injectNbDefaults } from '../component-defaults'
+import { NbStatusService } from '../../services/status.service'
+import { NbLayoutDirectionService } from '../../services/direction.service'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NbComponentSize } from '../component-size'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { focusOnClick } from '../shared/focus'
+import { enableTransitionsAfterRender } from '../shared/transition'
+import { NbValidationRef } from '../validation-ref'
+import { NbIconComponent } from '../icon/icon.component'
 
 let lastToggleId = 0
 

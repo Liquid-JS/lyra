@@ -1,7 +1,9 @@
 import { Directive, Input, OnChanges, SimpleChanges, inject } from '@angular/core'
 import { CdkNoDataRow } from '@angular/cdk/table'
+import { NbCdkCellDef, NbCdkFooterCellDef, NbCdkFooterRowDef, NbCdkHeaderCellDef, NbCdkHeaderRowDef, NbCdkRowDef } from '../cdk/table/type-mappings'
+import { NbCellDefDirective, NbFooterCellDefDirective, NbHeaderCellDefDirective } from '../cdk/table/cell'
+import { NbFooterRowDefDirective, NbHeaderRowDefDirective, NbRowDefDirective } from '../cdk/table/row'
 import { NbColumnsService } from './tree-grid-columns.service'
-import { ɵNbCdkCellDef as NbCdkCellDef, ɵNbCdkFooterCellDef as NbCdkFooterCellDef, ɵNbCdkFooterRowDef as NbCdkFooterRowDef, ɵNbCdkHeaderCellDef as NbCdkHeaderCellDef, ɵNbCdkHeaderRowDef as NbCdkHeaderRowDef, ɵNbCdkRowDef as NbCdkRowDef, NbCellDefDirective, NbFooterCellDefDirective, NbHeaderCellDefDirective, NbFooterRowDefDirective, NbHeaderRowDefDirective, NbRowDefDirective } from '@liquid-js/lyr-core/cdk-table'
 
 export interface NbTreeGridResponsiveRowDef {
     hideColumn(column: string): void

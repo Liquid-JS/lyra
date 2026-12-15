@@ -1,9 +1,10 @@
 import { Component, computed, ElementRef, forwardRef, inject, input, linkedSignal, model, output, Type, untracked } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 
+import { NB_CALENDAR_MARKS } from '../calendar-kit/calendar-marks'
+import { NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode } from '../calendar-kit/model'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbBaseCalendarComponent } from './base-calendar.component'
-import { NB_CALENDAR_MARKS, NbCalendarCell, NbCalendarSize, NbCalendarViewMode, NbCalendarSizeValues, NbCalendarViewModeValues, NbCalendarPickerMode } from '@liquid-js/lyr-core/calendar-kit'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /**
  * Picks a date from a grid of days, months or years.

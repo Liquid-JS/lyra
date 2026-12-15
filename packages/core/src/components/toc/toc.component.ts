@@ -1,7 +1,8 @@
 import { DOCUMENT, isPlatformBrowser, NgTemplateOutlet } from '@angular/common'
 import { Component, computed, DestroyRef, effect, inject, input, PLATFORM_ID, signal } from '@angular/core'
 import { Router, RouterLink, UrlTree } from '@angular/router'
-import { injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 
 /** @internal */
 declare const $localize: NbLocalize

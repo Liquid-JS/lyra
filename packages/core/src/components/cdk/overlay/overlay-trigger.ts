@@ -13,7 +13,8 @@ import {
     takeWhile,
     tap
 } from 'rxjs/operators'
-import { NB_DOCUMENT, ɵisComposing as isComposing } from '@liquid-js/lyr-core/base'
+import { NB_DOCUMENT } from '../../../theme.options'
+import { isComposing } from '../keycodes/keycodes'
 
 export type NbTriggerValues = 'noop' | 'click' | 'hover' | 'hint' | 'focus'
 export enum NbTrigger {

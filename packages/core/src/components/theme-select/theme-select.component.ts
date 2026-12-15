@@ -1,9 +1,13 @@
 import { Component, computed, inject, input } from '@angular/core'
 
-import { NbComponentSize, NbComponentOrCustomStatus, NB_SYSTEM_THEME, NbContentSize, NbThemeService, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
-import { NbOptionComponent } from '@liquid-js/lyr-core/option'
-import { NbSelectComponent } from '@liquid-js/lyr-core/select'
-import { NbButtonGroupComponent, NbButtonToggleDirective } from '@liquid-js/lyr-core/button-group'
+import { NbComponentSize } from '../component-size'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NB_SYSTEM_THEME, NbContentSize, NbThemeService } from '../../services/theme.service'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { NbOptionComponent } from '../option/option.component'
+import { NbSelectComponent } from '../select/select.component'
+import { NbButtonGroupComponent } from '../button-group/button-group.component'
+import { NbButtonToggleDirective } from '../button-group/button-toggle.directive'
 
 /** @internal */
 declare const $localize: NbLocalize

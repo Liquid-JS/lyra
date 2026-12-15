@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core'
 import { injectNbCalendarTexts } from '../../calendar-texts'
-import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { ɵconvertToOptionalBoolProperty as convertToOptionalBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
+import { NbButtonComponent } from '../../../button/button.component'
+import { convertToOptionalBoolProperty, NbBooleanInput } from '../../../helpers'
 
 /**
  * The buttons under a calendar with a time: one that sets the current time, shown with `showCurrentTimeButton`, and

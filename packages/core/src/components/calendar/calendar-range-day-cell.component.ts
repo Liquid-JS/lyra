@@ -1,8 +1,10 @@
 import { Component, computed, DestroyRef, inject, InjectionToken, input, output } from '@angular/core'
 
-import { NbCalendarRange } from './calendar-range.component'
+import { NB_CALENDAR_MARKS, NbCalendarMarks } from '../calendar-kit/calendar-marks'
+import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues } from '../calendar-kit/model'
+import { NbDateService } from '../calendar-kit/services/date.service'
 import { NbBaseCalendarRangeCell } from './base-calendar-range-cell'
-import { NB_CALENDAR_MARKS, NbCalendarCell, NbCalendarMarks, NbCalendarSize, NbCalendarSizeValues, NbDateService } from '@liquid-js/lyr-core/calendar-kit'
+import { NbCalendarRange } from './calendar-range.component'
 
 @Component({
     selector: 'nb-calendar-range-day-cell',

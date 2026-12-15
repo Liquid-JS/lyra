@@ -2,7 +2,7 @@ import { TemplateRef, InjectionToken, ViewContainerRef } from '@angular/core'
 // Do not remove (TS4023).
 // eslint-disable-next-line
 import { ComponentType } from '@angular/cdk/overlay';
-import { NbComponentType } from '@liquid-js/lyr-core/cdk'
+import { NbComponentType } from '../cdk/overlay/mapping'
 
 export enum NbWindowState {
     /** Collapsed to its header, docked at the bottom of the page. */

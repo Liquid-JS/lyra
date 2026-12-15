@@ -1,7 +1,7 @@
 import { Injector, NgZone, inject, Service } from '@angular/core'
 import { FocusTrap, FocusTrapFactory, InteractivityChecker } from '@angular/cdk/a11y'
 
-import { NB_DOCUMENT } from '@liquid-js/lyr-core/base'
+import { NB_DOCUMENT } from '../../../theme.options'
 
 /**
  * The CDK's focus trap, remembering the element focused when it was created so `restoreFocus` can return to it.

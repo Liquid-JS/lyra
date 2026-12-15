@@ -1,8 +1,8 @@
 import { InjectionToken, Signal } from '@angular/core'
 
+import { NbComponentSize } from '../component-size'
 import type { NbOptionComponent } from './option.component'
 import type { NbOptionNestedComponent } from './option-nested.component'
-import { NbComponentSize } from '@liquid-js/lyr-core/base'
 
 /** What options ask the select they're in; `nb-select` is one. */
 export interface NbOptionParent {

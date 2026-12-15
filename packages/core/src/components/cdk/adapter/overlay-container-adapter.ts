@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core'
 import { OverlayContainer } from '@angular/cdk/overlay'
 
-import { NbOverlayHosts } from '@liquid-js/lyr-core/base'
+import { NbOverlayHosts } from '../../overlay-hosts'
 
 /** The CDK's overlay container under Lyra's name. */
 @Service({ autoProvided: false })

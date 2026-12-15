@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
 
-import { NbMenuItem, NbMenuComponent } from '@liquid-js/lyr-core/menu'
-import { NbPositionedContainerComponent, NbRenderableContainer } from '@liquid-js/lyr-core/cdk'
+import { NbMenuItem } from '../menu/menu.service'
+import { NbMenuComponent } from '../menu/menu.component'
+import { NbPositionedContainerComponent, NbRenderableContainer } from '../cdk/overlay/overlay-container'
 
 /**
  * The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.

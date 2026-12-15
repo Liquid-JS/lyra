@@ -1,5 +1,6 @@
 import { Signal, Service } from '@angular/core'
-import { NbComponentOrCustomStatus, NbComponentSize } from '@liquid-js/lyr-core/base'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { NbComponentSize } from '../component-size'
 
 /**
  * Provided by a control that an `nb-form-field` can hold, such as `nbInput` or `nb-select`, with the state the field

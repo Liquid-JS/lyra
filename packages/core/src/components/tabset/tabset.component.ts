@@ -16,11 +16,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ActivatedRoute } from '@angular/router'
 
 import { NgTemplateOutlet } from '@angular/common'
-import { NbTabContentDirective } from './tab-content.directive'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbComponentOrCustomStatus } from '../component-status'
+import { nbSwipeAcross } from '../shared/swipe-across'
+import { NbBadgePosition, NbBadgeComponent } from '../badge/badge.component'
+import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
 import { NbTabTitleDirective } from './tab-title.directive'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentOrCustomStatus, ɵnbSwipeAcross as nbSwipeAcross } from '@liquid-js/lyr-core/base'
-import { NbBadgePosition, NbBadgeComponent } from '@liquid-js/lyr-core/badge'
-import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
+import { NbTabContentDirective } from './tab-content.directive'
 
 let lastTabId = 0
 

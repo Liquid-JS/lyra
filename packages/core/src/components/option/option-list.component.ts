@@ -1,8 +1,9 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, inject, input, viewChild } from '@angular/core'
 
+import { NbComponentSize } from '../component-size'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NbPosition } from '../cdk/overlay/overlay-position'
 import { NB_OPTION_REVEAL_EVENT } from './option-reveal'
-import { NbComponentSize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NbPosition } from '@liquid-js/lyr-core/cdk'
 
 /**
  * The scrolling container of options, groups and nested options, which a select or autocomplete opens in an overlay.

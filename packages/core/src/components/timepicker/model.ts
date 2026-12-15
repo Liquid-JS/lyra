@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core'
-import type { NbTimepickerLocalizationConfig } from '@liquid-js/lyr-core/base'
+import type { NbTimepickerLocalizationConfig } from '../component-texts'
 
 export const NB_TIME_PICKER_CONFIG = new InjectionToken<NbTimePickerConfig>('NB_TIME_PICKER_CONFIG')
 
