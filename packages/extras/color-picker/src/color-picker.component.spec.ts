@@ -290,7 +290,8 @@ describe('NbColorPickerComponent', () => {
 
         await openDialog()
         expect(field.getAttribute('aria-expanded')).toBe('true')
-        expect(field.getAttribute('aria-controls')).toBe(dialog()?.closest('[id]')?.id)
+        const controlled = document.getElementById(field.getAttribute('aria-controls') ?? '')
+        expect(controlled?.contains(dialog() ?? null)).toBe(true)
         const frame = (dialog() as HTMLElement).closest('nb-color-picker-dialog') as HTMLElement
         expect(frame.getBoundingClientRect().top).toBeGreaterThan(field.getBoundingClientRect().bottom)
         expect(dialog()?.getAttribute('role')).toBe('dialog')
