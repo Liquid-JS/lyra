@@ -151,6 +151,20 @@ describe('nb-datepicker', () => {
         expect(calendar).toBeTruthy()
     })
 
+    it('should make the field a combobox that opens a dialog, and say whether it is open', () => {
+        expect(input.getAttribute('role')).toBe('combobox')
+        expect(input.getAttribute('aria-haspopup')).toBe('dialog')
+        expect(input.getAttribute('aria-expanded')).toBe('false')
+        expect(input.getAttribute('aria-controls')).toBeNull()
+
+        showDatepicker()
+        fixture.detectChanges()
+
+        expect(input.getAttribute('aria-expanded')).toBe('true')
+        const controls = input.getAttribute('aria-controls')
+        expect(controls && document.getElementById(controls)?.getAttribute('role')).toBe('dialog')
+    })
+
     it('should destroy the calendar as it closes', () => {
         showDatepicker()
         let destroyed = false

@@ -188,6 +188,7 @@ let nextDialogId = 0
 @Directive({
     selector: 'input[nbTimepicker]',
     host: {
+        'role': 'combobox',
         'aria-haspopup': 'dialog',
         '[attr.aria-expanded]': 'expanded()',
         '[attr.aria-controls]': 'expanded() ? dialogId : null',

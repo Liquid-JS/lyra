@@ -188,6 +188,7 @@ function throwNoDatepickerAdapter(): never {
 @Directive({
     selector: 'input[nbDatepicker]',
     host: {
+        'role': 'combobox',
         'aria-haspopup': 'dialog',
         '[attr.aria-expanded]': 'datepicker().expanded()',
         '[attr.aria-controls]': 'datepicker().expanded() ? datepicker().dialogId : null',

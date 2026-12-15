@@ -284,6 +284,7 @@ describe('NbColorPickerComponent', () => {
 
     it('should open the dialog below the field, which says it has one and whether it\'s open', async () => {
         await create()
+        expect(field.getAttribute('role')).toBe('combobox')
         expect(field.getAttribute('aria-haspopup')).toBe('dialog')
         expect(field.getAttribute('aria-expanded')).toBe('false')
 

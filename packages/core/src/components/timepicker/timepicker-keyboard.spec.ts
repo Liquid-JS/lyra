@@ -52,6 +52,7 @@ describe('nbTimepicker by keyboard', () => {
     })
 
     it('should open a named dialog from the field with Arrow Down, with focus on the selected hour', async () => {
+        expect(field().getAttribute('role')).toBe('combobox')
         expect(field().getAttribute('aria-haspopup')).toBe('dialog')
         expect(field().getAttribute('aria-expanded')).toBe('false')
         press(field(), 'ArrowDown')
