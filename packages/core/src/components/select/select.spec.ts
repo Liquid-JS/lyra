@@ -1617,6 +1617,8 @@ describe('NbSelectComponent - label', () => {
         const list = document.querySelector('[role="listbox"]')
         expect(list?.id).toBeTruthy()
         expect(button.getAttribute('aria-controls')).toBe(list?.id)
+        // Named as the select is.
+        expect(list?.getAttribute('aria-labelledby')).toBe('select-label')
         fixture.destroy()
     })
 

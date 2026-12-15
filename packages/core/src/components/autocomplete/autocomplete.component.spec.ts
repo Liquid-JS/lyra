@@ -319,6 +319,9 @@ describe('Component: NbAutocompleteComponent', () => {
         expect(input.getAttribute('aria-expanded')).toBe('true')
         expect(input.getAttribute('aria-controls')).toBe(list?.id)
         expect(input.hasAttribute('aria-owns')).toBe(false)
+        // One listbox, named as the field is: here by its placeholder.
+        expect(overlayContainer.querySelectorAll('[role="listbox"]').length).toBe(1)
+        expect(list?.getAttribute('aria-label')).toBe('This is test autocomplete component')
     })
 
     it('should update disabled state', () => {

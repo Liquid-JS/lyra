@@ -58,6 +58,12 @@ class NbSignalInputTestDialogComponent {
     squared = computed(() => this.number() * this.number())
 }
 
+@Component({
+    selector: 'nb-titled-test-dialog',
+    template: '<h2>Delete the file?</h2><p>It can\'t be undone.</p>'
+})
+class NbTitledTestDialogComponent {}
+
 describe('dialog-service', () => {
     let dialog: NbDialogService
     let overlayContainerService: NbOverlayContainerAdapter
@@ -105,6 +111,18 @@ describe('dialog-service', () => {
         expect(content.querySelector('.test-input')?.textContent?.trim()).toBe('10')
         expect(dialog.open(NbRenderedContentTestDialogComponent).componentRef?.location.nativeElement
             .querySelector('.test-rendered-button')).toBeTruthy()
+    })
+
+    it('should be named by its own title, unless its config says what names it', () => {
+        dialog.open(NbTitledTestDialogComponent)
+        dialog.open(NbTitledTestDialogComponent, { ariaLabelledBy: 'elsewhere' })
+        TestBed.inject(ApplicationRef).tick()
+        const [titled, configured] = Array.from(overlayContainer.querySelectorAll('nb-dialog-container'))
+
+        const title = titled.querySelector('h2')
+        expect(title?.id).toBeTruthy()
+        expect(titled.getAttribute('aria-labelledby')).toBe(title?.id)
+        expect(configured.getAttribute('aria-labelledby')).toBe('elsewhere')
     })
 
     it('should fade in as it opens, and be removed only once it has faded out', async () => {

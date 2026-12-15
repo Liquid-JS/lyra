@@ -51,6 +51,7 @@
     [multiple]="multiple()"
     [listId]="listId"
     [listRole]="isTree() ? 'tree' : 'listbox'"
+    [labelledBy]="listLabelledBy()"
     [position]="overlayPosition()"
     [style.width.px]="optionsWidth() ?? hostWidth"
     [class]="optionsListClass()">

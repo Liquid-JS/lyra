@@ -214,6 +214,13 @@ export class NbAutocompleteDirective<T> implements NbAutocompleteRef, OnDestroy,
 
     show() {
         if (this.shouldShow()) {
+            // The list is named as the field is, by its labels or `aria-label`, or else by its placeholder.
+            const field: HTMLInputElement = this.hostRef.nativeElement
+            this.autocomplete().fieldLabelledBy.set(field.getAttribute('aria-labelledby'))
+            this.autocomplete().fieldLabel.set(field.getAttribute('aria-label')
+                || [...field.labels ?? []].map((label) => label.textContent.trim()).filter(Boolean).join(' ')
+                || field.placeholder
+                || null)
             this.attachToOverlay()
             this.setActiveItem()
         }

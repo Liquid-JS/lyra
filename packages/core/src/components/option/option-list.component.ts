@@ -66,6 +66,12 @@ export class NbOptionListComponent implements AfterViewInit {
      */
     readonly listRole = input<'listbox' | 'tree'>('listbox')
 
+    /** Ids of what names the list for assistive technology, e.g. its field's label. */
+    readonly labelledBy = input<string | null>()
+
+    /** The list's name for assistive technology, where nothing in the page names it. */
+    readonly label = input<string | null>()
+
     readonly list = viewChild<ElementRef<HTMLElement>>('list')
 
     protected readonly destroyRef = inject(DestroyRef)

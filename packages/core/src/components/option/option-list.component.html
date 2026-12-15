@@ -3,6 +3,8 @@
     [attr.role]="listRole()"
     [attr.id]="listId()"
     [attr.aria-multiselectable]="multiple() || null"
+    [attr.aria-labelledby]="labelledBy() || null"
+    [attr.aria-label]="labelledBy() ? null : label() || null"
     #list>
     <ng-content />
 </ul>

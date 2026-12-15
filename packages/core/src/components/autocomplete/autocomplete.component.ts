@@ -60,6 +60,10 @@ export class NbAutocompleteComponent<T> {
      */
     readonly overlayPosition = signal<NbPosition>('' as NbPosition)
 
+    /** What names the field it's attached to, which the list is named by; `NbAutocompleteDirective` sets them. */
+    readonly fieldLabelledBy = signal<string | null>(null)
+    readonly fieldLabel = signal<string | null>(null)
+
     /**
      * The width of the element the options are positioned at, which the options take unless `optionsWidth` is set.
      */

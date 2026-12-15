@@ -768,6 +768,11 @@ implements AfterViewInit, AfterContentChecked, OnDestroy, ControlValueAccessor, 
         return labelledBy ? `${labelledBy} ${this.buttonId}` : null
     })
 
+    // The options' list is named as the select is, or by its button, e.g. its placeholder, when nothing labels it.
+    protected readonly listLabelledBy = computed(() =>
+        [this.ariaLabelledBy(), this.ariaLabel() ? this.labelId : undefined, this.validation?.labelledBy()].filter(Boolean).join(' ')
+        || this.buttonId)
+
     /**
      * Compares an option's value with the select's; strict equality (`===`) by default. `null` and `undefined` never
      * reach it: they only match themselves.

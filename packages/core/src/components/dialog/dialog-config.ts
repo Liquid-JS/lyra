@@ -100,7 +100,8 @@ export class NbDialogConfig<D = unknown> {
     role: 'dialog' | 'alertdialog' = 'dialog'
 
     /**
-     * Id of the element that names the dialog, usually its title.
+     * Id of the element that names the dialog, usually its title. Without it, the dialog is named by its card's header,
+     * or else its first heading.
      *
      * @control none
      */

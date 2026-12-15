@@ -10,12 +10,17 @@ import {
     Injector,
     OnDestroy,
     OnInit,
+    signal,
     viewChild
 } from '@angular/core'
 
 import { NbComponentPortal, NbPortalOutletDirective, NbTemplatePortal } from '../cdk/overlay/mapping'
 import { NbFocusTrap, NbFocusTrapFactoryService } from '../cdk/a11y/focus-trap'
 import { NbDialogConfig } from './dialog-config'
+
+// What names a dialog whose config doesn't say: its card's header, or else its first heading.
+const NB_DIALOG_TITLE = 'nb-card-header, h1, h2, h3, h4, h5, h6'
+let lastDialogTitleId = 0
 
 /**
  * The element a dialog's content renders in: it carries the dialog's role and ARIA attributes, and traps and
@@ -47,7 +52,7 @@ import { NbDialogConfig } from './dialog-config'
         // Without a backdrop the page stays usable, so the dialog isn't modal.
         '[attr.aria-modal]': 'config.hasBackdrop',
         '[attr.role]': 'config.role',
-        '[attr.aria-labelledby]': 'config.ariaLabelledBy',
+        '[attr.aria-labelledby]': 'config.ariaLabelledBy ?? titleId()',
         '[attr.aria-describedby]': 'config.ariaDescribedBy'
     },
     // Hosted content may not use signals, so it's checked on every change detection.
@@ -64,6 +69,22 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
     readonly portalOutlet = viewChild.required(NbPortalOutletDirective)
 
     protected focusTrap?: NbFocusTrap
+
+    /** The id of the dialog's own title, which names it when the config doesn't say what does. */
+    protected readonly titleId = signal<string | undefined>(undefined)
+
+    constructor() {
+        afterNextRender(() => {
+            if (this.config.ariaLabelledBy) {
+                return
+            }
+            const title = (this.elementRef.nativeElement as HTMLElement).querySelector<HTMLElement>(NB_DIALOG_TITLE)
+            if (title) {
+                title.id ||= `nb-dialog-title-${lastDialogTitleId++}`
+                this.titleId.set(title.id)
+            }
+        })
+    }
 
     ngOnInit() {
         if (this.config.autoFocus) {
