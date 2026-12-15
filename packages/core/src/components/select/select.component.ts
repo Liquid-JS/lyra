@@ -19,10 +19,12 @@ import {
     numberAttribute,
     OnDestroy,
     output,
+    PLATFORM_ID,
     signal,
     untracked,
     viewChild
 } from '@angular/core'
+import { isPlatformServer } from '@angular/common'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop'
 import { BehaviorSubject, EMPTY, merge, Observable } from 'rxjs'
@@ -1097,15 +1099,21 @@ implements AfterViewInit, AfterContentChecked, OnDestroy, ControlValueAccessor, 
         })
 
         // A queued value, or a selection of options that were replaced (e.g. options loaded again),
-        // is selected among the current options once they render with their values bound.
-        afterRenderEffect(() => {
+        // is selected among the current options once they render with their values bound. The server runs no render
+        // hooks, so there it's selected as the options' values are bound, for the page to show the value too.
+        const selectQueued = () => {
             this.options().forEach((option) => option.value())
             untracked(() => {
                 if ((this.queued || this.hasRemovedSelectedOptions()) && this.canSelectValue()) {
                     this.writeValue(this.queued ? this.queue : this.selectedValue())
                 }
             })
-        })
+        }
+        if (isPlatformServer(inject(PLATFORM_ID))) {
+            effect(selectQueued)
+        } else {
+            afterRenderEffect(selectQueued)
+        }
 
         // Options can change at runtime, so listen to the clicks of the current ones.
         toObservable(this.options)

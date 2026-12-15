@@ -8,7 +8,8 @@ import {
     output,
     signal,
     Service,
-    computed
+    computed,
+    PLATFORM_ID
 } from '@angular/core'
 import { outputToObservable } from '@angular/core/rxjs-interop'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
@@ -1503,13 +1504,13 @@ describe('NbSelectComponent - stale selection', () => {
         fixture.detectChanges()
     }
 
-    function create(change: DynamicOptionsChange = {}) {
+    function create(change: DynamicOptionsChange = {}, platform = 'browser') {
         TestBed.configureTestingModule({
             imports: [
                 RouterModule.forRoot([]),
                 NbSelectDynamicOptionsTestComponent
             ],
-            providers: [provideNbTheme()]
+            providers: [provideNbTheme(), { provide: PLATFORM_ID, useValue: platform }]
         })
         fixture = TestBed.createComponent(NbSelectDynamicOptionsTestComponent)
         assign(change)
@@ -1540,6 +1541,24 @@ describe('NbSelectComponent - stale selection', () => {
         await update({})
 
         expect(label()).toBe('Translated')
+    })
+
+    it('should show a value whose options load later as the server renders it', async () => {
+        // Angular's flag for a server render, which leaves out the hooks that run after rendering.
+        const global = globalThis as { ngServerMode?: boolean }
+        global.ngServerMode = true
+        try {
+            create({ options: [], selected: 'b' }, 'server')
+            await update({})
+            expect(label()).toBe('')
+
+            await update({ options: [{ value: 'a', title: 'A' }, { value: 'b', title: 'B' }] })
+
+            expect(fixture.componentInstance.select().selectedValue()).toBe('b')
+            expect(label()).toBe('B')
+        } finally {
+            delete global.ngServerMode
+        }
     })
 
     it('should select the values of a multiple select whose options are loaded later', async () => {
