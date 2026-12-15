@@ -1,4 +1,5 @@
-import { DestroyRef, Directive, ElementRef, contentChildren, effect, inject, input, output } from '@angular/core'
+import { isPlatformBrowser } from '@angular/common'
+import { DestroyRef, Directive, ElementRef, PLATFORM_ID, contentChildren, effect, inject, input, output } from '@angular/core'
 import { NbListItemComponent } from './list.component'
 
 /**
@@ -8,9 +9,10 @@ import { NbListItemComponent } from './list.component'
  */
 @Directive({ selector: '[nbListPageTracker]' })
 export class NbListPageTrackerDirective {
-    private readonly observer = new IntersectionObserver((entries) => this.checkForPageChange(entries), {
-        threshold: 0.5
-    })
+    // In a browser only: on a server, e.g. prerendering, nothing is in view.
+    private readonly observer = isPlatformBrowser(inject(PLATFORM_ID))
+        ? new IntersectionObserver((entries) => this.checkForPageChange(entries), { threshold: 0.5 })
+        : undefined
     private currentPage?: number
     private observed = new Array<Element>()
 
@@ -30,11 +32,15 @@ export class NbListPageTrackerDirective {
         // change, and the ones that are gone, e.g. placeholders, no longer are.
         effect(() => {
             const items: Element[] = this.listItems().map((item) => item.nativeElement)
-            this.observed.filter((item) => !items.includes(item)).forEach((item) => this.observer.unobserve(item))
-            items.forEach((item) => this.observer.observe(item))
+            const observer = this.observer
+            if (!observer) {
+                return
+            }
+            this.observed.filter((item) => !items.includes(item)).forEach((item) => observer.unobserve(item))
+            items.forEach((item) => observer.observe(item))
             this.observed = items
         })
-        inject(DestroyRef).onDestroy(() => this.observer.disconnect())
+        inject(DestroyRef).onDestroy(() => this.observer?.disconnect())
     }
 
     private checkForPageChange(entries: IntersectionObserverEntry[]) {

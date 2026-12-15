@@ -1,4 +1,4 @@
-import { Component, ElementRef, viewChild, signal } from '@angular/core'
+import { Component, ElementRef, PLATFORM_ID, viewChild, signal } from '@angular/core'
 import { TestBed, ComponentFixture, ComponentFixtureAutoDetect } from '@angular/core/testing'
 import type { MockInstance } from 'vitest'
 import { NbListComponent, NbListItemComponent, NbListPageTrackerDirective } from '@liquid-js/lyr-core'
@@ -243,5 +243,21 @@ describe('Directive: NbListPageTrackerDirective', () => {
                 expect(pageChangedSpy).toHaveBeenCalledWith(startPage + pagesToScroll)
             }
         })
+    })
+})
+
+describe('Directive: NbListPageTrackerDirective on a server', () => {
+    afterEach(() => vi.unstubAllGlobals())
+
+    it('should render without an IntersectionObserver, e.g. when prerendering', () => {
+        vi.stubGlobal('IntersectionObserver', undefined)
+        const server = TestBed.configureTestingModule({
+            imports: [PagerTestComponent],
+            providers: [{ provide: PLATFORM_ID, useValue: 'server' }]
+        }).createComponent(PagerTestComponent)
+        server.detectChanges()
+
+        expect(server.nativeElement.querySelectorAll('nb-list-item').length).toBeGreaterThan(0)
+        server.destroy()
     })
 })
