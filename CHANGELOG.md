@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.19](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.18...v22.0.0-alpha.19) (2026-12-15)
+
+### Features
+
+* drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
+
+### Performance Improvements
+
+* **core:** give the sort an entry point of its own, so a table doesn't load the tree grid ([f79a994](https://github.com/Liquid-JS/lyra/commit/f79a9949f4ec7306fe94bae2dafe6acd54acfe90))
+* **core:** give the tag an entry point of its own, so a page with tags doesn't load the select ([2cd74e6](https://github.com/Liquid-JS/lyra/commit/2cd74e686f440f5798866873af4ecb860de47c72))
+* **core:** keep the overlays and the menu out of pages whose sidebar or layout needs a bit of them ([ef960f3](https://github.com/Liquid-JS/lyra/commit/ef960f3d318d2cf5821a3f07c792571468a89b62))
+* **core:** let each date picker bring its own adapter, so date pickers don't load the timepicker ([c5c1154](https://github.com/Liquid-JS/lyra/commit/c5c1154b2fc7e30acaec01c7856e0ba9c618434a))
+* **core:** load the actions' menu, and its overlays, once the page is idle ([94d1aad](https://github.com/Liquid-JS/lyra/commit/94d1aad92dd2a974618bb74907312bdb47fec89b))
+* give options, the autocomplete and the tag list entry points of their own ([0dbdfcd](https://github.com/Liquid-JS/lyra/commit/0dbdfcd180147eabad7b2babcfc20eacd60feffe))
+* give the lazily loaded icons an entry point of their own, so apps with their own set make none ([4f11a9e](https://github.com/Liquid-JS/lyra/commit/4f11a9e494a7a0a1f5687d7b6da1146ef4800eab))
+* import the files that declare what each package uses, not its own entry points ([672df65](https://github.com/Liquid-JS/lyra/commit/672df656732476c248434ef59b87156a15368947))
+
 # [22.0.0-alpha.18](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.17...v22.0.0-alpha.18) (2026-12-14)
 
 ### Performance Improvements

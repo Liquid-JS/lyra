@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.19](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.18...v22.0.0-alpha.19) (2026-12-15)
+
+### Features
+
+* drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
+
+### Performance Improvements
+
+* give the lazily loaded icons an entry point of their own, so apps with their own set make none ([4f11a9e](https://github.com/Liquid-JS/lyra/commit/4f11a9e494a7a0a1f5687d7b6da1146ef4800eab))
+
 # [22.0.0-alpha.18](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.17...v22.0.0-alpha.18) (2026-12-14)
 
 **Note:** Version bump only for package playground
