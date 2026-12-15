@@ -12,7 +12,7 @@ uses `NbAuthOAuth2Token`. Another class can be set, as below.
 
 ## Configure the token type
 
-Set `NbAuthJWTToken` as the token class of the strategy, in the `provideNbAuth` call (or `NbAuthModule.forRoot`):
+Set `NbAuthJWTToken` as the token class of the strategy, in the `provideNbAuth` call:
 
 ```typescript
 provideNbAuth({

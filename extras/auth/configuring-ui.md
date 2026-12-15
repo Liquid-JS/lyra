@@ -13,7 +13,7 @@ The Auth module's components:
 
 ## UI Settings
 
-Besides the strategies, `provideNbAuth` (or `NbAuthModule.forRoot`) takes the forms' settings under `forms`:
+Besides the strategies, `provideNbAuth` takes the forms' settings under `forms`:
 
 ```typescript
 provideNbAuth({

@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core'
-import { NbCardModule, NbSwatchModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent, NbSwatchGroupComponent, NbSwatchComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-swatch-filter',
@@ -33,7 +33,7 @@ import { NbCardModule, NbSwatchModule } from '@liquid-js/lyr-core'
       margin-block: 0.75rem 0;
     }
   `,
-    imports: [NbCardModule, NbSwatchModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbSwatchGroupComponent, NbSwatchComponent]
 })
 export class SwatchFilterComponent {
     readonly palette = [

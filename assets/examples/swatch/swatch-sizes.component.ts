@@ -1,5 +1,12 @@
 import { Component } from '@angular/core'
-import { NbCardModule, NbSwatchModule, type NbComponentShape, type NbComponentSize } from '@liquid-js/lyr-core'
+import {
+    type NbComponentShape,
+    type NbComponentSize,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbSwatchGroupComponent,
+    NbSwatchComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-swatch-sizes',
@@ -30,7 +37,7 @@ import { NbCardModule, NbSwatchModule, type NbComponentShape, type NbComponentSi
       gap: 1.25rem;
     }
   `,
-    imports: [NbCardModule, NbSwatchModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbSwatchGroupComponent, NbSwatchComponent]
 })
 export class SwatchSizesComponent {
     readonly sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']

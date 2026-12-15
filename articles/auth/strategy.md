@@ -13,8 +13,7 @@ Each has defaults for every option; what you pass to `setup` is merged over them
 
 ## Configure a strategy
 
-As an example, let's configure the API endpoints of `NbPasswordAuthStrategy`, provided with `provideNbAuth` (or
-`NbAuthModule.forRoot` in an NgModule app):
+As an example, let's configure the API endpoints of `NbPasswordAuthStrategy`, provided with `provideNbAuth`:
 
 ```typescript
 provideNbAuth({

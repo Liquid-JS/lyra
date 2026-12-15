@@ -14,18 +14,6 @@ Import `NbTooltipDirective` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbTooltipModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbTooltipModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 ### Example: Showcase

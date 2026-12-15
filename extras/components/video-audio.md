@@ -16,14 +16,14 @@ screen, as far as the video and the browser have them.
 
 ```ts
 import { Component } from '@angular/core'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent } from '@liquid-js/lyr-core'
 import { NbMediaTrack, NbVideoComponent } from '@liquid-js/lyr-extras/media'
 
 @Component({
     selector: 'nb-video-showcase',
     templateUrl: './video-showcase.component.html',
     styleUrls: ['./video-showcase.component.scss'],
-    imports: [NbCardModule, NbVideoComponent]
+    imports: [NbCardComponent, NbCardBodyComponent, NbVideoComponent]
 })
 export class VideoShowcaseComponent {
     readonly captions: NbMediaTrack[] = [
@@ -71,14 +71,14 @@ provideNbMediaPlayer(withMediaEngines({ hls: () => import('@videojs/hlsjs-video'
 
 ```ts
 import { Component } from '@angular/core'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent } from '@liquid-js/lyr-core'
 import { NbVideoComponent, provideNbMediaPlayer, withMediaEngines } from '@liquid-js/lyr-extras/media'
 
 @Component({
     selector: 'nb-video-stream',
     templateUrl: './video-stream.component.html',
     styleUrls: ['./video-stream.component.scss'],
-    imports: [NbCardModule, NbVideoComponent],
+    imports: [NbCardComponent, NbCardBodyComponent, NbVideoComponent],
     providers: [
     // hls.js plays HLS streams where the browser doesn't, and is only downloaded when a player first plays one.
         provideNbMediaPlayer(withMediaEngines({ hls: () => import('@videojs/hlsjs-video').then((m) => m.HlsJsAdapter) }))
@@ -195,14 +195,14 @@ Plays audio in a compact bar with Lyra's controls: play, the position, volume an
 
 ```ts
 import { Component } from '@angular/core'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent } from '@liquid-js/lyr-core'
 import { NbAudioComponent } from '@liquid-js/lyr-extras/media'
 
 @Component({
     selector: 'nb-audio-showcase',
     templateUrl: './audio-showcase.component.html',
     styleUrls: ['./audio-showcase.component.scss'],
-    imports: [NbCardModule, NbAudioComponent]
+    imports: [NbCardComponent, NbCardBodyComponent, NbAudioComponent]
 })
 export class AudioShowcaseComponent {}
 ```

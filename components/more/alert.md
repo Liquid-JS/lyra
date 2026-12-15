@@ -51,18 +51,6 @@ Import `NbAlertComponent` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbAlertModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbAlertModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 Alert could additionally have a `close` button when `closable` property is set:

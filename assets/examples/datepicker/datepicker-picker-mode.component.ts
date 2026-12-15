@@ -1,10 +1,13 @@
 import { Component } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import {
-    NbCardModule,
-    NbDatepickerModule,
-    NbInputModule,
-    NbValidationModule
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbInputDirective,
+    NbDatepickerDirective,
+    NbDatepickerComponent,
+    NbValidationDirective,
+    NbLabelComponent
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -17,7 +20,7 @@ import {
       max-width: 16rem;
     }
   `,
-    imports: [ReactiveFormsModule, NbCardModule, NbInputModule, NbDatepickerModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbDatepickerDirective, NbDatepickerComponent, NbValidationDirective, NbLabelComponent]
 })
 export class DatepickerPickerModeComponent {
     readonly expiry = new FormControl<Date | null>(new Date(2027, 4, 1))

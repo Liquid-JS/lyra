@@ -15,12 +15,18 @@ A form control for choosing files by dropping them, pasting them, or picking the
 ```ts
 import { Component } from '@angular/core'
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'
-import { NbCardBodyComponent, NbCardComponent, NbFileDropModule, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbFileDropComponent,
+    NbValidationDirective,
+    NbValidationErrorsComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-file-drop-showcase',
     templateUrl: './file-drop-showcase.component.html',
-    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbFileDropModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbFileDropComponent, NbValidationDirective, NbValidationErrorsComponent]
 })
 export class FileDropShowcaseComponent {
     readonly attachment = new FormControl<File | null>(null, Validators.required)
@@ -54,12 +60,12 @@ Drop zones come in the same sizes as other fields, which scale their width, spac
 ```ts
 import { Component } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
-import { NbCardBodyComponent, NbCardComponent, NbFileDropModule } from '@liquid-js/lyr-core'
+import { NbCardBodyComponent, NbCardComponent, NbFileDropComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-file-drop-sizes',
     templateUrl: './file-drop-sizes.component.html',
-    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbFileDropModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbFileDropComponent]
 })
 export class FileDropSizesComponent {
     readonly sizes = ['tiny', 'small', 'medium', 'large', 'giant'] as const
@@ -97,7 +103,7 @@ than `maxSize`, or are over `maxFiles` aren't added; `rejected` tells which and 
 ```ts
 import { Component, signal } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
-import { NbCardBodyComponent, NbCardComponent, NbFileDropModule, NbFileRejection } from '@liquid-js/lyr-core'
+import { NbCardBodyComponent, NbCardComponent, NbFileRejection, NbFileDropComponent } from '@liquid-js/lyr-core'
 
 const reasons = {
     type: 'is not a PDF',
@@ -108,7 +114,7 @@ const reasons = {
 @Component({
     selector: 'nb-file-drop-multiple',
     templateUrl: './file-drop-multiple.component.html',
-    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbFileDropModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbFileDropComponent]
 })
 export class FileDropMultipleComponent {
     readonly documents = new FormControl(new Array<File>(), { nonNullable: true })
@@ -157,8 +163,9 @@ import {
     NbButtonComponent,
     NbCardBodyComponent,
     NbCardComponent,
-    NbFileDropModule,
-    NbIconComponent
+    NbIconComponent,
+    NbFileDropComponent,
+    NbFileDropPreviewDirective
 } from '@liquid-js/lyr-core'
 
 const uploadedLogo =
@@ -176,7 +183,8 @@ const uploadedLogo =
         ReactiveFormsModule,
         NbCardComponent,
         NbCardBodyComponent,
-        NbFileDropModule,
+        NbFileDropComponent,
+        NbFileDropPreviewDirective,
         NbButtonComponent,
         NbIconComponent
     ]

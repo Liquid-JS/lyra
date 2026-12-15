@@ -23,7 +23,7 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-In an NgModule app, import `NbSecurityModule.forRoot()` in the root module instead.
+An app bootstrapped with an NgModule adds `provideNbSecurity()` to its root module's `providers`.
 Components that use the `*nbIsGranted` directive import `NbIsGrantedDirective`.
 
 ---

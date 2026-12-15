@@ -56,7 +56,7 @@ npm i @liquid-js/lyr-icons
 ```
 Register it in the application's providers, which makes it the default pack:
 ```ts
-import { provideNbIcons } from '@liquid-js/lyr-icons';
+import { provideNbIcons } from '@liquid-js/lyr-icons/all';
 
 bootstrapApplication(AppComponent, { providers: [provideNbTheme(), provideNbIcons()] });
 ```

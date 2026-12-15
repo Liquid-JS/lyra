@@ -20,7 +20,15 @@ any number with `multiple`, e.g. a filter's:
 
 ```ts
 import { Component, computed, signal } from '@angular/core'
-import { NbButtonModule, NbCardModule, NbSwatchModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbButtonComponent,
+    NbSwatchGroupComponent,
+    NbSwatchComponent
+} from '@liquid-js/lyr-core'
 
 interface Finish {
     value: string
@@ -46,7 +54,7 @@ interface Finish {
       margin-block: 1rem 0;
     }
   `,
-    imports: [NbCardModule, NbButtonModule, NbSwatchModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent, NbButtonComponent, NbSwatchGroupComponent, NbSwatchComponent]
 })
 export class SwatchShowcaseComponent {
     readonly finishes: Finish[] = [
@@ -112,7 +120,18 @@ to tell apart.
 import { JsonPipe } from '@angular/common'
 import { Component, signal } from '@angular/core'
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'
-import { NbButtonModule, NbCardModule, NbSwatchModule, NbToggleModule, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbButtonComponent,
+    NbSwatchGroupComponent,
+    NbSwatchComponent,
+    NbToggleComponent,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbLabelComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-swatch-form',
@@ -154,7 +173,7 @@ import { NbButtonModule, NbCardModule, NbSwatchModule, NbToggleModule, NbValidat
       gap: 0.5rem;
     }
   `,
-    imports: [NbCardModule, NbButtonModule, NbSwatchModule, NbToggleModule, NbValidationModule, ReactiveFormsModule, JsonPipe]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbButtonComponent, NbSwatchGroupComponent, NbSwatchComponent, NbToggleComponent, NbValidationDirective, NbValidationErrorsComponent, NbLabelComponent, ReactiveFormsModule, JsonPipe]
 })
 export class SwatchFormComponent {
     readonly options = [
@@ -195,7 +214,7 @@ export class SwatchFormComponent {
 
 ```ts
 import { Component, computed, signal } from '@angular/core'
-import { NbCardModule, NbSwatchModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent, NbSwatchGroupComponent, NbSwatchComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-swatch-filter',
@@ -229,7 +248,7 @@ import { NbCardModule, NbSwatchModule } from '@liquid-js/lyr-core'
       margin-block: 0.75rem 0;
     }
   `,
-    imports: [NbCardModule, NbSwatchModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbSwatchGroupComponent, NbSwatchComponent]
 })
 export class SwatchFilterComponent {
     readonly palette = [
@@ -267,7 +286,14 @@ block of your own, not a swatch, which would be announced and chosen as an optio
 
 ```ts
 import { Component } from '@angular/core'
-import { NbCardModule, NbSwatchModule, type NbComponentShape, type NbComponentSize } from '@liquid-js/lyr-core'
+import {
+    type NbComponentShape,
+    type NbComponentSize,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbSwatchGroupComponent,
+    NbSwatchComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-swatch-sizes',
@@ -298,7 +324,7 @@ import { NbCardModule, NbSwatchModule, type NbComponentShape, type NbComponentSi
       gap: 1.25rem;
     }
   `,
-    imports: [NbCardModule, NbSwatchModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbSwatchGroupComponent, NbSwatchComponent]
 })
 export class SwatchSizesComponent {
     readonly sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']

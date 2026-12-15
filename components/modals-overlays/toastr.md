@@ -52,19 +52,6 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-With NgModules:
-
-Import `NbToastrModule.forRoot()` to your app module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbToastrModule.forRoot(config),
-  ],
-})
-export class AppModule { }
-```
-
 ### Usage
 
 `NbToastrService.show(...)` renders a toast and returns its `NbToastRef`, whose `close` method closes it:
@@ -516,7 +503,7 @@ export class ToastrActionsComponent {
 - `show(message: string, title: string, userConfig: Partial<NbToastrConfig>): NbToastRef | undefined` — Shows a toast and returns its ref, or `undefined` when `preventDuplicates` drops it.
   - `message`: the toast's text
   - `title`: its title, above the text
-  - `userConfig`: an `NbToastrConfig`'s options over `NbToastrModule.forRoot()`'s, e.g. its `status`, `icon`
+  - `userConfig`: an `NbToastrConfig`'s options over `provideNbToastr()`'s, e.g. its `status`, `icon`
 or `duration`; `success()` and the other statuses' methods take them too
 - `success(message: string, title: string, config: Partial<NbToastrConfig>): NbToastRef | undefined` — `show` with the `success` status.
 - `warning(message: string, title: string, config: Partial<NbToastrConfig>): NbToastRef | undefined` — `show` with the `warning` status.

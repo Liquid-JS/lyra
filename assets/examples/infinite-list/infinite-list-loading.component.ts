@@ -1,6 +1,17 @@
 import { Component } from '@angular/core'
 import { delay, Observable, of } from 'rxjs'
-import { NbCardModule, nbInfiniteItems, NbInfiniteItemsQuery, NbListModule } from '@liquid-js/lyr-core'
+import {
+    nbInfiniteItems,
+    NbInfiniteItemsQuery,
+    NbCardComponent,
+    NbCardHeaderComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbListItemTitleComponent,
+    NbListItemDescriptionComponent,
+    NbListItemActionsComponent,
+    NbInfiniteListDirective
+} from '@liquid-js/lyr-core'
 
 interface Order {
     id: number
@@ -40,7 +51,7 @@ function fetchOrders({ page, pageSize }: NbInfiniteItemsQuery): Observable<Order
       </nb-list>
     </nb-card>
   `,
-    imports: [NbCardModule, NbListModule]
+    imports: [NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent, NbListItemTitleComponent, NbListItemDescriptionComponent, NbListItemActionsComponent, NbInfiniteListDirective]
 })
 export class InfiniteListLoadingComponent {
     readonly orders = nbInfiniteItems({ load: fetchOrders, pageSize: 10 })

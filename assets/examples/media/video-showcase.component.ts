@@ -1,12 +1,12 @@
 import { Component } from '@angular/core'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent } from '@liquid-js/lyr-core'
 import { NbMediaTrack, NbVideoComponent } from '@liquid-js/lyr-extras/media'
 
 @Component({
     selector: 'nb-video-showcase',
     templateUrl: './video-showcase.component.html',
     styleUrls: ['./video-showcase.component.scss'],
-    imports: [NbCardModule, NbVideoComponent]
+    imports: [NbCardComponent, NbCardBodyComponent, NbVideoComponent]
 })
 export class VideoShowcaseComponent {
     readonly captions: NbMediaTrack[] = [

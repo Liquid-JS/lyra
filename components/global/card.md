@@ -55,18 +55,6 @@ Import `NbCardComponent`, `NbCardHeaderComponent`, `NbCardBodyComponent`, `NbCar
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbCardModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbCardModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 Card with header and footer:
@@ -202,12 +190,20 @@ Put buttons in `nb-card-actions`, at the end of the header or footer:
 
 ```ts
 import { Component } from '@angular/core'
-import { NbButtonModule, NbCardModule, NbIconModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbCardActionsComponent,
+    NbButtonComponent,
+    NbIconComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-card-actions-example',
     templateUrl: './card-actions.component.html',
-    imports: [NbCardModule, NbButtonModule, NbIconModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent, NbCardActionsComponent, NbButtonComponent, NbIconComponent]
 })
 export class CardActionsComponent {}
 ```
@@ -492,7 +488,12 @@ have it too:
 
 ```ts
 import { Component } from '@angular/core'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-card-appearances',
@@ -510,7 +511,7 @@ import { NbCardModule } from '@liquid-js/lyr-core'
       gap: 1rem;
     }
   `,
-    imports: [NbCardModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent]
 })
 export class CardAppearancesComponent {}
 ```
@@ -567,7 +568,14 @@ import { Component, computed, inject, signal } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, RouterLink } from '@angular/router'
 import { map } from 'rxjs'
-import { NbButtonModule, NbCardModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbCardLinkDirective,
+    NbButtonComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-card-interactive',
@@ -579,7 +587,7 @@ import { NbButtonModule, NbCardModule } from '@liquid-js/lyr-core'
       gap: 1rem;
     }
   `,
-    imports: [RouterLink, NbCardModule, NbButtonModule]
+    imports: [RouterLink, NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent, NbCardLinkDirective, NbButtonComponent]
 })
 export class CardInteractiveComponent {
     readonly plans = [

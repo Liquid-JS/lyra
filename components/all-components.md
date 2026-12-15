@@ -70,7 +70,7 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 
 ## CDK
 
-- [Calendar Kit](https://liquid-js.github.io/lyra/components/cdk/calendar-kit.md): The parts the calendars are built from, for building a calendar of your own:
+- [Calendar Kit](https://liquid-js.github.io/lyra/components/cdk/calendar-kit.md): A month of days to pick from:
 
 ## Data
 

@@ -101,30 +101,6 @@ bootstrapApplication(AppComponent, {
 ```
 In a lazy loaded route, add `provideNbDialog()` to the route's `providers` instead, so the route gets its own instance.
 
-With NgModules:
-
-Import `NbDialogModule.forRoot()` to your app module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbDialogModule.forRoot(config),
-  ],
-})
-export class AppModule { }
-```
-
-If you are using it in a lazy loaded module than you have to install it with `NbDialogModule.forChild()`:
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbDialogModule.forChild(config),
-  ],
-})
-export class LazyLoadedModule { }
-```
-
 ### Usage
 
 ```ts
@@ -320,7 +296,7 @@ this.dialogService
 
 ### Configuration
 
-`open` takes options, and `provideNbDialog` or `NbDialogModule.forRoot({ ... })` sets their defaults:
+`open` takes options, and `provideNbDialog({ ... })` sets their defaults:
 
 `context` - data for the content: a component gets it as its inputs, a template as `$implicit`.
 
@@ -1010,7 +986,7 @@ Set the default button texts and status, e.g. to translate them, with `provideNb
   - `userConfig`: the dialog's config, as `open()` takes it, e.g. `{ position: 'top', positionOffset: '6rem' }`
 - `open(content: Type<T> | TemplateRef<T>, userConfig: Partial<NbDialogConfig<Partial<T> | string>>): NbDialogRef<T, R>` — Opens a dialog with the component or template. `R` is the type of the result the dialog closes with, which `onClose` emits, e.g. `open<EditComponent, Customer>(EditComponent)`.
   - `content`: the component or template the dialog shows
-  - `userConfig`: an `NbDialogConfig`'s options over `NbDialogModule.forRoot()`'s, e.g. its `context`, `position`
+  - `userConfig`: an `NbDialogConfig`'s options over `provideNbDialog()`'s, e.g. its `context`, `position`
 or `dialogClass`
 
 ### Theme variables

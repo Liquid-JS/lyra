@@ -1,0 +1,1 @@
+function c(e){let t=e.currentTarget;t&&t!==t.ownerDocument.activeElement&&t.focus({preventScroll:!0})}export{c as t};

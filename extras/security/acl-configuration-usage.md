@@ -9,8 +9,7 @@ An ACL (access control list) says "who can do what against what resource". This 
 ## ACL Configuration
 
 Guests can only `view` `news` and `comments`; users can do what guests can and `create` `comments`; moderators can
-also `create` `news` and `remove` both. As the `accessControl` of `provideNbSecurity()` (or
-`NbSecurityModule.forRoot()` in an NgModule app) in `app.config.ts`:
+also `create` `news` and `remove` both. As the `accessControl` of `provideNbSecurity()` in `app.config.ts`:
 
 ```ts
 provideNbSecurity({

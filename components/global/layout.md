@@ -50,18 +50,6 @@ your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbLayoutModule` to your app module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbLayoutModule,
-  ],
-})
-export class AppModule { }
-```
 ### Usage
 The layout is at least as tall as the view port (`layout-min-height`). The page scrolls as a whole by default;
 with `withScroll`, the layout's own container scrolls instead, so the body has no scrollbar. `windowMode` turns
@@ -162,18 +150,26 @@ import {
     NbActionComponent,
     NbActionsComponent,
     NbButtonComponent,
-    NbCardModule,
     NbIconComponent,
-    NbLayoutModule,
     NbMenuComponent,
     NbRouteTabsetComponent,
     NbSearchComponent,
     NbSearchService,
-    NbSidebarModule,
     NbSidebarService,
     NbUserComponent,
     type NbMenuItem,
-    type NbRouteTab
+    type NbRouteTab,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent,
+    NbLayoutHeaderComponent,
+    NbShownBelowDirective,
+    NbShownAboveDirective,
+    NbSidebarComponent,
+    NbSidebarHeaderComponent,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardHeaderComponent
 } from '@liquid-js/lyr-core'
 
 /**
@@ -241,8 +237,14 @@ import {
     }
   `,
     imports: [
-        NbLayoutModule,
-        NbSidebarModule,
+        NbLayoutComponent,
+        NbLayoutColumnComponent,
+        NbLayoutFooterComponent,
+        NbLayoutHeaderComponent,
+        NbShownBelowDirective,
+        NbShownAboveDirective,
+        NbSidebarComponent,
+        NbSidebarHeaderComponent,
         NbMenuComponent,
         NbActionsComponent,
         NbActionComponent,
@@ -251,7 +253,9 @@ import {
         NbUserComponent,
         NbRouteTabsetComponent,
         NbSearchComponent,
-        NbCardModule
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbCardHeaderComponent
     ]
 })
 export class LayoutAdaptiveComponent {
@@ -571,7 +575,7 @@ phone has them along the bottom:
 ```
 
 Until `nb-layout` measures the window, e.g. on the server, the content is shown. Import `NbShownAboveDirective`
-into your standalone component, or `NbLayoutModule`, which has it.
+into your standalone component.
 
 ### Inputs
 
@@ -589,7 +593,7 @@ bottom, or the button that opens a phone's drawer:
 ```
 
 Until `nb-layout` measures the window, e.g. on the server, the content isn't shown. Import `NbShownBelowDirective`
-into your standalone component, or `NbLayoutModule`, which has it.
+into your standalone component.
 
 ### Inputs
 

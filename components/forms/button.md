@@ -49,18 +49,6 @@ Import `NbButtonComponent` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbButtonModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbButtonModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 Buttons are coloured by their `status`:

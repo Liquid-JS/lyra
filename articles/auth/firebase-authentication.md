@@ -22,7 +22,7 @@
   npm i @liquid-js/lyr-auth @liquid-js/lyr-firebase-auth
 ```
 
-`provideNbFirebaseAuth()` provides the Firebase strategies (in an NgModule app, import `NbFirebaseAuthModule` and use `NbAuthModule.forRoot`); `provideNbAuth` sets them up, here `NbFirebasePasswordStrategy`:
+`provideNbFirebaseAuth()` provides the Firebase strategies; `provideNbAuth` sets them up, here `NbFirebasePasswordStrategy`:
 
 ```ts
 import { provideNbAuth } from '@liquid-js/lyr-auth';

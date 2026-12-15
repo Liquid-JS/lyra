@@ -23,8 +23,7 @@ variables.
 `jq '.layerStyles["Button/Filled/Primary/Default"]' lyra-kit.json`, rather than to read whole. It has:
 
 - `components`: each component's Angular `class`, `selector`, `docs` page and `inputs`, with how each is set in
-  code; its `import`, the module or class a template's component imports to use it, e.g. `NbDataTableModule` for a
-  table, or for one a service opens, e.g. a dialog, its `provide`, what the app's providers take, e.g.
+  code; its `import`, the class a template's component imports to use it, or for one a service opens, e.g. a dialog, its `provide`, what the app's providers take, e.g.
   `provideNbDialog()`; its `symbols` and `starters` with the inputs they stand for; `follows`, the theme variables its own parts'
   corners, padding, gaps, sizes, borders, fonts and colours follow, which a theme sets for every instance; and
   `notes`, what its drawings take for granted that code does otherwise unless it's set, e.g. a badge drawn in its

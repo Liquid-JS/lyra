@@ -19,7 +19,8 @@ import {
     NbStepperComponent,
     NbStepperNextDirective,
     NbStepperPreviousDirective,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 import { NbPhoneInputComponent } from '@liquid-js/lyr-extras/phone-input'
 
@@ -51,7 +52,8 @@ import { daysFromToday, PRACTITIONERS, SERVICES, SLOTS, slotTaken } from './book
         NbStepperComponent,
         NbStepperNextDirective,
         NbStepperPreviousDirective,
-        NbValidationModule,
+        NbValidationDirective,
+        NbValidationErrorsComponent,
         ReactiveFormsModule
     ]
 })

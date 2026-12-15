@@ -77,18 +77,6 @@ Import `NbListComponent`, `NbListItemComponent` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbListModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbListModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 ### Example: Users list
@@ -160,12 +148,22 @@ import { Component, computed, inject, signal } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, RouterLink } from '@angular/router'
 import { map } from 'rxjs'
-import { NbButtonModule, NbCardModule, NbIconModule, NbListModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbListItemTitleComponent,
+    NbListItemDescriptionComponent,
+    NbListItemActionsComponent,
+    NbListItemLinkDirective,
+    NbIconComponent,
+    NbButtonComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-list-item-layout',
     templateUrl: './list-item-layout.component.html',
-    imports: [RouterLink, NbCardModule, NbListModule, NbIconModule, NbButtonModule]
+    imports: [RouterLink, NbCardComponent, NbListComponent, NbListItemComponent, NbListItemTitleComponent, NbListItemDescriptionComponent, NbListItemActionsComponent, NbListItemLinkDirective, NbIconComponent, NbButtonComponent]
 })
 export class ListItemLayoutComponent {
     readonly invoices = [

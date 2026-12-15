@@ -54,18 +54,6 @@ Import `NbPopoverDirective` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbPopoverModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbPopoverModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 A component:

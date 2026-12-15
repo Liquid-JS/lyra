@@ -49,18 +49,6 @@ Import `NbCheckboxComponent` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbCheckboxModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbCheckboxModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 `status` colours the checkbox; on a dark or coloured surface, e.g. a dark card, `control` draws it and its label light:

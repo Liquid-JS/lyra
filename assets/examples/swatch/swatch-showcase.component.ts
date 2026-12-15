@@ -1,5 +1,13 @@
 import { Component, computed, signal } from '@angular/core'
-import { NbButtonModule, NbCardModule, NbSwatchModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbButtonComponent,
+    NbSwatchGroupComponent,
+    NbSwatchComponent
+} from '@liquid-js/lyr-core'
 
 interface Finish {
     value: string
@@ -25,7 +33,7 @@ interface Finish {
       margin-block: 1rem 0;
     }
   `,
-    imports: [NbCardModule, NbButtonModule, NbSwatchModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent, NbButtonComponent, NbSwatchGroupComponent, NbSwatchComponent]
 })
 export class SwatchShowcaseComponent {
     readonly finishes: Finish[] = [

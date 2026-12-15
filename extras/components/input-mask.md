@@ -128,7 +128,8 @@ import {
     NbCardBodyComponent,
     NbCardComponent,
     NbInputDirective,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 import { NbMaskDirective } from '@liquid-js/lyr-extras/mask'
 
@@ -143,7 +144,8 @@ import { NbMaskDirective } from '@liquid-js/lyr-extras/mask'
         NbCardBodyComponent,
         NbInputDirective,
         NbButtonComponent,
-        NbValidationModule,
+        NbValidationDirective,
+        NbValidationErrorsComponent,
         NbMaskDirective
     ]
 })

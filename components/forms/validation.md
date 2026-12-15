@@ -25,7 +25,9 @@ import {
     NbInputDirective,
     NbOptionComponent,
     NbSelectComponent,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbLabelComponent
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -41,7 +43,9 @@ import {
         NbOptionComponent,
         NbCheckboxComponent,
         NbButtonComponent,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent,
+        NbLabelComponent
     ]
 })
 export class ValidationShowcaseComponent {
@@ -147,9 +151,11 @@ import {
     NbCardComponent,
     NbInputDirective,
     NbValidationError,
-    NbValidationModule,
     nbValidationParam,
-    provideNbValidation
+    provideNbValidation,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbValidationErrorDirective
 } from '@liquid-js/lyr-core'
 
 const reserved = ['admin', 'root']
@@ -171,7 +177,7 @@ function notReserved(control: AbstractControl): ValidationErrors | null {
             }
         })
     ],
-    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent, NbValidationErrorDirective]
 })
 export class ValidationMessagesComponent {
     readonly username = new FormControl('admin', [Validators.required, Validators.minLength(3), notReserved])
@@ -232,13 +238,20 @@ The same works with template-driven and signal forms:
 ```ts
 import { Component } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbInputDirective, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-validation-template-driven',
     templateUrl: './validation-template-driven.component.html',
     styleUrls: ['./validation-example.scss'],
-    imports: [FormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbButtonComponent, NbValidationModule]
+    imports: [FormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbButtonComponent, NbValidationDirective, NbValidationErrorsComponent]
 })
 export class ValidationTemplateDrivenComponent {
     name = ''
@@ -297,7 +310,14 @@ export class ValidationTemplateDrivenComponent {
 ```ts
 import { Component, signal } from '@angular/core'
 import { email, form, FormField, FormRoot, required } from '@angular/forms/signals'
-import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbInputDirective, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-validation-signal-forms',
@@ -310,7 +330,8 @@ import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbInputDirecti
         NbCardBodyComponent,
         NbInputDirective,
         NbButtonComponent,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent
     ]
 })
 export class ValidationSignalFormsComponent {
@@ -376,7 +397,14 @@ changed controls with the `success` status:
 ```ts
 import { Component } from '@angular/core'
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms'
-import { NbCardBodyComponent, NbCardComponent, NbInputDirective, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbValidationErrorDirective
+} from '@liquid-js/lyr-core'
 
 function passwordsMatch(group: AbstractControl): ValidationErrors | null {
     const { password, confirm } = group.value
@@ -387,7 +415,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
     selector: 'nb-validation-group',
     templateUrl: './validation-group.component.html',
     styleUrls: ['./validation-example.scss'],
-    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbInputDirective, NbValidationDirective, NbValidationErrorsComponent, NbValidationErrorDirective]
 })
 export class ValidationGroupComponent {
     readonly form = new FormGroup(

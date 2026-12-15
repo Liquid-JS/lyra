@@ -40,18 +40,6 @@ Import `NbToggleComponent` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbToggleModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbToggleModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 `status` colours it: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`, which draws it

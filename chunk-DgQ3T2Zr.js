@@ -1,0 +1,1 @@
+import{A as rt}from"./main-IM5SPQCL.js";var i=[rt()];export{i as providers};

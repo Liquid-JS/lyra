@@ -102,7 +102,7 @@ Start with the install guide and the components' pages. A component's page has i
 
 ## Components: CDK
 
-- [Calendar Kit](https://liquid-js.github.io/lyra/components/cdk/calendar-kit.md): The parts the calendars are built from, for building a calendar of your own:
+- [Calendar Kit](https://liquid-js.github.io/lyra/components/cdk/calendar-kit.md): A month of days to pick from: (`nb-calendar-day-picker`)
 
 ## Components: Data
 

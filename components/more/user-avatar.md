@@ -52,18 +52,6 @@ Import `NbUserComponent` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbUserModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbUserModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 `size` sizes it:

@@ -1,0 +1,1 @@
+import{t as b}from"./chunk-CFxMp-TZ.js";import"./chunk-gaQtGdQ-.js";import"./chunk-Bi1jpq0G.js";import"./main-IM5SPQCL.js";import"./chunk-DkrJVRaA.js";export{b as ToggleLabelPositionComponent};

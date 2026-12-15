@@ -16,13 +16,20 @@ A slider picks a number, or a range with `range`, by dragging a thumb along a tr
 ```ts
 import { Component } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
-import { NbCardModule, NbSliderModule, NbSliderRange, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbSliderRange,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbSliderComponent,
+    NbValidationDirective,
+    NbLabelComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-slider-showcase',
     templateUrl: './slider-showcase.component.html',
     styleUrls: ['./slider-example.scss'],
-    imports: [ReactiveFormsModule, NbCardModule, NbSliderModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbSliderComponent, NbValidationDirective, NbLabelComponent]
 })
 export class SliderShowcaseComponent {
     readonly volume = new FormControl(40)
@@ -104,13 +111,20 @@ for an adjustment either way.
 ```ts
 import { Component } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
-import { NbCardModule, NbSliderModule, NbSliderRange, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbSliderRange,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbSliderComponent,
+    NbValidationDirective,
+    NbLabelComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-slider-open',
     templateUrl: './slider-open.component.html',
     styleUrls: ['./slider-example.scss'],
-    imports: [ReactiveFormsModule, NbCardModule, NbSliderModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbSliderComponent, NbValidationDirective, NbLabelComponent]
 })
 export class SliderOpenComponent {
     readonly seats = new FormControl(5)
@@ -170,13 +184,13 @@ checkbox shows.
 
 ```ts
 import { Component } from '@angular/core'
-import { NbCardModule, NbComponentSize, NbSliderModule } from '@liquid-js/lyr-core'
+import { NbComponentSize, NbCardComponent, NbCardBodyComponent, NbSliderComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-slider-sizes',
     templateUrl: './slider-sizes.component.html',
     styleUrls: ['./slider-example.scss'],
-    imports: [NbCardModule, NbSliderModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbSliderComponent]
 })
 export class SliderSizesComponent {
     volume: number | null = 60
@@ -212,13 +226,20 @@ to the slider outside `min` or `max` opens that end, so it shows where it is, al
 ```ts
 import { Component } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
-import { NbCardModule, NbSliderModule, NbSliderRange, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbSliderRange,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbSliderComponent,
+    NbValidationDirective,
+    NbLabelComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-slider-transform',
     templateUrl: './slider-transform.component.html',
     styleUrls: ['./slider-example.scss'],
-    imports: [ReactiveFormsModule, NbCardModule, NbSliderModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbSliderComponent, NbValidationDirective, NbLabelComponent]
 })
 export class SliderTransformComponent {
     readonly price = new FormControl<NbSliderRange>({ start: 20, end: 800 })

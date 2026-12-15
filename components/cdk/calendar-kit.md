@@ -1,10 +1,12 @@
 # Calendar Kit
 
-## NbCalendarKitModule
+## NbCalendarDayPickerComponent
 
-The parts the calendars are built from, for building a calendar of your own: the day, month and year pickers and
-their cells, the weekday names, the week numbers, the view mode and previous/next navigation, and the actions of a
-time picker.
+A month of days to pick from: the weekday names, the grid of days and, with `showWeekNumber`, the week numbers.
+
+It's one of the parts the calendars are built from, for building a calendar of your own, with the month and year
+pickers and their cells, the weekday names, the week numbers, the view mode and previous/next navigation, and the
+actions of a time picker.
 
 For example, a full calendar:
 
@@ -90,5 +92,32 @@ export class CalendarKitMonthCellComponent
     (dateChange)="select.emit($event)" />
 }
 ```
+
+### Inputs
+
+- `boundingMonths`: `boolean` — Fills the first and last weeks with the days of the months around the one shown; without it those cells are empty.
+- `cellComponent`: `Type<NbCalendarCell<D, T>>` — A component to render the days with, implementing `NbCalendarCell`; `nb-calendar-day-cell` by default.
+- `date`: `T` — The selected value, which the cells show as selected.
+- `filter`: `(date: D) => boolean` — Disables the days for which it returns `false`.
+- `firstDayOfWeek`: `number` — The first day of the week: 0 for Sunday, 1 for Monday and so on; the locale's by default.
+- `max`: `D` — The latest date that can be picked; later days are disabled, its own day whatever its time.
+- `min`: `D` — The earliest date that can be picked; earlier days are disabled, its own day whatever its time.
+- `showWeekNumber`: `boolean` — Shows a column with the week numbers before the days; off by default.
+- `size`: `NbCalendarSize` — Size of the cells: `medium` (default) or `large`.
+- `visibleDate`: `D` — A date in the month shown.
+- `weeks`: `number | undefined` — Shows this many weeks from the visible date's, rather than its month, e.g. a fortnight's strip.
+- `weekNumberSymbol`: `string` — The header of the week numbers column; `#` by default.
+
+### Outputs
+
+- `dateChange`: `D` — Emits the picked day.
+
+### Properties
+
+- `weeks`: `Signal<(D | undefined)[][]>` — The days shown, by week; the cells of the months around are `undefined` without `boundingMonths`. With `weeks`, those weeks' days, of whichever month.
+
+### Methods
+
+- `onSelect(day: D): void`
 
 This page on the web: https://liquid-js.github.io/lyra/components/cdk/calendar-kit/

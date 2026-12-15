@@ -1,5 +1,11 @@
 import { Component, computed, signal } from '@angular/core'
-import { NbButtonModule, NbCardModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbButtonComponent
+} from '@liquid-js/lyr-core'
 import {
     NbBarChartComponent,
     NbChartComponent,
@@ -20,8 +26,11 @@ import {
 
   `,
     imports: [
-        NbCardModule,
-        NbButtonModule,
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbCardFooterComponent,
+        NbCardHeaderComponent,
+        NbButtonComponent,
         NbChartComponent,
         NbLineChartComponent,
         NbBarChartComponent,

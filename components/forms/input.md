@@ -18,18 +18,6 @@ Import `NbInputDirective` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbInputModule` to your feature module. `nbNumberInput` isn't part of it, see `NbNumberInputDirective`.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbInputModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 ### Example: Showcase
@@ -316,12 +304,17 @@ A textarea with `nbAutosize` grows with its value, from its `rows`, or `minRows`
 
 ```ts
 import { Component } from '@angular/core'
-import { NbCardBodyComponent, NbCardComponent, NbInputModule } from '@liquid-js/lyr-core'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbInputDirective,
+    NbTextareaAutosizeDirective
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-input-autosize',
     templateUrl: './input-autosize.component.html',
-    imports: [NbCardComponent, NbCardBodyComponent, NbInputModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective, NbTextareaAutosizeDirective]
 })
 export class InputAutosizeComponent {}
 ```
@@ -474,8 +467,8 @@ export class InputFormComponent {
 ```
 
 Add `nbValidation` to show the control's validation errors and status, and label the field with `label[nbLabel]`,
-whose `for` takes the control's `nbValidation`; both are `NbValidationModule`'s, or `NbValidationDirective`,
-`NbLabelComponent` and `NbValidationErrorsComponent` on their own, see [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md):
+whose `for` takes the control's `nbValidation`, with `NbValidationDirective`, `NbLabelComponent` and
+`NbValidationErrorsComponent`, see [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md):
 
 ```html
 <label nbLabel [for]="email">Email</label>
@@ -920,10 +913,12 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import {
     NbCardBodyComponent,
     NbCardComponent,
-    NbFormFieldModule,
-    NbInputModule,
     NbNumberInputDirective,
-    NbValidationModule
+    NbFormFieldComponent,
+    NbSuffixDirective,
+    NbInputDirective,
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -933,10 +928,12 @@ import {
         ReactiveFormsModule,
         NbCardComponent,
         NbCardBodyComponent,
-        NbFormFieldModule,
-        NbInputModule,
+        NbFormFieldComponent,
+        NbSuffixDirective,
+        NbInputDirective,
         NbNumberInputDirective,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent
     ]
 })
 export class InputNumberComponent {
@@ -989,8 +986,7 @@ export class InputNumberComponent {
 </nb-card>
 ```
 
-It's in an entry point of its own, as it brings `@angular/forms` with it, and isn't part of `NbInputModule`: import
-`NbNumberInputDirective` from `@liquid-js/lyr-core/number-input` beside `NbInputDirective`.
+It's in an entry point of its own, as it brings `@angular/forms` with it: import `NbNumberInputDirective` from `@liquid-js/lyr-core/number-input` beside `NbInputDirective`.
 
 It sets the input's type; leave the `type` attribute out, as Angular's own `min` and `max` validators apply to
 inputs with it, and they compare the value without its scale.

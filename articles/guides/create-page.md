@@ -31,8 +31,7 @@ export class SomePageComponent {}
 ```
 
 The application providers need `provideRouter(routes)` next to `provideNbTheme()`, and `provideNbSidebar()` for the
-sidebar, which it controls. With NgModules, import `NbLayoutModule`, `NbSidebarModule` and `NbButtonModule` into the
-page's module instead, and `NbSidebarModule.forRoot()` into the app's root module.
+sidebar, which it controls.
 
 ![image](assets/images/articles/sample-page.png)
 

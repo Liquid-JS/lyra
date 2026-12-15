@@ -78,18 +78,6 @@ Import `NbSpinnerDirective` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbSpinnerModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbSpinnerModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 `nbSpinnerStatus` colours it:

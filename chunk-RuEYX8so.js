@@ -1,1 +1,0 @@
-import{t as v}from"./chunk-CDa_DPhw.js";import"./main-KRJI6ZI3.js";export{v as WindowTemplateTitleComponent};

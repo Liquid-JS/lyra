@@ -15,7 +15,13 @@ page's dot drawn long. The app shows the pages; the dots show and change which o
 
 ```ts
 import { Component, signal } from '@angular/core'
-import { NbButtonModule, NbCardModule, NbPageIndicatorModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbButtonComponent,
+    NbPageIndicatorComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-page-indicator-showcase',
@@ -35,7 +41,7 @@ import { NbButtonModule, NbCardModule, NbPageIndicatorModule } from '@liquid-js/
       justify-content: space-between;
     }
   `,
-    imports: [NbCardModule, NbButtonModule, NbPageIndicatorModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbButtonComponent, NbPageIndicatorComponent]
 })
 export class PageIndicatorShowcaseComponent {
     readonly slides = [

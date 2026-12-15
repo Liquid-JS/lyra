@@ -8,7 +8,9 @@ import {
     NbInputDirective,
     NbOptionComponent,
     NbSelectComponent,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbLabelComponent
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -24,7 +26,9 @@ import {
         NbOptionComponent,
         NbCheckboxComponent,
         NbButtonComponent,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent,
+        NbLabelComponent
     ]
 })
 export class ValidationShowcaseComponent {

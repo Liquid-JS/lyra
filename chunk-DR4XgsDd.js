@@ -1,0 +1,1 @@
+import{mn as hr,oi as Q_,yi as Tv}from"./main-IM5SPQCL.js";var r=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=Q_({type:n,selectors:[[`nb-firebase-playground`]],decls:1,vars:0,template:function(e,s){e&1&&Tv(0,`router-outlet`)},dependencies:[hr],encapsulation:2})}};export{r as FirebasePlaygroundComponent};

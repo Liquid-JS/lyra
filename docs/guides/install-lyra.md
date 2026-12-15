@@ -78,7 +78,7 @@ all of them:
 | Provider                | For                                                                                                            |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `provideNbTheme()`      | Every app: the theme, its breakpoints and the layout's direction                                               |
-| `provideNbIcons()`      | Icons, from `@liquid-js/lyr-icons`; `ng add` adds it                                                           |
+| `provideNbIcons()`      | Icons, from `@liquid-js/lyr-icons/all`; `ng add` adds it                                                       |
 | `provideNbMenu()`       | `nb-menu`, `nbContextMenu`, e.g. a user's menu, and `nb-actions` and `nb-route-tabset`, which fold into a menu |
 | `provideNbSidebar()`    | `nb-sidebar`, e.g. a phone's drawer                                                                            |
 | `provideNbDialog()`     | `NbDialogService`, its dialogs and `confirm()`                                                                 |
@@ -106,21 +106,10 @@ installs beside it:
 | `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                                      |
 | `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                                     |
 
-With NgModules, import `NbThemeModule.forRoot()` in the app module and the component modules in your feature modules:
+An app bootstrapped with an NgModule adds the same providers to its root module's `providers`, and imports the
+components, directives and pipes it uses into its modules or components, as a standalone component does.
 
-```ts
-import { NbThemeModule } from '@liquid-js/lyr-core';
-
-@NgModule({
-  imports: [
-    // ...
-    NbThemeModule.forRoot(),
-  ],
-})
-export class AppModule {}
-```
-
-In the same way, `provideNbAuth()` (or `NbAuthModule.forRoot()`) sets up Auth, see [Auth Module](https://liquid-js.github.io/lyra/extras/auth/introduction.md) and its [installation](https://liquid-js.github.io/lyra/extras/auth/installation.md).
+In the same way, `provideNbAuth()` sets up Auth, see [Auth Module](https://liquid-js.github.io/lyra/extras/auth/introduction.md) and its [installation](https://liquid-js.github.io/lyra/extras/auth/installation.md).
 
 ### Install Styles
 

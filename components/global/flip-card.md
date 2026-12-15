@@ -98,18 +98,6 @@ Import `NbFlipCardComponent`, `NbCardFrontComponent`, `NbCardBackComponent` into
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbCardModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbCardModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 Flip Card with header and footer:

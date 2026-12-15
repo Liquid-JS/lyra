@@ -1,0 +1,1 @@
+import{t as n}from"./chunk-i83o3Irl.js";import"./chunk-DTU_CAF8.js";import"./chunk-DHaC_rl4.js";import"./main-IM5SPQCL.js";export{n as CHAT_ROUTES};

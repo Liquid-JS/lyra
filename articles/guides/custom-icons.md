@@ -34,7 +34,7 @@ npm i @liquid-js/lyr-icons
 Register the pack in the application's providers:
 
 ```ts
-import { provideNbIcons } from '@liquid-js/lyr-icons';
+import { provideNbIcons } from '@liquid-js/lyr-icons/all';
 
 bootstrapApplication(AppComponent, {
   providers: [provideNbTheme(), provideNbIcons()],
@@ -65,7 +65,8 @@ Icons that should show the moment the app starts, without a server-rendered page
 Each icon is exported as `nbIcon` and its name in PascalCase:
 
 ```ts
-import { nbIconMenuOutline, provideNbIcons } from '@liquid-js/lyr-icons';
+import { nbIconMenuOutline } from '@liquid-js/lyr-icons';
+import { provideNbIcons } from '@liquid-js/lyr-icons/all';
 
 providers: [provideNbIcons({ extra: { 'menu-outline': nbIconMenuOutline } })];
 ```
@@ -78,7 +79,8 @@ import { nbIconStar, nbIconStarOutline, provideNbIconSet } from '@liquid-js/lyr-
 providers: [provideNbIconSet({ star: nbIconStar, 'star-outline': nbIconStarOutline })];
 ```
 
-An icon that's left out renders nothing. `provideNbIconSet(NB_ICONS)` bundles them all.
+An icon that's left out renders nothing. `provideNbIconSet(NB_ICONS)` bundles them all. Such an app doesn't import
+`@liquid-js/lyr-icons/all`, so its build makes no file for each icon.
 
 ## Your own icons
 
@@ -88,7 +90,7 @@ Icons of an app's own can join Lyra's pack, where they render, size and animate 
 grid like the pack's, and import the SVG files as text:
 
 ```ts
-import { provideNbIcons } from '@liquid-js/lyr-icons';
+import { provideNbIcons } from '@liquid-js/lyr-icons/all';
 
 import glutenFree from './icons/gluten-free.svg' with { loader: 'text' };
 import vegan from './icons/vegan.svg' with { loader: 'text' };

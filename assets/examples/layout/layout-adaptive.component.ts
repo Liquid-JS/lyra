@@ -6,18 +6,26 @@ import {
     NbActionComponent,
     NbActionsComponent,
     NbButtonComponent,
-    NbCardModule,
     NbIconComponent,
-    NbLayoutModule,
     NbMenuComponent,
     NbRouteTabsetComponent,
     NbSearchComponent,
     NbSearchService,
-    NbSidebarModule,
     NbSidebarService,
     NbUserComponent,
     type NbMenuItem,
-    type NbRouteTab
+    type NbRouteTab,
+    NbLayoutComponent,
+    NbLayoutColumnComponent,
+    NbLayoutFooterComponent,
+    NbLayoutHeaderComponent,
+    NbShownBelowDirective,
+    NbShownAboveDirective,
+    NbSidebarComponent,
+    NbSidebarHeaderComponent,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardHeaderComponent
 } from '@liquid-js/lyr-core'
 
 /**
@@ -85,8 +93,14 @@ import {
     }
   `,
     imports: [
-        NbLayoutModule,
-        NbSidebarModule,
+        NbLayoutComponent,
+        NbLayoutColumnComponent,
+        NbLayoutFooterComponent,
+        NbLayoutHeaderComponent,
+        NbShownBelowDirective,
+        NbShownAboveDirective,
+        NbSidebarComponent,
+        NbSidebarHeaderComponent,
         NbMenuComponent,
         NbActionsComponent,
         NbActionComponent,
@@ -95,7 +109,9 @@ import {
         NbUserComponent,
         NbRouteTabsetComponent,
         NbSearchComponent,
-        NbCardModule
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbCardHeaderComponent
     ]
 })
 export class LayoutAdaptiveComponent {

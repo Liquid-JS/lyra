@@ -160,7 +160,13 @@ forms' `[formField]`, and with `nbValidation`:
 import { JsonPipe } from '@angular/common'
 import { Component, signal } from '@angular/core'
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms'
-import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbValidationDirective,
+    NbValidationErrorsComponent
+} from '@liquid-js/lyr-core'
 import { NbColorPickerComponent } from '@liquid-js/lyr-extras/color-picker'
 
 @Component({
@@ -173,7 +179,8 @@ import { NbColorPickerComponent } from '@liquid-js/lyr-extras/color-picker'
         NbCardComponent,
         NbCardBodyComponent,
         NbButtonComponent,
-        NbValidationModule,
+        NbValidationDirective,
+        NbValidationErrorsComponent,
         NbColorPickerComponent
     ]
 })

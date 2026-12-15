@@ -97,18 +97,6 @@ Import `NbAutocompleteDirective`, `NbAutocompleteComponent`, `NbOptionComponent`
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbAutocompleteModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbAutocompleteModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 The input binds to a form control or `ngModel`:

@@ -77,30 +77,6 @@ bootstrapApplication(AppComponent, {
 In a lazy loaded route, add `provideNbWindow()` to the route's `providers` instead, so the route gets its own
 instance.
 
-With NgModules:
-
-Import `NbWindowModule` to your app module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbWindowModule.forRoot(config),
-  ],
-})
-export class AppModule { }
-```
-
-In a lazy loaded module, import `NbWindowModule.forChild()` instead:
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbWindowModule.forChild(config),
-  ],
-})
-export class LazyLoadedModule { }
-```
-
 ### Usage
 
 `open` takes a component or template, and an optional config, and returns the window's `NbWindowRef`.
@@ -322,8 +298,7 @@ export class VisitorsFormComponent {
 
 ### Configuration
 
-`open` takes a window's options; the app's defaults go to `provideNbWindow({ ... })` or
-`NbWindowModule.forRoot({ ... })`. The [API tab](https://liquid-js.github.io/lyra/components/modals-overlays/window.md#nbwindowconfig) lists them.
+`open` takes a window's options; the app's defaults go to `provideNbWindow({ ... })`. The [API tab](https://liquid-js.github.io/lyra/components/modals-overlays/window.md#nbwindowconfig) lists them.
 
 ### Example: Configuration
 
@@ -504,7 +479,7 @@ A window's options: the app's defaults from `provideNbWindow()`, which `NbWindow
 ### Properties
 
 - `closeButton`: `boolean` — Whether the window has a close button. True by default. `closeOnEsc` and `NbWindowRef.close()` still close it.
-- `closeOnBackdropClick`: `boolean` — Whether a click on the backdrop closes every open window (true, the default) or none (false). Windows share one backdrop, so it's the app's setting, in `provideNbWindow()` or `NbWindowModule.forRoot()`, not a window's own.
+- `closeOnBackdropClick`: `boolean` — Whether a click on the backdrop closes every open window (true, the default) or none (false). Windows share one backdrop, so it's the app's setting, in `provideNbWindow()`, not a window's own.
 - `closeOnEsc`: `boolean` — Whether Escape closes the window, when it's the one in front; a minimized window is passed over. True by default.
 - `context`: `object` — Data for the content: set as the component's properties, or the template's `$implicit`.
 - `hasBackdrop`: `boolean` — Whether a backdrop covers the page while the window is full screen; docked and minimized windows leave the page uncovered. Windows share one backdrop, shown while any of them that has one is full screen. True by default.

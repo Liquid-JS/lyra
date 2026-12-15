@@ -68,18 +68,6 @@ Import `NbActionsComponent`, `NbActionComponent` into your standalone component:
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbActionsModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbActionsModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 Its sizes are the sizes of its icons, from 1rem for `tiny` to 4rem for `giant`, not the heights of controls, so the

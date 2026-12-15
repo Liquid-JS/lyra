@@ -1,1 +1,0 @@
-import{t as _}from"./chunk-DoYLdjs6.js";import"./chunk-C2Lm04_S.js";import"./main-KRJI6ZI3.js";import"./chunk-Dj7gpWB3.js";export{_ as ChatColorsComponent};

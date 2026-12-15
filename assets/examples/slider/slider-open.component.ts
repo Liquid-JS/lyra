@@ -1,12 +1,19 @@
 import { Component } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
-import { NbCardModule, NbSliderModule, NbSliderRange, NbValidationModule } from '@liquid-js/lyr-core'
+import {
+    NbSliderRange,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbSliderComponent,
+    NbValidationDirective,
+    NbLabelComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-slider-open',
     templateUrl: './slider-open.component.html',
     styleUrls: ['./slider-example.scss'],
-    imports: [ReactiveFormsModule, NbCardModule, NbSliderModule, NbValidationModule]
+    imports: [ReactiveFormsModule, NbCardComponent, NbCardBodyComponent, NbSliderComponent, NbValidationDirective, NbLabelComponent]
 })
 export class SliderOpenComponent {
     readonly seats = new FormControl(5)

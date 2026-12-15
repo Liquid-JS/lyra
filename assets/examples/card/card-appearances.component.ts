@@ -1,5 +1,10 @@
 import { Component } from '@angular/core'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-card-appearances',
@@ -17,6 +22,6 @@ import { NbCardModule } from '@liquid-js/lyr-core'
       gap: 1rem;
     }
   `,
-    imports: [NbCardModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbCardHeaderComponent]
 })
 export class CardAppearancesComponent {}

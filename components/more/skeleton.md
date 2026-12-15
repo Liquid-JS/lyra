@@ -15,7 +15,13 @@ painted, with a shimmer whose waves move across the page at a steady pace, over 
 
 ```ts
 import { Component, signal } from '@angular/core'
-import { NbButtonModule, NbCardModule, NbSkeletonModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbButtonComponent,
+    NbSkeletonDirective
+} from '@liquid-js/lyr-core'
 
 interface Profile {
     name: string
@@ -54,7 +60,7 @@ interface Profile {
       margin: 0.5rem 0 0;
     }
   `,
-    imports: [NbCardModule, NbButtonModule, NbSkeletonModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardFooterComponent, NbButtonComponent, NbSkeletonDirective]
 })
 export class SkeletonShowcaseComponent {
     readonly profile = signal<Profile | undefined>(undefined)

@@ -24,13 +24,28 @@ A table of rows from a data source, typically `nbTableDataSource()`, in columns 
 import { DatePipe } from '@angular/common'
 import { Component } from '@angular/core'
 import {
-    NbCardModule,
-    NbDataTableModule,
-    NbInputModule,
     NbPaginationComponent,
     NbTagComponent,
     nbTableDataSource,
-    type NbComponentStatus
+    type NbComponentStatus,
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbNoDataRowDirective,
+    NbNoDataCellDirective,
+    NbSortDirective,
+    NbSortHeaderComponent,
+    NbInputDirective
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, type TableUser } from './table-users'
@@ -46,7 +61,7 @@ import { TABLE_USERS, type TableUser } from './table-users'
       gap: 1rem;
     }
   `,
-    imports: [DatePipe, NbCardModule, NbDataTableModule, NbInputModule, NbPaginationComponent, NbTagComponent]
+    imports: [DatePipe, NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbPaginationComponent, NbTagComponent]
 })
 export class TableShowcaseComponent {
     readonly columns = ['name', 'email', 'role', 'status', 'joined']
@@ -207,15 +222,31 @@ readonly source = nbTableDataSource({
 import { Component, computed, signal } from '@angular/core'
 import { delay, Observable, of } from 'rxjs'
 import {
-    NbCardModule,
-    NbDataTableModule,
-    NbInputModule,
     NbPaginationComponent,
-    NbSelectModule,
-    NbSpinnerModule,
     nbTableDataSource,
     NbTablePage,
-    NbTableQuery
+    NbTableQuery,
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbNoDataRowDirective,
+    NbNoDataCellDirective,
+    NbSortDirective,
+    NbSortHeaderComponent,
+    NbInputDirective,
+    NbSelectComponent,
+    NbOptionComponent,
+    NbSpinnerDirective
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, TableUser } from './table-users'
@@ -247,7 +278,7 @@ function fetchUsers({ page, pageSize, sort, filters, params }: NbTableQuery<{ ci
       gap: 1rem;
     }
   `,
-    imports: [NbCardModule, NbDataTableModule, NbInputModule, NbSelectModule, NbSpinnerModule, NbPaginationComponent]
+    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbSelectComponent, NbOptionComponent, NbSpinnerDirective, NbPaginationComponent]
 })
 export class TableServerComponent {
     readonly cities = ['London', 'New York', 'Chicago', 'Manchester', 'Boston', 'Leeds']
@@ -340,7 +371,27 @@ while it does. It's the same for rows in the browser, with a `pageSize`.
 ```ts
 import { Component } from '@angular/core'
 import { delay, Observable, of } from 'rxjs'
-import { NbCardModule, NbDataTableModule, NbListModule, nbTableDataSource, NbTablePage, NbTableQuery } from '@liquid-js/lyr-core'
+import {
+    nbTableDataSource,
+    NbTablePage,
+    NbTableQuery,
+    NbCardComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbNoDataRowDirective,
+    NbNoDataCellDirective,
+    NbSortDirective,
+    NbSortHeaderComponent,
+    NbInfiniteListDirective
+} from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, TableUser } from './table-users'
 
@@ -389,7 +440,7 @@ function fetchUsers({ page, pageSize, sort }: NbTableQuery<void>): Observable<Nb
       overflow: auto;
     }
   `,
-    imports: [NbCardModule, NbDataTableModule, NbListModule]
+    imports: [NbCardComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInfiniteListDirective]
 })
 export class TableInfiniteComponent {
     readonly columns = ['name', 'city', 'role']
@@ -410,12 +461,26 @@ source's `selection()` has the selected rows, which a new page, order or filters
 ```ts
 import { Component } from '@angular/core'
 import {
-    NbButtonModule,
-    NbCardModule,
-    NbDataTableModule,
-    NbIconModule,
     NbPaginationComponent,
-    nbTableDataSource
+    nbTableDataSource,
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbHeaderCellDefDirective,
+    NbHeaderRowDefDirective,
+    NbColumnDefDirective,
+    NbCellDefDirective,
+    NbRowDefDirective,
+    NbHeaderCellDirective,
+    NbCellDirective,
+    NbHeaderRowComponent,
+    NbRowComponent,
+    NbTableComponent,
+    NbDetailRowDefDirective,
+    NbDetailRowComponent,
+    NbExpandRowDirective,
+    NbSelectColumnComponent,
+    NbButtonComponent,
+    NbIconComponent
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS } from './table-users'
@@ -431,7 +496,7 @@ import { TABLE_USERS } from './table-users'
       gap: 1rem;
     }
   `,
-    imports: [NbCardModule, NbDataTableModule, NbButtonModule, NbIconModule, NbPaginationComponent]
+    imports: [NbCardComponent, NbCardFooterComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbDetailRowDefDirective, NbDetailRowComponent, NbExpandRowDirective, NbSelectColumnComponent, NbButtonComponent, NbIconComponent, NbPaginationComponent]
 })
 export class TableSelectionComponent {
     readonly columns = ['select', 'name', 'role', 'details']

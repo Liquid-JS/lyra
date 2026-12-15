@@ -1,1 +1,0 @@
-import{t as c}from"./chunk-CabH-zWG.js";import"./main-KRJI6ZI3.js";export{c as BadgeShowcaseComponent};

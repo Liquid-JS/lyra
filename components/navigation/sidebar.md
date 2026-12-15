@@ -47,28 +47,6 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-With NgModules:
-
-Import `NbSidebarModule.forRoot()` to your app module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbSidebarModule.forRoot(),
-  ],
-})
-export class AppModule { }
-```
-and `NbSidebarModule` to your feature module where the component should be shown:
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbSidebarModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 The sidebar is placed on the start edge of the layout by default: on the left in a left to right document and on
@@ -288,7 +266,7 @@ export class SidebarCloseComponent {
 - `collapse(): void`
 - `compact(): void`
 - `expand(): void`
-- `submenuToggle(item: NbMenuItem): boolean` — A menu in the sidebar asks before a submenu opens or closes. The sidebar expands to show it, and a compacted one keeps an open submenu open, as it shows none of them.
+- `submenuToggle(item: {expanded: boolean}): boolean` — A menu in the sidebar asks before a submenu opens or closes. The sidebar expands to show it, and a compacted one keeps an open submenu open, as it shows none of them.
 - `toggle(compact: boolean): void` — Expands a collapsed or compacted sidebar; otherwise collapses it, or with `compact` compacts it. A responsive sidebar on a mobile screen always collapses.
 
 ### Theme variables
@@ -337,7 +315,7 @@ The bottom of a sidebar, outside its scrolling content.
 ## NbSidebarService
 
 Controls the sidebars from anywhere in the app, e.g. a toggle button in the header. Provided by
-`provideNbSidebar()` or `NbSidebarModule.forRoot()`.
+`provideNbSidebar()`.
 
 A call with a `tag` reaches the sidebar with that tag, and the sidebars without one; a call without a tag reaches
 only the sidebars without one.

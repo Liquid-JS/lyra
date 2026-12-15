@@ -87,19 +87,6 @@ Import `NbButtonGroupComponent`, `NbButtonToggleDirective` into your standalone 
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbButtonGroupModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbButtonGroupModule,
-  ],
-})
-export class PageModule { }
-```
-
 ### Usage
 
 A group holds `[nbButton]`s or `[nbButtonToggle]`s.

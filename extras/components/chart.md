@@ -16,7 +16,13 @@ theme and the content size as they change:
 
 ```ts
 import { Component, computed, signal } from '@angular/core'
-import { NbButtonModule, NbCardModule } from '@liquid-js/lyr-core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbButtonComponent
+} from '@liquid-js/lyr-core'
 import {
     NbBarChartComponent,
     NbChartComponent,
@@ -37,8 +43,11 @@ import {
 
   `,
     imports: [
-        NbCardModule,
-        NbButtonModule,
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbCardFooterComponent,
+        NbCardHeaderComponent,
+        NbButtonComponent,
         NbChartComponent,
         NbLineChartComponent,
         NbBarChartComponent,
@@ -141,7 +150,7 @@ plugins with it.
 ```ts
 import { Component } from '@angular/core'
 import { Chart, ChartData, ChartOptions, Plugin } from 'chart.js'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent } from '@liquid-js/lyr-core'
 import { NbChartComponent, nbReadChartTheme } from '@liquid-js/lyr-extras/chart'
 
 /** The temperatures most people find comfortable, as a band behind the chart. */
@@ -182,7 +191,7 @@ const comfortBand: Plugin<'bar' | 'line'> = {
       </nb-card-body>
     </nb-card>
   `,
-    imports: [NbCardModule, NbChartComponent]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent, NbChartComponent]
 })
 export class ChartChartjsComponent {
     // A bar chart with a line of its own on a second scale: Chart.js types a mixed chart by all its types.
@@ -230,7 +239,7 @@ all of an app's charts, and CSS variables on an element for the charts in it.
 
 ```ts
 import { Component } from '@angular/core'
-import { NbCardModule } from '@liquid-js/lyr-core'
+import { NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent } from '@liquid-js/lyr-core'
 import { NbChartSeries, NbLineChartComponent } from '@liquid-js/lyr-extras/chart'
 
 @Component({
@@ -257,7 +266,7 @@ import { NbChartSeries, NbLineChartComponent } from '@liquid-js/lyr-extras/chart
       --chart-axis-text-color: var(--text-disabled-color);
     }
   `,
-    imports: [NbCardModule, NbLineChartComponent]
+    imports: [NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent, NbLineChartComponent]
 })
 export class ChartStyledComponent {
     readonly weeks = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8']

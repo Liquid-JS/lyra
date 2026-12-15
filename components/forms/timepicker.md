@@ -76,29 +76,6 @@ bootstrapApplication(AppComponent, {
 ```
 In a lazy loaded route, add it to the route's `providers` instead, for that route's pickers.
 
-With NgModules:
-
-Import `NbTimepickerModule.forRoot()` to your root module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbTimepickerModule.forRoot(),
-  ],
-})
-export class AppModule { }
-```
-And `NbTimepickerModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbTimepickerModule,
-  ],
-})
-export class PageModule { }
-
-```
 <div id="native-parse-issue" class="note note-warning">
 <div class="note-title">Note</div>
 <div class="note-body">
@@ -394,7 +371,8 @@ import {
     NbInputDirective,
     NbTimePickerComponent,
     NbTimePickerDirective,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent
 } from '@liquid-js/lyr-core'
 
 const at = (hours: number, minutes: number) => {
@@ -426,7 +404,8 @@ const at = (hours: number, minutes: number) => {
         NbInputDirective,
         NbTimePickerComponent,
         NbTimePickerDirective,
-        NbValidationModule
+        NbValidationDirective,
+        NbValidationErrorsComponent
     ]
 })
 export class TimepickerValidationComponent {
@@ -470,7 +449,7 @@ export class TimepickerValidationComponent {
 ```
 
 The texts come from `NbTextsService`'s `timepicker` texts. The config's `localization`, passed to
-`provideNbTimepicker()` or `NbTimepickerModule.forRoot()`, overrides them:
+`provideNbTimepicker()`, overrides them:
 ```ts
 provideNbTimepicker({
   localization: {

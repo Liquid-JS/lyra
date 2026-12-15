@@ -4,7 +4,19 @@ import {
     NbCardComponent,
     NbInputDirective,
     NbTreeGridDataSourceBuilder,
-    NbTreeGridModule
+    NbTreeGridComponent,
+    NbTreeGridRowDefDirective,
+    NbTreeGridRowComponent,
+    NbTreeGridCellDefDirective,
+    NbTreeGridCellDirective,
+    NbTreeGridHeaderRowDefDirective,
+    NbTreeGridHeaderRowComponent,
+    NbTreeGridHeaderCellDefDirective,
+    NbTreeGridHeaderCellDirective,
+    NbTreeGridColumnDefDirective,
+    NbTreeGridNoDataRowDefDirective,
+    NbTreeGridNoDataCellDirective,
+    NbTreeGridRowToggleComponent
 } from '@liquid-js/lyr-core'
 
 interface TreeNode<T> {
@@ -41,7 +53,7 @@ const files: Array<TreeNode<FSEntry>> = [
 @Component({
     selector: 'nb-tree-grid-no-data',
     templateUrl: './tree-grid-no-data.component.html',
-    imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective, NbTreeGridModule]
+    imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective, NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective, NbTreeGridNoDataRowDefDirective, NbTreeGridNoDataCellDirective, NbTreeGridRowToggleComponent]
 })
 export class TreeGridNoDataComponent {
     readonly columns = ['name', 'kind', 'size']

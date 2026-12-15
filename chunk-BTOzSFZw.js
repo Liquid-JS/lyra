@@ -1,1 +1,0 @@
-import{t as s}from"./chunk-B557sbRk.js";import"./main-KRJI6ZI3.js";export{s as CardFullComponent};

@@ -53,7 +53,7 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-In an NgModule app, `NbAuthModule.forRoot()` takes the same options.
+An app bootstrapped with an NgModule adds `provideNbAuth()` to its root module's `providers`.
 
 `forms` configures the Auth components; it's empty here and covered in [Configuring UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md).
 

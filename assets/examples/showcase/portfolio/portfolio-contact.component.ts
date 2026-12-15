@@ -8,7 +8,9 @@ import {
     NbOptionComponent,
     NbSelectComponent,
     NbToastrService,
-    NbValidationModule
+    NbValidationDirective,
+    NbValidationErrorsComponent,
+    NbLabelComponent
 } from '@liquid-js/lyr-core'
 
 import { BUDGETS, PHOTOGRAPHER, PROJECT_TYPES } from './portfolio-data'
@@ -25,7 +27,9 @@ import { BUDGETS, PHOTOGRAPHER, PROJECT_TYPES } from './portfolio-data'
         NbInputDirective,
         NbOptionComponent,
         NbSelectComponent,
-        NbValidationModule,
+        NbValidationDirective,
+        NbValidationErrorsComponent,
+        NbLabelComponent,
         ReactiveFormsModule
     ]
 })

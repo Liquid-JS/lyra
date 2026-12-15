@@ -1,5 +1,11 @@
 import { Component, signal } from '@angular/core'
-import { NbButtonModule, NbCardModule, NbComponentSize, NbProgressBarComponent } from '@liquid-js/lyr-core'
+import {
+    NbComponentSize,
+    NbProgressBarComponent,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbButtonComponent
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-progress-bar-ring',
@@ -23,7 +29,7 @@ import { NbButtonModule, NbCardModule, NbComponentSize, NbProgressBarComponent }
       flex-direction: column;
     }
   `,
-    imports: [NbCardModule, NbButtonModule, NbProgressBarComponent]
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbProgressBarComponent]
 })
 export class ProgressBarRingComponent {
     readonly value = signal(40)

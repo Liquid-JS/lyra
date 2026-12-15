@@ -102,18 +102,6 @@ Import `NbRevealCardComponent`, `NbCardFrontComponent`, `NbCardBackComponent` in
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbCardModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbCardModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 Reveal Card with header and footer:

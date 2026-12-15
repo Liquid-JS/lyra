@@ -91,18 +91,6 @@ Import `NbAccordionComponent`, `NbAccordionItemComponent`, `NbAccordionItemHeade
 export class PageComponent { }
 ```
 
-With NgModules:
-
-Import `NbAccordionModule` to your feature module.
-```ts
-@NgModule({
-  imports: [
-    // ...
-    NbAccordionModule,
-  ],
-})
-export class PageModule { }
-```
 ### Usage
 
 With `multi` mode accordion can have multiple items expanded:
