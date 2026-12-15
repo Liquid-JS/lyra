@@ -165,6 +165,17 @@ describe('NbTocComponent', () => {
         expect(active()).toEqual(['Setup'])
     })
 
+    it('should keep the section while an overlay blocks scrolling, as a layout does by hiding its overflow', async () => {
+        await scrollTo(160)
+        expect(active()).toEqual(['Setup'])
+        document.documentElement.classList.add('nb-global-scrollblock')
+        article.style.overflow = 'hidden'
+        await scrollTo(160)
+        expect(active()).toEqual(['Setup'])
+        document.documentElement.classList.remove('nb-global-scrollblock')
+        article.style.overflow = ''
+    })
+
     it('should show the last heading at the end of the content, though it never reaches the top', async () => {
         host.selector.set('h2, h3, h4')
         await render()

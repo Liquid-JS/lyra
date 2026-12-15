@@ -3,6 +3,7 @@ import { Component, computed, DestroyRef, effect, inject, input, PLATFORM_ID, si
 import { Router, RouterLink, UrlTree } from '@angular/router'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NB_LAYOUT_SCROLL_BLOCK_CLASS } from '../overlay-hosts'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -256,11 +257,13 @@ export class NbTocComponent {
     }
 
     protected update() {
-        if (this.pinned || !this.headings.length) {
+        const root = this.document.documentElement
+        // While an overlay, e.g. an open select, blocks scrolling, nothing scrolls, so the section stays: the area that
+        // scrolls doesn't look it, e.g. a layout's with its overflow hidden.
+        if (this.pinned || !this.headings.length || SCROLL_BLOCK_CLASSES.some((name) => root.classList.contains(name))) {
             return
         }
         const scroller = scrollParent(this.headings[0])
-        const root = this.document.documentElement
         const viewTop = scroller ? scroller.getBoundingClientRect().top : 0
         const scrollTop = scroller ? scroller.scrollTop : (this.document.defaultView?.scrollY ?? 0)
         const total = scroller ? scroller.scrollHeight : root.scrollHeight
@@ -304,6 +307,9 @@ function slugify(text: string) {
 function headingLevel(element: HTMLElement) {
     return Number(element.getAttribute('aria-level')) || Number(/^H(\d)$/.exec(element.tagName)?.[1]) || 2
 }
+
+/** The classes on the root element while an overlay blocks scrolling: a layout's, or the CDK's without one. */
+const SCROLL_BLOCK_CLASSES = [NB_LAYOUT_SCROLL_BLOCK_CLASS, 'cdk-global-scrollblock']
 
 /** The nearest ancestor that scrolls vertically, or undefined for the window. */
 function scrollParent(element: HTMLElement): HTMLElement | undefined {
