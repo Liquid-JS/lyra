@@ -3,7 +3,6 @@ import { Component, input } from '@angular/core'
 import { ActionBadgeComponent } from '../../../../../playground/src/playground/with-layout/action/action-badge.component'
 import { ActionShowcaseComponent } from '../../../../../playground/src/playground/with-layout/action/action-showcase.component'
 import { ActionSizesComponent } from '../../../../../playground/src/playground/with-layout/action/action-sizes.component'
-import { ActionTestComponent } from '../../../../../playground/src/playground/with-layout/action/action-test.component'
 import { ActionWidthComponent } from '../../../../../playground/src/playground/with-layout/action/action-width.component'
 import { ActionDotModeComponent } from '../../../../../playground/src/playground/with-layout/action/action-dot-mode.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
@@ -24,9 +23,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('action/action-sizes.component') {
           <nb-action-sizes />
         }
-        @case ('action/action-test.component') {
-          <nb-action-test />
-        }
         @case ('action/action-width.component') {
           <nb-action-width />
         }
@@ -41,7 +37,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         ActionBadgeComponent,
         ActionShowcaseComponent,
         ActionSizesComponent,
-        ActionTestComponent,
         ActionWidthComponent,
         ActionDotModeComponent
     ]

@@ -1,0 +1,64 @@
+// Written by scripts/docs/live-examples.ts from the playground's routes; run it after adding an example.
+import { Component, input } from '@angular/core'
+import { RouterOutlet, Routes } from '@angular/router'
+import { LAYOUT_ROUTES } from '../../../../../playground/src/playground/without-layout/layout/layout.routes'
+import { LayoutColumnLeftComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-column-left.component'
+import { LayoutFixedHeaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-fixed-header.component'
+import { LayoutShowcaseComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-showcase.component'
+import { LayoutSidebarSubheaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-sidebar-subheader.component'
+import { LayoutSubheaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-subheader.component'
+import { LayoutWFooterComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-w-footer.component'
+import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
+import { provideExampleLayout } from '../example-layout'
+import { NgdExampleRouterDirective } from '../example-router'
+
+/** The layout examples, by id, with the providers their routes give them. */
+@Component({
+    selector: 'ngd-layout-examples',
+    host: { class: 'ngd-examples' },
+    template: `
+    <ng-container *ngdExampleEnvironment="providers; host: host()">
+      @switch (id()) {
+        @case ('layout/layout-adaptive.component') {
+          <ng-container *ngdExampleRouter="routes; url: '/layout/layout-adaptive.component'"><router-outlet /></ng-container>
+        }
+        @case ('layout/layout-column-left.component') {
+          <nb-layout-column-left />
+        }
+        @case ('layout/layout-fixed-header.component') {
+          <nb-layout-fixed-header />
+        }
+        @case ('layout/layout-showcase.component') {
+          <nb-layout-showcase />
+        }
+        @case ('layout/layout-sidebar-subheader.component') {
+          <nb-layout-sidebar-subheader />
+        }
+        @case ('layout/layout-subheader.component') {
+          <nb-layout-subheader />
+        }
+        @case ('layout/layout-w-footer.component') {
+          <nb-w-footer-showcase />
+        }
+      }
+    </ng-container>
+  `,
+    imports: [
+        NgdExampleEnvironmentDirective,
+        NgdExampleRouterDirective,
+        RouterOutlet,
+        LayoutColumnLeftComponent,
+        LayoutFixedHeaderComponent,
+        LayoutShowcaseComponent,
+        LayoutSidebarSubheaderComponent,
+        LayoutSubheaderComponent,
+        LayoutWFooterComponent
+    ]
+})
+export class NgdLayoutExamplesComponent {
+    readonly id = input.required<string>()
+    readonly host = input.required<HTMLElement>()
+    protected readonly providers = [...provideExampleLayout(), ...(LAYOUT_ROUTES[0].providers ?? [])]
+    /** The examples' routes, at the address they have in the playground, which their routers start at. */
+    protected readonly routes: Routes = [{ path: 'layout', children: LAYOUT_ROUTES }]
+}

@@ -3,7 +3,6 @@ import { Component, input } from '@angular/core'
 import { ToggleDisabledComponent } from '../../../../../playground/src/playground/with-layout/toggle/toggle-disabled.component'
 import { ToggleShowcaseComponent } from '../../../../../playground/src/playground/with-layout/toggle/toggle-showcase.component'
 import { ToggleStatusComponent } from '../../../../../playground/src/playground/with-layout/toggle/toggle-status.component'
-import { ToggleTestComponent } from '../../../../../playground/src/playground/with-layout/toggle/toggle-test.component'
 import { ToggleLabelPositionComponent } from '../../../../../playground/src/playground/with-layout/toggle/toggle-label-position.component'
 import { ToggleFormComponent } from '../../../../../playground/src/playground/with-layout/toggle/toggle-form.component'
 import { ToggleSizesComponent } from '../../../../../playground/src/playground/with-layout/toggle/toggle-sizes.component'
@@ -25,9 +24,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('toggle/toggle-status.component') {
           <nb-toggle-status />
         }
-        @case ('toggle/toggle-test.component') {
-          <nb-app-toggle-test />
-        }
         @case ('toggle/toggle-label-position.component') {
           <nb-toggle-label-position />
         }
@@ -45,7 +41,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         ToggleDisabledComponent,
         ToggleShowcaseComponent,
         ToggleStatusComponent,
-        ToggleTestComponent,
         ToggleLabelPositionComponent,
         ToggleFormComponent,
         ToggleSizesComponent

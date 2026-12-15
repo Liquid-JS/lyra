@@ -3,17 +3,19 @@ import { basename, join, relative, resolve } from 'node:path'
 import * as ts from 'typescript'
 
 /**
- * Writes the docs' live examples from the playground's routes: for each folder of examples in `with-layout`, a
- * component that shows any of them by id, with the providers their routes give them, which the pages that show them
- * bundle (see pages.ts), and the list of them. A prerendered page has the examples' markup, which the browser hydrates
- * rather than renders again.
+ * Writes the docs' live examples from the playground's routes: for each folder of examples in `with-layout`, and the
+ * folders of `without-layout` whose examples have a layout of their own, a component that shows any of them by id,
+ * with the providers their routes give them, which the pages that show them bundle (see pages.ts), and the list of
+ * them. A prerendered page has the examples' markup, which the browser hydrates rather than renders again.
  *
  * An example with routes of its own, or that follows the address, has a router of its own, which starts at the
- * example's address; the others' links don't navigate. The examples listed below are shown in a frame instead, as the
- * examples in `without-layout` are. With `--check`, it fails instead when the files aren't up to date.
+ * example's address; the others' links don't navigate. The folders listed below, and the apps in `without-layout`,
+ * are shown in a frame instead; the playground's tests aren't shown. With `--check`, it fails instead when the files
+ * aren't up to date.
  */
 const root = resolve(import.meta.dirname, '..', '..')
 const withLayout = join(root, 'packages/playground/src/playground/with-layout')
+const withoutLayout = join(root, 'packages/playground/src/playground/without-layout')
 const output = join(root, 'packages/docs/src/app/live-examples/generated')
 const check = process.argv.includes('--check')
 
@@ -27,10 +29,20 @@ const DOCS_PROVIDERS: Record<string, { name: string, from: string }> = {
 }
 
 /** Examples that follow the address, e.g. its query, without routes of their own, which a router of their own shows. */
-const ROUTED_EXAMPLES = new Set(['breadcrumbs/breadcrumbs-showcase.component', 'button-group/button-group-links.component'])
+const ROUTED_EXAMPLES = new Set([
+    'breadcrumbs/breadcrumbs-showcase.component',
+    'button-group/button-group-links.component',
+    'layout/layout-adaptive.component'
+])
 
-/** Examples shown in a frame: tests of the playground's rather than the docs'. */
-const FRAMED_EXAMPLES = new Set(['popover/popover-test.component', 'tabset/tabset-test.component'])
+/**
+ * Folders in `without-layout` whose examples have a layout of their own, which shows in the page with the layout's
+ * services of its own (see `provideExampleLayout`); the others there are apps, shown in a frame.
+ */
+const LAYOUT_FOLDERS = new Set(['context-menu', 'layout', 'sidebar'])
+
+/** The examples that are the playground's tests rather than the docs', e.g. `popover/popover-test.component`. */
+const isTest = (id: string) => /-test\.component(\/|$)/.test(id)
 
 interface Example {
     id: string
@@ -48,6 +60,8 @@ interface Example {
 
 interface Folder {
     name: string
+    /** The folder of the playground's examples it's in, `with-layout` or `without-layout`. */
+    dir: string
     examples: Example[]
     /** The routes' constant, which a routed example's router has. */
     routes: string
@@ -89,8 +103,8 @@ function selectorOf(file: string, className: string): string {
     throw new Error(`${file}: ${className} needs an element selector, e.g. selector: 'nb-${basename(file, '.ts').replace(/\.component$/, '')}'`)
 }
 
-function readFolder(name: string): Folder | undefined {
-    const routes = join(withLayout, name, `${name}.routes.ts`)
+function readFolder(dir: string, name: string): Folder | undefined {
+    const routes = join(dir, name, `${name}.routes.ts`)
     if (FRAMED_FOLDERS.has(name) || !existsSync(routes)) {
         return undefined
     }
@@ -110,7 +124,7 @@ function readFolder(name: string): Folder | undefined {
     if (!list) {
         throw new Error(`${routes}: no routes`)
     }
-    const folder: Folder = { name, examples: [], routes: constant }
+    const folder: Folder = { name, dir, examples: [], routes: constant }
     const add = (route: ts.ObjectLiteralExpression) => {
         const path = property(route, 'path')
         const load = property(route, 'loadComponent')
@@ -118,11 +132,11 @@ function readFolder(name: string): Folder | undefined {
             return
         }
         const id = `${name}/${path.text}`
-        if (FRAMED_EXAMPLES.has(id)) {
+        if (isTest(id)) {
             return
         }
         const { file, className } = loaded(load, routes)
-        const component = join(withLayout, name, `${file}.ts`)
+        const component = join(dir, name, `${file}.ts`)
         const routed = ROUTED_EXAMPLES.has(id) || !!property(route, 'children')
         const html = component.replace(/\.ts$/, '.html')
         const scrolls = [component, html].some((candidate) => existsSync(candidate) && readFileSync(candidate, 'utf8').includes('listenWindowScroll'))
@@ -157,11 +171,13 @@ const HEADER = '// Written by scripts/docs/live-examples.ts from the playground\
 
 function folderFile(folder: Folder): string {
     const name = `Ngd${pascal(folder.name)}ExamplesComponent`
-    const routes = join(withLayout, folder.name, `${folder.name}.routes.ts`)
+    const routes = join(folder.dir, folder.name, `${folder.name}.routes.ts`)
     const own = folder.examples.filter((e) => !e.routed)
     const routed = folder.examples.some((e) => e.routed)
     const scrolling = folder.examples.some((e) => e.scrolls)
-    const docsProviders = DOCS_PROVIDERS[folder.name] as { name: string, from: string } | undefined
+    const docsProviders = folder.dir === withoutLayout
+        ? { name: 'provideExampleLayout', from: '../example-layout' }
+        : (DOCS_PROVIDERS[folder.name] as { name: string, from: string } | undefined)
     const constants = [...new Set([...(folder.providers ? [folder.providers.constant] : []), ...(routed ? [folder.routes] : [])])]
     const imports = [
         'import { Component, input } from \'@angular/core\'',
@@ -220,9 +236,12 @@ ${ids.map((id) => `    '${id}'`).join(',\n')}
 `
 }
 
-const folders = readdirSync(withLayout, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => readFolder(entry.name))
+const folders = [
+    ...readdirSync(withLayout, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => readFolder(withLayout, entry.name)),
+    ...[...LAYOUT_FOLDERS].map((name) => readFolder(withoutLayout, name))
+]
     .filter((folder): folder is Folder => !!folder)
     .sort((a, b) => a.name.localeCompare(b.name))
 

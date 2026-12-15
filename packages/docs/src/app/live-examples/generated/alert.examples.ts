@@ -5,7 +5,6 @@ import { AlertColorsComponent } from '../../../../../playground/src/playground/w
 import { AlertOutlineComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-outline.component'
 import { AlertShowcaseComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-showcase.component'
 import { AlertSizesComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-sizes.component'
-import { AlertTestComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-test.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
 /** The alert examples, by id, with the providers their routes give them. */
@@ -30,9 +29,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('alert/alert-sizes.component') {
           <nb-alert-sizes />
         }
-        @case ('alert/alert-test.component') {
-          <nb-alert-test />
-        }
       }
     </ng-container>
   `,
@@ -42,8 +38,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         AlertColorsComponent,
         AlertOutlineComponent,
         AlertShowcaseComponent,
-        AlertSizesComponent,
-        AlertTestComponent
+        AlertSizesComponent
     ]
 })
 export class NgdAlertExamplesComponent {

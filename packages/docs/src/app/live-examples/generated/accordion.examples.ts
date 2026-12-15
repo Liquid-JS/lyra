@@ -2,7 +2,6 @@
 import { Component, input } from '@angular/core'
 import { AccordionMultiComponent } from '../../../../../playground/src/playground/with-layout/accordion/accordion-multi.component'
 import { AccordionShowcaseComponent } from '../../../../../playground/src/playground/with-layout/accordion/accordion-showcase.component'
-import { AccordionTestComponent } from '../../../../../playground/src/playground/with-layout/accordion/accordion-test.component'
 import { AccordionToggleComponent } from '../../../../../playground/src/playground/with-layout/accordion/accordion-toggle.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
@@ -19,9 +18,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('accordion/accordion-showcase.component') {
           <nb-accordion-showcase />
         }
-        @case ('accordion/accordion-test.component') {
-          <nb-accordion-test />
-        }
         @case ('accordion/accordion-toggle.component') {
           <nb-accordion-toggle />
         }
@@ -32,7 +28,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         NgdExampleEnvironmentDirective,
         AccordionMultiComponent,
         AccordionShowcaseComponent,
-        AccordionTestComponent,
         AccordionToggleComponent
     ]
 })

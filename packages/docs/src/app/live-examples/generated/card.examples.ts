@@ -6,7 +6,6 @@ import { CardColorsComponent } from '../../../../../playground/src/playground/wi
 import { CardFullComponent } from '../../../../../playground/src/playground/with-layout/card/card-full.component'
 import { CardShowcaseComponent } from '../../../../../playground/src/playground/with-layout/card/card-showcase.component'
 import { CardSizesComponent } from '../../../../../playground/src/playground/with-layout/card/card-sizes.component'
-import { CardTestComponent } from '../../../../../playground/src/playground/with-layout/card/card-test.component'
 import { CardWithoutBodyComponent } from '../../../../../playground/src/playground/with-layout/card/card-without-body.component'
 import { CardSizesCombinationsComponent } from '../../../../../playground/src/playground/with-layout/card/card-sizes-combinations.component'
 import { CardActionsComponent } from '../../../../../playground/src/playground/with-layout/card/card-actions.component'
@@ -39,9 +38,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('card/card-sizes.component') {
           <nb-card-sizes />
         }
-        @case ('card/card-test.component') {
-          <nb-card-test />
-        }
         @case ('card/card-without-body.component') {
           <nb-card-without-body />
         }
@@ -68,7 +64,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         CardFullComponent,
         CardShowcaseComponent,
         CardSizesComponent,
-        CardTestComponent,
         CardWithoutBodyComponent,
         CardSizesCombinationsComponent,
         CardActionsComponent,

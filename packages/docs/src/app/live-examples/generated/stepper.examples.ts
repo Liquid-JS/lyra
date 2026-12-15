@@ -1,7 +1,6 @@
 // Written by scripts/docs/live-examples.ts from the playground's routes; run it after adding an example.
 import { Component, input } from '@angular/core'
 import { StepperShowcaseComponent } from '../../../../../playground/src/playground/with-layout/stepper/stepper-showcase.component'
-import { StepperTestComponent } from '../../../../../playground/src/playground/with-layout/stepper/stepper-test.component'
 import { StepperValidationComponent } from '../../../../../playground/src/playground/with-layout/stepper/stepper-validation.component'
 import { StepperVerticalComponent } from '../../../../../playground/src/playground/with-layout/stepper/stepper-vertical.component'
 import { StepperDisabledStepNavComponent } from '../../../../../playground/src/playground/with-layout/stepper/stepper-disabled-step-nav.component'
@@ -18,9 +17,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
       @switch (id()) {
         @case ('stepper/stepper-showcase.component') {
           <nb-stepper-showcase />
-        }
-        @case ('stepper/stepper-test.component') {
-          <nb-stepper-test />
         }
         @case ('stepper/stepper-validation.component') {
           <nb-stepper-validation />
@@ -43,7 +39,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
     imports: [
         NgdExampleEnvironmentDirective,
         StepperShowcaseComponent,
-        StepperTestComponent,
         StepperValidationComponent,
         StepperVerticalComponent,
         StepperDisabledStepNavComponent,

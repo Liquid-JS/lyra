@@ -93,6 +93,12 @@
     // An example in the page, as the playground's layout shows one: in its theme's text and background, with the
     // layout's padding.
     .example {
+        // An example's layout is as tall as a page in a frame would be, rather than the window, which the page is in.
+        --layout-min-height: 20rem;
+
+        // The example sets itself in by 1rem, as its page's layout column does; outside the container below, so what it
+        // fixes in the container, e.g. a layout's fixed header, lines up with the rest of it.
+        padding: 1rem;
         background-color: var(--layout-background-color);
         color: var(--layout-text-color);
         font-family: var(--layout-text-font-family);
@@ -100,13 +106,21 @@
         font-weight: var(--layout-text-font-weight);
         line-height: var(--layout-text-line-height);
 
-        // The container the example's sizes are shares of, and what it fixes to the screen is in, e.g. a floating chat.
-        // Not the element around it, whose overlays, e.g. a select's options, are where the screen puts them. The page
-        // declares the element that picks the example, so it isn't this component's.
+        // The container the example's sizes are shares of, and what it fixes to the screen is in, e.g. a floating chat
+        // or a layout's fixed header, which a transform holds; `container-type` alone doesn't, and in Safari layout
+        // containment holds where they're drawn but not where they're clicked. Not the element around it, whose
+        // overlays, e.g. a select's options, are where the screen puts them. The page declares the element that picks
+        // the example, so it isn't this component's.
         > ::ng-deep .ngd-examples {
             display: block;
-            padding: 1rem;
             container-type: inline-size;
+            transform: translate(0);
+
+            // An example that is a layout ends at its edges, as a page in a frame would: its parts and their shadows,
+            // e.g. a fixed header's or a sidebar's, don't reach out of it.
+            &:has(> * > nb-layout) {
+                overflow: clip;
+            }
         }
     }
 

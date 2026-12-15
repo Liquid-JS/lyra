@@ -8,7 +8,6 @@ import { ChatDropComponent } from '../../../../../playground/src/playground/with
 import { ChatMessageTypesShowcaseComponent } from '../../../../../playground/src/playground/with-layout/chat/chat-message-types-showcase.component'
 import { ChatShowcaseComponent } from '../../../../../playground/src/playground/with-layout/chat/chat-showcase.component'
 import { ChatSizesComponent } from '../../../../../playground/src/playground/with-layout/chat/chat-sizes.component'
-import { ChatTestComponent } from '../../../../../playground/src/playground/with-layout/chat/chat-test.component'
 import { ChatCustomMessageComponent } from '../../../../../playground/src/playground/with-layout/chat/chat-custom-message.component'
 import { ChatTemplateTitleComponent } from '../../../../../playground/src/playground/with-layout/chat/chat-template-title.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
@@ -41,9 +40,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('chat/chat-sizes.component') {
           <nb-chat-sizes />
         }
-        @case ('chat/chat-test.component') {
-          <nb-chat-test />
-        }
         @case ('chat/chat-custom-message.component') {
           <nb-chat-custom-message />
         }
@@ -62,7 +58,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         ChatMessageTypesShowcaseComponent,
         ChatShowcaseComponent,
         ChatSizesComponent,
-        ChatTestComponent,
         ChatCustomMessageComponent,
         ChatTemplateTitleComponent
     ]

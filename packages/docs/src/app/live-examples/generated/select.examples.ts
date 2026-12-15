@@ -14,7 +14,6 @@ import { SelectShowcaseComponent } from '../../../../../playground/src/playgroun
 import { SelectSizesComponent } from '../../../../../playground/src/playground/with-layout/select/select-sizes.component'
 import { SelectStatusComponent } from '../../../../../playground/src/playground/with-layout/select/select-status.component'
 import { SelectInteractiveComponent } from '../../../../../playground/src/playground/with-layout/select/select-interactive.component'
-import { SelectTestComponent } from '../../../../../playground/src/playground/with-layout/select/select-test.component'
 import { SelectCompareWithComponent } from '../../../../../playground/src/playground/with-layout/select/select-compare-with.component'
 import { SelectIconComponent } from '../../../../../playground/src/playground/with-layout/select/select-icon.component'
 import { SelectNullableComponent } from '../../../../../playground/src/playground/with-layout/select/select-nullable.component'
@@ -73,9 +72,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('select/select-interactive.component') {
           <nb-select-interactive />
         }
-        @case ('select/select-test.component') {
-          <nb-select-test />
-        }
         @case ('select/select-compare-with.component') {
           <nb-select-compare-with />
         }
@@ -116,7 +112,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         SelectSizesComponent,
         SelectStatusComponent,
         SelectInteractiveComponent,
-        SelectTestComponent,
         SelectCompareWithComponent,
         SelectIconComponent,
         SelectNullableComponent,
