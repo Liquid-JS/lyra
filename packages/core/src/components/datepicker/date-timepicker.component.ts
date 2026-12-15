@@ -1,13 +1,38 @@
-import { Component, ComponentRef, inject, input, Type } from '@angular/core'
+import { Component, ComponentRef, inject, input, Service, Type } from '@angular/core'
 import { outputFromObservable, outputToObservable } from '@angular/core/rxjs-interop'
 import { EMPTY, Observable } from 'rxjs'
 
 import { NbCalendarTimeModelService } from '../calendar-kit/services/calendar-time-model.service'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { setComponentContext } from '../component-context'
+import { NbDateService } from '../calendar-kit/services/date.service'
 import { NbCalendarWithTimeComponent } from './calendar-with-time.component'
 import { NbBasePickerComponent } from './datepicker.component'
-import { NbDateTimeAdapterService } from './datepicker-adapter'
+import { NbDatepickerAdapter } from './datepicker.model'
+
+/**
+ * The adapter of `nb-date-timepicker`: as the date adapter, but `min` and `max` are compared with the time.
+ */
+@Service({ autoProvided: false })
+export class NbDateTimeAdapterService<D> extends NbDatepickerAdapter<D> {
+    protected readonly dateService = inject<NbDateService<D>>(NbDateService)
+
+    // The picker it's for, defined below: a field's initial value is read when an adapter is made, not when this is.
+    picker: Type<NbDateTimePickerComponent<D>> = NbDateTimePickerComponent
+    override readonly comparesTime = true
+
+    parse(date: string, format?: string): D {
+        return this.dateService.parse(date, format)
+    }
+
+    format(date?: D, format?: string): string {
+        return date ? this.dateService.format(date, format) : ''
+    }
+
+    isValid(date: string, format?: string): boolean {
+        return this.dateService.isValidDateString(date, format)
+    }
+}
 
 /**
  * The calendar with a time picker an `input[nbDatepicker]` opens to pick a date and time, with `nb-calendar`'s

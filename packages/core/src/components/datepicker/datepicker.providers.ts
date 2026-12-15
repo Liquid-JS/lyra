@@ -1,7 +1,8 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
 import { DatePipe } from '@angular/common'
 
-import { NB_DATE_ADAPTER, NbDateAdapterService, NbDateTimeAdapterService, NbRangeAdapterService } from './datepicker-adapter'
+import { NB_DATE_ADAPTER, NbDateAdapterService, NbRangeAdapterService } from './datepicker-adapter'
+import { NbDateTimeAdapterService } from './date-timepicker.component'
 
 /**
  * Provides the date, range and date-time pickers' adapters. Pickers don't need

@@ -4,7 +4,6 @@ import { NbDateService } from '../calendar-kit/services/date.service'
 import { NbCalendarRange } from '../calendar/calendar-range.component'
 import { NbDatepickerComponent, NbRangepickerComponent } from './datepicker.component'
 import { NbDatepickerAdapter } from './datepicker.model'
-import { NbDateTimePickerComponent } from './date-timepicker.component'
 
 /**
  * The adapter of `nb-datepicker`: the date service's parsing and formatting.
@@ -108,29 +107,6 @@ export class NbRangeAdapterService<D> extends NbDatepickerAdapter<NbCalendarRang
             return [start.trim(), end?.trim() || undefined]
         }
         return [range.trim(), undefined]
-    }
-}
-
-/**
- * The adapter of `nb-date-timepicker`: as the date adapter, but `min` and `max` are compared with the time.
- */
-@Service({ autoProvided: false })
-export class NbDateTimeAdapterService<D> extends NbDatepickerAdapter<D> {
-    protected readonly dateService = inject<NbDateService<D>>(NbDateService)
-
-    picker: Type<NbDateTimePickerComponent<D>> = NbDateTimePickerComponent
-    override readonly comparesTime = true
-
-    parse(date: string, format?: string): D {
-        return this.dateService.parse(date, format)
-    }
-
-    format(date?: D, format?: string): string {
-        return date ? this.dateService.format(date, format) : ''
-    }
-
-    isValid(date: string, format?: string): boolean {
-        return this.dateService.isValidDateString(date, format)
     }
 }
 
