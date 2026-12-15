@@ -1,6 +1,10 @@
 :host {
     display: block;
     min-width: 0;
+
+    // The screen takes its width from the frame's, so it fits before the app measures the frame too, e.g. as the
+    // server renders it, where a laptop's full width would widen a phone's page.
+    container-type: inline-size;
 }
 
 // A laptop: a dark bezel with a camera, on a thin base. The bezel is as thick on either device at any scale, so
@@ -63,7 +67,10 @@
     }
 }
 
+// The device's viewport scaled down to the width there is beside the bezel, which the scale of the page in it follows.
 .screen {
+    width: min(calc(var(--width) * 1px), 100cqw - 1.5rem);
+    aspect-ratio: var(--width) / var(--height);
     overflow: hidden;
     border-radius: 0.25rem;
     background: #fff;

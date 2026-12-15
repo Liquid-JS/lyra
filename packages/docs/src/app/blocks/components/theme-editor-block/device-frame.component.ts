@@ -31,7 +31,7 @@ const VIEWPORTS: Record<NgdDevice, { width: number, height: number }> = {
     selector: 'ngd-device-frame',
     template: `
     <div class="device" [class.phone]="device() === 'phone'" [class.tablet]="device() === 'tablet'" [style.--scale]="scale()">
-      <div class="screen" [style.width.px]="viewport().width * scale()" [style.height.px]="viewport().height * scale()">
+      <div class="screen" [style.--width]="viewport().width" [style.--height]="viewport().height">
         <iframe
           #frame
           [title]="label()"
