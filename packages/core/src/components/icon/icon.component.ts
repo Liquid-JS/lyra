@@ -1,10 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core'
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser'
 
-import { injectNbIconStyle, NbComponentOrCustomStatus } from '@liquid-js/lyr-core/base'
 import { NbIconLibraries } from './icon-libraries'
 import { NbIconOptions } from './icon'
 import { NbIconRef } from './icon-ref'
+import { injectNbIconStyle, NbComponentOrCustomStatus } from '@liquid-js/lyr-core/base'
 
 /** An icon as an input that takes one, e.g. an action's or a tab's, instead of its name alone. */
 export interface NbIconConfig {

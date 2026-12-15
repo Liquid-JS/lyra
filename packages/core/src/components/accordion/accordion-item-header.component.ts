@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbAccordionItemComponent } from './accordion-item.component'
+import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 
 /**
  * The header of an `nb-accordion-item`: a button that toggles the item with a click, Space or Enter, and shows a

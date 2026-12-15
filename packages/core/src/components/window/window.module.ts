@@ -1,12 +1,12 @@
 import { ModuleWithProviders, NgModule, EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
-import { NbOverlayModule } from '@liquid-js/lyr-core/cdk'
-import { NbCardModule } from '@liquid-js/lyr-core/card'
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
-import { NbButtonModule } from '@liquid-js/lyr-core/button'
 import { NbWindowService } from './window.service'
 import { NbWindowsContainerComponent } from './windows-container.component'
 import { NbWindowComponent } from './window.component'
 import { NB_WINDOW_CONFIG, NbPartialWindowConfig } from './window.options'
+import { NbOverlayModule } from '@liquid-js/lyr-core/cdk'
+import { NbCardModule } from '@liquid-js/lyr-core/card'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
+import { NbButtonModule } from '@liquid-js/lyr-core/button'
 
 /**
  * Provides the window service with default config, in place of `NbWindowModule.forRoot()`. In a lazy route's

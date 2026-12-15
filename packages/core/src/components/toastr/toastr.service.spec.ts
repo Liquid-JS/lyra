@@ -2,6 +2,7 @@ import { assert } from 'vitest'
 import { Component, ErrorHandler, inject } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
+import { RouterModule } from '@angular/router'
 import {
     NbToastContainer,
     NbToastrContainerRegistry,
@@ -21,7 +22,6 @@ import {
     NbLayoutDirection,
     NbLayoutDirectionService
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
 
 function query<T extends Element>(selector: string) {
     const el = document.querySelector<T>(selector)

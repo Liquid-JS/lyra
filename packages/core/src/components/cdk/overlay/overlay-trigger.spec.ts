@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing'
 import { ComponentRef, DOCUMENT } from '@angular/core'
-import { NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService, NB_DOCUMENT } from '@liquid-js/lyr-core'
 import { userEvent } from 'vitest/browser'
+import { NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService, NB_DOCUMENT } from '@liquid-js/lyr-core'
 
 const withContainer = (el: EventTarget) => () => ({ location: { nativeElement: el } } as ComponentRef<any>)
 const createElement = (name = 'div') => {

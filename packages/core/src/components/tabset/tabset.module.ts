@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core'
 
-import { NbBadgeModule } from '@liquid-js/lyr-core/badge'
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
 import { NbTabsetComponent, NbTabComponent } from './tabset.component'
 import { NbTabContentDirective } from './tab-content.directive'
 import { NbTabTitleDirective } from './tab-title.directive'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
+import { NbBadgeModule } from '@liquid-js/lyr-core/badge'
 
 const NB_TABSET_COMPONENTS = [NbTabsetComponent, NbTabComponent]
 

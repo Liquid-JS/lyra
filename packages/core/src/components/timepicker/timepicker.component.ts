@@ -10,17 +10,17 @@ import {
 } from '@angular/core'
 import { Observable, Subject } from 'rxjs'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbPlatform, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
-import { NbPortalDirective } from '@liquid-js/lyr-core/cdk'
-import { NbDateService, NbDayPeriod, ɵrange as range, ɵrangeFromTo as rangeFromTo, NbCalendarTimeModelService, NbCalendarActionsComponent } from '@liquid-js/lyr-core/calendar-kit'
-import { NbCardComponent, NbCardHeaderComponent, NbCardFooterComponent } from '@liquid-js/lyr-core/card'
-import { NbListComponent, NbListItemComponent } from '@liquid-js/lyr-core/list'
 import { NbTimePickerCellComponent } from './timepicker-cell.component'
 import {
     NB_TIME_PICKER_CONFIG,
     NbSelectedTimePayload,
     NbTimePickerConfig
 } from './model'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbPlatform, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
+import { NbPortalDirective } from '@liquid-js/lyr-core/cdk'
+import { NbDateService, NbDayPeriod, ɵrange as range, ɵrangeFromTo as rangeFromTo, NbCalendarTimeModelService, NbCalendarActionsComponent } from '@liquid-js/lyr-core/calendar-kit'
+import { NbCardComponent, NbCardHeaderComponent, NbCardFooterComponent } from '@liquid-js/lyr-core/card'
+import { NbListComponent, NbListItemComponent } from '@liquid-js/lyr-core/list'
 
 /** @internal */
 declare const $localize: NbLocalize

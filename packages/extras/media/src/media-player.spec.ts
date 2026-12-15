@@ -5,6 +5,7 @@ import { By } from '@angular/platform-browser'
 import { HTMLVideoAdapter } from '@videojs/media/dom'
 
 import { NbIconLibraries, NbThemeModule } from '@liquid-js/lyr-core'
+import { nbMediaPlayerTexts } from './texts'
 import {
     NB_MEDIA_PLAYER_CONFIG,
     NbAudioComponent,
@@ -20,7 +21,6 @@ import {
     withMediaEngines,
     withMediaExtensions
 } from '@liquid-js/lyr-extras/media'
-import { nbMediaPlayerTexts } from './texts'
 
 // The players' icons, which these specs don't look at.
 function useEmptyIcons() {

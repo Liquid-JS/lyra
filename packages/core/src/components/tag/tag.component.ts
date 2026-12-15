@@ -11,10 +11,10 @@ import {
 } from '@angular/core'
 import { Observable, Subject } from 'rxjs'
 
+import { NB_TAG_LIST_SIZE } from './tag-list-size'
 import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentOrCustomStatus, NbComponentSize, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, injectNbTexts, NbLocalize, type NbTagAppearance } from '@liquid-js/lyr-core/base'
 import { ɵNbHighlightableOption as NbHighlightableOption } from '@liquid-js/lyr-core/cdk'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { NB_TAG_LIST_SIZE } from './tag-list-size'
 
 /** @internal */
 declare const $localize: NbLocalize

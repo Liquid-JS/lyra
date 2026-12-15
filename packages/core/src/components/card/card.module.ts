@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core'
 
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
 import {
     NbCardActionsComponent,
     NbCardComponent,
@@ -14,6 +13,7 @@ import {
 import { NbRevealCardComponent } from './reveal-card/reveal-card.component'
 import { NbFlipCardComponent } from './flip-card/flip-card.component'
 import { NbCardFrontComponent, NbCardBackComponent } from './shared/shared.component'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
 
 const NB_CARD_COMPONENTS = [
     NbCardComponent,

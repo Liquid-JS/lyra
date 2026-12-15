@@ -18,9 +18,9 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { fromEvent, merge } from 'rxjs'
 import { filter, switchMap } from 'rxjs/operators'
 
-import { injectNbDefaults, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NB_DOCUMENT, NbComponentOrCustomStatus, NbComponentSize, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NB_RADIO_GROUP } from './radio-group-token'
 import { NbRadioComponent } from './radio.component'
+import { injectNbDefaults, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NB_DOCUMENT, NbComponentOrCustomStatus, NbComponentSize, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 
 let lastRadioGroupId = 0
 

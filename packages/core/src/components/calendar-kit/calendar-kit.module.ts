@@ -1,8 +1,5 @@
 import { NgModule } from '@angular/core'
 
-import { NbButtonModule } from '@liquid-js/lyr-core/button'
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
-
 import { NbCalendarDayCellComponent } from './components/calendar-day-picker/calendar-day-cell.component'
 import { NbCalendarDayPickerComponent } from './components/calendar-day-picker/calendar-day-picker.component'
 import { NbCalendarDaysNamesComponent } from './components/calendar-days-names/calendar-days-names.component'
@@ -19,6 +16,8 @@ import { NbCalendarYearPickerComponent } from './components/calendar-year-picker
 import { NbCalendarWeekNumberComponent } from './components/calendar-week-number/calendar-week-number.component'
 
 import { NbCalendarActionsComponent } from './components/calendar-actions/calendar-actions.component'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
+import { NbButtonModule } from '@liquid-js/lyr-core/button'
 
 const COMPONENTS = [
     NbCalendarViewModeComponent,

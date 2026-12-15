@@ -3,12 +3,12 @@ import { outputToObservable } from '@angular/core/rxjs-interop'
 import { defer, Observable } from 'rxjs'
 import { filter } from 'rxjs/operators'
 
-import { NbComponentPortal, NbOverlayRef, NbOverlayService, patch, NbPositionBuilderService, NbGlobalLogicalPosition, NbGlobalPosition, NbPositionHelper } from '@liquid-js/lyr-core/cdk'
-import { NB_DOCUMENT } from '@liquid-js/lyr-core/base'
 import { NbToastrContainerComponent } from './toastr-container.component'
 import { NB_TOASTR_CONFIG, NbToastrConfig } from './toastr-config'
 import { NbToast } from './model'
 import { NbToastComponent } from './toast.component'
+import { NB_DOCUMENT } from '@liquid-js/lyr-core/base'
+import { NbComponentPortal, NbOverlayRef, NbOverlayService, patch, NbPositionBuilderService, NbGlobalLogicalPosition, NbGlobalPosition, NbPositionHelper } from '@liquid-js/lyr-core/cdk'
 
 export class NbToastRef {
     /** Emits once the toast is closed, as a dialog's and a window's `onClose` do. */

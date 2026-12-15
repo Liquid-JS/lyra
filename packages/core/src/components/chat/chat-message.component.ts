@@ -1,7 +1,6 @@
 import { Component, computed, inject, input, TemplateRef } from '@angular/core'
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { NgTemplateOutlet } from '@angular/common'
 import { NbChatMessageFile, NbChatMessageFileComponent } from './chat-message-file.component'
 import { NbChatCustomMessageService } from './chat-custom-message.service'
@@ -11,6 +10,7 @@ import { NbChatAvatarComponent } from './chat-avatar.component'
 import { NbChatMessageQuoteComponent } from './chat-message-quote.component'
 import { NbChatMessageMapComponent } from './chat-message-map.component'
 import { NbChatMessageTextComponent } from './chat-message-text.component'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /**
  * A message in an `nb-chat`, with its sender, time and avatar; a `reply` is the other side of the conversation.

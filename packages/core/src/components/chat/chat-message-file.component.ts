@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core'
 import { DomSanitizer } from '@angular/platform-browser'
-import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbChatMessageTextComponent } from './chat-message-text.component'
+import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 
 export interface NbChatMessageFileIconPreview {
     url: string

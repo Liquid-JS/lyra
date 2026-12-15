@@ -16,6 +16,8 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { By } from '@angular/platform-browser'
 import { from, zip, Subject } from 'rxjs'
 
+import { DOWN_ARROW, ENTER } from '@angular/cdk/keycodes'
+import { RouterModule } from '@angular/router'
 import {
     NbComponentSize,
     NbSelectModule,
@@ -32,8 +34,6 @@ import {
     nbSelectSearchFn,
     provideNbTexts
 } from '@liquid-js/lyr-core'
-import { DOWN_ARROW, ENTER } from '@angular/cdk/keycodes'
-import { RouterModule } from '@angular/router'
 
 function query(root: ParentNode, selector: string) {
     const el = root.querySelector(selector)

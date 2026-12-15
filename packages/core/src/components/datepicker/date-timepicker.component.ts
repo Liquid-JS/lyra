@@ -2,11 +2,11 @@ import { Component, ComponentRef, inject, input, Type } from '@angular/core'
 import { outputFromObservable, outputToObservable } from '@angular/core/rxjs-interop'
 import { EMPTY, Observable } from 'rxjs'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, setComponentContext } from '@liquid-js/lyr-core/base'
-import { NbCalendarTimeModelService } from '@liquid-js/lyr-core/calendar-kit'
 import { NbCalendarWithTimeComponent } from './calendar-with-time.component'
 import { NbBasePickerComponent } from './datepicker.component'
 import { NbDateTimeAdapterService } from './datepicker-adapter'
+import { NbCalendarTimeModelService } from '@liquid-js/lyr-core/calendar-kit'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, setComponentContext } from '@liquid-js/lyr-core/base'
 
 /**
  * The calendar with a time picker an `input[nbDatepicker]` opens to pick a date and time, with `nb-calendar`'s

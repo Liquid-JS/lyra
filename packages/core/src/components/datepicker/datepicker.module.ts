@@ -1,11 +1,6 @@
 import { ModuleWithProviders, NgModule, EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
 import { DatePipe } from '@angular/common'
 
-import { NbOverlayModule } from '@liquid-js/lyr-core/cdk'
-import { NbCalendarModule, NbCalendarRangeModule, NbBaseCalendarModule } from '@liquid-js/lyr-core/calendar'
-import { NbCardModule } from '@liquid-js/lyr-core/card'
-import { NbTimepickerModule } from '@liquid-js/lyr-core/timepicker'
-import { NbCalendarKitModule } from '@liquid-js/lyr-core/calendar-kit'
 import { NbCalendarWithTimeComponent } from './calendar-with-time.component'
 import { NB_DATE_ADAPTER, NbDateAdapterService, NbDateTimeAdapterService, NbRangeAdapterService } from './datepicker-adapter'
 import {
@@ -16,6 +11,11 @@ import {
 import { NbDatepickerContainerComponent } from './datepicker-container.component'
 import { NbDatepickerDirective } from './datepicker.directive'
 import { NbDateTimePickerComponent } from './date-timepicker.component'
+import { NbCalendarKitModule } from '@liquid-js/lyr-core/calendar-kit'
+import { NbTimepickerModule } from '@liquid-js/lyr-core/timepicker'
+import { NbCardModule } from '@liquid-js/lyr-core/card'
+import { NbCalendarModule, NbCalendarRangeModule, NbBaseCalendarModule } from '@liquid-js/lyr-core/calendar'
+import { NbOverlayModule } from '@liquid-js/lyr-core/cdk'
 
 /**
  * Provides the date, range and date-time pickers' adapters, as `NbDatepickerModule.forRoot()` does. Pickers don't need

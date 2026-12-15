@@ -1,9 +1,5 @@
 import { ModuleWithProviders, NgModule, EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
 
-import { NbButtonModule } from '@liquid-js/lyr-core/button'
-import { NbInputModule } from '@liquid-js/lyr-core/input'
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
-
 import { NbChatComponent } from './chat.component'
 import { NbChatMessageComponent } from './chat-message.component'
 import { NbChatFormComponent } from './chat-form.component'
@@ -15,6 +11,9 @@ import { NbChatOptions } from './chat.options'
 import { NbChatAvatarComponent } from './chat-avatar.component'
 import { NbChatCustomMessageDirective } from './chat-custom-message.directive'
 import { NbChatTitleDirective } from './chat-title.directive'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
+import { NbInputModule } from '@liquid-js/lyr-core/input'
+import { NbButtonModule } from '@liquid-js/lyr-core/button'
 
 const NB_CHAT_COMPONENTS = [
     NbChatComponent,

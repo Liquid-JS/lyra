@@ -4,6 +4,7 @@ import { NgTemplateOutlet } from '@angular/common'
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router'
 import { filter } from 'rxjs/operators'
 
+import { activeLinkOptionsOf, NbActiveLinkOptionsPipe } from './active-link-options.pipe'
 import { NbBadgeComponent } from '@liquid-js/lyr-core/badge'
 import {
     ɵbelowBreakpoint as belowBreakpoint,
@@ -17,7 +18,6 @@ import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbContextMenuDirective } from '@liquid-js/lyr-core/context-menu'
 import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbMenuItem, NbMenuService } from '@liquid-js/lyr-core/menu'
-import { activeLinkOptionsOf, NbActiveLinkOptionsPipe } from './active-link-options.pipe'
 
 let nextMenuId = 0
 

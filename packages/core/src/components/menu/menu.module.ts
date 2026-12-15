@@ -1,9 +1,9 @@
 import { NgModule, ModuleWithProviders, EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
 
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
-import { NbBadgeModule } from '@liquid-js/lyr-core/badge'
 import { NbMenuComponent, NbMenuItemComponent } from './menu.component'
 import { NbMenuService, NbMenuInternalService } from './menu.service'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
+import { NbBadgeModule } from '@liquid-js/lyr-core/badge'
 
 const nbMenuComponents = [NbMenuComponent, NbMenuItemComponent]
 

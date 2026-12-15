@@ -4,6 +4,7 @@ import { TestBed, inject } from '@angular/core/testing'
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
 import { of as observableOf, EMPTY } from 'rxjs'
 
+import { RouterModule } from '@angular/router'
 import {
     NbAuthJWTInterceptor,
     NbAuthService,
@@ -23,7 +24,6 @@ import {
     NbAuthJWTToken,
     NbAuthSimpleToken
 } from '@liquid-js/lyr-auth'
-import { RouterModule } from '@angular/router'
 
 describe('jwt-interceptor', () => {
 

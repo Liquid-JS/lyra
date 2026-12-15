@@ -2,13 +2,13 @@ import { Injector, TemplateRef, Type, inject, Service } from '@angular/core'
 import { NavigationStart, Router, UrlTree } from '@angular/router'
 import { filter, takeUntil } from 'rxjs/operators'
 
-import { NbComponentPortal, NbOverlayRef, NbScrollStrategy, NbTemplatePortal, NbGlobalPositionStrategy, NbPositionBuilderService, NbOverlayService, NbGlobalPosition, NbPositionHelper } from '@liquid-js/lyr-core/cdk'
-import { NB_DOCUMENT, ɵnbSwipeToDismiss as nbSwipeToDismiss, setComponentContext, NbEscapeStack } from '@liquid-js/lyr-core/base'
 import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
 import { NbDialogRef } from './dialog-ref'
 import { NbDialogContainerComponent } from './dialog-container'
 import { NbConfirmDialogComponent, NbConfirmDialogOptions } from './confirm-dialog.component'
 import { animateDialog } from './dialog-animation'
+import { NB_DOCUMENT, ɵnbSwipeToDismiss as nbSwipeToDismiss, setComponentContext, NbEscapeStack } from '@liquid-js/lyr-core/base'
+import { NbComponentPortal, NbOverlayRef, NbScrollStrategy, NbTemplatePortal, NbGlobalPositionStrategy, NbPositionBuilderService, NbOverlayService, NbGlobalPosition, NbPositionHelper } from '@liquid-js/lyr-core/cdk'
 
 /**
  * Opens dialogs: a component or a template over the page, centred by default, with a backdrop that makes it modal.

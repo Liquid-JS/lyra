@@ -1,9 +1,9 @@
 import { inject, Pipe, PipeTransform } from '@angular/core'
 import { ValidationErrors } from '@angular/forms'
 
-import type { NbValidationError } from '@liquid-js/lyr-core/base'
 import { NB_VALIDATION_OPTIONS, nbValidationParam } from './validation-options'
 import { injectNbValidationTexts } from './validation-texts'
+import type { NbValidationError } from '@liquid-js/lyr-core/base'
 
 /** An error of signal forms, as `field().errors()` lists them. */
 interface NbSignalError {

@@ -62,8 +62,7 @@
         "remark-frontmatter": "^5.0.0",
         "remark-gfm": "^4.0.1",
         "remark-smartypants": "^3.0.3",
-        "rxjs": "^6.5.3 || ^7.4.0",
-        "tslib": "^2.9.1"
+        "rxjs": "^6.5.3 || ^7.4.0"
     },
     "peerDependenciesMeta": {
         "@liquid-js/qr-code-styling": {
@@ -125,5 +124,16 @@
         }
     },
     "sideEffects": false,
-    "exports": {}
+    "exports": {
+        ".": "./src/public-api.ts",
+        "./chart": "./chart/src/public-api.ts",
+        "./color-picker": "./color-picker/src/public-api.ts",
+        "./markdown-editor": "./markdown-editor/src/public-api.ts",
+        "./markdown-renderer": "./markdown-renderer/src/public-api.ts",
+        "./markdown-viewer": "./markdown-viewer/src/public-api.ts",
+        "./mask": "./mask/src/public-api.ts",
+        "./media": "./media/src/public-api.ts",
+        "./phone-input": "./phone-input/src/public-api.ts",
+        "./qr-code": "./qr-code/src/public-api.ts"
+    }
 }

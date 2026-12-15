@@ -22,10 +22,10 @@ import { NgTemplateOutlet } from '@angular/common'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { Router, NavigationEnd, NavigationExtras, NavigationSkipped, RouterLink } from '@angular/router'
 import { filter, map } from 'rxjs/operators'
+import { NbMenuInternalService, NbMenuItem, NbMenuBag, NbMenuService, NbMenuBadgeConfig } from './menu.service'
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NB_WINDOW, ɵanimateExpand as animateExpand, NbLayoutDirectionService, injectNbTexts, NbLocalize, ɵNB_MENU_PARENT as NB_MENU_PARENT } from '@liquid-js/lyr-core/base'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbBadgeComponent } from '@liquid-js/lyr-core/badge'
-import { NbMenuInternalService, NbMenuItem, NbMenuBag, NbMenuService, NbMenuBadgeConfig } from './menu.service'
 
 /** @internal */
 declare const $localize: NbLocalize

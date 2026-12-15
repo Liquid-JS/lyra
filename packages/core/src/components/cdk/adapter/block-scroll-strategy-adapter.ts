@@ -1,8 +1,8 @@
 import { Inject, Injectable, inject, Service } from '@angular/core'
 import { BlockScrollStrategy, ScrollStrategyOptions } from '@angular/cdk/overlay'
 
-import { NbLayoutScrollService, NB_DOCUMENT, NB_LAYOUT_SCROLL_BLOCK_CLASS } from '@liquid-js/lyr-core/base'
 import { NbViewportRulerAdapter } from './viewport-ruler-adapter'
+import { NbLayoutScrollService, NB_DOCUMENT, NB_LAYOUT_SCROLL_BLOCK_CLASS } from '@liquid-js/lyr-core/base'
 
 /**
  * The CDK's block scroll strategy, which blocks the document's scrolling only, extended to block the layout's own

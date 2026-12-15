@@ -18,9 +18,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 import { fromEvent, merge } from 'rxjs'
 import { filter, switchMap } from 'rxjs/operators'
+import { NbButtonToggleDirective } from './button-toggle.directive'
 import { NB_DOCUMENT, injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentShape, NbComponentOrCustomStatus, type NbButtonToggleAppearance, ɵsameControlValue as sameControlValue } from '@liquid-js/lyr-core/base'
 import { NB_BUTTON_GROUP, NbButtonGroupContext, NbButtonProperties } from '@liquid-js/lyr-core/button'
-import { NbButtonToggleDirective } from './button-toggle.directive'
 
 // The value a group starts with, until it or the app sets one.
 const NO_VALUE = Symbol('no value')

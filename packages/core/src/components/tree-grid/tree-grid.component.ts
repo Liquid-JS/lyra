@@ -18,12 +18,9 @@ import {
     ViewContainerRef
 } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
-import { injectNbDefaults, NbContainerAppearance, NB_WINDOW, NbPlatform, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { CDK_TABLE } from '@angular/cdk/table'
-import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
 import { fromEvent, merge } from 'rxjs'
 import { debounceTime } from 'rxjs/operators'
-import { NbTable, NB_TABLE_PROVIDERS, ɵNbRowContext as NbRowContext, NbHeaderRowOutletDirective, NbDataRowOutletDirective, NbNoDataRowOutletDirective, NbFooterRowOutletDirective } from '@liquid-js/lyr-core/cdk-table'
 import { NbTreeGridDataSource, NbTreeGridDataSourceBuilder } from './data-source/tree-grid-data-source'
 import { NB_DEFAULT_ROW_LEVEL, NbTreeGridPresentationNode } from './data-source/tree-grid.model'
 import { NbToggleOptions } from './data-source/tree-grid.service'
@@ -37,6 +34,9 @@ import {
     NbTreeGridRowDefDirective
 } from './tree-grid-def.component'
 import { NbColumnsService } from './tree-grid-columns.service'
+import { NbTable, NB_TABLE_PROVIDERS, ɵNbRowContext as NbRowContext, NbHeaderRowOutletDirective, NbDataRowOutletDirective, NbNoDataRowOutletDirective, NbFooterRowOutletDirective } from '@liquid-js/lyr-core/cdk-table'
+import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
+import { injectNbDefaults, NbContainerAppearance, NB_WINDOW, NbPlatform, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /**
  * A table of nested rows, which open and close, with sorting and filtering.

@@ -10,7 +10,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { CdkTable, CdkTableModule } from '@angular/cdk/table'
 import { _DisposeViewRepeaterStrategy } from '@angular/cdk/collections'
 
-import { NbBidiModule } from '@liquid-js/lyr-core/base'
 import {
     NbTableRowContext,
     NbCellDefDirective,
@@ -34,6 +33,7 @@ import {
     NbRowDefDirective,
     NbNoDataRowOutletDirective
 } from './row'
+import { NbBidiModule } from '@liquid-js/lyr-core/base'
 
 /**
  * The rows of a table, in a `<table>` in its header, body and footer, as the browser puts a table's rows: a page

@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { NbThemeModule, NbComponentStatus, NbComponentSize, NbComponentShape, NbInputModule, NbNumberInputDirective } from '@liquid-js/lyr-core'
 import { By } from '@angular/platform-browser'
+import { NbThemeModule, NbComponentStatus, NbComponentSize, NbComponentShape, NbInputModule, NbNumberInputDirective } from '@liquid-js/lyr-core'
 
 @Component({
     template: `

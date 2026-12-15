@@ -12,11 +12,11 @@ import {
     signal
 } from '@angular/core'
 
+import { NbToast, NbToastAction } from './model'
+import type { NbToastRef } from './toastr.service'
 import { NbStatusService, NbComponentOrCustomStatus, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
 import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
-import { NbToast, NbToastAction } from './model'
-import type { NbToastRef } from './toastr.service'
 
 /** @internal */
 declare const $localize: NbLocalize

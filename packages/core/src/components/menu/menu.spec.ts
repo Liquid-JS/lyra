@@ -6,16 +6,6 @@ import { By } from '@angular/platform-browser'
 import { TestBed } from '@angular/core/testing'
 import { SpyLocation } from '@angular/common/testing'
 import { filter, pairwise, take } from 'rxjs/operators'
-import {
-    NbIconComponent,
-    NbIconLibraries,
-    NbMenuModule,
-    NbMenuBag,
-    NbMenuItem,
-    NbMenuService,
-    NbMenuComponent,
-    NbThemeModule
-} from '@liquid-js/lyr-core'
 import { getPathPartOfUrl } from '../url-path'
 import {
     getFragmentPartOfUrl,
@@ -26,6 +16,16 @@ import {
     isUrlPathEqual
 } from './url-matching-helpers'
 import { NbMenuInternalService } from './menu.service'
+import {
+    NbIconComponent,
+    NbIconLibraries,
+    NbMenuModule,
+    NbMenuBag,
+    NbMenuItem,
+    NbMenuService,
+    NbMenuComponent,
+    NbThemeModule
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: '',

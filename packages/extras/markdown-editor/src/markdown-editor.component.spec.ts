@@ -13,8 +13,8 @@ import {
     provideNbComponentDefaults,
     provideNbTexts
 } from '@liquid-js/lyr-core'
-import { NbMarkdownEditorComponent } from '@liquid-js/lyr-extras/markdown-editor'
 import type { EditorType, PreviewStyle } from '@liquid-js/underflow'
+import { NbMarkdownEditorComponent } from '@liquid-js/lyr-extras/markdown-editor'
 
 @Component({
     // The theme applies in an element with its class.

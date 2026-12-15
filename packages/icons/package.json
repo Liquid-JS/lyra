@@ -32,9 +32,11 @@
     "peerDependencies": {
         "@angular/common": "^22.0.0",
         "@angular/core": "^22.0.0",
-        "@liquid-js/lyr-core": "^22.0.0-alpha.0",
-        "tslib": "^2.9.1"
+        "@liquid-js/lyr-core": "^22.0.0-alpha.0"
     },
     "sideEffects": false,
-    "exports": {}
+    "exports": {
+        ".": "./src/public-api.ts",
+        "./all": "./src/all.public-api.ts"
+    }
 }

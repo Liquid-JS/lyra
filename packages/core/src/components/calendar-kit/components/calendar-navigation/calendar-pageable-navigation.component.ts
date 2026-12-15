@@ -1,9 +1,9 @@
 import { Component, inject, output } from '@angular/core'
 
+import { injectNbCalendarTexts } from '../../calendar-texts'
 import { NbLayoutDirectionService } from '@liquid-js/lyr-core/base'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { injectNbCalendarTexts } from '../../calendar-texts'
 
 /**
  * A calendar's previous and next buttons, which follow the page's direction.

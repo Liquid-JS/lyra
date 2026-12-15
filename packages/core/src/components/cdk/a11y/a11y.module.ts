@@ -1,10 +1,10 @@
 import { ModuleWithProviders, NgModule } from '@angular/core'
 
 import { FocusMonitor } from '@angular/cdk/a11y'
-import { NbFocusMonitor } from '@liquid-js/lyr-core/base'
 import { NbFocusTrapFactoryService } from './focus-trap'
 import { NbFocusKeyManagerFactoryService } from './focus-key-manager'
 import { NbActiveDescendantKeyManagerFactoryService } from './descendant-key-manager'
+import { NbFocusMonitor } from '@liquid-js/lyr-core/base'
 
 @NgModule({})
 export class NbA11yModule {

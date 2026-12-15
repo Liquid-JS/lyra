@@ -16,6 +16,9 @@ import {
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { outputToObservable } from '@angular/core/rxjs-interop'
 import { skip } from 'rxjs/operators'
+import { RouterModule } from '@angular/router'
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
+import { form, FormField } from '@angular/forms/signals'
 import {
     NbDatepickerDirective,
     NbTimepickerModule,
@@ -27,9 +30,6 @@ import {
     NbRangepickerComponent,
     NbValidationModule
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
-import { form, FormField } from '@angular/forms/signals'
 
 function query(root: ParentNode, selector: string) {
     const el = root.querySelector(selector)

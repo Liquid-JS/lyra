@@ -1,6 +1,7 @@
 import { Component, viewChild, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
+import { RouterModule } from '@angular/router'
 import {
     NbLayoutModule,
     NbOptionComponent,
@@ -9,7 +10,6 @@ import {
     NbSelectComponent,
     NbThemeModule
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
 
 @Component({
     template: `

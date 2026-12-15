@@ -1,7 +1,5 @@
 import { NgModule } from '@angular/core'
 
-import { NbTableModule } from '@liquid-js/lyr-core/cdk-table'
-import { NbSortDirective, NbSortHeaderComponent, NbSortHeaderIconDirective } from '@liquid-js/lyr-core/sort'
 import {
     NbDetailRowComponent,
     NbDetailRowDefDirective,
@@ -11,6 +9,8 @@ import {
     NbSelectColumnComponent,
     NbTableComponent
 } from './table.component'
+import { NbTableModule } from '@liquid-js/lyr-core/cdk-table'
+import { NbSortDirective, NbSortHeaderComponent, NbSortHeaderIconDirective } from '@liquid-js/lyr-core/sort'
 
 const DATA_TABLE = [
     NbTableComponent,

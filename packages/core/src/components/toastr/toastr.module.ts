@@ -1,12 +1,11 @@
 import { ModuleWithProviders, NgModule, EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
 
-import { NbOverlayModule } from '@liquid-js/lyr-core/cdk'
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
-
 import { NbToastrContainerRegistry, NbToastrService } from './toastr.service'
 import { NbToastComponent } from './toast.component'
 import { NbToastrContainerComponent } from './toastr-container.component'
 import { NB_TOASTR_CONFIG, NbToastrConfig } from './toastr-config'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
+import { NbOverlayModule } from '@liquid-js/lyr-core/cdk'
 
 /**
  * Provides the toastr service with default config, in place of `NbToastrModule.forRoot()`.

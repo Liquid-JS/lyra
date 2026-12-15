@@ -2,6 +2,7 @@ import { assert } from 'vitest'
 import { TestBed } from '@angular/core/testing'
 import { Component, NgModule, Service } from '@angular/core'
 import { OverlayRef } from '@angular/cdk/overlay'
+import { RouterModule } from '@angular/router'
 import {
     NbThemeModule,
     NbOverlayModule,
@@ -16,7 +17,6 @@ import {
     NbViewportRulerAdapter,
     NbLayoutDirectionService
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
 
 @Service({ autoProvided: false })
 export class MockViewportRulerAdapter extends NbViewportRulerAdapter {

@@ -4,6 +4,7 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { By } from '@angular/platform-browser'
 import { Subject, merge } from 'rxjs'
 
+import { RouterModule } from '@angular/router'
 import {
     NB_DOCUMENT,
     NbOptionComponent,
@@ -18,7 +19,6 @@ import {
     NbOverlayConfig,
     NbOverlayRef
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
 
 const TEST_GROUPS = [
     {

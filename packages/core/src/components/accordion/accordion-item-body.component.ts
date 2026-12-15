@@ -11,10 +11,10 @@ import {
 } from '@angular/core'
 import { isPlatformServer, NgTemplateOutlet } from '@angular/common'
 
-import { ɵanimateExpand as animateExpand } from '@liquid-js/lyr-core/base'
 import { NbAccordionComponent } from './accordion.component'
 import { NbAccordionItemComponent } from './accordion-item.component'
 import { NbAccordionItemBodyContentDirective } from './accordion-item-body-content.directive'
+import { ɵanimateExpand as animateExpand } from '@liquid-js/lyr-core/base'
 
 /**
  * The content of an `nb-accordion-item`, which slides open and closed. Content in an `nbAccordionItemBodyContent`

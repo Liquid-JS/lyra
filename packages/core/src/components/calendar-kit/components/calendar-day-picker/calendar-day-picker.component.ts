@@ -7,13 +7,13 @@ import {
     Type
 } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues } from '../../model'
 import { NbCalendarMonthModelService } from '../../services/calendar-month-model.service'
 import { NbCalendarWeekNumberComponent } from '../calendar-week-number/calendar-week-number.component'
 import { NbCalendarDaysNamesComponent } from '../calendar-days-names/calendar-days-names.component'
 import { NbCalendarPickerComponent } from '../calendar-picker/calendar-picker.component'
 import { NbCalendarDayCellComponent } from './calendar-day-cell.component'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /**
  * A month of days to pick from: the weekday names, the grid of days and, with `showWeekNumber`, the week numbers.

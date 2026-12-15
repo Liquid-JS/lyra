@@ -14,13 +14,13 @@ import {
     viewChild
 } from '@angular/core'
 
-import { NbStatusService, injectNbDefaults, NbContainerAppearance, NbComponentSize, NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
 import { NgTemplateOutlet } from '@angular/common'
 import { NbChatFormRef } from './chat-form-ref'
 import { NbChatMessageComponent } from './chat-message.component'
 import { NbChatCustomMessageService } from './chat-custom-message.service'
 import { NbChatState } from './chat-state'
 import { NbChatTitleDirective } from './chat-title.directive'
+import { NbStatusService, injectNbDefaults, NbContainerAppearance, NbComponentSize, NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, injectNbTexts, NbLocalize } from '@liquid-js/lyr-core/base'
 
 /** @internal */
 declare const $localize: NbLocalize

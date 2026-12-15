@@ -10,6 +10,10 @@ import {
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Subject } from 'rxjs'
 
+import { RouterModule } from '@angular/router'
+import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.component'
+import { NbTooltipDirective as NbTooltipDirective_1 } from '../tooltip/tooltip.directive'
+import { NbPopoverDirective as NbPopoverDirective_1 } from './popover.directive'
 import {
     NbThemeModule,
     NbLayoutModule,
@@ -26,10 +30,6 @@ import {
     NbTooltipModule,
     NbOverlayConfig
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
-import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.component'
-import { NbTooltipDirective as NbTooltipDirective_1 } from '../tooltip/tooltip.directive'
-import { NbPopoverDirective as NbPopoverDirective_1 } from './popover.directive'
 
 @Component({
     selector: 'nb-popover-component-content-test',

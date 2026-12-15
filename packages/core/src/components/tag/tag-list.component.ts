@@ -23,11 +23,11 @@ import { outputToObservable, takeUntilDestroyed, toObservable } from '@angular/c
 import { EMPTY, fromEvent, merge } from 'rxjs'
 import { filter, map, switchMap } from 'rxjs/operators'
 
+import { COMMA, ENTER, SEMICOLON, SPACE, TAB } from '@angular/cdk/keycodes'
+import { NbTagInputDirective } from './tag-input.directive'
 import { injectNbDefaults, NbLayoutDirectionService, NbStatusService, ɵisComposing as isComposing, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵsameControlValue as sameControlValue, ɵNbValidationRef as NbValidationRef, NbFocusMonitor, ɵNbAutocompleteRef as NbAutocompleteRef } from '@liquid-js/lyr-core/base'
 import { ɵNbActiveDescendantKeyManager as NbActiveDescendantKeyManager, ɵNbActiveDescendantKeyManagerFactoryService as NbActiveDescendantKeyManagerFactoryService } from '@liquid-js/lyr-core/cdk'
-import { COMMA, ENTER, SEMICOLON, SPACE, TAB } from '@angular/cdk/keycodes'
 import { NbTagComponent, ɵNB_TAG_LIST_SIZE as NB_TAG_LIST_SIZE } from '@liquid-js/lyr-core/tag'
-import { NbTagInputDirective } from './tag-input.directive'
 
 // The characters separator keys type, which also split pasted or blurred text into tags.
 const SEPARATOR_CHARACTERS: Record<number, string> = { [COMMA]: ',', [SEMICOLON]: ';', [SPACE]: ' ', [TAB]: '\t', [ENTER]: '\n' }

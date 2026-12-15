@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, normalize, relative, resolve } from 'node:path'
 import * as ts from 'typescript'
 
@@ -7,8 +7,8 @@ import * as ts from 'typescript'
  * (`@liquid-js/lyr-core/card`), so an app's bundler can put a component's code in the chunk of the route that uses it;
  * the package root re-exports them all.
  *
- * Writes what follows from the list below: each entry point's `ng-package.json` (in `packages/core/<name>`, which names
- * it), its paths in `tsconfig.json` and `tsconfig.dist.json`, and the root `public-api.ts`. With `--check`, it fails
+ * Writes what follows from the list below: the package's `exports`, which name the entry points for the library builder,
+ * their paths in `tsconfig.json` and `tsconfig.dist.json`, and the root `public-api.ts`. With `--check`, it fails
  * instead when one isn't up to date, and in both modes when a file imports another entry point's file by a relative
  * path (the code would be copied into both), imports the package root from inside it, or when an entry point a page
  * with buttons alone loads imports `@angular/forms`.
@@ -160,12 +160,20 @@ for (const [name, { entry }] of eps) {
     if (!existsSync(join(src, entry))) {
         problems.push(`packages/core/src/${entry}: the entry file of ${PACKAGE}/${name} is missing.`)
     }
-    const config = {
-        $schema: '../../../node_modules/ng-packagr/ng-package.schema.json',
-        lib: { entryFile: `../src/${entry}` }
-    }
-    outputs.set(join(root, 'packages/core', name, 'ng-package.json'), `${JSON.stringify(config, null, 4)}\n`)
 }
+
+/** The package's `exports`: the entry points', then the others (its styles) as they are. */
+const packageFile = join(root, 'packages/core/package.json')
+const packageJson = JSON.parse(readFileSync(packageFile, 'utf8')) as { exports: Record<string, unknown> }
+const entryPointExports = [...eps]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, { entry }]) => [`./${name}`, `./src/${entry}`])
+packageJson.exports = {
+    '.': './src/public-api.ts',
+    ...Object.fromEntries(entryPointExports),
+    ...Object.fromEntries(Object.entries(packageJson.exports).filter(([, target]) => typeof target !== 'string'))
+}
+outputs.set(packageFile, `${JSON.stringify(packageJson, null, 4)}\n`)
 outputs.set(join(src, 'public-api.ts'), [...eps.keys()].map((name) => `export * from '${PACKAGE}/${name}'\n`).join(''))
 
 /** A tsconfig with its `@liquid-js/lyr-core/*` paths replaced by the entry points'. */
@@ -192,15 +200,7 @@ for (const [file, content] of outputs) {
     if (check) {
         problems.push(`${relative(root, file)}: not up to date; run node scripts/core-entry-points.ts.`)
     } else {
-        mkdirSync(dirname(file), { recursive: true })
         writeFileSync(file, content)
-    }
-}
-
-// Folders of entry points that are gone.
-for (const name of readdirSync(join(root, 'packages/core'))) {
-    if (existsSync(join(root, 'packages/core', name, 'ng-package.json')) && !eps.has(name)) {
-        problems.push(`packages/core/${name}: an entry point that no longer exists; remove the folder.`)
     }
 }
 

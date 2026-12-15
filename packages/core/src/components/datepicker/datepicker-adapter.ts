@@ -1,10 +1,10 @@
 import { InjectionToken, Type, inject, Service } from '@angular/core'
 
-import { NbCalendarRange } from '@liquid-js/lyr-core/calendar'
-import { NbDateService } from '@liquid-js/lyr-core/calendar-kit'
 import { NbDatepickerComponent, NbRangepickerComponent } from './datepicker.component'
 import { NbDatepickerAdapter } from './datepicker.model'
 import { NbDateTimePickerComponent } from './date-timepicker.component'
+import { NbDateService } from '@liquid-js/lyr-core/calendar-kit'
+import { NbCalendarRange } from '@liquid-js/lyr-core/calendar'
 
 /**
  * The adapter of `nb-datepicker`: the date service's parsing and formatting.

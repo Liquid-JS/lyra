@@ -2,7 +2,6 @@ import { ElementRef, inject, Injectable, SimpleChange, Type, Injector } from '@a
 import { Subject, Subscription } from 'rxjs'
 import { skip, takeUntil } from 'rxjs/operators'
 
-import { NbLayoutDirectionService, NbEscapeEntry, NbEscapeStack } from '@liquid-js/lyr-core/base'
 import { NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService } from '../overlay-trigger'
 import {
     NbAdjustableConnectedPositionStrategy,
@@ -15,6 +14,7 @@ import { NbOverlayContent, NbOverlayService } from '../overlay-service'
 import { NbOverlayContainer, NbOverlayContainerAdapter } from '../../adapter/overlay-container-adapter'
 import { NbOverlayConfig } from '../mapping'
 import { NbDynamicOverlay } from './dynamic-overlay'
+import { NbLayoutDirectionService, NbEscapeEntry, NbEscapeStack } from '@liquid-js/lyr-core/base'
 
 export class NbDynamicOverlayChange extends SimpleChange {
     constructor(previousValue: unknown, currentValue: unknown, firstChange: boolean = false) {

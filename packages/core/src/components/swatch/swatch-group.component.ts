@@ -1,10 +1,9 @@
 import { afterNextRender, Component, computed, contentChildren, ElementRef, forwardRef, inject, Injector, input, linkedSignal, output, signal, untracked } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
 
-import { injectNbDefaults, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentShape, NbComponentSize, ɵsameControlValue as sameControlValue } from '@liquid-js/lyr-core/base'
-
 import { NB_SWATCH_GROUP, NbSwatchGroup, NbSwatchOption } from './swatch-group-token'
 import { injectNbSwatchTexts, NbSwatchComponent } from './swatch.component'
+import { injectNbDefaults, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentShape, NbComponentSize, ɵsameControlValue as sameControlValue } from '@liquid-js/lyr-core/base'
 
 /**
  * Whether a group's `multiple` isn't given. Angular's template type checker doesn't apply a type parameter's default:

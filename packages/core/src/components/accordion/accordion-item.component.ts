@@ -1,7 +1,7 @@
 import { Component, computed, DestroyRef, inject, input, linkedSignal, output } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { NbAccordionComponent, NbAccordionItem } from './accordion.component'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /**
  * A section of an `nb-accordion`, with an `nb-accordion-item-header` and an `nb-accordion-item-body`.

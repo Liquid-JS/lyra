@@ -2,8 +2,8 @@ import { assert } from 'vitest'
 import { inject, TestBed } from '@angular/core/testing'
 import { HttpErrorResponse, HttpResponse, provideHttpClient } from '@angular/common/http'
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
-import { NbPasswordAuthStrategy, NbAuthResult, nbAuthCreateToken, NbAuthSimpleToken } from '@liquid-js/lyr-auth'
 import { RouterModule } from '@angular/router'
+import { NbPasswordAuthStrategy, NbAuthResult, nbAuthCreateToken, NbAuthSimpleToken } from '@liquid-js/lyr-auth'
 
 function tokenOf(result: NbAuthResult) {
     const token = result.getToken()

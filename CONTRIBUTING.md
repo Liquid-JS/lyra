@@ -67,8 +67,9 @@ Component templates live in `.html` files next to the component; only one-line t
 
 Layout follows what the Angular CLI generates (`ng generate library` / `ng generate application`):
 
-- `packages/<name>/src` - library sources with `src/public-api.ts` as the entry point; `package.json`,
-  `ng-package.json` and the tsconfigs sit next to `src`
+- `packages/<name>/src` - library sources with `src/public-api.ts` as the entry point; `package.json`, whose
+  `exports` name the entry points for the library builder, and the tsconfigs sit next to `src`. Core's entry points
+  come from `scripts/core-entry-points.ts`
   - `core` - `@liquid-js/lyr-core`, components and the theming system; `packages/core/schematics` holds `ng add`
   - `extras` - `@liquid-js/lyr-extras`, an entry point per feature (chart, colour picker, markdown, mask, media,
     phone input, QR code)

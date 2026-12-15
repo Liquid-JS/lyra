@@ -7,10 +7,10 @@ import {
     Service
 } from '@angular/core'
 
-import { NbComponentContext, NbLayoutDirectionService, setComponentContext } from '@liquid-js/lyr-core/base'
 import { NbScrollStrategyOptions } from '../adapter/block-scroll-strategy-adapter'
 import { NbOverlay } from '../adapter/adapted-overlay'
 import { NbComponentPortal, NbComponentType, NbOverlayConfig, NbOverlayRef } from './mapping'
+import { NbComponentContext, NbLayoutDirectionService, setComponentContext } from '@liquid-js/lyr-core/base'
 
 export type NbOverlayContent = Type<unknown> | TemplateRef<unknown> | string
 

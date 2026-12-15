@@ -51,13 +51,47 @@
             },
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/core",
+                        "tsConfig": "packages/core/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/core",
+                                "output": ""
+                            },
+                            {
+                                "glob": "**/*.{html,scss}",
+                                "input": "packages/core/src",
+                                "ignore": [
+                                    "**/*.spec.*"
+                                ],
+                                "output": ""
+                            },
+                            {
+                                "glob": "collection.json",
+                                "input": "packages/core/schematics",
+                                "output": "schematics"
+                            },
+                            {
+                                "glob": "*/schema.json",
+                                "input": "packages/core/schematics",
+                                "output": "schematics"
+                            },
+                            {
+                                "glob": "*/files/**",
+                                "input": "packages/core/schematics",
+                                "output": "schematics"
+                            }
+                        ]
+                    },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/core/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/core/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -119,13 +153,29 @@
             },
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/icons",
+                        "tsConfig": "packages/icons/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/icons",
+                                "output": ""
+                            },
+                            {
+                                "glob": "**/*.{html,scss}",
+                                "input": "packages/icons/src",
+                                "output": ""
+                            }
+                        ]
+                    },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/icons/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/icons/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -174,13 +224,34 @@
             },
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/auth",
+                        "tsConfig": "packages/auth/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/auth",
+                                "output": ""
+                            },
+                            {
+                                "glob": "**/*.{html,scss}",
+                                "input": "packages/auth/src",
+                                "output": ""
+                            }
+                        ],
+                        "stylePreprocessorOptions": {
+                            "includePaths": [
+                                "node_modules/.lyra-styles"
+                            ]
+                        }
+                    },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/auth/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/auth/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -229,13 +300,29 @@
             },
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/security",
+                        "tsConfig": "packages/security/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/security",
+                                "output": ""
+                            },
+                            {
+                                "glob": "**/*.{html,scss}",
+                                "input": "packages/security/src",
+                                "output": ""
+                            }
+                        ]
+                    },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/security/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/security/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -284,13 +371,29 @@
             },
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/moment",
+                        "tsConfig": "packages/moment/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/moment",
+                                "output": ""
+                            },
+                            {
+                                "glob": "**/*.{html,scss}",
+                                "input": "packages/moment/src",
+                                "output": ""
+                            }
+                        ]
+                    },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/moment/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/moment/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -339,13 +442,29 @@
             },
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/date-fns",
+                        "tsConfig": "packages/date-fns/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/date-fns",
+                                "output": ""
+                            },
+                            {
+                                "glob": "**/*.{html,scss}",
+                                "input": "packages/date-fns/src",
+                                "output": ""
+                            }
+                        ]
+                    },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/date-fns/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/date-fns/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -394,13 +513,29 @@
             },
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/firebase-auth",
+                        "tsConfig": "packages/firebase-auth/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/firebase-auth",
+                                "output": ""
+                            },
+                            {
+                                "glob": "**/*.{html,scss}",
+                                "input": "packages/firebase-auth/src",
+                                "output": ""
+                            }
+                        ]
+                    },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/firebase-auth/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/firebase-auth/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -785,13 +920,25 @@
             },
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/extras",
+                        "tsConfig": "packages/extras/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/extras",
+                                "output": ""
+                            }
+                        ],
+                        "allowedNonPeerDependencies": []
+                    },
                     "configurations": {
                         "production": {
                             "tsConfig": "packages/extras/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "packages/extras/tsconfig.lib.json"
+                            "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"

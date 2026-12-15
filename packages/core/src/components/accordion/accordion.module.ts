@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core'
 
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
 import { NbAccordionComponent } from './accordion.component'
 import { NbAccordionItemComponent } from './accordion-item.component'
 import { NbAccordionItemHeaderComponent } from './accordion-item-header.component'
 import { NbAccordionItemBodyComponent } from './accordion-item-body.component'
 import { NbAccordionItemBodyContentDirective } from './accordion-item-body-content.directive'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
 
 const NB_ACCORDION_COMPONENTS = [
     NbAccordionComponent,

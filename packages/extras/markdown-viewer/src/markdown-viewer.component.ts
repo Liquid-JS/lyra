@@ -2,12 +2,12 @@ import { NgTemplateOutlet } from '@angular/common'
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
-import { NbMarkdownProcessor, NbMarkdownRendering } from '@liquid-js/lyr-extras/markdown-renderer'
 import { RemarkNodeComponent, RemarkTemplateDirective, RemarkTemplatesService } from 'ngx-remark'
 import { HighlightDirective } from 'nxt-highlightjs'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 import remarkSmartypants from 'remark-smartypants'
+import { NbMarkdownProcessor, NbMarkdownRendering } from '@liquid-js/lyr-extras/markdown-renderer'
 
 /** Typographic characters for the plain ones the markdown editor's Format button writes: `--` and `---` are dashes. */
 const typography = { dashes: 'oldschool' } as const

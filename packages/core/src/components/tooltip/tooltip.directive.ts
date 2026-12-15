@@ -15,10 +15,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { skip } from 'rxjs/operators'
 
+import { NbTooltipComponent } from './tooltip.component'
 import { NbComponentOrCustomStatus, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { NbAdjustment, NbPosition, NbPositionValues, NbAdjustmentValues, NbTrigger, NbTriggerValues, NbDynamicOverlay, NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler, NbOverlayConfig } from '@liquid-js/lyr-core/cdk'
 import { NbIconConfig } from '@liquid-js/lyr-core/icon'
-import { NbTooltipComponent } from './tooltip.component'
 
 let lastTooltipId = 0
 

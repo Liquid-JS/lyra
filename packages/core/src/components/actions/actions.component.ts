@@ -2,6 +2,8 @@ import { afterNextRender, Component, computed, contentChildren, effect, ElementR
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { filter } from 'rxjs/operators'
 
+import { RouterLink } from '@angular/router'
+import { NgTemplateOutlet } from '@angular/common'
 import {
     ɵbelowBreakpoint as belowBreakpoint,
     ɵconvertToBoolProperty as convertToBoolProperty,
@@ -15,8 +17,6 @@ import { NbBadgePosition, NbBadgeComponent } from '@liquid-js/lyr-core/badge'
 import { NbContextMenuDirective } from '@liquid-js/lyr-core/context-menu'
 import { NbIconConfig, NbIconComponent } from '@liquid-js/lyr-core/icon'
 import { NbMenuItem, NbMenuService } from '@liquid-js/lyr-core/menu'
-import { RouterLink } from '@angular/router'
-import { NgTemplateOutlet } from '@angular/common'
 
 declare const $localize: NbLocalize
 

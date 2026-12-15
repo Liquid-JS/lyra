@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core'
 
-import { NbBadgeModule } from '@liquid-js/lyr-core/badge'
 import {
     NbUserComponent
 } from './user.component'
+import { NbBadgeModule } from '@liquid-js/lyr-core/badge'
 
 const NB_USER_COMPONENTS = [
     NbUserComponent

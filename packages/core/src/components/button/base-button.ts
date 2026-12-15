@@ -14,9 +14,9 @@ import {
     numberAttribute
 } from '@angular/core'
 
+import { NB_BUTTON_GROUP } from './button-group-injection-tokens'
 import { injectNbDefaults, NbStatusService, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbComponentSize, NbComponentOrCustomStatus, NbComponentShape, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, type NbButtonAppearance } from '@liquid-js/lyr-core/base'
 import { ɵNbIconRef as NbIconRef } from '@liquid-js/lyr-core/icon'
-import { NB_BUTTON_GROUP } from './button-group-injection-tokens'
 
 /** The side of a button that lines up with the content around it, as `edge` sets it. */
 export type NbButtonEdge = 'start' | 'end'

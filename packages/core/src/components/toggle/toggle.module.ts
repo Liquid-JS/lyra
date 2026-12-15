@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core'
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
-
 import { NbToggleComponent } from './toggle.component'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
 
 @NgModule({
     imports: [NbIconModule, NbToggleComponent],

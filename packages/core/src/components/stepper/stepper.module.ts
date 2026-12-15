@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core'
 
-import { NbIconModule } from '@liquid-js/lyr-core/icon'
 import { NbStepperComponent } from './stepper.component'
 import { NbStepComponent } from './step.component'
 import { NbStepperNextDirective, NbStepperPreviousDirective } from './stepper-button.directive'
+import { NbIconModule } from '@liquid-js/lyr-core/icon'
 
 @NgModule({
     imports: [

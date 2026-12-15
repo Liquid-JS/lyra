@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, signal, TemplateRef, viewChild } from '@angular/core'
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { NbStepperComponent } from './stepper.component'
 import { NB_STEPPER } from './stepper-tokens'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 /**
  * A step of an `nb-stepper`: its label in the header, and its content, shown while it's selected.

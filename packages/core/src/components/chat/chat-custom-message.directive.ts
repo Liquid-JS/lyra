@@ -1,7 +1,7 @@
 import { computed, Directive, inject, input, OnDestroy, OnInit, TemplateRef } from '@angular/core'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { NbChatCustomMessageService } from './chat-custom-message.service'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 
 function throwCustomMessageTypeIsRequired(): never {
     throw new Error('[nbCustomMessage]: custom message type is required.')

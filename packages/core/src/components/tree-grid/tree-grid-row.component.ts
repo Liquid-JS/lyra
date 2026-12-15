@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, OnDestroy } from '@angular/core'
 import { Subject, timer } from 'rxjs'
 import { take, takeUntil } from 'rxjs/operators'
+import { NB_TREE_GRID } from './tree-grid-injection-tokens'
 import { ɵNbCdkFooterRow as NbCdkFooterRow, ɵNbCdkHeaderRow as NbCdkHeaderRow, ɵNbCdkRow as NbCdkRow, NbFooterRowComponent, NbHeaderRowComponent, NbRowComponent, NbCellOutletDirective } from '@liquid-js/lyr-core/cdk-table'
 import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
-import { NB_TREE_GRID } from './tree-grid-injection-tokens'
 
 export const NB_ROW_DOUBLE_CLICK_DELAY: number = 200
 

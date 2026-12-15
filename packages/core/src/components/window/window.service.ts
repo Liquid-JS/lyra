@@ -1,6 +1,4 @@
 import { ComponentRef, EnvironmentInjector, Injector, TemplateRef, ViewContainerRef, inject, Service } from '@angular/core'
-import { fadeBackdrop, NbComponentPortal, NbComponentType, NbOverlayPositionBuilder, NbOverlayRef, NbOverlayService, NbBlockScrollStrategyAdapter } from '@liquid-js/lyr-core/cdk'
-import { NB_DOCUMENT, NbEscapeStack } from '@liquid-js/lyr-core/base'
 import {
     NB_WINDOW_CONFIG,
     NB_WINDOW_CONTENT,
@@ -12,6 +10,8 @@ import {
 import { NbWindowRef } from './window-ref'
 import { NbWindowsContainerComponent } from './windows-container.component'
 import { NbWindowComponent } from './window.component'
+import { NB_DOCUMENT, NbEscapeStack } from '@liquid-js/lyr-core/base'
+import { fadeBackdrop, NbComponentPortal, NbComponentType, NbOverlayPositionBuilder, NbOverlayRef, NbOverlayService, NbBlockScrollStrategyAdapter } from '@liquid-js/lyr-core/cdk'
 
 /**
  * Opens windows: panels with a component or template that are full screen over the page, docked at its bottom or

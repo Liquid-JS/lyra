@@ -36,8 +36,10 @@
         "@angular/router": "^22.0.0",
         "@liquid-js/lyr-auth": "^22.0.0-alpha.0",
         "firebase": "^13.4.0",
-        "rxjs": "^6.5.3 || ^7.4.0",
-        "tslib": "^2.9.1"
+        "rxjs": "^6.5.3 || ^7.4.0"
     },
-    "sideEffects": false
+    "sideEffects": false,
+    "exports": {
+        ".": "./src/public-api.ts"
+    }
 }

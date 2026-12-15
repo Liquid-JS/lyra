@@ -21,12 +21,12 @@ import { filter, map } from 'rxjs/operators'
 import { outputToObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { fromEvent, merge } from 'rxjs'
 import { ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms'
+import { NbSelectedTimePayload } from './model'
+import { NbTimePickerComponent } from './timepicker.component'
 import { NbOverlayRef, NbScrollStrategy, NbAdjustableConnectedPositionStrategy, NbAdjustment, NbPosition, NbPositionBuilderService, NbOverlayService, NbTrigger, NbTriggerStrategy, NbTriggerStrategyBuilderService } from '@liquid-js/lyr-core/cdk'
 import { NbDateService, NbCalendarTimeModelService } from '@liquid-js/lyr-core/calendar-kit'
 import { NB_DOCUMENT, ɵisComposing as isComposing } from '@liquid-js/lyr-core/base'
 import { injectNbValidationMessage, ɵnbValidationError as nbValidationError } from '@liquid-js/lyr-core/validation'
-import { NbSelectedTimePayload } from './model'
-import { NbTimePickerComponent } from './timepicker.component'
 
 let nextDialogId = 0
 

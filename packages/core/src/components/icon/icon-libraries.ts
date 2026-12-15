@@ -11,10 +11,10 @@ import {
     WritableSignal
 } from '@angular/core'
 
-import type { NbIconStyle } from '@liquid-js/lyr-core/base'
 import { NbFontIconPackParams, NbIconLoader, NbIconPack, NbIconPackParams, NbIconPackType, NbIcons } from './icon-pack'
 import { NbFontIcon, NbIcon, NbSvgIcon } from './icon'
 import { NB_ESSENTIAL_ICONS, NB_ESSENTIAL_ICONS_PACK } from './essential-icons'
+import type { NbIconStyle } from '@liquid-js/lyr-core/base'
 
 export interface NbIconDefinition {
     name: string

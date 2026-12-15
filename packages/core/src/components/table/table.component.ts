@@ -16,12 +16,12 @@ import {
     untracked,
     ViewChild
 } from '@angular/core'
-import { injectNbDefaults, NbContainerAppearance, injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { CDK_TABLE, CdkNoDataRow, CdkRowDef, CdkTableDataSourceInput } from '@angular/cdk/table'
+import { NbTableDataSource } from './table-data-source'
+import { injectNbDefaults, NbContainerAppearance, injectNbTexts, NbLocalize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput } from '@liquid-js/lyr-core/base'
 import { NbCheckboxComponent } from '@liquid-js/lyr-core/checkbox'
 import { NbSpinnerComponent } from '@liquid-js/lyr-core/spinner'
 import { NbCellDefDirective, NbCellDirective, NbColumnDefDirective, NbHeaderCellDefDirective, NbHeaderCellDirective, NbTableRowContext, NbCellOutletDirective, NbDataRowOutletDirective, NbFooterRowOutletDirective, NbHeaderRowOutletDirective, NbNoDataRowOutletDirective, NB_TABLE_PROVIDERS, NbTable } from '@liquid-js/lyr-core/cdk-table'
-import { NbTableDataSource } from './table-data-source'
 
 /** @internal */
 declare const $localize: NbLocalize

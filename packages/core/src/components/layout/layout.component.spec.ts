@@ -1,5 +1,8 @@
 import { Component, signal } from '@angular/core'
 import { TestBed, ComponentFixture } from '@angular/core/testing'
+import { By } from '@angular/platform-browser'
+import { RouterModule } from '@angular/router'
+import { Subject } from 'rxjs'
 import {
     NbLayoutComponent,
     NbLayoutScrollService,
@@ -10,9 +13,6 @@ import {
     NbOverlayService,
     NbThemeService
 } from '@liquid-js/lyr-core'
-import { By } from '@angular/platform-browser'
-import { RouterModule } from '@angular/router'
-import { Subject } from 'rxjs'
 
 @Component({
     template: `

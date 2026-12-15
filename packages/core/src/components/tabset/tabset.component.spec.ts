@@ -2,8 +2,8 @@ import { assert } from 'vitest'
 import { Component, viewChild, viewChildren, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { ActivatedRoute, Params, RouterModule } from '@angular/router'
-import { NbTabComponent, NbTabsetComponent, NbTabsetModule } from '@liquid-js/lyr-core'
 import { BehaviorSubject } from 'rxjs'
+import { NbTabComponent, NbTabsetComponent, NbTabsetModule } from '@liquid-js/lyr-core'
 
 @Component({
     template: `

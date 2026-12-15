@@ -1,6 +1,7 @@
 import { assert } from 'vitest'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
+import { Router, RouterModule } from '@angular/router'
 import {
     NbLayoutModule,
     NbSearchComponent,
@@ -10,7 +11,6 @@ import {
     NbThemeModule,
     NbLayoutComponent
 } from '@liquid-js/lyr-core'
-import { Router, RouterModule } from '@angular/router'
 
 describe('NbSearchFieldComponent', () => {
     let fixture: ComponentFixture<NbSearchFieldComponent>

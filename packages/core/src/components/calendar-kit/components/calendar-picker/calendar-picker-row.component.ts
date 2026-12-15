@@ -10,8 +10,8 @@ import {
     ViewContainerRef
 } from '@angular/core'
 
-import { setComponentContext } from '@liquid-js/lyr-core/base'
 import { NbCalendarCell, NbCalendarSize, NbCalendarSizeValues } from '../../model'
+import { setComponentContext } from '@liquid-js/lyr-core/base'
 
 @Component({
     selector: 'nb-calendar-picker-row',

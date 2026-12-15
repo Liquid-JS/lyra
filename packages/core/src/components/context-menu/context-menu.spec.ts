@@ -1,6 +1,10 @@
 import { assert } from 'vitest'
 import { Component, ElementRef, NgModule, Type, viewChild, signal } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { RouterModule } from '@angular/router'
+import { of } from 'rxjs'
+import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.component'
+import { NbContextMenuDirective as NbContextMenuDirective_1 } from './context-menu.directive'
 import {
     NbThemeModule,
     NbLayoutModule,
@@ -16,10 +20,6 @@ import {
     NbContextMenuModule,
     NbOverlayConfig
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
-import { of } from 'rxjs'
-import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.component'
-import { NbContextMenuDirective as NbContextMenuDirective_1 } from './context-menu.directive'
 
 @Component({
     selector: 'nb-context-menu-default-test',

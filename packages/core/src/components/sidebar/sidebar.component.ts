@@ -19,8 +19,8 @@ import { NavigationEnd, Router } from '@angular/router'
 import { combineLatest, fromEvent, merge, Observable } from 'rxjs'
 import { filter, map } from 'rxjs/operators'
 
-import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbMediaBreakpoint, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵnbSwipeToDismiss as nbSwipeToDismiss, ɵnbSwipeFromEdge as nbSwipeFromEdge, NbEscapeStack, ɵNB_MENU_PARENT as NB_MENU_PARENT } from '@liquid-js/lyr-core/base'
 import { NbSidebarService, getSidebarState$, getSidebarResponsiveState$ } from './sidebar.service'
+import { ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, NbThemeService, NbMediaBreakpoint, ɵenableTransitionsAfterRender as enableTransitionsAfterRender, ɵnbSwipeToDismiss as nbSwipeToDismiss, ɵnbSwipeFromEdge as nbSwipeFromEdge, NbEscapeStack, ɵNB_MENU_PARENT as NB_MENU_PARENT } from '@liquid-js/lyr-core/base'
 
 export type NbSidebarState = 'expanded' | 'collapsed' | 'compacted'
 export type NbSidebarResponsiveState = 'mobile' | 'tablet' | 'pc'

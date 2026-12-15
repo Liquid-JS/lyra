@@ -1,7 +1,7 @@
 import { Component, NgModule, OnInit, viewChild } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { NbComponentPortal, NbOverlayContainerComponent, NbOverlayModule } from '@liquid-js/lyr-core'
 import { NbOverlayContainerComponent as NbOverlayContainerComponent_1 } from './overlay-container'
+import { NbComponentPortal, NbOverlayContainerComponent, NbOverlayModule } from '@liquid-js/lyr-core'
 
 @Component({
     template: ' <nb-overlay-container /> ',

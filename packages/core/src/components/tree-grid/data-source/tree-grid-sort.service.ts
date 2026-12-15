@@ -1,6 +1,6 @@
 import { Service } from '@angular/core'
-import { NbSortDirection, NbSortRequest } from '@liquid-js/lyr-core/sort'
 import { NbTreeGridPresentationNode } from './tree-grid.model'
+import { NbSortDirection, NbSortRequest } from '@liquid-js/lyr-core/sort'
 
 // The values a column sorts by.
 type NbTreeGridSortValue = string | number | bigint | boolean | Date

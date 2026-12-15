@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
 import { Observable, Subject } from 'rxjs'
 import { pairwise, startWith } from 'rxjs/operators'
+import { Router, RouterModule } from '@angular/router'
 import {
     NbSidebarComponent,
     NbMenuModule,
@@ -19,7 +20,6 @@ import {
     NbMediaBreakpointsService,
     NbSidebarResponsiveState
 } from '@liquid-js/lyr-core'
-import { Router, RouterModule } from '@angular/router'
 
 @Component({
     template: `

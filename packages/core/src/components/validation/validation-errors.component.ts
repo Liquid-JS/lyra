@@ -18,9 +18,9 @@ import {
     viewChild
 } from '@angular/core'
 
-import type { NbValidationError } from '@liquid-js/lyr-core/base'
 import { NbValidationDirective } from './validation.directive'
 import { injectNbValidationMessage } from './validation-messages'
+import type { NbValidationError } from '@liquid-js/lyr-core/base'
 
 /** A message's height and opacity, as it shows or where it's going. */
 interface NbMessageShape {

@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing'
 
 import { NbDateService } from '@liquid-js/lyr-core'
-import { NbMomentDateService } from '@liquid-js/lyr-moment'
 import moment from 'moment'
+import { NbMomentDateService } from '@liquid-js/lyr-moment'
 
 type Moment = moment.Moment
 

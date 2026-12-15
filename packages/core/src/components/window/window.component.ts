@@ -15,10 +15,12 @@ import {
     TemplateRef,
     viewChild
 } from '@angular/core'
-import { NbFocusTrap, NbFocusTrapFactoryService, NbComponentPortal, NbComponentType, NbTemplatePortal, NbOverlayContainerComponent } from '@liquid-js/lyr-core/cdk'
-import { NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent } from '@liquid-js/lyr-core/card'
 import { NgTemplateOutlet } from '@angular/common'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
+import { NbWindowRef } from './window-ref'
+import { NB_WINDOW_CONTENT, NbWindowConfig, NbWindowState, NB_WINDOW_CONTEXT } from './window.options'
+import { NbFocusTrap, NbFocusTrapFactoryService, NbComponentPortal, NbComponentType, NbTemplatePortal, NbOverlayContainerComponent } from '@liquid-js/lyr-core/cdk'
+import { NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent } from '@liquid-js/lyr-core/card'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbIconComponent } from '@liquid-js/lyr-core/icon'
 import {
@@ -27,8 +29,6 @@ import {
     ɵanimatePane as animatePane,
     ɵexpandDuration as expandDuration
 } from '@liquid-js/lyr-core/base'
-import { NbWindowRef } from './window-ref'
-import { NB_WINDOW_CONTENT, NbWindowConfig, NbWindowState, NB_WINDOW_CONTEXT } from './window.options'
 
 /** @internal */
 declare const $localize: NbLocalize

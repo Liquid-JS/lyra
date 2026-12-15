@@ -13,10 +13,10 @@ import {
 } from '@angular/core'
 import { isObservable, lastValueFrom, Observable } from 'rxjs'
 
+import { NbDialogRef } from './dialog-ref'
 import { NbButtonComponent } from '@liquid-js/lyr-core/button'
 import { NbCardBodyComponent, NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent } from '@liquid-js/lyr-core/card'
 import { NbComponentOrCustomStatus, injectNbTexts, NbLocalize, NbEscapeStack } from '@liquid-js/lyr-core/base'
-import { NbDialogRef } from './dialog-ref'
 
 /** @internal */
 declare const $localize: NbLocalize

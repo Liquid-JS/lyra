@@ -2,6 +2,9 @@ import { Component, ElementRef, NgModule, Type, viewChild, viewChildren, signal 
 import { FormControl, ReactiveFormsModule } from '@angular/forms'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Subject } from 'rxjs'
+import { RouterModule } from '@angular/router'
+import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.component'
+import { NbTooltipDirective as NbTooltipDirective_1 } from './tooltip.directive'
 import {
     NbThemeModule,
     NbLayoutModule,
@@ -18,9 +21,6 @@ import {
     NbOverlayConfig,
     NbValidationModule
 } from '@liquid-js/lyr-core'
-import { RouterModule } from '@angular/router'
-import { NbLayoutComponent, NbLayoutColumnComponent } from '../layout/layout.component'
-import { NbTooltipDirective as NbTooltipDirective_1 } from './tooltip.directive'
 
 @Component({
     selector: 'nb-tooltip-default-test',

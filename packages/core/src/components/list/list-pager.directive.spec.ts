@@ -1,7 +1,7 @@
 import { Component, ElementRef, viewChild, signal } from '@angular/core'
 import { TestBed, ComponentFixture, ComponentFixtureAutoDetect } from '@angular/core/testing'
-import { NbListModule, NbListComponent } from '@liquid-js/lyr-core'
 import type { MockInstance } from 'vitest'
+import { NbListModule, NbListComponent } from '@liquid-js/lyr-core'
 
 function waitForSpyCall(spy: MockInstance, checkInterval: number = 40, timeout: number = 1000): Promise<any> {
     const initialCallsCount = spy.mock.calls.length

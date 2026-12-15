@@ -23,9 +23,9 @@ import {
     Validator
 } from '@angular/forms'
 
+import { NbSliderScale, NbSliderTransform } from './slider-scale'
 import { NbStatusService, injectNbTexts, NbLocalize, NbComponentOrCustomStatus, injectNbDefaults, NbComponentSize, ɵconvertToBoolProperty as convertToBoolProperty, NbBooleanInput, ɵsameControlValue as sameControlValue, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
 import { injectNbValidationMessage, ɵnbValidationError as nbValidationError } from '@liquid-js/lyr-core/validation'
-import { NbSliderScale, NbSliderTransform } from './slider-scale'
 
 /** @internal */
 declare const $localize: NbLocalize
