@@ -368,6 +368,8 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     // Menu items are plain objects that apps and the menu service change in place.
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NbMenuItemComponent],
+    // Its own, which reads the address of the router the menu is under, e.g. a nested one's, rather than the app's.
+    providers: [NbMenuInternalService],
     host: {
         '[class.horizontal]': 'horizontal()',
         '(document:click)': 'onDocumentClick($event)',

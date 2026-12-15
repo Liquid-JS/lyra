@@ -677,6 +677,24 @@ describe('NbMenuInternalService', () => {
         expect(submenu.getAnimations()).toEqual([])
     })
 
+    it('should select from the address of the router it is under, e.g. a nested one', async () => {
+        @Component({
+            template: '<nb-menu [items]="items" />',
+            imports: [NbMenuComponent],
+            providers: [{ provide: Location, useValue: { path: () => '/menu-2' } }]
+        })
+        class NestedRouterMenuComponent {
+            readonly items: NbMenuItem[] = [{ title: 'Menu 1', link: '/menu-1' }, { title: 'Menu 2', link: '/menu-2' }]
+        }
+
+        await router.navigate(['menu-1'])
+        const fixture = TestBed.createComponent(NestedRouterMenuComponent)
+        fixture.detectChanges()
+        await new Promise((resolve) => setTimeout(resolve))
+        fixture.detectChanges()
+        expect(fixture.componentInstance.items.map((item) => !!item.selected)).toEqual([false, true])
+    })
+
     it('should keep the selection when no item matches unless asked to reset it', async () => {
         const menuItems = createMenuItems([{ link: '/menu-1' }, { link: '/menu-2' }], menuInternalService)
         await router.navigate(['menu-1'])
