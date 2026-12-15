@@ -52,6 +52,7 @@ npm-debug.log
 testem.log
 /typings
 /packages/docs/public/output.json
+/packages/docs/public/playground.json
 /packages/docs/public/theme-values
 /packages/docs/public/assets/examples
 /smoke/dist

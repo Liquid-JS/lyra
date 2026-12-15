@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix, relative, resolve } from 'node:path'
 import * as ts from 'typescript'
+import { playgroundData } from '../../packages/docs/src/app/playground/playground-data.ts'
+import { structure } from '../../packages/docs/src/structure.ts'
 import { collectSourceFiles, extractApi, undocumentedApi, type DocClass } from './api.ts'
 import { exportThemes } from './themes.ts'
 import { writeStories } from './stories.ts'
@@ -8,7 +10,7 @@ import type { ExampleContent, OverviewNode } from './examples.ts'
 
 /**
  * Prepares everything the docs app needs before `ng build docs`:
- *  - the API JSON extracted from the library sources,
+ *  - the API JSON extracted from the library sources, and the playground's part of it,
  *  - the playground examples copied under the docs assets,
  *  - the theme variable tables exported from Sass,
  *  - the version metadata shown in the version switcher.
@@ -83,6 +85,12 @@ writeIfChanged(
     JSON.stringify({ metadata: { language: 'typescript', generator: 'typedoc', framework: 'angular' }, classes, themes })
 )
 console.log(`Wrote ${classes.length} classes to ${output}`)
+
+// The playground's part of it, which the playground loads in place of the whole (see playground-data.ts).
+const playgroundOutput = join(docsPublic, 'playground.json')
+const forPlayground = playgroundData(classes, structure)
+writeIfChanged(playgroundOutput, JSON.stringify(forPlayground))
+console.log(`Wrote ${forPlayground.classes.length} classes to ${playgroundOutput}`)
 
 // A theme's values are only needed to start a theme from it, so each is a file of its own, loaded then.
 syncFiles(themeValuesDir, new Map(Object.entries(themeValues).map(([name, values]) => [`${name}.json`, JSON.stringify(values)])))

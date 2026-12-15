@@ -1,4 +1,5 @@
-import type { NgdDocClass, NgdDocControl, NgdDocPlayground, NgdDocProp } from '../docs.model'
+import type { NgdDocControl, NgdDocPlayground } from '../docs.model'
+import type { NgdPlaygroundProp, NgdStoryClass } from './playground-data'
 
 /*
  * The playground's stories, from the API data: shared by the docs app, which lists and shows them, and
@@ -57,7 +58,7 @@ export interface NgdStory {
     docs: string
     component: string
     /** The inputs bound to args: those with a control. */
-    inputs: NgdDocProp[]
+    inputs: NgdPlaygroundProp[]
     /** The args it starts with: its markup's attributes for the component, and its inputs' sample data. */
     args: NgdArgs
     /** The text it shows that the playground sets, e.g. a button's label, by name, with the text at first. */
@@ -185,20 +186,20 @@ function argValue(control: NgdDocControl, value: string | undefined): unknown {
 }
 
 /** The inputs a story binds: those with a control, once each. */
-function boundInputs(cls: NgdDocClass): NgdDocProp[] {
+function boundInputs(cls: NgdStoryClass): NgdPlaygroundProp[] {
     const inputs = cls.props.filter((prop) => prop.kind === 'input' && prop.control && !prop.isDocsPrivate)
     return inputs.filter((prop, i) => inputs.findIndex(({ name }) => name === prop.name) === i)
 }
 
 /** What a binding falls back to while its arg isn't set: the input's default, or its sample data. */
-const fallbackOf = (input: NgdDocProp) => input.default ?? input.sample
+const fallbackOf = (input: NgdPlaygroundProp) => input.default ?? input.sample
 
 /** The args a story starts with: its inputs' sample data. */
-function samples(inputs: NgdDocProp[]): NgdArgs {
+function samples(inputs: NgdPlaygroundProp[]): NgdArgs {
     return Object.fromEntries(inputs.flatMap(({ name, sample }) => (sample !== undefined ? [[name, sample]] : [])))
 }
 
-const outputsOf = (cls: NgdDocClass) => [
+const outputsOf = (cls: NgdStoryClass) => [
     ...new Set(cls.props.filter((prop) => prop.kind === 'output' && !prop.isDocsPrivate).map(({ name }) => name))
 ]
 
@@ -207,10 +208,10 @@ const outputsOf = (cls: NgdDocClass) => [
  * selector's attributes, a value for each input it needs, and the page's name as its text where it shows content.
  * None where it needs an input the playground can't set, e.g. an autocomplete's panel: that needs its markup written.
  */
-function elementStory(page: NgdStoryPage, cls: NgdDocClass): NgdStory | undefined {
+function elementStory(page: NgdStoryPage, cls: NgdStoryClass): NgdStory | undefined {
     const [selector] = parseSelector(cls.selector ?? '')
     const inputs = boundInputs(cls)
-    const named = (name: string) => (prop: NgdDocProp) => prop.name.toLowerCase() === name.toLowerCase()
+    const named = (name: string) => (prop: NgdPlaygroundProp) => prop.name.toLowerCase() === name.toLowerCase()
     const unset = cls.props.filter(
         (prop) =>
             prop.kind === 'input'
@@ -282,7 +283,7 @@ function elementStory(page: NgdStoryPage, cls: NgdDocClass): NgdStory | undefine
  * A story from the class's `@playground` markup, an app's: the component's attributes are the args it starts with,
  * `{{label: Button}}` is text the playground sets, and a bare event attribute, e.g. `(click)`, an event it lists.
  */
-function templateStory(page: NgdStoryPage, cls: NgdDocClass, classes: NgdDocClass[], entry: NgdDocPlayground): NgdStory | undefined {
+function templateStory(page: NgdStoryPage, cls: NgdStoryClass, classes: NgdStoryClass[], entry: NgdDocPlayground): NgdStory | undefined {
     const { markup, title } = entry
     const id = title ? `${page.id}--${slug(title)}` : page.id
     const tags = parseTags(markup)
@@ -359,7 +360,7 @@ function templateStory(page: NgdStoryPage, cls: NgdDocClass, classes: NgdDocClas
  * template by its name, e.g. `dialogService` for `NbDialogService`, and the options class beside it on the page, by the
  * same name with `Config`, e.g. `NbDialogConfig`, gives the story's inputs, which the template passes as `options()`.
  */
-function markupStory(page: NgdStoryPage, cls: NgdDocClass, classes: NgdDocClass[], entry: NgdDocPlayground, id: string): NgdStory {
+function markupStory(page: NgdStoryPage, cls: NgdStoryClass, classes: NgdStoryClass[], entry: NgdDocPlayground, id: string): NgdStory {
     const { markup, title } = entry
     const tags = parseTags(markup)
     const service = cls.kind === 'service'
@@ -406,7 +407,7 @@ function markupStory(page: NgdStoryPage, cls: NgdDocClass, classes: NgdDocClass[
  * or in its place one from a class's untitled `@playground` markup, then one from each titled markup. A class's
  * `@playground none` turns off the one inferred from it.
  */
-export function buildStories(page: NgdStoryPage, classes: NgdDocClass[]): NgdStory[] {
+export function buildStories(page: NgdStoryPage, classes: NgdStoryClass[]): NgdStory[] {
     const sources = page.source
         .flatMap((name) => classes.filter((candidate) => candidate.name === name))
         .filter((cls) => cls.module && (cls.selector || (cls.playground && cls.playground !== 'none')))

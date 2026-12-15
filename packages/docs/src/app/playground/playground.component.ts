@@ -37,16 +37,18 @@ import {
 } from '@liquid-js/lyr-core'
 
 import { PLAYGROUND_COMPONENTS, type ComponentLink } from '../../../../playground/src/app/playground-components'
-import type { NgdAreaEntry, NgdDocs } from '../docs.model'
-import { NgdIframeCommunicatorService, NgdSeoService } from '../@theme/services'
+import type { NgdAreaEntry } from '../docs.model'
+// From their files: the services' index brings the docs' Markdown parser, which the playground doesn't use.
+import { NgdIframeCommunicatorService } from '../@theme/services/iframe-communicator.service'
+import { NgdSeoService } from '../@theme/services/seo.service'
 import { withTrailingSlash } from '../@theme/services/trailing-slash-url-serializer'
-import { DOCS, STRUCTURE } from '../app.options'
+import { PLAYGROUND_DATA, STRUCTURE } from '../app.options'
 import { NgdCodeBlockComponent } from '../blocks/components/code-block/code-block.component'
 import { NgdTabbedExampleBlockComponent } from '../blocks/components/tabbed-example-block/tabbed-example-block.component'
 import { NgdDeviceFrameComponent } from '../blocks/components/theme-editor-block/device-frame.component'
 import { NgdThemeDrafts, themeLabel } from '../blocks/components/theme-editor-block/theme-drafts.service'
-import { NgdThemeWindowComponent } from '../blocks/components/theme-editor-block/theme-window.component'
 import { EXAMPLE_THEMES } from '../live-examples/example-themes'
+import type { NgdPlaygroundData } from './playground-data'
 import {
     argsFromQuery,
     argsToQuery,
@@ -110,7 +112,7 @@ const CUSTOM = 'custom'
  * page shows; then the playground's other examples, under the page that shows the others from their folder, or by
  * folder.
  */
-function playgroundGroups(structure: NgdAreaEntry[], docs: NgdDocs): NgdPlaygroundGroup[] {
+function playgroundGroups(structure: NgdAreaEntry[], docs: NgdPlaygroundData): NgdPlaygroundGroup[] {
     const groups = new Array<NgdPlaygroundGroup>()
     const pages = storyPages(structure)
     const visit = (entries: Array<{ type: string, name: string, source?: string[], children?: unknown[] }>, path: string, section: string) => {
@@ -119,8 +121,7 @@ function playgroundGroups(structure: NgdAreaEntry[], docs: NgdDocs): NgdPlaygrou
             if (entry.type === 'tabs' && entry.source) {
                 const examples = entry.source
                     .flatMap((name) => docs.classes.find((cls) => cls.name === name) ?? [])
-                    .flatMap((cls) => [...cls.overview, ...cls.liveExamples])
-                    .flatMap((node) => (node.type === 'text' ? [] : [node.content]))
+                    .flatMap((cls) => cls.examples ?? [])
                 const page = pages.find(({ docs: address }) => address === here)
                 const stories = page ? buildStories(page, docs.classes) : []
                 groups.push({
@@ -204,7 +205,7 @@ export class NgdPlaygroundComponent {
     private readonly destroyRef = inject(DestroyRef)
     private readonly injector = inject(Injector)
     private readonly window = inject(NB_WINDOW)
-    private readonly docs = inject(DOCS)
+    private readonly docs = inject(PLAYGROUND_DATA)
     protected readonly themes = inject(NgdThemeDrafts)
 
     protected readonly groups = playgroundGroups(inject(STRUCTURE), this.docs)
@@ -561,17 +562,19 @@ export class NgdPlaygroundComponent {
             }
             this.theme.set(CUSTOM)
         }
-        // Docked, so the canvas it changes stays in sight; once.
-        if (!this.themeWindow) {
-            this.themeWindow = this.windowService.open(NgdThemeWindowComponent, {
+        // Docked, so the canvas it changes stays in sight; once. Its code, the colour pickers among its controls, loads
+        // when it's first opened.
+        this.themeWindow ??= import('../blocks/components/theme-editor-block/theme-window.component').then(({ NgdThemeWindowComponent }) => {
+            const opened = this.windowService.open(NgdThemeWindowComponent, {
                 title: 'Customise theme',
                 initialState: NbWindowState.DOCKED
             })
-            this.themeWindow.onClose.subscribe(() => (this.themeWindow = undefined))
-        }
+            opened.onClose.subscribe(() => (this.themeWindow = undefined))
+            return opened
+        })
     }
 
-    private themeWindow?: NbWindowRef
+    private themeWindow?: Promise<NbWindowRef>
 
     protected toggleRtl() {
         this.rtl.update((rtl) => !rtl)

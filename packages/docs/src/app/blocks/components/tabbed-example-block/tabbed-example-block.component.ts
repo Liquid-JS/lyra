@@ -8,7 +8,7 @@ import { forkJoin, of as observableOf, Observable } from 'rxjs'
 import { toObservable, toSignal } from '@angular/core/rxjs-interop'
 import { map, catchError, switchMap } from 'rxjs/operators'
 import { NbIconComponent, NbTabsetComponent, NbTabComponent } from '@liquid-js/lyr-core'
-import { NgdCodeLoaderService } from '../../../@theme/services'
+import { NgdCodeLoaderService } from '../../../@theme/services/code-loader.service'
 import { NgdExampleView } from '../../enum.example-view'
 import { NgdCodeBlockComponent } from '../code-block/code-block.component'
 

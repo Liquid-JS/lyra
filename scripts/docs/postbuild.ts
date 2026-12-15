@@ -1,7 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { buildStories, storyPages } from '../../packages/docs/src/app/playground/story-builder.ts'
-import type { NgdDocClass } from '../../packages/docs/src/app/docs.model.ts'
+import type { NgdPlaygroundData } from '../../packages/docs/src/app/playground/playground-data.ts'
 import { docsPages } from '../../packages/docs/src/pages.ts'
 import { structure } from '../../packages/docs/src/structure.ts'
 import { PLAYGROUND_COMPONENTS, type ComponentLink } from '../../packages/playground/src/app/playground-components.ts'
@@ -64,7 +64,7 @@ console.log(`${pages.length - shells} pages prerendered, ${shells} routes given 
 // The playground's addresses and the examples', the docs' frames among them: `example/story`, the canvas for any story;
 // each example under `example/` and `playground/`; and each story under `playground/story/`.
 const tool = readFileSync(shell, 'utf8').replace(/<head>/, '<head>\n    <meta name="robots" content="noindex">')
-const classes = (JSON.parse(readFileSync(join(dist, 'output.json'), 'utf8')) as { classes: NgdDocClass[] }).classes
+const { classes } = JSON.parse(readFileSync(join(dist, 'playground.json'), 'utf8')) as NgdPlaygroundData
 const examples = PLAYGROUND_COMPONENTS.flatMap(function links(link: ComponentLink): string[] {
     return [...(link.link ? [link.link.replace(/^\//, '')] : []), ...(link.children ?? []).flatMap(links)]
 })
@@ -78,6 +78,24 @@ for (const address of new Set(tools)) {
     }
 }
 console.log(`${tools.length} playground and example addresses given the app`)
+
+// The playground's pages, the prerendered one too, preload its code and data: a browser would otherwise find each chunk
+// only once the one importing it is in, a round trip each on a slow phone, and the data only once the app asks for it.
+const playgroundPreloads = [
+    ...chunksOf(playgroundChunk(), chunksOf(/<script src="(main-[^"]+\.js)"/.exec(readFileSync(shell, 'utf8'))?.[1] ?? '')),
+    'playground.json'
+]
+let preloaded = 0
+for (const file of readdirSync(join(dist, 'playground'), { recursive: true, encoding: 'utf8' }).filter((path) => path.endsWith('.html'))) {
+    const html = readFileSync(join(dist, 'playground', file), 'utf8')
+    if (!redirectOf(join(dist, 'playground', file)) && !html.includes('href="playground.json"')) {
+        const links = playgroundPreloads.map((href) =>
+            href.endsWith('.json') ? `<link rel="preload" href="${href}" as="fetch" crossorigin>` : `<link rel="modulepreload" href="${href}">`)
+        writeFileSync(join(dist, 'playground', file), html.replace('</head>', `${links.join('')}</head>`))
+        preloaded++
+    }
+}
+console.log(`${preloaded} playground pages preload its ${playgroundPreloads.length - 1} chunks and data`)
 
 const markdown = writeMarkdown({ dist, publicDir: join(root, 'packages', 'docs', 'public'), structure, siteUrl })
 console.log(`${markdown} pages as Markdown, listed in llms.txt`)
@@ -132,6 +150,33 @@ ${hasMarkdown ? `As Markdown: <a href="${asMarkdown}">${asMarkdown}</a>\n` : ''}
  */
 function toolFile(address: string): string {
     return address.slice(address.lastIndexOf('/') + 1).includes('.') ? join(dist, `${address}.html`) : join(dist, address, 'index.html')
+}
+
+/** The chunk with the playground's page, by the component's selector. */
+function playgroundChunk(): string {
+    const chunk = readdirSync(dist).find((file) =>
+        /^chunk-.*\.js$/.test(file) && /selectors:\[\[["'`]ngd-playground["'`]\]\]/.test(readFileSync(join(dist, file), 'utf8')))
+    if (!chunk) {
+        throw new Error('No chunk defines the playground\'s component, `ngd-playground`, whose code its pages preload')
+    }
+    return chunk
+}
+
+/** A chunk and those it imports, not dynamically, in the order a browser finds them; without those `loaded` has. */
+function chunksOf(start: string, loaded: string[] = []): string[] {
+    const found = new Array<string>()
+    const queue = start ? [start] : []
+    for (let chunk = queue.shift(); chunk; chunk = queue.shift()) {
+        if (found.includes(chunk) || loaded.includes(chunk)) {
+            continue
+        }
+        found.push(chunk)
+        const code = readFileSync(join(dist, chunk), 'utf8')
+        for (const [, imported] of code.matchAll(/(?:^|[;}])\s*(?:import|export)\s*(?:\{[^}]*\}\s*from\s*|\*\s*(?:as\s+[\w$]+\s*)?from\s*)?["'`]\.\/([\w.$-]+\.js)["'`]/g)) {
+            queue.push(imported)
+        }
+    }
+    return found
 }
 
 /** Whether a page's index.html is its own prerendered page: not the app copied in above, nor a redirect. */
