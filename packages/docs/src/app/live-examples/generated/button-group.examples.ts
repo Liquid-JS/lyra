@@ -1,5 +1,7 @@
 // Written by scripts/docs/live-examples.ts from the playground's routes; run it after adding an example.
 import { Component, input } from '@angular/core'
+import { RouterOutlet, Routes } from '@angular/router'
+import { BUTTON_GROUP_ROUTES } from '../../../../../playground/src/playground/with-layout/button-group/button-group.routes'
 import { ButtonGroupShowcaseComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-showcase.component'
 import { ButtonGroupMultipleComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-multiple.component'
 import { ButtonGroupSizesComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-sizes.component'
@@ -11,6 +13,7 @@ import { ButtonGroupDisabledComponent } from '../../../../../playground/src/play
 import { ButtonGroupStatusesComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-statuses.component'
 import { ButtonGroupValueChangeComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-value-change.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
+import { NgdExampleRouterDirective } from '../example-router'
 
 /** The button-group examples, by id, with the providers their routes give them. */
 @Component({
@@ -49,11 +52,16 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('button-group/button-group-value-change.component') {
           <nb-button-group-value-change />
         }
+        @case ('button-group/button-group-links.component') {
+          <ng-container *ngdExampleRouter="routes; url: '/button-group/button-group-links.component'"><router-outlet /></ng-container>
+        }
       }
     </ng-container>
   `,
     imports: [
         NgdExampleEnvironmentDirective,
+        NgdExampleRouterDirective,
+        RouterOutlet,
         ButtonGroupShowcaseComponent,
         ButtonGroupMultipleComponent,
         ButtonGroupSizesComponent,
@@ -70,4 +78,6 @@ export class NgdButtonGroupExamplesComponent {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = []
+    /** The examples' routes, at the address they have in the playground, which their routers start at. */
+    protected readonly routes: Routes = [{ path: 'button-group', children: BUTTON_GROUP_ROUTES }]
 }

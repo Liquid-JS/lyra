@@ -29,6 +29,7 @@ import { NgdListExamplesComponent } from './list.examples'
 import { NgdMarkdownExamplesComponent } from './markdown.examples'
 import { NgdMaskExamplesComponent } from './mask.examples'
 import { NgdMediaExamplesComponent } from './media.examples'
+import { NgdMenuExamplesComponent } from './menu.examples'
 import { NgdOverlayExamplesComponent } from './overlay.examples'
 import { NgdPageIndicatorExamplesComponent } from './page-indicator.examples'
 import { NgdPaginationExamplesComponent } from './pagination.examples'
@@ -83,6 +84,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'autocomplete/autocomplete-disabled.component',
     'badge/badge-showcase.component',
     'badge/badge-inline.component',
+    'breadcrumbs/breadcrumbs-showcase.component',
     'breadcrumbs/breadcrumbs-separator.component',
     'button/button-colors.component',
     'button/button-full-width.component',
@@ -105,6 +107,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'button-group/button-group-disabled.component',
     'button-group/button-group-statuses.component',
     'button-group/button-group-value-change.component',
+    'button-group/button-group-links.component',
     'calendar/calendar-bounding-month.component',
     'calendar/calendar-custom-day-cell-showcase.component',
     'calendar/calendar-filter.component',
@@ -214,6 +217,13 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'media/video-showcase.component',
     'media/video-stream.component',
     'media/audio-showcase.component',
+    'menu/menu-horizontal.component',
+    'menu/menu-children.component',
+    'menu/menu-showcase.component',
+    'menu/menu-autocollapse.component',
+    'menu/menu-link-params.component',
+    'menu/menu-badge.component',
+    'menu/menu-service.component',
     'overlay/overlay-showcase.component',
     'overlay/overlay-host.component',
     'page-indicator/page-indicator-showcase.component',
@@ -296,6 +306,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'table/table-infinite.component',
     'table/table-server.component',
     'table/table-selection.component',
+    'tabset/route-tabset-showcase.component',
     'tabset/tabset-badge.component',
     'tabset/tabset-icon.component',
     'tabset/tabset-showcase.component',
@@ -523,6 +534,11 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
           <ngd-media-examples [id]="id()" [host]="host()" />
         }
       }
+      @case ('menu') {
+        @defer (hydrate on viewport) {
+          <ngd-menu-examples [id]="id()" [host]="host()" />
+        }
+      }
       @case ('overlay') {
         @defer (hydrate on viewport) {
           <ngd-overlay-examples [id]="id()" [host]="host()" />
@@ -690,6 +706,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
         NgdMarkdownExamplesComponent,
         NgdMaskExamplesComponent,
         NgdMediaExamplesComponent,
+        NgdMenuExamplesComponent,
         NgdOverlayExamplesComponent,
         NgdPageIndicatorExamplesComponent,
         NgdPaginationExamplesComponent,

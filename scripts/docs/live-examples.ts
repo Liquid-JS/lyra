@@ -8,7 +8,8 @@ import * as ts from 'typescript'
  * example, each folder's code loaded once one of its examples scrolls into view. A prerendered page has the examples'
  * markup, which the browser hydrates rather than renders again.
  *
- * The examples listed below, and those whose routes have routes of their own, are shown in a frame instead, as the
+ * An example with routes of its own, or that follows the address, has a router of its own, which starts at the
+ * example's address; the others' links don't navigate. The examples listed below are shown in a frame instead, as the
  * examples in `without-layout` are. With `--check`, it fails instead when the files aren't up to date.
  */
 const root = resolve(import.meta.dirname, '..', '..')
@@ -16,13 +17,14 @@ const withLayout = join(root, 'packages/playground/src/playground/with-layout')
 const output = join(root, 'packages/docs/src/app/live-examples/generated')
 const check = process.argv.includes('--check')
 
-/** Folders shown in a frame: they navigate, read the window's scroll, or change the app's theme or sign-in. */
-const FRAMED_FOLDERS = new Set(['infinite-list', 'menu', 'oauth2', 'oauth2-password', 'theme-editor', 'theme-select'])
+/** Folders shown in a frame: they read the window's scroll, or change the app's theme or sign-in. */
+const FRAMED_FOLDERS = new Set(['infinite-list', 'oauth2', 'oauth2-password', 'theme-editor', 'theme-select'])
 
-/** Examples shown in a frame: they navigate or follow the address, or fit their columns to the window. */
+/** Examples that follow the address, e.g. its query, without routes of their own, which a router of their own shows. */
+const ROUTED_EXAMPLES = new Set(['breadcrumbs/breadcrumbs-showcase.component', 'button-group/button-group-links.component'])
+
+/** Examples shown in a frame: they follow the window's address, or fit their columns to the window. */
 const FRAMED_EXAMPLES = new Set([
-    'breadcrumbs/breadcrumbs-showcase.component',
-    'button-group/button-group-links.component',
     'markdown/markdown-viewer-templates.component',
     'popover/popover-test.component',
     'tabset/tabset-test.component',
@@ -34,11 +36,15 @@ interface Example {
     className: string
     file: string
     selector: string
+    /** Whether a router of its own shows it, at its address. */
+    routed: boolean
 }
 
 interface Folder {
     name: string
     examples: Example[]
+    /** The routes' constant, which a routed example's router has. */
+    routes: string
     /** The routes' constant and the index of the route around the examples, whose providers they get. */
     providers?: { constant: string, index: number }
 }
@@ -98,7 +104,7 @@ function readFolder(name: string): Folder | undefined {
     if (!list) {
         throw new Error(`${routes}: no routes`)
     }
-    const folder: Folder = { name, examples: [] }
+    const folder: Folder = { name, examples: [], routes: constant }
     const add = (route: ts.ObjectLiteralExpression) => {
         const path = property(route, 'path')
         const load = property(route, 'loadComponent')
@@ -106,13 +112,13 @@ function readFolder(name: string): Folder | undefined {
             return
         }
         const id = `${name}/${path.text}`
-        // An example with routes of its own follows the address, which only a frame has to itself.
-        if (FRAMED_EXAMPLES.has(id) || property(route, 'children')) {
+        if (FRAMED_EXAMPLES.has(id)) {
             return
         }
         const { file, className } = loaded(load, routes)
         const component = join(withLayout, name, `${file}.ts`)
-        folder.examples.push({ id, className, file: component, selector: selectorOf(component, className) })
+        const routed = ROUTED_EXAMPLES.has(id) || !!property(route, 'children')
+        folder.examples.push({ id, className, file: component, selector: routed ? '' : selectorOf(component, className), routed })
     }
     for (const [index, element] of list.elements.entries()) {
         if (!ts.isObjectLiteralExpression(element)) {
@@ -144,13 +150,21 @@ const HEADER = '// Written by scripts/docs/live-examples.ts from the playground\
 function folderFile(folder: Folder): string {
     const name = `Ngd${pascal(folder.name)}ExamplesComponent`
     const routes = join(withLayout, folder.name, `${folder.name}.routes.ts`)
+    const own = folder.examples.filter((e) => !e.routed)
+    const routed = folder.examples.some((e) => e.routed)
+    const constants = [...new Set([...(folder.providers ? [folder.providers.constant] : []), ...(routed ? [folder.routes] : [])])]
     const imports = [
         'import { Component, input } from \'@angular/core\'',
-        ...(folder.providers ? [`import { ${folder.providers.constant} } from '${importPath(routes)}'`] : []),
-        ...folder.examples.map((e) => `import { ${e.className} } from '${importPath(e.file)}'`),
-        'import { NgdExampleEnvironmentDirective } from \'../example-environment.directive\''
+        ...(routed ? ['import { RouterOutlet, Routes } from \'@angular/router\''] : []),
+        ...(constants.length ? [`import { ${constants.join(', ')} } from '${importPath(routes)}'`] : []),
+        ...own.map((e) => `import { ${e.className} } from '${importPath(e.file)}'`),
+        'import { NgdExampleEnvironmentDirective } from \'../example-environment.directive\'',
+        ...(routed ? ['import { NgdExampleRouterDirective } from \'../example-router\''] : [])
     ]
     const providers = folder.providers ? `${folder.providers.constant}[${folder.providers.index}].providers ?? []` : '[]'
+    const markup = (e: Example) => e.routed
+        ? `<ng-container *ngdExampleRouter="routes; url: '/${e.id}'"><router-outlet /></ng-container>`
+        : `<${e.selector} />`
     return `${HEADER}${imports.join('\n')}
 
 /** The ${folder.name} examples, by id, with the providers their routes give them. */
@@ -160,20 +174,22 @@ function folderFile(folder: Folder): string {
     template: \`
     <ng-container *ngdExampleEnvironment="providers; host: host()">
       @switch (id()) {
-${folder.examples.map((e) => `        @case ('${e.id}') {\n          <${e.selector} />\n        }`).join('\n')}
+${folder.examples.map((e) => `        @case ('${e.id}') {\n          ${markup(e)}\n        }`).join('\n')}
       }
     </ng-container>
   \`,
     imports: [
         NgdExampleEnvironmentDirective,
-${folder.examples.map((e) => `        ${e.className}`).join(',\n')}
+${[...(routed ? ['NgdExampleRouterDirective', 'RouterOutlet'] : []), ...own.map((e) => e.className)].map((c) => `        ${c}`).join(',\n')}
     ]
 })
 export class ${name} {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = ${providers}
-}
+${routed ? `    /** The examples' routes, at the address they have in the playground, which their routers start at. */
+    protected readonly routes: Routes = [{ path: '${folder.name}', children: ${folder.routes} }]
+` : ''}}
 `
 }
 

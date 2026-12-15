@@ -1,4 +1,5 @@
 import {
+    DestroyRef,
     Directive,
     EnvironmentInjector,
     EnvironmentProviders,
@@ -20,10 +21,13 @@ import {
     provideNbToastr,
     provideNbWindow
 } from '@liquid-js/lyr-core'
+import { provideBlockedNavigation } from './example-router'
 
 /**
  * Shows examples in a docs page as an app of their own would: with the providers their routes give them, and their
- * overlays, dialogs, windows and toasts in the element around them, so they take its theme rather than the page's.
+ * overlays, dialogs, windows and toasts in the element around them, so they take its theme rather than the page's. Their
+ * links don't navigate, as none has a page to show where they lead; an example with routes of its own has a router of
+ * its own (see `NgdExampleRouterDirective`).
  *
  * ```html
  * <ng-container *ngdExampleEnvironment="providers; host: element"><nb-select-showcase /></ng-container>
@@ -36,6 +40,7 @@ export class NgdExampleEnvironmentDirective implements OnInit {
     private readonly template = inject(TemplateRef)
     private readonly container = inject(ViewContainerRef)
     private readonly environment = inject(EnvironmentInjector)
+    private readonly destroyRef = inject(DestroyRef)
 
     ngOnInit() {
         const injector = createEnvironmentInjector(
@@ -48,12 +53,23 @@ export class NgdExampleEnvironmentDirective implements OnInit {
                 provideNbDialog(),
                 provideNbWindow(),
                 provideNbToastr(),
+                provideBlockedNavigation(),
                 ...this.ngdExampleEnvironment()
             ],
             this.environment,
             'docs example'
         )
-        injector.get(NbOverlayHosts).add(this.ngdExampleEnvironmentHost())
+        const host = this.ngdExampleEnvironmentHost()
+        injector.get(NbOverlayHosts).add(host)
         this.container.createEmbeddedView(this.template, {}, { injector })
+        // A plain link, which no router handles, doesn't leave the page either; one opening a tab of its own does.
+        const blockLinks = (event: MouseEvent) => {
+            const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+            if (link && !event.defaultPrevented && link.getAttribute('target') !== '_blank') {
+                event.preventDefault()
+            }
+        }
+        host.addEventListener('click', blockLinks)
+        this.destroyRef.onDestroy(() => host.removeEventListener('click', blockLinks))
     }
 }
