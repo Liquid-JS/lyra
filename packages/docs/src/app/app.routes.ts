@@ -7,9 +7,8 @@ import { NGD_AREA } from './app.options'
 export const routes: Routes = [
     {
         path: '',
-        // The home page alone: as a prefix, the guard would load the data for every address, the examples' too.
+        // The home page alone, without the API data: it shows none, and loading it held up the page's first frames.
         pathMatch: 'full',
-        canMatch: [loadDocs],
         loadChildren: () => import('./home/home.routes').then((m) => m.HOME_ROUTES)
     },
     // Each docs area, e.g. /components, with its own sidebar.

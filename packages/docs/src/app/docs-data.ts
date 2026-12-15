@@ -18,7 +18,7 @@ const docsData: { value?: NgdDocs, loading?: Promise<NgdDocs> } = {}
 
 /**
  * Loads the generated API data, `output.json`, once, before a route that shows it is even matched (its routes read
- * the data): the home page and the docs areas. It's served as a static file, being too big to bundle, and the
+ * the data): the docs areas and the playground. It's served as a static file, being too big to bundle, and the
  * examples in frames open without it.
  */
 export const loadDocs: CanMatchFn = async () => {
