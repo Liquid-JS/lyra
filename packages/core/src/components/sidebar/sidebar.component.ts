@@ -83,7 +83,9 @@ export class NbSidebarFooterComponent {}
  * @stacked-example(Compacted Sidebar, sidebar/sidebar-compacted.component)
  *
  * A `responsive` sidebar follows the screen size: it compacts on the `compactedBreakpoints`, collapses on the
- * `collapsedBreakpoints`, and expands again on the larger ones.
+ * `collapsedBreakpoints`, and expands again on the larger ones. A page rendered on the server shows it so from the
+ * start, before the app knows the window's width, by the default media breakpoints, so it doesn't move as the app
+ * takes over.
  *
  * With a `subheader` header, the header sits beside the sidebar rather than above it:
  * ```html
@@ -172,7 +174,9 @@ export class NbSidebarFooterComponent {}
         '[class.expanded]': 'expanded()',
         '[class.collapsed]': 'collapsed()',
         '[class.compacted]': 'compacted()',
-        '[class.drawer]': 'drawerOpen()'
+        '[class.drawer]': 'drawerOpen()',
+        '[attr.data-compacted-on]': 'beforeWidth(compactedBreakpoints())',
+        '[attr.data-collapsed-on]': 'beforeWidth(collapsedBreakpoints())'
     }
 })
 export class NbSidebarComponent {
@@ -184,6 +188,8 @@ export class NbSidebarComponent {
     private readonly router = inject(Router, { optional: true })
 
     protected readonly responsiveState = signal<NbSidebarResponsiveState>('pc')
+    /** Whether a responsive sidebar has had the window's width, which the server doesn't know. */
+    private readonly widthKnown = signal(false)
 
     /** Places the sidebar on the right, whatever the direction of the page. */
     readonly right = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
@@ -518,6 +524,7 @@ export class NbSidebarComponent {
                 takeUntilDestroyed()
             )
             .subscribe(([prev, current]: [NbMediaBreakpoint, NbMediaBreakpoint]) => {
+                this.widthKnown.set(true)
                 const isCollapsed = this.collapsedBreakpoints().includes(current.name)
                 const isCompacted = this.compactedBreakpoints().includes(current.name)
 
@@ -544,6 +551,14 @@ export class NbSidebarComponent {
                     this.responsiveStateChange.emit(newResponsiveState)
                 }
             })
+    }
+
+    /**
+     * The breakpoints a responsive sidebar compacts or collapses on, for its styles to follow until it has the window's
+     * width, e.g. as the server renders it.
+     */
+    protected beforeWidth(breakpoints: string[]) {
+        return this.responsive() && !this.widthKnown() ? breakpoints.join(' ') || null : null
     }
 
     protected updateState(state: NbSidebarState) {

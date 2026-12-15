@@ -1,6 +1,105 @@
 @use "../../styles/theming" as *;
 @use "../../styles/global/breakpoints" as *;
 
+// A collapsed sidebar: no width, its content clipped.
+@mixin nb-sidebar-collapsed() {
+    width: 0;
+    padding: 0;
+
+    .main-container {
+        width: 0;
+        padding: 0;
+    }
+
+    .scrollable {
+        overflow: hidden;
+    }
+}
+
+// A compacted sidebar: as wide as its menu's icons, which show alone.
+@mixin nb-sidebar-compacted() {
+    width: nb-theme(sidebar-width-compact);
+
+    .main-container {
+        width: nb-theme(sidebar-width-compact);
+    }
+
+    nb-menu {
+        width: nb-theme(sidebar-width-compact);
+
+        > .menu-items > .menu-item > a {
+            span,
+            nb-badge,
+            .expand-state {
+                display: none;
+            }
+        }
+
+        .menu-items > .menu-item {
+            transition: border-color 1s ease;
+
+            &.menu-group {
+                display: block;
+                color: transparent;
+                width: 0;
+                padding: 0;
+                overflow: hidden;
+            }
+
+            i {
+                margin-right: 0;
+            }
+
+            a {
+                justify-content: center;
+            }
+
+            & > .expanded {
+                display: none;
+            }
+        }
+    }
+
+    // we need to pull the content
+    &.left.fixed ~ .content {
+        margin-left: nb-theme(sidebar-width-compact);
+    }
+
+    &.fixed.right ~ .content {
+        margin-left: 0;
+        margin-right: nb-theme(sidebar-width-compact);
+    }
+
+    &.left.fixed ~ .content.center {
+        padding-left: nb-theme(sidebar-width-compact);
+    }
+
+    &.fixed.right ~ .content.center {
+        padding-left: 0;
+        padding-right: nb-theme(sidebar-width-compact);
+    }
+
+    &.start.fixed ~ .content {
+        @include nb-ltr(margin-left, nb-theme(sidebar-width-compact));
+        @include nb-rtl(margin-right, nb-theme(sidebar-width-compact));
+    }
+
+    &.fixed.end ~ .content {
+        @include nb-ltr(margin-right, nb-theme(sidebar-width-compact));
+        @include nb-rtl(margin-left, nb-theme(sidebar-width-compact));
+    }
+
+    &.start.fixed ~ .content.center {
+        @include nb-ltr(padding-left, nb-theme(sidebar-width-compact));
+        @include nb-rtl(padding-right, nb-theme(sidebar-width-compact));
+    }
+
+    &.fixed.end ~ .content.center {
+        @include nb-ltr(padding-right, nb-theme(sidebar-width-compact));
+        @include nb-rtl(padding-left, nb-theme(sidebar-width-compact));
+    }
+}
+
 @mixin nb-sidebar-theme() {
     nb-sidebar {
         .drawer-backdrop {
@@ -84,100 +183,11 @@
         }
 
         &.collapsed {
-            width: 0;
-            padding: 0;
-
-            .main-container {
-                width: 0;
-                padding: 0;
-            }
-
-            .scrollable {
-                overflow: hidden;
-            }
+            @include nb-sidebar-collapsed;
         }
 
         &.compacted {
-            width: nb-theme(sidebar-width-compact);
-
-            .main-container {
-                width: nb-theme(sidebar-width-compact);
-            }
-
-            nb-menu {
-                width: nb-theme(sidebar-width-compact);
-
-                > .menu-items > .menu-item > a {
-                    span,
-                    nb-badge,
-                    .expand-state {
-                        display: none;
-                    }
-                }
-
-                .menu-items > .menu-item {
-                    transition: border-color 1s ease;
-
-                    &.menu-group {
-                        display: block;
-                        color: transparent;
-                        width: 0;
-                        padding: 0;
-                        overflow: hidden;
-                    }
-
-                    i {
-                        margin-right: 0;
-                    }
-
-                    a {
-                        justify-content: center;
-                    }
-
-                    & > .expanded {
-                        display: none;
-                    }
-                }
-            }
-
-            // we need to pull the content
-            &.left.fixed ~ .content {
-                margin-left: nb-theme(sidebar-width-compact);
-            }
-
-            &.fixed.right ~ .content {
-                margin-left: 0;
-                margin-right: nb-theme(sidebar-width-compact);
-            }
-
-            &.left.fixed ~ .content.center {
-                padding-left: nb-theme(sidebar-width-compact);
-            }
-
-            &.fixed.right ~ .content.center {
-                padding-left: 0;
-                padding-right: nb-theme(sidebar-width-compact);
-            }
-
-            &.start.fixed ~ .content {
-                @include nb-ltr(margin-left, nb-theme(sidebar-width-compact));
-                @include nb-rtl(margin-right, nb-theme(sidebar-width-compact));
-            }
-
-            &.fixed.end ~ .content {
-                @include nb-ltr(margin-right, nb-theme(sidebar-width-compact));
-                @include nb-rtl(margin-left, nb-theme(sidebar-width-compact));
-            }
-
-            &.start.fixed ~ .content.center {
-                @include nb-ltr(padding-left, nb-theme(sidebar-width-compact));
-                @include nb-rtl(padding-right, nb-theme(sidebar-width-compact));
-            }
-
-            &.fixed.end ~ .content.center {
-                @include nb-ltr(padding-right, nb-theme(sidebar-width-compact));
-                @include nb-rtl(padding-left, nb-theme(sidebar-width-compact));
-            }
+            @include nb-sidebar-compacted;
         }
 
         &.fixed.left.collapsed + .content,
@@ -195,6 +205,24 @@
 
             > .scrollable {
                 width: nb-theme(sidebar-width);
+            }
+        }
+
+        // A responsive sidebar before it has the window's width, e.g. as the server renders it: compacted and
+        // collapsed on its breakpoints as the app makes it, so it doesn't move as the app takes over.
+        @each $name, $width in $grid-breakpoints {
+            &[data-compacted-on~="#{$name}"] {
+                @include media-breakpoint-only($name) {
+                    @include nb-sidebar-compacted;
+                }
+            }
+        }
+
+        @each $name, $width in $grid-breakpoints {
+            &[data-collapsed-on~="#{$name}"] {
+                @include media-breakpoint-only($name) {
+                    @include nb-sidebar-collapsed;
+                }
             }
         }
 

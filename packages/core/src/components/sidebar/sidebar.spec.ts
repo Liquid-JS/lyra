@@ -432,6 +432,47 @@ describe('NbSidebarComponent closing', () => {
 })
 class SidebarSidesTestComponent {}
 
+// The window's width only once it's given, as on the server, where it never is.
+@Service({ autoProvided: false })
+class WidthLaterThemeService {
+    readonly widths = new Subject<NbMediaBreakpoint[]>()
+
+    onMediaQueryChange(): Observable<NbMediaBreakpoint[]> {
+        return this.widths
+    }
+}
+
+describe('NbSidebarComponent before it has the window\'s width', () => {
+    it('should give its styles its breakpoints, until it has the width', () => {
+        TestBed.configureTestingModule({
+            imports: [RouterModule.forRoot([]), SidebarExpandTestComponent],
+            providers: [
+                provideNbTheme(),
+                provideNbSidebar(),
+                provideNbMenu(),
+                WidthLaterThemeService,
+                { provide: NbThemeService, useExisting: WidthLaterThemeService }
+            ]
+        })
+        const fixture = TestBed.createComponent(SidebarExpandTestComponent)
+        fixture.detectChanges()
+        const sidebar: HTMLElement = fixture.debugElement.query(By.directive(NbSidebarComponent)).nativeElement
+        expect(sidebar.hasAttribute('data-collapsed-on')).toBe(false)
+
+        fixture.componentInstance.responsive.set(true)
+        fixture.detectChanges()
+        expect(sidebar.getAttribute('data-collapsed-on')).toBe('xs is')
+        expect(sidebar.getAttribute('data-compacted-on')).toBe('xs is sm md lg')
+
+        const breakpoints = TestBed.inject(NbMediaBreakpointsService)
+        TestBed.inject(WidthLaterThemeService).widths.next([breakpoints.getByName('unknown'), breakpoints.getByName('xs')])
+        fixture.detectChanges()
+        expect(sidebar.hasAttribute('data-collapsed-on')).toBe(false)
+        expect(sidebar.hasAttribute('data-compacted-on')).toBe(false)
+        expect(sidebar.classList).toContain('collapsed')
+    })
+})
+
 describe('NbSidebarComponent sides', () => {
     it('should be on the start edge unless a side is given', () => {
         TestBed.configureTestingModule({
