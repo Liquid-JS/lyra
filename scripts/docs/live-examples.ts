@@ -17,19 +17,14 @@ const withLayout = join(root, 'packages/playground/src/playground/with-layout')
 const output = join(root, 'packages/docs/src/app/live-examples/generated')
 const check = process.argv.includes('--check')
 
-/** Folders shown in a frame: they read the window's scroll, or change the app's theme or sign-in. */
-const FRAMED_FOLDERS = new Set(['infinite-list', 'oauth2', 'oauth2-password', 'theme-editor', 'theme-select'])
+/** Folders shown in a frame: they change the app's theme or sign-in. */
+const FRAMED_FOLDERS = new Set(['oauth2', 'oauth2-password', 'theme-editor', 'theme-select'])
 
 /** Examples that follow the address, e.g. its query, without routes of their own, which a router of their own shows. */
 const ROUTED_EXAMPLES = new Set(['breadcrumbs/breadcrumbs-showcase.component', 'button-group/button-group-links.component'])
 
-/** Examples shown in a frame: they follow the window's address, or fit their columns to the window. */
-const FRAMED_EXAMPLES = new Set([
-    'markdown/markdown-viewer-templates.component',
-    'popover/popover-test.component',
-    'tabset/tabset-test.component',
-    'tree-grid/tree-grid-responsive.component'
-])
+/** Examples shown in a frame: tests of the playground's rather than the docs'. */
+const FRAMED_EXAMPLES = new Set(['popover/popover-test.component', 'tabset/tabset-test.component'])
 
 interface Example {
     id: string
@@ -38,6 +33,11 @@ interface Example {
     selector: string
     /** Whether a router of its own shows it, at its address. */
     routed: boolean
+    /**
+     * Whether it scrolls the window, with an infinite list's `listenWindowScroll`, which a box of its own scrolls in
+     * place of (see `NgdExampleScrollDirective`).
+     */
+    scrolls: boolean
 }
 
 interface Folder {
@@ -118,7 +118,9 @@ function readFolder(name: string): Folder | undefined {
         const { file, className } = loaded(load, routes)
         const component = join(withLayout, name, `${file}.ts`)
         const routed = ROUTED_EXAMPLES.has(id) || !!property(route, 'children')
-        folder.examples.push({ id, className, file: component, selector: routed ? '' : selectorOf(component, className), routed })
+        const html = component.replace(/\.ts$/, '.html')
+        const scrolls = [component, html].some((candidate) => existsSync(candidate) && readFileSync(candidate, 'utf8').includes('listenWindowScroll'))
+        folder.examples.push({ id, className, file: component, selector: routed ? '' : selectorOf(component, className), routed, scrolls })
     }
     for (const [index, element] of list.elements.entries()) {
         if (!ts.isObjectLiteralExpression(element)) {
@@ -152,6 +154,7 @@ function folderFile(folder: Folder): string {
     const routes = join(withLayout, folder.name, `${folder.name}.routes.ts`)
     const own = folder.examples.filter((e) => !e.routed)
     const routed = folder.examples.some((e) => e.routed)
+    const scrolling = folder.examples.some((e) => e.scrolls)
     const constants = [...new Set([...(folder.providers ? [folder.providers.constant] : []), ...(routed ? [folder.routes] : [])])]
     const imports = [
         'import { Component, input } from \'@angular/core\'',
@@ -159,12 +162,13 @@ function folderFile(folder: Folder): string {
         ...(constants.length ? [`import { ${constants.join(', ')} } from '${importPath(routes)}'`] : []),
         ...own.map((e) => `import { ${e.className} } from '${importPath(e.file)}'`),
         'import { NgdExampleEnvironmentDirective } from \'../example-environment.directive\'',
+        ...(scrolling ? ['import { NgdExampleScrollDirective } from \'../example-scroll.directive\''] : []),
         ...(routed ? ['import { NgdExampleRouterDirective } from \'../example-router\''] : [])
     ]
     const providers = folder.providers ? `${folder.providers.constant}[${folder.providers.index}].providers ?? []` : '[]'
     const markup = (e: Example) => e.routed
         ? `<ng-container *ngdExampleRouter="routes; url: '/${e.id}'"><router-outlet /></ng-container>`
-        : `<${e.selector} />`
+        : e.scrolls ? `<div ngdExampleScroll><${e.selector} /></div>` : `<${e.selector} />`
     return `${HEADER}${imports.join('\n')}
 
 /** The ${folder.name} examples, by id, with the providers their routes give them. */
@@ -180,7 +184,7 @@ ${folder.examples.map((e) => `        @case ('${e.id}') {\n          ${markup(e)
   \`,
     imports: [
         NgdExampleEnvironmentDirective,
-${[...(routed ? ['NgdExampleRouterDirective', 'RouterOutlet'] : []), ...own.map((e) => e.className)].map((c) => `        ${c}`).join(',\n')}
+${[...(scrolling ? ['NgdExampleScrollDirective'] : []), ...(routed ? ['NgdExampleRouterDirective', 'RouterOutlet'] : []), ...own.map((e) => e.className)].map((c) => `        ${c}`).join(',\n')}
     ]
 })
 export class ${name} {

@@ -4,6 +4,7 @@ import { TreeGridShowcaseComponent } from '../../../../../playground/src/playgro
 import { TreeGridSortableComponent } from '../../../../../playground/src/playground/with-layout/tree-grid/tree-grid-sortable.component'
 import { TreeGridFilterableComponent } from '../../../../../playground/src/playground/with-layout/tree-grid/tree-grid-filterable.component'
 import { TreeGridBasicComponent } from '../../../../../playground/src/playground/with-layout/tree-grid/tree-grid-basic.component'
+import { TreeGridResponsiveComponent } from '../../../../../playground/src/playground/with-layout/tree-grid/tree-grid-responsive.component'
 import { TreeGridCustomIconsComponent } from '../../../../../playground/src/playground/with-layout/tree-grid/tree-grid-custom-icons.component'
 import { TreeGridDisableClickToggleComponent } from '../../../../../playground/src/playground/with-layout/tree-grid/tree-grid-disable-click-toggle.component'
 import { TreeGridCustomNodeStructureComponent } from '../../../../../playground/src/playground/with-layout/tree-grid/tree-grid-custom-node-structure.component'
@@ -30,6 +31,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('tree-grid/tree-grid-basic.component') {
           <nb-tree-grid-basic />
         }
+        @case ('tree-grid/tree-grid-responsive.component') {
+          <nb-tree-grid-responsive />
+        }
         @case ('tree-grid/tree-grid-custom-icons.component') {
           <nb-tree-grid-custom-icons />
         }
@@ -54,6 +58,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         TreeGridSortableComponent,
         TreeGridFilterableComponent,
         TreeGridBasicComponent,
+        TreeGridResponsiveComponent,
         TreeGridCustomIconsComponent,
         TreeGridDisableClickToggleComponent,
         TreeGridCustomNodeStructureComponent,

@@ -17,8 +17,7 @@ const examples = join(root, 'packages/playground/src/playground/with-layout')
 
 /** Files that are a page's rather than an example's, and why. */
 const PAGES: Record<string, string> = {
-    'playground-layout.component.ts': 'the playground\'s layout, around the examples',
-    'infinite-list/infinite-news-list.component.scss': 'scrolls the window, so the docs show it in a frame'
+    'playground-layout.component.ts': 'the playground\'s layout, around the examples'
 }
 
 /** Components whose styles reach their content without encapsulation, and why that's theirs alone. */

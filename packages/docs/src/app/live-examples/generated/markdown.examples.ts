@@ -3,6 +3,7 @@ import { Component, input } from '@angular/core'
 import { MarkdownEditorShowcaseComponent } from '../../../../../playground/src/playground/with-layout/markdown/markdown-editor-showcase.component'
 import { MarkdownEditorStatusComponent } from '../../../../../playground/src/playground/with-layout/markdown/markdown-editor-status.component'
 import { MarkdownViewerShowcaseComponent } from '../../../../../playground/src/playground/with-layout/markdown/markdown-viewer-showcase.component'
+import { MarkdownViewerTemplatesComponent } from '../../../../../playground/src/playground/with-layout/markdown/markdown-viewer-templates.component'
 import { MarkdownRendererComponent } from '../../../../../playground/src/playground/with-layout/markdown/markdown-renderer.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
@@ -22,6 +23,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('markdown/markdown-viewer-showcase.component') {
           <nb-markdown-viewer-showcase />
         }
+        @case ('markdown/markdown-viewer-templates.component') {
+          <nb-markdown-viewer-templates />
+        }
         @case ('markdown/markdown-renderer.component') {
           <nb-markdown-renderer-example />
         }
@@ -33,6 +37,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         MarkdownEditorShowcaseComponent,
         MarkdownEditorStatusComponent,
         MarkdownViewerShowcaseComponent,
+        MarkdownViewerTemplatesComponent,
         MarkdownRendererComponent
     ]
 })
