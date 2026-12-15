@@ -272,7 +272,7 @@ describe('ng-add', () => {
             const appConfig = tree.readContent(appConfigPath)
 
             expect(appConfig).toContain('provideNbIcons()')
-            expect(appConfig).toMatch(/import \{ provideNbIcons \} from '@liquid-js\/lyr-icons';/)
+            expect(appConfig).toMatch(/import \{ provideNbIcons \} from '@liquid-js\/lyr-icons\/all';/)
         })
 
         it('should provide the router if the app has none', async () => {

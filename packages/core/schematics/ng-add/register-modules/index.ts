@@ -48,7 +48,7 @@ function registerStandaloneProviders(options: Schema, project: workspaces.Projec
     }
     if (!hasRootProvider(tree, project, ['provideNbIcons', 'provideNbIconSet', 'NbIconsModule'])) {
         rules.push(addRootProvider(options.project, ({ code, external }) =>
-            code`${external('provideNbIcons', '@liquid-js/lyr-icons')}()`))
+            code`${external('provideNbIcons', '@liquid-js/lyr-icons/all')}()`))
     }
     if (!hasRootProvider(tree, project, ['provideRouter', 'RouterModule'])) {
         rules.push(addRootProvider(options.project, ({ code, external }) =>
@@ -65,7 +65,7 @@ function registerLyraModules(options: Schema): Rule {
 
         addModuleImportToRootModule(tree, themeModule, '@liquid-js/lyr-core', project)
         addModuleImportToRootModule(tree, 'NbLayoutModule', '@liquid-js/lyr-core', project)
-        addModuleImportToRootModule(tree, 'NbIconsModule', '@liquid-js/lyr-icons', project)
+        addModuleImportToRootModule(tree, 'NbIconsModule', '@liquid-js/lyr-icons/all', project)
     }
 }
 

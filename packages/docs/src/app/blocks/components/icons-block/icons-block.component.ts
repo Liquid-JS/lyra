@@ -12,7 +12,8 @@ import {
     NbPrefixDirective,
     NbTooltipDirective
 } from '@liquid-js/lyr-core'
-import { NB_ICON_KEYWORDS, NB_ICON_LOADERS } from '@liquid-js/lyr-icons'
+import { NB_ICON_KEYWORDS } from '@liquid-js/lyr-icons'
+import { NB_ICON_LOADERS } from '@liquid-js/lyr-icons/all'
 import { NgdFragmentTargetDirective } from '../../../@theme/components/fragment-target/fragment-target.directive'
 import { NGD_ICON_CATEGORIES } from './icon-categories'
 import { NgdIconDialogComponent } from './icon-dialog.component'

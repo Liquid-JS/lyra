@@ -11,7 +11,7 @@ import {
     provideNbToastr,
     provideNbWindow
 } from '@liquid-js/lyr-core'
-import { provideNbIcons } from '@liquid-js/lyr-icons'
+import { provideNbIcons } from '@liquid-js/lyr-icons/all'
 import { provideHighlightOptions } from 'nxt-highlightjs'
 
 import { structure } from '../structure'

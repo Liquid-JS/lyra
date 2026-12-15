@@ -22,7 +22,7 @@ npm install --save @liquid-js/lyr-icons
 
 ```ts
 import { provideNbTheme } from '@liquid-js/lyr-core'
-import { provideNbIcons } from '@liquid-js/lyr-icons'
+import { provideNbIcons } from '@liquid-js/lyr-icons/all'
 
 bootstrapApplication(AppComponent, {
     providers: [

@@ -78,7 +78,7 @@ all of them:
 | Provider                | For                                                                                                            |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `provideNbTheme()`      | Every app: the theme, its breakpoints and the layout's direction                                               |
-| `provideNbIcons()`      | Icons, from `@liquid-js/lyr-icons`; `ng add` adds it                                                           |
+| `provideNbIcons()`      | Icons, from `@liquid-js/lyr-icons/all`; `ng add` adds it                                                       |
 | `provideNbMenu()`       | `nb-menu`, `nbContextMenu`, e.g. a user's menu, and `nb-actions` and `nb-route-tabset`, which fold into a menu |
 | `provideNbSidebar()`    | `nb-sidebar`, e.g. a phone's drawer                                                                            |
 | `provideNbDialog()`     | `NbDialogService`, its dialogs and `confirm()`                                                                 |

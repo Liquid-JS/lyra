@@ -33,7 +33,7 @@ npm install --save @liquid-js/lyr-core @liquid-js/lyr-icons @angular/cdk
 ```ts
 import { provideRouter } from '@angular/router'
 import { provideNbTheme } from '@liquid-js/lyr-core'
-import { provideNbIcons } from '@liquid-js/lyr-icons'
+import { provideNbIcons } from '@liquid-js/lyr-icons/all'
 
 bootstrapApplication(AppComponent, {
     providers: [

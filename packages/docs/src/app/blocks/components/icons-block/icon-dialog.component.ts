@@ -11,7 +11,7 @@ import {
     NbToastrService,
     NbToggleComponent
 } from '@liquid-js/lyr-core'
-import { NB_ICON_LOADERS } from '@liquid-js/lyr-icons'
+import { NB_ICON_LOADERS } from '@liquid-js/lyr-icons/all'
 
 /**
  * An icon, large, with its name: filled or outlined where it comes in both, to download as SVG or copy the markup to use

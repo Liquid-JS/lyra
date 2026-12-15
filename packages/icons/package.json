@@ -35,5 +35,6 @@
         "@liquid-js/lyr-core": "^22.0.0-alpha.0",
         "tslib": "^2.9.1"
     },
-    "sideEffects": false
+    "sideEffects": false,
+    "exports": {}
 }

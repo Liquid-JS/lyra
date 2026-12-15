@@ -3,7 +3,7 @@ import { bootstrapApplication, REMOVE_STYLES_ON_COMPONENT_DESTROY } from '@angul
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { provideRouter } from '@angular/router'
 import { provideNbTheme } from '@liquid-js/lyr-core'
-import { provideNbIcons } from '@liquid-js/lyr-icons'
+import { provideNbIcons } from '@liquid-js/lyr-icons/all'
 import { provideHighlightOptions } from 'nxt-highlightjs'
 
 import { AppComponent } from './app/app.component'

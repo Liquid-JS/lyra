@@ -3,7 +3,8 @@ import { ApplicationRef } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { NbIconLibraries, NbThemeModule, provideNbSvgIcons, provideNbTheme } from '@liquid-js/lyr-core'
 
-import { NbIconsModule, NbAnimatedSvgIcon, provideNbIconSet, provideNbIcons } from './icons.module'
+import { NbAnimatedSvgIcon, provideNbIconSet } from './icons.module'
+import { NbIconsModule, provideNbIcons } from './icons-all'
 import { NB_ICON_KEYWORDS, NB_ICONS, nbIconStar } from './generated/icons'
 import { NB_ICON_LOADERS } from './generated/loaders'
 

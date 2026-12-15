@@ -4,13 +4,11 @@ import {
     EnvironmentProviders,
     inject,
     makeEnvironmentProviders,
-    NgModule,
     provideEnvironmentInitializer
 } from '@angular/core'
 import { NbIconLibraries, NbIconLoader, NbSvgIcon } from '@liquid-js/lyr-core/icon'
 
 import { ANIMATION_STYLES } from './animations'
-import { NB_ICON_LOADERS } from './generated/loaders'
 
 export interface NbAnimatedIconOptions {
     width: string
@@ -126,24 +124,6 @@ function registerPack(icons: NbIconSet, config: NbIconsConfig) {
 }
 
 /**
- * Registers the icons as the default icon pack, named `icons`, in place of importing `NbIconsModule`, with `extra`
- * icons of the app's own. `provideNbSvgIcons('icons', icons)` adds more later on, e.g. from a lazy route.
- *
- * Each icon loads the first time it's shown, from a file of its own that the app's build makes, so the app's bundle
- * holds none of them. A server-rendered page has its icons, and the browser doesn't load them again. Icons an app
- * shows from the start can come with the bundle instead, in `extra`:
- *
- * ```ts
- * import { nbIconMenuOutline, provideNbIcons } from '@liquid-js/lyr-icons';
- *
- * provideNbIcons({ extra: { 'menu-outline': nbIconMenuOutline } });
- * ```
- */
-export function provideNbIcons(config: NbIconsConfig = {}): EnvironmentProviders {
-    return makeEnvironmentProviders([provideEnvironmentInitializer(() => registerPack(NB_ICON_LOADERS, config))])
-}
-
-/**
  * Registers only the given icons as the icon pack, so the others stay out of the app's bundle:
  *
  * ```ts
@@ -153,13 +133,8 @@ export function provideNbIcons(config: NbIconsConfig = {}): EnvironmentProviders
  * ```
  *
  * An icon left out renders nothing, so this suits apps that know every icon name they use. `provideNbIconSet(NB_ICONS)`
- * bundles every icon.
+ * bundles every icon; `provideNbIcons()`, from `@liquid-js/lyr-icons/all`, loads each the first time it's shown.
  */
 export function provideNbIconSet(icons: NbIconSet, config: NbIconsConfig = {}): EnvironmentProviders {
     return makeEnvironmentProviders([provideEnvironmentInitializer(() => registerPack(icons, config))])
 }
-
-@NgModule({
-    providers: [provideNbIcons()]
-})
-export class NbIconsModule {}

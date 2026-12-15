@@ -206,6 +206,9 @@
             "@liquid-js/lyr-icons": [
                 "./packages/icons/src/public-api.ts"
             ],
+            "@liquid-js/lyr-icons/all": [
+                "./packages/icons/src/all.public-api.ts"
+            ],
             "@liquid-js/lyr-auth": [
                 "./packages/auth/src/public-api.ts"
             ],

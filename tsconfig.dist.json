@@ -189,6 +189,9 @@
             "@liquid-js/lyr-icons": [
                 "./dist/icons"
             ],
+            "@liquid-js/lyr-icons/all": [
+                "./dist/icons/all"
+            ],
             "@liquid-js/lyr-auth": [
                 "./dist/auth"
             ],
