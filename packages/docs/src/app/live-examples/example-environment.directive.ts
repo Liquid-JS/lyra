@@ -22,6 +22,7 @@ import {
     provideNbWindow
 } from '@liquid-js/lyr-core'
 import { provideBlockedNavigation } from './example-router'
+import { NGD_EXAMPLE_HOST } from './example-theme'
 
 /**
  * Shows examples in a docs page as an app of their own would: with the providers their routes give them, and their
@@ -43,8 +44,10 @@ export class NgdExampleEnvironmentDirective implements OnInit {
     private readonly destroyRef = inject(DestroyRef)
 
     ngOnInit() {
+        const host = this.ngdExampleEnvironmentHost()
         const injector = createEnvironmentInjector(
             [
+                { provide: NGD_EXAMPLE_HOST, useValue: host },
                 NbOverlayHosts,
                 NbOverlayContainerAdapter,
                 nbAdaptedOverlayProviders(),
@@ -59,7 +62,6 @@ export class NgdExampleEnvironmentDirective implements OnInit {
             this.environment,
             'docs example'
         )
-        const host = this.ngdExampleEnvironmentHost()
         injector.get(NbOverlayHosts).add(host)
         this.container.createEmbeddedView(this.template, {}, { injector })
         // A plain link, which no router handles, doesn't leave the page either; one opening a tab of its own does.

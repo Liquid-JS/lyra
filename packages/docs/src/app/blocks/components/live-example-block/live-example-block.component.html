@@ -43,7 +43,8 @@
 <div #host
     class="example"
     data-example
-    [ngdExampleDefaults]="themeDefaults()">
+    [ngdExampleDefaults]="themeDefaults()"
+    (ngdexampletheme)="followExampleTheme($event)">
     <!-- Shown at once where the page wasn't prerendered; hydrated as it scrolls into view where it was. -->
     @defer (on immediate; hydrate on viewport) {
     <ng-container *ngTemplateOutlet="pageExamples?.() ?? null; context: { $implicit: content().id, host }" />

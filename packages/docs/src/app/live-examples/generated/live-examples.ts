@@ -273,6 +273,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'tag/tag-status.component',
     'tag/tag-removable.component',
     'tag/tag-form.component',
+    'theme-select/theme-select-showcase.component',
     'timepicker/timepicker-showcase.component',
     'timepicker/timepicker-twelve-hours-format.component',
     'timepicker/timepicker-single-column.component',

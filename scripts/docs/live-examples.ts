@@ -17,8 +17,14 @@ const withLayout = join(root, 'packages/playground/src/playground/with-layout')
 const output = join(root, 'packages/docs/src/app/live-examples/generated')
 const check = process.argv.includes('--check')
 
-/** Folders shown in a frame: they change the app's theme or sign-in. */
-const FRAMED_FOLDERS = new Set(['oauth2', 'oauth2-password', 'theme-editor', 'theme-select'])
+/** Folders shown in a frame: they change the app's sign-in, or are the Theme Editor's. */
+const FRAMED_FOLDERS = new Set(['oauth2', 'oauth2-password', 'theme-editor'])
+
+/** Providers the docs give a folder's examples beside their routes', from the folder of the generated files. */
+const DOCS_PROVIDERS: Record<string, { name: string, from: string }> = {
+    // A theme service of their own, whose theme is the example's block's.
+    'theme-select': { name: 'provideExampleTheme', from: '../example-theme' }
+}
 
 /** Examples that follow the address, e.g. its query, without routes of their own, which a router of their own shows. */
 const ROUTED_EXAMPLES = new Set(['breadcrumbs/breadcrumbs-showcase.component', 'button-group/button-group-links.component'])
@@ -155,6 +161,7 @@ function folderFile(folder: Folder): string {
     const own = folder.examples.filter((e) => !e.routed)
     const routed = folder.examples.some((e) => e.routed)
     const scrolling = folder.examples.some((e) => e.scrolls)
+    const docsProviders = DOCS_PROVIDERS[folder.name] as { name: string, from: string } | undefined
     const constants = [...new Set([...(folder.providers ? [folder.providers.constant] : []), ...(routed ? [folder.routes] : [])])]
     const imports = [
         'import { Component, input } from \'@angular/core\'',
@@ -163,9 +170,12 @@ function folderFile(folder: Folder): string {
         ...own.map((e) => `import { ${e.className} } from '${importPath(e.file)}'`),
         'import { NgdExampleEnvironmentDirective } from \'../example-environment.directive\'',
         ...(scrolling ? ['import { NgdExampleScrollDirective } from \'../example-scroll.directive\''] : []),
+        ...(docsProviders ? [`import { ${docsProviders.name} } from '${docsProviders.from}'`] : []),
         ...(routed ? ['import { NgdExampleRouterDirective } from \'../example-router\''] : [])
     ]
-    const providers = folder.providers ? `${folder.providers.constant}[${folder.providers.index}].providers ?? []` : '[]'
+    const routeProviders = folder.providers ? `${folder.providers.constant}[${folder.providers.index}].providers ?? []` : '[]'
+    const ownProviders = docsProviders ? `${docsProviders.name}()` : undefined
+    const providers = ownProviders && folder.providers ? `[...${ownProviders}, ...(${routeProviders})]` : (ownProviders ?? routeProviders)
     const markup = (e: Example) => e.routed
         ? `<ng-container *ngdExampleRouter="routes; url: '/${e.id}'"><router-outlet /></ng-container>`
         : e.scrolls ? `<div ngdExampleScroll><${e.selector} /></div>` : `<${e.selector} />`

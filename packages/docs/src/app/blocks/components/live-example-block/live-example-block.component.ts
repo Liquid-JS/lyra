@@ -222,6 +222,17 @@ export class NgdLiveExampleBlockComponent implements OnInit, OnDestroy {
         )
     }
 
+    /** The theme an example with a theme service of its own shows, e.g. a theme select's choice (see example-theme.ts). */
+    protected followExampleTheme(event: Event) {
+        const theme = event instanceof CustomEvent && typeof event.detail === 'string' ? event.detail : undefined
+        if (!theme || theme === this.currentTheme || !this.themes.some((option) => option.value === theme)) {
+            return
+        }
+        this.currentTheme = theme
+        this.changeDetection.markForCheck()
+        void this.switchTheme(theme)
+    }
+
     switchToInlineVew() {
         this.changeView.emit(NgdExampleView.INLINE)
     }
