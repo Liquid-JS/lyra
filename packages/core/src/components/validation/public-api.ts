@@ -3,6 +3,3 @@ export * from './validation.directive'
 export * from './validation-errors.component'
 export * from './label.component'
 export * from './validation-messages'
-
-// Used by other entry points of the package, not part of its API.
-export { nbValidationError as ɵnbValidationError } from './validation-texts'

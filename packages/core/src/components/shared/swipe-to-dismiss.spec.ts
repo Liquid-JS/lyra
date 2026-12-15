@@ -1,6 +1,7 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
+import { nbSwipeToDismiss } from './swipe-to-dismiss'
 import {
     NbDialogService,
     NbLayoutComponent,
@@ -11,7 +12,6 @@ import {
     provideNbSidebar,
     provideNbDialog
 } from '@liquid-js/lyr-core'
-import { ɵnbSwipeToDismiss as nbSwipeToDismiss } from '@liquid-js/lyr-core/base'
 
 /** A finger on `target` at each point in turn, 16 ms apart, unless `pause` waits before it lifts. */
 function swipe(target: Element, points: Array<[number, number]>, pause = 0) {

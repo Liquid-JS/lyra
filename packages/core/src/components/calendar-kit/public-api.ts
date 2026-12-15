@@ -23,8 +23,3 @@ export { NbDateService, NbDayPeriod, NbNativeDateService } from './services/date
 export type { NbDateNameWidth } from './services/date.service'
 export * from './model'
 export * from './calendar-marks'
-
-// Used by other entry points of the package, not part of its API.
-export { injectNbCalendarTexts as ɵinjectNbCalendarTexts } from './calendar-texts'
-export { NB_CALENDAR_KEYBOARD as ɵNB_CALENDAR_KEYBOARD, type NbCalendarKeyboard as ɵNbCalendarKeyboard } from './components/calendar-picker/calendar-picker.component'
-export { range as ɵrange, rangeFromTo as ɵrangeFromTo } from './helpers'

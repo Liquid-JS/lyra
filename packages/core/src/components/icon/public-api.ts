@@ -4,6 +4,5 @@ export * from './icon'
 export * from './icon-pack'
 export * from './icon-libraries'
 
-// Used by other entry points of the package, not part of its API.
-export { NbIconRef as ɵNbIconRef } from './icon-ref'
+// Used by Lyra's other packages, not part of the API.
 export { addNbEssentialIcons as ɵaddNbEssentialIcons } from './add-essential-icons'

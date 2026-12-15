@@ -15,6 +15,3 @@ export * from './adapter/block-scroll-strategy-adapter'
 export * from './adapter/overlay-container-adapter'
 export * from './adapter/scroll-dispatcher-adapter'
 export * from './adapter/viewport-ruler-adapter'
-
-// Used by other entry points of the package, not part of its API.
-export { NbActiveDescendantKeyManager as ɵNbActiveDescendantKeyManager, NbActiveDescendantKeyManagerFactoryService as ɵNbActiveDescendantKeyManagerFactoryService, type NbHighlightableOption as ɵNbHighlightableOption, NbKeyManagerActiveItemMode as ɵNbKeyManagerActiveItemMode } from './a11y/descendant-key-manager'
