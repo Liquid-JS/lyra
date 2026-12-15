@@ -121,8 +121,8 @@ const PHONE_MARGIN = 64 + 24
   `,
     styleUrls: ['./example.component.scss'],
     imports: [NbButtonComponent, NbContextMenuDirective, NbIconComponent, NgdDeviceFrameComponent, RouterOutlet],
-    // On a phone, the page is the phone's, not the window's.
-    host: { '[class.phone-shown]': '!!phone()', '[class.sized-to-content]': 'framed && !inDevice' },
+    // On a phone, the page is the phone's, not the window's. The example is the page's main content.
+    host: { 'role': 'main', '[class.phone-shown]': '!!phone()', '[class.sized-to-content]': 'framed && !inDevice' },
     providers: [
     // The theme's component defaults, which the page's components follow as they change.
         NgdExampleDefaults,

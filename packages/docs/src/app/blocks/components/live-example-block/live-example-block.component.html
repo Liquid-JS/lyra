@@ -5,6 +5,7 @@
         <div class="action-selector">
             <select #themeSelect
                 class="action-item"
+                aria-label="Theme"
                 [(ngModel)]="currentTheme"
                 (change)="switchTheme(themeSelect.value)">
                 @for (theme of themes; track theme) {
@@ -22,12 +23,16 @@
         </div>
         <a class="btn action-item action-button"
             target="_blank"
+            aria-label="Open in a new tab"
+            title="Open in a new tab"
             [href]="url">
             <nb-icon icon="external-link-outline" />
         </a>
         @if (hasViewSwitch()) {
         <button type="button"
             class="btn action-item action-button"
+            aria-label="Code"
+            title="Code"
             (click)="switchToInlineVew()">
             <nb-icon icon="code-outline" />
         </button>
@@ -46,6 +51,7 @@
 <div class="iframe-container">
     @if (content().id && inView()) {
     <iframe #iframe
+        [title]="content().name"
         [style.height.px]="iframeHeight"
         [class.loading]="loading"></iframe>
     }

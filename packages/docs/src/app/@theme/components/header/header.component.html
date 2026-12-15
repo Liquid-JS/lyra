@@ -1,6 +1,8 @@
 <div class="section left">
     @if (sidebarTag()) {
-    <button class="sidebar-toggle"
+    <button type="button"
+        class="sidebar-toggle"
+        aria-label="Menu"
         (click)="toggleSidebar()">
         <nb-icon icon="menu-2-outline" />
     </button>
@@ -56,6 +58,7 @@
 </div>
 <div class="section right">
     <iframe class="stars"
+        title="Stars on GitHub"
         src="https://ghbtns.com/github-btn.html?user=Liquid-JS&repo=lyra&type=star&count=true"
         frameborder="0"
         scrolling="0">
