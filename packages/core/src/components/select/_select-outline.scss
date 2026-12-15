@@ -77,6 +77,13 @@
             padding-block: 0;
             @include nb-ltr(padding-right, nb-theme(select-icon-offset));
             @include nb-rtl(padding-left, nb-theme(select-icon-offset));
+
+            // Chips that wrap onto more rows are as far from its edges as a single row in the middle of it is.
+            &:has(.select-chips) {
+                $room: calc(nb-theme(control-#{$size}-height) - nb-theme(select-#{$size}-text-line-height));
+
+                padding-block: calc($room / 2 - nb-theme(select-outline-border-width));
+            }
         }
 
         @include form-field-theme.nb-form-field-with-prefix(
