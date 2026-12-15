@@ -3,7 +3,7 @@ import { provideClientHydration, REMOVE_STYLES_ON_COMPONENT_DESTROY } from '@ang
 import { provideNbAuth } from '@liquid-js/lyr-auth'
 import { provideNbTheme } from '@liquid-js/lyr-core'
 import { provideNbDateFnsDate } from '@liquid-js/lyr-date-fns'
-import { provideNbIcons } from '@liquid-js/lyr-icons'
+import { provideNbIcons } from '@liquid-js/lyr-icons/all'
 import { provideNbMomentDate } from '@liquid-js/lyr-moment'
 import { provideNbSecurity } from '@liquid-js/lyr-security'
 import { provideHighlightOptions } from 'nxt-highlightjs'

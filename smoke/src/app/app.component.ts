@@ -1,6 +1,16 @@
 import { Component } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { NbAccordionModule, NbCardBodyComponent, NbCardComponent, NbOptionComponent, NbSelectComponent } from '@liquid-js/lyr-core'
+import {
+    NbAccordionComponent,
+    NbAccordionItemBodyComponent,
+    NbAccordionItemBodyContentDirective,
+    NbAccordionItemComponent,
+    NbAccordionItemHeaderComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbOptionComponent,
+    NbSelectComponent
+} from '@liquid-js/lyr-core'
 import { NbColorPickerComponent } from '@liquid-js/lyr-extras/color-picker'
 import { NbMarkdownEditorComponent } from '@liquid-js/lyr-extras/markdown-editor'
 import { NbMaskDirective } from '@liquid-js/lyr-extras/mask'
@@ -47,7 +57,11 @@ import { NbQrCodeComponent } from '@liquid-js/lyr-extras/qr-code'
         NbColorPickerComponent,
         NbSelectComponent,
         NbOptionComponent,
-        NbAccordionModule
+        NbAccordionComponent,
+        NbAccordionItemComponent,
+        NbAccordionItemHeaderComponent,
+        NbAccordionItemBodyComponent,
+        NbAccordionItemBodyContentDirective
     ]
 })
 export class AppComponent {
