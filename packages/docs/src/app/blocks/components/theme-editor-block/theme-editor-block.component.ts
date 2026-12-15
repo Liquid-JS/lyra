@@ -22,6 +22,7 @@ import { switchMap } from 'rxjs/operators'
 
 import { NgdIframeCommunicatorService } from '../../../@theme/services'
 import { NgdCodeBlockComponent } from '../code-block/code-block.component'
+import { withTrailingSlash } from '../../../@theme/services/trailing-slash-url-serializer'
 import { NgdDevice, NgdDeviceFrameComponent } from './device-frame.component'
 import { NgdThemeCardComponent } from './theme-card.component'
 import { NgdThemeControlsComponent } from './theme-controls.component'
@@ -114,7 +115,7 @@ export class NgdThemeEditorBlockComponent {
     protected readonly screen = computed<NgdPreviewScreen>(
         () => PREVIEW_SCREENS.find(({ id }) => id === this.savedScreen()) ?? PREVIEW_SCREENS[0]
     )
-    protected readonly screenUrl = computed(() => this.location.prepareExternalUrl(`example/${this.screen().id}`))
+    protected readonly screenUrl = computed(() => this.location.prepareExternalUrl(withTrailingSlash(`example/${this.screen().id}`)))
     /** The devices the preview shows, the screen's own unless picked. */
     protected readonly pickedDevices = signal<NgdDevices | undefined>(undefined)
     protected readonly devices = computed<NgdDevices>(() => this.pickedDevices() ?? this.screen().devices)

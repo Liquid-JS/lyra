@@ -309,7 +309,7 @@ export class NgdPlaygroundComponent {
      * the story it's sent without loading again.
      */
     protected readonly canvasId = computed(() => (this.story() ? 'story' : this.id()))
-    protected readonly canvasUrl = computed(() => this.location.prepareExternalUrl(`example/${this.canvasId()}`))
+    protected readonly canvasUrl = computed(() => this.location.prepareExternalUrl(withTrailingSlash(`example/${this.canvasId()}`)))
     private readonly canvasFrame = viewChild<ElementRef<HTMLIFrameElement>>('canvas')
     private readonly deviceFrame = viewChild(NgdDeviceFrameComponent)
     private readonly canvasArea = viewChild<ElementRef<HTMLElement>>('canvasArea')

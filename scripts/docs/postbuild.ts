@@ -1,7 +1,10 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { buildStories, storyPages } from '../../packages/docs/src/app/playground/story-builder.ts'
+import type { NgdDocClass } from '../../packages/docs/src/app/docs.model.ts'
 import { docsPages } from '../../packages/docs/src/pages.ts'
 import { structure } from '../../packages/docs/src/structure.ts'
+import { PLAYGROUND_COMPONENTS, type ComponentLink } from '../../packages/playground/src/app/playground-components.ts'
 import { writeMarkdown } from './markdown.ts'
 
 /**
@@ -10,7 +13,9 @@ import { writeMarkdown } from './markdown.ts'
  *   as Angular prerenders a route's redirect, so one read without a browser, e.g. by an agent, isn't empty; those
  *   redirects, Angular's too, lead to the page they end at, its Markdown and llms.txt;
  * - any other route without one gets the app as the browser renders it, so deep links work on GitHub Pages;
- * - 404.html is that app too, for the routes that are never prerendered, such as the live examples;
+ * - so does each address of the playground and of the examples it and the docs show in frames, which render in the
+ *   browser only, marked for search engines to leave out, as the pages showing them are what they list;
+ * - 404.html is that app too, for any other address;
  * - sitemap.xml lists the prerendered pages, at the URLs their canonical links name; the paths that only redirect,
  *   e.g. to a component's first tab, are left out;
  * - each page is there as Markdown too, beside it, with llms.txt listing them (see markdown.ts).
@@ -56,6 +61,24 @@ ${prerendered.map((page) => `  <url>\n    <loc>${siteUrl}${page}/</loc>\n  </url
 )
 console.log(`${pages.length - shells} pages prerendered, ${shells} routes given the app, a sitemap with ${prerendered.length + 1} pages`)
 
+// The playground's addresses and the examples', the docs' frames among them: `example/story`, the canvas for any story;
+// each example under `example/` and `playground/`; and each story under `playground/story/`.
+const tool = readFileSync(shell, 'utf8').replace(/<head>/, '<head>\n    <meta name="robots" content="noindex">')
+const classes = (JSON.parse(readFileSync(join(dist, 'output.json'), 'utf8')) as { classes: NgdDocClass[] }).classes
+const examples = PLAYGROUND_COMPONENTS.flatMap(function links(link: ComponentLink): string[] {
+    return [...(link.link ? [link.link.replace(/^\//, '')] : []), ...(link.children ?? []).flatMap(links)]
+})
+const stories = storyPages(structure).flatMap((page) => buildStories(page, classes)).map(({ id }) => `story/${id}`)
+const tools = ['playground', 'example/story', ...examples.map((id) => `example/${id}`), ...[...examples, ...stories].map((id) => `playground/${id}`)]
+for (const address of new Set(tools)) {
+    const file = toolFile(address)
+    if (!existsSync(file)) {
+        mkdirSync(dirname(file), { recursive: true })
+        writeFileSync(file, tool)
+    }
+}
+console.log(`${tools.length} playground and example addresses given the app`)
+
 const markdown = writeMarkdown({ dist, publicDir: join(root, 'packages', 'docs', 'public'), structure, siteUrl })
 console.log(`${markdown} pages as Markdown, listed in llms.txt`)
 
@@ -100,6 +123,15 @@ ${hasMarkdown ? `As Markdown: <a href="${asMarkdown}">${asMarkdown}</a>\n` : ''}
   </body>
 </html>
 `
+}
+
+/**
+ * The file GitHub Pages serves for an address as the docs' links write it (trailing-slash-url-serializer.ts): one ending in
+ * a file's name, e.g. `button/button-colors.component`, without a slash, from `<address>.html`; any other with one, from
+ * `<address>/index.html`.
+ */
+function toolFile(address: string): string {
+    return address.slice(address.lastIndexOf('/') + 1).includes('.') ? join(dist, `${address}.html`) : join(dist, address, 'index.html')
 }
 
 /** Whether a page's index.html is its own prerendered page: not the app copied in above, nor a redirect. */

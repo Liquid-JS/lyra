@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common'
 import { inject, Service } from '@angular/core'
 import { Meta, Title } from '@angular/platform-browser'
+import { withTrailingSlash } from './trailing-slash-url-serializer'
 
 /** Where the docs are published: canonical URLs and link previews point there. */
 export const NGD_SITE_URL = 'https://liquid-js.github.io/lyra/'
@@ -33,7 +34,7 @@ export class NgdSeoService {
     private readonly document = inject(DOCUMENT)
 
     setPage({ title, description, path, index = true, image }: NgdPageMeta) {
-        const url = NGD_SITE_URL + (path ? `${path.replace(/^\/|\/$/g, '')}/` : '')
+        const url = NGD_SITE_URL + (path ? withTrailingSlash(path.replace(/^\/|\/$/g, '')) : '')
         this.setTitle(title)
         this.setDescription(description)
         this.tag('property', 'og:type', 'website')

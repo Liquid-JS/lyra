@@ -7,6 +7,7 @@ import {
     NbPageIndicatorComponent
 } from '@liquid-js/lyr-core'
 
+import { withTrailingSlash } from '../../../@theme/services/trailing-slash-url-serializer'
 import { examplePicture, NgdExampleApp, themeId } from './example-apps'
 
 // The size the pictures are made at, which the page keeps room for while they load.
@@ -82,7 +83,7 @@ export class NgdExampleAppCardComponent {
         return app.screens.map((screen) => ({
             ...screen,
             picture: examplePicture(app, screen),
-            link: `${this.location.prepareExternalUrl(`example/${screen.id}`)}?theme=${themeId(app.theme)}`
+            link: `${this.location.prepareExternalUrl(withTrailingSlash(`example/${screen.id}`))}?theme=${themeId(app.theme)}`
         }))
     })
 

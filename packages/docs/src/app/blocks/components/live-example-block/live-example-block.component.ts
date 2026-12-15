@@ -30,6 +30,7 @@ import { NgdExampleTheme, loadExampleTheme } from '../../../live-examples/exampl
 import { NgdExampleDefaultsDirective } from '../../../live-examples/example-defaults.directive'
 import type { NgdCustomTheme } from '../../../live-examples/custom-themes'
 import { themeEditorState } from '../theme-editor-block/theme-editor-state'
+import { withTrailingSlash } from '../../../@theme/services/trailing-slash-url-serializer'
 
 @Component({
     selector: 'ngd-live-example-block',
@@ -100,7 +101,7 @@ export class NgdLiveExampleBlockComponent implements OnInit, OnDestroy {
     loading = true
 
     get url(): string {
-        return this.location.prepareExternalUrl(`example/${this.content().id}`)
+        return this.location.prepareExternalUrl(withTrailingSlash(`example/${this.content().id}`))
     }
 
     get iframeWindow(): Window | undefined {
