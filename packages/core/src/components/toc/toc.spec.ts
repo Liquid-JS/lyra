@@ -187,6 +187,30 @@ describe('NbTocComponent', () => {
         await scrollTo(0)
         expect(active()).toEqual(['Getting started'])
     })
+
+    it('should scroll a heading in a scrolling element in it alone, and leave the page where it is', async () => {
+        // The article half way down a page that scrolls.
+        const spacer = document.createElement('div')
+        spacer.style.height = '50vh'
+        fixture.nativeElement.before(spacer)
+        const after = document.createElement('div')
+        after.style.height = '200vh'
+        fixture.nativeElement.after(after)
+        window.scrollTo(0, 0)
+        try {
+            links()[2].click()
+            const heading = headings()[2]
+            const atTop = () => Math.abs(heading.getBoundingClientRect().top - article.getBoundingClientRect().top) < 1
+            for (let i = 0; i < 100 && !atTop(); i++) {
+                await frame()
+            }
+            expect(atTop()).toBe(true)
+            expect(window.scrollY).toBe(0)
+        } finally {
+            spacer.remove()
+            after.remove()
+        }
+    })
 })
 
 @Component({

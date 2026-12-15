@@ -37,7 +37,8 @@ export interface NbTocEntry {
  * It lists the `h2` and `h3` headings in `container`, nested by level, and follows them as the content changes;
  * `selector` picks other headings. Headings without an `id` get one from their text, so the links work.
  *
- * A link scrolls to its heading and focuses it, and the URL gets the heading's `id` as its fragment. The links are
+ * A link scrolls to its heading and focuses it, and the URL gets the heading's `id` as its fragment. A heading in a
+ * scrolling element, e.g. an article beside the list, scrolls in it alone; the page stays where it is. The links are
  * to the router's current URL, its query kept, so the list can sit in a parent route's component, e.g. a docs shell
  * around its pages. Their navigation tells the router not to scroll (`scroll: 'manual'`), so the anchor scrolling of
  * `withInMemoryScrolling` doesn't jump over the list's smooth scroll. A page opened with a fragment, e.g. from a
@@ -189,7 +190,17 @@ export class NbTocComponent {
             return
         }
         const reduceMotion = this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-        entry.element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+        const behavior = reduceMotion ? 'auto' : 'smooth'
+        // Only the area the headings scroll in moves, not the page around it, as `scrollIntoView` would.
+        const scroller = scrollParent(entry.element)
+        if (scroller) {
+            const margin = parseFloat(getComputedStyle(entry.element).scrollMarginTop) || 0
+            const padding = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0
+            const offset = entry.element.getBoundingClientRect().top - scroller.getBoundingClientRect().top - scroller.clientTop
+            scroller.scrollTo({ top: scroller.scrollTop + offset - margin - padding, behavior })
+        } else {
+            entry.element.scrollIntoView({ behavior, block: 'start' })
+        }
         // Focus moves to the heading, so screen readers read on and Tab continues from there; it's not a control, so
         // the theme hides its focus ring.
         if (!entry.element.hasAttribute('tabindex')) {
