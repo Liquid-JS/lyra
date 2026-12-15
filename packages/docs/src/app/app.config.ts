@@ -14,10 +14,7 @@ import {
 import { provideNbIcons } from '@liquid-js/lyr-icons/all'
 import { provideHighlightOptions } from 'nxt-highlightjs'
 
-import { structure } from '../structure'
 import { routes } from './app.routes'
-import { STRUCTURE } from './app.options'
-import { provideDocs } from './docs-data'
 import { themeEditorState } from './blocks/components/theme-editor-block/theme-editor-state'
 import { NgdTrailingSlashUrlSerializer } from './@theme/services/trailing-slash-url-serializer'
 
@@ -60,8 +57,6 @@ export const appConfig: ApplicationConfig = {
                 nginx: () => import('highlight.js/lib/languages/nginx').then((m) => m.default)
             }
         }),
-        { provide: STRUCTURE, useValue: structure },
-        provideDocs(),
         {
             provide: REMOVE_STYLES_ON_COMPONENT_DESTROY,
             useValue: false

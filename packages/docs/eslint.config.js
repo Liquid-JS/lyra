@@ -16,7 +16,9 @@ export default defineConfig(
             `${dir}/**/files/**`,
             `${dir}/public/**`,
             // The playground's stories, which scripts/docs/stories.ts writes and the build checks.
-            `${dir}/src/app/playground/generated/**`
+            `${dir}/src/app/playground/generated/**`,
+            // The docs pages, which scripts/docs/pages.ts writes and the build checks.
+            `${dir}/src/app/documentation/generated/**`
         ]
     },
     {

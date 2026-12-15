@@ -1,12 +1,7 @@
-import { Component, inject, input } from '@angular/core'
-import { toObservable, toSignal } from '@angular/core/rxjs-interop'
-import { map } from 'rxjs/operators'
-import { ActivatedRoute, RouterLink } from '@angular/router'
-import { combineLatest } from 'rxjs'
+import { Component, computed, input } from '@angular/core'
+import { RouterLink } from '@angular/router'
 import { NbIconComponent } from '@liquid-js/lyr-core'
 import { NgdTabs } from '../../../docs.model'
-import { NGD_AREA } from '../../../app.options'
-import { NgdStructureService } from '../../services/structure.service'
 
 @Component({
     selector: 'ngd-page-tabs',
@@ -16,11 +11,10 @@ import { NgdStructureService } from '../../services/structure.service'
     imports: [RouterLink, NbIconComponent]
 })
 export class NgdPageTabsComponent {
-    private readonly activatedRoute = inject(ActivatedRoute)
-    private readonly structureService = inject(NgdStructureService)
-    private readonly area = inject(NGD_AREA)
-
     readonly tabs = input<NgdTabs>()
+
+    /** The tab the page is on. */
+    readonly tab = input<string>()
 
     readonly horizontal = input(false, { transform: (value: boolean | string) => value !== 'false' && value !== false })
 
@@ -53,15 +47,10 @@ export class NgdPageTabsComponent {
         }
     ]
 
-    readonly items = toSignal(combineLatest([
-        toObservable(this.tabs).pipe(
-            map((tabs) => this.availableTabs.filter((tab) => (tabs || {})[tab.tab]))
-        ),
-        this.activatedRoute.params
-    ]).pipe(
-        map(([tabs, params]) => {
-            const tab = this.structureService.resolveRoute(this.area, params)?.tab
-            return tabs.map((item) => ({ ...item, selected: item.tab === tab }))
-        })
-    ), { initialValue: [] })
+    readonly items = computed(() => {
+        const tabs = this.tabs() ?? {}
+        return this.availableTabs
+            .filter((item) => tabs[item.tab])
+            .map((item) => ({ ...item, selected: item.tab === this.tab() }))
+    })
 }

@@ -3,11 +3,10 @@ import { HttpClient } from '@angular/common/http'
 import { CanMatchFn } from '@angular/router'
 import { firstValueFrom } from 'rxjs'
 
-import { DOCS, PLAYGROUND_DATA } from './app.options'
-import { NgdDocs } from './docs.model'
+import { PLAYGROUND_DATA } from './app.options'
 import type { NgdPlaygroundData } from './playground/playground-data'
 
-/** Loads one of the docs' generated data files, e.g. `output.json`: with `HttpClient` in the browser. */
+/** Loads one of the docs' generated data files, e.g. `playground.json`: with `HttpClient` in the browser. */
 export const NGD_DATA_LOADER = new InjectionToken<<T>(file: string) => Promise<T>>('NGD_DATA_LOADER', {
     factory: () => {
         const http = inject(HttpClient)
@@ -33,23 +32,9 @@ function dataFile<T>(file: string, guard: string) {
     return { load, value }
 }
 
-const docsData = dataFile<NgdDocs>('output.json', 'loadDocs')
-
-/**
- * Loads the generated API data, `output.json`, once, before a route that shows it is even matched (its routes read
- * the data): the docs areas. It's served as a static file, being too big to bundle, and the examples in frames open
- * without it.
- */
-export const loadDocs: CanMatchFn = docsData.load
-
-/** The API data, for the routes `loadDocs` guards. */
-export function provideDocs(): Provider {
-    return { provide: DOCS, useFactory: docsData.value }
-}
-
 const playgroundData = dataFile<NgdPlaygroundData>('playground.json', 'loadPlaygroundData')
 
-/** Loads the playground's part of the API data, `playground.json` (see playground-data.ts), as `loadDocs` does the whole. */
+/** Loads the playground's part of the API data, `playground.json` (see playground-data.ts), once, before its route is matched. */
 export const loadPlaygroundData: CanMatchFn = playgroundData.load
 
 /** The playground's data, for the route `loadPlaygroundData` guards. */

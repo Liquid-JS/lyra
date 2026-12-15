@@ -8,6 +8,8 @@
 packages/docs/public/assets/examples/*
 # The playground's stories, which scripts/docs/stories.ts writes from the API docs
 packages/docs/src/app/playground/generated
+# The docs pages, which scripts/docs/pages.ts writes from the structure, the API docs and the articles
+packages/docs/src/app/documentation/generated
 
 # dependencies
 node_modules

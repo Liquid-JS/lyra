@@ -6,8 +6,9 @@ import { join, relative, resolve, sep } from 'node:path'
  * Serves the docs after `docs:prepare`, on port 4100 unless the arguments, passed on to `ng serve`, say otherwise.
  *
  * With `--watch`, it prepares them again as what they're made from changes: a library's sources, whose doc comments
- * are the API pages and the playground's stories, the playground's examples, the themes and the docs' structure. The
- * dev server reloads the page with what changed; articles and the library's code it serves as they are already.
+ * are the API pages and the playground's stories, the playground's examples, the themes, the docs' structure and the
+ * articles, which the pages are made with. The dev server reloads the page with what changed; the library's code it
+ * serves as it is already.
  */
 
 const root = resolve(import.meta.dirname, '..', '..')
@@ -43,7 +44,11 @@ if (watching) {
             return parts[2] === 'playground'
         }
         if (parts[0] === 'docs') {
-            return path === join('docs', 'src', 'structure.ts') || path === join('docs', 'src', 'themes.scss')
+            return (
+                path === join('docs', 'src', 'structure.ts') ||
+                path === join('docs', 'src', 'themes.scss') ||
+                (path.startsWith(join('docs', 'public', 'articles', '')) && path.endsWith('.md'))
+            )
         }
         return /\.(ts|scss)$/.test(path)
     }

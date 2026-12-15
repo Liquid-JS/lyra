@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router'
 
-import { structure } from '../structure'
-import { loadDocs, loadPlaygroundData, providePlaygroundData } from './docs-data'
+import { NGD_AREAS } from './documentation/generated/areas'
+import { loadPlaygroundData, providePlaygroundData } from './docs-data'
 import { NGD_AREA } from './app.options'
 
 /** The playground's page. */
@@ -10,16 +10,15 @@ const loadPlayground = () => import('./playground/playground.component').then((m
 export const routes: Routes = [
     {
         path: '',
-        // The home page alone, without the API data: it shows none, and loading it held up the page's first frames.
+        // The home page alone.
         pathMatch: 'full',
         loadChildren: () => import('./home/home.routes').then((m) => m.HOME_ROUTES)
     },
-    // Each docs area, e.g. /components, with its own sidebar.
-    ...structure.map((area) => ({
+    // Each docs area, e.g. /components, with its own sidebar; each of its pages loads its own code, with what it shows.
+    ...NGD_AREAS.map((area) => ({
         path: area.path,
-        canMatch: [loadDocs],
         providers: [{ provide: NGD_AREA, useValue: area.path }],
-        loadChildren: () => import('./documentation/documentation.routes').then((m) => m.documentationRoutes(area))
+        loadChildren: area.routes
     })),
     // The live examples, in the docs' frames and on their own: the API data isn't needed, so they don't load it.
     {

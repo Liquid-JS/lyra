@@ -81,10 +81,8 @@ console.log(`${tools.length} playground and example addresses given the app`)
 
 // The playground's pages, the prerendered one too, preload its code and data: a browser would otherwise find each chunk
 // only once the one importing it is in, a round trip each on a slow phone, and the data only once the app asks for it.
-const playgroundPreloads = [
-    ...chunksOf(playgroundChunk(), chunksOf(/<script src="(main-[^"]+\.js)"/.exec(readFileSync(shell, 'utf8'))?.[1] ?? '')),
-    'playground.json'
-]
+const mainChunks = chunksOf(/<script src="(main-[^"]+\.js)"/.exec(readFileSync(shell, 'utf8'))?.[1] ?? '')
+const playgroundPreloads = [...chunksOf(chunkDefining('ngd-playground'), mainChunks), 'playground.json']
 let preloaded = 0
 for (const file of readdirSync(join(dist, 'playground'), { recursive: true, encoding: 'utf8' }).filter((path) => path.endsWith('.html'))) {
     const html = readFileSync(join(dist, 'playground', file), 'utf8')
@@ -96,6 +94,25 @@ for (const file of readdirSync(join(dist, 'playground'), { recursive: true, enco
     }
 }
 console.log(`${preloaded} playground pages preload its ${playgroundPreloads.length - 1} chunks and data`)
+
+// So do the docs pages theirs: their area's routes, the docs' frame, with the menu, and the page's own code, with what
+// it shows (see scripts/docs/pages.ts), each with what it imports; Angular's own hints stop at ten.
+const pageChunks = docsPageChunks()
+const frameChunks = chunksOf(chunkDefining('ngd-documentation'), mainChunks)
+let docsPreloaded = 0
+for (const page of prerendered) {
+    const chunks = pageChunks.get(page)
+    if (!chunks) {
+        continue
+    }
+    const file = join(dist, page, 'index.html')
+    const html = readFileSync(file, 'utf8')
+    const hrefs = [...new Set([...chunksOf(chunks.routes, mainChunks), ...frameChunks, ...chunksOf(chunks.page, mainChunks)])]
+        .filter((href) => !html.includes(`href="${href}"`))
+    writeFileSync(file, html.replace('</head>', `${hrefs.map((href) => `<link rel="modulepreload" href="${href}">`).join('')}</head>`))
+    docsPreloaded++
+}
+console.log(`${docsPreloaded} docs pages preload their code`)
 
 const markdown = writeMarkdown({ dist, publicDir: join(root, 'packages', 'docs', 'public'), structure, siteUrl })
 console.log(`${markdown} pages as Markdown, listed in llms.txt`)
@@ -153,13 +170,39 @@ function toolFile(address: string): string {
 }
 
 /** The chunk with the playground's page, by the component's selector. */
-function playgroundChunk(): string {
-    const chunk = readdirSync(dist).find((file) =>
-        /^chunk-.*\.js$/.test(file) && /selectors:\[\[["'`]ngd-playground["'`]\]\]/.test(readFileSync(join(dist, file), 'utf8')))
+/** The chunk defining the component with this selector, e.g. the playground's, `ngd-playground`. */
+function chunkDefining(selector: string): string {
+    const pattern = new RegExp(`selectors:\\[\\[["'\`]${selector}["'\`]\\]\\]`)
+    const chunk = readdirSync(dist).find((file) => /^chunk-.*\.js$/.test(file) && pattern.test(readFileSync(join(dist, file), 'utf8')))
     if (!chunk) {
-        throw new Error('No chunk defines the playground\'s component, `ngd-playground`, whose code its pages preload')
+        throw new Error(`No chunk defines \`${selector}\`, whose code its pages preload`)
     }
     return chunk
+}
+
+/**
+ * Each docs page's chunk, by its path, e.g. `components/forms/button/overview`, and its area's routes' chunk, which
+ * names it: a route there loads it, e.g. ``{path:`forms/button/overview`,data:{tab:`overview`},loadComponent:()=>
+ * import(`./chunk-….js`)}``, after the area's first page, which names the area: ``m(`/icons/browse-icons`,[{path:…``.
+ */
+function docsPageChunks(): Map<string, { routes: string, page: string }> {
+    const found = new Map<string, { routes: string, page: string }>()
+    const q = '["\'`]'
+    const route = new RegExp(`path:${q}([^"'\`]+)${q},(?:data:\\{[^}]*\\},)?loadComponent:\\(\\)=>import\\(${q}\\./([\\w.$-]+\\.js)${q}\\)`, 'g')
+    const area = new RegExp(`\\(${q}/([\\w-]+)/[^"'\`]*${q},\\[\\{path:`)
+    for (const file of readdirSync(dist).filter((name) => /^chunk-.*\.js$/.test(name))) {
+        const code = readFileSync(join(dist, file), 'utf8')
+        const name = area.exec(code)?.[1]
+        if (name && structure.some(({ path }) => path === name)) {
+            for (const [, path, page] of code.matchAll(route)) {
+                found.set(`${name}/${path}`, { routes: file, page })
+            }
+        }
+    }
+    if (!found.size) {
+        throw new Error('No chunk has the docs areas\' routes, which load their pages\' code (see scripts/docs/pages.ts)')
+    }
+    return found
 }
 
 /** A chunk and those it imports, not dynamically, in the order a browser finds them; without those `loaded` has. */

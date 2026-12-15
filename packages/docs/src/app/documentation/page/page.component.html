@@ -4,8 +4,8 @@
     <nb-card class="horizontal-nav">
         <nb-card-header>
             <h1 class="page-header h4">
-                {{ currentItem()?.name }}
-                <span class="visually-hidden">{{ currentTabName() }}</span>
+                {{ frame()?.name }}
+                <span class="visually-hidden">{{ tabName() }}</span>
             </h1>
             @if (playgroundLink(); as link) {
             <a nbButton
@@ -22,56 +22,29 @@
         </nb-card-header>
         <nb-card-body>
             <ngd-page-tabs [tabs]="tabs"
+                [tab]="tab()"
                 horizontal />
         </nb-card-body>
     </nb-card>
     }
 
-    @for (block of currentItem()?.children; track block) {
-    @switch (block.block) {
-    @case ('markdown') {
-    <ngd-md-block [sections$]="block.sections" />
-    }
-    @case ('component') {
-    <ngd-component-block [source]="block.source" />
-    }
-    @case ('tabbed') {
-    <ngd-tabbed-block [source]="block.children"
-        [tabs]="tabs()" />
-    }
-    @case ('theme') {
-    <ngd-theme-block [block]="block" />
-    }
-    @case ('components-overview') {
-    <ngd-components-overview-block />
-    }
-    @case ('icons') {
-    <ngd-icons-block />
-    }
-    @case ('theme-editor') {
-    <ngd-theme-editor-block />
-    }
-    @case ('example-gallery') {
-    <ngd-example-gallery-block />
-    }
-    }
-    }
+    <ng-content />
 
-    @if (!currentItem()) {
+    @if (!frame()) {
     <p class="not-found">Page does not exist.</p>
     }
 
-    <ngd-pager-block [currentItemSlag]="currentItem()?.slag" />
+    <ngd-pager-block [currentItemSlag]="frame()?.slag" />
 </div>
 
-@let item = currentItem();
-@if (item && showSettings()) {
+@if (frame()?.toc; as toc) {
 <div class="settings-column">
     <div class="fixed-panel">
-        <ngd-page-tabs [tabs]="tabs()" />
-        <h2 class="toc-title h4">{{ tocTitle() }}</h2>
-        <nb-toc [aria-label]="tocTitle()"
-            [selector]="tocSelector()"
+        <ngd-page-tabs [tabs]="tabs()"
+            [tab]="tab()" />
+        <h2 class="toc-title h4">{{ toc.title }}</h2>
+        <nb-toc [aria-label]="toc.title"
+            [selector]="toc.selector"
             [nested]="false"
             [container]="content" />
     </div>

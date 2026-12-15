@@ -24,7 +24,7 @@ import { filter, map, startWith } from 'rxjs/operators'
 
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router'
 import { NgdVersionService, Version } from '../../services'
-import { STRUCTURE } from '../../../app.options'
+import { NGD_AREAS } from '../../../documentation/generated/areas'
 
 @Component({
     selector: 'ngd-header',
@@ -55,7 +55,7 @@ export class NgdHeaderComponent {
 
     // The docs areas, each selected on any of its pages, then the playground, which opens on a page of its own.
     readonly mainMenu: NbMenuItem[] = [
-        ...inject(STRUCTURE).map((area) => ({
+        ...NGD_AREAS.map((area) => ({
             title: area.name,
             link: `/${area.path}`,
             pathMatch: 'prefix' as const

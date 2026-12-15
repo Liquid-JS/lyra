@@ -1,5 +1,5 @@
 @for (component of source(); track component) {
-@switch (currentTab()?.tab) {
+@switch (currentTab()) {
 @case ('overview') {
 @if (hasOverview(component)) {
 <ngd-overview-block [source]="component" />

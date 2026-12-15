@@ -22,9 +22,7 @@
             "installMode": "prefetch",
             "resources": {
                 "files": [
-                    "/articles/**",
                     "/theme-values/**",
-                    "/output.json",
                     "/versions.json",
                     "/assets/data/**"
                 ]

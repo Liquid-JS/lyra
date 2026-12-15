@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core'
 import { NbMenuItem } from '@liquid-js/lyr-core'
 
-import { NgdPreparedEntry, NgdPreparedMenuEntry } from '../../docs.model'
+import { NgdIndexEntry } from '../../docs.model'
 import { NgdStructureService } from './structure.service'
 import { NgdTextService } from './text.service'
 
@@ -18,7 +18,7 @@ export class NgdMenuService {
     private readonly textService = inject(NgdTextService)
 
     /** The sidebar menu of the area at `/<area>`. */
-    getPreparedMenu(area: string): Array<NbMenuItem<NgdPreparedMenuEntry>> {
+    getPreparedMenu(area: string): Array<NbMenuItem<NgdIndexEntry>> {
         return this.prepareMenu(this.structureService.getPreparedStructure(area), `/${area}`)
     }
 
@@ -27,15 +27,14 @@ export class NgdMenuService {
      * closes its items, and a group heads them.
      */
     prepareMenu(
-        structure: NgdPreparedEntry[],
+        structure: NgdIndexEntry[],
         path: string,
-        parent?: NbMenuItem<NgdPreparedMenuEntry>
-    ): Array<NbMenuItem<NgdPreparedMenuEntry>> {
+        parent?: NbMenuItem<NgdIndexEntry>
+    ): Array<NbMenuItem<NgdIndexEntry>> {
         return structure
-            .filter((item) => item.type !== 'block')
             .map((item) => {
                 const itemPath = `${path}/${this.textService.createSlag(item.name)}`
-                const menuItem: NbMenuItem<NgdPreparedMenuEntry> = {
+                const menuItem: NbMenuItem<NgdIndexEntry> = {
                     title: item.name,
                     pathMatch: 'prefix',
                     parent,

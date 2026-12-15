@@ -1,9 +1,8 @@
-import type { Observable } from 'rxjs'
-import type { NgdMdSection } from './@theme/services/text.service'
+import type { NgdMdSection } from './documentation/page-data'
 
 /**
  * The API docs and themes `yarn docs:prepare` writes to `output.json` (see scripts/docs), the docs structure
- * (src/structure.ts) and what the structure service prepares from both.
+ * (src/structure.ts) and what it prepares from both for the docs pages (see documentation/page-data.ts).
  */
 
 export interface NgdDocMember {
@@ -215,7 +214,7 @@ export type NgdBlockEntry =
 
 export type NgdStructureEntry = NgdSectionEntry | NgdSectionChildEntry | NgdBlockEntry
 
-/* The structure the structure service prepares from it. */
+/* What the docs pages are prepared into. */
 
 /** A documented class with its slag and its overview's text split into markdown sections. */
 export interface NgdPreparedComponent extends Omit<NgdDocClass, 'overview'> {
@@ -225,56 +224,6 @@ export interface NgdPreparedComponent extends Omit<NgdDocClass, 'overview'> {
 
 export type NgdPreparedOverviewNode = { type: 'text', content: NgdMdSection[] } | NgdExampleNode
 
-export interface NgdPreparedArea {
-    type: 'area'
-    name: string
-    path: string
-    children: NgdPreparedAreaChild[]
-}
-
-export type NgdPreparedAreaChild = NgdPreparedSection | NgdPreparedSectionChild
-
-export interface NgdPreparedSection {
-    type: 'section'
-    name: string
-    children: NgdPreparedSectionChild[]
-}
-
-export type NgdPreparedSectionChild = NgdPreparedPage | NgdPreparedTabs | NgdGroupEntry
-
-export interface NgdPreparedPage {
-    type: 'page'
-    name: string
-    description?: string
-    toc?: 'headings'
-    slag: string
-    children: NgdPreparedBlock[]
-}
-
-export interface NgdPreparedTabs {
-    type: 'tabs'
-    name: string
-    icon: string
-    slag: string
-    source: NgdPreparedComponent[]
-    tabs: NgdTabs
-    /** A tabbed block emulated from the source. */
-    children: [NgdTabbedBlock]
-}
-
-export interface NgdMarkdownBlock {
-    type: 'block'
-    block: 'markdown'
-    source: string
-    sections: Observable<NgdMdSection[]>
-}
-
-export interface NgdComponentBlock {
-    type: 'block'
-    block: 'component'
-    source: NgdPreparedComponent
-}
-
 export interface NgdThemeBlock {
     type: 'block'
     block: 'theme'
@@ -282,23 +231,39 @@ export interface NgdThemeBlock {
     source: NgdTheme
 }
 
-export interface NgdTabbedBlock {
-    type: 'block'
-    block: 'tabbed'
-    children: NgdPreparedComponent[]
+/*
+ * The docs' index, which the menu and the pager list: the structure's areas, sections, groups and pages, without what
+ * the pages show.
+ */
+
+export interface NgdIndexArea {
+    type: 'area'
+    name: string
+    path: string
+    children: NgdIndexEntry[]
 }
 
-export type NgdPreparedBlock =
-    | NgdMarkdownBlock
-    | NgdComponentBlock
-    | NgdThemeBlock
-    | NgdTabbedBlock
-    | { type: 'block', block: 'components-overview' | 'icons' | 'theme-editor' | 'example-gallery' }
+export interface NgdIndexSection {
+    type: 'section'
+    name: string
+    children: NgdIndexSectionChild[]
+}
 
-/** A page the router opens. */
-export type NgdPreparedPageEntry = NgdPreparedPage | NgdPreparedTabs
+export interface NgdIndexPage {
+    type: 'page'
+    name: string
+    slag: string
+}
 
-/** An entry the menu and the pagination list. */
-export type NgdPreparedMenuEntry = NgdPreparedSection | NgdPreparedSectionChild
+export interface NgdIndexTabs {
+    type: 'tabs'
+    name: string
+    icon: string
+    slag: string
+    tabs: NgdTabs
+}
 
-export type NgdPreparedEntry = NgdPreparedMenuEntry | NgdPreparedBlock
+export type NgdIndexSectionChild = NgdIndexPage | NgdIndexTabs | NgdGroupEntry
+
+/** An entry the menu and the pager list. */
+export type NgdIndexEntry = NgdIndexSection | NgdIndexSectionChild

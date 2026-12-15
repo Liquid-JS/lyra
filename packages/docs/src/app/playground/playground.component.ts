@@ -42,7 +42,8 @@ import type { NgdAreaEntry } from '../docs.model'
 import { NgdIframeCommunicatorService } from '../@theme/services/iframe-communicator.service'
 import { NgdSeoService } from '../@theme/services/seo.service'
 import { withTrailingSlash } from '../@theme/services/trailing-slash-url-serializer'
-import { PLAYGROUND_DATA, STRUCTURE } from '../app.options'
+import { PLAYGROUND_DATA } from '../app.options'
+import { structure as docsStructure } from '../../structure'
 import { NgdCodeBlockComponent } from '../blocks/components/code-block/code-block.component'
 import { NgdTabbedExampleBlockComponent } from '../blocks/components/tabbed-example-block/tabbed-example-block.component'
 import { NgdDeviceFrameComponent } from '../blocks/components/theme-editor-block/device-frame.component'
@@ -208,7 +209,7 @@ export class NgdPlaygroundComponent {
     private readonly docs = inject(PLAYGROUND_DATA)
     protected readonly themes = inject(NgdThemeDrafts)
 
-    protected readonly groups = playgroundGroups(inject(STRUCTURE), this.docs)
+    protected readonly groups = playgroundGroups(docsStructure, this.docs)
     protected readonly sections = [...new Set(this.groups.map(({ section }) => section))]
     protected readonly viewports = VIEWPORTS
     protected readonly builtInThemes = EXAMPLE_THEMES.map((name) => ({ name, label: themeLabel(name) }))

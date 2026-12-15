@@ -3,14 +3,17 @@ import { dirname, join, posix, relative, resolve } from 'node:path'
 import * as ts from 'typescript'
 import { playgroundData } from '../../packages/docs/src/app/playground/playground-data.ts'
 import { structure } from '../../packages/docs/src/structure.ts'
+import type { NgdDocs } from '../../packages/docs/src/app/docs.model.ts'
 import { collectSourceFiles, extractApi, undocumentedApi, type DocClass } from './api.ts'
 import { exportThemes } from './themes.ts'
 import { writeStories } from './stories.ts'
+import { PAGES_DIR, writePages } from './pages.ts'
 import type { ExampleContent, OverviewNode } from './examples.ts'
 
 /**
  * Prepares everything the docs app needs before `ng build docs`:
  *  - the API JSON extracted from the library sources, and the playground's part of it,
+ *  - the docs pages, each with what it shows (see pages.ts),
  *  - the playground examples copied under the docs assets,
  *  - the theme variable tables exported from Sass,
  *  - the version metadata shown in the version switcher.
@@ -80,11 +83,12 @@ for (const cls of classes) {
     }
 }
 
-writeIfChanged(
-    output,
-    JSON.stringify({ metadata: { language: 'typescript', generator: 'typedoc', framework: 'angular' }, classes, themes })
-)
+const docs = JSON.stringify({ metadata: { language: 'typescript', generator: 'typedoc', framework: 'angular' }, classes, themes })
+writeIfChanged(output, docs)
 console.log(`Wrote ${classes.length} classes to ${output}`)
+
+// The docs pages, each with what it shows, from the data as the app would read it.
+console.log(`Wrote ${writePages(JSON.parse(docs) as NgdDocs)} files of the docs pages to ${PAGES_DIR}`)
 
 // The playground's part of it, which the playground loads in place of the whole (see playground-data.ts).
 const playgroundOutput = join(docsPublic, 'playground.json')

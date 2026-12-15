@@ -1,61 +1,31 @@
-import { inject, Service } from '@angular/core'
-import { NgdPreparedComponent, NgdTabs } from '../../docs.model'
-import { NgdMetadataService } from './metadata.service'
+import { Service } from '@angular/core'
+import { NgdPreparedComponent } from '../../docs.model'
+import { hasApi, hasExamples, hasMethods, hasOverview, hasProps, hasTheme } from '../../documentation/page-data'
 
+/** Which of a component page's tabs a class has something for, as its page was prepared by (see page-data.ts). */
 @Service()
 export class NgdTabbedService {
-    private readonly metadataService = inject(NgdMetadataService)
-
-    determineTabs(tabs: { source: NgdPreparedComponent[] }): NgdTabs {
-        return {
-            overview: this.hasOverview(tabs),
-            api: this.hasAPI(tabs),
-            theme: this.hasTheme(tabs),
-            examples: this.hasExample(tabs)
-        }
-    }
-
-    hasOverview(tabs: { source: NgdPreparedComponent[] }): boolean {
-        return tabs.source.some((source) => this.componentHasOverview(source))
-    }
-
-    hasExample(tabs: { source: NgdPreparedComponent[] }): boolean {
-        return tabs.source.some((source) => this.componentHasExamples(source))
-    }
-
-    hasTheme(tabs: { source: NgdPreparedComponent[] }): boolean {
-        return tabs.source.some((source) => this.componentHasTheme(source))
-    }
-
-    hasAPI(tabs: { source: NgdPreparedComponent[] }): boolean {
-        return tabs.source.some((source) => this.componentHasMethods(source) || this.componentHasProps(source))
-    }
-
     componentHasTheme(component: NgdPreparedComponent): boolean {
-        return component.styles &&
-            component.styles.length > 0
+        return hasTheme(component)
     }
 
     componentHasProps(component: NgdPreparedComponent): boolean {
-        return component &&
-            component.props &&
-            component.props.filter((m) => this.metadataService.isPublic(m)).length > 0
+        return hasProps(component)
     }
 
     componentHasMethods(component: NgdPreparedComponent): boolean {
-        return component &&
-            component.methods &&
-            component.methods.length > 0 &&
-            component.methods
-                .filter((m) => this.metadataService.isPublic(m))
-                .some((method) => method.shortDescription || method.description)
+        return hasMethods(component)
+    }
+
+    componentHasApi(component: NgdPreparedComponent): boolean {
+        return hasApi(component)
     }
 
     componentHasOverview(component: NgdPreparedComponent): boolean {
-        return component && component.overview && component.overview.length > 0
+        return hasOverview(component)
     }
 
     componentHasExamples(component: NgdPreparedComponent): boolean {
-        return component.liveExamples && component.liveExamples.length > 0
+        return hasExamples(component)
     }
 }

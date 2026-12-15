@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core'
-import { NgdPreparedEntry } from '../../docs.model'
+import { NgdIndexEntry } from '../../docs.model'
 import { NgdStructureService } from './structure.service'
 import { NgdTextService } from './text.service'
 import { NgdMenuService } from './menu.service'
@@ -37,9 +37,8 @@ export class NgdPaginationService {
         )
     }
 
-    protected prepareItems(structure: NgdPreparedEntry[], parent?: Pick<NgdPaginationItem, 'link'>): NgdPaginationItem[] {
+    protected prepareItems(structure: NgdIndexEntry[], parent?: Pick<NgdPaginationItem, 'link'>): NgdPaginationItem[] {
         return structure
-            .filter((item) => item.type !== 'block')
             .reduce((result, item) => {
                 const title = item.name
                 const paginationItem: NgdPaginationItem = {

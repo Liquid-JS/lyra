@@ -42,7 +42,7 @@
         "e2e": "playwright test",
         "e2e:install": "playwright install --with-deps chromium firefox webkit",
         "e2e:safari": "playwright test -c playwright.safari.config.ts",
-        "lint": "yarn constraints && node scripts/check-versions.ts && node scripts/check-theme-references.ts && node scripts/icons.ts --check && node scripts/essential-icons.ts --check && node scripts/core-entry-points.ts --check && node scripts/format-md.ts --check && node scripts/docs/live-examples.ts --check && node scripts/check-example-styles.ts && node scripts/check-spec-templates.ts && node scripts/docs/stories.ts && eslint . && yarn workspaces foreach -vipA -j unlimited run lint",
+        "lint": "yarn constraints && node scripts/check-versions.ts && node scripts/check-theme-references.ts && node scripts/icons.ts --check && node scripts/essential-icons.ts --check && node scripts/core-entry-points.ts --check && node scripts/format-md.ts --check && node scripts/docs/live-examples.ts --check && node scripts/check-example-styles.ts && node scripts/check-spec-templates.ts && node scripts/docs/stories.ts && node scripts/docs/pages.ts && eslint . && yarn workspaces foreach -vipA -j unlimited run lint",
         "lint:fix": "eslint . --fix && yarn workspaces foreach -vipA -j unlimited run lint:fix",
         "lint:html": "yarn workspaces foreach -vipA -j unlimited run lint:html",
         "lint:sass": "yarn workspaces foreach -vipA -j unlimited run lint:sass",
