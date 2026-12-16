@@ -59,7 +59,7 @@
         "design-kit:manifest": "yarn workspace design-kit manifest",
         "design-kit:devices": "yarn workspace design-kit devices",
         "design-kit:bundle": "yarn workspace design-kit bundle",
-        "design-kit:build": "yarn workspace design-kit build",
+        "design-kit:build": "yarn workspace design-kit build-kit",
         "design-kit:status": "yarn workspace design-kit status",
         "docs:prepare": "node scripts/docs/prepare.ts",
         "docs:example-pictures": "node scripts/docs/example-pictures.ts",

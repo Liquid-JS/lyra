@@ -31,19 +31,6 @@ const isPublished = (name: string, version: string) => {
     throw new Error(`Couldn't check ${name}@${version} on the registry:\n${result.stderr}`)
 }
 
-// Whether the registry has a stable version of the package; until it does, `latest` follows its prereleases.
-const hasStableRelease = (name: string) => {
-    const result = spawnSync('npm', ['view', name, 'versions', '--json'], { encoding: 'utf8', shell })
-    if (result.status !== 0) {
-        if (result.stderr.includes('E404')) {
-            return false
-        }
-        throw new Error(`Couldn't read ${name}'s versions on the registry:\n${result.stderr}`)
-    }
-    const versions = JSON.parse(result.stdout) as string | string[]
-    return (Array.isArray(versions) ? versions : [versions]).some((version) => !version.includes('-'))
-}
-
 /**
  * Publishes every built package under dist/ whose version isn't on the registry yet, so a release that changed only
  * some packages publishes those. Extra arguments are forwarded to `npm publish`, so `yarn publish -- --dry-run`
@@ -81,10 +68,11 @@ for (const { dir, name, version } of builds) {
         continue
     }
     const prerelease = version.includes('-')
-    console.log(`Publishing ${name}@${version} from ${dir}`)
-    execFileSync('npm', ['publish', '--access', 'public', ...(prerelease && !args.includes('--tag') ? ['--tag', 'prerelease'] : []), ...args], { cwd: dir, stdio: 'inherit', shell })
-    if (prerelease && !args.includes('--dry-run') && !hasStableRelease(name)) {
-        execFileSync('npm', ['dist-tag', 'add', `${name}@${version}`, 'latest'], { stdio: 'inherit', shell })
+    try {
+        console.log(`Publishing ${name}@${version} from ${dir}`)
+        execFileSync('npm', ['publish', '--access', 'public', ...(prerelease && !args.includes('--tag') ? ['--tag', 'prerelease'] : []), ...args], { cwd: dir, stdio: 'inherit', shell })
+    } catch (err) {
+        console.error(err)
     }
 }
 
