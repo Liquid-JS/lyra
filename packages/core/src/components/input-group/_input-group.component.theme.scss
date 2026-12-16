@@ -37,6 +37,25 @@ $nb-input-group-full-width: ".input-full-width, .full-width, nb-form-field:not(.
             min-width: 0;
         }
 
+        // In a container narrower than its controls, e.g. a phone's card, the fields and selects narrow to share what
+        // the buttons leave rather than run past it; a select keeps its usual width while there's room, and narrows
+        // down to its value's.
+        > :not([nbButton], [nbButtonToggle]) {
+            flex-shrink: 1;
+            min-width: 0;
+        }
+
+        @each $size in nb-get-sizes() {
+            > nb-select.size-#{$size}:not(.full-width) {
+                flex-basis: nb-theme(select-#{$size}-width);
+                min-width: min-content;
+
+                .select-button {
+                    min-width: 0;
+                }
+            }
+        }
+
         // Borders overlap, so the one under the pointer or with focus shows in full.
         > :not(:first-child) {
             margin-inline-start: calc(#{nb-theme(input-border-width)} * -1);

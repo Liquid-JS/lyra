@@ -134,3 +134,38 @@ describe('NbInputGroupComponent', () => {
         expect(box(full.querySelector('button') as Element).right).toBeCloseTo(container.right, 0)
     })
 })
+
+@Component({
+    // The theme applies in an element with its class; as narrow as a phone's card.
+    template: `
+    <div class="container nb-theme-default">
+      <nb-input-group class="narrow" aria-label="Phone number">
+        <nb-select selected="+1" aria-label="Country code"><nb-option value="+1">+1</nb-option></nb-select>
+        <input nbInput aria-label="Phone number" />
+        <button nbButton>Verify</button>
+      </nb-input-group>
+    </div>
+  `,
+    styleUrl: './input-group.component.spec.scss',
+    styles: '.container { width: 18rem; }',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbButtonComponent, NbInputGroupComponent, NbInputDirective, NbSelectComponent, NbOptionComponent]
+})
+class NarrowInputGroupHostComponent {}
+
+describe('NbInputGroupComponent in a narrow container', () => {
+    it('should narrow its field and select to fit, keeping the button whole', async () => {
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(NarrowInputGroupHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        const container = (element.querySelector('.container') as HTMLElement).getBoundingClientRect()
+        const button = (element.querySelector('button[nbButton]') as HTMLElement).getBoundingClientRect()
+        const select = element.querySelector('nb-select') as HTMLElement
+
+        expect(button.right).toBeLessThanOrEqual(container.right + 0.5)
+        // Its value and the arrow still show.
+        expect(select.querySelector('.select-button')?.scrollWidth).toBeLessThanOrEqual(select.getBoundingClientRect().width + 0.5)
+        fixture.destroy()
+    })
+})
