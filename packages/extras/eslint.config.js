@@ -1,7 +1,7 @@
 // @ts-check
 import { relative } from 'node:path'
 import { defineConfig } from 'eslint/config'
-import { libraryConfig, rootConfig } from '../../eslint.config.js'
+import { libraryConfig, ownEntryPoints, rootConfig } from '../../eslint.config.js'
 
 const dir = relative(process.cwd(), import.meta.dirname).replace(/\\/g, '/')
 
@@ -9,6 +9,7 @@ const dir = relative(process.cwd(), import.meta.dirname).replace(/\\/g, '/')
 export default defineConfig(
     ...rootConfig.filter((entry) => !('ignores' in entry)),
     ...libraryConfig,
+    ...ownEntryPoints('@liquid-js/lyr-extras'),
     {
         ignores: [`!${dir}/**/*`, `${dir}/dist`, `${dir}/node_modules`, `${dir}/**/files/**`]
     },

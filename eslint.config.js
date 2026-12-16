@@ -25,6 +25,16 @@ const restrictedImports = {
     ]
 }
 
+// A library imports core from the entry point that has it: through the barrel an app's every page would reach every
+// component, so its build would load a component used anywhere on every page.
+const libraryRestrictedImports = {
+    ...restrictedImports,
+    paths: [
+        ...restrictedImports.paths,
+        { name: '@liquid-js/lyr-core', message: "Import from the entry point that has it, e.g. '@liquid-js/lyr-core/button'." }
+    ]
+}
+
 export const rootConfig = defineConfig(
     {
         ignores: ['**/dist', '**/node_modules', '**/.lib', '**/.angular', 'coverage', 'docs', '.yarn', '.husky', 'tmp', 'test-results', 'playwright-report', '**/files/**', 'packages/*/**']
@@ -470,15 +480,28 @@ export const libraryConfig = defineConfig({
     ignores: ['**/*.spec.ts', '**/test.ts'],
     rules: {
         '@typescript-eslint/no-explicit-any': 'error',
-        // A library imports core from the entry point that has it: through the barrel an app's every page would reach
-        // every component, so its build would load a component used anywhere on every page.
+        'no-restricted-imports': ['error', libraryRestrictedImports]
+    }
+})
+
+/**
+ * Rules for a library with entry points on top of `libraryConfig`: its files import each other's files, never the
+ * package's own entry points, which only its `public-api.ts` files re-export. The library builder then shares the code
+ * between entry points.
+ *
+ * @param name The library's package name
+ */
+export const ownEntryPoints = (name) => defineConfig({
+    files: ['**/*.ts'],
+    ignores: ['**/*.spec.ts', '**/test.ts', '**/public-api.ts'],
+    rules: {
         'no-restricted-imports': [
             'error',
             {
-                ...restrictedImports,
-                paths: [
-                    ...restrictedImports.paths,
-                    { name: '@liquid-js/lyr-core', message: "Import from the entry point that has it, e.g. '@liquid-js/lyr-core/button'." }
+                ...libraryRestrictedImports,
+                patterns: [
+                    ...libraryRestrictedImports.patterns,
+                    { group: [name, `${name}/*`], message: 'Import the file that has it.' }
                 ]
             }
         ]
