@@ -7,6 +7,7 @@
             aria-label="Sections">
             <nb-route-tabset [tabs]="sections"
                 outlet="false"
+                overflow="more"
                 collapse="menu"
                 below="md"
                 (tabChange)="scrollTo($event.fragment)" />

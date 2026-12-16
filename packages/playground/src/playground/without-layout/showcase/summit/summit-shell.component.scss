@@ -27,10 +27,12 @@ nb-layout-header ::ng-deep nav {
     }
 }
 
-// The pages take the room up to the actions; on a phone, they fold into a menu button at its end.
+// The pages take the room up to the actions, those that don't fit in a More menu; on a phone, all
+// fold into a menu button at its end.
 .pages {
     display: flex;
     flex: 1;
+    min-width: 0;
     margin-inline: -0.875rem;
 
     // The tabs' titles take it, as text does.
