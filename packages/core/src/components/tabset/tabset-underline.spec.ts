@@ -14,16 +14,16 @@ import {
     // The theme applies in an element with its class.
     template: `
     <div class="nb-theme-default">
-      <nb-tabset class="wrapping">
+      <nb-tabset class="wrapping" overflow="wrap">
         <nb-tab tabTitle="Days">Days</nb-tab>
         <nb-tab tabTitle="Nights">Nights</nb-tab>
       </nb-tabset>
-      <nb-tabset class="scrolling" wrap="false">
+      <nb-tabset class="scrolling">
         <nb-tab tabTitle="Days">Days</nb-tab>
         <nb-tab tabTitle="Nights">Nights</nb-tab>
       </nb-tabset>
-      <nb-route-tabset class="wrapping" [tabs]="tabs" outlet="false" />
-      <nb-route-tabset class="scrolling" [tabs]="tabs" outlet="false" wrap="false" />
+      <nb-route-tabset class="wrapping" [tabs]="tabs" outlet="false" overflow="wrap" />
+      <nb-route-tabset class="scrolling" [tabs]="tabs" outlet="false" />
     </div>
   `,
     styleUrl: './tabset-underline.spec.scss',

@@ -1,4 +1,5 @@
 @use "../../styles/theming" as *;
+@use "../shared/tab-overflow" as *;
 
 .route-tabset {
     display: flex;
@@ -7,7 +8,7 @@
     margin: 0;
     padding: 0;
 
-    // Tabs shrink, their labels wrapping, rather than run past a narrow tabset.
+    // With `overflow="wrap"`, tabs shrink, their labels wrapping, rather than run past a narrow tabset.
     .route-tab {
         flex: 0 1 auto;
         min-width: 0;
@@ -132,8 +133,12 @@
     }
 }
 
-:host(.full-width) {
-    .route-tabset {
-        justify-content: space-around;
-    }
+// The tabs share the width, as space around each; past it, from the start, so the first is in view.
+:host(.full-width) .route-tabset .route-tab {
+    margin-inline: auto;
+}
+
+// After the rules above, which it adapts to the tabset's `overflow`.
+:host {
+    @include nb-tab-overflow(".route-tabset", ".route-tab");
 }

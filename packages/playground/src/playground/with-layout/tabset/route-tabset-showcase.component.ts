@@ -23,7 +23,6 @@ export class RouteTabsetShowcaseComponent {
             title: 'Query params',
             icon: 'flash-outline',
             responsive: true,
-            disabled: false,
             route: './tab3',
             queryParams: { param1: 123456, param2: 'test' }
         },

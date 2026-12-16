@@ -721,7 +721,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Tabset',
         code: {
             inputs: { tabs: 'How many `<nb-tab>`s it has, 2 to 5, to swap for as many as a design needs.' },
-            notes: ['An `<nb-tab>` pads its content by `tabset-content-padding` (`--tabset-content-padding`), and on screens up to 576 px wide by `tabset-content-small-padding`, which the drawings don\'t show around a design\'s own content; in an `<nb-card>`, both are the card\'s `card-padding`, to line up with its header: set `--tabset-content-padding` on the `<nb-tabset>` for other padding, e.g. `0` for a table reaching the card\'s edges.', 'Tabs short of room shrink in code, their titles wrapping onto more lines; drawn narrower, the kit\'s run past the end. Tabs drawn on one line running past the end, e.g. a phone\'s days, are `wrap="false"`, which scrolls them sideways.', 'Each tab is a `Tab/…` symbol: swap any of them for another, e.g. `Tab/Badge` for a badge on that tab, and give it its title again.']
+            notes: ['An `<nb-tab>` pads its content by `tabset-content-padding` (`--tabset-content-padding`), and on screens up to 576 px wide by `tabset-content-small-padding`, which the drawings don\'t show around a design\'s own content; in an `<nb-card>`, both are the card\'s `card-padding`, to line up with its header: set `--tabset-content-padding` on the `<nb-tabset>` for other padding, e.g. `0` for a table reaching the card\'s edges.', 'Tabs short of room stay on one line in code, which scrolls sideways; drawn narrower, the kit\'s run past the end. `overflow="more"` moves those that don\'t fit into a menu at the row\'s end, and `overflow="wrap"` shares the row among them, each icon over its title, e.g. a phone\'s navigation.', 'Each tab is a `Tab/…` symbol: swap any of them for another, e.g. `Tab/Badge` for a badge on that tab, and give it its title again.']
         },
         page: 'Navigation',
         board: 'Tabsets',
@@ -1004,7 +1004,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         code: {
             notes: [
                 'It shows the active route under its tabs in a `router-outlet` of its own; as navigation alone, e.g. in a header, set `outlet="false"`.',
-                'Tabs short of room shrink in code, their titles wrapping onto more lines, e.g. a header\'s at a tablet\'s width; drawn narrower, the kit\'s run past the end: shorten their titles, or show fewer, where they don\'t fit, or set `wrap="false"`, which scrolls them sideways.',
+                'Tabs short of room stay on one line in code, which scrolls sideways, e.g. a header\'s at a tablet\'s width; drawn narrower, the kit\'s run past the end: shorten their titles, or show fewer, where they don\'t fit, or set `overflow="more"`, which moves those that don\'t fit into a menu at the row\'s end.',
                 'A line runs along the tabs\' width, `route-tabset-divider-*`, which tabs in a header may not show: `--route-tabset-divider-width: 0`.'
             ],
             inputs: { tabs: 'How many `tabs` it has: a `bar` has 3 to 5, the others 2 to 5, or 4 at full width, to swap for as many as a design needs.' }

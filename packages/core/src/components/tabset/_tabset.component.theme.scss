@@ -10,9 +10,13 @@
             border-bottom: nb-theme(tabset-divider-width) nb-theme(tabset-divider-style) nb-theme(tabset-divider-color);
         }
 
-        // On one scrolling line, the divider is drawn 2px up from the list's bottom, under the underline it would clip.
+        // On one line, the divider is drawn 2px up from the bottom of the row the list is in, under the underline the
+        // scrolling list would clip, and under the tabs' fade and a More button too.
         &.nowrap .tabset {
             border-bottom: 0;
+        }
+
+        &.nowrap .scroll-row {
             background:
                 linear-gradient(nb-theme(tabset-divider-color) 0 0) left 0 bottom 2px / 100%
                 nb-theme(tabset-divider-width) no-repeat;

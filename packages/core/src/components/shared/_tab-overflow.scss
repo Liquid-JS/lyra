@@ -1,0 +1,177 @@
+@use "../../styles/theming" as *;
+
+// What a tabset does with tabs that don't fit its row (its `overflow`), included in the host's rule, `$row` being the
+// list of tabs, in a `.scroll-row`, and `$tab` a tab. On the host: `nowrap` keeps the tabs on one line, `overflow-more`
+// moves those that don't fit into a menu, and `clip-start` and `clip-end` say where a scrolling row is cut off.
+@mixin nb-tab-overflow($row, $tab) {
+    .scroll-row {
+        position: relative;
+    }
+
+    // On one line, the tabs don't set how narrow the tabset gets, so it can shrink in a flex row, e.g. a header's.
+    &.nowrap {
+        min-width: 0;
+    }
+
+    // `scroll`: what's cut off fades toward that edge (see `scrollEdges`); with a mouse, a button at that edge scrolls
+    // on, over tabs that are out of sight there, so they don't show through it. A finger swipes the row, and the focus
+    // scrolls it as it moves along.
+    &.clip-start #{$row} {
+        --nb-fade-start: 2rem;
+    }
+
+    &.clip-end #{$row} {
+        --nb-fade-end: 2rem;
+    }
+
+    &:is(.clip-start, .clip-end) #{$row} {
+        $start: var(--nb-edge-start, 0px);
+        $end: var(--nb-edge-end, 0px);
+        $fade:
+            transparent $start, #000 calc(#{$start} + var(--nb-fade-start, 0px)),
+            #000 calc(100% - #{$end} - var(--nb-fade-end, 0px)), transparent calc(100% - #{$end});
+
+        mask-image: linear-gradient(to right, $fade);
+
+        // By the row's own direction, which a page without `dir` has too.
+        &:dir(rtl) {
+            mask-image: linear-gradient(to left, $fade);
+        }
+    }
+
+    // Centred on the tabs, above the room their underline takes below them.
+    .scroll-button {
+        display: none;
+        position: absolute;
+        inset-block: 0 2px;
+        margin-block: auto;
+        height: fit-content;
+
+        &.start {
+            inset-inline-start: 0;
+        }
+
+        &.end {
+            inset-inline-end: 0;
+        }
+
+        nb-icon {
+            @include nb-rtl(transform, scaleX(-1));
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .scroll-button {
+            display: inline-flex;
+        }
+
+        &.clip-start #{$row} {
+            --nb-edge-start: 2.25rem;
+        }
+
+        &.clip-end #{$row} {
+            --nb-edge-end: 2.25rem;
+        }
+    }
+
+    // `more`: the tabs that fit, then the button that opens the others (see `overflowMore`), which keep their width,
+    // out of the row and hidden. The row is as tall as the scrolling one, its divider under the button too.
+    &.overflow-more {
+        .scroll-row {
+            display: flex;
+            overflow-x: clip;
+            margin-bottom: -2px;
+        }
+
+        #{$row} {
+            flex: 0 1 auto;
+            min-width: 0;
+            overflow: visible;
+            margin-bottom: 0;
+        }
+
+        &.full-width #{$row} {
+            flex-grow: 1;
+        }
+
+        // The active tab stays when it alone doesn't fit beside the button but half of it does, its title then cut short.
+        #{$row} #{$tab}:not(.overflowed) {
+            flex-shrink: 1;
+            min-width: 0;
+
+            .tab-text {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        #{$tab}.overflowed {
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline-start: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    }
+
+    .more {
+        display: flex;
+        flex: none;
+        padding-bottom: 2px;
+    }
+
+    .more-button {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        border: 0;
+        margin: 0;
+        white-space: nowrap;
+
+        // Beside the text without making the button taller than the tabs.
+        nb-icon {
+            margin-block: -0.5rem;
+        }
+    }
+
+    // `wrap`: the tabs share the row alike, each as tall as it, so their underlines line up, and no narrower than its
+    // longest word, which would run into the next tab: its icon on top, in line with the others', and its title centred
+    // in the room under it, wrapping onto more lines, as a phone's navigation has them.
+    &:not(.nowrap) #{$row} #{$tab} {
+        display: flex;
+        flex: 1 1 0;
+        min-width: min-content;
+    }
+
+    // Their sides are narrow, as their titles are centred in the room they share.
+    &:not(.nowrap) #{$row} #{$tab} .tab-link {
+        flex: 1 1 auto;
+        flex-direction: column;
+        padding-inline: 0.5rem;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.25rem;
+
+        :is(nb-icon, .tab-icon, .tab-count) {
+            align-self: center;
+            margin: 0;
+        }
+
+        // In the room under the icon, centred in it, so a title on one line is level with the middle of one on two.
+        .tab-text {
+            display: flex;
+            flex: 1 1 auto;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        // Under its icon rather than after it, which the tabsets' rules for a title after an icon set apart.
+        :is(nb-icon, .tab-icon) + .tab-text {
+            margin-inline: 0;
+            @include nb-ltr(margin-left, 0);
+            @include nb-rtl(margin-right, 0);
+        }
+    }
+}

@@ -5,6 +5,7 @@ import { TABSET_ROUTES } from '../../../../../playground/src/playground/with-lay
 import { TabsetBadgeComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-badge.component'
 import { TabsetIconComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-icon.component'
 import { TabsetShowcaseComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-showcase.component'
+import { TabsetOverflowComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-overflow.component'
 import { TabsetWidthComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-width.component'
 import { TabsetDisabledComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-disabled.component'
 import { TabsetTemplateTitleComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-template-title.component'
@@ -32,6 +33,9 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         @case ('tabset/tabset-showcase.component') {
           <nb-tabset-showcase />
         }
+        @case ('tabset/tabset-overflow.component') {
+          <nb-tabset-overflow />
+        }
         @case ('tabset/tabset-width.component') {
           <nb-tabset-width />
         }
@@ -51,6 +55,7 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         TabsetBadgeComponent,
         TabsetIconComponent,
         TabsetShowcaseComponent,
+        TabsetOverflowComponent,
         TabsetWidthComponent,
         TabsetDisabledComponent,
         TabsetTemplateTitleComponent

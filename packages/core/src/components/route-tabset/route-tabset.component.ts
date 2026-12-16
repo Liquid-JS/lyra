@@ -6,6 +6,9 @@ import { filter } from 'rxjs/operators'
 
 import { NbBadgeComponent } from '../badge/badge.component'
 import { belowBreakpoint } from '../shared/breakpoint'
+import { scrollEdges } from '../shared/scroll-edges'
+import { overflowMore } from '../shared/overflow-more'
+import type { NbTabsetOverflow } from '../tabset/tabset.component'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NbComponentOrCustomStatus } from '../component-status'
@@ -117,7 +120,11 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * ```
  *
  * `showIcons="false"` leaves the tabs' icons out, here the header's, so one list of tabs serves both. Tabs short of
- * room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that scrolls sideways.
+ * room stay on one line that scrolls sideways, keeping the active tab in view: where they're cut off they fade out,
+ * and with a mouse a button at that edge scrolls on. `overflow` says what else they do, as a tabset's: with `more`,
+ * e.g. a header's links, those that don't fit go into a menu at the row's end, the active one staying in the row;
+ * with `wrap`, they share the row, their titles wrapping onto more lines, centred under first lines that line up, as
+ * a `bar`'s always do.
  *
  * Or the header's tabs fold into a menu button below a breakpoint, `collapse="menu" below="md"`: at the header's end,
  * after its calls to action, with the page dimmed under the open menu, unless `backdrop="false"`. The menu is a
@@ -202,7 +209,10 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
         '[class.full-width]': 'fullWidth()',
         '[class.appearance-bar]': 'appearance() === \'bar\'',
         '[class.collapsed]': 'collapsed()',
-        '[class.nowrap]': '!wrap()'
+        '[class.nowrap]': 'overflowing() !== \'wrap\'',
+        '[class.overflow-more]': 'overflowing() === \'more\'',
+        '[class.clip-start]': 'edges.start()',
+        '[class.clip-end]': 'edges.end()'
     }
 })
 export class NbRouteTabsetComponent {
@@ -228,10 +238,10 @@ export class NbRouteTabsetComponent {
     readonly showIcons = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
 
     /**
-     * Whether its tabs wrap their titles onto more lines when they don't fit; without, they stay on one line that
-     * scrolls sideways, keeping the active tab in view.
+     * What it does with tabs that don't fit: `scroll` sideways on one line, the default, move them into a `more` menu,
+     * or `wrap` their titles. A `bar`'s tabs always wrap, sharing its width.
      */
-    readonly wrap = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
+    readonly overflow = input<NbTabsetOverflow>('scroll')
 
     /** `tabs`, the default, or `bar`: a phone's navigation along the bottom, its tabs sharing the width. */
     readonly appearance = input<NbRouteTabsetAppearance>('tabs')
@@ -259,6 +269,31 @@ export class NbRouteTabsetComponent {
     protected readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef)
     protected readonly injector = inject(Injector)
 
+    /** What the tabs do that don't fit, a `bar`'s wrapping. */
+    protected readonly overflowing = computed(() => (this.appearance() === 'bar' ? 'wrap' : this.overflow()))
+
+    private readonly list = viewChild<ElementRef<HTMLElement>>('list')
+    private readonly more = viewChild<ElementRef<HTMLElement>>('more')
+
+    /** The tab whose route is the page's, by index, as its link says. */
+    protected readonly activeIndex = signal(-1)
+
+    /** Where the tabs on one line are cut off, for the buttons that scroll them on. */
+    protected readonly edges = scrollEdges(() => (this.overflowing() === 'scroll' ? this.list()?.nativeElement : undefined))
+
+    /** The tabs that don't fit, by index, with `overflow="more"`. */
+    protected readonly hidden = overflowMore(
+        () => (this.overflowing() === 'more' ? this.list()?.nativeElement : undefined),
+        () => this.more()?.nativeElement,
+        () => this.activeIndex()
+    )
+
+    /** The tabs that don't fit, as the menu's items. */
+    protected readonly moreItems = computed<NbMenuItem[]>(() => {
+        const hidden = this.hidden()
+        return this.tabs().filter((tab, index) => hidden.has(index) && this.usable(tab)).map((tab) => this.menuItem(tab))
+    })
+
     /** The menu the tabs fold into, once it has loaded. */
     protected readonly menu = viewChild<NbContextMenuDirective>('menu')
 
@@ -285,13 +320,14 @@ export class NbRouteTabsetComponent {
 
         // On one line, the active tab is in view once the router has gone to its route.
         this.router.events.pipe(filter((event) => event instanceof NavigationEnd), takeUntilDestroyed()).subscribe(() => {
-            if (!this.wrap()) {
+            if (this.overflowing() === 'scroll') {
                 afterNextRender(() => this.hostElement.nativeElement.querySelector('.route-tab.active')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }), { injector: this.injector })
             }
         })
     }
     protected readonly texts = injectNbTexts('routeTabset', () => ({
-        menu: $localize`:@@nb.routeTabset.menu:Menu`
+        menu: $localize`:@@nb.routeTabset.menu:Menu`,
+        more: $localize`:@@nb.routeTabset.more:More`
     }))
 
     protected readonly narrow = belowBreakpoint(() => this.below())
@@ -300,27 +336,41 @@ export class NbRouteTabsetComponent {
     readonly collapsed = computed(() => this.collapse() === 'menu' && this.narrow())
 
     /** The tabs as the menu's items, where they're folded into one. */
-    protected readonly menuItems = computed<NbMenuItem[]>(() =>
-        this.tabs()
-            .filter((tab) => !tab.disabled && (!!tab.url || (tab.route !== undefined && tab.route !== null)))
-            .map((tab) => ({
-                title: tab.title ?? '',
-                icon: this.showIcons() ? tab.icon : undefined,
-                // A `url` tab is a plain link in the menu too.
-                ...(tab.url
-                    ? { url: tab.url, target: tab.target }
-                    : {
-                        link: this.linkOf(tab),
-                        // Marked as the tab is: a section's tab, `{ paths: 'subset' }`, also on its pages below.
-                        pathMatch: activeLinkOptionsOf(this.activeLinkOptions(), tab.activeLinkOptions).paths === 'subset' ? 'prefix' as const : 'full' as const,
-                        queryParams: tab.queryParams ?? undefined,
-                        queryParamsHandling: tab.queryParamsHandling ?? undefined,
-                        fragment: tab.fragment
-                    }),
-                data: tab,
-                ...(tab.badgeText || tab.badgeDot ? { badge: { text: tab.badgeText, status: tab.badgeStatus ?? 'basic', dotMode: tab.badgeDot } } : {})
-            }))
-    )
+    protected readonly menuItems = computed<NbMenuItem[]>(() => this.tabs().filter((tab) => this.usable(tab)).map((tab) => this.menuItem(tab)))
+
+    /** Whether a tab can be a menu item: a link that isn't disabled. */
+    private usable(tab: NbRouteTab): boolean {
+        return !tab.disabled && (!!tab.url || (tab.route !== undefined && tab.route !== null))
+    }
+
+    /** A tab as a menu's item. */
+    private menuItem(tab: NbRouteTab): NbMenuItem {
+        return {
+            title: tab.title ?? '',
+            icon: this.showIcons() ? tab.icon : undefined,
+            // A `url` tab is a plain link in the menu too.
+            ...(tab.url
+                ? { url: tab.url, target: tab.target }
+                : {
+                    link: this.linkOf(tab),
+                    // Marked as the tab is: a section's tab, `{ paths: 'subset' }`, also on its pages below.
+                    pathMatch: activeLinkOptionsOf(this.activeLinkOptions(), tab.activeLinkOptions).paths === 'subset' ? 'prefix' as const : 'full' as const,
+                    queryParams: tab.queryParams ?? undefined,
+                    queryParamsHandling: tab.queryParamsHandling ?? undefined,
+                    fragment: tab.fragment
+                }),
+            data: tab,
+            ...(tab.badgeText || tab.badgeDot ? { badge: { text: tab.badgeText, status: tab.badgeStatus ?? 'basic', dotMode: tab.badgeDot } } : {})
+        }
+    }
+
+    protected onActiveChange(index: number, active: boolean) {
+        if (active) {
+            this.activeIndex.set(index)
+        } else if (untracked(this.activeIndex) === index) {
+            this.activeIndex.set(-1)
+        }
+    }
 
     protected linkOf(tab: NbRouteTab): string {
         const route = tab.route

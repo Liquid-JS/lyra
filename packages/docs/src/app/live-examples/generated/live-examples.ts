@@ -273,6 +273,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'tabset/tabset-badge.component',
     'tabset/tabset-icon.component',
     'tabset/tabset-showcase.component',
+    'tabset/tabset-overflow.component',
     'tabset/tabset-width.component',
     'tabset/tabset-disabled.component',
     'tabset/tabset-template-title.component',

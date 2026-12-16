@@ -8,8 +8,8 @@ import { NbRouteTab, NbRouteTabsetComponent, provideNbTheme } from '@liquid-js/l
     // The theme applies in an element with its class.
     template: `
         <div class="nb-theme-default">
-            <nb-route-tabset class="divided" [tabs]="tabs" outlet="false" />
-            <nb-route-tabset class="plain" [tabs]="tabs" outlet="false" style="--route-tabset-divider-width: 0px" />
+            <nb-route-tabset class="divided" [tabs]="tabs" outlet="false" overflow="wrap" />
+            <nb-route-tabset class="plain" [tabs]="tabs" outlet="false" overflow="wrap" style="--route-tabset-divider-width: 0px" />
         </div>
     `,
     styleUrl: './route-tabset-divider.spec.scss',
@@ -24,7 +24,7 @@ class RouteDividerHostComponent {
 }
 
 describe('A route tabset\'s divider', () => {
-    it('should run under the tabs, which sit on the list when there is none', async () => {
+    it('should run under wrapping tabs, which sit on the list when there is none', async () => {
         TestBed.configureTestingModule({ providers: [provideNbTheme(), provideRouter([])] })
         const fixture = TestBed.createComponent(RouteDividerHostComponent)
         document.body.appendChild(fixture.nativeElement)

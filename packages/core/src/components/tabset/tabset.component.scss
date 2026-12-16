@@ -1,13 +1,15 @@
 @use "../../styles/theming" as *;
+@use "../shared/tab-overflow" as *;
 
 :host {
     display: block;
 
-    &.full-width .tabset {
-        justify-content: space-around;
+    // The tabs share the width, as space around each; past it, from the start, so the first is in view.
+    &.full-width .tabset .tab {
+        margin-inline: auto;
     }
 
-    // On one line that scrolls sideways, e.g. a phone's days of the week, rather than shrinking its tabs.
+    // On one line that scrolls sideways, rather than shrinking its tabs.
     // The scrolling list would clip the active tab's underline where it runs past the divider, so the list takes in
     // the 2px it runs past, and draws the divider in its place (see the theme).
     // Its own block, so the list's negative margin shortens it, as the wrapping list's underline runs past it.
@@ -47,7 +49,7 @@
         margin: 0;
         padding: 0;
 
-        // Tabs shrink, their labels wrapping, rather than run past a narrow tabset.
+        // With `overflow="wrap"`, tabs shrink, their labels wrapping, rather than run past a narrow tabset.
         .tab {
             flex: 0 1 auto;
             min-width: 0;
@@ -93,4 +95,9 @@
             }
         }
     }
+}
+
+// After the rules above, which it adapts to the tabset's `overflow`.
+:host {
+    @include nb-tab-overflow(".tabset", ".tab");
 }

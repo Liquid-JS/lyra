@@ -144,6 +144,8 @@ export interface NbTexts {
     routeTabset: {
     /** Label of the button that opens the tabs as a menu, where they fold into one. */
         menu: string
+        /** Text of the button that opens the tabs that don't fit as a menu, with `overflow="more"`. */
+        more: string
     }
     search: {
     /** Placeholder of the search field. */
@@ -159,6 +161,10 @@ export interface NbTexts {
     spinner: {
     /** Shown with the spinner. */
         message: string
+    }
+    tabset: {
+    /** Text of the button that opens the tabs that don't fit as a menu, with `overflow="more"`. */
+        more: string
     }
     tag: {
     /** Label of the button that removes a tag outside a tag list, given its text. */

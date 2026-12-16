@@ -8,12 +8,12 @@ const DAYS = ['Monday 23', 'Tuesday 24', 'Wednesday 25', 'Thursday 26', 'Friday 
 
 @Component({
     template: `
-    <nb-tabset class="wrapping" style="width: 12rem">
+    <nb-tabset class="wrapping" overflow="wrap" style="width: 12rem">
       @for (day of days; track day) {
         <nb-tab [tabTitle]="day">{{ day }}</nb-tab>
       }
     </nb-tabset>
-    <nb-tabset class="scrolling" wrap="false" style="width: 12rem">
+    <nb-tabset class="scrolling" style="width: 12rem">
       @for (day of days; track day) {
         <nb-tab [tabTitle]="day">{{ day }}</nb-tab>
       }
@@ -26,7 +26,7 @@ class TabsetWrapHostComponent {
 }
 
 describe('NbTabsetComponent wrap', () => {
-    it('should keep its tabs on one line that scrolls, with the selected tab in view, with wrap off', async () => {
+    it('should keep its tabs on one line that scrolls, with the selected tab in view, unless they wrap', async () => {
         TestBed.configureTestingModule({ providers: [provideNbTheme(), provideRouter([])] })
         const fixture = TestBed.createComponent(TabsetWrapHostComponent)
         document.body.appendChild(fixture.nativeElement)

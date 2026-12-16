@@ -1633,6 +1633,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Tabset Test'
             },
             {
+                path: 'tabset-overflow.component',
+                link: '/tabset/tabset-overflow.component',
+                component: 'TabsetOverflowComponent',
+                name: 'Tabset Overflow'
+            },
+            {
                 path: 'tabset-width.component',
                 link: '/tabset/tabset-width.component',
                 component: 'TabsetWidthComponent',

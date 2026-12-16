@@ -1,16 +1,23 @@
 import { delay, filter, map } from 'rxjs/operators'
 import {
     afterRenderEffect,
+    afterNextRender,
     AfterContentInit,
     Component,
+    computed,
     contentChild,
     contentChildren,
     DestroyRef,
+    effect,
     ElementRef,
     inject,
+    Injector,
     input,
     linkedSignal,
-    output
+    output,
+    signal,
+    untracked,
+    viewChild
 } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { ActivatedRoute } from '@angular/router'
@@ -19,12 +26,27 @@ import { NgTemplateOutlet } from '@angular/common'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { nbSwipeAcross } from '../shared/swipe-across'
+import { scrollEdges } from '../shared/scroll-edges'
+import { overflowMore } from '../shared/overflow-more'
+import { NbContextMenuDirective } from '../context-menu/context-menu.directive'
+import { NbMenuItem, NbMenuService } from '../menu/menu.service'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NbBadgePosition, NbBadgeComponent } from '../badge/badge.component'
 import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
+import { NbButtonComponent } from '../button/button.component'
 import { NbTabTitleDirective } from './tab-title.directive'
 import { NbTabContentDirective } from './tab-content.directive'
 
 let lastTabId = 0
+let nextMenuId = 0
+
+declare const $localize: NbLocalize
+
+/**
+ * What a tabset does with tabs that don't fit its row: `scroll` sideways on one line, move them into a `more` menu at
+ * the row's end, or `wrap` their titles as they share the row.
+ */
+export type NbTabsetOverflow = 'scroll' | 'more' | 'wrap'
 
 /**
  * A tab of an `nb-tabset`: its title, icon and badge, and its content.
@@ -150,8 +172,14 @@ export class NbTabComponent {
  * With `fullWidth`, the tabs share the width of the tabset:
  * @stacked-example(Full Width, tabset/tabset-width.component)
  *
- * Tabs short of room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that
- * scrolls sideways, keeping the selected tab in view, e.g. a phone's days of the week. In a card, a tab's content is
+ * Tabs short of room stay on one line that scrolls sideways, keeping the selected tab in view, e.g. a phone's days of
+ * the week: where they're cut off they fade out, and with a mouse a button at that edge scrolls on. `overflow` says
+ * what else they do: with `more`, those that don't fit go into a menu at the row's end, the selected one staying in
+ * the row; with `wrap`, they share the row, their titles wrapping onto more lines, centred under first lines that
+ * line up.
+ * @stacked-example(Overflow, tabset/tabset-overflow.component)
+ *
+ * In a card, a tab's content is
  * padded by the card's `card-padding`, to line up with its header: the tabset's `tabset-content-padding` and
  * `tabset-content-small-padding` are the card's, unless set on the tabset itself, e.g. `--tabset-content-padding: 0`
  * for a table reaching the card's edges.
@@ -246,10 +274,13 @@ export class NbTabComponent {
     selector: 'nb-tabset',
     styleUrls: ['./tabset.component.scss'],
     templateUrl: './tabset.component.html',
-    imports: [NbIconComponent, NgTemplateOutlet, NbBadgeComponent],
+    imports: [NbIconComponent, NgTemplateOutlet, NbBadgeComponent, NbButtonComponent, NbContextMenuDirective],
     host: {
         '[class.full-width]': 'fullWidth()',
-        '[class.nowrap]': '!wrap()'
+        '[class.nowrap]': 'overflow() !== \'wrap\'',
+        '[class.overflow-more]': 'overflow() === \'more\'',
+        '[class.clip-start]': 'edges.start()',
+        '[class.clip-end]': 'edges.end()'
     }
 })
 export class NbTabsetComponent implements AfterContentInit {
@@ -263,10 +294,46 @@ export class NbTabsetComponent implements AfterContentInit {
     readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /**
-     * Whether its tabs wrap their titles onto more lines when they don't fit; without, they stay on one line that
-     * scrolls sideways.
+     * What it does with tabs that don't fit: `scroll` sideways on one line, the default, move them into a `more` menu,
+     * or `wrap` their titles.
      */
-    readonly wrap = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
+    readonly overflow = input<NbTabsetOverflow>('scroll')
+
+    private readonly list = viewChild.required<ElementRef<HTMLElement>>('list')
+    private readonly more = viewChild<ElementRef<HTMLElement>>('more')
+
+    /** The menu of the tabs that don't fit, once it has loaded. */
+    protected readonly menu = viewChild<NbContextMenuDirective>('menu')
+
+    /** The More button was pressed before the menu loaded. */
+    protected readonly menuRequested = signal(false)
+
+    /** The tag of the menu of the tabs that don't fit, whose picks are its tabs. */
+    protected readonly menuTag = `nb-tabset-menu-${nextMenuId++}`
+
+    private readonly injector = inject(Injector)
+
+    protected readonly texts = injectNbTexts('tabset', () => ({
+        more: $localize`:@@nb.tabset.more:More`
+    }))
+
+    /** Where the tabs on one line are cut off, for the buttons that scroll them on. */
+    protected readonly edges = scrollEdges(() => (this.overflow() === 'scroll' ? this.list().nativeElement : undefined))
+
+    /** The tabs that don't fit, by index, with `overflow="more"`. */
+    protected readonly hidden = overflowMore(
+        () => (this.overflow() === 'more' ? this.list().nativeElement : undefined),
+        () => this.more()?.nativeElement,
+        () => this.tabs().findIndex((tab) => tab.isActive())
+    )
+
+    /** The tabs that don't fit, as the menu's items. */
+    protected readonly moreItems = computed<NbMenuItem[]>(() => {
+        const hidden = this.hidden()
+        return this.tabs()
+            .filter((tab, index) => hidden.has(index) && !tab.disabled())
+            .map((tab) => ({ title: tab.tabTitle() ?? '', icon: tab.tabIcon(), data: tab }))
+    })
 
     /** A route param the tabset selects the tab by: the tab whose `route` is its value. */
     readonly routeParam = input<string>()
@@ -281,18 +348,35 @@ export class NbTabsetComponent implements AfterContentInit {
     readonly tabChange = output<NbTabComponent>()
 
     constructor() {
+        effect(() => {
+            const menu = this.menu()
+            if (menu && untracked(this.menuRequested)) {
+                this.menuRequested.set(false)
+                afterNextRender(() => menu.show(), { injector: this.injector })
+            }
+        })
+
+        // A tab picked from the menu of those that don't fit is selected.
+        inject(NbMenuService)
+            .onItemClick()
+            .pipe(
+                filter(({ tag }) => tag === this.menuTag),
+                takeUntilDestroyed()
+            )
+            .subscribe(({ item }) => this.selectTab(item.data as NbTabComponent))
+
         // Swiping the content, not the tabs, which scroll sideways on one line.
         afterRenderEffect((onCleanup) => {
             if (!this.swipe()) {
                 return
             }
             const host = this.hostElement.nativeElement
-            const list = host.querySelector(':scope > .tabset')
+            const list = this.list().nativeElement
             onCleanup(
                 nbSwipeAcross(host, {
                     next: () => this.selectBeside(1),
                     previous: () => this.selectBeside(-1),
-                    ignore: (target) => !!list?.contains(target)
+                    ignore: (target) => list.contains(target)
                 })
             )
         })
@@ -320,7 +404,7 @@ export class NbTabsetComponent implements AfterContentInit {
             this.tabs().forEach((tab) => tab.isActive.set(tab === selectedTab))
             this.tabChange.emit(selectedTab)
             // On one line, the selected tab is in view, as the tabs scroll rather than wrap.
-            if (!this.wrap()) {
+            if (this.overflow() === 'scroll') {
                 this.hostElement.nativeElement.querySelector(`[id="${selectedTab.labelId}"]`)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
             }
         }
@@ -356,7 +440,7 @@ export class NbTabsetComponent implements AfterContentInit {
         if (!list || event.target !== current) {
             return
         }
-        const elements = Array.from(list.querySelectorAll<HTMLElement>(':scope > [role="tab"]:not([aria-disabled="true"])'))
+        const elements = Array.from(list.querySelectorAll<HTMLElement>(':scope > [role="tab"]:not([aria-disabled="true"], .overflowed)'))
         const index = elements.indexOf(current)
         const step = getComputedStyle(list).direction === 'rtl' ? -1 : 1
         const targets: Record<string, HTMLElement | undefined> = {

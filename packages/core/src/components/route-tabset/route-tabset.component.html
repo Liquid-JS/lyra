@@ -28,57 +28,119 @@
 </button>
 }
 } @else {
-<ul class="route-tabset">
-    @for (tab of tabs(); track $index) {
-    @if (tab.disabled) {
-    <li [class.responsive]="tab.responsive"
-        class="route-tab disabled"
-        tabindex="-1">
-        <a tabindex="-1"
-            class="tab-link">
-            <ng-container [ngTemplateOutlet]="content"
-                [ngTemplateOutletContext]="{ $implicit: tab }" />
-        </a>
-    </li>
-    } @else if (tab.url) {
-    <!-- A plain link, e.g. to a page outside the app: it opens as any link does, and is never the active tab. -->
-    <li [class.responsive]="tab.responsive"
-        class="route-tab">
-        <a (click)="selectTab(tab)"
-            tabindex="0"
-            [attr.href]="tab.url"
-            [attr.target]="tab.target"
-            class="tab-link">
-            <ng-container [ngTemplateOutlet]="content"
-                [ngTemplateOutletContext]="{ $implicit: tab }" />
-        </a>
-    </li>
-    } @else {
-    <li routerLinkActive="active"
-        [routerLinkActiveOptions]="activeLinkOptions() | nbActiveLinkOptions : tab.activeLinkOptions"
-        [class.responsive]="tab.responsive"
-        class="route-tab">
-        <a (click)="selectTab(tab)"
-            tabindex="0"
-            routerLinkActive
-            ariaCurrentWhenActive="page"
+<div class="scroll-row">
+    <ul #list
+        class="route-tabset">
+        @for (tab of tabs(); track $index) {
+        @if (tab.disabled) {
+        <li [class.responsive]="tab.responsive"
+            [class.overflowed]="hidden().has($index)"
+            class="route-tab disabled"
+            tabindex="-1">
+            <a tabindex="-1"
+                class="tab-link">
+                <ng-container [ngTemplateOutlet]="content"
+                    [ngTemplateOutletContext]="{ $implicit: tab }" />
+            </a>
+        </li>
+        } @else if (tab.url) {
+        <!-- A plain link, e.g. to a page outside the app: it opens as any link does, and is never the active tab. -->
+        <li [class.responsive]="tab.responsive"
+            [class.overflowed]="hidden().has($index)"
+            class="route-tab">
+            <a (click)="selectTab(tab)"
+                tabindex="0"
+                [attr.href]="tab.url"
+                [attr.target]="tab.target"
+                class="tab-link">
+                <ng-container [ngTemplateOutlet]="content"
+                    [ngTemplateOutletContext]="{ $implicit: tab }" />
+            </a>
+        </li>
+        } @else {
+        <li routerLinkActive="active"
             [routerLinkActiveOptions]="activeLinkOptions() | nbActiveLinkOptions : tab.activeLinkOptions"
-            [routerLink]="tab.route"
-            [queryParams]="tab.queryParams"
-            [queryParamsHandling]="tab.queryParamsHandling"
-            [fragment]="tab.fragment"
-            [preserveFragment]="tab.preserveFragment"
-            [skipLocationChange]="tab.skipLocationChange"
-            [replaceUrl]="tab.replaceUrl"
-            [state]="tab.state"
-            class="tab-link">
-            <ng-container [ngTemplateOutlet]="content"
-                [ngTemplateOutletContext]="{ $implicit: tab }" />
-        </a>
-    </li>
+            (isActiveChange)="onActiveChange($index, $event)"
+            [class.responsive]="tab.responsive"
+            [class.overflowed]="hidden().has($index)"
+            class="route-tab">
+            <a (click)="selectTab(tab)"
+                tabindex="0"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="activeLinkOptions() | nbActiveLinkOptions : tab.activeLinkOptions"
+                [routerLink]="tab.route"
+                [queryParams]="tab.queryParams"
+                [queryParamsHandling]="tab.queryParamsHandling"
+                [fragment]="tab.fragment"
+                [preserveFragment]="tab.preserveFragment"
+                [skipLocationChange]="tab.skipLocationChange"
+                [replaceUrl]="tab.replaceUrl"
+                [state]="tab.state"
+                class="tab-link">
+                <ng-container [ngTemplateOutlet]="content"
+                    [ngTemplateOutletContext]="{ $implicit: tab }" />
+            </a>
+        </li>
+        }
+        }
+    </ul>
+    @if (hidden().size) {
+    <!-- The tabs that don't fit, as a menu, which loads once the page is idle or the button is used. -->
+    <div #more
+        class="more">
+        @defer (on idle, interaction) {
+        <button type="button"
+            class="tab-link more-button"
+            [nbContextMenu]="moreItems()"
+            [nbContextMenuTag]="menuTag"
+            [nbContextMenuBackdrop]="false"
+            #menu="nbContextMenu">
+            <span class="tab-text">{{ texts().more }}</span>
+            <nb-icon icon="chevron-down-outline"
+                pack="essentials" />
+        </button>
+        } @placeholder {
+        <button type="button"
+            class="tab-link more-button"
+            (click)="menuRequested.set(true)">
+            <span class="tab-text">{{ texts().more }}</span>
+            <nb-icon icon="chevron-down-outline"
+                pack="essentials" />
+        </button>
+        }
+    </div>
     }
+    <!-- For a mouse, at the edges where the tabs are cut off; the focus scrolls them as it moves along. -->
+    @if (edges.start()) {
+    <button nbButton
+        ghost
+        size="small"
+        status="basic"
+        type="button"
+        class="scroll-button start"
+        tabIndex="-1"
+        aria-hidden="true"
+        (click)="edges.scroll('start')">
+        <nb-icon icon="chevron-left-outline"
+            pack="essentials" />
+    </button>
     }
-</ul>
+    @if (edges.end()) {
+    <button nbButton
+        ghost
+        size="small"
+        status="basic"
+        type="button"
+        class="scroll-button end"
+        tabIndex="-1"
+        aria-hidden="true"
+        (click)="edges.scroll('end')">
+        <nb-icon icon="chevron-right-outline"
+            pack="essentials" />
+    </button>
+    }
+</div>
 }
 @if (outlet()) {
 <router-outlet />
