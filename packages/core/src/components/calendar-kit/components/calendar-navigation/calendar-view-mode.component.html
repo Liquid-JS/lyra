@@ -1,3 +1,12 @@
+<!-- The month apart from its year, so the month shortens where there's no room and the year still shows. -->
+<ng-template #text>
+    @if (getMonthAndYear(); as title) {
+    <span>{{ title.month }}</span><span class="calendar-view-mode-year">{{ ' ' + title.year }}</span>
+    } @else {
+    <span>{{ getText() }}</span>
+    }
+</ng-template>
+
 @if (changeable()) {
 <button type="button"
     nbButton
@@ -5,10 +14,10 @@
     ghost
     size="medium"
     status="basic">
-    <span class="calendar-view-mode-text">{{ getText() }}</span>
+    <span class="calendar-view-mode-text"><ng-container [ngTemplateOutlet]="text" /></span>
     <nb-icon [icon]="getIcon()"
         pack="essentials" />
 </button>
 } @else {
-<span class="calendar-view-mode-label">{{ getText() }}</span>
+<span class="calendar-view-mode-label"><ng-container [ngTemplateOutlet]="text" /></span>
 }

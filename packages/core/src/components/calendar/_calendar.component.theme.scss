@@ -1,6 +1,27 @@
 @use "../../styles/theming" as *;
 
+// The header's arrows as wide as a day, which narrows with the calendar, so they stay over the last two days of a week
+// and leave the month the room the days leave it.
+@mixin nb-calendar-arrows($day-width, $week-number-width: null) {
+    $beside-days: nb-theme(calendar-picker-padding-start) + " + " + nb-theme(calendar-picker-padding-end);
+    @if $week-number-width {
+        $week-numbers: nb-theme($week-number-width) + " + " + nb-theme(calendar-weeknumber-divider-width);
+        $beside-days: $beside-days + " + " + $week-numbers;
+    }
+
+    nb-card nb-calendar-pageable-navigation [nbButton] {
+        width: min(#{nb-theme($day-width)}, calc((100cqw - (#{$beside-days})) / 7));
+    }
+}
+
 @mixin nb-calendar-theme() {
+    // No wider than a row or grid that holds it either, where it would otherwise keep its full width: there, an item
+    // is at least as wide as its content.
+    nb-calendar,
+    nb-calendar-range {
+        max-width: 100%;
+    }
+
     nb-base-calendar {
         nb-card {
             background-color: nb-theme(calendar-background-color);
@@ -13,6 +34,23 @@
             // No wider than what holds it: its days narrow to fit, e.g. on a phone.
             max-width: 100%;
             overflow: hidden;
+
+            // What its days, and so its arrows, are measured by.
+            container-type: inline-size;
+        }
+
+        @include nb-calendar-arrows(calendar-day-cell-width);
+
+        &.has-week-number {
+            @include nb-calendar-arrows(calendar-day-cell-width, calendar-weeknumber-width);
+        }
+
+        &.size-large {
+            @include nb-calendar-arrows(calendar-day-cell-large-width);
+
+            &.has-week-number {
+                @include nb-calendar-arrows(calendar-day-cell-large-width, calendar-weeknumber-large-width);
+            }
         }
 
         nb-card-body {

@@ -1,0 +1,23 @@
+// The default theme's calendar with its header's buttons, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "calendar.component.theme" as calendar;
+@use "../calendar-kit/calendar-kit.theme" as kit;
+@use "../card/card.component.theme" as card;
+@use "../button/button.component.theme" as button;
+@use "../icon/icon.component.theme" as icon;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include card.nb-card-theme;
+    @include button.nb-buttons-theme;
+    @include icon.nb-icon-theme;
+    @include calendar.nb-calendar-theme;
+    @include kit.nb-calendar-kit-theme;
+}
+
+// Sized by their borders, as Lyra's global styles size every element.
+.row * {
+    box-sizing: border-box;
+}

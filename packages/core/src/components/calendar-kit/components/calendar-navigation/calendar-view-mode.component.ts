@@ -1,4 +1,5 @@
 import { Component, DestroyRef, inject, input, output } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
 import { NbCalendarViewMode, NbCalendarViewModeValues } from '../../model'
 import { NbCalendarYearModelService } from '../../services/calendar-year-model.service'
 import { NbDateService } from '../../services/date.service'
@@ -12,7 +13,7 @@ import { convertToBoolProperty, NbBooleanInput } from '../../../helpers'
 @Component({
     selector: 'nb-calendar-view-mode',
     templateUrl: './calendar-view-mode.component.html',
-    imports: [NbButtonComponent, NbIconComponent]
+    imports: [NbButtonComponent, NbIconComponent, NgTemplateOutlet]
 })
 export class NbCalendarViewModeComponent<D> {
     static ngAcceptInputType_viewMode: NbCalendarViewModeValues
@@ -48,6 +49,16 @@ export class NbCalendarViewModeComponent<D> {
             case NbCalendarViewMode.YEAR:
                 return `${this.getFirstYear(date)} - ${this.getLastYear(date)}`
         }
+    }
+
+    /** The month and the year apart, in the days' view. */
+    getMonthAndYear(): { month: string, year: number } | undefined {
+        const date = this.date()
+        if (!date || this.viewMode() !== NbCalendarViewMode.DATE) {
+            return undefined
+        }
+
+        return { month: this.dateService.getMonthName(date, 'wide'), year: this.dateService.getYear(date) }
     }
 
     getIcon(): string {

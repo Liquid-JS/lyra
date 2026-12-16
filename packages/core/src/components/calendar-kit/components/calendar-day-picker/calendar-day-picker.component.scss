@@ -2,6 +2,8 @@
     display: flex;
 }
 
+// The room the week numbers leave, its days narrowing to fit it rather than reaching past the calendar.
 .days-container {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
 }

@@ -77,12 +77,27 @@
         }
     }
 
+    .calendar-view-mode-text {
+        display: flex;
+    }
+
+    // Its first part, the month, shortens; the year after it stays whole.
     .calendar-view-mode-text,
     .calendar-view-mode-label {
         min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
         white-space: nowrap;
+
+        > :first-child {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    // With the space before it, which a row would drop.
+    .calendar-view-mode-year {
+        flex: none;
+        white-space: pre;
     }
 
     .calendar-view-mode-label {
