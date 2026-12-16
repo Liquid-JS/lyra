@@ -65,13 +65,13 @@
             left: calc(50% - #{$arrow-size});
         }
 
-        &.nb-overlay-bottom-start .arrow {
+        &.nb-overlay-bottom-end .arrow {
             top: calc(-1 * #{$arrow-size} + 1px);
             @include nb-ltr(right, $arrow-size);
             @include nb-rtl(left, $arrow-size);
         }
 
-        &.nb-overlay-bottom-end .arrow {
+        &.nb-overlay-bottom-start .arrow {
             top: calc(-1 * #{$arrow-size} + 1px);
             @include nb-ltr(left, $arrow-size);
             @include nb-rtl(right, $arrow-size);
@@ -83,13 +83,13 @@
             top: calc(50% - #{$arrow-size} * 0.5);
         }
 
-        &.nb-overlay-start-top .arrow {
+        &.nb-overlay-start-bottom .arrow {
             @include popover-arrow-at-end($arrow-size);
 
             bottom: $arrow-size;
         }
 
-        &.nb-overlay-start-bottom .arrow {
+        &.nb-overlay-start-top .arrow {
             @include popover-arrow-at-end($arrow-size);
 
             top: $arrow-size;
@@ -101,7 +101,7 @@
             transform: rotate(180deg);
         }
 
-        &.nb-overlay-top-start .arrow {
+        &.nb-overlay-top-end .arrow {
             bottom: calc(-1 * #{$arrow-size} + 1px);
             @include nb-ltr(right, $arrow-size);
             @include nb-rtl(left, $arrow-size);
@@ -109,7 +109,7 @@
             transform: rotate(180deg);
         }
 
-        &.nb-overlay-top-end .arrow {
+        &.nb-overlay-top-start .arrow {
             bottom: calc(-1 * #{$arrow-size} + 1px);
             @include nb-ltr(left, $arrow-size);
             @include nb-rtl(right, $arrow-size);
@@ -123,13 +123,13 @@
             top: calc(50% - #{$arrow-size} * 0.5);
         }
 
-        &.nb-overlay-end-top .arrow {
+        &.nb-overlay-end-bottom .arrow {
             @include popover-arrow-at-start($arrow-size);
 
             bottom: $arrow-size;
         }
 
-        &.nb-overlay-end-bottom .arrow {
+        &.nb-overlay-end-top .arrow {
             @include popover-arrow-at-start($arrow-size);
 
             top: $arrow-size;

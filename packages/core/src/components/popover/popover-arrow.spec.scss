@@ -1,0 +1,27 @@
+// The popover's theme, which places its arrow; the tooltip's arrow is in its component's styles.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "./popover.component.theme" as popover;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include popover.nb-popover-theme;
+}
+
+.arrow-host {
+    display: flex;
+    justify-content: center;
+    padding: 12rem;
+}
+
+.arrow-host button {
+    inline-size: 3rem;
+    block-size: 3rem;
+    padding: 0;
+}
+
+.arrow-content {
+    inline-size: 12rem;
+    block-size: 5rem;
+}

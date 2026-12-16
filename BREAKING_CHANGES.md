@@ -26,6 +26,8 @@ lists every change in detail.
 - **lyr-core**: has no schematics; `ng add @liquid-js/lyra` sets Lyra up instead of `ng add @liquid-js/lyr-core`
 - **lyr-core**: a popover is disabled by `nbPopoverDisabled` alone, not the tooltip's `nbTooltipDisabled`;
   `NbWindowRef.componentInstance` is `componentRef?.instance`
+- **lyr-core**: a popover's, tooltip's or context menu's corner placement names the edge it lines up with, as Floating
+  UI does: `bottom-start` lines up with the host's start; swap `-start`/`-end` and `-top`/`-bottom` to keep the old place
 - **lyr-icons**: replace the separate icon packages with Lyra's own pack, `provideNbIcons()`
 - **lyr-icons**: load each icon the first time it's shown; `NbIconLibraries.getSvgIcon()` finds it once loaded
 - **lyr-date-fns**: require `date-fns` 4

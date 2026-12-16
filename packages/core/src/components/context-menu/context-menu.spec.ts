@@ -270,7 +270,7 @@ describe('Directive: NbContextMenuDirective', () => {
             expect(document.activeElement).toBe(button)
         })
 
-        it('should line a corner menu up with the host: bottom-start with its end, bottom-end with its start', async () => {
+        it('should line a corner menu up with the host: bottom-start with its start, bottom-end with its end', async () => {
             fixture = TestBed.createComponent(NbContextMenuBindingsTestComponent)
             fixture.componentInstance.adjustment.set(NbAdjustment.NOOP)
             fixture.detectChanges()
@@ -278,7 +278,7 @@ describe('Directive: NbContextMenuDirective', () => {
             button.style.width = '200px'
             button.style.marginInlineStart = '200px'
 
-            for (const [position, edge] of [[NbPosition.BOTTOM_START, 'right'], [NbPosition.BOTTOM_END, 'left']] as const) {
+            for (const [position, edge] of [[NbPosition.BOTTOM_START, 'left'], [NbPosition.BOTTOM_END, 'right']] as const) {
                 fixture.componentInstance.position.set(position)
                 fixture.detectChanges()
                 fixture.componentInstance.contextMenu().show()

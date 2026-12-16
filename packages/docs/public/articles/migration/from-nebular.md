@@ -473,6 +473,10 @@ in the [icon browser](icons/browse-icons).
     it to a signal instead of assigning it and calling `rebuild()`.
   - The popover reads only `nbPopoverDisabled`; it used to read the tooltip's `nbTooltipDisabled` too, by mistake.
   - `NbTooltipDirective.context` is a computed signal.
+  - A corner placement names the edge the overlay lines up with, as Floating UI and CSS anchor positioning do:
+    `bottom-start` lines up with the host's start, where Nebular's lined up with its end. To keep where an overlay
+    opens, swap `-start` and `-end`, and `-top` and `-bottom`, in its corner placement, and in styles that select the
+    `nb-overlay-*` corner classes.
   - The popover, tooltip and context menu components take their content, context and position as signal inputs.
   - `NbPositionedContainerComponent` binds one position class instead of the `top`, `left` and similar getters.
 - `NbOverlayContainerComponent`'s `isAttached`, `content` and `isStringContent` are signals, and `portalOutlet` is a

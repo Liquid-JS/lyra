@@ -69,9 +69,8 @@ let lastContextMenuId = 0
  * @stacked-example(Menu item click, context-menu/context-menu-click.component)
  *
  * `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
- * or at a corner, which names the side and then the way the menu reaches from there: `bottom-start` lines the menu up
- * with the host's end and reaches toward its start, e.g. for a button at the end of a row, and `bottom-end` the other
- * way:
+ * or at a corner, which names the side and then the edge the menu lines up with: `bottom-start` lines the menu up
+ * with the host's start, and `bottom-end` with its end, e.g. for a button at the end of a row:
  *
  * ```html
  * <button [nbContextMenu]="items" nbContextMenuPlacement="right"></button>
@@ -128,7 +127,7 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
 
     /**
      * Where the menu opens, relative to the host: `bottom` (default), `top`, `start`, `end`, `left`, `right`, or a
-     * corner such as `bottom-start`, below the host and reaching from its end toward its start.
+     * corner such as `bottom-start`, below the host and lined up with its start.
      */
     readonly position = input<NbPosition, NbPositionValues>(NbPosition.BOTTOM, {
         alias: 'nbContextMenuPlacement',

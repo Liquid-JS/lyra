@@ -98,7 +98,7 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
 
     /**
      * The side of the host the tooltip opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a
-     * corner such as `top-start`, above the host and reaching from its end toward its start, or `end-bottom`.
+     * corner such as `top-start`, above the host and lined up with its start, or `end-bottom`.
      */
     readonly position = input<NbPosition, NbPositionValues>(NbPosition.TOP, {
         alias: 'nbTooltipPlacement',

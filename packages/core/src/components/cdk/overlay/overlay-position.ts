@@ -75,14 +75,14 @@ const POSITIONS: NbPositionGrid = {
     [NbPosition.END](offset: number) {
         return this[NbPosition.RIGHT](offset)
     },
-    [NbPosition.END_TOP]: (offset: number) => ({ originX: 'end', originY: 'bottom', overlayX: 'start', overlayY: 'bottom', offsetX: offset }),
-    [NbPosition.END_BOTTOM]: (offset: number) => ({ originX: 'end', originY: 'top', overlayX: 'start', overlayY: 'top', offsetX: offset }),
-    [NbPosition.BOTTOM_START]: (offset: number) => ({ originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: offset }),
-    [NbPosition.BOTTOM_END]: (offset: number) => ({ originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: offset }),
-    [NbPosition.START_TOP]: (offset: number) => ({ originX: 'start', originY: 'bottom', overlayX: 'end', overlayY: 'bottom', offsetX: -offset }),
-    [NbPosition.START_BOTTOM]: (offset: number) => ({ originX: 'start', originY: 'top', overlayX: 'end', overlayY: 'top', offsetX: -offset }),
-    [NbPosition.TOP_START]: (offset: number) => ({ originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -offset }),
-    [NbPosition.TOP_END]: (offset: number) => ({ originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -offset })
+    [NbPosition.END_BOTTOM]: (offset: number) => ({ originX: 'end', originY: 'bottom', overlayX: 'start', overlayY: 'bottom', offsetX: offset }),
+    [NbPosition.END_TOP]: (offset: number) => ({ originX: 'end', originY: 'top', overlayX: 'start', overlayY: 'top', offsetX: offset }),
+    [NbPosition.BOTTOM_END]: (offset: number) => ({ originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: offset }),
+    [NbPosition.BOTTOM_START]: (offset: number) => ({ originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: offset }),
+    [NbPosition.START_BOTTOM]: (offset: number) => ({ originX: 'start', originY: 'bottom', overlayX: 'end', overlayY: 'bottom', offsetX: -offset }),
+    [NbPosition.START_TOP]: (offset: number) => ({ originX: 'start', originY: 'top', overlayX: 'end', overlayY: 'top', offsetX: -offset }),
+    [NbPosition.TOP_END]: (offset: number) => ({ originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -offset }),
+    [NbPosition.TOP_START]: (offset: number) => ({ originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -offset })
 }
 
 const RTL_PHYSICAL_POSITIONS: NbPositionGrid = {
@@ -99,31 +99,31 @@ const RTL_PHYSICAL_POSITIONS: NbPositionGrid = {
 
 const COUNTER_CLOCKWISE_POSITIONS = [
     NbPosition.TOP,
-    NbPosition.TOP_END,
     NbPosition.TOP_START,
+    NbPosition.TOP_END,
     NbPosition.START,
-    NbPosition.START_TOP,
     NbPosition.START_BOTTOM,
+    NbPosition.START_TOP,
     NbPosition.BOTTOM,
-    NbPosition.BOTTOM_START,
     NbPosition.BOTTOM_END,
+    NbPosition.BOTTOM_START,
     NbPosition.END,
-    NbPosition.END_BOTTOM,
-    NbPosition.END_TOP
+    NbPosition.END_TOP,
+    NbPosition.END_BOTTOM
 ]
 const CLOCKWISE_POSITIONS = [
     NbPosition.TOP,
-    NbPosition.TOP_START,
     NbPosition.TOP_END,
+    NbPosition.TOP_START,
     NbPosition.END,
-    NbPosition.END_TOP,
     NbPosition.END_BOTTOM,
+    NbPosition.END_TOP,
     NbPosition.BOTTOM,
-    NbPosition.BOTTOM_END,
     NbPosition.BOTTOM_START,
+    NbPosition.BOTTOM_END,
     NbPosition.START,
-    NbPosition.START_BOTTOM,
-    NbPosition.START_TOP
+    NbPosition.START_TOP,
+    NbPosition.START_BOTTOM
 ]
 const VERTICAL_POSITIONS = [NbPosition.BOTTOM, NbPosition.TOP]
 const HORIZONTAL_POSITIONS = [NbPosition.START, NbPosition.END]
@@ -163,8 +163,8 @@ function comparePositions(p1: NbConnectedPosition, p2: NbConnectedPosition): boo
  * the first of the positions it tries, in order, that fits. `positionChange` tells which one was applied.
  *
  * `left` and `right` are physical; `start` and `end` and the adjustments follow the layout `direction`. A corner names
- * the side of the host the overlay opens on, then the way it reaches from there: `bottom-start` is below the host, lined
- * up with its end and reaching toward its start, and `end-top` past its end, lined up with its bottom and reaching up.
+ * the side of the host the overlay opens on, then the edge it lines up with, as Floating UI and CSS anchor positioning
+ * do: `bottom-start` is below the host, lined up with its start, and `end-top` past its end, lined up with its top.
  * The `vertical` and `horizontal` adjustments try a corner's mirror image next, e.g. `top-start` or `bottom-end` for
  * `bottom-start`.
  */
