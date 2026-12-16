@@ -277,9 +277,9 @@ function pageExamples(components: NgdPreparedComponent[]): PageExamples | undefi
     }
     const folders = [...new Set(nodes.map(({ content }) => content.id).filter((id) => LIVE_EXAMPLES.has(id)).map((id) => id.split('/')[0]))]
     const sources: Record<string, string> = {}
-    for (const file of nodes.flatMap(({ content }) => content.files)) {
+    // On its own, as lint runs it, docs:prepare hasn't resolved the examples' files, nor copied them.
+    for (const file of nodes.flatMap(({ content }) => content.files as string[] | undefined ?? [])) {
         const path = join(EXAMPLES, file)
-        // On its own, as lint runs it, docs:prepare may not have copied them.
         if (existsSync(path)) {
             sources[file] = readFileSync(path, 'utf8')
         }
