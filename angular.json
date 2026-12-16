@@ -68,21 +68,6 @@
                                     "**/*.spec.*"
                                 ],
                                 "output": ""
-                            },
-                            {
-                                "glob": "collection.json",
-                                "input": "packages/core/schematics",
-                                "output": "schematics"
-                            },
-                            {
-                                "glob": "*/schema.json",
-                                "input": "packages/core/schematics",
-                                "output": "schematics"
-                            },
-                            {
-                                "glob": "*/files/**",
-                                "input": "packages/core/schematics",
-                                "output": "schematics"
                             }
                         ]
                     },

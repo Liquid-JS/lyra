@@ -87,7 +87,7 @@ async function getAppModuleContent(tree: UnitTestTree): Promise<string> {
 }
 
 describe('lyraPackageRange', () => {
-    it('should start at the version the package had in core\'s build', () => {
+    it('should start at the version the package had in the build', () => {
         const versions = require('../lyra-packages.json')
         expect(lyraPackageRange('@liquid-js/lyr-icons')).toBe(`^${versions['@liquid-js/lyr-icons']}`)
     })
@@ -140,7 +140,7 @@ describe('ng-add', () => {
 
         it('should add @angular/cdk in package.json', () => {
             const dependencies = getPackageDependencies(tree)
-            const angularCdkVersion = require('../../package.json').peerDependencies['@angular/cdk']
+            const angularCdkVersion = require('../../../../packages/core/package.json').peerDependencies['@angular/cdk']
 
             expect(dependencies['@angular/cdk']).toBeDefined()
             expect(dependencies['@angular/cdk']).toBe(angularCdkVersion)
@@ -148,13 +148,13 @@ describe('ng-add', () => {
 
         it('should add @liquid-js/lyr-core in package.json', () => {
             const dependencies = getPackageDependencies(tree)
-            const lyraVersion = require('../../package.json').version
+            const lyraVersion = `^${require('../../../../packages/core/package.json').version}`
 
             expect(dependencies['@liquid-js/lyr-core']).toBeDefined()
             expect(dependencies['@liquid-js/lyr-core']).toBe(lyraVersion)
         })
 
-        it('should add @liquid-js/lyr-icons in package.json, from the version it had in core\'s build', async () => {
+        it('should add @liquid-js/lyr-icons in package.json, from the version it had in the build', async () => {
             let dependencies = getPackageDependencies(tree)
             // A release only bumps the packages it changes, so the icons may not have core's version.
             const iconsVersion = `^${require('../../../../packages/icons/package.json').version}`

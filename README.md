@@ -6,6 +6,7 @@
 
 A customizable Angular UI library: over 50 components, six built-in themes, and Auth and Security packages.
 
+- **[@liquid-js/lyra](packages/lyra)** - where to start: `ng add @liquid-js/lyra` sets Lyra up in an Angular CLI project
 - **[@liquid-js/lyr-core](packages/core)** - components, layout and the theming system
 - **[@liquid-js/lyr-icons](packages/icons)** - icons for `nb-icon`
 - **[@liquid-js/lyr-auth](packages/auth)** - authentication components and strategies

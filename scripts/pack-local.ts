@@ -5,8 +5,9 @@ import { join, resolve } from 'node:path'
 /**
  * Packs the built packages as tarballs to try a build before it's released, e.g. in a test app:
  * `node scripts/pack-local.ts <folder>`, after `yarn build`. Each gets a version of its own, the package's with
- * `.local.<time>` after it, so nothing of npm's is taken for it, and core's `ng add` adds the other packages from
- * their tarballs in the folder. It changes the builds in `dist`, so build again before publishing.
+ * `.local.<time>` after it, so nothing of npm's is taken for it, and `ng add` with the `@liquid-js/lyra` tarball adds
+ * the other packages from their tarballs in the folder. It changes the builds in `dist`, so build again before
+ * publishing.
  */
 const root = resolve(import.meta.dirname, '..')
 const folder = resolve(process.argv[2] ?? '')
@@ -17,7 +18,7 @@ if (!process.argv[2]) {
 mkdirSync(folder, { recursive: true })
 
 const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12)
-const packages = ['core', 'icons', 'auth', 'extras', 'date-fns', 'moment'].filter((name) => existsSync(join(root, 'dist', name, 'package.json')))
+const packages = ['lyra', 'core', 'icons', 'auth', 'extras', 'date-fns', 'moment'].filter((name) => existsSync(join(root, 'dist', name, 'package.json')))
 const tarballs: Record<string, string> = {}
 for (const name of packages) {
     const file = join(root, 'dist', name, 'package.json')
@@ -27,8 +28,8 @@ for (const name of packages) {
     tarballs[manifest.name] = join(folder, `${manifest.name.replace('@', '').replace('/', '-')}-${manifest.version}.tgz`)
 }
 
-// Core's `ng add` adds the other packages from these tarballs, rather than the registry.
-const versions = join(root, 'dist', 'core', 'schematics', 'lyra-packages.json')
+// `ng add` adds the other packages from these tarballs, rather than the registry.
+const versions = join(root, 'dist', 'lyra', 'schematics', 'lyra-packages.json')
 writeFileSync(versions, `${JSON.stringify(Object.fromEntries(Object.entries(tarballs).map(([name, tarball]) => [name, `file:${tarball}`])), undefined, 4)}\n`)
 
 for (const name of packages) {

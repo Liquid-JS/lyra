@@ -16,10 +16,11 @@ Customizable Angular UI components: over 50 components, a layout, and a theming 
 
 ### Installing
 
-The Angular CLI schematic installs Lyra with its icons and sets up the theme:
+The Angular CLI schematic, in [@liquid-js/lyra](https://www.npmjs.com/package/@liquid-js/lyra), installs Lyra with its
+icons and sets up the theme:
 
 ```sh
-ng add @liquid-js/lyr-core
+ng add @liquid-js/lyra
 ```
 
 Or by hand:

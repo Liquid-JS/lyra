@@ -32,8 +32,8 @@ The repository is a Yarn workspace on the Node version in `.nvmrc`. Run `yarn in
 
 - `yarn start` - serve the playground app with every component example (<http://localhost:4200>)
 - `yarn build` - build all packages into `dist/`; `node scripts/pack-local.ts <folder>` then packs them as tarballs
-  with a version of their own, to try in an app before a release, where `ng add` with the core tarball adds the
-  others from theirs
+  with a version of their own, to try in an app before a release, where `ng add` with the `@liquid-js/lyra` tarball
+  adds the others from theirs
 - `yarn test` - run the unit tests of every package; `yarn test:schematics` runs the `ng add` schematics tests
 - `yarn e2e` - run the Playwright end-to-end tests against the playground in Chromium, Firefox and WebKit
   (`yarn e2e:install` installs the three browsers). It serves the playground built against `dist/` (`yarn build`
@@ -70,7 +70,9 @@ Layout follows what the Angular CLI generates (`ng generate library` / `ng gener
 - `packages/<name>/src` - library sources with `src/public-api.ts` as the entry point; `package.json`, whose
   `exports` name the entry points for the library builder, and the tsconfigs sit next to `src`. Core's entry points
   come from `scripts/core-entry-points.ts`
-  - `core` - `@liquid-js/lyr-core`, components and the theming system; `packages/core/schematics` holds `ng add`
+  - `lyra` - `@liquid-js/lyra`, the package users start from: its README is Lyra's npm page, and its `schematics`
+    hold `ng add`, built by `scripts/build-schematics.ts` with the versions it adds the other packages at
+  - `core` - `@liquid-js/lyr-core`, components and the theming system
   - `extras` - `@liquid-js/lyr-extras`, an entry point per feature (chart, colour picker, markdown, mask, media,
     phone input, QR code)
   - `icons` - `@liquid-js/lyr-icons`, the icons

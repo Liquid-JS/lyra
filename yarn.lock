@@ -2692,6 +2692,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@liquid-js/lyra@workspace:packages/lyra":
+  version: 0.0.0-use.local
+  resolution: "@liquid-js/lyra@workspace:packages/lyra"
+  peerDependencies:
+    "@angular/core": ^22.0.0
+  languageName: unknown
+  linkType: soft
+
 "@liquid-js/qr-code-styling@npm:^5.7.0-4":
   version: 5.7.0-5
   resolution: "@liquid-js/qr-code-styling@npm:5.7.0-5"

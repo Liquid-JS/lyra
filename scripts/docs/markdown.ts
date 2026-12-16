@@ -44,8 +44,8 @@ function resources(siteUrl: string): string[] {
     return [
         '## Resources',
         '',
-        '- Install: `ng add @liquid-js/lyr-core` in an Angular CLI project; [Install Lyra](' + siteUrl + 'docs/guides/install-lyra.md) has the rest.',
-        `- Packages on npm: [@liquid-js/lyr-core](${npm('lyr-core')}) (components and themes), [@liquid-js/lyr-icons](${npm('lyr-icons')}), [@liquid-js/lyr-auth](${npm('lyr-auth')}), [@liquid-js/lyr-security](${npm('lyr-security')}), [@liquid-js/lyr-extras](${npm('lyr-extras')}) (charts, QR codes, markdown, pickers, masks)`,
+        '- Install: `ng add @liquid-js/lyra` in an Angular CLI project; [Install Lyra](' + siteUrl + 'docs/guides/install-lyra.md) has the rest.',
+        `- Packages on npm: [@liquid-js/lyra](${npm('lyra')}) (the \`ng add\` schematic, and where to start), [@liquid-js/lyr-core](${npm('lyr-core')}) (components and themes), [@liquid-js/lyr-icons](${npm('lyr-icons')}), [@liquid-js/lyr-auth](${npm('lyr-auth')}), [@liquid-js/lyr-security](${npm('lyr-security')}), [@liquid-js/lyr-extras](${npm('lyr-extras')}) (charts, QR codes, markdown, pickers, masks)`,
         '- Source, issues and releases: [github.com/Liquid-JS/lyra](https://github.com/Liquid-JS/lyra), MIT licensed',
         `- Design kit for Sketch: [Lyra-design-kit.sketch](${DESIGN_KIT_FILES}Lyra-design-kit.sketch), its plugin [Lyra-design-kit.sketchplugin.zip](${DESIGN_KIT_FILES}Lyra-design-kit.sketchplugin.zip), [lyra-kit.json](${DESIGN_KIT_FILES}lyra-kit.json) (every symbol, style and colour variable mapped to code) and [tokens.json](${DESIGN_KIT_FILES}tokens.json) (the default theme as design tokens); [release notes](${DESIGN_KIT_RELEASE})`,
         `- Tools in the browser: the [theme editor](${siteUrl}theme/theme-editor/) makes a theme and exports it as Sass, CSS variables or for the design kit; the [playground](${siteUrl}playground/) has every component's stories`,

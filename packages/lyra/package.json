@@ -1,0 +1,47 @@
+{
+    "name": "@liquid-js/lyra",
+    "description": "Lyra, Angular UI components with six built-in themes, a theme editor and a Sketch design kit: run ng add @liquid-js/lyra to set it up",
+    "bugs": {
+        "url": "https://github.com/Liquid-JS/lyra/issues"
+    },
+    "version": "22.0.0-alpha.20",
+    "license": "MIT",
+    "author": "HitkoDev <development@hitko.si>",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Liquid-JS/lyra.git",
+        "directory": "packages/lyra"
+    },
+    "homepage": "https://liquid-js.github.io/lyra/",
+    "keywords": [
+        "angular",
+        "angular-components",
+        "ui",
+        "ui-components",
+        "component-library",
+        "ui-kit",
+        "theme",
+        "theming",
+        "dark-theme",
+        "rtl",
+        "design-kit",
+        "sketch",
+        "design-tokens",
+        "ng-add",
+        "schematics",
+        "typescript",
+        "lyra"
+    ],
+    "scripts": {
+        "lint": "run -T eslint .",
+        "lint:fix": "yarn lint --fix"
+    },
+    "peerDependencies": {
+        "@angular/core": "^22.0.0"
+    },
+    "schematics": "./schematics/collection.json",
+    "ng-add": {
+        "save": "devDependencies"
+    }
+}

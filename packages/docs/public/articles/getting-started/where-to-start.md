@@ -15,8 +15,8 @@ If your use case isn't covered, look through the documentation and the existing 
 
 ## Resources
 
-- **Packages**, on npm: [@liquid-js/lyr-core](https://www.npmjs.com/package/@liquid-js/lyr-core), the components and
-  themes; [@liquid-js/lyr-icons](https://www.npmjs.com/package/@liquid-js/lyr-icons);
+- **Packages**, on npm: [@liquid-js/lyra](https://www.npmjs.com/package/@liquid-js/lyra), whose `ng add` sets Lyra
+  up; [@liquid-js/lyr-core](https://www.npmjs.com/package/@liquid-js/lyr-core), the components and themes; [@liquid-js/lyr-icons](https://www.npmjs.com/package/@liquid-js/lyr-icons);
   [@liquid-js/lyr-auth](https://www.npmjs.com/package/@liquid-js/lyr-auth), sign-in pages and strategies;
   [@liquid-js/lyr-security](https://www.npmjs.com/package/@liquid-js/lyr-security), roles and permissions; and
   [@liquid-js/lyr-extras](https://www.npmjs.com/package/@liquid-js/lyr-extras), charts, QR codes, markdown, pickers and

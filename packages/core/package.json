@@ -47,7 +47,6 @@
             "optional": true
         }
     },
-    "schematics": "./schematics/collection.json",
     "sideEffects": false,
     "exports": {
         ".": "./src/public-api.ts",

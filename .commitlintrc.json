@@ -11,7 +11,8 @@
             "always",
             {
                 "stripPrefix": [
-                    "@liquid-js/lyr-"
+                    "@liquid-js/lyr-",
+                    "@liquid-js/"
                 ]
             }
         ],

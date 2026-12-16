@@ -20,22 +20,17 @@ function readPackageJson(tree: Tree): PackageJson {
     return readJSON(tree, packageJsonName) as PackageJson
 }
 
-/** The version of the installed `@liquid-js/lyr-core`. */
-export function getLyraVersion(): string {
-    return getLyraPackageJson().version
-}
-
 /**
- * The range to add another Lyra package at: from the version it had in core's build, which the build records beside the
- * schematics, or its tarball, for a build packed to try it (`scripts/pack-local.ts`). A release only bumps the packages
- * it changes, so they don't share core's version; and a range of the whole major line would let npm install what its
- * `latest` tag points at, which may be an older prerelease.
+ * The range to add a Lyra package at: from the version it had in this package's build, which the build records beside
+ * the schematics, or its tarball, for a build packed to try it (`scripts/pack-local.ts`). A release only bumps the
+ * packages it changes, so they don't share a version; and a range of the whole major line would let npm install what
+ * its `latest` tag points at, which may be an older prerelease.
  */
 export function lyraPackageRange(packageName: string): string {
     const versions = require('../lyra-packages.json') as Record<string, string | undefined>
     const version = versions[packageName]
     if (!version) {
-        throw new Error(`Core's build has no version of ${packageName}.`)
+        throw new Error(`The build has no version of ${packageName}.`)
     }
     // A tarball's, as a build packed to try it records them: relative to the project, as npm writes the one `ng add` took.
     if (version.startsWith('file:')) {
@@ -44,15 +39,17 @@ export function lyraPackageRange(packageName: string): string {
     return `^${version}`
 }
 
-/** The version range `@liquid-js/lyr-core` asks of a peer dependency; throws when it has no such peer. */
+/**
+ * The version range `@liquid-js/lyr-core` asks of a peer dependency, as the build records it beside the schematics: core
+ * isn't installed yet when `ng add` runs. Throws when it has no such peer.
+ */
 export function getLyraPeerDependencyVersion(packageName: string): string {
-    const packageJson: PackageJson = getLyraPackageJson()
-
-    if (noInfoAboutPeerDependency(packageJson, packageName)) {
-        throwNoPackageInfoInPackageJson(packageName)
+    const peers = require('../core-peer-dependencies.json') as Record<string, string | undefined>
+    const range = peers[packageName]
+    if (!range) {
+        throw new Error(`@liquid-js/lyr-core has no peer dependency ${packageName}.`)
     }
-
-    return packageJson.peerDependencies[packageName]
+    return range
 }
 
 /** The version of a dependency in the project's `package.json`; throws when there's no such dependency. */
@@ -141,10 +138,6 @@ function noInfoAboutDevDependency(packageJson: PackageJson, packageName: string)
     return !devDependencyAlreadyExists(packageJson, packageName)
 }
 
-function noInfoAboutPeerDependency(packageJson: PackageJson, packageName: string): boolean {
-    return !peerDependencyAlreadyExists(packageJson, packageName)
-}
-
 // The `*AlreadyExists` checks are false without the section too; `package.json` may lack it.
 function dependencyAlreadyExists(packageJson: PackageJson, packageName: string): boolean {
     return !!(packageJson.dependencies && packageJson.dependencies[packageName])
@@ -152,10 +145,6 @@ function dependencyAlreadyExists(packageJson: PackageJson, packageName: string):
 
 function devDependencyAlreadyExists(packageJson: PackageJson, packageName: string): boolean {
     return !!(packageJson.devDependencies && packageJson.devDependencies[packageName])
-}
-
-function peerDependencyAlreadyExists(packageJson: PackageJson, packageName: string): boolean {
-    return !!(packageJson.peerDependencies && packageJson.peerDependencies[packageName])
 }
 
 /** A new object with the keys in sorted order. */
@@ -166,8 +155,4 @@ function sortObjectByKeys(obj: { [key: string]: string }): { [key: string]: stri
             result[key] = obj[key]
             return result
         }, {})
-}
-
-function getLyraPackageJson(): PackageJson {
-    return require('../../package.json')
 }

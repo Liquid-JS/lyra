@@ -6,7 +6,6 @@ import {
     addDevDependencyToPackageJson,
     getDevDependencyVersionFromPackageJson,
     getLyraPeerDependencyVersion,
-    getLyraVersion,
     lyraPackageRange
 } from '../util/package.js'
 import { Schema } from './schema.js'
@@ -20,11 +19,10 @@ export function ngAdd(options: Schema): Rule {
 
 function installMainPeerDependencies(tree: Tree) {
     const angularCliVersion = getDevDependencyVersionFromPackageJson(tree, '@angular/cli')
-    const lyraVersion = getLyraVersion()
     const angularCdkVersion = getLyraPeerDependencyVersion('@angular/cdk')
 
     addDependencyToPackageJson(tree, '@angular/cdk', angularCdkVersion, true)
-    addDependencyToPackageJson(tree, '@liquid-js/lyr-core', lyraVersion)
+    addDependencyToPackageJson(tree, '@liquid-js/lyr-core', lyraPackageRange('@liquid-js/lyr-core'))
     addDependencyToPackageJson(tree, '@liquid-js/lyr-icons', lyraPackageRange('@liquid-js/lyr-icons'))
 
     addDevDependencyToPackageJson(tree, '@schematics/angular', angularCliVersion)
