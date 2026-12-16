@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core'
+import { afterNextRender, Component, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { RouterLink } from '@angular/router'
 import { NbIconComponent, NbLayoutColumnComponent, NbLayoutComponent, NbThemeService } from '@liquid-js/lyr-core'
 
@@ -53,7 +53,7 @@ interface NgdDeviceTile {
 }
 
 // The collage's rows: app, its screen, the device, and the picture's proportions. `yarn docs:home-devices` makes the
-// pictures, with the same screens.
+// pictures, with the same screens. The rows are about as long as each other, so the collage trims them alike.
 const DEVICE_ROWS: Array<Array<[string, string, NgdDeviceTile['device'], number]>> = [
     [
         ['relay', 'home', 'laptop', 1200 / 950],
@@ -63,12 +63,12 @@ const DEVICE_ROWS: Array<Array<[string, string, NgdDeviceTile['device'], number]
         ['hub', 'tickets', 'laptop', 1200 / 950],
         ['book', 'book', 'phone', 1300 / 1900],
         ['learn', 'lesson', 'laptop', 1400 / 1000],
-        ['wallet', 'budgets', 'phone', 1040 / 1740],
+        ['wallet', 'overview', 'phone', 1540 / 1060],
         ['stay', 'listing', 'tablet', 1100 / 1300]
     ],
     [
         ['book', 'home', 'laptop', 1300 / 880],
-        ['wallet', 'overview', 'phone', 1540 / 1060],
+        ['wallet', 'budgets', 'phone', 1040 / 1740],
         ['learn', 'catalogue', 'tablet', 960 / 850],
         ['stay', 'search', 'phone', 880 / 940],
         ['relay', 'events', 'laptop', 1300 / 950],
@@ -124,6 +124,11 @@ export class NgdHomeComponent {
 
     protected readonly shots = SHOTS.map(shotOf)
     protected readonly deviceRows = DEVICE_ROWS.map((row) => row.map(deviceTileOf))
+    // Each row's width, from its pictures' proportions at the tiles' height, which the collage trims both rows to.
+    protected readonly rowWidths = this.deviceRows.map((row) => {
+        const ratios = row.reduce((sum, tile) => sum + tile.ratio, 0)
+        return `calc(${ratios.toFixed(4)} * var(--tile-height) + ${row.length - 1} * var(--tile-gap))`
+    })
 
     protected readonly pillars = [
         {
@@ -177,8 +182,57 @@ export class NgdHomeComponent {
         }
     ]
 
+    protected readonly collage = viewChild.required<ElementRef<HTMLElement>>('collage')
+
     constructor() {
         inject(NgdSeoService).setPage({ title: NGD_SITE_TITLE, description: NGD_SITE_DESCRIPTION, path: '' })
         inject(NbThemeService).changeTheme('docs-home')
+
+        // The collage opens scrolled to its middle; in right-to-left text, scrolling from the start is to the left.
+        afterNextRender(() => {
+            const band = this.collage().nativeElement
+            const middle = (band.scrollWidth - band.clientWidth) / 2
+            band.scrollLeft = getComputedStyle(band).direction === 'rtl' ? -middle : middle
+            // A drag doesn't open the picture it ended on: stopped here, the click doesn't reach its link.
+            band.addEventListener('click', (event) => {
+                if (this.dragged) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    this.dragged = false
+                }
+            }, true)
+        })
+    }
+
+    // A mouse scrolls the collage by dragging it, as a finger does.
+    protected readonly dragging = signal(false)
+    protected dragStart?: { x: number, scroll: number }
+    protected dragged = false
+
+    protected startDrag(event: PointerEvent) {
+        if (event.pointerType === 'mouse' && event.button === 0) {
+            this.dragStart = { x: event.clientX, scroll: this.collage().nativeElement.scrollLeft }
+            this.dragged = false
+        }
+    }
+
+    protected drag(event: PointerEvent) {
+        const start = this.dragStart
+        if (!start) {
+            return
+        }
+        const distance = event.clientX - start.x
+        if (!this.dragging() && Math.abs(distance) > 5) {
+            this.dragging.set(true)
+            this.dragged = true
+        }
+        if (this.dragging()) {
+            this.collage().nativeElement.scrollLeft = start.scroll - distance
+        }
+    }
+
+    protected endDrag() {
+        this.dragStart = undefined
+        this.dragging.set(false)
     }
 }

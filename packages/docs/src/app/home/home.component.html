@@ -129,8 +129,18 @@
                     </p>
                 </header>
             </div>
-            <div class="collage-band">
-                <div class="collage-rows">
+            <div class="collage-band"
+                #collage
+                [class.dragging]="dragging()"
+                (pointerdown)="startDrag($event)"
+                (pointermove)="drag($event)"
+                (pointerup)="endDrag()"
+                (pointerleave)="endDrag()"
+                (pointercancel)="endDrag()"
+                (dragstart)="$event.preventDefault()">
+                <div class="collage-rows"
+                    [style.--first-row]="rowWidths[0]"
+                    [style.--second-row]="rowWidths[1]">
                     @for (row of deviceRows; track $index) {
                     <div class="collage-row">
                         @for (tile of row; track tile.link) {
@@ -147,10 +157,12 @@
                     }
                 </div>
             </div>
-            <div class="content">
-                <p class="more-links">
-                    <a routerLink="/examples">Browse the example apps</a>
-                </p>
+            <div class="content browse">
+                <a class="action"
+                    routerLink="/examples">
+                    Browse the example apps
+                    <nb-icon icon="arrow-forward-outline" />
+                </a>
             </div>
         </section>
 

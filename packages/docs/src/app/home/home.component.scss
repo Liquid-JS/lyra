@@ -363,48 +363,101 @@
     .devices {
         padding-bottom: 0;
         border-top: 1px solid $line;
-
-        .more-links {
-            margin: 0;
-            padding-block: 2rem 4rem;
-        }
     }
 
-    .collage-band {
-        overflow: hidden;
-        padding-block: 3rem;
-        background: $ground;
-    }
-
-    .collage-rows {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    // Wider than the page, centred, so the tiles run off both sides.
-    .collage-row {
+    // The way on to the apps, right under them, in the middle: outlined, as the page's last action is the one filled.
+    .browse {
         display: flex;
         justify-content: center;
-        gap: 1rem;
+        padding-block: 2.5rem 4rem;
 
-        & + & {
-            transform: translateX(10rem);
-        }
+        .action {
+            gap: 0.5rem;
+            border-color: $brand;
+            color: $brand;
+            transition: background-color 150ms ease, color 150ms ease;
 
-        @include media-breakpoint-down(md) {
-            gap: 0.75rem;
+            &:hover,
+            &:focus-visible {
+                background: $brand;
+                color: #ffffff;
+            }
 
-            & + & {
-                transform: translateX(6rem);
+            &:focus-visible {
+                outline: 3px solid $brand;
+                outline-offset: 3px;
             }
         }
+
+        // It points on, the way the text reads.
+        nb-icon {
+            font-size: 1.25rem;
+            transition: transform 150ms ease;
+
+            &:dir(rtl) {
+                scale: -1 1;
+            }
+        }
+
+        // Mirrored in right-to-left text, it moves the other way too.
+        .action:hover nb-icon {
+            transform: translateX(0.25rem);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .action,
+            nb-icon {
+                transition: none;
+            }
+        }
+    }
+
+    // Wider than the page, so it scrolls sideways to every screen; it opens in the middle, the tiles running off both
+    // sides.
+    .collage-band {
+        overflow: auto hidden;
+        overscroll-behavior-x: contain;
+        padding-block: 3rem;
+        background: $ground;
+        scrollbar-width: thin;
+
+        // While a mouse drags it, the collage follows the mouse.
+        &.dragging {
+            cursor: grabbing;
+            user-select: none;
+        }
+    }
+
+    // As wide as the shorter row, less a fifth of a tile on each side: both rows, centred in it, run past its ends,
+    // where it cuts them off, so either end of the scroll shows pictures to the edge.
+    .collage-rows {
+        --tile-height: 18rem;
+        --tile-gap: 1rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--tile-gap);
+        width: calc(min(var(--first-row), var(--second-row)) - 0.4 * var(--tile-height));
+        min-width: 100%;
+        overflow-x: clip;
+
+        @include media-breakpoint-down(md) {
+            --tile-height: 12rem;
+            --tile-gap: 0.75rem;
+        }
+    }
+
+    .collage-row {
+        display: flex;
+        flex: none;
+        gap: var(--tile-gap);
     }
 
     // A height of its own, with the picture's proportions: a percentage of the row's isn't definite in every browser.
     .tile {
         flex: none;
-        height: 18rem;
+        height: var(--tile-height);
         overflow: hidden;
         border-radius: 0.75rem;
         box-shadow: $shadow;
@@ -425,10 +478,6 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-        }
-
-        @include media-breakpoint-down(md) {
-            height: 12rem;
         }
 
         @media (prefers-reduced-motion: reduce) {
