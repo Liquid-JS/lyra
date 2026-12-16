@@ -63,13 +63,13 @@ describe('NbTreeGridRowToggleDirective', () => {
         fixture.detectChanges()
         await fixture.whenStable()
         const element = fixture.nativeElement as HTMLElement
-        expect(element.querySelector('tr[nbTreeGridRow]')?.classList.contains('nb-tree-grid-row-enter')).toBe(false)
+        expect(element.querySelector<HTMLElement>('tr[nbTreeGridRow]')?.getAnimations()).toEqual([])
 
+        // The shown row is there, fading in, as the click toggles it: no frame shows it before.
         ;(element.querySelector('button') as HTMLButtonElement).click()
-        fixture.detectChanges()
         const shown = element.querySelectorAll('tr[nbTreeGridRow]')[1] as HTMLElement
-        expect(shown.classList.contains('nb-tree-grid-row-enter')).toBe(true)
-        expect(getComputedStyle(shown).animationName).not.toBe('none')
+        expect(shown.textContent).toContain('Report')
+        expect(shown.getAnimations().length).toBe(1)
         await fixture.whenStable()
 
         ;(element.querySelector('button') as HTMLButtonElement).click()

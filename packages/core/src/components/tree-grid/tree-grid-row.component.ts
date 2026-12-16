@@ -20,7 +20,6 @@ export const NB_ROW_DOUBLE_CLICK_DELAY: number = 200
         'role': 'row',
         '(click)': 'toggleIfEnabledNode()',
         '(dblclick)': 'toggleIfEnabledNodeDeep()',
-        '[animate.enter]': 'enterAnimation',
         '[animate.leave]': 'leaveAnimation()'
     },
     providers: [{ provide: NbCdkRow, useExisting: NbTreeGridRowComponent }],
@@ -34,10 +33,7 @@ export class NbTreeGridRowComponent extends NbRowComponent implements OnDestroy 
     private readonly doubleClick$ = new Subject<void>()
     private readonly tree = inject(NB_TREE_GRID)
 
-    /** A row a toggle shows fades in; one a sort, a filter or new data renders doesn't. */
-    protected readonly enterAnimation = this.tree.toggling ? 'nb-tree-grid-row-enter' : ''
-
-    /** A row a toggle hides fades out. */
+    /** A row a toggle hides fades out; one a sort, a filter or new data removes doesn't. The grid fades in those it shows. */
     protected leaveAnimation() {
         return this.tree.toggling ? 'nb-tree-grid-row-leave' : ''
     }

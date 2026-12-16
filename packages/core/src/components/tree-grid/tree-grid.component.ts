@@ -3,6 +3,7 @@ import {
     AfterContentInit,
     AfterViewInit,
     ChangeDetectionStrategy,
+    ChangeDetectorRef,
     Component,
     DestroyRef,
     ElementRef,
@@ -266,6 +267,7 @@ export class NbTreeGridComponent<T>
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef)
     private readonly platform = inject(NbPlatform)
     private readonly injector = inject(Injector)
+    private readonly changeDetectorRef = inject(ChangeDetectorRef)
 
     private _source?: NbTreeGridDataSource<T>
 
@@ -358,6 +360,7 @@ export class NbTreeGridComponent<T>
     }
 
     override ngOnDestroy() {
+        this.stop()
         super.ngOnDestroy()
     }
 
@@ -369,62 +372,258 @@ export class NbTreeGridComponent<T>
      */
     toggling = false
 
+    /** The toggle's motions still running, which the next one takes over from where they are. */
+    private readonly motions = new Set<Animation>()
+
+    /** The motion of what's under the grid, and the grid's own bottom margin. */
+    private resizing?: Animation
+    private margin = 0
+
+    /** The rows fading in, which a toggle that hides them fades out from where they are. */
+    private readonly fades = new WeakMap<HTMLElement, Animation>()
+
+    /** Ends the slides over the hidden rows as they go. */
+    private removal?: MutationObserver
+
+    /** The element the grid scrolls in, whose overflow is hidden while the grid moves, and its own overflow. */
+    private held?: { element: HTMLElement, overflow: string }
+
     toggleRow(row: NbTreeGridRowComponent, options?: NbToggleOptions) {
-        this.markToggling()
-        this._source?.toggle(this.getRowNode(row).data, options)
+        this.animateToggle(() => this._source?.toggle(this.getRowNode(row).data, options))
     }
 
     toggleCellRow(cell: NbTreeGridCellDirective) {
-        this.markToggling()
-        this._source?.toggle(this.getCellNode(cell).data)
+        this.animateToggle(() => this._source?.toggle(this.getCellNode(cell).data))
     }
 
     /**
-     * Until the rows the toggle shows or hides are rendered. The rows under them slide to their new places, as a menu's
-     * items do when a submenu opens: down as the shown rows come in, and up once the hidden ones have faded out.
+     * Toggles, with the rows it shows fading in and those it hides fading out, while the rows under them slide to their
+     * new places, as a menu's items do when a submenu opens: down, uncovering the shown rows, or up, over the hidden
+     * ones. The rows render as the toggle happens, not with the next change detection, which a frame would show
+     * empty first. What's under the grid moves with its last row. A toggle while one is moving starts from where the
+     * rows are drawn, rather than where they'd be.
      */
-    private markToggling() {
+    private animateToggle(toggle: () => void) {
         const before = this.rowTops()
+        const height = this.drawnHeight()
+        this.settle()
         this.toggling = true
+        toggle()
+        this.changeDetectorRef.detectChanges()
+        // Shown rows are in place now, and fade in as the rows under them slide down; hidden ones fade out from the next
+        // render, which takes their animation from `toggling`.
+        this.fadeIn(this.shownRows().filter((row) => !before.has(row)))
+        this.slideRows(before)
+        const offset = height - this.height()
+        if (Math.abs(offset) > 0.5) {
+            this.resize(offset, 0, 'ease-out')
+        }
         afterNextRender(
             () => {
                 this.toggling = false
-                const leaving = this.rows().filter((row) => row.classList.contains('nb-tree-grid-row-leave'))
-                if (!leaving.length) {
-                    this.slideRows(before)
-                    return
+                const leaving = this.shownRows(true).filter((row) => row.classList.contains('nb-tree-grid-row-leave'))
+                // A row still fading in fades out from where it is, by its own fade out alone, which ends it.
+                for (const row of leaving) {
+                    const fade = this.fades.get(row)
+                    if (fade?.playState === 'running') {
+                        fade.commitStyles()
+                        fade.cancel()
+                    }
                 }
-                const atLeave = this.rowTops()
-                void Promise.all(leaving.flatMap((row) => row.getAnimations().map((animation) => animation.finished)))
-                    .catch(() => undefined)
-                    .then(() => this.window?.requestAnimationFrame(() => this.slideRows(atLeave)))
+                if (leaving.length) {
+                    this.slideOver(leaving)
+                }
             },
             { injector: this.injector }
         )
     }
 
-    /** The grid's rows, as rendered. */
-    private rows(): HTMLElement[] {
+    /** The grid's rows, as rendered, and those fading out unless `leaving` is false. */
+    private shownRows(leaving = false): HTMLElement[] {
         return Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('tr.nb-tree-grid-row'))
+            .filter((row) => row.style.display !== 'none' && (leaving || !row.classList.contains('nb-tree-grid-row-leave')))
     }
 
-    /** Where each row is, from the top of the window. */
+    /** Where each row is drawn, from the top of the window. */
     private rowTops(): Map<HTMLElement, number> {
-        return new Map(this.platform.isBrowser ? this.rows().map((row) => [row, row.getBoundingClientRect().top]) : [])
+        return new Map(this.platform.isBrowser ? this.shownRows(true).map((row) => [row, row.getBoundingClientRect().top]) : [])
     }
 
-    /** Moves the rows that moved from where they were to where they are; not with reduced motion. */
-    private slideRows(before: Map<HTMLElement, number>) {
-        if (!this.window || this.window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    /** How tall the grid is, in a browser. */
+    private height(): number {
+        return this.platform.isBrowser ? this.host.nativeElement.getBoundingClientRect().height : 0
+    }
+
+    /** How tall the grid is drawn, while what's under it moves. */
+    private drawnHeight(): number {
+        return this.height() + this.marginOffset()
+    }
+
+    /** How far what's under the grid is from where its margin puts it. */
+    private marginOffset(): number {
+        const resizing = this.resizing
+        if (!resizing || !this.motions.has(resizing)) {
+            return 0
+        }
+        return (parseFloat(getComputedStyle(this.host.nativeElement).marginBottom) || 0) - this.margin
+    }
+
+    /** How far a row is drawn from its place. */
+    private rowOffset(row: HTMLElement): number {
+        const transform = getComputedStyle(row).transform
+        return transform && transform !== 'none' ? new DOMMatrixReadOnly(transform).m42 : 0
+    }
+
+    /**
+     * Keeps a motion until it ends, or until it's cancelled with `untilCancelled`, for one that holds its end. While
+     * there are any, the element the grid scrolls in doesn't scroll, unless it did: the grid's rows run past what's
+     * under it as it moves, which would show its scrollbar.
+     */
+    private track(motion: Animation, untilCancelled = false) {
+        if (!this.motions.size) {
+            this.hold()
+        }
+        this.motions.add(motion)
+        const end = () => {
+            if (this.motions.delete(motion) && !this.motions.size) {
+                this.release()
+            }
+        }
+        motion.addEventListener('cancel', end)
+        if (!untilCancelled) {
+            motion.addEventListener('finish', end)
+        }
+    }
+
+    /** Stops the motions where they are. */
+    private stop() {
+        this.removal?.disconnect()
+        this.removal = undefined
+        const motions = [...this.motions]
+        this.motions.clear()
+        motions.forEach((motion) => motion.cancel())
+        this.release()
+    }
+
+    /** Stops the motions of the toggle before, and takes the rows it hid out of the grid, where they'd still be fading. */
+    private settle() {
+        this.stop()
+        for (const row of this.shownRows(true).filter((candidate) => candidate.classList.contains('nb-tree-grid-row-leave'))) {
+            row.style.display = 'none'
+        }
+    }
+
+    private hold() {
+        if (this.held) {
             return
         }
-        for (const row of this.rows()) {
+        for (let element = this.host.nativeElement.parentElement; element; element = element.parentElement) {
+            if (getComputedStyle(element).overflowY === 'auto') {
+                if (element.scrollHeight <= element.clientHeight) {
+                    this.held = { element, overflow: element.style.overflowY }
+                    element.style.overflowY = 'hidden'
+                }
+                return
+            }
+        }
+    }
+
+    private release() {
+        if (this.held) {
+            this.held.element.style.overflowY = this.held.overflow
+            this.held = undefined
+        }
+    }
+
+    /**
+     * Moves what's under the grid as its rows move, by its bottom margin, from `from` to `to` pixels more than its own:
+     * from its old height to its new one as rows show, and to its new one before the hidden rows go. The grid ends there
+     * too, so rows that fade in or out past it don't show outside it.
+     */
+    private resize(from: number, to: number, easing: string, untilCancelled = false) {
+        const host = this.host.nativeElement
+        if (!this.moves || typeof host.animate !== 'function') {
+            return
+        }
+        this.margin = parseFloat(getComputedStyle(host).marginBottom) || 0
+        this.resizing = host.animate(
+            [
+                { marginBottom: `${this.margin + from}px`, clipPath: `inset(0 0 ${-from}px 0)` },
+                { marginBottom: `${this.margin + to}px`, clipPath: `inset(0 0 ${-to}px 0)` }
+            ],
+            { duration: 150, easing, fill: untilCancelled ? 'forwards' : 'none' }
+        )
+        this.track(this.resizing, untilCancelled)
+    }
+
+    /** Whether rows move, i.e. in a browser without reduced motion. */
+    private get moves(): boolean {
+        return !!this.window && !this.window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    }
+
+    /** Fades the rows in as they settle into place. */
+    private fadeIn(rows: HTMLElement[]) {
+        if (!this.moves) {
+            return
+        }
+        for (const row of rows.filter((candidate) => typeof candidate.animate === 'function')) {
+            this.fades.set(row, row.animate(
+                [{ opacity: 0, transform: 'translateY(-0.25rem)' }, { opacity: 1, transform: 'none' }],
+                { duration: 150, easing: 'ease-out' }
+            ))
+        }
+    }
+
+    /** Moves the rows that moved from where they were drawn to where they are. */
+    private slideRows(before: Map<HTMLElement, number>) {
+        if (!this.moves) {
+            return
+        }
+        for (const row of this.shownRows()) {
             const top = before.get(row)
             const moved = top === undefined ? 0 : top - row.getBoundingClientRect().top
             if (Math.abs(moved) > 0.5 && typeof row.animate === 'function') {
-                row.animate([{ transform: `translateY(${moved}px)` }, { transform: 'none' }], { duration: 150, easing: 'ease-out' })
+                this.track(row.animate([{ transform: `translateY(${moved}px)` }, { transform: 'none' }], { duration: 150, easing: 'ease-out' }))
             }
         }
+    }
+
+    /**
+     * Slides the rows under the hidden ones up over them as they fade out, from where they're drawn to where they'll be
+     * once they're gone; they stay there, and their slide ends in the frame the hidden rows go.
+     */
+    private slideOver(leaving: HTMLElement[]) {
+        if (!this.moves) {
+            return
+        }
+        const last = leaving[leaving.length - 1]
+        const height = leaving.reduce((sum, row) => sum + row.getBoundingClientRect().height, 0)
+        const below = this.shownRows()
+            .filter((row) => !leaving.includes(row) && !!(last.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING))
+            .filter((row) => typeof row.animate === 'function')
+        const offsets = below.map((row) => this.rowOffset(row))
+        const margin = this.marginOffset()
+        this.stop()
+        below.forEach((row, index) => this.track(
+            row.animate(
+                [{ transform: `translateY(${offsets[index]}px)` }, { transform: `translateY(${-height}px)` }],
+                { duration: 150, easing: 'ease-in-out', fill: 'forwards' }
+            ),
+            true
+        ))
+        this.resize(margin, -height, 'ease-in-out', true)
+        // Ended as the hidden rows go, before the browser draws the rows where they are without them.
+        const parent = last.parentElement
+        if (!parent || typeof MutationObserver === 'undefined') {
+            return
+        }
+        const removal = new MutationObserver(() => {
+            if (!leaving.some((row) => row.isConnected)) {
+                this.stop()
+            }
+        })
+        removal.observe(parent, { childList: true })
+        this.removal = removal
     }
 
     getColumnWidth(): string {

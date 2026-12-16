@@ -13,20 +13,10 @@
     overflow: hidden;
 }
 
-// A row a toggle shows fades in as it settles into place, and one it hides fades out.
-::ng-deep .nb-tree-grid-row-enter {
-    animation: nb-tree-grid-row-in 150ms ease-out;
-}
-
+// A row a toggle hides fades out as long as the rows under it take to slide over it, so it goes as they arrive. The
+// grid fades in the rows it shows.
 ::ng-deep .nb-tree-grid-row-leave {
-    animation: nb-tree-grid-row-out 100ms ease-in forwards;
-}
-
-@keyframes nb-tree-grid-row-in {
-    from {
-        opacity: 0;
-        transform: translateY(-0.25rem);
-    }
+    animation: nb-tree-grid-row-out 150ms ease-in-out forwards;
 }
 
 @keyframes nb-tree-grid-row-out {
@@ -36,7 +26,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    ::ng-deep .nb-tree-grid-row-enter,
     ::ng-deep .nb-tree-grid-row-leave {
         animation: none;
     }
