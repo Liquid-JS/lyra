@@ -11,6 +11,11 @@
         overflow-y: auto;
     }
 
+    // Without a pointer that hovers, e.g. on a phone, it scrolls from the first touch.
+    @media (hover: none) {
+        overflow-y: auto;
+    }
+
     scroll-snap-type: y proximity;
 }
 
