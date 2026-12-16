@@ -17,8 +17,8 @@ import {
 export class DialogPositionComponent {
     private readonly dialogService = inject(NbDialogService)
 
-    open(dialog: TemplateRef<{ dialogRef: NbDialogRef<unknown> }>, position: NbDialogPosition) {
-        this.dialogService.open(dialog, { position, positionOffset: '1rem' })
+    open(dialog: TemplateRef<{ dialogRef: NbDialogRef<unknown> }>, position: NbDialogPosition, place: string) {
+        this.dialogService.open(dialog, { position, positionOffset: '1rem', context: place })
     }
 
     openNotice(notice: TemplateRef<{ dialogRef: NbDialogRef<unknown> }>) {

@@ -20,6 +20,9 @@ export class DialogBackdropClickComponent {
     }
 
     protected open(closeOnBackdropClick: boolean) {
-        this.dialogService.open(BackdropClickDialogComponent, { closeOnBackdropClick })
+        const context = closeOnBackdropClick
+            ? { title: 'Closes on a backdrop click', text: 'A click on the backdrop, outside the dialog, closes it.' }
+            : { title: 'Stays open on a backdrop click', text: 'A click on the backdrop leaves it open, e.g. so a form doesn\'t lose what was typed in it: close it with the button or Escape.' }
+        this.dialogService.open(BackdropClickDialogComponent, { closeOnBackdropClick, context })
     }
 }

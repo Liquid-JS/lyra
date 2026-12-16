@@ -1,31 +1,43 @@
 import { Component, inject } from '@angular/core'
 import {
-    NbSidebarService,
+    NbActionComponent,
+    NbActionsComponent,
+    NbButtonComponent,
+    NbIconComponent,
+    NbLayoutColumnComponent,
     NbLayoutComponent,
     NbLayoutHeaderComponent,
-    NbLayoutColumnComponent,
-    NbActionsComponent,
-    NbActionComponent,
-    NbSidebarComponent
+    NbMenuComponent,
+    NbMenuItem,
+    NbSidebarComponent,
+    NbSidebarService
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-layout-subheader',
     templateUrl: './layout-subheader.component.html',
     imports: [
+        NbActionComponent,
+        NbActionsComponent,
+        NbButtonComponent,
+        NbIconComponent,
+        NbLayoutColumnComponent,
         NbLayoutComponent,
         NbLayoutHeaderComponent,
-        NbActionsComponent,
-        NbActionComponent,
-        NbSidebarComponent,
-        NbLayoutColumnComponent
+        NbMenuComponent,
+        NbSidebarComponent
     ]
 })
 export class LayoutSubheaderComponent {
     private readonly sidebarService = inject(NbSidebarService)
 
+    readonly items: NbMenuItem[] = [
+        { title: 'Home', icon: 'home-outline' },
+        { title: 'Projects', icon: 'folder-outline' },
+        { title: 'Account', icon: 'person-outline' }
+    ]
+
     toggle() {
         this.sidebarService.toggle(true)
-        return false
     }
 }

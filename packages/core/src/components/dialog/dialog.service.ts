@@ -73,33 +73,37 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  *
  * `open` takes options, and `provideNbDialog({ ... })` sets their defaults:
  *
- * `context` - data for the content: a component gets it as its inputs, a template as `$implicit`.
+ * `context` - data for the content: a component gets its properties as its inputs, a template gets it as
+ * `$implicit`.
  *
  * ```ts
- * this.dialogService.open(template, { context: 'pass data in template' });
+ * this.dialogService.open(template, { context: 'Saved.' });
  * ```
  *
  * ```html
- * <ng-template let-some-additional-data>
- *   {{ some-additional-data }}
- * <ng-template/>
+ * <ng-template let-message>
+ *   {{ message }}
+ * </ng-template>
  * ```
  *
- * `hasBackdrop` - shows a backdrop under the dialog, which makes it modal. Default is true.
+ * `hasBackdrop` - covers the page behind the dialog with a backdrop, so only the dialog can be used until it closes.
+ * Default is true. Without it the page stays usable while the dialog is open, e.g. for a notice.
  * @stacked-example(Backdrop, dialog/dialog-has-backdrop.component)
  *
- * `closeOnBackdropClick` - closes the dialog with a click on the backdrop. Default is true.
+ * `closeOnBackdropClick` - closes the dialog with a click on the backdrop, outside the dialog. Default is true. Turn it
+ * off where a stray click shouldn't lose what's in the dialog, e.g. a half-filled form.
  * @stacked-example(Backdrop click, dialog/dialog-backdrop-click.component)
  *
- * `closeOnEsc` - closes the dialog with Escape. Default is true.
+ * `closeOnEsc` - closes the dialog with Escape. Default is true. Without it Escape leaves the dialog open, and it closes
+ * from its own buttons or a click on the backdrop.
  * @stacked-example(Escape hit, dialog/dialog-esc.component)
  *
  * `closeOnNavigation` - closes the dialog when a navigation leaves its page, e.g. with the browser's back button. A
  * navigation that only changes the query or fragment, as apps do to keep state in the URL, leaves it open. Default is
  * false.
  *
- * `hasScroll` - lets the page scroll under the dialog. Default is false: the page can't scroll while a dialog is
- * open. Open each dialog and try to scroll the page.
+ * `hasScroll` - lets the page behind the dialog scroll while it's open. Default is false: the page stays where it is
+ * until the dialog closes. Open each dialog and try to scroll the page.
  * @stacked-example(Scroll, dialog/dialog-scroll.component)
  *
  * `autoFocus` - focuses the dialog's first focusable element once it opens. Default is true. Without it a modal
@@ -109,8 +113,8 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  * @stacked-example(Auto focus, dialog/dialog-auto-focus.component)
  *
  * `position` - where the dialog appears: `center` (default), `top`, `bottom`, or a corner such as `bottom-start` or
- * `top-right`, with `positionOffset` as the space to the viewport edges. A dialog without a backdrop in a corner
- * suits notices such as a cookie consent.
+ * `top-right`, with `positionOffset` as the space between it and the window's edges. A dialog without a backdrop in a
+ * corner suits notices such as a cookie consent.
  * @stacked-example(Position, dialog/dialog-position.component)
  *
  * `sheet` - a sheet along the bottom of the screen, as a phone's: a card's details under the thumb, as wide as the

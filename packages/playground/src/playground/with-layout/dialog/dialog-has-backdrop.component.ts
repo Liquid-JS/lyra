@@ -20,6 +20,9 @@ export class DialogHasBackdropComponent {
     }
 
     protected open(hasBackdrop: boolean) {
-        this.dialogService.open(HasBackdropDialogComponent, { hasBackdrop })
+        const context = hasBackdrop
+            ? { title: 'With a backdrop', text: 'The backdrop covers what\'s behind the dialog, which can\'t be used until it closes. A click on the backdrop closes it.' }
+            : { title: 'Without a backdrop', text: 'What\'s behind the dialog can still be used while it\'s open: try the buttons that open it.' }
+        this.dialogService.open(HasBackdropDialogComponent, { hasBackdrop, context })
     }
 }

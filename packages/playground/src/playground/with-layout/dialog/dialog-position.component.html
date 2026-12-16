@@ -1,17 +1,18 @@
 <div class="example-items-rows">
     <button nbButton
-        (click)="open(dialog, 'top')">Top</button>
+        (click)="open(dialog, 'top', 'At the top, 1rem from the edge.')">Top</button>
     <button nbButton
-        (click)="open(dialog, 'bottom-end')">Bottom end</button>
+        (click)="open(dialog, 'bottom-end', 'In the bottom end corner, 1rem from the edges.')">Bottom end</button>
     <button nbButton
         status="primary"
         (click)="openNotice(notice)">Cookie notice</button>
 </div>
 
 <ng-template #dialog
+    let-place
     let-ref="dialogRef">
     <nb-card>
-        <nb-card-body>Placed at the edge of the viewport.</nb-card-body>
+        <nb-card-body>{{ place }}</nb-card-body>
         <nb-card-footer>
             <button nbButton
                 (click)="ref.close()">Close</button>
@@ -22,7 +23,7 @@
 <ng-template #notice
     let-ref="dialogRef">
     <nb-card>
-        <nb-card-body>This site uses cookies to remember your preferences.</nb-card-body>
+        <nb-card-body>This site uses cookies to remember your preferences. Without a backdrop, the page stays usable, and keeps the focus.</nb-card-body>
         <nb-card-footer>
             <button nbButton
                 status="primary"

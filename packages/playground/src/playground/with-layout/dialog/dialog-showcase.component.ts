@@ -14,7 +14,8 @@ export class DialogShowcaseComponent {
     open() {
         this.dialogService.open(ShowcaseDialogComponent, {
             context: {
-                title: 'This is a title passed to the dialog component'
+                title: 'A dialog',
+                text: 'Its title and this text are the inputs of its component, given in the context it opens with.'
             }
         })
     }

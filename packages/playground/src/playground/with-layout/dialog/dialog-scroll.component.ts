@@ -20,6 +20,9 @@ export class DialogScrollComponent {
     }
 
     protected open(hasScroll: boolean) {
-        this.dialogService.open(ScrollDialogComponent, { hasScroll })
+        const context = hasScroll
+            ? { title: 'With scroll', text: 'The page behind it still scrolls while it\'s open: try it.' }
+            : { title: 'Without scroll', text: 'The page behind it doesn\'t scroll while it\'s open: try it.' }
+        this.dialogService.open(ScrollDialogComponent, { hasScroll, context })
     }
 }

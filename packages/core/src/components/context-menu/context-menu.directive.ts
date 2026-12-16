@@ -107,7 +107,7 @@ let lastContextMenuId = 0
  *
  * `noop` is for a menu opened from code, e.g. after a request or a check, or on a right click:
  * @stacked-example(Manual Control, context-menu/context-menu-noop.component)
- * @stacked-example(Manual Control, context-menu/context-menu-right-click.component)
+ * @stacked-example(Right Click, context-menu/context-menu-right-click.component)
  */
 @Directive({
     selector: '[nbContextMenu]',

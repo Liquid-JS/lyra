@@ -59,8 +59,9 @@ export interface NbScrollableContainerDimensions {
  *
  * Keeping the page in the URL lets the user return to it, or share it. `nbListPageTracker` on the list, with the
  * page size, tells which page is in view, counting from its `startPage`, from 1: with `nbInfiniteItems`, that's
- * `[startPage]="posts.firstPage() + 1"`, and the page it tells is the `startPage` to come back to, less one. You can
- * [open the example](example/infinite-list/infinite-news-list.component) in a new tab to see it work.
+ * `[startPage]="posts.firstPage() + 1"`, and the page it tells is the `startPage` to come back to, less one.
+ * [Open the example on its own](example/infinite-list/infinite-news-list.component) to see the page in the address
+ * bar follow the scrolling, and a reload return to it.
  * @stacked-example(Infinite list with pager, infinite-list/infinite-news-list.component)
  * @stacked-example(Infinite list with placeholders at the top, infinite-list/infinite-list-placeholders.component)
  * @playground

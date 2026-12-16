@@ -58,6 +58,12 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * with `withScroll`, the layout's own container scrolls instead, so the body has no scrollbar. `windowMode` turns
  * the layout into a floating window, centred under a margin on wide screens, and scrolls inside it.
  *
+ * The page's content is in one column, which gets `role="main"`, so that screen readers can go to it directly; a
+ * page has a single main landmark, so the layout leaves the choice of column to the page:
+ * ```html
+ * <nb-layout-column role="main">The page's content.</nb-layout-column>
+ * ```
+ *
  * Overlays, e.g. dialogs, popovers and toasts, are attached to the layout, so they lie over everything in it. The
  * layout also applies the theme: on a theme change it puts the theme's `nb-theme-<name>` class on the body, which
  * the theme's styles are scoped to. See [Enable Customizable Theme](theme/customization/enable-customizable-theme).
@@ -490,7 +496,7 @@ export class NbLayoutColumnComponent {
  * The sidebar then has no shadow, and the header can't be `fixed`.
  *
  * A layout can have both, a fixed header and a subheader:
- * @stacked-example(Subheader, layout/layout-subheader.component)
+ * @stacked-example(Header and subheader, layout/layout-subheader.component)
  * @styles
  *
  * header-background-color:

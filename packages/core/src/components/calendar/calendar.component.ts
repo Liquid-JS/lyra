@@ -70,7 +70,7 @@ import { NbBaseCalendarComponent } from './base-calendar.component'
  * centre it in what holds it, e.g. with `display: flex; justify-content: center`, rather than with its margins.
  *
  * Days before `min` and after `max` are disabled, as are the months and years with no day in between:
- * @stacked-example(Borders, calendar/calendar-min-max.component)
+ * @stacked-example(Min and max, calendar/calendar-min-max.component)
  *
  * `filter` disables the days for which it returns `false`, here the weekends:
  * @stacked-example(Filter, calendar/calendar-filter.component)

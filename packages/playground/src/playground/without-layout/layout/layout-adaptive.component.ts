@@ -65,7 +65,7 @@ import {
       <nb-layout-column>
         <nb-card>
           <nb-card-header>{{ section() }}</nb-card-header>
-          <nb-card-body>The page's content. Make the window narrower than 768 px to see the phone's layout.</nb-card-body>
+          <nb-card-body>The page's content. Narrower than 768 px, the page takes the phone's layout.</nb-card-body>
         </nb-card>
       </nb-layout-column>
 

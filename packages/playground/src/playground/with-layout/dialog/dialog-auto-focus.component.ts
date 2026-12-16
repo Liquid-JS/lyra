@@ -20,6 +20,9 @@ export class DialogAutoFocusComponent {
     }
 
     protected open(autoFocus: boolean) {
-        this.dialogService.open(AutoFocusDialogComponent, { autoFocus })
+        const context = autoFocus
+            ? { title: 'With auto focus', text: 'Its first control, the Close button, has the focus as it opens, so Enter closes it. The focus stays in the dialog, and goes back to the button that opened it.' }
+            : { title: 'Without auto focus', text: 'The dialog itself has the focus as it opens, not a control in it: Tab goes to the Close button. The focus stays in the dialog, and goes back to the button that opened it.' }
+        this.dialogService.open(AutoFocusDialogComponent, { autoFocus, context })
     }
 }
