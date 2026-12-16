@@ -9,9 +9,10 @@ export const NGD_EXAMPLE_OVERLAYS_CLASS = 'ngd-example-overlays'
 
 /**
  * An example's overlays as a page of its own would have them: one placed on the screen rather than by an element, e.g.
- * a dialog, a window or a toast, is in the example, over it alone, with a backdrop covering it alone; one that blocks
- * scrolling blocks the page's, as the example is in it. Those an element places, e.g. a select's options, are where the
- * screen puts them, in the element around the example (see `NgdExampleEnvironmentDirective`).
+ * a dialog, a window, a toast or a search's field, is in the example, over it alone, with a backdrop covering it
+ * alone; one that blocks scrolling blocks the page's, as the example is in it. Those an element places, e.g. a
+ * select's options, are where the screen puts them, in the element around the example (see
+ * `NgdExampleEnvironmentDirective`).
  */
 @Injectable()
 export class NgdExampleOverlayService extends NbOverlayService {
@@ -19,7 +20,8 @@ export class NgdExampleOverlayService extends NbOverlayService {
     private readonly document = inject(DOCUMENT)
 
     override create(config?: NbOverlayConfig): NbOverlayRef {
-        if (!(config?.positionStrategy instanceof GlobalPositionStrategy)) {
+        // Without a position, e.g. a search's field, it covers the screen.
+        if (config?.positionStrategy && !(config.positionStrategy instanceof GlobalPositionStrategy)) {
             return super.create(config)
         }
         // Not a popover of the browser's, which would be over the whole page rather than in the example.

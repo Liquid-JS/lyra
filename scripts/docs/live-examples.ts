@@ -40,7 +40,7 @@ const ROUTED_EXAMPLES = new Set([
  * Folders in `without-layout` whose examples have a layout of their own, which shows in the page with the layout's
  * services of its own (see `provideExampleLayout`); the others there are apps, shown in a frame.
  */
-const LAYOUT_FOLDERS = new Set(['context-menu', 'layout', 'sidebar'])
+const LAYOUT_FOLDERS = new Set(['context-menu', 'layout', 'search', 'sidebar'])
 
 /** The examples that are the playground's tests rather than the docs', e.g. `popover/popover-test.component`. */
 const isTest = (id: string) => /-test\.component(\/|$)/.test(id)
