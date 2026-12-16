@@ -36,9 +36,8 @@ const isPublished = (name: string, version: string) => {
  * some packages publishes those. Extra arguments are forwarded to `npm publish`, so `yarn publish -- --dry-run`
  * validates a release without uploading anything.
  *
- * A prerelease is tagged `prerelease`; while a package has no stable release, `latest` points at its newest
- * prerelease too, as npm installs `latest` wherever it fits the asked range: else `ng add` would add the first
- * prerelease of the other packages.
+ * A prerelease is tagged `prerelease`. A package that fails to publish doesn't stop the others: they're listed at the
+ * end, and the script fails without uploading the design kit, so running it again publishes what's left, then the kit.
  *
  * Every build must have its package's current version, so a build from before the release isn't published.
  *
@@ -59,6 +58,7 @@ const args = process.argv.slice(2)
 const release = releaseVersion()
 checkDesignKit(release)
 
+const failed = new Array<string>()
 for (const { dir, name, version } of builds) {
     if (!name || !version) {
         continue
@@ -73,7 +73,13 @@ for (const { dir, name, version } of builds) {
         execFileSync('npm', ['publish', '--access', 'public', ...(prerelease && !args.includes('--tag') ? ['--tag', 'prerelease'] : []), ...args], { cwd: dir, stdio: 'inherit', shell })
     } catch (err) {
         console.error(err)
+        failed.push(`${name}@${version}`)
     }
+}
+
+if (failed.length) {
+    console.error(`These packages didn't publish, so the design kit wasn't uploaded; run yarn publish again:\n${failed.map((pkg) => `  ${pkg}`).join('\n')}`)
+    process.exit(1)
 }
 
 if (args.includes('--dry-run')) {
