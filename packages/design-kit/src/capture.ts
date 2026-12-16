@@ -549,6 +549,18 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
                 range.selectNodeContents(child)
                 const rect = range.getBoundingClientRect()
                 const lines = new Set(Array.from(range.getClientRects()).map((line) => Math.round(line.top))).size
+                // A space at either end that shows, as one between two spans does, e.g. a calendar title's before its
+                // year, is part of the text; one the browser collapses isn't.
+                const raw = child.textContent ?? ''
+                const start = raw.length - raw.trimStart().length
+                const end = raw.trimEnd().length
+                const shows = (from: number, to: number) => {
+                    const part = document.createRange()
+                    part.setStart(child, from)
+                    part.setEnd(child, to)
+                    return part.getBoundingClientRect().width > 0.5
+                }
+                const text = `${start && shows(0, start) ? ' ' : ''}${raw.trim()}${end < raw.length && shows(end, raw.length) ? ' ' : ''}`
                 node.children.push({
                     lines,
                     tag: '#text',
@@ -558,7 +570,7 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
                     width: rect.width,
                     height: rect.height,
                     style: {},
-                    text: child.textContent.trim(),
+                    text,
                     children: []
                 })
             } else if (child instanceof Element) {

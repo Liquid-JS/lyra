@@ -139,9 +139,16 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
             text.value = String(days[index]?.day ?? '')
         }
     })
-    const title = instance.overrides.find((override) => override.property === 'stringValue' && override.affectedLayer.name === 'Calendar View Mode Text Text')
-    if (title) {
-        title.value = `${MONTHS[month - 1]} ${year}`
+    // The title, the label of the button that changes the view: the month's name, then its year in a text of its own,
+    // which keeps the space before it.
+    const monthName = new RegExp(`^(${MONTHS.join('|')})$`)
+    const titleMonth = instance.overrides.find((override) => override.property === 'stringValue' && override.affectedLayer.name === 'Span Text' && monthName.test(String(override.value)))
+    const titleYear = instance.overrides.find((override) => override.property === 'stringValue' && override.affectedLayer.name === 'Calendar View Mode Year Text')
+    if (titleMonth && titleYear) {
+        titleMonth.value = MONTHS[month - 1] ?? ''
+        titleYear.value = String(titleYear.value).replace(/\d+/, String(year))
+    } else {
+        warnings.push(`${instance.master.name} has no title with a month and a year, e.g. March 2026, to set`)
     }
     instance.overrides
         .filter((override) => override.property === 'stringValue' && /^Day Text( \d+)?$/.test(override.affectedLayer.name))
