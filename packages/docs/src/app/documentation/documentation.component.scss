@@ -98,7 +98,7 @@
 
     @include media-breakpoint-up(macpro) {
         .docs-footer {
-            margin-right: $settings-width + $settings-margin;
+            margin-right: calc(#{$settings-width} + #{$settings-margin});
         }
     }
 }
