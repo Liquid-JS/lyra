@@ -1,85 +1,89 @@
-import { AfterViewInit, Component, OnDestroy, TemplateRef, signal, viewChild } from '@angular/core'
+import { Component, computed, OnDestroy, signal, TemplateRef, viewChild } from '@angular/core'
 import {
+    NbButtonComponent,
+    NbButtonGroupComponent,
+    NbButtonToggleDirective,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbOverlayContent,
     NbPopoverDirective,
     NbPosition,
-    NbTrigger,
-    NbOverlayContent,
-    NbButtonComponent,
-    NbPopoverDirective as NbPopoverDirective_1,
-    NbCardComponent,
-    NbCardHeaderComponent,
-    NbCardBodyComponent,
-    NbTabsetComponent,
     NbTabComponent,
-    NbListComponent,
-    NbListItemComponent
+    NbTabsetComponent,
+    NbToggleComponent,
+    NbTrigger
 } from '@liquid-js/lyr-core'
 
 import { PopoverListComponent, PopoverTabsComponent } from './components/dynamic.components'
 
+type ContentKind = 'list-component' | 'tabs-component' | 'list-template' | 'tabs-template' | 'string'
+
+const CONTENT_KINDS: ContentKind[] = ['list-component', 'tabs-component', 'list-template', 'tabs-template', 'string']
+
+/** A popover's content, trigger and placement, each changed while it's on the page: its button shows the latest. */
 @Component({
     selector: 'nb-popover-dynamic',
     templateUrl: './popover-dynamic.component.html',
     styleUrls: ['./popover-dynamic.scss'],
     imports: [
         NbButtonComponent,
-        NbPopoverDirective_1,
+        NbButtonGroupComponent,
+        NbButtonToggleDirective,
+        NbPopoverDirective,
+        NbToggleComponent,
         NbCardComponent,
         NbCardHeaderComponent,
+        NbCardBodyComponent,
+        NbCardFooterComponent,
         NbTabsetComponent,
         NbTabComponent,
-        NbCardBodyComponent,
         NbListComponent,
         NbListItemComponent
     ]
 })
-export class PopoverDynamicComponent implements OnDestroy, AfterViewInit {
-    readonly popover = viewChild.required(NbPopoverDirective)
-    readonly templateTabs = viewChild.required('tabs', { read: TemplateRef })
-    readonly templateList = viewChild.required('list', { read: TemplateRef })
+export class PopoverDynamicComponent implements OnDestroy {
+    private readonly templateTabs = viewChild.required<TemplateRef<unknown>>('tabs')
+    private readonly templateList = viewChild.required<TemplateRef<unknown>>('list')
 
-    componentList = PopoverListComponent
-    componentTabs = PopoverTabsComponent
-    textContent = 'Hello World'
-    readonly component = signal<NbOverlayContent>(this.componentList)
+    readonly contentKind = signal<ContentKind>('list-component')
     readonly trigger = signal<NbTrigger | `${NbTrigger}`>(NbTrigger.CLICK)
-    readonly position = signal<NbPosition | `${NbPosition}`>(NbPosition.BOTTOM)
-    items = new Array<NbOverlayContent>()
-    interval?: ReturnType<typeof setInterval>
+    readonly placement = signal<NbPosition | `${NbPosition}`>(NbPosition.BOTTOM)
+    readonly interval = signal<ReturnType<typeof setInterval> | undefined>(undefined)
 
-    stopRuntimeChange() {
-        if (this.interval) {
-            clearInterval(this.interval)
-            this.interval = undefined
+    readonly content = computed((): NbOverlayContent => {
+        switch (this.contentKind()) {
+            case 'list-component':
+                return PopoverListComponent
+            case 'tabs-component':
+                return PopoverTabsComponent
+            case 'list-template':
+                return this.templateList()
+            case 'tabs-template':
+                return this.templateTabs()
+            case 'string':
+                return 'From a string'
         }
-    }
-
-    changeComponent(component: NbOverlayContent) {
-        this.component.set(component)
-    }
-
-    changeTrigger(trigger: NbTrigger | `${NbTrigger}`) {
-        this.trigger.set(trigger)
-    }
-
-    changePlacement(placement: NbPosition | `${NbPosition}`) {
-        this.position.set(placement)
-    }
+    })
 
     startRuntimeChange() {
-        if (!this.interval) {
-            this.interval = setInterval(() => {
-                const random = this.items[Math.floor(Math.random() * this.items.length)]
-                this.changeComponent(random)
-            }, 2000)
+        if (!this.interval()) {
+            this.interval.set(setInterval(() => {
+                const others = CONTENT_KINDS.filter((kind) => kind !== this.contentKind())
+                this.contentKind.set(others[Math.floor(Math.random() * others.length)])
+            }, 2000))
         }
     }
 
-    ngAfterViewInit() {
-        this.items = [this.componentList, this.componentTabs, this.templateList(), this.templateTabs(), this.textContent]
+    stopRuntimeChange() {
+        clearInterval(this.interval())
+        this.interval.set(undefined)
     }
 
     ngOnDestroy() {
-        clearInterval(this.interval)
+        this.stopRuntimeChange()
     }
 }

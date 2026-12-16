@@ -7,7 +7,6 @@ import { PopoverShowcaseComponent } from '../../../../../playground/src/playgrou
 import { PopoverTemplateRefComponent } from '../../../../../playground/src/playground/with-layout/popover/popover-template-ref.component'
 import { PopoverNoopComponent } from '../../../../../playground/src/playground/with-layout/popover/popover-noop.component'
 import { PopoverDynamicComponent } from '../../../../../playground/src/playground/with-layout/popover/popover-dynamic.component'
-import { PopoverDynamicCodeComponent } from '../../../../../playground/src/playground/with-layout/popover/popover-dynamic-code.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
 /** The popover examples, by id, with the providers their routes give them. */
@@ -38,9 +37,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('popover/popover-dynamic.component') {
           <nb-popover-dynamic />
         }
-        @case ('popover/popover-dynamic-code.component') {
-          <nb-popover-dynamic-code />
-        }
       }
     </ng-container>
   `,
@@ -52,8 +48,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         PopoverShowcaseComponent,
         PopoverTemplateRefComponent,
         PopoverNoopComponent,
-        PopoverDynamicComponent,
-        PopoverDynamicCodeComponent
+        PopoverDynamicComponent
     ]
 })
 export class NgdPopoverExamplesComponent {

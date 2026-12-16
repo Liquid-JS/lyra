@@ -32,9 +32,5 @@ export const POPOVER_ROUTES: Routes = [
     {
         path: 'popover-dynamic.component',
         loadComponent: () => import('./popover-dynamic.component').then((m) => m.PopoverDynamicComponent)
-    },
-    {
-        path: 'popover-dynamic-code.component',
-        loadComponent: () => import('./popover-dynamic-code.component').then((m) => m.PopoverDynamicCodeComponent)
     }
 ]

@@ -91,11 +91,8 @@ let lastPopoverId = 0
  * `noop` fits a popover the app controls, e.g. shown after a request or a validation check:
  * @stacked-example(Manual Control, popover/popover-noop.component)
  *
- * The settings can change while the popover is in use, through bindings or in code:
+ * The settings are inputs, so bindings can change them while the popover is in use, and it follows at once:
  * @stacked-example(Popover Settings, popover/popover-dynamic.component)
- *
- * Settings changed in code take effect once `rebuild()` is called.
- * @stacked-example(Popover Settings Code, popover/popover-dynamic-code.component)
  * @additional-example(Template Ref, popover/popover-template-ref.component)
  * @additional-example(Custom Component, popover/popover-custom-component.component)
  * */

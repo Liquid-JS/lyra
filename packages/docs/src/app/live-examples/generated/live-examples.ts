@@ -196,7 +196,6 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'popover/popover-template-ref.component',
     'popover/popover-noop.component',
     'popover/popover-dynamic.component',
-    'popover/popover-dynamic-code.component',
     'progress-bar/progress-bar-interactive.component',
     'progress-bar/progress-bar-ring.component',
     'progress-bar/progress-bar-showcase.component',
