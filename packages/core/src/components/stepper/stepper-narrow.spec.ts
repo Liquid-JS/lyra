@@ -40,3 +40,36 @@ describe('A stepper that shows every label on a phone', () => {
         fixture.destroy()
     })
 })
+
+@Component({
+    // The theme applies in an element with its class; as narrow as a phone's card.
+    template: `
+    <div class="nb-theme-default" style="width: 274px">
+      <nb-stepper>
+        <nb-step label="Photo">One</nb-step>
+        <nb-step label="Place">Two</nb-step>
+        <nb-step label="Read">Three</nb-step>
+        <nb-step label="Send">Four</nb-step>
+      </nb-stepper>
+    </div>
+  `,
+    styleUrl: './stepper-compact.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbStepperComponent, NbStepComponent]
+})
+class CompactCardHostComponent {}
+
+describe('A compact stepper in a phone\'s card', () => {
+    afterEach(() => page.viewport(1280, 800))
+
+    it('should fit four steps across', async () => {
+        await page.viewport(390, 844)
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(CompactCardHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const header = (fixture.nativeElement as HTMLElement).querySelector('.header') as HTMLElement
+
+        expect(header.scrollWidth).toBeLessThanOrEqual(header.clientWidth)
+        fixture.destroy()
+    })
+})

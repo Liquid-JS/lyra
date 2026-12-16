@@ -125,8 +125,11 @@
                 position: relative;
                 padding-bottom: nb-theme(stepper-step-text-line-height);
 
+                // A step is as wide as its index, its label being under them all, so four steps or more fit across a
+                // phone in a card.
                 .step {
                     padding-inline: 0;
+                    min-width: nb-theme(stepper-step-index-width);
                 }
 
                 .step .label {
