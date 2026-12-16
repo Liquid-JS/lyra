@@ -4,6 +4,7 @@ import type { NgdAreaEntry, NgdDocClass, NgdDocs, NgdExampleContent, NgdOverview
 import { slug } from '../../packages/docs/src/pages.ts'
 import { NGD_ICON_CATEGORIES } from '../../packages/docs/src/app/blocks/components/icons-block/icon-categories.ts'
 import { NB_ICONS } from '../../packages/icons/src/generated/icons.ts'
+import { LYRA_VERSION, withVersion } from './version.ts'
 
 /**
  * The docs as Markdown, for agents and other tools that read text: a `.md` file beside each page, `llms.txt` listing
@@ -34,9 +35,9 @@ interface MarkdownPage {
     text: string
 }
 
-/** Where the design kit's files are: a release of their own, whose files a rebuilt kit replaces, so the links last. */
-export const DESIGN_KIT_RELEASE = 'https://github.com/Liquid-JS/lyra/releases/tag/design-kit'
-const DESIGN_KIT_FILES = 'https://github.com/Liquid-JS/lyra/releases/download/design-kit/'
+/** Where the design kit's files are: the GitHub release of the version the docs are for, which has its kit. */
+export const DESIGN_KIT_RELEASE = `https://github.com/Liquid-JS/lyra/releases/tag/v${LYRA_VERSION}`
+const DESIGN_KIT_FILES = `https://github.com/Liquid-JS/lyra/releases/download/v${LYRA_VERSION}/`
 
 /** What llms.txt lists before the pages: how to get Lyra, its code and its design kit, and its tools. */
 function resources(siteUrl: string): string[] {
@@ -47,7 +48,7 @@ function resources(siteUrl: string): string[] {
         '- Install: `ng add @liquid-js/lyra` in an Angular CLI project; [Install Lyra](' + siteUrl + 'docs/guides/install-lyra.md) has the rest.',
         `- Packages on npm: [@liquid-js/lyra](${npm('lyra')}) (the \`ng add\` schematic, and where to start), [@liquid-js/lyr-core](${npm('lyr-core')}) (components and themes), [@liquid-js/lyr-icons](${npm('lyr-icons')}), [@liquid-js/lyr-auth](${npm('lyr-auth')}), [@liquid-js/lyr-security](${npm('lyr-security')}), [@liquid-js/lyr-extras](${npm('lyr-extras')}) (charts, QR codes, markdown, pickers, masks)`,
         '- Source, issues and releases: [github.com/Liquid-JS/lyra](https://github.com/Liquid-JS/lyra), MIT licensed',
-        `- Design kit for Sketch: [Lyra-design-kit.sketch](${DESIGN_KIT_FILES}Lyra-design-kit.sketch), its plugin [Lyra-design-kit.sketchplugin.zip](${DESIGN_KIT_FILES}Lyra-design-kit.sketchplugin.zip), [lyra-kit.json](${DESIGN_KIT_FILES}lyra-kit.json) (every symbol, style and colour variable mapped to code) and [tokens.json](${DESIGN_KIT_FILES}tokens.json) (the default theme as design tokens); [release notes](${DESIGN_KIT_RELEASE})`,
+        `- Design kit for Sketch: [Lyra-design-kit.zip](${DESIGN_KIT_FILES}Lyra-design-kit.zip), the kit, its plugin, lyra-kit.json, tokens.json and a README; on their own, [lyra-kit.json](${DESIGN_KIT_FILES}lyra-kit.json) (every symbol, style and colour variable mapped to code) and [tokens.json](${DESIGN_KIT_FILES}tokens.json) (the default theme as design tokens); all on this version's GitHub release, [v${LYRA_VERSION}](${DESIGN_KIT_RELEASE})`,
         `- Tools in the browser: the [theme editor](${siteUrl}theme/theme-editor/) makes a theme and exports it as Sass, CSS variables or for the design kit; the [playground](${siteUrl}playground/) has every component's stories`,
         `- Every page below in one file: [llms-full.txt](${siteUrl}llms-full.txt)`,
         ''
@@ -62,7 +63,7 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
     const classes = new Map(docs.classes.map((docClass) => [docClass.name, docClass]))
     const pages = new Array<MarkdownPage>()
 
-    const article = (source: string) => readFileSync(join(publicDir, 'articles', source), 'utf8').trim()
+    const article = (source: string) => withVersion(readFileSync(join(publicDir, 'articles', source), 'utf8')).trim()
     const exampleFile = (path: string) => {
         const file = join(publicDir, 'assets', 'examples', path)
         return existsSync(file) ? readFileSync(file, 'utf8').trimEnd() : undefined

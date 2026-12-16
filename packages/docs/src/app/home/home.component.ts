@@ -179,6 +179,12 @@ export class NgdHomeComponent {
             title: 'Extras',
             text: 'A markdown editor and viewer, charts, QR codes, phone numbers, colour pickers and input masks.',
             link: '/extras'
+        },
+        {
+            icon: 'layers-outline',
+            title: 'Design kit',
+            text: 'The components as Sketch symbols, with a plugin that applies your theme and a map from the design to code.',
+            link: '/docs/guides/design-kit'
         }
     ]
 

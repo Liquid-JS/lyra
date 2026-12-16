@@ -267,6 +267,62 @@
                         }
                     }
 
+                    // A download in an article, e.g. the design kit's: the page's one action, as a large filled
+                    // primary button with the download icon before its text. Its paragraph keeps the room below it,
+                    // as padding: a card body's last elements lose their margins.
+                    p:has(> .download) {
+                        padding-bottom: 1.5rem;
+                    }
+
+                    .download {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.75rem;
+                        padding: nb-theme(button-filled-large-padding);
+                        padding-inline-start: 1.25rem;
+                        border-radius: nb-theme(button-rectangle-border-radius);
+                        background-color: nb-theme(button-filled-primary-background-color);
+                        color: nb-theme(button-filled-primary-text-color);
+                        font-family: nb-theme(button-text-font-family);
+                        font-weight: nb-theme(button-text-font-weight);
+                        font-size: nb-theme(button-large-text-font-size);
+                        line-height: nb-theme(button-large-text-line-height);
+                        text-transform: nb-theme(button-filled-text-transform);
+                        text-decoration: none;
+                        transition: background-color 0.15s ease-in-out;
+
+                        &:before {
+                            content: "";
+                            flex: none;
+                            width: 1.5rem;
+                            height: 1.5rem;
+                            background-color: currentcolor;
+                            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='18' width='16' height='2' rx='1'/%3E%3Crect x='4' y='15' width='2' height='4' rx='1'/%3E%3Crect x='18' y='15' width='2' height='4' rx='1'/%3E%3Cpath d='M12 15a1 1 0 0 1-.58-.18l-4-2.82a1 1 0 0 1-.24-1.39 1 1 0 0 1 1.4-.24L12 12.76l3.4-2.56a1 1 0 0 1 1.2 1.6l-4 3a1 1 0 0 1-.6.2z'/%3E%3Cpath d='M12 13a1 1 0 0 1-1-1V4a1 1 0 0 1 2 0v8a1 1 0 0 1-1 1z'/%3E%3C/svg%3E") center / contain no-repeat;
+                        }
+
+                        &:hover {
+                            background-color: nb-theme(button-filled-primary-hover-background-color);
+                            color: nb-theme(button-filled-primary-text-color);
+                            text-decoration: none;
+                        }
+
+                        &:focus-visible {
+                            @include nb-outline(nb-theme(button-outline-width), nb-theme(button-outline-color));
+
+                            outline: none;
+                        }
+
+                        &:active {
+                            background-color: nb-theme(button-filled-primary-active-background-color);
+                        }
+
+                        // On a phone, across the card, as the page's one action.
+                        @include media-breakpoint-down(sm) {
+                            display: flex;
+                            justify-content: center;
+                        }
+                    }
+
                     .color-swatch {
                         display: inline-block;
                         border: 1px solid black;

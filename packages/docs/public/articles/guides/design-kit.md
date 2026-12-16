@@ -8,6 +8,29 @@ variables and its typography as text styles. It's for Sketch; Figma and Penpot f
 style to the inputs it stands for, each colour variable to its CSS variable. Developers and agents use it to turn a
 design into Angular.
 
+## Get the kit
+
+<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v{{version}}/Lyra-design-kit.zip">Download the design kit</a></p>
+
+`Lyra-design-kit.zip` is one folder with everything the kit needs, and a README that says what each file is and where
+to start:
+
+- **Lyra design kit.sketch**: the kit, for Sketch 2026.3 or later. Save it where you keep your designs, open it, and
+  add it as a library in Sketch's Settings › Libraries.
+- **Lyra design kit.sketchplugin**: the kit's plugin, with **Lyra › Apply theme**, **Check design**, **Mirror for right
+  to left**, **Unwrap starters** and **Update from kit**. Double-click it to install it.
+- **lyra-kit.json**: the map to code, for developers and agents.
+- **tokens.json**: the default theme's variables as design tokens, in the W3C format, for other tools.
+- **LICENSE.txt**: the licence.
+
+Each Lyra release has the kit as it is at that version, on its [GitHub release](https://github.com/Liquid-JS/lyra/releases),
+with `lyra-kit.json` and `tokens.json` on their own too, for tools that fetch them. The button downloads the kit for
+{{version}}, the version these docs are for, from [v{{version}}](https://github.com/Liquid-JS/lyra/releases/tag/v{{version}}).
+
+The kit is free to use under the MIT License, as Lyra is. The Lyra name and icon aren't part of it: a kit or product
+made from it may say it's based on Lyra, but not use them as its own. `LICENSE.txt` has the licence in full, with the
+notices for Eva Icons and Nebular, which the kit's icons and components come from.
+
 **A first screen, in short:**
 
 1. Apply your theme to your copy of the kit, as [Your brand](#your-brand) says, and add the kit as a library.

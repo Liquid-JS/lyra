@@ -23,6 +23,7 @@ import { LIVE_EXAMPLES } from '../../packages/docs/src/app/live-examples/generat
 import { structure } from '../../packages/docs/src/structure.ts'
 import { collectSourceFiles, extractApi } from './api.ts'
 import { exportThemes } from './themes.ts'
+import { withVersion } from './version.ts'
 
 /**
  * The docs pages, each a folder of its own under documentation/generated, which git ignores: `data.ts` with all the
@@ -198,7 +199,7 @@ function articlePage(page: Page, entry: NgdPageEntry, docs: NgdDocs) {
         const { selector } = BLOCKS[child.block]
         switch (child.block) {
             case 'markdown': {
-                const sections = mdToSections(readFileSync(join(ARTICLES, child.source), 'utf8'))
+                const sections = mdToSections(withVersion(readFileSync(join(ARTICLES, child.source), 'utf8')))
                 article ??= sections.map((section) => section.source).join('\n\n')
                 constants.push(constant(`sections${i}`, 'NgdMdSection[]', sections))
                 types.add('NgdMdSection')
