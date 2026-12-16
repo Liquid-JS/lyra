@@ -6,6 +6,35 @@
 
 A customizable Angular UI library: over 50 components, six built-in themes, and Auth and Security packages.
 
+## Quickstart
+
+In a project made with the [Angular CLI](https://angular.dev/tools/cli), on Angular 22:
+
+```sh
+ng add @liquid-js/lyra
+```
+
+It installs `@liquid-js/lyr-core`, `@liquid-js/lyr-icons` and `@angular/cdk`, sets up the theme you pick and wraps the
+root component in `nb-layout`. Then import the components you use into your standalone components:
+
+```ts
+import { Component } from '@angular/core'
+import { NbButtonComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'app-welcome',
+    imports: [NbButtonComponent],
+    template: `<button nbButton status="primary">Get started</button>`
+})
+export class WelcomeComponent {}
+```
+
+Lyra ships no fonts. The default theme uses Inter: load it in your `index.html`, e.g. from Google Fonts, or set your own
+font in the theme. [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra/) has the `ng add` options
+and how to set Lyra up by hand.
+
+## Packages
+
 - **[@liquid-js/lyra](packages/lyra)** - where to start: `ng add @liquid-js/lyra` sets Lyra up in an Angular CLI project
 - **[@liquid-js/lyr-core](packages/core)** - components, layout and the theming system
 - **[@liquid-js/lyr-icons](packages/icons)** - icons for `nb-icon`
