@@ -16,7 +16,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
 /** The toastr examples, by id, with the providers their routes give them. */
 @Component({
     selector: 'ngd-toastr-examples',
-    host: { class: 'ngd-examples' },
+    host: { 'class': 'ngd-examples', '[class.ngd-examples-overlays]': 'overlays.has(id())' },
     template: `
     <ng-container *ngdExampleEnvironment="providers; host: host()">
       @switch (id()) {
@@ -71,4 +71,17 @@ export class NgdToastrExamplesComponent {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = TOASTR_ROUTES[0].providers ?? []
+    /** The examples that open dialogs, windows or toasts, which have room for them. */
+    protected readonly overlays: ReadonlySet<string> = new Set([
+        'toastr/toastr-destroy-by-click.component',
+        'toastr/toastr-duration.component',
+        'toastr/toastr-icon.component',
+        'toastr/toastr-positions.component',
+        'toastr/toastr-prevent-duplicates.component',
+        'toastr/toastr-prevent-duplicates-behaviour.component',
+        'toastr/toastr-showcase.component',
+        'toastr/toastr-statuses.component',
+        'toastr/toastr-limit.component',
+        'toastr/toastr-actions.component'
+    ])
 }

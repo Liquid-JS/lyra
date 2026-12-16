@@ -62,6 +62,11 @@ interface Example {
      * place of (see `NgdExampleScrollDirective`).
      */
     scrolls: boolean
+    /**
+     * Whether it opens dialogs, windows or toasts, which are in its box (see `NgdExampleOverlayService`), as tall as a
+     * layout's, so they have room in it.
+     */
+    overlays: boolean
 }
 
 interface Folder {
@@ -158,7 +163,9 @@ function readFolder(dir: string, name: string): Folder | undefined {
         const component = join(dir, name, `${file}.ts`)
         const routed = ROUTED_EXAMPLES.has(id) || !!property(route, 'children')
         const html = component.replace(/\.ts$/, '.html')
-        const scrolls = [component, html].some((candidate) => existsSync(candidate) && readFileSync(candidate, 'utf8').includes('listenWindowScroll'))
+        const sources = [component, html].filter((candidate) => existsSync(candidate)).map((candidate) => readFileSync(candidate, 'utf8'))
+        const scrolls = sources.some((text) => text.includes('listenWindowScroll'))
+        const overlays = sources.some((text) => /\bNb(Dialog|Window|Toastr)Service\b/.test(text))
         folder.examples.push({
             id,
             className,
@@ -169,7 +176,8 @@ function readFolder(dir: string, name: string): Folder | undefined {
                 ? components(route, parent === undefined ? path.text : `${parent}/${path.text}`)
                     .map((c) => ({ ...c, file: join(dir, name, `${c.file}.ts`) }))
                 : [],
-            scrolls
+            scrolls,
+            overlays
         })
     }
     for (const [index, element] of list.elements.entries()) {
@@ -236,7 +244,7 @@ function folderFile(folder: Folder): string {
 /** The ${folder.name} examples, by id, with the providers their routes give them. */
 @Component({
     selector: 'ngd-${folder.name}-examples',
-    host: { class: 'ngd-examples' },
+    host: { ${folder.examples.some((e) => e.overlays) ? '\'class\': \'ngd-examples\', \'[class.ngd-examples-overlays]\': \'overlays.has(id())\'' : 'class: \'ngd-examples\''} },
     template: \`
     <ng-container *ngdExampleEnvironment="providers; host: host()">
       @switch (id()) {
@@ -253,7 +261,11 @@ export class ${name} {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = ${providers}
-${routed ? `    /**
+${folder.examples.some((e) => e.overlays) ? `    /** The examples that open dialogs, windows or toasts, which have room for them. */
+    protected readonly overlays: ReadonlySet<string> = new Set([
+${folder.examples.filter((e) => e.overlays).map((e) => `        '${e.id}'`).join(',\n')}
+    ])
+` : ''}${routed ? `    /**
      * The examples' routes, at the address they have in the playground, which their routers start at, with the
      * components the page bundles: they show as it hydrates, rather than once they load.
      */

@@ -121,6 +121,17 @@
             &:has(> * > nb-layout) {
                 overflow: clip;
             }
+
+            // An example's dialogs, windows and toasts are in it (see `NgdExampleOverlayService`), which is as tall as a
+            // layout, so they have room.
+            &.ngd-examples-overlays {
+                min-height: var(--layout-min-height);
+            }
+
+            // Its toasts narrow to fit it, as a page's do to fit the screen.
+            > .ngd-example-overlays nb-toastr-container {
+                max-width: 100%;
+            }
         }
     }
 

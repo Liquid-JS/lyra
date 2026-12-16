@@ -16,7 +16,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
 /** The dialog examples, by id, with the providers their routes give them. */
 @Component({
     selector: 'ngd-dialog-examples',
-    host: { class: 'ngd-examples' },
+    host: { 'class': 'ngd-examples', '[class.ngd-examples-overlays]': 'overlays.has(id())' },
     template: `
     <ng-container *ngdExampleEnvironment="providers; host: host()">
       @switch (id()) {
@@ -71,4 +71,17 @@ export class NgdDialogExamplesComponent {
     readonly id = input.required<string>()
     readonly host = input.required<HTMLElement>()
     protected readonly providers = DIALOG_ROUTES[0].providers ?? []
+    /** The examples that open dialogs, windows or toasts, which have room for them. */
+    protected readonly overlays: ReadonlySet<string> = new Set([
+        'dialog/dialog-auto-focus.component',
+        'dialog/dialog-backdrop-click.component',
+        'dialog/dialog-esc.component',
+        'dialog/dialog-has-backdrop.component',
+        'dialog/dialog-result.component',
+        'dialog/dialog-scroll.component',
+        'dialog/dialog-showcase.component',
+        'dialog/dialog-template.component',
+        'dialog/dialog-confirm.component',
+        'dialog/dialog-position.component'
+    ])
 }

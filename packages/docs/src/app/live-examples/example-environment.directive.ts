@@ -22,13 +22,14 @@ import {
     provideNbWindow
 } from '@liquid-js/lyr-core'
 import { provideBlockedNavigation } from './example-router'
+import { NgdExampleOverlayService } from './example-overlays'
 import { NGD_EXAMPLE_HOST } from './example-theme'
 
 /**
  * Shows examples in a docs page as an app of their own would: with the providers their routes give them, and their
- * overlays, dialogs, windows and toasts in the element around them, so they take its theme rather than the page's. Their
- * links don't navigate, as none has a page to show where they lead; an example with routes of its own has a router of
- * its own (see `NgdExampleRouterDirective`).
+ * overlays in the element around them, so they take its theme rather than the page's; dialogs, windows and toasts in
+ * the example itself (see `NgdExampleOverlayService`). Their links don't navigate, as none has a page to show where
+ * they lead; an example with routes of its own has a router of its own (see `NgdExampleRouterDirective`).
  *
  * ```html
  * <ng-container *ngdExampleEnvironment="providers; host: element"><nb-select-showcase /></ng-container>
@@ -52,7 +53,7 @@ export class NgdExampleEnvironmentDirective implements OnInit {
                 NbOverlayContainerAdapter,
                 nbAdaptedOverlayProviders(),
                 NbPositionBuilderService,
-                NbOverlayService,
+                { provide: NbOverlayService, useClass: NgdExampleOverlayService },
                 provideNbDialog(),
                 provideNbWindow(),
                 provideNbToastr(),
