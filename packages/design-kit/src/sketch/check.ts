@@ -786,7 +786,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
                 'Composed',
                 layer,
                 `${buttons.length} buttons side by side, touching`,
-                'Lyra\'s nb-button-group with a button nbButtonToggle for each, [pressed]="true" on the chosen one, in the buttons\' size, shape, appearance and status: the group joins them, squaring the corners between them, and lets one or, with multiple, several be pressed.'
+                'Lyra\'s nb-button-group with a button nbButtonToggle for each, [pressed]="true" on the chosen one, in the buttons\' size, shape, appearance and status: the group joins them, squaring the corners between them, and lets one or, with multiple, several be pressed. It draws a divider between filled or ghost buttons, which these don\'t have: the theme\'s divider colour for their appearance and status, e.g. button-group-filled-basic-divider-color, set to transparent hides it.'
             )
         }
         const holder = isShape(layer) ? (layer.parent as sketch.Group | undefined) : undefined
