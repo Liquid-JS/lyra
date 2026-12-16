@@ -35,7 +35,8 @@
         }
     }
 
-    ::ng-deep nb-layout .main-container {
+    // The page's own layout, sidebar and footer, not those of the examples in it.
+    .menu-sidebar ::ng-deep .main-container {
         padding-top: 3rem;
 
         .scrollable {
@@ -43,14 +44,14 @@
         }
     }
 
-    ::ng-deep nb-layout .layout-container {
+    nb-layout ::ng-deep > .scrollable-container > .layout > .layout-container {
         max-width: $content-width;
         width: 100%;
         margin-left: auto;
         margin-right: auto;
     }
 
-    ::ng-deep nb-sidebar nb-menu {
+    .menu-sidebar ::ng-deep nb-menu {
         .menu-group {
             padding-left: 0;
         }
@@ -77,14 +78,14 @@
         }
     }
 
-    ::ng-deep nb-layout-footer ngd-footer .contact {
+    ngd-footer ::ng-deep .contact {
         display: none;
     }
 
     // Room below the page for its tabs, which a phone shows as a bar along the bottom.
     @media screen and (width <= 39.99em) {
         // stylelint-disable-next-line nesting-selector-no-missing-scoping-root -- nb-install-component nests this in the host.
-        &:has(ngd-page-tabs.horizontal) ::ng-deep nb-layout-footer {
+        &:has(ngd-page-tabs.horizontal) ::ng-deep .docs-footer {
             padding-bottom: 4rem;
         }
     }
@@ -96,7 +97,7 @@
     }
 
     @include media-breakpoint-up(macpro) {
-        ::ng-deep nb-layout-footer {
+        .docs-footer {
             margin-right: $settings-width + $settings-margin;
         }
     }
