@@ -1,29 +1,30 @@
 @use "../../../styles/theming" as *;
 
+// The page's layout as tall as the window, tilting back around its middle.
 ::ng-deep nb-layout.rotate-layout {
     position: fixed;
+    inset: 0;
     overflow: hidden;
-    width: 100%;
 
     .scrollable-container {
         position: relative;
+        height: 100%;
         z-index: 10001;
         transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1);
     }
 
     &.with-search .scrollable-container {
         transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1);
-        transform-origin: 50vw 50vh;
-        transform: perspective(1000px) translate3d(0, 50vh, 0) rotate3d(1, 0, 0, 30deg);
+        transform-origin: 50% 50%;
+        transform: perspective(1000px) translate3d(0, 50%, 0) rotate3d(1, 0, 0, 30deg);
         pointer-events: none;
     }
 }
 
 :host.rotate-layout {
-    position: absolute;
+    position: fixed;
+    inset: 0;
     display: block;
-    width: 100vw;
-    height: 100dvh;
     pointer-events: none;
     opacity: 0;
     transition-property: opacity;
@@ -40,7 +41,7 @@
         top: 0;
         left: 0;
         width: 100%;
-        height: 50vh;
+        height: 50%;
         pointer-events: none;
         opacity: 0;
         transition: opacity 0.3s;
@@ -68,7 +69,7 @@
         }
 
         input {
-            font-size: 7vw;
+            font-size: 7cqw;
             width: 75%;
         }
     }

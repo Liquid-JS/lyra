@@ -9,7 +9,7 @@
         // Comes in from the end of the page.
         inset-inline-start: 100%;
         overflow: hidden;
-        height: 100dvh;
+        height: 100%;
         width: 100%;
         padding: 3rem;
         pointer-events: none;
@@ -48,7 +48,7 @@
 
         input {
             width: 100%;
-            font-size: 6vw;
+            font-size: 6cqw;
         }
     }
 
