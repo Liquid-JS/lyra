@@ -130,23 +130,6 @@
     }
 }
 
-// The code's tabs scroll sideways where they're wider than the card, e.g. on a phone, so the card doesn't. The
-// scrolling bar clips at its edge, so it keeps room below the tabs for the half of the underline that hangs past
-// them, takes it back from the content, and leaves the divider to the content, where the underline straddles it as
-// it does the bar's own. Specific enough to beat the tabset's own reset of its paddings.
-:host nb-tabset ::ng-deep {
-    ul.tabset {
-        overflow-x: auto;
-        border-bottom: none;
-        padding-bottom: 2px;
-        margin-bottom: -2px;
-    }
-
-    nb-tab {
-        border-top: nb-theme(tabset-divider-width) nb-theme(tabset-divider-style) nb-theme(tabset-divider-color);
-    }
-}
-
 // The design kit's script is long: it scrolls in the block, under its copy button.
 .design-kit-script {
     display: flex;
