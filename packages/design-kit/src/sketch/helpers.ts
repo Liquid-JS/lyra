@@ -8,7 +8,7 @@ import { weightOf, weightOfFace } from './theme/values.ts'
  * Resizes a board or a frame without scaling what's in it, as Sketch does when a script sets its frame: its layers
  * keep their places and sizes, e.g. a screen made taller for a longer page. Any other layer, e.g. an instance, takes
  * the size as setting its frame gives it, an instance's laid out as its symbol lays it out. A group fits what's in it,
- * so it throws for one.
+ * so it throws for one, as it does for a size that one hugging its content, e.g. a button, wouldn't keep.
  */
 export function resizeLayer(options: ResizeOptions): string {
     const doc = openDocument(options.document)
@@ -18,6 +18,19 @@ export function resizeLayer(options: ResizeOptions): string {
     }
     if (layer.type === 'Group' && !(layer as sketch.Group).isFrame && !(layer as sketch.Group).isGraphicFrame) {
         throw new Error(`${layer.name} is a group, which fits what's in it: resize the frame it's in, or move its layers`)
+    }
+    // One that hugs what's in it, e.g. a button as wide as its label, as in code, takes that size back as Sketch lays it
+    // out after the script: say so, rather than report a size it won't keep. One whose content fills it, e.g. a
+    // calendar's card, keeps the size. Only the file format has their sizing.
+    const changes = { width: options.width !== undefined && options.width !== layer.frame.width, height: options.height !== undefined && options.height !== layer.frame.height }
+    const format = layer.type !== 'Artboard' && (changes.width || changes.height) ? fileFormatOf(layer) : undefined
+    const fits = { width: changes.width && format?.horizontalSizing === sketch.FlexSizing.Fit, height: changes.height && format?.verticalSizing === sketch.FlexSizing.Fit }
+    const master = layer.type === 'SymbolInstance' ? (layer as sketch.SymbolInstance).master : undefined
+    const content = fits.width || fits.height ? ((master ? fileFormatOf(master) : format)?.layers ?? []) : []
+    const filled = { width: content.some((child) => child.horizontalSizing === sketch.FlexSizing.Fill), height: content.some((child) => child.verticalSizing === sketch.FlexSizing.Fill) }
+    const hugs = [fits.width && !filled.width ? 'width' : undefined, fits.height && !filled.height ? 'height' : undefined].filter(Boolean)
+    if (hugs.length) {
+        throw new Error(`${layer.name} fits its content's ${hugs.join(' and ')}, as its component does in code, so Sketch would set it back: for a button or a field as wide as its container, place its …/Full Width symbol, or unwrap its starter with a width; else size the frame it's in`)
     }
     if (layer.type !== 'Artboard' && layer.type !== 'Group') {
         layer.frame = { ...layer.frame, width: options.width ?? layer.frame.width, height: options.height ?? layer.frame.height }
