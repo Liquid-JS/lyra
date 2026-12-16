@@ -23,6 +23,8 @@ export class NgdFragmentTargetDirective implements OnInit, OnDestroy {
     private readonly marginFromTop = 120
     private isCurrentlyViewed = false
     private isScrolling = false
+    // The fragment the page gave its address as the section came into view, which doesn't scroll to it.
+    private ownFragment?: string
     private destroy$ = new Subject<void>()
     // The section's title, which the page's table of contents lists and links to.
     private title?: HTMLElement
@@ -52,7 +54,8 @@ export class NgdFragmentTargetDirective implements OnInit, OnDestroy {
             )
             .subscribe((fragment) => {
                 if (fragment && this.ngdFragment() === fragment) {
-                    this.selectFragment()
+                    this.selectFragment(fragment !== this.ownFragment)
+                    this.ownFragment = undefined
                 } else {
                     this.deselectFragment()
                 }
@@ -76,9 +79,13 @@ export class NgdFragmentTargetDirective implements OnInit, OnDestroy {
             .subscribe(() => this.isScrolling = false)
     }
 
-    selectFragment() {
+    /** Marks the section as the address's, and unless the page set it, scrolls to it. */
+    selectFragment(scroll = true) {
         const ngdFragmentClass = this.ngdFragmentClass()
         ngdFragmentClass && this.renderer.addClass(this.el.nativeElement, ngdFragmentClass)
+        if (!scroll) {
+            return
+        }
 
         // The table of contents scrolls to a title it links to, and focuses it.
         if (this.title && this.document.activeElement === this.title) {
@@ -100,6 +107,7 @@ export class NgdFragmentTargetDirective implements OnInit, OnDestroy {
         const urlFragment = this.activatedRoute.snapshot.fragment
         const alreadyThere = urlFragment && urlFragment.includes(this.ngdFragment())
         if (!alreadyThere) {
+            this.ownFragment = this.ngdFragment()
             void this.router.navigate([], { fragment: this.ngdFragment(), replaceUrl: true })
         }
     }
