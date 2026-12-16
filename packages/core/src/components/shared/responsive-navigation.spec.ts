@@ -96,6 +96,11 @@ describe('responsive navigation', () => {
         const element: HTMLElement = fixture.nativeElement
         width(400)
         fixture.detectChanges()
+        // The menu loads once the page is idle; a slow machine may not have it by the time the button is pressed.
+        for (const block of await fixture.getDeferBlocks()) {
+            await block.render(DeferBlockState.Complete)
+        }
+        fixture.detectChanges()
         ;(element.querySelector('.header-tabs .menu-button') as HTMLElement).click()
         fixture.detectChanges()
         await fixture.whenStable()
