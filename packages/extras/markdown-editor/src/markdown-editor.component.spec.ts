@@ -2,7 +2,7 @@ import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms'
 import { provideHighlightOptions } from 'nxt-highlightjs'
-import { userEvent } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 
 import {
     NbComponentOrCustomStatus,
@@ -13,6 +13,7 @@ import {
     NbValidationDirective,
     NbValidationErrorsComponent,
     NbLabelComponent,
+    NbThemeService,
     provideNbTheme
 } from '@liquid-js/lyr-core'
 import type { EditorType, PreviewStyle } from '@liquid-js/underflow'
@@ -147,6 +148,32 @@ describe('NbMarkdownEditorComponent', () => {
         host.previewStyle.set('vertical')
         await render(fixture)
         await vi.waitFor(() => expect(query('.scroll-sync .switch .nb-markdown-switch-checkmark svg')).toBeTruthy())
+    })
+
+    it('should keep its toolbar to a row that scrolls sideways on a phone, leaving the text its room', async () => {
+        await page.viewport(390, 844)
+        try {
+            const box = (selector: string) => query(selector).getBoundingClientRect()
+            await expect.poll(() => new Set(queryAll('.uf-default-ui-toolbar button').map((button) => button.getBoundingClientRect()).filter((button) => button.width).map((button) => button.top)).size).toBe(1)
+            const toolbar = query('.uf-default-ui-toolbar')
+            expect(toolbar.scrollWidth).toBeGreaterThan(toolbar.clientWidth)
+            // The Write and Preview tabs under the buttons, not over the last of them.
+            expect(box('.uf-md-tab-container').top).toBeGreaterThanOrEqual(box('.uf-default-ui-toolbar').bottom - 0.5)
+            expect(box('.uf-md-container').height).toBeGreaterThan(150)
+        } finally {
+            await page.viewport(1280, 800)
+        }
+    })
+
+    it('should show the vertical preview in a tab on a phone', async () => {
+        const theme = TestBed.inject(NbThemeService)
+        host.previewStyle.set('vertical')
+        theme.changeWindowWidth(390)
+        await render(fixture)
+        await vi.waitFor(() => expect(editor().getCurrentPreviewStyle()).toBe('tab'))
+        theme.changeWindowWidth(1280)
+        await render(fixture)
+        await vi.waitFor(() => expect(editor().getCurrentPreviewStyle()).toBe('vertical'))
     })
 
     it('should edit the form value', async () => {

@@ -138,6 +138,35 @@ nb-markdown-editor {
         border-radius: var(--nb-markdown-border-radius) var(--nb-markdown-border-radius) 0 0;
     }
 
+    // On a phone, below the `sm` breakpoint, the toolbar is a row that scrolls sideways, rather than rows that leave the
+    // text no room; Tab still reaches every button. The Write and Preview tabs have a row of their own, under it.
+    @media (width < 576px) {
+        .uf-toolbar.wrap {
+            .uf-default-ui-toolbar {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-inline: 0.5rem;
+
+                &:after {
+                    display: none;
+                }
+            }
+
+            .uf-toolbar-group {
+                flex: none;
+                flex-wrap: nowrap;
+            }
+
+            .uf-md-tab-container {
+                position: static;
+
+                .uf-tabs {
+                    justify-content: flex-end;
+                }
+            }
+        }
+    }
+
     .uf-mode-switch {
         background-color: var(--uf-toolbar-bg-color);
         border-top-color: var(--uf-divider-color);

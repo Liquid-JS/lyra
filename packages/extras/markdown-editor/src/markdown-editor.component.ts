@@ -18,7 +18,14 @@ import {
     ViewEncapsulation
 } from '@angular/core'
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms'
-import { injectNbDefaults, NbComponentOrCustomStatus, NbComponentShape, ɵNbValidationRef as NbValidationRef } from '@liquid-js/lyr-core/base'
+import {
+    injectNbDefaults,
+    NbComponentOrCustomStatus,
+    NbComponentShape,
+    NbMediaBreakpointsService,
+    NbThemeService,
+    ɵNbValidationRef as NbValidationRef
+} from '@liquid-js/lyr-core/base'
 import { NbIconConfig, NbIconLibraries, ɵaddNbEssentialIcons as addNbEssentialIcons } from '@liquid-js/lyr-core/icon'
 import type {
     Editor,
@@ -186,9 +193,10 @@ function languageCode(library: typeof Editor, texts: NbMarkdownEditorTexts) {
  * The preview shows the text's straight quotes, `--`, `---` and `...` as typographic quotes, en and em dashes and
  * ellipses, as `nb-markdown-viewer` does, while the markdown and the WYSIWYG mode keep them as written.
  *
- * In the markdown mode the preview is a tab, or next to the markdown with `previewStyle="vertical"`; the WYSIWYG mode
- * edits the formatted text, and `mode` is the one that shows. The toolbar wraps onto more lines when it doesn't fit,
- * so all of its buttons can be reached with Tab; `toolbarItems` picks them.
+ * In the markdown mode the preview is a tab, or next to the markdown with `previewStyle="vertical"` but on a phone,
+ * where both would be too narrow; the WYSIWYG mode edits the formatted text, and `mode` is the one that shows. The
+ * toolbar wraps onto more lines when it doesn't fit, or on a phone is a row that scrolls sideways, so all of its
+ * buttons can be reached with Tab; `toolbarItems` picks them.
  *
  * The Format button, and Shift+Alt+F in the text, writes the markdown in one style with `nbFormatMarkdown`, which
  * also writes typographic quotes, dashes and ellipses as plain characters; Undo brings the text back. It's `format` in
@@ -234,8 +242,20 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
     readonly height = input('300px')
     /** `200px` by default. */
     readonly minHeight = input('200px')
-    /** The preview in a `tab` (default), or `vertical`, next to the markdown. */
+    /** The preview in a `tab` (default), or `vertical`, next to the markdown; on a phone, always in a tab. */
     readonly previewStyle = input<PreviewStyle>('tab')
+
+    private readonly theme = inject(NbThemeService)
+    private readonly breakpoints = inject(NbMediaBreakpointsService)
+    /**
+     * The preview's place: on a phone, below the `sm` breakpoint as `nb-layout` measures the window, a tab, as the
+     * markdown and a preview beside it would both be too narrow to read.
+     */
+    protected readonly shownPreviewStyle = computed<PreviewStyle>(() => {
+        const point = this.theme.breakpoint()
+        const phone = !!point && point.width < this.breakpoints.getByName('sm').width
+        return phone ? 'tab' : this.previewStyle()
+    })
     /** `markdown` (default) or `wysiwyg`, and the mode the user picks. */
     readonly mode = model<EditorType>('markdown')
     /** The editor's placeholder, shown while there's no text. */
@@ -349,7 +369,7 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
             const [height, minHeight, previewStyle, placeholder, mode] = [
                 this.height(),
                 this.minHeight(),
-                this.previewStyle(),
+                this.shownPreviewStyle(),
                 this.placeholder(),
                 this.mode()
             ]
@@ -461,7 +481,7 @@ export class NbMarkdownEditorComponent implements ControlValueAccessor {
             initialEditType: this.mode(),
             height: this.height(),
             minHeight: this.minHeight(),
-            previewStyle: this.previewStyle(),
+            previewStyle: this.shownPreviewStyle(),
             placeholder: this.placeholder(),
             language: languageCode(Editor, setup.texts),
             autofocus: false,
