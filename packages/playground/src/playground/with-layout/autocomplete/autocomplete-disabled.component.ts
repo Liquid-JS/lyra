@@ -29,7 +29,7 @@ import {
 export class AutocompleteDisabledComponent {
     options = ['Option 1', 'Option 2', 'Option 3']
     disabled = true
-    inputFormControl = new FormControl()
+    inputFormControl = new FormControl({ value: null, disabled: true })
 
     toggleDisabled() {
         this.disabled = !this.disabled

@@ -59,10 +59,10 @@ export class ChatSizesComponent {
             size: 'small'
         },
         {
-            title: 'Lyra Conversational UI Medium',
+            title: 'Lyra Conversational UI Large',
             messages: [
                 {
-                    text: 'Medium!',
+                    text: 'Large!',
                     date: new Date(),
                     reply: true,
                     user: {

@@ -2,6 +2,6 @@
     <div>{{ day }}</div>
     @if (day) {
     <span class="caption"
-        [class.text-control]="selected()">{{ (day + 100) * day }}$</span>
+        [class.text-control]="selected()">${{ 80 + day * 7 % 60 }}</span>
     }
 </div>
