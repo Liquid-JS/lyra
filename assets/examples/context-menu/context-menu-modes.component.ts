@@ -12,7 +12,7 @@ import {
     styles: [
         `
       :host nb-layout-column {
-        height: 50vw;
+        height: 50cqw;
       }
 
       button {

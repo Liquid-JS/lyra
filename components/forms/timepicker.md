@@ -47,7 +47,7 @@ export class TimepickerShowcaseComponent {
 `timepicker/timepicker-showcase.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             type="text"
@@ -132,7 +132,7 @@ export class TimepickerWithSecondsComponent {
 `timepicker/timepicker-with-seconds.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             type="text"
@@ -184,7 +184,7 @@ export class TimepickerTwelveHoursFormatComponent {
 `timepicker/timepicker-twelve-hours-format.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             type="text"
@@ -231,7 +231,7 @@ export class TimepickerSingleColumnComponent {
 `timepicker/timepicker-single-column.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             type="text"
@@ -282,7 +282,7 @@ export class TimepickerFormControlComponent {
 `timepicker/timepicker-form-control.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             type="text"
@@ -334,7 +334,7 @@ export class TimepickerNgModelComponent {
 `timepicker/timepicker-ng-model.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             [ngModel]="date"
@@ -422,7 +422,7 @@ export class TimepickerValidationComponent {
 `timepicker/timepicker-validation.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body class="validation-example"
         [formGroup]="form">
         <label class="label"

@@ -523,7 +523,7 @@ import {
 export class AutocompleteDisabledComponent {
     options = ['Option 1', 'Option 2', 'Option 3']
     disabled = true
-    inputFormControl = new FormControl()
+    inputFormControl = new FormControl({ value: null, disabled: true })
 
     toggleDisabled() {
         this.disabled = !this.disabled
@@ -633,6 +633,7 @@ The options of an `input[nbAutocomplete]`, which the directive shows in an overl
 
 ### Properties
 
+- `fieldLabelledBy`: `WritableSignal<string | null>` — What names the field it's attached to, which the list is named by; `NbAutocompleteDirective` sets them.
 - `hostRef`: `ElementRef<HTMLElement>` — The element the options are positioned at, which `NbAutocompleteDirective` sets when they first open.
 - `id`: `string` — Id of the listbox, which the input's `aria-controls` points to while the options are open.
 - `options`: `Signal<readonly NbOptionComponent<T>[]>` — The options in the content, inside groups or not.
@@ -739,6 +740,8 @@ With 100 or more options shown, it lays out only the ones near its view; see `Nb
 
 ### Inputs
 
+- `label`: `string | null` — The list's name for assistive technology, where nothing in the page names it.
+- `labelledBy`: `string | null` — Ids of what names the list for assistive technology, e.g. its field's label.
 - `listId`: `string` — Id of the listbox, for a search input that controls it.
 - `listRole`: `'listbox' | 'tree'` — The role of the list: a `tree` when it has nested options.
 - `multiple`: `boolean` — Whether more than one option can be selected, for assistive technology.

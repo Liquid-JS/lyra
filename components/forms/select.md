@@ -297,7 +297,7 @@ export class SelectCleanComponent {}
         <nb-select placeholder="Cleanable">
             <nb-option>Clean with option without value</nb-option>
             <nb-option [value]="null">Clean with null value</nb-option>
-            <nb-option [value]="undefined">Clean with null value</nb-option>
+            <nb-option [value]="undefined">Clean with undefined value</nb-option>
             <nb-option [value]="0">Option 0</nb-option>
             <nb-option [value]="1">Option 1</nb-option>
             <nb-option [value]="2">Option 2</nb-option>
@@ -408,6 +408,7 @@ export class InputGhostComponent {
             ghost
             fieldSize="large"
             disabled
+            aria-label="Disabled field"
             value="Disabled" />
     </nb-card-body>
 </nb-card>
@@ -1795,6 +1796,8 @@ With 100 or more options shown, it lays out only the ones near its view; see `Nb
 
 ### Inputs
 
+- `label`: `string | null` — The list's name for assistive technology, where nothing in the page names it.
+- `labelledBy`: `string | null` — Ids of what names the list for assistive technology, e.g. its field's label.
 - `listId`: `string` — Id of the listbox, for a search input that controls it.
 - `listRole`: `'listbox' | 'tree'` — The role of the list: a `tree` when it has nested options.
 - `multiple`: `boolean` — Whether more than one option can be selected, for assistive technology.

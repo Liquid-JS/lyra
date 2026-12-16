@@ -16,6 +16,10 @@ import {
       flex-direction: column;
       gap: 1.5rem;
     }
+
+    .row {
+      overflow-x: auto;
+    }
   `,
     imports: [NbCardComponent, NbCardBodyComponent, NbActionsComponent, NbActionComponent]
 })

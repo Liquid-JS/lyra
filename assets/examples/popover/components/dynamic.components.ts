@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core'
 import {
     NbCardComponent,
     NbCardHeaderComponent,
-    NbCardBodyComponent,
+    NbCardFooterComponent,
     NbListComponent,
     NbListItemComponent,
     NbTabsetComponent,
@@ -27,7 +27,7 @@ export class DynamicToAddComponent {
     `
     ],
     templateUrl: './popover-list.component.html',
-    imports: [NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent]
+    imports: [NbCardComponent, NbCardHeaderComponent, NbCardFooterComponent, NbListComponent, NbListItemComponent]
 })
 export class PopoverListComponent {}
 
@@ -41,12 +41,6 @@ export class PopoverListComponent {}
     `
     ],
     templateUrl: './popover-tabs.component.html',
-    imports: [
-        NbCardComponent,
-        NbCardHeaderComponent,
-        NbTabsetComponent,
-        NbTabComponent,
-        NbCardBodyComponent
-    ]
+    imports: [NbCardComponent, NbCardHeaderComponent, NbCardFooterComponent, NbTabsetComponent, NbTabComponent]
 })
 export class PopoverTabsComponent {}

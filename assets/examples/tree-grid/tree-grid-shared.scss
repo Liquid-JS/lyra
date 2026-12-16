@@ -5,3 +5,12 @@
         text-transform: capitalize;
     }
 }
+
+// Scrolls sideways when the columns don't fit, e.g. on a phone, rather than squeezing them.
+.table {
+    overflow-x: auto;
+
+    > table {
+        min-width: 30rem;
+    }
+}

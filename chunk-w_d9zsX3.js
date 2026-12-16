@@ -1,0 +1,1 @@
+import{t as O}from"./chunk-D-PQwpik.js";import"./chunk-DXh6EJPf.js";import"./chunk-SnJa_zQs.js";import"./chunk-BPHyGwdl.js";import"./chunk-DVl06PIh.js";import"./chunk-BfH_OTVO.js";import"./main-267S7MZB.js";export{O as InfiniteNewsListComponent};

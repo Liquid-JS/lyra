@@ -1,0 +1,28 @@
+<nb-card>
+    <nb-card-header>Scroll</nb-card-header>
+    <nb-tabset overflow="scroll">
+        @for (section of sections; track section) {
+        <nb-tab [tabTitle]="section">The project's <strong>{{ section.toLowerCase() }}</strong>.</nb-tab>
+        }
+    </nb-tabset>
+</nb-card>
+
+<nb-card>
+    <nb-card-header>More</nb-card-header>
+    <nb-tabset overflow="more">
+        @for (section of sections; track section) {
+        <nb-tab [tabTitle]="section">The project's <strong>{{ section.toLowerCase() }}</strong>.</nb-tab>
+        }
+    </nb-tabset>
+</nb-card>
+
+<!-- A phone's navigation: a few tabs sharing its width. -->
+<nb-card class="phone">
+    <nb-card-header>Wrap</nb-card-header>
+    <nb-tabset overflow="wrap">
+        @for (place of places; track place.title) {
+        <nb-tab [tabTitle]="place.title"
+            [tabIcon]="place.icon">Your <strong>{{ place.title.toLowerCase() }}</strong>.</nb-tab>
+        }
+    </nb-tabset>
+</nb-card>

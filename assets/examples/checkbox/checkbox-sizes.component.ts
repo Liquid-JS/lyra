@@ -4,6 +4,12 @@ import { NbCardBodyComponent, NbCardComponent, NbCheckboxComponent } from '@liqu
 @Component({
     selector: 'nb-checkbox-sizes',
     templateUrl: './checkbox-sizes.component.html',
+    // The sizes side by side, centred on one line.
+    styles: `
+    nb-card-body {
+      align-items: center;
+    }
+  `,
     imports: [NbCardComponent, NbCardBodyComponent, NbCheckboxComponent]
 })
 export class CheckboxSizesComponent {}

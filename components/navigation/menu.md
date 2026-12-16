@@ -498,26 +498,26 @@ export class MenuLinkParamsComponent {
             expanded: true,
             children: [
                 {
-                    title: 'Goes into angular `routerLink`',
+                    title: 'Router link',
                     link: '' // goes into angular `routerLink`
                 },
                 {
-                    title: 'Goes directly into `href` attribute',
+                    title: 'URL in href',
                     url: '/example/menu/menu-link-params.component#some-location' // goes directly into `href` attribute
                 },
                 {
-                    title: 'Menu item path match `prefix`',
+                    title: 'Matches the path prefix',
                     link: '/example/menu/menu-link-params.component',
                     queryParams: { someUrlParam: 'true' },
                     pathMatch: 'prefix'
                 },
                 {
-                    title: 'Will be opened in new window (target=`_blank`)',
+                    title: 'Opens in a new window',
                     url: 'https://github.com/Liquid-JS/lyra',
                     target: '_blank'
                 },
                 {
-                    title: 'Menu item with icon',
+                    title: 'With an icon',
                     link: '/example/menu/menu-link-params.component',
                     icon: 'search-outline'
                 },
@@ -631,7 +631,7 @@ export class MenuServiceComponent {
 `menu/menu-service.component.html`:
 
 ```html
-<nb-card size="giant">
+<nb-card>
     <nb-menu tag="menu"
         [items]="menuItems" />
     <div class="control-panel">
@@ -652,6 +652,15 @@ export class MenuServiceComponent {
 `menu/menu-service.component.scss`:
 
 ```scss
+// The menu beside the controls where both fit, so they stay in place as its items open and close, in a card at least
+// as tall as the menu with them open, which grows with the items added.
+nb-card {
+    min-height: 25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    align-items: start;
+}
+
 [nbButton] {
     margin-inline-end: 1rem;
     margin-bottom: 1rem;

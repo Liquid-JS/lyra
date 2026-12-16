@@ -24,6 +24,7 @@ export class ScrollDialogComponent {
     protected readonly ref = inject<NbDialogRef<ScrollDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()

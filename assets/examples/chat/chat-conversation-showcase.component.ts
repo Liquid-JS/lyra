@@ -7,11 +7,13 @@ import { NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatFor
         `
       :host {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
+        gap: 2rem;
       }
       nb-chat {
-        width: 300px;
-        margin: 1rem;
+        flex: 0 1 300px;
+        min-width: 0;
       }
     `
     ],

@@ -27,13 +27,11 @@ interface Chat {
     templateUrl: './chat-colors.component.html',
     styles: [
         `
+      /* As many chats in a row as fit at a readable width, the rest below. */
       :host {
-        display: flex;
-        justify-content: center;
-      }
-      nb-chat {
-        width: 500px;
-        margin: 0.5rem 0 2rem 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        gap: 1.5rem;
       }
     `
     ],

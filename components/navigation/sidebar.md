@@ -62,28 +62,38 @@ It has three states, `expanded`, `collapsed` and `compacted` (icons only), set w
 
 ```ts
 import { Component } from '@angular/core'
-import { NbLayoutComponent, NbLayoutColumnComponent, NbSidebarComponent } from '@liquid-js/lyr-core'
+import { NbLayoutComponent, NbLayoutColumnComponent, NbMenuComponent, NbMenuItem, NbSidebarComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-sidebar-compacted',
     templateUrl: './sidebar-compacted.component.html',
-    imports: [NbLayoutComponent, NbSidebarComponent, NbLayoutColumnComponent]
+    imports: [NbLayoutComponent, NbSidebarComponent, NbLayoutColumnComponent, NbMenuComponent]
 })
-export class SidebarCompactedComponent {}
+export class SidebarCompactedComponent {
+    readonly items: NbMenuItem[] = [
+        { title: 'Home', icon: 'home-outline' },
+        { title: 'Projects', icon: 'folder-outline' },
+        { title: 'Account', icon: 'person-outline' }
+    ]
+}
 ```
 
 `sidebar/sidebar-compacted.component.html`:
 
 ```html
 <nb-layout>
-    <nb-sidebar state="compacted" />
+    <nb-sidebar state="compacted">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
 
     <nb-layout-column class="colored-column-primary">Layout Content</nb-layout-column>
 </nb-layout>
 ```
 
 A `responsive` sidebar follows the screen size: it compacts on the `compactedBreakpoints`, collapses on the
-`collapsedBreakpoints`, and expands again on the larger ones.
+`collapsedBreakpoints`, and expands again on the larger ones. A page rendered on the server shows it so from the
+start, before the app knows the window's width, by the default media breakpoints, so it doesn't move as the app
+takes over.
 
 With a `subheader` header, the header sits beside the sidebar rather than above it:
 ```html
@@ -97,24 +107,41 @@ With a `subheader` header, the header sits beside the sidebar rather than above 
 ```ts
 import { Component, inject } from '@angular/core'
 import {
-    NbSidebarService,
+    NbButtonComponent,
+    NbIconComponent,
+    NbLayoutColumnComponent,
     NbLayoutComponent,
     NbLayoutHeaderComponent,
-    NbLayoutColumnComponent,
-    NbSidebarComponent
+    NbMenuComponent,
+    NbMenuItem,
+    NbSidebarComponent,
+    NbSidebarService
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-layout-sidebar-subheader',
     templateUrl: './layout-sidebar-subheader.component.html',
-    imports: [NbLayoutComponent, NbLayoutHeaderComponent, NbSidebarComponent, NbLayoutColumnComponent]
+    imports: [
+        NbButtonComponent,
+        NbIconComponent,
+        NbLayoutColumnComponent,
+        NbLayoutComponent,
+        NbLayoutHeaderComponent,
+        NbMenuComponent,
+        NbSidebarComponent
+    ]
 })
 export class LayoutSidebarSubheaderComponent {
     private readonly sidebarService = inject(NbSidebarService)
 
+    readonly items: NbMenuItem[] = [
+        { title: 'Home', icon: 'home-outline' },
+        { title: 'Projects', icon: 'folder-outline' },
+        { title: 'Account', icon: 'person-outline' }
+    ]
+
     toggle() {
         this.sidebarService.toggle(true)
-        return false
     }
 }
 ```
@@ -123,13 +150,17 @@ export class LayoutSidebarSubheaderComponent {
 
 ```html
 <nb-layout>
-
     <nb-layout-header subheader>
-        <a href="#"
-            (click)="toggle()"><i class="nb-menu"></i></a>
+        <button nbButton
+            ghost
+            type="button"
+            aria-label="Toggle the sidebar"
+            (click)="toggle()"><nb-icon icon="menu-outline" /></button>
     </nb-layout-header>
 
-    <nb-sidebar />
+    <nb-sidebar state="compacted">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
 
     <nb-layout-column class="colored-column-basic">Layout Content</nb-layout-column>
 </nb-layout>
@@ -332,7 +363,9 @@ import {
     NbLayoutHeaderComponent,
     NbLayoutColumnComponent,
     NbButtonComponent,
-    NbSidebarComponent
+    NbSidebarComponent,
+    NbMenuComponent,
+    NbMenuItem
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -350,11 +383,18 @@ import {
         NbLayoutHeaderComponent,
         NbButtonComponent,
         NbSidebarComponent,
-        NbLayoutColumnComponent
+        NbLayoutColumnComponent,
+        NbMenuComponent
     ]
 })
 export class SidebarToggleComponent {
     private readonly sidebarService = inject(NbSidebarService)
+
+    readonly items: NbMenuItem[] = [
+        { title: 'Home', icon: 'home-outline' },
+        { title: 'Projects', icon: 'folder-outline' },
+        { title: 'Account', icon: 'person-outline' }
+    ]
 
     toggle() {
         this.sidebarService.toggle(false, 'left')
@@ -381,9 +421,17 @@ export class SidebarToggleComponent {
             (click)="toggleCompact()">Toggle Compact</button>
     </nb-layout-header>
 
-    <nb-sidebar tag="left" />
+    <!-- Collapsed on a phone until toggled, expanded otherwise. -->
+    <nb-sidebar tag="left"
+        responsive
+        [compactedBreakpoints]="[]">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
     <nb-sidebar end
-        tag="right" />
+        state="compacted"
+        tag="right">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
 
     <nb-layout-column class="colored-column-warning">Layout Content</nb-layout-column>
 </nb-layout>

@@ -63,13 +63,16 @@ export class TocShowcaseComponent {}
 ```scss
 .page {
     display: flex;
+    flex-wrap: wrap;
     gap: 2rem;
     align-items: flex-start;
 }
 
-// The article scrolls in the example, so the current section changes as it does.
+// The article scrolls in the example, so the current section changes as it does; where there's no room for the
+// contents beside it, e.g. on a phone, they go below it.
 article {
-    flex: 1;
+    flex: 1 1 16rem;
+    min-width: 0;
     height: 16rem;
     overflow-y: auto;
 }
@@ -84,15 +87,15 @@ h3 {
 }
 
 nb-toc {
-    width: 12rem;
-    flex-shrink: 0;
+    flex: 0 0 12rem;
 }
 ```
 
 It lists the `h2` and `h3` headings in `container`, nested by level, and follows them as the content changes;
 `selector` picks other headings. Headings without an `id` get one from their text, so the links work.
 
-A link scrolls to its heading and focuses it, and the URL gets the heading's `id` as its fragment. The links are
+A link scrolls to its heading and focuses it, and the URL gets the heading's `id` as its fragment. A heading in a
+scrolling element, e.g. an article beside the list, scrolls in it alone; the page stays where it is. The links are
 to the router's current URL, its query kept, so the list can sit in a parent route's component, e.g. a docs shell
 around its pages. Their navigation tells the router not to scroll (`scroll: 'manual'`), so the anchor scrolling of
 `withInMemoryScrolling` doesn't jump over the list's smooth scroll. A page opened with a fragment, e.g. from a

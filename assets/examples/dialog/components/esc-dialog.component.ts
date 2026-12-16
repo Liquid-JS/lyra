@@ -24,6 +24,7 @@ export class EscDialogComponent {
     protected readonly ref = inject<NbDialogRef<EscDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()

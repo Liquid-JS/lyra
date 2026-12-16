@@ -175,8 +175,90 @@ export class TabsetWidthComponent {
 </nb-card>
 ```
 
-Tabs short of room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that
-scrolls sideways, keeping the selected tab in view, e.g. a phone's days of the week. In a card, a tab's content is
+Tabs short of room stay on one line that scrolls sideways, keeping the selected tab in view, e.g. a phone's days of
+the week: where they're cut off they fade out, and with a mouse a button at that edge scrolls on. `overflow` says
+what else they do: with `more`, those that don't fit go into a menu at the row's end, the selected one staying in
+the row; with `wrap`, they share the row, their titles wrapping onto more lines, centred under first lines that
+line up.
+
+### Example: Overflow
+
+`tabset/tabset-overflow.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { NbCardComponent, NbCardHeaderComponent, NbTabsetComponent, NbTabComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-tabset-overflow',
+    templateUrl: './tabset-overflow.component.html',
+    styles: [`
+    :host {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    nb-card {
+      margin: 0;
+    }
+
+    nb-tab {
+      padding: 1.25rem;
+    }
+
+    .phone {
+      max-width: 24rem;
+    }
+  `],
+    imports: [NbCardComponent, NbCardHeaderComponent, NbTabsetComponent, NbTabComponent]
+})
+export class TabsetOverflowComponent {
+    readonly sections = ['Overview', 'Activity', 'Files', 'Members', 'Integrations', 'Billing', 'Notifications', 'Security', 'Advanced settings']
+
+    readonly places = [
+        { title: 'Inbox', icon: 'email-outline' },
+        { title: 'Calendar', icon: 'calendar-outline' },
+        { title: 'Saved searches', icon: 'search-outline' },
+        { title: 'Profile', icon: 'person-outline' }
+    ]
+}
+```
+
+`tabset/tabset-overflow.component.html`:
+
+```html
+<nb-card>
+    <nb-card-header>Scroll</nb-card-header>
+    <nb-tabset overflow="scroll">
+        @for (section of sections; track section) {
+        <nb-tab [tabTitle]="section">The project's <strong>{{ section.toLowerCase() }}</strong>.</nb-tab>
+        }
+    </nb-tabset>
+</nb-card>
+
+<nb-card>
+    <nb-card-header>More</nb-card-header>
+    <nb-tabset overflow="more">
+        @for (section of sections; track section) {
+        <nb-tab [tabTitle]="section">The project's <strong>{{ section.toLowerCase() }}</strong>.</nb-tab>
+        }
+    </nb-tabset>
+</nb-card>
+
+<!-- A phone's navigation: a few tabs sharing its width. -->
+<nb-card class="phone">
+    <nb-card-header>Wrap</nb-card-header>
+    <nb-tabset overflow="wrap">
+        @for (place of places; track place.title) {
+        <nb-tab [tabTitle]="place.title"
+            [tabIcon]="place.icon">Your <strong>{{ place.title.toLowerCase() }}</strong>.</nb-tab>
+        }
+    </nb-tabset>
+</nb-card>
+```
+
+In a card, a tab's content is
 padded by the card's `card-padding`, to line up with its header: the tabset's `tabset-content-padding` and
 `tabset-content-small-padding` are the card's, unless set on the tabset itself, e.g. `--tabset-content-padding: 0`
 for a table reaching the card's edges.
@@ -412,9 +494,9 @@ the app navigates in `tabChange`.
 ### Inputs
 
 - `fullWidth`: `boolean` — The tabs share the tabset's width.
+- `overflow`: `NbTabsetOverflow` — What it does with tabs that don't fit: `scroll` sideways on one line, the default, move them into a `more` menu, or `wrap` their titles.
 - `routeParam`: `string` — A route param the tabset selects the tab by: the tab whose `route` is its value.
 - `swipe`: `boolean` — Whether a touch swiping its content sideways selects the next or the previous tab, as a phone's tabs often do, by the page's direction; what scrolls sideways in a tab, e.g. a table, scrolls instead.
-- `wrap`: `boolean` — Whether its tabs wrap their titles onto more lines when they don't fit; without, they stay on one line that scrolls sideways.
 
 ### Outputs
 
@@ -567,7 +649,11 @@ a breakpoint, while the header shows them above it:
 ```
 
 `showIcons="false"` leaves the tabs' icons out, here the header's, so one list of tabs serves both. Tabs short of
-room shrink, their titles wrapping onto more lines; with `wrap="false"` they stay on one line that scrolls sideways.
+room stay on one line that scrolls sideways, keeping the active tab in view: where they're cut off they fade out,
+and with a mouse a button at that edge scrolls on. `overflow` says what else they do, as a tabset's: with `more`,
+e.g. a header's links, those that don't fit go into a menu at the row's end, the active one staying in the row;
+with `wrap`, they share the row, their titles wrapping onto more lines, centred under first lines that line up, as
+a `bar`'s always do.
 
 Or the header's tabs fold into a menu button below a breakpoint, `collapse="menu" below="md"`: at the header's end,
 after its calls to action, with the page dimmed under the open menu, unless `backdrop="false"`. The menu is a
@@ -614,7 +700,6 @@ export class RouteTabsetShowcaseComponent {
             title: 'Query params',
             icon: 'flash-outline',
             responsive: true,
-            disabled: false,
             route: './tab3',
             queryParams: { param1: 123456, param2: 'test' }
         },
@@ -655,9 +740,9 @@ export class RouteTabsetShowcaseComponent {
 - `collapse`: `'menu'` — Folds the tabs into a menu button below the `below` breakpoint, e.g. in a phone's header: `menu`. The button shows a close icon while the menu is open, and the menu marks the active tab's item, by the same `activeLinkOptions`. In a layout's header, the button goes after the header's other content, e.g. its calls to action, at its end.
 - `fullWidth`: `boolean` — The tabs share the tabset's width.
 - `outlet`: `boolean` — Shows the active route's content in a `router-outlet` under the tabs; off, the tabs are navigation alone.
+- `overflow`: `NbTabsetOverflow` — What it does with tabs that don't fit: `scroll` sideways on one line, the default, move them into a `more` menu, or `wrap` their titles. A `bar`'s tabs always wrap, sharing its width.
 - `showIcons`: `boolean` — Shows the tabs' icons; off, the tabs show their titles alone, e.g. in a header whose tabs are text while the same tabs in a phone's `bar` have icons.
 - `tabs`: `NbRouteTab[]` — The tabs, each a link to its `route`, or its `url`.
-- `wrap`: `boolean` — Whether its tabs wrap their titles onto more lines when they don't fit; without, they stay on one line that scrolls sideways, keeping the active tab in view.
 
 ### Outputs
 

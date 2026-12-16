@@ -11,7 +11,7 @@ import { NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatFor
       }
       nb-chat {
         width: 500px;
-        height: 80cqw;
+        height: clamp(24rem, 80cqw, 40rem);
       }
     `
     ],

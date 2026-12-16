@@ -1,0 +1,1 @@
+import{i as _u,l as xu}from"./chunk-BPnPiumV.js";import"./main-267S7MZB.js";var e=[xu(..._u)];export{e as providers};

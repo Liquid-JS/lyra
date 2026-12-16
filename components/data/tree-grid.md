@@ -404,29 +404,32 @@ export class TreeGridBasicComponent {
 ```html
 <nb-card>
     <nb-card-body>
-        <table [nbTreeGrid]="data"
-            equalColumnsWidth>
-            <tr nbTreeGridRow
-                *nbTreeGridRowDef="let row; columns: allColumns"></tr>
+        <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+        <div class="table">
+            <table [nbTreeGrid]="data"
+                equalColumnsWidth>
+                <tr nbTreeGridRow
+                    *nbTreeGridRowDef="let row; columns: allColumns"></tr>
 
-            <ng-container [nbTreeGridColumnDef]="customColumn">
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">
-                    @if (row.data.kind === 'dir') {
-                    <nb-tree-grid-row-toggle [expanded]="row.expanded" />
-                    }
+                <ng-container [nbTreeGridColumnDef]="customColumn">
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">
+                        @if (row.data.kind === 'dir') {
+                        <nb-tree-grid-row-toggle [expanded]="row.expanded" />
+                        }
 
-                    {{ row.data.name }}
-                </td>
-            </ng-container>
+                        {{ row.data.name }}
+                    </td>
+                </ng-container>
 
-            @for (column of defaultColumns; track column) {
-            <ng-container [nbTreeGridColumnDef]="column">
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">{{ row.data[column] }}</td>
-            </ng-container>
-            }
-        </table>
+                @for (column of defaultColumns; track column) {
+                <ng-container [nbTreeGridColumnDef]="column">
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">{{ row.data[column] }}</td>
+                </ng-container>
+                }
+            </table>
+        </div>
     </nb-card-body>
 </nb-card>
 ```
@@ -574,34 +577,37 @@ export class TreeGridCustomNodeStructureComponent {
 ```html
 <nb-card>
     <nb-card-body>
-        <table [nbTreeGrid]="source">
-            <tr nbTreeGridHeaderRow
-                *nbTreeGridHeaderRowDef="allColumns"></tr>
-            <tr nbTreeGridRow
-                *nbTreeGridRowDef="let row; columns: allColumns"></tr>
+        <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+        <div class="table">
+            <table [nbTreeGrid]="source">
+                <tr nbTreeGridHeaderRow
+                    *nbTreeGridHeaderRowDef="allColumns"></tr>
+                <tr nbTreeGridRow
+                    *nbTreeGridRowDef="let row; columns: allColumns"></tr>
 
-            <ng-container [nbTreeGridColumnDef]="customColumn">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef>{{ customColumn }}</th>
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">
-                    @if (row.data.kind === 'dir') {
-                    <nb-tree-grid-row-toggle [expanded]="row.expanded" />
-                    }
+                <ng-container [nbTreeGridColumnDef]="customColumn">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef>{{ customColumn }}</th>
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">
+                        @if (row.data.kind === 'dir') {
+                        <nb-tree-grid-row-toggle [expanded]="row.expanded" />
+                        }
 
-                    {{ row.data[customColumn] }}
-                </td>
-            </ng-container>
+                        {{ row.data[customColumn] }}
+                    </td>
+                </ng-container>
 
-            @for (column of defaultColumns; track column) {
-            <ng-container [nbTreeGridColumnDef]="column">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef>{{ column }}</th>
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">{{ row.data[column] || '-' }}</td>
-            </ng-container>
-            }
-        </table>
+                @for (column of defaultColumns; track column) {
+                <ng-container [nbTreeGridColumnDef]="column">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef>{{ column }}</th>
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">{{ row.data[column] || '-' }}</td>
+                </ng-container>
+                }
+            </table>
+        </div>
     </nb-card-body>
 </nb-card>
 ```
@@ -761,44 +767,47 @@ export class TreeGridSortableComponent {
 ```html
 <nb-card>
     <nb-card-body>
-        <table [nbTreeGrid]="dataSource"
-            nbSort
-            (sort)="changeSort($event)"
-            equalColumnsWidth>
-            <tr nbTreeGridHeaderRow
-                *nbTreeGridHeaderRowDef="allColumns"></tr>
-            <tr nbTreeGridRow
-                *nbTreeGridRowDef="let row; columns: allColumns"></tr>
+        <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+        <div class="table">
+            <table [nbTreeGrid]="dataSource"
+                nbSort
+                (sort)="changeSort($event)"
+                equalColumnsWidth>
+                <tr nbTreeGridHeaderRow
+                    *nbTreeGridHeaderRowDef="allColumns"></tr>
+                <tr nbTreeGridRow
+                    *nbTreeGridRowDef="let row; columns: allColumns"></tr>
 
-            <ng-container [nbTreeGridColumnDef]="customColumn">
-                <th nbTreeGridHeaderCell
-                    [nbSortHeader]="getDirection(customColumn)"
-                    *nbTreeGridHeaderCellDef>
-                    {{ customColumn }}
-                </th>
+                <ng-container [nbTreeGridColumnDef]="customColumn">
+                    <th nbTreeGridHeaderCell
+                        [nbSortHeader]="getDirection(customColumn)"
+                        *nbTreeGridHeaderCellDef>
+                        {{ customColumn }}
+                    </th>
 
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">
-                    @if (row.data.kind === 'dir') {
-                    <nb-tree-grid-row-toggle [expanded]="row.expanded" />
-                    }
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">
+                        @if (row.data.kind === 'dir') {
+                        <nb-tree-grid-row-toggle [expanded]="row.expanded" />
+                        }
 
-                    {{ row.data.name }}
-                </td>
-            </ng-container>
+                        {{ row.data.name }}
+                    </td>
+                </ng-container>
 
-            @for (column of defaultColumns; track column) {
-            <ng-container [nbTreeGridColumnDef]="column">
-                <th nbTreeGridHeaderCell
-                    [nbSortHeader]="getDirection(column)"
-                    *nbTreeGridHeaderCellDef>
-                    {{ column }}
-                </th>
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">{{ column === 'size' ? formatSize(row.data.size) : row.data[column] }}</td>
-            </ng-container>
-            }
-        </table>
+                @for (column of defaultColumns; track column) {
+                <ng-container [nbTreeGridColumnDef]="column">
+                    <th nbTreeGridHeaderCell
+                        [nbSortHeader]="getDirection(column)"
+                        *nbTreeGridHeaderCellDef>
+                        {{ column }}
+                    </th>
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">{{ column === 'size' ? formatSize(row.data.size) : row.data[column] }}</td>
+                </ng-container>
+                }
+            </table>
+        </div>
     </nb-card-body>
 </nb-card>
 ```
@@ -949,38 +958,41 @@ export class TreeGridFilterableComponent {
             id="search"
             class="search-input" />
 
-        <table [nbTreeGrid]="dataSource"
-            equalColumnsWidth>
-            <tr nbTreeGridHeaderRow
-                *nbTreeGridHeaderRowDef="allColumns"></tr>
-            <tr nbTreeGridRow
-                *nbTreeGridRowDef="let row; columns: allColumns"></tr>
+        <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+        <div class="table">
+            <table [nbTreeGrid]="dataSource"
+                equalColumnsWidth>
+                <tr nbTreeGridHeaderRow
+                    *nbTreeGridHeaderRowDef="allColumns"></tr>
+                <tr nbTreeGridRow
+                    *nbTreeGridRowDef="let row; columns: allColumns"></tr>
 
-            <ng-container [nbTreeGridColumnDef]="customColumn">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef>
-                    {{ customColumn }}
-                </th>
+                <ng-container [nbTreeGridColumnDef]="customColumn">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef>
+                        {{ customColumn }}
+                    </th>
 
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">
-                    @if (row.data.kind === 'dir') {
-                    <nb-tree-grid-row-toggle [expanded]="row.expanded" />
-                    }
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">
+                        @if (row.data.kind === 'dir') {
+                        <nb-tree-grid-row-toggle [expanded]="row.expanded" />
+                        }
 
-                    {{ row.data.name }}
-                </td>
-            </ng-container>
+                        {{ row.data.name }}
+                    </td>
+                </ng-container>
 
-            @for (column of defaultColumns; track column) {
-            <ng-container [nbTreeGridColumnDef]="column">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef>{{ column }}</th>
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">{{ row.data[column] }}</td>
-            </ng-container>
-            }
-        </table>
+                @for (column of defaultColumns; track column) {
+                <ng-container [nbTreeGridColumnDef]="column">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef>{{ column }}</th>
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">{{ row.data[column] }}</td>
+                </ng-container>
+                }
+            </table>
+        </div>
     </nb-card-body>
 </nb-card>
 ```
@@ -1275,53 +1287,56 @@ export class TreeGridCustomIconsComponent {
 ```html
 <nb-card>
     <nb-card-body>
-        <table [nbTreeGrid]="dataSource"
-            [nbSort]="dataSource"
-            equalColumnsWidth>
-            <tr nbTreeGridHeaderRow
-                *nbTreeGridHeaderRowDef="allColumns"></tr>
-            <tr nbTreeGridRow
-                *nbTreeGridRowDef="let row; columns: allColumns"></tr>
+        <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+        <div class="table">
+            <table [nbTreeGrid]="dataSource"
+                [nbSort]="dataSource"
+                equalColumnsWidth>
+                <tr nbTreeGridHeaderRow
+                    *nbTreeGridHeaderRowDef="allColumns"></tr>
+                <tr nbTreeGridRow
+                    *nbTreeGridRowDef="let row; columns: allColumns"></tr>
 
-            <ng-container [nbTreeGridColumnDef]="customColumn">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef
-                    nbSortHeader>
-                    {{ customColumn }}
-                    <span *nbSortHeaderIcon="let asc = isAscending; let desc = isDescending">
-                        @if (asc) {
-                        <nb-icon icon="chevron-down-outline"
-                            aria-label="sorted ascending" />
+                <ng-container [nbTreeGridColumnDef]="customColumn">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef
+                        nbSortHeader>
+                        {{ customColumn }}
+                        <span *nbSortHeaderIcon="let asc = isAscending; let desc = isDescending">
+                            @if (asc) {
+                            <nb-icon icon="chevron-down-outline"
+                                aria-label="sorted ascending" />
+                            }
+                            @if (desc) {
+                            <nb-icon icon="chevron-up-outline"
+                                aria-label="sorted descending" />
+                            }
+                        </span>
+                    </th>
+
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">
+                        @if (row.hasChildren()) {
+                        <button nbTreeGridRowToggle
+                            [attr.aria-label]="row.expanded ? 'collapse' : 'expand'">
+                            <nb-icon [icon]="row.expanded ? 'chevron-down-outline' : 'chevron-right-outline'"
+                                aria-hidden="true" />
+                        </button>
                         }
-                        @if (desc) {
-                        <nb-icon icon="chevron-up-outline"
-                            aria-label="sorted descending" />
-                        }
-                    </span>
-                </th>
+                        {{ row.data.name }}
+                    </td>
+                </ng-container>
 
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">
-                    @if (row.hasChildren()) {
-                    <button nbTreeGridRowToggle
-                        [attr.aria-label]="row.expanded ? 'collapse' : 'expand'">
-                        <nb-icon [icon]="row.expanded ? 'chevron-down-outline' : 'chevron-right-outline'"
-                            aria-hidden="true" />
-                    </button>
-                    }
-                    {{ row.data.name }}
-                </td>
-            </ng-container>
-
-            @for (column of defaultColumns; track column) {
-            <ng-container [nbTreeGridColumnDef]="column">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef>{{ column }}</th>
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">{{ row.data[column] }}</td>
-            </ng-container>
-            }
-        </table>
+                @for (column of defaultColumns; track column) {
+                <ng-container [nbTreeGridColumnDef]="column">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef>{{ column }}</th>
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">{{ row.data[column] }}</td>
+                </ng-container>
+                }
+            </table>
+        </div>
     </nb-card-body>
 </nb-card>
 ```
@@ -1444,30 +1459,33 @@ export class TreeGridDisableClickToggleComponent {
 ```html
 <nb-card>
     <nb-card-body>
-        <table [nbTreeGrid]="data"
-            equalColumnsWidth>
-            <tr nbTreeGridRow
-                [clickToToggle]="false"
-                *nbTreeGridRowDef="let row; columns: allColumns"></tr>
+        <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+        <div class="table">
+            <table [nbTreeGrid]="data"
+                equalColumnsWidth>
+                <tr nbTreeGridRow
+                    [clickToToggle]="false"
+                    *nbTreeGridRowDef="let row; columns: allColumns"></tr>
 
-            <ng-container [nbTreeGridColumnDef]="customColumn">
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">
-                    @if (row.data.kind === 'dir') {
-                    <nb-tree-grid-row-toggle [expanded]="row.expanded" />
-                    }
+                <ng-container [nbTreeGridColumnDef]="customColumn">
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">
+                        @if (row.data.kind === 'dir') {
+                        <nb-tree-grid-row-toggle [expanded]="row.expanded" />
+                        }
 
-                    {{ row.data.name }}
-                </td>
-            </ng-container>
+                        {{ row.data.name }}
+                    </td>
+                </ng-container>
 
-            @for (column of defaultColumns; track column) {
-            <ng-container [nbTreeGridColumnDef]="column">
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">{{ row.data[column] }}</td>
-            </ng-container>
-            }
-        </table>
+                @for (column of defaultColumns; track column) {
+                <ng-container [nbTreeGridColumnDef]="column">
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">{{ row.data[column] }}</td>
+                </ng-container>
+                }
+            </table>
+        </div>
     </nb-card-body>
 </nb-card>
 ```
@@ -1541,6 +1559,7 @@ const files: Array<TreeNode<FSEntry>> = [
 @Component({
     selector: 'nb-tree-grid-no-data',
     templateUrl: './tree-grid-no-data.component.html',
+    styleUrls: ['./tree-grid-shared.scss'],
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective, NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective, NbTreeGridNoDataRowDefDirective, NbTreeGridNoDataCellDirective, NbTreeGridRowToggleComponent]
 })
 export class TreeGridNoDataComponent {
@@ -1566,41 +1585,44 @@ export class TreeGridNoDataComponent {
             aria-label="Filter files"
             (input)="filter($event)" />
 
-        <table [nbTreeGrid]="dataSource">
-            <tr nbTreeGridHeaderRow
-                *nbTreeGridHeaderRowDef="columns"></tr>
-            <tr nbTreeGridRow
-                *nbTreeGridRowDef="let row; columns: columns"></tr>
-            <tr *nbTreeGridNoDataRowDef>
-                <td nbTreeGridNoDataCell>No files match "{{ query() }}"</td>
-            </tr>
+        <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+        <div class="table">
+            <table [nbTreeGrid]="dataSource">
+                <tr nbTreeGridHeaderRow
+                    *nbTreeGridHeaderRowDef="columns"></tr>
+                <tr nbTreeGridRow
+                    *nbTreeGridRowDef="let row; columns: columns"></tr>
+                <tr *nbTreeGridNoDataRowDef>
+                    <td nbTreeGridNoDataCell>No files match "{{ query() }}"</td>
+                </tr>
 
-            <ng-container nbTreeGridColumnDef="name">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef>Name</th>
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">
-                    @if (row.data.kind === 'dir') {
-                    <nb-tree-grid-row-toggle [expanded]="row.expanded" />
-                    }
-                    {{ row.data.name }}
-                </td>
-            </ng-container>
+                <ng-container nbTreeGridColumnDef="name">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef>Name</th>
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">
+                        @if (row.data.kind === 'dir') {
+                        <nb-tree-grid-row-toggle [expanded]="row.expanded" />
+                        }
+                        {{ row.data.name }}
+                    </td>
+                </ng-container>
 
-            <ng-container nbTreeGridColumnDef="kind">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef>Kind</th>
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">{{ row.data.kind }}</td>
-            </ng-container>
+                <ng-container nbTreeGridColumnDef="kind">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef>Kind</th>
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">{{ row.data.kind }}</td>
+                </ng-container>
 
-            <ng-container nbTreeGridColumnDef="size">
-                <th nbTreeGridHeaderCell
-                    *nbTreeGridHeaderCellDef>Size</th>
-                <td nbTreeGridCell
-                    *nbTreeGridCellDef="let row">{{ row.data.size }}</td>
-            </ng-container>
-        </table>
+                <ng-container nbTreeGridColumnDef="size">
+                    <th nbTreeGridHeaderCell
+                        *nbTreeGridHeaderCellDef>Size</th>
+                    <td nbTreeGridCell
+                        *nbTreeGridCellDef="let row">{{ row.data.size }}</td>
+                </ng-container>
+            </table>
+        </div>
     </nb-card-body>
 </nb-card>
 ```
@@ -1677,6 +1699,14 @@ const files: Array<TreeNode<FSEntry>> = [
       margin: 0;
       margin-inline-end: auto;
     }
+
+    .table {
+      overflow-x: auto;
+    }
+
+    .table > table {
+      min-width: 30rem;
+    }
   `,
     imports: [NbCardComponent, NbCardHeaderComponent, NbCheckboxComponent, NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective, NbTreeGridRowToggleComponent]
 })
@@ -1699,40 +1729,43 @@ export class TreeGridVariantsComponent {
         <nb-checkbox size="small"
             [(checked)]="striped">Striped</nb-checkbox>
     </nb-card-header>
-    <table [nbTreeGrid]="data"
-        [compact]="compact()"
-        [striped]="striped()">
-        <tr nbTreeGridHeaderRow
-            *nbTreeGridHeaderRowDef="columns"></tr>
-        <tr nbTreeGridRow
-            *nbTreeGridRowDef="let row; columns: columns"></tr>
+    <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+    <div class="table">
+        <table [nbTreeGrid]="data"
+            [compact]="compact()"
+            [striped]="striped()">
+            <tr nbTreeGridHeaderRow
+                *nbTreeGridHeaderRowDef="columns"></tr>
+            <tr nbTreeGridRow
+                *nbTreeGridRowDef="let row; columns: columns"></tr>
 
-        <ng-container nbTreeGridColumnDef="name">
-            <th nbTreeGridHeaderCell
-                *nbTreeGridHeaderCellDef>Name</th>
-            <td nbTreeGridCell
-                *nbTreeGridCellDef="let row">
-                @if (row.data.kind === 'dir') {
-                <nb-tree-grid-row-toggle [expanded]="row.expanded" />
-                }
-                {{ row.data.name }}
-            </td>
-        </ng-container>
+            <ng-container nbTreeGridColumnDef="name">
+                <th nbTreeGridHeaderCell
+                    *nbTreeGridHeaderCellDef>Name</th>
+                <td nbTreeGridCell
+                    *nbTreeGridCellDef="let row">
+                    @if (row.data.kind === 'dir') {
+                    <nb-tree-grid-row-toggle [expanded]="row.expanded" />
+                    }
+                    {{ row.data.name }}
+                </td>
+            </ng-container>
 
-        <ng-container nbTreeGridColumnDef="kind">
-            <th nbTreeGridHeaderCell
-                *nbTreeGridHeaderCellDef>Kind</th>
-            <td nbTreeGridCell
-                *nbTreeGridCellDef="let row">{{ row.data.kind }}</td>
-        </ng-container>
+            <ng-container nbTreeGridColumnDef="kind">
+                <th nbTreeGridHeaderCell
+                    *nbTreeGridHeaderCellDef>Kind</th>
+                <td nbTreeGridCell
+                    *nbTreeGridCellDef="let row">{{ row.data.kind }}</td>
+            </ng-container>
 
-        <ng-container nbTreeGridColumnDef="size">
-            <th nbTreeGridHeaderCell
-                *nbTreeGridHeaderCellDef>Size</th>
-            <td nbTreeGridCell
-                *nbTreeGridCellDef="let row">{{ row.data.size }}</td>
-        </ng-container>
-    </table>
+            <ng-container nbTreeGridColumnDef="size">
+                <th nbTreeGridHeaderCell
+                    *nbTreeGridHeaderCellDef>Size</th>
+                <td nbTreeGridCell
+                    *nbTreeGridCellDef="let row">{{ row.data.size }}</td>
+            </ng-container>
+        </table>
+    </div>
 </nb-card>
 ```
 

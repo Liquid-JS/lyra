@@ -55,6 +55,12 @@ The layout is at least as tall as the view port (`layout-min-height`). The page 
 with `withScroll`, the layout's own container scrolls instead, so the body has no scrollbar. `windowMode` turns
 the layout into a floating window, centred under a margin on wide screens, and scrolls inside it.
 
+The page's content is in one column, which gets `role="main"`, so that screen readers can go to it directly; a
+page has a single main landmark, so the layout leaves the choice of column to the page:
+```html
+<nb-layout-column role="main">The page's content.</nb-layout-column>
+```
+
 Overlays, e.g. dialogs, popovers and toasts, are attached to the layout, so they lie over everything in it. The
 layout also applies the theme: on a theme change it puts the theme's `nb-theme-<name>` class on the body, which
 the theme's styles are scoped to. See [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md).
@@ -144,7 +150,7 @@ drawer`), `nb-actions collapse="menu"` folds the actions into a menu, and the se
 ```ts
 import { Component, computed, inject } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
-import { ActivatedRoute } from '@angular/router'
+import { ActivatedRoute, IsActiveMatchOptions } from '@angular/router'
 import { map } from 'rxjs'
 import {
     NbActionComponent,
@@ -188,7 +194,7 @@ import {
           <nb-icon icon="menu-outline" />
         </button>
         <span class="brand">Acme</span>
-        <nb-route-tabset *nbShownAbove="'md'" class="sections" [tabs]="headerSections" outlet="false" />
+        <nb-route-tabset *nbShownAbove="'md'" class="sections" [tabs]="headerSections" [activeLinkOptions]="activeLinkOptions" outlet="false" />
         <nb-actions size="small" collapse="menu" below="md" class="actions">
           <nb-action icon="search-outline" title="Search" (click)="search.activateSearch(undefined, 'adaptive')" />
           <nb-action icon="bell-outline" title="Notifications" badgeDot badgeStatus="danger" />
@@ -209,12 +215,12 @@ import {
       <nb-layout-column>
         <nb-card>
           <nb-card-header>{{ section() }}</nb-card-header>
-          <nb-card-body>The page's content. Make the window narrower than 768 px to see the phone's layout.</nb-card-body>
+          <nb-card-body>The page's content. Narrower than 768 px, the page takes the phone's layout.</nb-card-body>
         </nb-card>
       </nb-layout-column>
 
       <nb-layout-footer *nbShownBelow="'md'" fixed>
-        <nb-route-tabset [tabs]="sections" outlet="false" appearance="bar" />
+        <nb-route-tabset [tabs]="sections" [activeLinkOptions]="activeLinkOptions" outlet="false" appearance="bar" />
       </nb-layout-footer>
     </nb-layout>
   `,
@@ -262,13 +268,17 @@ export class LayoutAdaptiveComponent {
     readonly sidebar = inject(NbSidebarService)
     readonly search = inject(NbSearchService)
 
-    // The sections are this page with a query parameter here; an app's are its routes, e.g. `/inbox`.
+    // The sections are this page with a query parameter here, Today the page without one; an app's are its routes,
+    // e.g. `/inbox`.
     readonly sections: NbRouteTab[] = [
-        { title: 'Today', icon: 'home-outline', route: [], queryParams: { section: 'today' } },
+        { title: 'Today', icon: 'home-outline', route: [], queryParams: { section: null } },
         { title: 'Inbox', icon: 'email-outline', route: [], queryParams: { section: 'inbox' }, badgeText: '3', badgeStatus: 'danger' },
         { title: 'Projects', icon: 'folder-outline', route: [], queryParams: { section: 'projects' } },
         { title: 'Reports', icon: 'bar-chart-outline', route: [], queryParams: { section: 'reports' } }
     ]
+
+    // A tab is active on its section: the page with its query, which route tabs ignore by default.
+    readonly activeLinkOptions: IsActiveMatchOptions = { paths: 'exact', queryParams: 'exact', matrixParams: 'ignored', fragment: 'ignored' }
 
     // The header's tabs are titles alone; the phone's bar has the icons too.
     readonly headerSections = this.sections.map(({ icon: _icon, ...tab }) => tab)
@@ -280,7 +290,7 @@ export class LayoutAdaptiveComponent {
     ]
 
     private readonly query = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('section') ?? 'today')))
-    protected readonly section = computed(() => this.sections.find((tab) => tab.queryParams?.['section'] === this.query())?.title ?? 'Today')
+    protected readonly section = computed(() => this.sections.find((tab) => (tab.queryParams?.['section'] ?? 'today') === this.query())?.title ?? 'Today')
 }
 ```
 
@@ -368,24 +378,41 @@ A `subheader` header sits beside the sidebar, above the columns, rather than abo
 ```ts
 import { Component, inject } from '@angular/core'
 import {
-    NbSidebarService,
+    NbButtonComponent,
+    NbIconComponent,
+    NbLayoutColumnComponent,
     NbLayoutComponent,
     NbLayoutHeaderComponent,
-    NbLayoutColumnComponent,
-    NbSidebarComponent
+    NbMenuComponent,
+    NbMenuItem,
+    NbSidebarComponent,
+    NbSidebarService
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-layout-sidebar-subheader',
     templateUrl: './layout-sidebar-subheader.component.html',
-    imports: [NbLayoutComponent, NbLayoutHeaderComponent, NbSidebarComponent, NbLayoutColumnComponent]
+    imports: [
+        NbButtonComponent,
+        NbIconComponent,
+        NbLayoutColumnComponent,
+        NbLayoutComponent,
+        NbLayoutHeaderComponent,
+        NbMenuComponent,
+        NbSidebarComponent
+    ]
 })
 export class LayoutSidebarSubheaderComponent {
     private readonly sidebarService = inject(NbSidebarService)
 
+    readonly items: NbMenuItem[] = [
+        { title: 'Home', icon: 'home-outline' },
+        { title: 'Projects', icon: 'folder-outline' },
+        { title: 'Account', icon: 'person-outline' }
+    ]
+
     toggle() {
         this.sidebarService.toggle(true)
-        return false
     }
 }
 ```
@@ -394,13 +421,17 @@ export class LayoutSidebarSubheaderComponent {
 
 ```html
 <nb-layout>
-
     <nb-layout-header subheader>
-        <a href="#"
-            (click)="toggle()"><i class="nb-menu"></i></a>
+        <button nbButton
+            ghost
+            type="button"
+            aria-label="Toggle the sidebar"
+            (click)="toggle()"><nb-icon icon="menu-outline" /></button>
     </nb-layout-header>
 
-    <nb-sidebar />
+    <nb-sidebar state="compacted">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
 
     <nb-layout-column class="colored-column-basic">Layout Content</nb-layout-column>
 </nb-layout>
@@ -410,40 +441,52 @@ The sidebar then has no shadow, and the header can't be `fixed`.
 
 A layout can have both, a fixed header and a subheader:
 
-### Example: Subheader
+### Example: Header and subheader
 
 `layout/layout-subheader.component.ts`:
 
 ```ts
 import { Component, inject } from '@angular/core'
 import {
-    NbSidebarService,
+    NbActionComponent,
+    NbActionsComponent,
+    NbButtonComponent,
+    NbIconComponent,
+    NbLayoutColumnComponent,
     NbLayoutComponent,
     NbLayoutHeaderComponent,
-    NbLayoutColumnComponent,
-    NbActionsComponent,
-    NbActionComponent,
-    NbSidebarComponent
+    NbMenuComponent,
+    NbMenuItem,
+    NbSidebarComponent,
+    NbSidebarService
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-layout-subheader',
     templateUrl: './layout-subheader.component.html',
     imports: [
+        NbActionComponent,
+        NbActionsComponent,
+        NbButtonComponent,
+        NbIconComponent,
+        NbLayoutColumnComponent,
         NbLayoutComponent,
         NbLayoutHeaderComponent,
-        NbActionsComponent,
-        NbActionComponent,
-        NbSidebarComponent,
-        NbLayoutColumnComponent
+        NbMenuComponent,
+        NbSidebarComponent
     ]
 })
 export class LayoutSubheaderComponent {
     private readonly sidebarService = inject(NbSidebarService)
 
+    readonly items: NbMenuItem[] = [
+        { title: 'Home', icon: 'home-outline' },
+        { title: 'Projects', icon: 'folder-outline' },
+        { title: 'Account', icon: 'person-outline' }
+    ]
+
     toggle() {
         this.sidebarService.toggle(true)
-        return false
     }
 }
 ```
@@ -453,19 +496,27 @@ export class LayoutSubheaderComponent {
 ```html
 <nb-layout>
     <nb-layout-header fixed>
-        <a href="#"
-            (click)="toggle()"><i class="nb-menu"></i></a>
+        <button nbButton
+            ghost
+            type="button"
+            aria-label="Toggle the sidebar"
+            (click)="toggle()"><nb-icon icon="menu-outline" /></button>
     </nb-layout-header>
 
     <nb-layout-header subheader>
         <nb-actions>
-            <nb-action icon="home-outline" />
-            <nb-action icon="search-outline" />
-            <nb-action icon="edit-outline" />
+            <nb-action icon="home-outline"
+                title="Home" />
+            <nb-action icon="search-outline"
+                title="Search" />
+            <nb-action icon="edit-outline"
+                title="Edit" />
         </nb-actions>
     </nb-layout-header>
 
-    <nb-sidebar />
+    <nb-sidebar state="compacted">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
 
     <nb-layout-column class="colored-column-basic">Layout Content</nb-layout-column>
 </nb-layout>

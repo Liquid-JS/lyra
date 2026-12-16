@@ -12,6 +12,15 @@ import {
 @Component({
     selector: 'nb-name-prompt',
     templateUrl: './name-prompt-dialog.component.html',
+    // Its buttons at the end, apart, as a confirm dialog's are.
+    styles: `
+      nb-card-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+      }
+    `,
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,

@@ -43,7 +43,7 @@ export class DatepickerShowcaseComponent {}
 `datepicker/datepicker-showcase.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             placeholder="Pick Date"
@@ -110,7 +110,7 @@ export class RangepickerShowcaseComponent {}
 `datepicker/rangepicker-showcase.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             placeholder="Pick Date Range"
@@ -162,7 +162,7 @@ export class DatepickerFormsComponent {
 `datepicker/datepicker-forms.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body class="two-inputs">
         <input nbInput
             placeholder="Pick Date"
@@ -228,7 +228,7 @@ export class DatepickerValidationComponent {
 `datepicker/datepicker-validation.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             placeholder="Pick Date"
@@ -276,7 +276,7 @@ export class DatepickerFilterComponent {
 `datepicker/datepicker-filter.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             placeholder="Pick Date"
@@ -329,7 +329,7 @@ export class DatepickerPickerModeComponent {
 `datepicker/datepicker-picker-mode.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body class="fields">
         <div>
             <label nbLabel
@@ -400,7 +400,7 @@ export class DateTimepickerShowcaseComponent {}
 `datepicker/date-timepicker-showcase.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             placeholder="Pick Date"
@@ -446,7 +446,7 @@ export class DateTimepickerSingleColumnComponent {
 `datepicker/date-timepicker-single-column.component.html`:
 
 ```html
-<nb-card size="large">
+<nb-card>
     <nb-card-body>
         <input nbInput
             placeholder="Pick Date"

@@ -45,7 +45,8 @@ export class SearchShowcaseComponent {}
     <nb-layout-header fixed>
         <nb-search type="rotate-layout" />
     </nb-layout-header>
-    <nb-sidebar>Sidebar</nb-sidebar>
+    <nb-sidebar responsive
+        [compactedBreakpoints]="[]">Sidebar</nb-sidebar>
 
     <nb-layout-column class="colored-column-basic">
         <nb-card accent="info">
@@ -92,7 +93,6 @@ import {
     NbLayoutHeaderComponent,
     NbLayoutColumnComponent,
     NbSearchComponent,
-    NbSidebarComponent,
     NbCardComponent,
     NbCardHeaderComponent,
     NbCardBodyComponent
@@ -106,7 +106,6 @@ import { map } from 'rxjs/operators'
         NbLayoutComponent,
         NbLayoutHeaderComponent,
         NbSearchComponent,
-        NbSidebarComponent,
         NbLayoutColumnComponent,
         NbCardComponent,
         NbCardHeaderComponent,
@@ -130,7 +129,6 @@ export class SearchEventComponent {
     <nb-layout-header fixed>
         <nb-search type="rotate-layout" />
     </nb-layout-header>
-    <nb-sidebar />
 
     <nb-layout-column class="colored-column-basic">
         <nb-card accent="info">
@@ -158,7 +156,6 @@ import {
     NbLayoutHeaderComponent,
     NbLayoutColumnComponent,
     NbSearchComponent,
-    NbSidebarComponent,
     NbCardComponent,
     NbCardHeaderComponent,
     NbCardBodyComponent
@@ -172,7 +169,6 @@ import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators'
         NbLayoutComponent,
         NbLayoutHeaderComponent,
         NbSearchComponent,
-        NbSidebarComponent,
         NbLayoutColumnComponent,
         NbCardComponent,
         NbCardHeaderComponent,
@@ -200,7 +196,6 @@ export class SearchWithInputEventComponent {
         <nb-search type="rotate-layout"
             tag="search-input-event" />
     </nb-layout-header>
-    <nb-sidebar />
 
     <nb-layout-column class="colored-column-basic">
         <nb-card accent="info">

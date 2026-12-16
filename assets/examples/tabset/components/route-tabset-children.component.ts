@@ -1,4 +1,7 @@
-import { Component } from '@angular/core'
+import { Component, inject } from '@angular/core'
+import { toSignal } from '@angular/core/rxjs-interop'
+import { ActivatedRoute } from '@angular/router'
+import { map } from 'rxjs'
 
 @Component({
     selector: 'nb-route-tabset-showcase-child1',
@@ -28,7 +31,7 @@ export class RouteTabsetShowcaseChild2Component {}
 
 @Component({
     selector: 'nb-route-tabset-showcase-child3',
-    template: '<p>Hello world</p>',
+    template: '<p>The tab\'s query: <code>{{ query() }}</code>.</p>',
     styles: [
         `
       :host p {
@@ -37,4 +40,8 @@ export class RouteTabsetShowcaseChild2Component {}
     `
     ]
 })
-export class RouteTabsetShowcaseChild3Component {}
+export class RouteTabsetShowcaseChild3Component {
+    readonly query = toSignal(
+        inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.keys.map((key) => `${key}=${params.get(key)}`).join('&')))
+    )
+}

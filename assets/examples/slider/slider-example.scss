@@ -10,6 +10,13 @@
     align-items: flex-start;
 }
 
+// A vertical slider under its label.
+.band {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .value {
     margin: 0.25rem 0 0;
 }

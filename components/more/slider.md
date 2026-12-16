@@ -74,21 +74,31 @@ export class SliderShowcaseComponent {
         </div>
 
         <div class="row">
-            <nb-slider vertical
-                aria-label="Bass"
-                [min]="-6"
-                [max]="6"
-                [step]="1"
-                [center]="0"
-                ticks
-                [formControl]="bass" />
-            <nb-slider vertical
-                aria-label="Treble"
-                [min]="-6"
-                [max]="6"
-                [step]="1"
-                [center]="0"
-                [formControl]="treble" />
+            <div class="band">
+                <label nbLabel
+                    [for]="bassField">Bass</label>
+                <nb-slider vertical
+                    [min]="-6"
+                    [max]="6"
+                    [step]="1"
+                    [center]="0"
+                    ticks
+                    [formControl]="bass"
+                    nbValidation
+                    #bassField="nbValidation" />
+            </div>
+            <div class="band">
+                <label nbLabel
+                    [for]="trebleField">Treble</label>
+                <nb-slider vertical
+                    [min]="-6"
+                    [max]="6"
+                    [step]="1"
+                    [center]="0"
+                    [formControl]="treble"
+                    nbValidation
+                    #trebleField="nbValidation" />
+            </div>
         </div>
     </nb-card-body>
 </nb-card>

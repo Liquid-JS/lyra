@@ -402,6 +402,7 @@ export class InputGhostComponent {
             ghost
             fieldSize="large"
             disabled
+            aria-label="Disabled field"
             value="Disabled" />
     </nb-card-body>
 </nb-card>

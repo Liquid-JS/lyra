@@ -391,8 +391,8 @@ export class SwatchSizesComponent {
 - `swatch-disabled-opacity`: `0.48`
 - `swatch-outline-width`: `0.375rem`, following `outline-width`
 - `swatch-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
-- `swatch-more-background-color`: `#f7f9fc`, following `background-basic-color-2`
-- `swatch-more-text-color`: `#8f9bb3`, following `text-hint-color`
+- `swatch-more-background-color`: `#edf1f7`, following `background-basic-color-3`
+- `swatch-more-text-color`: `#222b45`, following `text-basic-color`
 - `swatch-more-text-font-family`: `Inter, sans-serif`, following `text-caption-2-font-family`
 - `swatch-more-text-font-weight`: `600`, following `text-caption-2-font-weight`
 - `swatch-tiny-more-text-font-size`: `0.5rem`

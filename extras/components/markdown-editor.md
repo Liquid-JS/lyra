@@ -166,9 +166,10 @@ nb-markdown-editor + .label {
 The preview shows the text's straight quotes, `--`, `---` and `...` as typographic quotes, en and em dashes and
 ellipses, as `nb-markdown-viewer` does, while the markdown and the WYSIWYG mode keep them as written.
 
-In the markdown mode the preview is a tab, or next to the markdown with `previewStyle="vertical"`; the WYSIWYG mode
-edits the formatted text, and `mode` is the one that shows. The toolbar wraps onto more lines when it doesn't fit,
-so all of its buttons can be reached with Tab; `toolbarItems` picks them.
+In the markdown mode the preview is a tab, or next to the markdown with `previewStyle="vertical"` but on a phone,
+where both would be too narrow; the WYSIWYG mode edits the formatted text, and `mode` is the one that shows. The
+toolbar wraps onto more lines when it doesn't fit, or on a phone is a row that scrolls sideways, so all of its
+buttons can be reached with Tab; `toolbarItems` picks them.
 
 The Format button, and Shift+Alt+F in the text, writes the markdown in one style with `nbFormatMarkdown`, which
 also writes typographic quotes, dashes and ellipses as plain characters; Undo brings the text back. It's `format` in
@@ -203,7 +204,7 @@ when the options, the toolbar, the texts or `autoDirection` change, keeping the 
 - `mode`: `EditorType` — `markdown` (default) or `wysiwyg`, and the mode the user picks.
 - `options`: `NbMarkdownEditorOptions` — Options of `@liquid-js/underflow`'s editor, e.g. plugins.
 - `placeholder`: `string` — The editor's placeholder, shown while there's no text.
-- `previewStyle`: `PreviewStyle` — The preview in a `tab` (default), or `vertical`, next to the markdown.
+- `previewStyle`: `PreviewStyle` — The preview in a `tab` (default), or `vertical`, next to the markdown; on a phone, always in a tab.
 - `readonly`: `boolean` — Lets the user read the text, but not change it.
 - `shape`: `NbComponentShape | undefined` — Field shape: `rectangle` (default), `semi-round` or `round`, only as round as a textarea gets.
 - `status`: `NbComponentOrCustomStatus` — Field status: `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`.

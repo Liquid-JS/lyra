@@ -1,1 +1,0 @@
-var e=[{path:`qr-code-showcase.component`,loadComponent:()=>import(`./chunk-BagmVDHd.js`).then(o=>o.QrCodeShowcaseComponent)},{path:`qr-code-download.component`,loadComponent:()=>import(`./chunk-DLh5KAw5.js`).then(o=>o.QrCodeDownloadComponent)}];export{e as QR_CODE_ROUTES};

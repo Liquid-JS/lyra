@@ -403,7 +403,7 @@ centre it in what holds it, e.g. with `display: flex; justify-content: center`, 
 
 Days before `min` and after `max` are disabled, as are the months and years with no day in between:
 
-### Example: Borders
+### Example: Min and max
 
 `calendar/calendar-min-max.component.ts`:
 
@@ -763,7 +763,7 @@ export class CalendarCustomDayCellComponent extends NbCalendarDayCellComponent<D
     <div>{{ day }}</div>
     @if (day) {
     <span class="caption"
-        [class.text-control]="selected()">{{ (day + 100) * day }}$</span>
+        [class.text-control]="selected()">${{ 80 + day * 7 % 60 }}</span>
     }
 </div>
 ```

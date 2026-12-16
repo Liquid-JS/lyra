@@ -17,38 +17,41 @@
             aria-label="Search names"
             (input)="source.setFilter('search', $any($event.target).value)" />
     </nb-card-header>
-    <table nbTable
-        [dataSource]="source"
-        [nbSort]="source">
-        <ng-container nbColumnDef="name">
-            <th nbHeaderCell
-                *nbHeaderCellDef
-                nbSortHeader>Name</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.name }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="city">
-            <th nbHeaderCell
-                *nbHeaderCellDef
-                nbSortHeader>City</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.city }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="role">
-            <th nbHeaderCell
-                *nbHeaderCellDef>Role</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.role }}</td>
-        </ng-container>
+    <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+    <div class="table">
+        <table nbTable
+            [dataSource]="source"
+            [nbSort]="source">
+            <ng-container nbColumnDef="name">
+                <th nbHeaderCell
+                    *nbHeaderCellDef
+                    nbSortHeader>Name</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.name }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="city">
+                <th nbHeaderCell
+                    *nbHeaderCellDef
+                    nbSortHeader>City</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.city }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="role">
+                <th nbHeaderCell
+                    *nbHeaderCellDef>Role</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.role }}</td>
+            </ng-container>
 
-        <tr nbHeaderRow
-            *nbHeaderRowDef="columns"></tr>
-        <tr nbRow
-            *nbRowDef="let user; of: source; columns: columns"></tr>
-        <tr *nbNoDataRow>
-            <td nbNoDataCell>{{ source.loading() ? 'Loading…' : 'No users match' }}</td>
-        </tr>
-    </table>
+            <tr nbHeaderRow
+                *nbHeaderRowDef="columns"></tr>
+            <tr nbRow
+                *nbRowDef="let user; of: source; columns: columns"></tr>
+            <tr *nbNoDataRow>
+                <td nbNoDataCell>{{ source.loading() ? 'Loading…' : 'No users match' }}</td>
+            </tr>
+        </table>
+    </div>
     <nb-card-footer>
         <nb-pagination [for]="source" />
     </nb-card-footer>

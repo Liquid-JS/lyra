@@ -54,6 +54,10 @@ import { TABLE_USERS, type TableUser } from './table-users'
     selector: 'nb-table-showcase',
     templateUrl: './table-showcase.component.html',
     styles: `
+    .table {
+      overflow-x: auto;
+    }
+
     nb-card-header {
       display: flex;
       align-items: center;
@@ -83,57 +87,60 @@ export class TableShowcaseComponent {
             aria-label="Search names"
             (input)="source.setFilter('name', $any($event.target).value)" />
     </nb-card-header>
-    <table nbTable
-        [dataSource]="source"
-        [nbSort]="source">
-        <ng-container nbColumnDef="name">
-            <th nbHeaderCell
-                *nbHeaderCellDef
-                nbSortHeader>Name</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.name }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="email">
-            <th nbHeaderCell
-                *nbHeaderCellDef
-                nbSortHeader>Email</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.email }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="role">
-            <th nbHeaderCell
-                *nbHeaderCellDef
-                nbSortHeader>Role</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.role }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="status">
-            <th nbHeaderCell
-                *nbHeaderCellDef>Status</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">
-                <nb-tag size="small"
-                    appearance="outline"
-                    [status]="tagStatus[user.status]"
-                    [text]="user.status" />
-            </td>
-        </ng-container>
-        <ng-container nbColumnDef="joined">
-            <th nbHeaderCell
-                *nbHeaderCellDef
-                nbSortHeader>Joined</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.joined | date: 'mediumDate' }}</td>
-        </ng-container>
+    <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+    <div class="table">
+        <table nbTable
+            [dataSource]="source"
+            [nbSort]="source">
+            <ng-container nbColumnDef="name">
+                <th nbHeaderCell
+                    *nbHeaderCellDef
+                    nbSortHeader>Name</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.name }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="email">
+                <th nbHeaderCell
+                    *nbHeaderCellDef
+                    nbSortHeader>Email</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.email }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="role">
+                <th nbHeaderCell
+                    *nbHeaderCellDef
+                    nbSortHeader>Role</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.role }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="status">
+                <th nbHeaderCell
+                    *nbHeaderCellDef>Status</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">
+                    <nb-tag size="small"
+                        appearance="outline"
+                        [status]="tagStatus[user.status]"
+                        [text]="user.status" />
+                </td>
+            </ng-container>
+            <ng-container nbColumnDef="joined">
+                <th nbHeaderCell
+                    *nbHeaderCellDef
+                    nbSortHeader>Joined</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.joined | date: 'mediumDate' }}</td>
+            </ng-container>
 
-        <tr nbHeaderRow
-            *nbHeaderRowDef="columns"></tr>
-        <tr nbRow
-            *nbRowDef="let user; of: source; columns: columns"></tr>
-        <tr *nbNoDataRow>
-            <td nbNoDataCell>No users match</td>
-        </tr>
-    </table>
+            <tr nbHeaderRow
+                *nbHeaderRowDef="columns"></tr>
+            <tr nbRow
+                *nbRowDef="let user; of: source; columns: columns"></tr>
+            <tr *nbNoDataRow>
+                <td nbNoDataCell>No users match</td>
+            </tr>
+        </table>
+    </div>
     <nb-card-footer>
         <nb-pagination [for]="source"
             [pageSizeOptions]="[5, 10, 25]" />
@@ -272,6 +279,10 @@ function fetchUsers({ page, pageSize, sort, filters, params }: NbTableQuery<{ ci
     selector: 'nb-table-server',
     templateUrl: './table-server.component.html',
     styles: `
+    .table {
+      overflow-x: auto;
+    }
+
     nb-card-header {
       display: flex;
       flex-wrap: wrap;
@@ -320,38 +331,41 @@ export class TableServerComponent {
             aria-label="Search names"
             (input)="source.setFilter('search', $any($event.target).value)" />
     </nb-card-header>
-    <table nbTable
-        [dataSource]="source"
-        [nbSort]="source">
-        <ng-container nbColumnDef="name">
-            <th nbHeaderCell
-                *nbHeaderCellDef
-                nbSortHeader>Name</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.name }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="city">
-            <th nbHeaderCell
-                *nbHeaderCellDef
-                nbSortHeader>City</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.city }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="role">
-            <th nbHeaderCell
-                *nbHeaderCellDef>Role</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.role }}</td>
-        </ng-container>
+    <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+    <div class="table">
+        <table nbTable
+            [dataSource]="source"
+            [nbSort]="source">
+            <ng-container nbColumnDef="name">
+                <th nbHeaderCell
+                    *nbHeaderCellDef
+                    nbSortHeader>Name</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.name }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="city">
+                <th nbHeaderCell
+                    *nbHeaderCellDef
+                    nbSortHeader>City</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.city }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="role">
+                <th nbHeaderCell
+                    *nbHeaderCellDef>Role</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.role }}</td>
+            </ng-container>
 
-        <tr nbHeaderRow
-            *nbHeaderRowDef="columns"></tr>
-        <tr nbRow
-            *nbRowDef="let user; of: source; columns: columns"></tr>
-        <tr *nbNoDataRow>
-            <td nbNoDataCell>{{ source.loading() ? 'Loading…' : 'No users match' }}</td>
-        </tr>
-    </table>
+            <tr nbHeaderRow
+                *nbHeaderRowDef="columns"></tr>
+            <tr nbRow
+                *nbRowDef="let user; of: source; columns: columns"></tr>
+            <tr *nbNoDataRow>
+                <td nbNoDataCell>{{ source.loading() ? 'Loading…' : 'No users match' }}</td>
+            </tr>
+        </table>
+    </div>
     <nb-card-footer>
         <nb-pagination [for]="source" />
     </nb-card-footer>
@@ -489,8 +503,13 @@ import { TABLE_USERS } from './table-users'
     selector: 'nb-table-selection',
     templateUrl: './table-selection.component.html',
     styles: `
+    .table {
+      overflow-x: auto;
+    }
+
     nb-card-footer {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
@@ -508,45 +527,48 @@ export class TableSelectionComponent {
 
 ```html
 <nb-card>
-    <table nbTable
-        [dataSource]="source">
-        <nb-select-column />
-        <ng-container nbColumnDef="name">
-            <th nbHeaderCell
-                *nbHeaderCellDef>Name</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.name }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="role">
-            <th nbHeaderCell
-                *nbHeaderCellDef>Role</th>
-            <td nbCell
-                *nbCellDef="let user; of: source">{{ user.role }}</td>
-        </ng-container>
-        <ng-container nbColumnDef="details">
-            <th nbHeaderCell
-                *nbHeaderCellDef><span class="visually-hidden">Details</span></th>
-            <td nbCell
-                *nbCellDef="let user; of: source">
-                <button nbButton
-                    ghost
-                    size="small"
-                    [nbExpandRow]="user"
-                    [attr.aria-label]="'Details of ' + user.name">
-                    <nb-icon [icon]="source.isExpanded(user) ? 'chevron-up-outline' : 'chevron-down-outline'" />
-                </button>
-            </td>
-        </ng-container>
+    <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
+    <div class="table">
+        <table nbTable
+            [dataSource]="source">
+            <nb-select-column />
+            <ng-container nbColumnDef="name">
+                <th nbHeaderCell
+                    *nbHeaderCellDef>Name</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.name }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="role">
+                <th nbHeaderCell
+                    *nbHeaderCellDef>Role</th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">{{ user.role }}</td>
+            </ng-container>
+            <ng-container nbColumnDef="details">
+                <th nbHeaderCell
+                    *nbHeaderCellDef><span class="visually-hidden">Details</span></th>
+                <td nbCell
+                    *nbCellDef="let user; of: source">
+                    <button nbButton
+                        ghost
+                        size="small"
+                        [nbExpandRow]="user"
+                        [attr.aria-label]="'Details of ' + user.name">
+                        <nb-icon [icon]="source.isExpanded(user) ? 'chevron-up-outline' : 'chevron-down-outline'" />
+                    </button>
+                </td>
+            </ng-container>
 
-        <tr nbHeaderRow
-            *nbHeaderRowDef="columns"></tr>
-        <tr nbRow
-            *nbRowDef="let user; of: source; columns: columns"></tr>
-        <tr nbDetailRow
-            *nbDetailRowDef="let user; of: source">
-            {{ user.email }}, in {{ user.city }} since {{ user.joined.getFullYear() }}
-        </tr>
-    </table>
+            <tr nbHeaderRow
+                *nbHeaderRowDef="columns"></tr>
+            <tr nbRow
+                *nbRowDef="let user; of: source; columns: columns"></tr>
+            <tr nbDetailRow
+                *nbDetailRowDef="let user; of: source">
+                {{ user.email }}, in {{ user.city }} since {{ user.joined.getFullYear() }}
+            </tr>
+        </table>
+    </div>
     <nb-card-footer>
         <span class="caption">{{ source.selection().length }} selected</span>
         <nb-pagination [for]="source" />

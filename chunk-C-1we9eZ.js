@@ -1,1 +1,0 @@
-import{Gr as Mt,b as O,br as E,v as F}from"./main-IM5SPQCL.js";function d(s){let c=E(O),m=E(F);return Mt(()=>{let i=s(),t=m.breakpoint();if(!i||!t||isNaN(t.width))return!1;let n=c.getByName(i).width;return!isNaN(n)&&t.width<n})}export{d as t};

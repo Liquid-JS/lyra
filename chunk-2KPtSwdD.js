@@ -1,1 +1,0 @@
-import{t as v}from"./chunk-DOzp_JDT.js";import"./chunk-CKx87nWm.js";import"./chunk-Bgfv2AO_.js";import"./chunk-DrpXskzN.js";import"./chunk-gaQtGdQ-.js";import"./main-IM5SPQCL.js";export{v as CardWithoutBodyComponent};

@@ -1,0 +1,1 @@
+import{B as Gt}from"./main-267S7MZB.js";var i=[Gt()];export{i as providers};

@@ -1,1 +1,0 @@
-import{Gt as f}from"./main-IM5SPQCL.js";var n=[{path:`**`,providers:[f()],loadComponent:()=>import(`./chunk-BgMtxKMY.js`).then(e=>e.NgdPlaygroundComponent)}];export{n as PLAYGROUND_ROUTES};

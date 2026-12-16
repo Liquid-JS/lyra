@@ -700,7 +700,7 @@ p {
 
 ### Inputs
 
-- `disabled`: `boolean | undefined` — Disables the radios. Unset by default, which leaves each radio's own `disabled`.
+- `disabled`: `boolean | undefined` — Disables the radios; otherwise, as by default, each radio's own `disabled` applies.
 - `name`: `string` — The radios' native name; the group gives them one of its own without it.
 - `size`: `NbComponentSize | undefined` — The radios' size: `tiny`, `small`, `medium` (default), `large` or `giant`.
 - `status`: `NbComponentOrCustomStatus` — The radios' status: `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`; a radio's own, where it's set, e.g. on a highlighted option, is its. With `nbValidation`, the validation status takes over while the control shows errors or success.

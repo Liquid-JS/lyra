@@ -1,1 +1,0 @@
-import{hi as SS,oi as Q_,qr as NS}from"./main-IM5SPQCL.js";var m=class t{static{this.ɵfac=function(n){return new(n||t)}}static{this.ɵcmp=(function(){return Q_({type:t,selectors:[[`nb-input-group`]],hostAttrs:[`role`,`group`],ngContentSelectors:[`*`],decls:1,vars:0,template:function(u,s){u&1&&(SS(),NS(0))},encapsulation:2})})()}};export{m as t};

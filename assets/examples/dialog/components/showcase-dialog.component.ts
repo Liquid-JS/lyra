@@ -24,6 +24,7 @@ export class ShowcaseDialogComponent {
     protected readonly ref = inject<NbDialogRef<ShowcaseDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()

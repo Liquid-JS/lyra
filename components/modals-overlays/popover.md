@@ -249,96 +249,100 @@ export class PopoverNoopComponent {
 </div>
 ```
 
-The settings can change while the popover is in use, through bindings or in code:
+The settings are inputs, so bindings can change them while the popover is in use, and it follows at once:
 
 ### Example: Popover Settings
 
 `popover/popover-dynamic.component.ts`:
 
 ```ts
-import { AfterViewInit, Component, OnDestroy, TemplateRef, signal, viewChild } from '@angular/core'
+import { Component, computed, OnDestroy, signal, TemplateRef, viewChild } from '@angular/core'
 import {
+    NbButtonComponent,
+    NbButtonGroupComponent,
+    NbButtonToggleDirective,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbCardFooterComponent,
+    NbCardHeaderComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbOverlayContent,
     NbPopoverDirective,
     NbPosition,
-    NbTrigger,
-    NbOverlayContent,
-    NbButtonComponent,
-    NbPopoverDirective as NbPopoverDirective_1,
-    NbCardComponent,
-    NbCardHeaderComponent,
-    NbCardBodyComponent,
-    NbTabsetComponent,
     NbTabComponent,
-    NbListComponent,
-    NbListItemComponent
+    NbTabsetComponent,
+    NbToggleComponent,
+    NbTrigger
 } from '@liquid-js/lyr-core'
 
 import { PopoverListComponent, PopoverTabsComponent } from './components/dynamic.components'
 
+type ContentKind = 'list-component' | 'tabs-component' | 'list-template' | 'tabs-template' | 'string'
+
+const CONTENT_KINDS: ContentKind[] = ['list-component', 'tabs-component', 'list-template', 'tabs-template', 'string']
+
+/** A popover's content, trigger and placement, each changed while it's on the page: its button shows the latest. */
 @Component({
     selector: 'nb-popover-dynamic',
     templateUrl: './popover-dynamic.component.html',
     styleUrls: ['./popover-dynamic.scss'],
     imports: [
         NbButtonComponent,
-        NbPopoverDirective_1,
+        NbButtonGroupComponent,
+        NbButtonToggleDirective,
+        NbPopoverDirective,
+        NbToggleComponent,
         NbCardComponent,
         NbCardHeaderComponent,
+        NbCardBodyComponent,
+        NbCardFooterComponent,
         NbTabsetComponent,
         NbTabComponent,
-        NbCardBodyComponent,
         NbListComponent,
         NbListItemComponent
     ]
 })
-export class PopoverDynamicComponent implements OnDestroy, AfterViewInit {
-    readonly popover = viewChild.required(NbPopoverDirective)
-    readonly templateTabs = viewChild.required('tabs', { read: TemplateRef })
-    readonly templateList = viewChild.required('list', { read: TemplateRef })
+export class PopoverDynamicComponent implements OnDestroy {
+    private readonly templateTabs = viewChild.required<TemplateRef<unknown>>('tabs')
+    private readonly templateList = viewChild.required<TemplateRef<unknown>>('list')
 
-    componentList = PopoverListComponent
-    componentTabs = PopoverTabsComponent
-    textContent = 'Hello World'
-    readonly component = signal<NbOverlayContent>(this.componentList)
+    readonly contentKind = signal<ContentKind>('list-component')
     readonly trigger = signal<NbTrigger | `${NbTrigger}`>(NbTrigger.CLICK)
-    readonly position = signal<NbPosition | `${NbPosition}`>(NbPosition.BOTTOM)
-    items = new Array<NbOverlayContent>()
-    interval?: ReturnType<typeof setInterval>
+    readonly placement = signal<NbPosition | `${NbPosition}`>(NbPosition.BOTTOM)
+    readonly interval = signal<ReturnType<typeof setInterval> | undefined>(undefined)
 
-    stopRuntimeChange() {
-        if (this.interval) {
-            clearInterval(this.interval)
-            this.interval = undefined
+    readonly content = computed((): NbOverlayContent => {
+        switch (this.contentKind()) {
+            case 'list-component':
+                return PopoverListComponent
+            case 'tabs-component':
+                return PopoverTabsComponent
+            case 'list-template':
+                return this.templateList()
+            case 'tabs-template':
+                return this.templateTabs()
+            case 'string':
+                return 'From a string'
         }
-    }
-
-    changeComponent(component: NbOverlayContent) {
-        this.component.set(component)
-    }
-
-    changeTrigger(trigger: NbTrigger | `${NbTrigger}`) {
-        this.trigger.set(trigger)
-    }
-
-    changePlacement(placement: NbPosition | `${NbPosition}`) {
-        this.position.set(placement)
-    }
+    })
 
     startRuntimeChange() {
-        if (!this.interval) {
-            this.interval = setInterval(() => {
-                const random = this.items[Math.floor(Math.random() * this.items.length)]
-                this.changeComponent(random)
-            }, 2000)
+        if (!this.interval()) {
+            this.interval.set(setInterval(() => {
+                const others = CONTENT_KINDS.filter((kind) => kind !== this.contentKind())
+                this.contentKind.set(others[Math.floor(Math.random() * others.length)])
+            }, 2000))
         }
     }
 
-    ngAfterViewInit() {
-        this.items = [this.componentList, this.componentTabs, this.templateList(), this.templateTabs(), this.textContent]
+    stopRuntimeChange() {
+        clearInterval(this.interval())
+        this.interval.set(undefined)
     }
 
     ngOnDestroy() {
-        clearInterval(this.interval)
+        this.stopRuntimeChange()
     }
 }
 ```
@@ -347,114 +351,92 @@ export class PopoverDynamicComponent implements OnDestroy, AfterViewInit {
 
 ```html
 <div class="popover-container">
-    <button [nbPopover]="component()"
-        [nbPopoverPlacement]="position()"
+    <button [nbPopover]="content()"
+        [nbPopoverPlacement]="placement()"
         [nbPopoverTrigger]="trigger()"
         nbPopoverClass="flat-cards-popover"
         nbButton>Show popover</button>
 </div>
 
-<div class="section">
-    <h6>Change Content</h6>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(componentList)">Use List Component</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(componentTabs)">Use Tabs Component</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(list)">Use List Template</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(tabs)">Use Tabs Template</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(textContent)">Use String</button>
-    @if (!interval) {
-    <button nbButton
-        size="small"
-        status="warning"
-        (click)="startRuntimeChange()">Enable Runtime Change</button>
-    }
-    @if (interval) {
-    <button nbButton
-        size="small"
-        status="warning"
-        (click)="stopRuntimeChange()">Disable Runtime Change</button>
-    }
+<nb-card>
+    <nb-card-body>
+        <div class="section">
+            <h6>Content</h6>
+            <nb-button-group separate
+                size="small"
+                aria-label="Content"
+                [value]="contentKind()"
+                (valueChange)="$event && contentKind.set($event)">
+                <button nbButtonToggle
+                    value="list-component">List component</button>
+                <button nbButtonToggle
+                    value="tabs-component">Tabs component</button>
+                <button nbButtonToggle
+                    value="list-template">List template</button>
+                <button nbButtonToggle
+                    value="tabs-template">Tabs template</button>
+                <button nbButtonToggle
+                    value="string">String</button>
+            </nb-button-group>
+            <nb-toggle [checked]="!!interval()"
+                (checkedChange)="$event ? startRuntimeChange() : stopRuntimeChange()">Change it every 2 seconds, even while it's open</nb-toggle>
+        </div>
 
-    <div>
-        <small>When "Runtime Change" is enabled, open the Popover to see a component change every 2 seconds.</small>
-    </div>
-</div>
+        <div class="section">
+            <h6>Trigger</h6>
+            <nb-button-group separate
+                size="small"
+                aria-label="Trigger"
+                [value]="trigger()"
+                (valueChange)="$event && trigger.set($event)">
+                <button nbButtonToggle
+                    value="click">Click</button>
+                <button nbButtonToggle
+                    value="hover">Hover</button>
+                <button nbButtonToggle
+                    value="hint">Hint</button>
+            </nb-button-group>
+        </div>
 
-<div class="section">
-    <h6>Change trigger</h6>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeTrigger('click')">Click Trigger</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeTrigger('hover')">Hover Trigger</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeTrigger('hint')">Hint Trigger</button>
-</div>
-
-<div class="section">
-    <h6>Change placement</h6>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changePlacement('top')">Top Placement</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changePlacement('right')">Right Placement</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changePlacement('bottom')">Bottom Placement</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changePlacement('left')">Left Placement</button>
-</div>
+        <div class="section">
+            <h6>Placement</h6>
+            <nb-button-group separate
+                size="small"
+                aria-label="Placement"
+                [value]="placement()"
+                (valueChange)="$event && placement.set($event)">
+                <button nbButtonToggle
+                    value="top">Top</button>
+                <button nbButtonToggle
+                    value="right">Right</button>
+                <button nbButtonToggle
+                    value="bottom">Bottom</button>
+                <button nbButtonToggle
+                    value="left">Left</button>
+            </nb-button-group>
+        </div>
+    </nb-card-body>
+</nb-card>
 
 <ng-template #tabs>
-    <nb-card class="margin-bottom-0">
-        <nb-card-header>Template Shopping list</nb-card-header>
+    <nb-card class="popover-card">
+        <nb-card-header>Shopping list</nb-card-header>
         <nb-tabset>
-            <nb-tab tabTitle="Fruits">
-                <nb-card class="margin-bottom-0">
-                    <nb-card-body>Fruits list</nb-card-body>
-                </nb-card>
-            </nb-tab>
-            <nb-tab tabTitle="Vegetables">
-                <nb-card class="margin-bottom-0">
-                    <nb-card-body>Vegetables list</nb-card-body>
-                </nb-card>
-            </nb-tab>
+            <nb-tab tabTitle="Fruits">Apple, orange</nb-tab>
+            <nb-tab tabTitle="Vegetables">Carrot, leek</nb-tab>
         </nb-tabset>
+        <nb-card-footer class="caption">From a template</nb-card-footer>
     </nb-card>
 </ng-template>
 
 <ng-template #list>
-    <nb-card class="margin-bottom-0">
-        <nb-card-header>Template Shopping list</nb-card-header>
+    <nb-card class="popover-card">
+        <nb-card-header>Shopping list</nb-card-header>
         <nb-list>
             <nb-list-item>Apple</nb-list-item>
             <nb-list-item>Orange</nb-list-item>
         </nb-list>
+        <nb-card-footer class="caption">From a template</nb-card-footer>
     </nb-card>
 </ng-template>
 ```
@@ -466,7 +448,7 @@ import { Component, input } from '@angular/core'
 import {
     NbCardComponent,
     NbCardHeaderComponent,
-    NbCardBodyComponent,
+    NbCardFooterComponent,
     NbListComponent,
     NbListItemComponent,
     NbTabsetComponent,
@@ -491,7 +473,7 @@ export class DynamicToAddComponent {
     `
     ],
     templateUrl: './popover-list.component.html',
-    imports: [NbCardComponent, NbCardHeaderComponent, NbListComponent, NbListItemComponent]
+    imports: [NbCardComponent, NbCardHeaderComponent, NbCardFooterComponent, NbListComponent, NbListItemComponent]
 })
 export class PopoverListComponent {}
 
@@ -505,227 +487,10 @@ export class PopoverListComponent {}
     `
     ],
     templateUrl: './popover-tabs.component.html',
-    imports: [
-        NbCardComponent,
-        NbCardHeaderComponent,
-        NbTabsetComponent,
-        NbTabComponent,
-        NbCardBodyComponent
-    ]
+    imports: [NbCardComponent, NbCardHeaderComponent, NbCardFooterComponent, NbTabsetComponent, NbTabComponent]
 })
 export class PopoverTabsComponent {}
 ```
-
-Settings changed in code take effect once `rebuild()` is called.
-
-### Example: Popover Settings Code
-
-`popover/popover-dynamic-code.component.ts`:
-
-```ts
-import { Component, OnDestroy, signal, TemplateRef, viewChild } from '@angular/core'
-import {
-    NbButtonComponent,
-    NbPopoverDirective,
-    NbOverlayContent,
-    NbPosition,
-    NbTrigger,
-    NbCardComponent,
-    NbCardHeaderComponent,
-    NbCardBodyComponent,
-    NbTabsetComponent,
-    NbTabComponent,
-    NbListComponent,
-    NbListItemComponent
-} from '@liquid-js/lyr-core'
-import { PopoverListComponent, PopoverTabsComponent } from './components/dynamic.components'
-
-@Component({
-    selector: 'nb-popover-dynamic-code',
-    templateUrl: './popover-dynamic-code.component.html',
-    styleUrls: ['./popover-dynamic.scss'],
-    imports: [
-        NbButtonComponent,
-        NbPopoverDirective,
-        NbCardComponent,
-        NbCardHeaderComponent,
-        NbTabsetComponent,
-        NbTabComponent,
-        NbCardBodyComponent,
-        NbListComponent,
-        NbListItemComponent
-    ]
-})
-export class PopoverDynamicCodeComponent implements OnDestroy {
-    readonly templateTabs = viewChild.required('tabs', { read: TemplateRef })
-    readonly templateList = viewChild.required('list', { read: TemplateRef })
-
-    readonly componentList = PopoverListComponent
-    readonly componentTabs = PopoverTabsComponent
-    readonly textContent = 'Hello World'
-
-    // The popover's inputs are bound to these, so changing them rebuilds the popover.
-    readonly content = signal<NbOverlayContent>(this.componentList)
-    readonly trigger = signal<NbTrigger | `${NbTrigger}`>(NbTrigger.CLICK)
-    readonly placement = signal<NbPosition | `${NbPosition}`>(NbPosition.BOTTOM)
-
-    readonly interval = signal<ReturnType<typeof setInterval> | undefined>(undefined)
-
-    stopRuntimeChange() {
-        clearInterval(this.interval())
-        this.interval.set(undefined)
-    }
-
-    changeComponent(component: NbOverlayContent) {
-        this.content.set(component)
-    }
-
-    changeTrigger(trigger: NbTrigger | `${NbTrigger}`) {
-        this.trigger.set(trigger)
-    }
-
-    changePlacement(placement: NbPosition | `${NbPosition}`) {
-        this.placement.set(placement)
-    }
-
-    startRuntimeChange() {
-        if (!this.interval()) {
-            const items = [
-                this.componentList,
-                this.componentTabs,
-                this.templateList(),
-                this.templateTabs(),
-                this.textContent
-            ]
-            this.interval.set(
-                setInterval(() => this.changeComponent(items[Math.floor(Math.random() * items.length)]), 2000)
-            )
-        }
-    }
-
-    ngOnDestroy() {
-        clearInterval(this.interval())
-    }
-}
-```
-
-`popover/popover-dynamic-code.component.html`:
-
-```html
-<div class="popover-container">
-    <button [nbPopover]="content()"
-        [nbPopoverTrigger]="trigger()"
-        [nbPopoverPlacement]="placement()"
-        nbPopoverClass="flat-cards-popover"
-        nbButton>Show popover</button>
-</div>
-
-<div class="section">
-    <h6>Change Component</h6>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(componentList)">Use List Component</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(componentTabs)">Use Tabs Component</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(list)">Use List Template</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(tabs)">Use Tabs Template</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeComponent(textContent)">Use String</button>
-    @if (!interval()) {
-    <button nbButton
-        size="small"
-        status="warning"
-        (click)="startRuntimeChange()">Enable Runtime Change</button>
-    }
-    @if (interval()) {
-    <button nbButton
-        size="small"
-        status="warning"
-        (click)="stopRuntimeChange()">Disable Runtime Change</button>
-    }
-
-    <div>
-        <small>When "Runtime Change" is enabled, open the Popover to see a component change every 2 seconds.</small>
-    </div>
-</div>
-
-<div class="section">
-    <h6>Change trigger</h6>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeTrigger('click')">Click Trigger</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeTrigger('hover')">Hover Trigger</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changeTrigger('hint')">Hint Trigger</button>
-</div>
-
-<div class="section">
-    <h6>Change placement</h6>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changePlacement('top')">Top Placement</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changePlacement('right')">Right Placement</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changePlacement('bottom')">Bottom Placement</button>
-    <button nbButton
-        size="small"
-        status="success"
-        (click)="changePlacement('left')">Left Placement</button>
-</div>
-
-<ng-template #tabs>
-    <nb-card class="margin-bottom-0">
-        <nb-card-header>Template Shopping list</nb-card-header>
-        <nb-tabset>
-            <nb-tab tabTitle="Fruits">
-                <nb-card class="margin-bottom-0">
-                    <nb-card-body>Fruits list</nb-card-body>
-                </nb-card>
-            </nb-tab>
-            <nb-tab tabTitle="Vegetables">
-                <nb-card class="margin-bottom-0">
-                    <nb-card-body>Vegetables list</nb-card-body>
-                </nb-card>
-            </nb-tab>
-        </nb-tabset>
-    </nb-card>
-</ng-template>
-
-<ng-template #list>
-    <nb-card class="margin-bottom-0">
-        <nb-card-header>Template Shopping list</nb-card-header>
-        <nb-list>
-            <nb-list-item>Apple</nb-list-item>
-            <nb-list-item>Orange</nb-list-item>
-        </nb-list>
-    </nb-card>
-</ng-template>
-```
-
-`popover/components/dynamic.components.ts`, as above.
 
 ### Inputs
 

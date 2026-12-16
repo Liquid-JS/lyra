@@ -1,1 +1,0 @@
-import{t as U}from"./chunk-DunbhVEB.js";import"./main-IM5SPQCL.js";export{U as NbPageIndicatorComponent};

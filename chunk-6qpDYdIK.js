@@ -1,0 +1,1 @@
+import{Oi as St,S as O,b as F,vr as E}from"./main-267S7MZB.js";function d(s){let c=E(O),m=E(F);return St(()=>{let i=s(),t=m.breakpoint();if(!i||!t||isNaN(t.width))return!1;let n=c.getByName(i).width;return!isNaN(n)&&t.width<n})}export{d as t};

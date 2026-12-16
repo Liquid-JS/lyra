@@ -238,7 +238,7 @@ import {
     styles: [
         `
       :host nb-layout-column {
-        height: 50vw;
+        height: 50cqw;
       }
       .menu-target {
         margin-bottom: 7rem;
@@ -290,7 +290,7 @@ export class ContextMenuNoopComponent {
 </nb-layout>
 ```
 
-### Example: Manual Control
+### Example: Right Click
 
 `context-menu/context-menu-right-click.component.ts`:
 

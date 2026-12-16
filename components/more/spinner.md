@@ -43,7 +43,6 @@ export class SpinnerCardComponent {
 
 ```html
 <nb-card accent="danger"
-    size="tiny"
     [nbSpinner]="loading()"
     nbSpinnerStatus="danger"
     nbSpinnerSize="large"

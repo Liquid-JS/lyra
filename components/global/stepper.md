@@ -771,8 +771,10 @@ export class StepperStepChangeEventComponent {
 `stepper/stepper-step-change-event.component.scss`:
 
 ```scss
+// Lined up with the text above them, a little apart.
 button {
-    margin: 0.5rem;
+    margin-block: 0.5rem;
+    margin-inline-end: 0.5rem;
 }
 ```
 

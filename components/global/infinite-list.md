@@ -281,13 +281,16 @@ export class InfiniteListScrollModesComponent {
 `infinite-list/infinite-list-scroll-modes.component.scss`:
 
 ```scss
+// Side by side, or one below the other where they don't fit, e.g. on a phone.
 :host {
     display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 5%;
 }
 
 nb-card {
-    flex: 1 1 45%;
-    margin: 0 2.5%;
+    flex: 1 1 20rem;
+    min-width: 0;
 
     &.own-scroll {
         height: 30rem;
@@ -397,8 +400,9 @@ every browser. `nbInfiniteItems({ startPage })` starts from a later page, e.g. t
 
 Keeping the page in the URL lets the user return to it, or share it. `nbListPageTracker` on the list, with the
 page size, tells which page is in view, counting from its `startPage`, from 1: with `nbInfiniteItems`, that's
-`[startPage]="posts.firstPage() + 1"`, and the page it tells is the `startPage` to come back to, less one. You can
-[open the example](example/infinite-list/infinite-news-list.component) in a new tab to see it work.
+`[startPage]="posts.firstPage() + 1"`, and the page it tells is the `startPage` to come back to, less one.
+[Open the example on its own](example/infinite-list/infinite-news-list.component) to see the page in the address
+bar follow the scrolling, and a reload return to it.
 
 ### Example: Infinite list with pager
 
@@ -513,10 +517,6 @@ export class InfiniteNewsListComponent implements OnDestroy {
 `infinite-list/infinite-news-list.component.scss`:
 
 ```scss
-::ng-deep body {
-    height: 30rem;
-}
-
 :host {
     display: block;
     margin: 0 auto;

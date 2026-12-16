@@ -24,6 +24,6 @@ export class DialogTemplateComponent {
     private readonly dialogService = inject(NbDialogService)
 
     open(dialog: TemplateRef<any>) {
-        this.dialogService.open(dialog, { context: 'this is some additional data passed to dialog' })
+        this.dialogService.open(dialog, { context: 'This text is the template\'s data, given in the context it opens with.' })
     }
 }

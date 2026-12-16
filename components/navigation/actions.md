@@ -34,12 +34,20 @@ export class ActionShowcaseComponent {
 <nb-card>
     <nb-card-body>
 
-        <nb-actions size="medium">
-            <nb-action icon="search-outline" />
-            <nb-action icon="power-outline" />
-            <nb-action icon="person-outline" />
-            <nb-action icon="home-outline" />
+        <!-- On a phone, the icons with a title fold into a menu button. -->
+        <nb-actions size="medium"
+            collapse="menu"
+            below="sm">
+            <nb-action icon="search-outline"
+                title="Search" />
+            <nb-action icon="power-outline"
+                title="Sign out" />
+            <nb-action icon="person-outline"
+                title="Profile" />
+            <nb-action icon="home-outline"
+                title="Home" />
             <nb-action [icon]="disabledIconConfig"
+                title="Settings"
                 disabled />
             <nb-action>
                 Custom Action
@@ -96,6 +104,10 @@ import {
       flex-direction: column;
       gap: 1.5rem;
     }
+
+    .row {
+      overflow-x: auto;
+    }
   `,
     imports: [NbCardComponent, NbCardBodyComponent, NbActionsComponent, NbActionComponent]
 })
@@ -109,12 +121,17 @@ export class ActionSizesComponent {
 ```html
 @for (size of sizes; track size) {
 <nb-card>
-    <nb-card-body>
+    <!-- The larger sizes scroll sideways where they don't fit. -->
+    <nb-card-body class="row">
         <nb-actions [size]="size">
-            <nb-action icon="search-outline" />
-            <nb-action icon="power-outline" />
-            <nb-action icon="person-outline" />
-            <nb-action icon="home-outline" />
+            <nb-action icon="search-outline"
+                title="Search" />
+            <nb-action icon="power-outline"
+                title="Sign out" />
+            <nb-action icon="person-outline"
+                title="Profile" />
+            <nb-action icon="home-outline"
+                title="Home" />
             <nb-action>Some Action</nb-action>
         </nb-actions>
     </nb-card-body>

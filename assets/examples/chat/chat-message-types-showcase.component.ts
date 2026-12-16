@@ -8,7 +8,7 @@ import { NbChatComponent, NbChatMessageComponent } from '@liquid-js/lyr-core'
         `
       nb-chat {
         margin: 0 auto;
-        width: 500px;
+        max-width: 500px;
       }
     `
     ],

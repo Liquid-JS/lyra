@@ -260,13 +260,15 @@ export class TooltipColorsComponent {}
             status="warning">
             Warning
         </button>
-        <button nbTooltip="This is a tooltip"
-            nbTooltipPlacement="top"
-            nbTooltipStatus="control"
-            nbButton
-            status="control">
-            Control
-        </button>
+        <div class="control-status-example">
+            <button nbTooltip="This is a tooltip"
+                nbTooltipPlacement="top"
+                nbTooltipStatus="control"
+                nbButton
+                status="control">
+                Control
+            </button>
+        </div>
     </nb-card-body>
 </nb-card>
 ```

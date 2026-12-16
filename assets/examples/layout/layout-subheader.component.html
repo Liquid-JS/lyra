@@ -1,18 +1,26 @@
 <nb-layout>
     <nb-layout-header fixed>
-        <a href="#"
-            (click)="toggle()"><i class="nb-menu"></i></a>
+        <button nbButton
+            ghost
+            type="button"
+            aria-label="Toggle the sidebar"
+            (click)="toggle()"><nb-icon icon="menu-outline" /></button>
     </nb-layout-header>
 
     <nb-layout-header subheader>
         <nb-actions>
-            <nb-action icon="home-outline" />
-            <nb-action icon="search-outline" />
-            <nb-action icon="edit-outline" />
+            <nb-action icon="home-outline"
+                title="Home" />
+            <nb-action icon="search-outline"
+                title="Search" />
+            <nb-action icon="edit-outline"
+                title="Edit" />
         </nb-actions>
     </nb-layout-header>
 
-    <nb-sidebar />
+    <nb-sidebar state="compacted">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
 
     <nb-layout-column class="colored-column-basic">Layout Content</nb-layout-column>
 </nb-layout>

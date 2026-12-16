@@ -12,7 +12,8 @@ import {
     styles: [
         `
       :host {
-        flex: 1 0 auto;
+        flex: 1 1 auto;
+        min-width: 0;
         padding: 1rem;
       }
     `

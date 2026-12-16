@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop'
-import { ActivatedRoute } from '@angular/router'
+import { ActivatedRoute, IsActiveMatchOptions } from '@angular/router'
 import { map } from 'rxjs'
 import {
     NbActionComponent,
@@ -44,7 +44,7 @@ import {
           <nb-icon icon="menu-outline" />
         </button>
         <span class="brand">Acme</span>
-        <nb-route-tabset *nbShownAbove="'md'" class="sections" [tabs]="headerSections" outlet="false" />
+        <nb-route-tabset *nbShownAbove="'md'" class="sections" [tabs]="headerSections" [activeLinkOptions]="activeLinkOptions" outlet="false" />
         <nb-actions size="small" collapse="menu" below="md" class="actions">
           <nb-action icon="search-outline" title="Search" (click)="search.activateSearch(undefined, 'adaptive')" />
           <nb-action icon="bell-outline" title="Notifications" badgeDot badgeStatus="danger" />
@@ -65,12 +65,12 @@ import {
       <nb-layout-column>
         <nb-card>
           <nb-card-header>{{ section() }}</nb-card-header>
-          <nb-card-body>The page's content. Make the window narrower than 768 px to see the phone's layout.</nb-card-body>
+          <nb-card-body>The page's content. Narrower than 768 px, the page takes the phone's layout.</nb-card-body>
         </nb-card>
       </nb-layout-column>
 
       <nb-layout-footer *nbShownBelow="'md'" fixed>
-        <nb-route-tabset [tabs]="sections" outlet="false" appearance="bar" />
+        <nb-route-tabset [tabs]="sections" [activeLinkOptions]="activeLinkOptions" outlet="false" appearance="bar" />
       </nb-layout-footer>
     </nb-layout>
   `,
@@ -118,13 +118,17 @@ export class LayoutAdaptiveComponent {
     readonly sidebar = inject(NbSidebarService)
     readonly search = inject(NbSearchService)
 
-    // The sections are this page with a query parameter here; an app's are its routes, e.g. `/inbox`.
+    // The sections are this page with a query parameter here, Today the page without one; an app's are its routes,
+    // e.g. `/inbox`.
     readonly sections: NbRouteTab[] = [
-        { title: 'Today', icon: 'home-outline', route: [], queryParams: { section: 'today' } },
+        { title: 'Today', icon: 'home-outline', route: [], queryParams: { section: null } },
         { title: 'Inbox', icon: 'email-outline', route: [], queryParams: { section: 'inbox' }, badgeText: '3', badgeStatus: 'danger' },
         { title: 'Projects', icon: 'folder-outline', route: [], queryParams: { section: 'projects' } },
         { title: 'Reports', icon: 'bar-chart-outline', route: [], queryParams: { section: 'reports' } }
     ]
+
+    // A tab is active on its section: the page with its query, which route tabs ignore by default.
+    readonly activeLinkOptions: IsActiveMatchOptions = { paths: 'exact', queryParams: 'exact', matrixParams: 'ignored', fragment: 'ignored' }
 
     // The header's tabs are titles alone; the phone's bar has the icons too.
     readonly headerSections = this.sections.map(({ icon: _icon, ...tab }) => tab)
@@ -136,5 +140,5 @@ export class LayoutAdaptiveComponent {
     ]
 
     private readonly query = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('section') ?? 'today')))
-    protected readonly section = computed(() => this.sections.find((tab) => tab.queryParams?.['section'] === this.query())?.title ?? 'Today')
+    protected readonly section = computed(() => this.sections.find((tab) => (tab.queryParams?.['section'] ?? 'today') === this.query())?.title ?? 'Today')
 }

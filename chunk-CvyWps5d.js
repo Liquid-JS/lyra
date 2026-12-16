@@ -1,1 +1,0 @@
-import{a as Od,o as Rd}from"./chunk-CgYFTklq.js";import"./main-IM5SPQCL.js";var e=[Rd(...Od)];export{e as providers};

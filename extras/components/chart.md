@@ -191,6 +191,12 @@ const comfortBand: Plugin<'bar' | 'line'> = {
       </nb-card-body>
     </nb-card>
   `,
+    styles: `
+    /* On a phone, taller than its width over Chart.js's aspect ratio, so the months and the legend have room. */
+    nb-chart {
+      min-height: 16rem;
+    }
+  `,
     imports: [NbCardComponent, NbCardBodyComponent, NbCardHeaderComponent, NbChartComponent]
 })
 export class ChartChartjsComponent {

@@ -24,6 +24,7 @@ export class AutoFocusDialogComponent {
     protected readonly ref = inject<NbDialogRef<AutoFocusDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()

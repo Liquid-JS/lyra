@@ -303,11 +303,13 @@ import { NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatFor
         `
       :host {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
+        gap: 2rem;
       }
       nb-chat {
-        width: 300px;
-        margin: 1rem;
+        flex: 0 1 300px;
+        min-width: 0;
       }
     `
     ],
@@ -420,13 +422,11 @@ interface Chat {
     templateUrl: './chat-colors.component.html',
     styles: [
         `
+      /* As many chats in a row as fit at a readable width, the rest below. */
       :host {
-        display: flex;
-        justify-content: center;
-      }
-      nb-chat {
-        width: 500px;
-        margin: 0.5rem 0 2rem 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        gap: 1.5rem;
       }
     `
     ],
@@ -583,11 +583,13 @@ interface Chat {
         `
       :host {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
+        gap: 2rem;
       }
       nb-chat {
-        width: 500px;
-        margin: 0.5rem 0 2rem 2rem;
+        flex: 1 1 18rem;
+        max-width: 500px;
       }
     `
     ],
@@ -612,10 +614,10 @@ export class ChatSizesComponent {
             size: 'small'
         },
         {
-            title: 'Lyra Conversational UI Medium',
+            title: 'Lyra Conversational UI Large',
             messages: [
                 {
-                    text: 'Medium!',
+                    text: 'Large!',
                     date: new Date(),
                     reply: true,
                     user: {
@@ -709,7 +711,7 @@ interface Message {
         position: fixed;
         inset-inline-end: 1.5rem;
         bottom: 6rem;
-        width: min(22rem, calc(100vw - 3rem));
+        width: min(22rem, calc(100% - 3rem));
       }
 
       .chat-toggle {
@@ -971,7 +973,7 @@ export class ChatCustomMessageComponent implements OnInit {
 
 ```scss
 nb-chat {
-    width: 500px;
+    max-width: 500px;
     margin: 0 auto;
 }
 
@@ -1161,7 +1163,7 @@ import { NbChatComponent, NbChatMessageComponent } from '@liquid-js/lyr-core'
         `
       nb-chat {
         margin: 0 auto;
-        width: 500px;
+        max-width: 500px;
       }
     `
     ],
@@ -1210,7 +1212,7 @@ export class ChatMessageTypesShowcaseComponent {
         type="quote"
         sender="John Doe"
         [reply]="true"
-        quote="Quooted message here"
+        quote="Quoted message here"
         [date]="date"
         avatar="assets/showcase/people/noah-davis.webp" />
     <nb-chat-message message="Group of files message"
@@ -1320,7 +1322,7 @@ import { NbChatComponent, NbChatMessageComponent, NbChatFormComponent, NbChatFor
       }
       nb-chat {
         width: 500px;
-        height: 80cqw;
+        height: clamp(24rem, 80cqw, 40rem);
       }
     `
     ],

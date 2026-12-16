@@ -79,9 +79,6 @@
     <loc>https://liquid-js.github.io/lyra/components/global/flip-card/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/flip-card/theme/</loc>
-  </url>
-  <url>
     <loc>https://liquid-js.github.io/lyra/components/global/flip-card/examples/</loc>
   </url>
   <url>
@@ -89,9 +86,6 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/global/reveal-card/api/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/reveal-card/theme/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/global/reveal-card/examples/</loc>
@@ -137,9 +131,6 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/global/infinite-list/api/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/infinite-list/theme/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/global/infinite-list/examples/</loc>
@@ -230,12 +221,6 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/forms/input-group/overview/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/input-group/api/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/input-group/theme/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/forms/input-group/examples/</loc>
@@ -472,12 +457,6 @@
     <loc>https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host/api/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host/theme/</loc>
-  </url>
-  <url>
     <loc>https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host/examples/</loc>
   </url>
   <url>
@@ -509,9 +488,6 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/more/theme-select/api/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/theme-select/theme/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/more/theme-select/examples/</loc>
@@ -667,9 +643,6 @@
     <loc>https://liquid-js.github.io/lyra/components/cdk/calendar-kit/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/cdk/calendar-kit/theme/</loc>
-  </url>
-  <url>
     <loc>https://liquid-js.github.io/lyra/components/cdk/calendar-kit/examples/</loc>
   </url>
   <url>
@@ -793,9 +766,6 @@
     <loc>https://liquid-js.github.io/lyra/extras/components/markdown-editor/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/markdown-editor/theme/</loc>
-  </url>
-  <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/markdown-editor/examples/</loc>
   </url>
   <url>
@@ -803,9 +773,6 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/markdown-viewer/api/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/markdown-viewer/theme/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/markdown-viewer/examples/</loc>
@@ -817,9 +784,6 @@
     <loc>https://liquid-js.github.io/lyra/extras/components/phone-input/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/phone-input/theme/</loc>
-  </url>
-  <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/phone-input/examples/</loc>
   </url>
   <url>
@@ -827,9 +791,6 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/input-mask/api/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/input-mask/theme/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/input-mask/examples/</loc>
@@ -853,9 +814,6 @@
     <loc>https://liquid-js.github.io/lyra/extras/components/qr-code/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/qr-code/theme/</loc>
-  </url>
-  <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/qr-code/examples/</loc>
   </url>
   <url>
@@ -863,9 +821,6 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/video-audio/api/</loc>
-  </url>
-  <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/video-audio/theme/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/extras/components/video-audio/examples/</loc>

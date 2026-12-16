@@ -1,11 +1,15 @@
 <nb-layout>
-
     <nb-layout-header subheader>
-        <a href="#"
-            (click)="toggle()"><i class="nb-menu"></i></a>
+        <button nbButton
+            ghost
+            type="button"
+            aria-label="Toggle the sidebar"
+            (click)="toggle()"><nb-icon icon="menu-outline" /></button>
     </nb-layout-header>
 
-    <nb-sidebar />
+    <nb-sidebar state="compacted">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
 
     <nb-layout-column class="colored-column-basic">Layout Content</nb-layout-column>
 </nb-layout>

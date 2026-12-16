@@ -1,1 +1,0 @@
-import{Fa as ko,Lt as F,va as fr}from"./main-IM5SPQCL.js";var t=class extends F{};var M=class a{create(...r){if(r.length===1)return new t(r[0]);let[e,i]=r;return fr(e)?new t(e,i):new t(e)}static{this.ɵfac=function(e){return new(e||a)}}static{this.ɵprov=ko({token:a,factory:a.ɵfac})}};export{M as t};

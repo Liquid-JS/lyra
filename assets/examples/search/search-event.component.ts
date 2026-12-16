@@ -6,7 +6,6 @@ import {
     NbLayoutHeaderComponent,
     NbLayoutColumnComponent,
     NbSearchComponent,
-    NbSidebarComponent,
     NbCardComponent,
     NbCardHeaderComponent,
     NbCardBodyComponent
@@ -20,7 +19,6 @@ import { map } from 'rxjs/operators'
         NbLayoutComponent,
         NbLayoutHeaderComponent,
         NbSearchComponent,
-        NbSidebarComponent,
         NbLayoutColumnComponent,
         NbCardComponent,
         NbCardHeaderComponent,

@@ -51,6 +51,10 @@ function fetchUsers({ page, pageSize, sort, filters, params }: NbTableQuery<{ ci
     selector: 'nb-table-server',
     templateUrl: './table-server.component.html',
     styles: `
+    .table {
+      overflow-x: auto;
+    }
+
     nb-card-header {
       display: flex;
       flex-wrap: wrap;

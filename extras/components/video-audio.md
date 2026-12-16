@@ -93,6 +93,7 @@ export class VideoStreamComponent {}
 <nb-card>
     <nb-card-body>
         <nb-video src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+            poster="assets/showcase/media/meadow.webp"
             aria-label="Big Buck Bunny" />
         <p class="caption">Big Buck Bunny, © Blender Foundation, CC BY 3.0, streamed in several qualities.</p>
     </nb-card-body>

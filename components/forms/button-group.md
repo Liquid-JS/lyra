@@ -490,6 +490,12 @@ export class ButtonGroupStatusesComponent {
             <button nbButton>C</button>
         </nb-button-group>
 
+        <nb-button-group status="success">
+            <button nbButton>A</button>
+            <button nbButton>B</button>
+            <button nbButton>C</button>
+        </nb-button-group>
+
         <nb-button-group status="info">
             <button nbButton>A</button>
             <button nbButton>B</button>
@@ -554,8 +560,6 @@ export class ButtonGroupSizesComponent {
             <button nbButtonToggle>B</button>
             <button nbButtonToggle>C</button>
             <button nbButtonToggle>D</button>
-            <button nbButtonToggle>E</button>
-            <button nbButtonToggle>F</button>
         </nb-button-group>
 
         <nb-button-group size="small">
@@ -563,8 +567,6 @@ export class ButtonGroupSizesComponent {
             <button nbButtonToggle>B</button>
             <button nbButtonToggle>C</button>
             <button nbButtonToggle>D</button>
-            <button nbButtonToggle>E</button>
-            <button nbButtonToggle>F</button>
         </nb-button-group>
 
         <nb-button-group size="medium">
@@ -572,8 +574,6 @@ export class ButtonGroupSizesComponent {
             <button nbButtonToggle>B</button>
             <button nbButtonToggle>C</button>
             <button nbButtonToggle>D</button>
-            <button nbButtonToggle>E</button>
-            <button nbButtonToggle>F</button>
         </nb-button-group>
 
         <nb-button-group size="large">
@@ -581,8 +581,6 @@ export class ButtonGroupSizesComponent {
             <button nbButtonToggle>B</button>
             <button nbButtonToggle>C</button>
             <button nbButtonToggle>D</button>
-            <button nbButtonToggle>E</button>
-            <button nbButtonToggle>F</button>
         </nb-button-group>
 
         <nb-button-group size="giant">
@@ -590,8 +588,6 @@ export class ButtonGroupSizesComponent {
             <button nbButtonToggle>B</button>
             <button nbButtonToggle>C</button>
             <button nbButtonToggle>D</button>
-            <button nbButtonToggle>E</button>
-            <button nbButtonToggle>F</button>
         </nb-button-group>
 
     </nb-card-body>

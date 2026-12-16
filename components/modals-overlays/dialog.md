@@ -25,7 +25,8 @@ export class DialogShowcaseComponent {
     open() {
         this.dialogService.open(ShowcaseDialogComponent, {
             context: {
-                title: 'This is a title passed to the dialog component'
+                title: 'A dialog',
+                text: 'Its title and this text are the inputs of its component, given in the context it opens with.'
             }
         })
     }
@@ -61,6 +62,7 @@ export class ShowcaseDialogComponent {
     protected readonly ref = inject<NbDialogRef<ShowcaseDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()
@@ -73,17 +75,11 @@ export class ShowcaseDialogComponent {
 ```html
 <nb-card class="dialog-card">
     <nb-card-header>{{ title() }}</nb-card-header>
-    <nb-card-body>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras convallis tincidunt tincidunt. Vestibulum
-        vulputate maximus massa vel tristique. Suspendisse potenti. Duis aliquet purus sed dictum dictum. Donec
-        fringilla, purus at fermentum imperdiet, velit enim malesuada turpis, quis luctus arcu arcu nec orci. Duis eu
-        mattis felis. Quisque sollicitudin elementum nunc vel tincidunt. Vestibulum egestas mi nec iaculis varius. Morbi
-        in risus sed sapien ultricies feugiat. Quisque pulvinar mattis purus, in aliquet massa aliquet et.
-    </nb-card-body>
+    <nb-card-body>{{ text() }}</nb-card-body>
     <nb-card-footer>
         <button nbButton
             status="primary"
-            (click)="dismiss()">Dismiss Dialog</button>
+            (click)="dismiss()">Close</button>
     </nb-card-footer>
 </nb-card>
 ```
@@ -155,7 +151,7 @@ export class DialogTemplateComponent {
     private readonly dialogService = inject(NbDialogService)
 
     open(dialog: TemplateRef<any>) {
-        this.dialogService.open(dialog, { context: 'this is some additional data passed to dialog' })
+        this.dialogService.open(dialog, { context: 'This text is the template\'s data, given in the context it opens with.' })
     }
 }
 ```
@@ -167,11 +163,11 @@ export class DialogTemplateComponent {
     let-data
     let-ref="dialogRef">
     <nb-card>
-        <nb-card-header>Template Dialog</nb-card-header>
+        <nb-card-header>A template</nb-card-header>
         <nb-card-body>{{ data }}</nb-card-body>
         <nb-card-footer>
             <button nbButton
-                (click)="ref.close()">Close Dialog</button>
+                (click)="ref.close()">Close</button>
         </nb-card-footer>
     </nb-card>
 </ng-template>
@@ -243,6 +239,15 @@ import {
 @Component({
     selector: 'nb-name-prompt',
     templateUrl: './name-prompt-dialog.component.html',
+    // Its buttons at the end, apart, as a confirm dialog's are.
+    styles: `
+      nb-card-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+      }
+    `,
     imports: [
         NbCardComponent,
         NbCardHeaderComponent,
@@ -298,19 +303,21 @@ this.dialogService
 
 `open` takes options, and `provideNbDialog({ ... })` sets their defaults:
 
-`context` - data for the content: a component gets it as its inputs, a template as `$implicit`.
+`context` - data for the content: a component gets its properties as its inputs, a template gets it as
+`$implicit`.
 
 ```ts
-this.dialogService.open(template, { context: 'pass data in template' });
+this.dialogService.open(template, { context: 'Saved.' });
 ```
 
 ```html
-<ng-template let-some-additional-data>
-  {{ some-additional-data }}
-<ng-template/>
+<ng-template let-message>
+  {{ message }}
+</ng-template>
 ```
 
-`hasBackdrop` - shows a backdrop under the dialog, which makes it modal. Default is true.
+`hasBackdrop` - covers the page behind the dialog with a backdrop, so only the dialog can be used until it closes.
+Default is true. Without it the page stays usable while the dialog is open, e.g. for a notice.
 
 ### Example: Backdrop
 
@@ -339,7 +346,10 @@ export class DialogHasBackdropComponent {
     }
 
     protected open(hasBackdrop: boolean) {
-        this.dialogService.open(HasBackdropDialogComponent, { hasBackdrop })
+        const context = hasBackdrop
+            ? { title: 'With a backdrop', text: 'The backdrop covers what\'s behind the dialog, which can\'t be used until it closes. A click on the backdrop closes it.' }
+            : { title: 'Without a backdrop', text: 'What\'s behind the dialog can still be used while it\'s open: try the buttons that open it.' }
+        this.dialogService.open(HasBackdropDialogComponent, { hasBackdrop, context })
     }
 }
 ```
@@ -382,6 +392,7 @@ export class HasBackdropDialogComponent {
     protected readonly ref = inject<NbDialogRef<HasBackdropDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()
@@ -394,22 +405,17 @@ export class HasBackdropDialogComponent {
 ```html
 <nb-card class="dialog-card">
     <nb-card-header>{{ title() }}</nb-card-header>
-    <nb-card-body>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras convallis tincidunt tincidunt. Vestibulum
-        vulputate maximus massa vel tristique. Suspendisse potenti. Duis aliquet purus sed dictum dictum. Donec
-        fringilla, purus at fermentum imperdiet, velit enim malesuada turpis, quis luctus arcu arcu nec orci. Duis eu
-        mattis felis. Quisque sollicitudin elementum nunc vel tincidunt. Vestibulum egestas mi nec iaculis varius. Morbi
-        in risus sed sapien ultricies feugiat. Quisque pulvinar mattis purus, in aliquet massa aliquet et.
-    </nb-card-body>
+    <nb-card-body>{{ text() }}</nb-card-body>
     <nb-card-footer>
         <button nbButton
             status="primary"
-            (click)="dismiss()">Dismiss Dialog</button>
+            (click)="dismiss()">Close</button>
     </nb-card-footer>
 </nb-card>
 ```
 
-`closeOnBackdropClick` - closes the dialog with a click on the backdrop. Default is true.
+`closeOnBackdropClick` - closes the dialog with a click on the backdrop, outside the dialog. Default is true. Turn it
+off where a stray click shouldn't lose what's in the dialog, e.g. a half-filled form.
 
 ### Example: Backdrop click
 
@@ -438,7 +444,10 @@ export class DialogBackdropClickComponent {
     }
 
     protected open(closeOnBackdropClick: boolean) {
-        this.dialogService.open(BackdropClickDialogComponent, { closeOnBackdropClick })
+        const context = closeOnBackdropClick
+            ? { title: 'Closes on a backdrop click', text: 'A click on the backdrop, outside the dialog, closes it.' }
+            : { title: 'Stays open on a backdrop click', text: 'A click on the backdrop leaves it open, e.g. so a form doesn\'t lose what was typed in it: close it with the button or Escape.' }
+        this.dialogService.open(BackdropClickDialogComponent, { closeOnBackdropClick, context })
     }
 }
 ```
@@ -447,9 +456,9 @@ export class DialogBackdropClickComponent {
 
 ```html
 <button nbButton
-    (click)="openWithBackdropClick()">With backdrop click close</button>
+    (click)="openWithBackdropClick()">Close on backdrop click</button>
 <button nbButton
-    (click)="openWithoutBackdropClick()">Without backdrop click close</button>
+    (click)="openWithoutBackdropClick()">Stay open on backdrop click</button>
 ```
 
 `dialog/components/backdrop-click-dialog.component.ts`:
@@ -481,6 +490,7 @@ export class BackdropClickDialogComponent {
     protected readonly ref = inject<NbDialogRef<BackdropClickDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()
@@ -493,22 +503,17 @@ export class BackdropClickDialogComponent {
 ```html
 <nb-card class="dialog-card">
     <nb-card-header>{{ title() }}</nb-card-header>
-    <nb-card-body>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras convallis tincidunt tincidunt. Vestibulum
-        vulputate maximus massa vel tristique. Suspendisse potenti. Duis aliquet purus sed dictum dictum. Donec
-        fringilla, purus at fermentum imperdiet, velit enim malesuada turpis, quis luctus arcu arcu nec orci. Duis eu
-        mattis felis. Quisque sollicitudin elementum nunc vel tincidunt. Vestibulum egestas mi nec iaculis varius. Morbi
-        in risus sed sapien ultricies feugiat. Quisque pulvinar mattis purus, in aliquet massa aliquet et.
-    </nb-card-body>
+    <nb-card-body>{{ text() }}</nb-card-body>
     <nb-card-footer>
         <button nbButton
             status="primary"
-            (click)="dismiss()">Dismiss Dialog</button>
+            (click)="dismiss()">Close</button>
     </nb-card-footer>
 </nb-card>
 ```
 
-`closeOnEsc` - closes the dialog with Escape. Default is true.
+`closeOnEsc` - closes the dialog with Escape. Default is true. Without it Escape leaves the dialog open, and it closes
+from its own buttons or a click on the backdrop.
 
 ### Example: Escape hit
 
@@ -537,7 +542,10 @@ export class DialogEscComponent {
     }
 
     protected open(closeOnEsc: boolean) {
-        this.dialogService.open(EscDialogComponent, { closeOnEsc })
+        const context = closeOnEsc
+            ? { title: 'Closes on Escape', text: 'Escape closes it.' }
+            : { title: 'Stays open on Escape', text: 'Escape leaves it open: close it with the button or a click on the backdrop.' }
+        this.dialogService.open(EscDialogComponent, { closeOnEsc, context })
     }
 }
 ```
@@ -546,9 +554,9 @@ export class DialogEscComponent {
 
 ```html
 <button nbButton
-    (click)="openWithEscClose()">Open with escape close</button>
+    (click)="openWithEscClose()">Close on Escape</button>
 <button nbButton
-    (click)="openWithoutEscClose()">Open without escape close</button>
+    (click)="openWithoutEscClose()">Stay open on Escape</button>
 ```
 
 `dialog/components/esc-dialog.component.ts`:
@@ -580,6 +588,7 @@ export class EscDialogComponent {
     protected readonly ref = inject<NbDialogRef<EscDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()
@@ -592,17 +601,11 @@ export class EscDialogComponent {
 ```html
 <nb-card class="dialog-card">
     <nb-card-header>{{ title() }}</nb-card-header>
-    <nb-card-body>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras convallis tincidunt tincidunt. Vestibulum
-        vulputate maximus massa vel tristique. Suspendisse potenti. Duis aliquet purus sed dictum dictum. Donec
-        fringilla, purus at fermentum imperdiet, velit enim malesuada turpis, quis luctus arcu arcu nec orci. Duis eu
-        mattis felis. Quisque sollicitudin elementum nunc vel tincidunt. Vestibulum egestas mi nec iaculis varius. Morbi
-        in risus sed sapien ultricies feugiat. Quisque pulvinar mattis purus, in aliquet massa aliquet et.
-    </nb-card-body>
+    <nb-card-body>{{ text() }}</nb-card-body>
     <nb-card-footer>
         <button nbButton
             status="primary"
-            (click)="dismiss()">Dismiss Dialog</button>
+            (click)="dismiss()">Close</button>
     </nb-card-footer>
 </nb-card>
 ```
@@ -611,8 +614,8 @@ export class EscDialogComponent {
 navigation that only changes the query or fragment, as apps do to keep state in the URL, leaves it open. Default is
 false.
 
-`hasScroll` - lets the page scroll under the dialog. Default is false: the page can't scroll while a dialog is
-open. Open the dialogs in a separate window and try to scroll.
+`hasScroll` - lets the page behind the dialog scroll while it's open. Default is false: the page stays where it is
+until the dialog closes. Open each dialog and try to scroll the page.
 
 ### Example: Scroll
 
@@ -641,7 +644,10 @@ export class DialogScrollComponent {
     }
 
     protected open(hasScroll: boolean) {
-        this.dialogService.open(ScrollDialogComponent, { hasScroll })
+        const context = hasScroll
+            ? { title: 'With scroll', text: 'The page behind it still scrolls while it\'s open: try it.' }
+            : { title: 'Without scroll', text: 'The page behind it doesn\'t scroll while it\'s open: try it.' }
+        this.dialogService.open(ScrollDialogComponent, { hasScroll, context })
     }
 }
 ```
@@ -684,6 +690,7 @@ export class ScrollDialogComponent {
     protected readonly ref = inject<NbDialogRef<ScrollDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()
@@ -696,25 +703,19 @@ export class ScrollDialogComponent {
 ```html
 <nb-card class="dialog-card">
     <nb-card-header>{{ title() }}</nb-card-header>
-    <nb-card-body>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras convallis tincidunt tincidunt. Vestibulum
-        vulputate maximus massa vel tristique. Suspendisse potenti. Duis aliquet purus sed dictum dictum. Donec
-        fringilla, purus at fermentum imperdiet, velit enim malesuada turpis, quis luctus arcu arcu nec orci. Duis eu
-        mattis felis. Quisque sollicitudin elementum nunc vel tincidunt. Vestibulum egestas mi nec iaculis varius. Morbi
-        in risus sed sapien ultricies feugiat. Quisque pulvinar mattis purus, in aliquet massa aliquet et.
-    </nb-card-body>
+    <nb-card-body>{{ text() }}</nb-card-body>
     <nb-card-footer>
         <button nbButton
             status="primary"
-            (click)="dismiss()">Dismiss Dialog</button>
+            (click)="dismiss()">Close</button>
     </nb-card-footer>
 </nb-card>
 ```
 
-`autoFocus` - focuses the dialog's first focusable element once it opens, or at least takes the focus off the
-element that opened it, and returns the focus when it closes. Default is true. Without it the focus stays on the
-opener, so Space opens the same dialog again: open the dialogs in a separate window, click the button without
-focus and press Space a few times.
+`autoFocus` - focuses the dialog's first focusable element once it opens. Default is true. Without it a modal
+dialog takes the focus itself, e.g. so a phone doesn't open its keyboard for a field, and Tab goes to its first
+element; either way the focus stays in it while it's open, and returns to the element that opened it when it
+closes. A dialog without a backdrop, e.g. a notice, leaves the focus where it is without it.
 
 ### Example: Auto focus
 
@@ -743,7 +744,10 @@ export class DialogAutoFocusComponent {
     }
 
     protected open(autoFocus: boolean) {
-        this.dialogService.open(AutoFocusDialogComponent, { autoFocus })
+        const context = autoFocus
+            ? { title: 'With auto focus', text: 'Its first control, the Close button, has the focus as it opens, so Enter closes it. The focus stays in the dialog, and goes back to the button that opened it.' }
+            : { title: 'Without auto focus', text: 'The dialog itself has the focus as it opens, not a control in it: Tab goes to the Close button. The focus stays in the dialog, and goes back to the button that opened it.' }
+        this.dialogService.open(AutoFocusDialogComponent, { autoFocus, context })
     }
 }
 ```
@@ -786,6 +790,7 @@ export class AutoFocusDialogComponent {
     protected readonly ref = inject<NbDialogRef<AutoFocusDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()
@@ -798,24 +803,18 @@ export class AutoFocusDialogComponent {
 ```html
 <nb-card class="dialog-card">
     <nb-card-header>{{ title() }}</nb-card-header>
-    <nb-card-body>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras convallis tincidunt tincidunt. Vestibulum
-        vulputate maximus massa vel tristique. Suspendisse potenti. Duis aliquet purus sed dictum dictum. Donec
-        fringilla, purus at fermentum imperdiet, velit enim malesuada turpis, quis luctus arcu arcu nec orci. Duis eu
-        mattis felis. Quisque sollicitudin elementum nunc vel tincidunt. Vestibulum egestas mi nec iaculis varius. Morbi
-        in risus sed sapien ultricies feugiat. Quisque pulvinar mattis purus, in aliquet massa aliquet et.
-    </nb-card-body>
+    <nb-card-body>{{ text() }}</nb-card-body>
     <nb-card-footer>
         <button nbButton
             status="primary"
-            (click)="dismiss()">Dismiss Dialog</button>
+            (click)="dismiss()">Close</button>
     </nb-card-footer>
 </nb-card>
 ```
 
 `position` - where the dialog appears: `center` (default), `top`, `bottom`, or a corner such as `bottom-start` or
-`top-right`, with `positionOffset` as the space to the viewport edges. A dialog without a backdrop in a corner
-suits notices such as a cookie consent.
+`top-right`, with `positionOffset` as the space between it and the window's edges. A dialog without a backdrop in a
+corner suits notices such as a cookie consent.
 
 ### Example: Position
 
@@ -841,8 +840,8 @@ import {
 export class DialogPositionComponent {
     private readonly dialogService = inject(NbDialogService)
 
-    open(dialog: TemplateRef<{ dialogRef: NbDialogRef<unknown> }>, position: NbDialogPosition) {
-        this.dialogService.open(dialog, { position, positionOffset: '1rem' })
+    open(dialog: TemplateRef<{ dialogRef: NbDialogRef<unknown> }>, position: NbDialogPosition, place: string) {
+        this.dialogService.open(dialog, { position, positionOffset: '1rem', context: place })
     }
 
     openNotice(notice: TemplateRef<{ dialogRef: NbDialogRef<unknown> }>) {
@@ -863,18 +862,19 @@ export class DialogPositionComponent {
 ```html
 <div class="example-items-rows">
     <button nbButton
-        (click)="open(dialog, 'top')">Top</button>
+        (click)="open(dialog, 'top', 'At the top, 1rem from the edge.')">Top</button>
     <button nbButton
-        (click)="open(dialog, 'bottom-end')">Bottom end</button>
+        (click)="open(dialog, 'bottom-end', 'In the bottom end corner, 1rem from the edges.')">Bottom end</button>
     <button nbButton
         status="primary"
         (click)="openNotice(notice)">Cookie notice</button>
 </div>
 
 <ng-template #dialog
+    let-place
     let-ref="dialogRef">
     <nb-card>
-        <nb-card-body>Placed at the edge of the viewport.</nb-card-body>
+        <nb-card-body>{{ place }}</nb-card-body>
         <nb-card-footer>
             <button nbButton
                 (click)="ref.close()">Close</button>
@@ -885,7 +885,7 @@ export class DialogPositionComponent {
 <ng-template #notice
     let-ref="dialogRef">
     <nb-card>
-        <nb-card-body>This site uses cookies to remember your preferences.</nb-card-body>
+        <nb-card-body>This site uses cookies to remember your preferences. Without a backdrop, the page stays usable, and keeps the focus.</nb-card-body>
         <nb-card-footer>
             <button nbButton
                 status="primary"
@@ -1016,8 +1016,8 @@ The options of `NbDialogService.open`, and the defaults given to `provideNbDialo
 ### Properties
 
 - `ariaDescribedBy`: `string` — Id of the element that describes the dialog, e.g. its message.
-- `ariaLabelledBy`: `string` — Id of the element that names the dialog, usually its title.
-- `autoFocus`: `boolean` — Focuses the dialog's first focusable element once it opens, and returns the focus when it closes; `true` by default. Otherwise the focus stays where it was.
+- `ariaLabelledBy`: `string` — Id of the element that names the dialog, usually its title. Without it, the dialog is named by its card's header, or else its first heading.
+- `autoFocus`: `boolean` — Focuses the dialog's first focusable element once it opens; `true` by default. Otherwise a modal dialog takes the focus itself, and one without a backdrop leaves it where it was. A dialog with the focus keeps it while it's open, and returns it where it was when it closes.
 - `backdropClass`: `string` — Class of the backdrop element.
 - `closeOnBackdropClick`: `boolean` — Closes the dialog with a click on the backdrop; `true` by default.
 - `closeOnEsc`: `boolean` — Closes the dialog with Escape; `true` by default. Either way the dialog takes Escape from what's under it.

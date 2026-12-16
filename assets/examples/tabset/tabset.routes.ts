@@ -45,6 +45,10 @@ export const TABSET_ROUTES: Routes = [
         loadComponent: () => import('./tabset-test.component').then((m) => m.TabsetTestComponent)
     },
     {
+        path: 'tabset-overflow.component',
+        loadComponent: () => import('./tabset-overflow.component').then((m) => m.TabsetOverflowComponent)
+    },
+    {
         path: 'tabset-width.component',
         loadComponent: () => import('./tabset-width.component').then((m) => m.TabsetWidthComponent)
     },

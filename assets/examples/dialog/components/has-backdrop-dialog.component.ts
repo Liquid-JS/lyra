@@ -24,6 +24,7 @@ export class HasBackdropDialogComponent {
     protected readonly ref = inject<NbDialogRef<HasBackdropDialogComponent>>(NbDialogRef)
 
     readonly title = input<string>()
+    readonly text = input<string>()
 
     dismiss() {
         this.ref.close()

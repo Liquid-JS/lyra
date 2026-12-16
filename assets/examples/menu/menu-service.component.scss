@@ -1,3 +1,12 @@
+// The menu beside the controls where both fit, so they stay in place as its items open and close, in a card at least
+// as tall as the menu with them open, which grows with the items added.
+nb-card {
+    min-height: 25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    align-items: start;
+}
+
 [nbButton] {
     margin-inline-end: 1rem;
     margin-bottom: 1rem;

@@ -1,1 +1,0 @@
-import{E as Gt}from"./main-IM5SPQCL.js";var i=[Gt()];export{i as providers};
