@@ -1,0 +1,11 @@
+// The default theme's sidebar and menu, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "../menu/menu.component.theme" as menu;
+@use "sidebar.component.theme" as sidebar;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include menu.nb-menu-theme;
+    @include sidebar.nb-sidebar-theme;
+}

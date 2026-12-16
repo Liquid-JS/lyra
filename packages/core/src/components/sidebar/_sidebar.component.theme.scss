@@ -46,8 +46,9 @@
                 overflow: hidden;
             }
 
-            i {
-                margin-right: 0;
+            // The icon alone, centred: without the room beside it for the title.
+            :is(i, .menu-icon) {
+                margin-inline-end: 0;
             }
 
             a {
