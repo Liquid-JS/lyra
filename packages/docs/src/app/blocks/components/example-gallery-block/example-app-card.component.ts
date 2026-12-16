@@ -47,7 +47,8 @@ const PICTURE_SIZES = { laptop: { width: 960, height: 600 }, phone: { width: 390
               [alt]="app().name + ' example, ' + screen.title + ' screen'"
               [width]="size().width"
               [height]="size().height"
-              [attr.loading]="index ? 'lazy' : null" />
+              [attr.loading]="index ? 'lazy' : null"
+              [attr.fetchpriority]="first() && !index ? 'high' : null" />
           </a>
         }
       </div>
@@ -75,6 +76,11 @@ export class NgdExampleAppCardComponent {
     protected readonly location = inject(Location)
 
     readonly app = input.required<NgdExampleApp>()
+    /**
+     * Whether the card is the gallery's first, whose picture is the largest thing on the page as it opens: the browser
+     * fetches it ahead of the page's code, which would otherwise hold it up on a slow phone.
+     */
+    readonly first = input(false)
 
     protected readonly device = computed(() => this.app().devices[0])
     protected readonly size = computed(() => PICTURE_SIZES[this.device()])

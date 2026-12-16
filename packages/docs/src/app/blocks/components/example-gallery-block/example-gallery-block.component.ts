@@ -13,7 +13,7 @@ import { EXAMPLE_APPS } from './example-apps'
     </p>
     <div class="apps">
       @for (app of apps; track app.id) {
-        <ngd-example-app-card [app]="app" />
+        <ngd-example-app-card [app]="app" [first]="$first" />
       }
     </div>
     <h2 class="h4 showcase-title">Showcase</h2>
