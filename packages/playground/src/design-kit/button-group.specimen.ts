@@ -12,7 +12,9 @@ import { combinations, kit, SIZES, STATUSES } from './specimen'
                 [shape]="group.shape"
                 [appearance]="group.appearance"
                 [status]="group.status"
-                [disabled]="group.disabled">
+                [disabled]="group.disabled"
+                [fullWidth]="group.fullWidth"
+                [style.width]="group.fullWidth ? '20rem' : null">
                 <!-- kit-pressed only names the pressed toggle's layers in the design kit. -->
                 <button nbButtonToggle
                     class="kit-pressed"
@@ -27,11 +29,23 @@ import { combinations, kit, SIZES, STATUSES } from './specimen'
 })
 export class ButtonGroupSpecimenComponent {
     readonly kit = kit
-    readonly groups = combinations({
-        size: SIZES,
-        shape: ['rectangle', 'semi-round', 'round'] as const,
-        appearance: ['filled', 'outline', 'ghost'] as const,
-        status: STATUSES,
-        disabled: [false, true]
-    })
+    readonly groups = [
+        ...combinations({
+            size: SIZES,
+            shape: ['rectangle', 'semi-round', 'round'] as const,
+            fullWidth: [false],
+            appearance: ['filled', 'outline', 'ghost'] as const,
+            status: STATUSES,
+            disabled: [false, true]
+        }),
+        // A full-width group, as wide as what holds it, each size and shape in the starter's look.
+        ...combinations({
+            size: SIZES,
+            shape: ['rectangle', 'semi-round', 'round'] as const,
+            fullWidth: [true],
+            appearance: ['filled'] as const,
+            status: ['primary'] as const,
+            disabled: [false]
+        })
+    ]
 }

@@ -9,7 +9,8 @@ const LABELS = ['One', 'Two', 'Three']
 /**
  * A button group's toggle, first, between two others and last, pressed and not, as a toggle a design sets side by side
  * with others looks: the group squares the corners between them. Every size and shape in the group's starter look, and
- * every look at medium.
+ * every look at medium; and in a full-width group, where they share its width, every size and shape in the starter's
+ * look.
  */
 @Component({
     template: `
@@ -19,7 +20,9 @@ const LABELS = ['One', 'Two', 'Three']
                 [shape]="group.shape"
                 [appearance]="group.appearance"
                 [status]="group.status"
-                [disabled]="group.disabled">
+                [disabled]="group.disabled"
+                [fullWidth]="group.fullWidth"
+                [style.width]="group.fullWidth ? '20rem' : null">
                 @for (toggle of group.toggles; track toggle.label) {
                 <button nbButtonToggle
                     [attr.data-kit]="toggle.kit"
@@ -37,6 +40,7 @@ export class ButtonGroupToggleSpecimenComponent {
         ...combinations({
             size: SIZES,
             shape: ['rectangle', 'semi-round', 'round'] as const,
+            fullWidth: [false, true],
             appearance: ['filled'] as const,
             status: ['primary'] as const,
             disabled: [false],
@@ -45,6 +49,7 @@ export class ButtonGroupToggleSpecimenComponent {
         ...combinations({
             size: ['medium'] as const,
             shape: ['rectangle'] as const,
+            fullWidth: [false],
             appearance: ['filled', 'outline', 'ghost'] as const,
             status: STATUSES,
             disabled: [false, true],

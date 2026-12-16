@@ -90,7 +90,9 @@ Swapping keeps your overrides wherever the new symbol has a layer of the same na
 Components that take their container's width in code, such as inputs, list items and alerts, stretch when you resize
 them: give each the width of its column as you place it, its `frame.width` in `placeSymbols` in a script. Buttons, tags and badges
 grow with their text, so resizing one doesn't widen it: a button as wide as its container, e.g. a phone's main action,
-is `Button/…/Full Width`, `fullWidth` in code, which you unwrap a starter to with a `width`. Texts that wrap in code,
+is `Button/…/Full Width`, `fullWidth` in code, which you unwrap a starter to with a `width`. A button group across a row
+is `Button Group/…/Full Width`, or toggles of your own set side by side, each `Button Group Toggle/…/Full Width` an equal
+share of the row, as code shares it: the group's `fullWidth`. Texts that wrap in code,
 such as a toast's message, a field's hint or a textarea's value, wrap at the width you give them; draw a textarea as
 tall as its text where it grows with its value, `nbAutosize` in code, or taller, where it keeps its rows and scrolls a
 longer value. Where a component lays its content out by its

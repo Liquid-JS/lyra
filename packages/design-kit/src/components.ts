@@ -577,12 +577,13 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Button Group',
         page: 'Buttons',
         board: 'Button groups',
-        // Its buttons join up and press, unlike the kit's.
+        // Its buttons join up and press, unlike the kit's. A full-width group takes its container's width, its toggles
+        // sharing it.
         inline: ['button', 'icon-button'],
-        symbol: { size, shape: size },
+        symbol: { size, shape: size, fullWidth: (value) => (value === true || value === 'true' ? 'Full Width' : '') },
         style: ['appearance', 'status', 'disabled'],
         labels: { disabled: { true: 'Disabled', false: 'Default' } },
-        starter: { size: 'medium', shape: 'rectangle', appearance: 'filled', status: 'primary', disabled: false },
+        starter: { size: 'medium', shape: 'rectangle', fullWidth: false, appearance: 'filled', status: 'primary', disabled: false },
         parts: { '.kit-pressed': 'Pressed Toggle', 'button': 'Toggle' }
     },
     // A button group's toggle, for a design to set as many side by side as it needs: the first and last have the
@@ -597,18 +598,19 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
                 shape: 'The group\'s `shape`, which its toggles take.',
                 appearance: 'The group\'s `appearance`, which its toggles take.',
                 status: 'The group\'s `status`, which its toggles take.',
-                disabled: 'The group\'s `disabled`, or the toggle\'s own.'
+                disabled: 'The group\'s `disabled`, or the toggle\'s own.',
+                fullWidth: 'The group\'s `fullWidth`: toggles set side by side across a row share its width equally.'
             },
             notes: ['More than one toggle pressed is a group with `multiple`; one alone, the chosen one, is the group without it.']
         },
         page: 'Buttons',
         board: 'Button group toggles',
-        symbol: { size, shape: size, position: size },
+        symbol: { size, shape: size, position: size, fullWidth: (value) => (value === true || value === 'true' ? 'Full Width' : '') },
         // A toggle's dividers depend on its place and its neighbours', so each place has its own starters.
         style: ['appearance', 'status', 'pressed', 'disabled', 'position'],
         labels: { pressed: { true: 'Pressed', false: 'Unpressed' }, disabled: { true: 'Disabled', false: 'Default' } },
         sharesStyles: 'button-group',
-        starter: { size: 'medium', shape: 'rectangle', position: 'first', appearance: 'filled', status: 'primary', pressed: true, disabled: false },
+        starter: { size: 'medium', shape: 'rectangle', position: 'first', fullWidth: false, appearance: 'filled', status: 'primary', pressed: true, disabled: false },
         parts: { root: 'Toggle' }
     },
     'slider': {
