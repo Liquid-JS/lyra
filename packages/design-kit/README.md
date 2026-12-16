@@ -40,6 +40,22 @@ All in `dist/design-kit`:
 
 ## Regenerate
 
+The kit's Sketch file is `packages/design-kit/kit/Lyra design kit.sketch`, which git ignores: put the latest release's
+there to start. On a Mac with Sketch, after `yarn build`:
+
+```sh
+yarn design-kit:build
+```
+
+builds it from the components, start to end: the steps below, with the playground served on port 4301 for the
+capture, and in Sketch only the components whose model changed since the kit's last build of them, through
+sketchtool, with the default theme over them; it saves the kit and writes the bundle. `--no-capture` builds from the
+last capture, `--url <playground>` captures from one already served, and `--all` builds every component again.
+`yarn design-kit:status` names the components the kit has from an earlier model; each build records what it was built
+from in the kit, however it's run.
+
+The steps, to run one at a time:
+
 1. `yarn design-kit:tokens` writes `tokens.json`.
 2. `yarn start` serves the playground on port 4200, with the specimen pages at `/design-kit/<component>`. Restart it
    after changing a theme's SCSS: it doesn't rebuild the global theme CSS.
@@ -48,20 +64,23 @@ All in `dist/design-kit`:
    theme's formulas from its compiled CSS: run `yarn build` first.
 4. `yarn design-kit:model` writes `kit.json`. It stops where a symbol's combinations lay out differently or a style
    name would stand for two looks: add the input that's missing to the component's spec in `components.ts`.
-5. `yarn design-kit:sketch <document path> [component …]` writes the Sketch scripts and prints the line that runs each,
-   e.g. `require("…/button.1a2b3c4d5e.js")()`, and the theme script, which applies a theme to a document made with
-   the kit (`theme` builds it alone).
+5. `yarn design-kit:sketch [<document path>] [component …]` writes the Sketch scripts, for the kit's file unless a
+   document comes first, and prints the line that runs each, e.g. `require("…/button.1a2b3c4d5e.js")()`, and the
+   theme script, which applies a theme to a document made with the kit (`theme` builds it alone), and `builds.json`,
+   which `yarn design-kit:build` runs.
 6. Run each line in Sketch, one component at a time, with the Sketch MCP server's `run_code` or Plugins › Run Script.
    Components another holds go first, e.g. buttons and inputs before dialogs and tables, in the order the model
-   lists them. Each run reports its board, its counts and any warnings.
+   lists them. Each run reports its board, its counts and any warnings. Apply the default theme after them, with
+   `theme: {}`, and save the kit.
 7. `yarn design-kit:manifest` writes `lyra-kit.json`. It reads the docs' API data, so run `yarn docs:prepare` first
    after changing a component's inputs; it stops where a kit input can't be set in code, which `code` in the
    component's spec then explains.
-8. Save a copy of the kit from Sketch, then `yarn design-kit:bundle <kit path>` writes `Lyra-design-kit.zip` from it
-   and the files above, for the release's version in `lerna.json`. Each release's GitHub release has it, with
-   `lyra-kit.json` and `tokens.json` on their own, and the docs link to their version's: `yarn publish` checks the
-   bundle is for the release before it publishes anything, and uploads the three once it has published the packages.
-   `yarn publish:design-kit` uploads them again, e.g. for a kit rebuilt after its release.
+8. `yarn design-kit:bundle [<kit path>]` writes `Lyra-design-kit.zip` from the kit's file and the files above, for the
+   release's version in `lerna.json`; it stops where the kit has a component from an earlier model. Each release's
+   GitHub release has it, with `lyra-kit.json` and `tokens.json` on their own, and the docs link to their version's:
+   `yarn publish` checks the bundle is for the release before it publishes anything, and uploads the three once it
+   has published the packages. `yarn publish:design-kit` uploads them again, e.g. for a kit rebuilt after its
+   release.
 
 A component's spec (`components.ts`) says which inputs make symbols and which name styles, and its specimen page
 (`packages/playground/src/design-kit`) renders every combination of them.

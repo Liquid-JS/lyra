@@ -1,7 +1,7 @@
 import sketch = require('sketch')
 
 import type { ComponentData, Gradient, Layer, LayerStyle, Paint, Starter, TextStyle } from '../kit.ts'
-import { childrenOf, fileFormatOf, isLocal, openDocument, overrideText, readSetting, REBUILT } from './document.ts'
+import { BUILT, childrenOf, fileFormatOf, isLocal, openDocument, overrideText, readSetting, REBUILT } from './document.ts'
 import type { FileLayer } from './file-format.ts'
 import { WEIGHT_INDEX } from './theme/values.ts'
 
@@ -10,8 +10,13 @@ import { WEIGHT_INDEX } from './theme/values.ts'
  * and a review board, from the design kit's model. Running it again updates the styles and rebuilds the symbols,
  * keeping their layers' IDs, so instances keep their overrides. It logs what it made, as JSON.
  */
-export function buildComponent(document: string, kit: ComponentData): void {
-    new ComponentBuilder(openDocument(document), kit).build()
+export function buildComponent(document: string, kit: ComponentData, fingerprint?: string): void {
+    const doc = openDocument(document)
+    new ComponentBuilder(doc, kit).build()
+    // What it was built from, once it's built: `yarn design-kit:status` names the components built from another.
+    if (fingerprint) {
+        sketch.Settings.setDocumentSettingForKey(doc, BUILT, { ...readSetting<Record<string, string>>(doc, BUILT), [kit.component]: fingerprint })
+    }
 }
 
 const hex8 = (color: string) => (color.length === 7 ? `${color}ff` : color)

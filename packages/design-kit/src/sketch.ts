@@ -1,13 +1,15 @@
 import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join } from 'node:path'
 
 import { buildSync } from 'esbuild'
 
 import { TYPOGRAPHY, TYPOGRAPHY_COLOURS, variableName } from '../../docs/src/design-kit-names.ts'
+import { componentData, fingerprintOf } from './component-data.ts'
 import { COMPONENTS } from './components.ts'
+import { KIT_DIR, KIT_FILE, ROOT } from './paths.ts'
 import { builtThemes, themeFormulas } from './theme-formulas.ts'
-import type { Binding, ComponentData, Kit, KitCheck, KitTheme, Layer, Starter, ThemedSymbol, ThemeKnob, TypographyData } from './kit.ts'
+import type { Binding, Kit, KitCheck, KitTheme, Layer, Starter, ThemedSymbol, ThemeKnob, TypographyData } from './kit.ts'
 import { firstFamily, numberOf, valuesOf } from './sketch/theme/values.ts'
 
 /**
@@ -16,17 +18,22 @@ import { firstFamily, numberOf, valuesOf } from './sketch/theme/values.ts'
  * can `require` from disk. Each build's file is named by its content, as Sketch keeps a module it has loaded. It
  * prints the line to run in Sketch, e.g. with the Sketch MCP server's `run_code`. It also writes the kit's theme script
  * (sketch/theme/apply.ts), which applies a theme to a document made with the kit, the design check
- * (sketch/check.ts), and the kit's Sketch plugin with both:
+ * (sketch/check.ts), and the kit's Sketch plugin with both. The document is the kit's file, `packages/design-kit/kit`,
+ * unless a path or an ID comes first:
  *
- *   yarn design-kit:sketch <document path or ID> [component …]
+ *   yarn design-kit:sketch [<document path or ID>] [component …]
+ *
+ * It also writes `builds.json`, each component's script and the fingerprint of what it draws, in the order they're
+ * built, which `yarn design-kit:build` runs those of in Sketch whose fingerprint the kit doesn't have.
  */
 
-const root = resolve(import.meta.dirname, '..', '..', '..')
-const kitDir = join(root, 'dist', 'design-kit')
-const [documentId, ...only] = process.argv.slice(2)
-if (!documentId) {
-    throw new Error('Pass the Sketch document\'s path, or its ID before it\'s saved')
-}
+const root = ROOT
+const kitDir = KIT_DIR
+const args = process.argv.slice(2)
+// A document is a Sketch file or a document's ID; anything else names components.
+const named = args[0] !== undefined && (args[0].endsWith('.sketch') || /^[0-9A-F]{8}-[0-9A-F-]{27}$/i.test(args[0]))
+const documentId = named ? (args[0] ?? KIT_FILE) : KIT_FILE
+const only = named ? args.slice(1) : args
 const kit = JSON.parse(readFileSync(join(kitDir, 'kit.json'), 'utf8')) as Kit
 const outputDir = join(kitDir, 'sketch')
 mkdirSync(outputDir, { recursive: true })
@@ -52,57 +59,18 @@ function bundle(entry: string): string {
     return result.outputFiles[0]?.text ?? ''
 }
 
-/** The images a component's symbols show. */
-function imagesOf(component: Kit['components'][number]): Set<string> {
-    const keys = new Set<string>()
-    const collect = (layer: Layer) => {
-        if (layer.image) {
-            keys.add(layer.image)
-        }
-        layer.children.forEach(collect)
+/** Each component's script and the fingerprint of what it draws, in the model's order, which builds them. */
+const builds = new Array<{ component: string, key: string, fingerprint: string, file?: string }>()
+for (const component of kit.components) {
+    const data = componentData(kit, component)
+    const fingerprint = fingerprintOf(data)
+    if (only.length && !only.includes(component.key)) {
+        builds.push({ component: component.name, key: component.key, fingerprint })
+        continue
     }
-    component.symbols.forEach((symbol) => collect(symbol.layer))
-    return keys
-}
-
-for (const component of kit.components.filter((candidate) => !only.length || only.includes(candidate.key))) {
-    const spec = COMPONENTS[component.key]
-    const layerStyles = new Set<string>()
-    const textStyles = new Set<string>()
-    const choose = (choice: { layerStyle?: string, textStyle?: string }) => {
-        if (choice.layerStyle) {
-            layerStyles.add(choice.layerStyle)
-        }
-        if (choice.textStyle) {
-            textStyles.add(choice.textStyle)
-        }
-    }
-    // Its layers' styles, and those its instances of other symbols are given, e.g. a large field's input's value,
-    // which no input symbol of its own draws.
-    const collect = (layer: Layer) => {
-        choose(layer)
-        Object.values(layer.ref?.overrides ?? {}).forEach(choose)
-        layer.children.forEach(collect)
-    }
-    component.symbols.forEach((symbol) => collect(symbol.layer))
-    for (const starter of component.starters) {
-        Object.values(starter.overrides).forEach(choose)
-    }
-    const data: ComponentData = {
-        component: component.name,
-        page: spec.page,
-        board: spec.board,
-        style: spec.style,
-        symbols: component.symbols,
-        starters: component.starters,
-        layerStyles: Object.fromEntries([...layerStyles].map((name) => [name, kit.layerStyles[name]])),
-        textStyles: Object.fromEntries([...textStyles].map((name) => [name, kit.textStyles[name]])),
-        allStyles: [...Object.keys(kit.layerStyles), ...Object.keys(kit.textStyles)],
-        images: Object.fromEntries([...imagesOf(component)].map((key) => [key, kit.images[key]])),
-        recolour: [...new Set(Object.values(COMPONENTS).flatMap((other) => other.recolour ?? []))]
-    }
-    const script = bundle(`const { buildComponent } = require('./component.ts')\nmodule.exports = () => buildComponent(${JSON.stringify(documentId)}, ${JSON.stringify(data)})\n`)
+    const script = bundle(`const { buildComponent } = require('./component.ts')\nmodule.exports = () => buildComponent(${JSON.stringify(documentId)}, ${JSON.stringify(data)}, ${JSON.stringify(fingerprint)})\n`)
     const file = writeModule(component.key, script)
+    builds.push({ component: component.name, key: component.key, fingerprint, file })
     console.log(`${component.name} (${Math.round(script.length / 1024)} kB): require(${JSON.stringify(file)})()`)
 }
 
@@ -410,6 +378,9 @@ if (!only.length || only.includes('theme')) {
     const helpersFile = writeModule('helpers', helpersScript)
     console.log(`Helpers (${Math.round(helpersScript.length / 1024)} kB): require(${JSON.stringify(helpersFile)}).resizeLayer({ document: '<path>', layer: '<ID>', height: 1800 })`)
     writePlugin(script, checkScript, mirrorScript, unwrapScript, updateScript, inspectScript, helpersScript)
+    // What `yarn design-kit:build` runs in Sketch: the components' builds, then the theme over them, with its plugin.
+    writeFileSync(join(kitDir, 'builds.json'), `${JSON.stringify({ document: documentId, builds, theme: file }, null, 4)}\n`)
+    writeBuildPlugin()
 }
 
 /**
@@ -559,4 +530,30 @@ function writePlugin(themeScript: string, checkScript: string, mirrorScript: str
     writeFileSync(join(scripts, 'theme-files.mjs'), themeFiles.outputFiles[0]?.text ?? '')
     writeFileSync(join(scripts, 'commands.js'), bundle('module.exports = require("./commands.ts")\n'))
     console.log(`Plugin: ${plugin}`)
+}
+
+/**
+ * The plugin `yarn design-kit:build` runs the kit's builds with, through sketchtool: its one command builds the
+ * components a run file lists, applies the default theme and saves the kit. It runs as Plugins › Run Script and the
+ * Sketch MCP server do, under their identifier, so the settings the builds record, e.g. the theme the kit has, are
+ * the ones the kit's other runs read.
+ */
+function writeBuildPlugin() {
+    const plugin = join(kitDir, 'Lyra kit build.sketchplugin')
+    const scripts = join(plugin, 'Contents', 'Sketch')
+    rmSync(plugin, { recursive: true, force: true })
+    mkdirSync(scripts, { recursive: true })
+    const manifest = {
+        name: 'Lyra kit build',
+        description: 'Builds the Lyra design kit\'s components in Sketch, for yarn design-kit:build.',
+        identifier: 'com.bohemiancoding.sketch.runscriptidentifier',
+        version: '1.0.0',
+        bundleVersion: 1,
+        commands: [{ name: 'Build', identifier: 'build', script: 'build.js', handler: 'onRun' }]
+    }
+    writeFileSync(join(scripts, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
+    // Sketch doesn't get past the bundle's module wrappers in a command's own script, as it does in a module the
+    // command requires: the command loads the bundle.
+    writeFileSync(join(scripts, 'build.js'), 'function onRun(context) {\n    require(\'./run-build.js\').onRun(context)\n}\n')
+    writeFileSync(join(scripts, 'run-build.js'), bundle('module.exports = require("./build.ts")\n'))
 }

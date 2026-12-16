@@ -4,19 +4,22 @@ import { NbTocComponent } from '@liquid-js/lyr-core'
 import { kit } from './specimen'
 
 /**
- * A table of contents' entry, a section's heading or one under it, current or not: a list at the top of its article,
- * whose first entry is current, and one whose article is scrolled to its end, whose last, nested entry is. Each kind
- * of entry is tagged once, after the lists mark their current entries.
+ * A table of contents' entry, a section's heading or one under it, current or not: a list whose article is at its top,
+ * whose first entry is current, and one whose article is scrolled to its end, whose last, nested entry is. Each article
+ * scrolls in its own box, so the page's size doesn't change which is current. Each kind of entry is tagged once, after
+ * the lists mark their current entries.
  */
 @Component({
     template: `
         <div class="specimens">
-            <article #first
-                style="width: 20rem">
-                <h2>Getting started</h2>
-                <h3>Install</h3>
-                <h2>Components</h2>
-            </article>
+            <div style="width: 20rem; height: 6rem; overflow: auto">
+                <article #first>
+                    <h2>Getting started</h2>
+                    <h3>Install</h3>
+                    <h2>Components</h2>
+                    <p style="height: 8rem">Buttons, fields and lists.</p>
+                </article>
+            </div>
             <nb-toc [container]="first"
                 style="width: 14rem" />
             <div #scroller
@@ -42,8 +45,13 @@ export class TocEntrySpecimenComponent {
         afterNextRender(() => {
             const scroller = this.scroller().nativeElement
             scroller.scrollTo({ top: scroller.scrollHeight })
-            // The lists mark their current entries a frame after they scroll.
-            setTimeout(() => {
+            // The lists mark their current entries a frame or so after they scroll.
+            const tag = (tries: number) => {
+                const marked = host.querySelectorAll('nb-toc a.active').length === 2 && host.querySelector('li li > a.active')
+                if (!marked && tries > 0) {
+                    setTimeout(() => tag(tries - 1), 50)
+                    return
+                }
                 const tagged = new Set<string>()
                 for (const entry of Array.from(host.querySelectorAll<HTMLElement>('nb-toc a'))) {
                     const inputs = {
@@ -56,7 +64,8 @@ export class TocEntrySpecimenComponent {
                         entry.setAttribute('data-kit', kit('toc-entry', inputs))
                     }
                 }
-            }, 200)
+            }
+            tag(60)
         })
     }
 }

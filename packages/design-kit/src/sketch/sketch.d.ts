@@ -250,7 +250,8 @@ declare module 'sketch' {
         getLayerWithID(id: string): Layer | undefined
         /** Lays out what changed: stacks, and instances of changed symbols. */
         processPendingChanges(): void
-        save(): void
+        /** Saves it where it is; the callback has the error, if it failed. */
+        save(callback?: (error: unknown) => void): void
         close(): void
     }
 

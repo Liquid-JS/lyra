@@ -60,6 +60,8 @@ export const MIRRORED = 'Right to left'
  * applied, by name: the next theme changes all of them, and the rest only where a variable moved.
  */
 export const REBUILT = 'lyra-theme-rebuilt'
+/** Each component's fingerprint of what its last build drew, by its name, which tells a component built from an earlier model. */
+export const BUILT = 'lyra-kit-built'
 
 /** The setting of a mirrored copy, a symbol's or a screen's, that says what it mirrors, by its ID. */
 export const MIRROR_OF = 'lyra-mirror-of'

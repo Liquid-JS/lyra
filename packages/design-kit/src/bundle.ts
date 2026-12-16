@@ -2,21 +2,28 @@ import { execFileSync } from 'node:child_process'
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
+import { KIT_DIR, KIT_FILE, ROOT } from './paths.ts'
+import { requireKitFile, staleComponents } from './status.ts'
+
 /**
  * The design kit's download, `dist/design-kit/Lyra-design-kit.zip`: a folder, `Lyra design kit`, with the kit, its
  * plugin, `lyra-kit.json`, `tokens.json`, the licence and a README that says what each is and where to start. It takes
- * the kit's Sketch file, saved after its last build, and the rest from `dist/design-kit`, so it runs after
- * `yarn design-kit:sketch`, the kit's build in Sketch and `yarn design-kit:manifest`:
+ * the kit's Sketch file, `packages/design-kit/kit` unless another is named, saved after its last build, and the rest
+ * from `dist/design-kit`, so it runs after `yarn design-kit:build`, which runs it too. It stops where a component of
+ * the kit was built from an earlier model:
  *
- *   yarn design-kit:bundle "<kit.sketch>"
+ *   yarn design-kit:bundle [<kit.sketch>]
  */
 
-const root = resolve(import.meta.dirname, '..', '..', '..')
-const kitDir = join(root, 'dist', 'design-kit')
+const root = ROOT
+const kitDir = KIT_DIR
 // A relative path is from the repository's root, where the root's scripts run; Yarn runs this one in its package.
-const sketchFile = process.argv[2] ? resolve(root, process.argv[2]) : undefined
-if (!sketchFile) {
-    console.error('Name the kit\'s Sketch file: yarn design-kit:bundle "<kit.sketch>"')
+const sketchFile = process.argv[2] ? resolve(root, process.argv[2]) : KIT_FILE
+requireKitFile(sketchFile)
+// A kit with components built from an earlier model would ship them as they were.
+const stale = staleComponents(sketchFile)
+if (stale.length) {
+    console.error(`The kit has these from an earlier model; build them again, with yarn design-kit:build: ${stale.map(({ component }) => component).join(', ')}`)
     process.exit(1)
 }
 

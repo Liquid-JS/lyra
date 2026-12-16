@@ -80,3 +80,6 @@ local.log
 
 # Vitest browser-mode attachments (failure screenshots)
 .vitest/
+
+# The design kit's Sketch file, which its builds update; each release has it
+/packages/design-kit/kit/
