@@ -456,7 +456,6 @@ window can inject it. As in `NbDialogRef`, `componentRef` is the component rende
 
 - `componentRef`: `ComponentRef<T>` — The rendered component, for a window opened with a component (not a template), once the window renders it.
 - `layer`: `WritableSignal<number>` — Where the window is in the stack of open windows, as its z-index: the window used last is on top.
-- `componentInstance`: `Use `componentRef?.instance`, as with `NbDialogRef`.` — The instance of the rendered component.
 - `frontRequests`: `Observable<void>` — Emits when the window asks to come to the top, e.g. as it's clicked or focused.
 - `onClose`: `` — Emits once, with the result passed to `close`, after the window has faded out and been removed.
 - `state`: `NbWindowState | undefined` — The window's state. Setting it moves the window and emits `stateChange`.

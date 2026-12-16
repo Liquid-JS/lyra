@@ -500,16 +500,12 @@ export class PopoverTabsComponent {}
 - `nbPopoverDisabled`: `boolean` — Keeps the popover closed; a disabled popover doesn't open on its trigger.
 - `nbPopoverOffset`: `number` — The distance from the host, in pixels.
 - `nbPopoverClass`: `string` — A class for the overlay pane, e.g. to size the popover.
-- `nbPopoverPlacement`: `NbPosition` — The side of the host the popover opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start`, above the host and reaching from its end toward its start, or `end-bottom`.
+- `nbPopoverPlacement`: `NbPosition` — The side of the host the popover opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start`, above the host and lined up with its start, or `end-bottom`.
 - `nbPopoverTrigger`: `NbTrigger` — What shows and hides the popover: `click` (default), `hover`, `hint`, `focus` or `noop`.
 
 ### Outputs
 
 - `nbPopoverShowStateChange`: `{isShown: boolean}` — Emits when the popover opens or closes, after the view initialises.
-
-### Properties
-
-- `isDisabled`: `Signal<boolean>` — Whether the popover is disabled, through `nbPopoverDisabled` or the deprecated `nbTooltipDisabled`.
 
 ### Methods
 

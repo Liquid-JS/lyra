@@ -1,0 +1,1 @@
+var o=[{path:`breadcrumbs-showcase.component`,loadComponent:()=>import(`./chunk-CE_oXGOB.js`).then(e=>e.BreadcrumbsShowcaseComponent)},{path:`breadcrumbs-separator.component`,loadComponent:()=>import(`./chunk-BB3ybgs5.js`).then(e=>e.BreadcrumbsSeparatorComponent)}];export{o as t};

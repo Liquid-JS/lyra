@@ -153,9 +153,8 @@ export class ContextMenuClickComponent implements OnInit {
 ```
 
 `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
-or at a corner, which names the side and then the way the menu reaches from there: `bottom-start` lines the menu up
-with the host's end and reaches toward its start, e.g. for a button at the end of a row, and `bottom-end` the other
-way:
+or at a corner, which names the side and then the edge the menu lines up with: `bottom-start` lines the menu up
+with the host's start, and `bottom-end` with its end, e.g. for a button at the end of a row:
 
 ```html
 <button [nbContextMenu]="items" nbContextMenuPlacement="right"></button>
@@ -358,7 +357,7 @@ export class ContextMenuRightClickComponent {
 - `nbContextMenuDisabled`: `boolean` — Keeps the menu from opening, as a popover's `nbPopoverDisabled`.
 - `nbContextMenu`: `NbMenuItem[]` — The menu items. Without any, the menu doesn't open.
 - `nbContextMenuOffset`: `number` — The menu's distance from its host, as a popover's `nbPopoverOffset`.
-- `nbContextMenuPlacement`: `NbPosition` — Where the menu opens, relative to the host: `bottom` (default), `top`, `start`, `end`, `left`, `right`, or a corner such as `bottom-start`, below the host and reaching from its end toward its start.
+- `nbContextMenuPlacement`: `NbPosition` — Where the menu opens, relative to the host: `bottom` (default), `top`, `start`, `end`, `left`, `right`, or a corner such as `bottom-start`, below the host and lined up with its start.
 - `nbContextMenuTag`: `string` — The tag of the `nb-menu` inside, which tells its events apart in `NbMenuService`.
 - `nbContextMenuTrigger`: `NbTrigger` — What opens and closes the menu: `click` (default), `hover`, `hint`, `focus` or `noop`.
 

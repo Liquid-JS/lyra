@@ -1,1 +1,0 @@
-var t=[{path:``,loadComponent:()=>import(`./chunk-DcW_VIPn.js`).then(o=>o.NbAuthComponent),children:[{path:`login`,loadComponent:()=>import(`./chunk-CeQ81yj7.js`).then(o=>o.LoginComponent)}]}];export{t as AUTH_ROUTES};

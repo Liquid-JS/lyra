@@ -1,1 +1,0 @@
-var t=[{path:``,loadChildren:()=>import(`./chunk-B7ntv0Lz.js`).then(e=>e.WITH_LAYOUT_ROUTES)},{path:``,loadChildren:()=>import(`./chunk-WqvPaoGQ.js`).then(e=>e.WITHOUT_LAYOUT_ROUTES)}];export{t as PLAYGROUND_ROUTES};

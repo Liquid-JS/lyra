@@ -1,1 +1,0 @@
-import{t as v}from"./chunk-BK6nd2bP.js";import"./main-KN54QSWY.js";export{v as WindowTemplateTitleComponent};

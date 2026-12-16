@@ -291,7 +291,7 @@ Escape.
 - `nbTooltipDisabled`: `boolean` — Keeps the tooltip closed.
 - `nbTooltipIcon`: `string | NbIconConfig` — An icon before the text: its name, or an `NbIconConfig` with its pack, status or options.
 - `nbTooltipOffset`: `number` — The distance from the host, in pixels; read once, when the directive initialises.
-- `nbTooltipPlacement`: `NbPosition` — The side of the host the tooltip opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start`, above the host and reaching from its end toward its start, or `end-bottom`.
+- `nbTooltipPlacement`: `NbPosition` — The side of the host the tooltip opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start`, above the host and lined up with its start, or `end-bottom`.
 - `nbTooltipStatus`: `NbComponentOrCustomStatus` — Colours the tooltip: `basic`, `primary`, `success`, `info`, `warning`, `danger` or `control`.
 - `nbTooltipContext`: `unknown` — The `$implicit` context of a template in `nbTooltip`.
 - `nbTooltipClass`: `string` — A class for the overlay pane.
