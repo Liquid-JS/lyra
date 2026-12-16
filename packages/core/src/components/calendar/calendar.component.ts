@@ -69,6 +69,10 @@ import { NbBaseCalendarComponent } from './base-calendar.component'
  * wide as `calendar-width`, or `calendar-large-width`, or narrower where it has less room, and its element is inline:
  * centre it in what holds it, e.g. with `display: flex; justify-content: center`, rather than with its margins.
  *
+ * A percentage, e.g. `calendar-large-width: 100%` for a calendar across a phone, is of what holds it, and its days
+ * widen to fill it. In a flex row, give the element `flex: 1`: the card takes no width from its days, so a flex
+ * item that sizes to its content has none, and the calendar doesn't show.
+ *
  * Days before `min` and after `max` are disabled, as are the months and years with no day in between:
  * @stacked-example(Min and max, calendar/calendar-min-max.component)
  *
