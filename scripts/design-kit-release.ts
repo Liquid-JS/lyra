@@ -12,6 +12,19 @@ const ASSETS = ['Lyra-design-kit.zip', 'lyra-kit.json', 'tokens.json'].map((file
 /** The release's version, which its tag is named by, e.g. `v22.0.0`. */
 export const releaseVersion = (): string => (JSON.parse(readFileSync(join(root, 'lerna.json'), 'utf8')) as { version: string }).version
 
+/**
+ * The GitHub repository the releases are on, `owner/name` from origin's URL: gh needs it named where it can't tell,
+ * e.g. in a clone without a default repository.
+ */
+const repository = () => {
+    const url = execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: root, encoding: 'utf8' }).trim()
+    const name = /github\.com[:/](.+?)(?:\.git)?$/.exec(url)?.[1]
+    if (!name) {
+        throw new Error(`origin, ${url}, isn't a GitHub repository`)
+    }
+    return name
+}
+
 const inZip = (file: string) => execFileSync('unzip', ['-p', join(kitDir, 'Lyra-design-kit.zip'), `Lyra design kit/${file}`], { maxBuffer: 1 << 28 })
 
 /**
@@ -46,7 +59,8 @@ export function checkDesignKit(version: string): void {
  */
 export async function uploadDesignKit(version: string): Promise<void> {
     const tag = `v${version}`
-    for (let waited = 0; spawnSync('gh', ['release', 'view', tag], { stdio: 'ignore', shell }).status !== 0; waited += 15) {
+    const repo = ['--repo', repository()]
+    for (let waited = 0; spawnSync('gh', ['release', 'view', tag, ...repo], { stdio: 'ignore', shell }).status !== 0; waited += 15) {
         if (waited >= 600) {
             throw new Error(`There's no release ${tag} on GitHub: push its tag, or wait for its workflow, then run yarn publish:design-kit`)
         }
@@ -54,7 +68,7 @@ export async function uploadDesignKit(version: string): Promise<void> {
         await new Promise((done) => setTimeout(done, 15_000))
     }
     console.log(`Uploading the design kit to ${tag}`)
-    execFileSync('gh', ['release', 'upload', tag, ...ASSETS, '--clobber'], { stdio: 'inherit', shell })
+    execFileSync('gh', ['release', 'upload', tag, ...ASSETS, '--clobber', ...repo], { stdio: 'inherit', shell })
 }
 
 // Run on its own, it checks the kit and uploads it, e.g. a kit rebuilt after its release was published.
