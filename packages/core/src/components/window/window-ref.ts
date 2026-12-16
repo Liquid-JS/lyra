@@ -29,15 +29,6 @@ export class NbWindowRef<T = unknown, R = unknown> {
      */
     componentRef?: ComponentRef<T>
 
-    /**
-     * The instance of the rendered component.
-     *
-     * @deprecated Use `componentRef?.instance`, as with `NbDialogRef`.
-     */
-    get componentInstance(): T | undefined {
-        return this.componentRef?.instance
-    }
-
     protected prevStateValue?: NbWindowState
     protected readonly stateValue: WritableSignal<NbWindowState>
     /**

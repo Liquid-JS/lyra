@@ -27,10 +27,3 @@ export class NbFirebaseTwitterStrategy extends NbFirebaseBaseStrategy<NbFirebase
         )
     }
 }
-
-/** @deprecated The old, misspelt name of `NbFirebaseTwitterStrategy`. */
-export const NbFirebaseTwitteStrategy = NbFirebaseTwitterStrategy
-/** @deprecated The old, misspelt name of `NbFirebaseTwitterStrategy`. */
-// The alias is a value and a type, as the class it names is.
-// eslint-disable-next-line @typescript-eslint/no-redeclare
-export type NbFirebaseTwitteStrategy = NbFirebaseTwitterStrategy

@@ -471,7 +471,7 @@ in the [icon browser](icons/browse-icons).
 - Popover, tooltip and context menu directives:
   - Their inputs are signals and rebuild the overlay when bound values change. To change one from code, bind
     it to a signal instead of assigning it and calling `rebuild()`.
-  - `NbPopoverDirective.isDisabled()` combines `nbPopoverDisabled` and the deprecated `nbTooltipDisabled`.
+  - The popover reads only `nbPopoverDisabled`; it used to read the tooltip's `nbTooltipDisabled` too, by mistake.
   - `NbTooltipDirective.context` is a computed signal.
   - The popover, tooltip and context menu components take their content, context and position as signal inputs.
   - `NbPositionedContainerComponent` binds one position class instead of the `top`, `left` and similar getters.
@@ -556,7 +556,7 @@ in the [icon browser](icons/browse-icons).
     `NbAuthJWTPayload`, with the registered claims typed and others `unknown`. `NbAuthStrategy<O>` is generic over its
     options, and `getOption()` checks the option path, so a mistyped path no longer compiles.
   - Firebase: `NbFirebaseBaseStrategy<O>` is generic over its options, and successes carry the `UserCredential`.
-    `NbFirebaseTwitteStrategy` is spelled `NbFirebaseTwitterStrategy`, with the old name kept as a deprecated alias.
+    `NbFirebaseTwitteStrategy` is spelled `NbFirebaseTwitterStrategy`.
 - The libraries compile with `strictNullChecks`, and their types say which values can be missing. Values that were
   `null` only to mean "not set" are now `undefined`; `null` stays where it means something (a strategy's redirect set to
   `null` turns a default redirect off) or comes from the platform. Changes that can affect apps:
@@ -580,7 +580,7 @@ in the [icon browser](icons/browse-icons).
     duplicate). `NbToastrConfig.limit` defaults to `undefined`.
   - Window: `NbWindowRef.componentRef` is the component rendered in the window, as with `NbDialogRef`: `undefined`
     for a template and after closing. The window around it, which `componentRef` used to be, is
-    `windowComponentRef`, and `componentInstance` is deprecated for `componentRef?.instance`. `onClose` emits
+    `windowComponentRef`, and `componentInstance` is gone: use `componentRef?.instance`. `onClose` emits
     `R | undefined`, and `NbWindowConfig.viewContainerRef` defaults to `undefined`.
   - `NbLayoutScrollService.scrollTo(x?, y?)` takes `undefined` for an axis to keep, and `onManualScroll()` emits it.
   - `NbIconLibraries.getPack()` returns `NbIconPack | undefined`, and `NbChatMessageComponent.avatarStyle()` is

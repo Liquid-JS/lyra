@@ -24,6 +24,9 @@ lists every change in detail.
 - **lyr-core**: a tabset's and a route tabset's tabs short of room stay on one line that scrolls, rather than wrap their
   titles; the tabset's `wrap` input is `overflow` now, and `overflow="wrap"` wraps them
 - **lyr-core**: has no schematics; `ng add @liquid-js/lyra` sets Lyra up instead of `ng add @liquid-js/lyr-core`
+- **lyr-core**: a popover is disabled by `nbPopoverDisabled` alone, not the tooltip's `nbTooltipDisabled`;
+  `NbWindowRef.componentInstance` is `componentRef?.instance`
 - **lyr-icons**: replace the separate icon packages with Lyra's own pack, `provideNbIcons()`
 - **lyr-icons**: load each icon the first time it's shown; `NbIconLibraries.getSvgIcon()` finds it once loaded
 - **lyr-date-fns**: require `date-fns` 4
+- **lyr-firebase-auth**: `NbFirebaseTwitteStrategy` is `NbFirebaseTwitterStrategy`

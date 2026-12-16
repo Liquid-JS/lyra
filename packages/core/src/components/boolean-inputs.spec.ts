@@ -54,6 +54,6 @@ describe('boolean inputs', () => {
         expect(host.calendar().showNavigation()).toBe(false)
         expect(host.flipCard().showToggleButton()).toBe(false)
         expect(host.tooltip().disabled()).toBe(true)
-        expect(host.popover().isDisabled()).toBe(true)
+        expect(host.popover().disabled()).toBe(true)
     })
 })

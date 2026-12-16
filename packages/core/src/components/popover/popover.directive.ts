@@ -21,7 +21,7 @@ import { NbAdjustment, NbPosition, NbPositionValues, NbAdjustmentValues } from '
 import { NbOverlayContent } from '../cdk/overlay/overlay-service'
 import { NbTrigger, NbTriggerValues } from '../cdk/overlay/overlay-trigger'
 import { NbOverlayConfig } from '../cdk/overlay/mapping'
-import { convertToBoolProperty, convertToOptionalBoolProperty, NbBooleanInput } from '../helpers'
+import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbPopoverComponent } from './popover.component'
 
 let lastPopoverId = 0
@@ -152,21 +152,8 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
         transform: convertToBoolProperty
     })
 
-    /**
-     * @deprecated Use `nbPopoverDisabled`. The popover used to read the tooltip's input name by mistake.
-     * @docs-private
-     */
-    readonly legacyDisabled = input<boolean | undefined, NbBooleanInput>(undefined, {
-        alias: 'nbTooltipDisabled',
-        transform: convertToOptionalBoolProperty
-    })
-
     /** A class for the overlay pane, e.g. to size the popover. */
     readonly popoverClass = input('', { alias: 'nbPopoverClass' })
-
-    /** Whether the popover is disabled, through `nbPopoverDisabled` or the deprecated `nbTooltipDisabled`. */
-    // eslint-disable-next-line @typescript-eslint/no-deprecated -- the deprecated nbTooltipDisabled still disables the popover, for backwards compatibility.
-    readonly isDisabled = computed(() => this.legacyDisabled() ?? this.disabled())
 
     /** Emits when the popover opens or closes, after the view initialises. */
     readonly nbPopoverShowStateChange = output<{ isShown: boolean }>()
@@ -237,7 +224,7 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
         return this.dynamicOverlayHandler
             .position(this.position())
             .trigger(this.trigger())
-            .disabled(this.isDisabled())
+            .disabled(this.disabled())
             .offset(this.offset())
             .adjustment(this.adjustment())
             .content(this.content())

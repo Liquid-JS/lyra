@@ -88,22 +88,6 @@ export class NbPopoverBindingsTestComponent {
 }
 
 @Component({
-    selector: 'nb-popover-legacy-disabled-test',
-    template: `
-    <nb-layout>
-      <nb-layout-column>
-        <button aria-label="Test" nbPopover="test" [nbTooltipDisabled]="disabled()"></button>
-      </nb-layout-column>
-    </nb-layout>
-  `,
-    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbPopoverDirective_1, RouterModule]
-})
-export class NbPopoverLegacyDisabledTestComponent {
-    readonly popover = viewChild.required(NbPopoverDirective)
-    readonly disabled = signal(false)
-}
-
-@Component({
     selector: 'nb-popover-instance-test',
     template: `
     <nb-layout>
@@ -241,7 +225,6 @@ const TEST_COMPONENTS = [
     NbPopoverWithTooltipTestComponent,
     NbPopoverDefaultTestComponent,
     NbPopoverBindingsTestComponent,
-    NbPopoverLegacyDisabledTestComponent,
     NbPopoverInstanceTestComponent,
     NbPopoverComponentContentTestComponent
 ]
@@ -528,18 +511,8 @@ describe('Directive: NbPopoverDirective', () => {
                 fixture.componentInstance.disabled.set(true)
                 fixture.detectChanges()
 
-                expect(fixture.componentInstance.popover().isDisabled()).toBe(true)
+                expect(fixture.componentInstance.popover().disabled()).toBe(true)
                 expect(disabledSpy).toHaveBeenCalledWith(true)
-            })
-
-            it('should still accept the deprecated nbTooltipDisabled binding', () => {
-                const legacy = TestBed.createComponent(NbPopoverLegacyDisabledTestComponent)
-                legacy.detectChanges()
-                legacy.componentInstance.disabled.set(true)
-                legacy.detectChanges()
-
-                expect(legacy.componentInstance.popover().isDisabled()).toBe(true)
-                legacy.destroy()
             })
 
             it('should accept different content type', () => {
