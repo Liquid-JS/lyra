@@ -5,6 +5,19 @@ import { userEvent } from 'vitest/browser'
 
 import { NbSwatchGroupComponent, NbSwatchComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
+const luminance = (color: string) => {
+    const [r, g, b] = (color.match(/[\d.]+/g) ?? []).slice(0, 3).map((value) => {
+        const channel = Number(value) / 255
+        return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+const contrast = (a: string, b: string) => {
+    const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (light + 0.05) / (dark + 0.05)
+}
+
 @Component({
     // The theme applies in an element with its class.
     template: `
@@ -126,6 +139,25 @@ describe('nb-swatch-group', () => {
         await expect.poll(() => document.activeElement).toBe(buttons()[2])
         expect(shown()).toEqual([true, true, true, true, true])
         expect(fixture.nativeElement.querySelector('.swatch-more')).toBeNull()
+    })
+
+    it('should show its More button apart from a card or the page, with readable text', async () => {
+        await render((host) => host.max.set(2))
+        const more = fixture.nativeElement.querySelector('.swatch-more') as HTMLButtonElement
+        const theme = fixture.nativeElement.querySelector('.nb-theme-default') as HTMLElement
+        // A colour of the theme, as the browser resolves it.
+        const color = (variable: string) => {
+            const probe = document.createElement('span')
+            probe.style.color = `var(${variable})`
+            theme.append(probe)
+            const value = getComputedStyle(probe).color
+            probe.remove()
+            return value
+        }
+        const { backgroundColor, color: text } = getComputedStyle(more)
+        expect(contrast(text, backgroundColor)).toBeGreaterThanOrEqual(3)
+        expect(contrast(backgroundColor, color('--background-basic-color-1'))).toBeGreaterThan(1.1)
+        expect(contrast(backgroundColor, color('--background-basic-color-2'))).toBeGreaterThan(1.05)
     })
 
     it('should ring the chosen swatch', async () => {
