@@ -295,7 +295,10 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             const part = override.affectedLayer.name.replace(/ \d+$/, '')
             // A button in a button group's look, e.g. pressed, is a toggle of a group the design composes.
             const toggle = component === 'Button' && (owner === 'Button Group' || owner === 'Button Group Toggle')
-            if (shared && !toggle && owner !== component && owner !== 'typography' && owner !== part && !kit.usedBy[shared.name]?.includes(component) && !heldComponents(layer, override, overrides).includes(owner ?? '')) {
+            // So is one a held component draws with, e.g. a layout's menu row's title in a row's look of another state.
+            const other = !!shared && !toggle && owner !== component && owner !== 'typography' && owner !== part
+            const held = other ? heldComponents(layer, override, overrides) : []
+            if (other && shared && ![component, ...held].some((each) => kit.usedBy[shared.name]?.includes(each)) && !held.includes(owner ?? '')) {
                 // A text style of the design's own, e.g. a list item's description in italics, is its class on that part.
                 const own = !owner && override.property === 'textStyle' ? `.${ownClassOf(themeId, shared.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, ''))}` : undefined
                 add(
