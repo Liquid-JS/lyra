@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.21](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.20...v22.0.0-alpha.21) (2026-12-16)
+
+### Bug Fixes
+
+* **core:** keep an anchored overlay hidden until it's placed ([c11a025](https://github.com/Liquid-JS/lyra/commit/c11a02527a5f273d5bbddd718d9086cb8d4fb427))
+* **core:** scroll a tabset's tabs to the selected one without moving the page ([64896a1](https://github.com/Liquid-JS/lyra/commit/64896a19d0a43c40683934c3a0108453093a49c6))
+* **core:** scroll to the top as a page with a layout of its own opens ([536a74b](https://github.com/Liquid-JS/lyra/commit/536a74b805dbd9df6f1d6e2362f1fca40f8351df))
+
+### Features
+
+* **lyra:** move ng add into @liquid-js/lyra, the package to start from ([ac4a629](https://github.com/Liquid-JS/lyra/commit/ac4a6294e87973c485fe777061806116c235afe8))
+
 # [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
 
 ### Bug Fixes

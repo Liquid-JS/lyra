@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.21](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.20...v22.0.0-alpha.21) (2026-12-16)
+
+### Bug Fixes
+
+* **design-kit:** count a held component's own styles as its look in the check ([ddd7a4f](https://github.com/Liquid-JS/lyra/commit/ddd7a4f459c640ed97869c02bc1fe3aaa873a2b3))
+* **design-kit:** keep the space between a calendar's month and its year ([707d1aa](https://github.com/Liquid-JS/lyra/commit/707d1aaf49d090cf0e7476452883f746033b4b56))
+* **design-kit:** refuse a size a hugging layer would set back in resizeLayer ([d1caa34](https://github.com/Liquid-JS/lyra/commit/d1caa34a0c4fb1287243def548371821e89b12d3))
+* **design-kit:** say in the check that a button group draws dividers ([322c013](https://github.com/Liquid-JS/lyra/commit/322c013edcd4e0b9081ec54c9e2822b68692a2ac))
+
+### Features
+
+* **design-kit:** add full-width button groups and toggles ([dd72d8b](https://github.com/Liquid-JS/lyra/commit/dd72d8b490cb23698cfddde9aa867e842d487729))
+* **design-kit:** build the kit with one command, keeping it in an ignored folder ([81b9f94](https://github.com/Liquid-JS/lyra/commit/81b9f9472175fe3271608a5eaf1acda01506fa7d))
+* **design-kit:** bundle the kit as one download on each Lyra release, for its version ([316e7cf](https://github.com/Liquid-JS/lyra/commit/316e7cfbbbba7838646ce9d5e860a3b3347dca8d))
+
 # [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
 
 ### Features

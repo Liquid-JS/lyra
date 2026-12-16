@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.21](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.20...v22.0.0-alpha.21) (2026-12-16)
+
+### Features
+
+* **design-kit:** add full-width button groups and toggles ([dd72d8b](https://github.com/Liquid-JS/lyra/commit/dd72d8b490cb23698cfddde9aa867e842d487729))
+* **design-kit:** build the kit with one command, keeping it in an ignored folder ([81b9f94](https://github.com/Liquid-JS/lyra/commit/81b9f9472175fe3271608a5eaf1acda01506fa7d))
+
 # [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
 
 ### Bug Fixes

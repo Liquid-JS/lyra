@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.21](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.20...v22.0.0-alpha.21) (2026-12-16)
+
+### Bug Fixes
+
+* **docs:** don't scroll to the section the page names in its address itself ([4fd32b3](https://github.com/Liquid-JS/lyra/commit/4fd32b33e9f7f13fee1fbb606a6abe1ba1919892))
+* **docs:** draw one divider under the theme editor's export tabs ([1b8eaca](https://github.com/Liquid-JS/lyra/commit/1b8eaca9e7142017fdd3c7494fac531984cc3cab))
+
+### Features
+
+* **design-kit:** add full-width button groups and toggles ([dd72d8b](https://github.com/Liquid-JS/lyra/commit/dd72d8b490cb23698cfddde9aa867e842d487729))
+* **docs:** give every page a picture for link previews, and the home page schema.org data ([798e6c1](https://github.com/Liquid-JS/lyra/commit/798e6c110e639831b9ab035bb1041129dd41b9a1))
+* **docs:** list Lyra's resources in Where to start and llms.txt, and every page in llms-full.txt ([c183ddd](https://github.com/Liquid-JS/lyra/commit/c183dddd1ad3ad9f6a91f407a977e67d1c85886b))
+* **docs:** one button to download the design kit of the docs' version, linked from the home page ([dc38208](https://github.com/Liquid-JS/lyra/commit/dc382085719eacff5cc614dc6b3d9c52778588cd))
+* **docs:** scroll and drag the home page's device collage to every screen, with a button on ([bb9cc64](https://github.com/Liquid-JS/lyra/commit/bb9cc64b0a029a6621c0aefba037de49bdc9a52c))
+* **lyra:** move ng add into @liquid-js/lyra, the package to start from ([ac4a629](https://github.com/Liquid-JS/lyra/commit/ac4a6294e87973c485fe777061806116c235afe8))
+
+### Performance Improvements
+
+* **docs:** fetch the example gallery's first picture ahead of the page's code ([090a84b](https://github.com/Liquid-JS/lyra/commit/090a84b4db91edc9995eece160950d0bb8003671))
+
 # [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
 
 ### Bug Fixes
