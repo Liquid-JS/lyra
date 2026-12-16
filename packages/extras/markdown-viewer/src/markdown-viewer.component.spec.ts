@@ -124,6 +124,18 @@ describe('NbMarkdownViewerComponent', () => {
         )
     })
 
+    it('should scroll a code block whose lines are longer than it, inside it', async () => {
+        await setup('browser')
+
+        element.style.width = '12rem'
+        host.markdown.set('```\nconst aVeryLongName = anotherVeryLongName.withAVeryLongMethod(andAnArgument)\n```')
+        await render(fixture)
+        const pre = element.querySelector('pre') as HTMLElement
+        expect(pre.getBoundingClientRect().width).toBeLessThanOrEqual(192.5)
+        expect(pre.scrollWidth).toBeGreaterThan(pre.clientWidth)
+        expect(getComputedStyle(pre).overflowX).toBe('auto')
+    })
+
     it('should show new markdown', async () => {
         await setup('browser')
 

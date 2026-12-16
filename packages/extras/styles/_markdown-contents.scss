@@ -54,8 +54,10 @@
                 border-inline-start-color: var(--border-basic-color-4);
             }
 
-            // Code is a shade off the page, which the editor, whose text has a field's background, picks.
+            // Code is a shade off the page, which the editor, whose text has a field's background, picks. Lines longer
+            // than the block scroll in it, rather than run past it.
             pre {
+                overflow-x: auto;
                 background-color: var(--nb-markdown-code-background, var(--background-basic-color-2));
             }
 
