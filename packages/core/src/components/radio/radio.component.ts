@@ -341,7 +341,7 @@ export class NbRadioComponent<T = unknown> {
     // The state the radio renders with: its own, or its group's.
     readonly isChecked = computed(() => (this.group ? this.group.selectedValue() === this.value() : this.checkedState()))
     readonly resolvedName = computed(() => (this.group ? this.group.resolvedName() : this.name()))
-    readonly isDisabled = computed(() => this.group?.isDisabled() ?? this.disabled())
+    readonly isDisabled = computed(() => this.group?.isDisabled() || this.disabled())
     readonly resolvedStatus = computed(() => (this.group ? (this.group.validationStatus() ?? this.status() ?? this.group.status()) : (this.status() ?? 'basic')))
     readonly resolvedSize = computed(() => (this.group ? this.group.size() : this.size()))
 

@@ -121,7 +121,7 @@ export class NbRadioGroupComponent<T = unknown> implements ControlValueAccessor 
     /** The radios' native name: `name`, or the group's own. */
     readonly resolvedName = computed(() => this.name() || this.ownName)
 
-    /** Disables the radios. Unset by default, which leaves each radio's own `disabled`. */
+    /** Disables the radios; otherwise, as by default, each radio's own `disabled` applies. */
     readonly disabled = input<boolean | undefined, NbBooleanInput>(undefined, { transform: convertToBoolProperty })
 
     protected readonly validation = inject(NbValidationRef, { self: true, optional: true })

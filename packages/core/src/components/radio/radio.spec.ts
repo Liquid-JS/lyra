@@ -432,3 +432,27 @@ describe('NbRadioComponent checkedChange', () => {
         fixture.destroy()
     })
 })
+
+@Component({
+    template: `
+    <nb-radio-group name="enabled" [formControl]="control">
+      <nb-radio value="1" />
+      <nb-radio value="2" disabled />
+    </nb-radio-group>
+  `,
+    imports: [NbRadioComponent, NbRadioGroupComponent, ReactiveFormsModule]
+})
+class NbEnabledFormRadioGroupComponent {
+    readonly control = new FormControl('1')
+    readonly radios = viewChildren(NbRadioComponent)
+}
+
+describe('NbRadioGroupComponent bound to an enabled form control', () => {
+    it('should keep a radio\'s own disabled', async () => {
+        const fixture = TestBed.configureTestingModule({ providers: [provideNbTheme()] }).createComponent(NbEnabledFormRadioGroupComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        expect(fixture.componentInstance.radios().map((radio) => !!radio.isDisabled())).toEqual([false, true])
+    })
+})
