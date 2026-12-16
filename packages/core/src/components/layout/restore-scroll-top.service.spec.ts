@@ -19,6 +19,18 @@ class TestBootstrapComponent {}
 })
 class TestComponent {}
 
+// Starts listening as it's made, as a layout does, e.g. on a page the router opens.
+const madeSpy = vi.fn()
+@Component({
+    template: '',
+    imports: [RouterModule]
+})
+class ListeningComponent {
+    constructor() {
+        TestBed.inject(NbRestoreScrollTopHelper).shouldRestore().subscribe(madeSpy)
+    }
+}
+
 describe('NbRestoreScrollTopHelper', () => {
     beforeEach(() => {
         TestBed.resetTestingModule()
@@ -27,7 +39,8 @@ describe('NbRestoreScrollTopHelper', () => {
             imports: [
                 RouterModule.forRoot([
                     { path: '', component: TestComponent },
-                    { path: 'about', component: TestComponent }
+                    { path: 'about', component: TestComponent },
+                    { path: 'listening', component: ListeningComponent }
                 ]),
                 TestComponent, TestBootstrapComponent
             ],
@@ -102,6 +115,13 @@ describe('NbRestoreScrollTopHelper', () => {
         expect(spy).toHaveBeenCalledTimes(1)
         await router.navigate(['/'], { scroll: 'after-transition' })
         expect(spy).toHaveBeenCalledTimes(2)
+    })
+
+    it('should trigger when it starts listening as the router opens another page, e.g. a layout on that page', async () => {
+        madeSpy.mockClear()
+        await router.navigate(['about'])
+        await router.navigate(['listening'])
+        expect(madeSpy).toHaveBeenCalledTimes(1)
     })
 
     it('should not trigger for a fragment alone when it starts listening after a navigation, e.g. a layout made later', async () => {

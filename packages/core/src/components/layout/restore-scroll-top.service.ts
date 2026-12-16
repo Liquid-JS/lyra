@@ -28,11 +28,22 @@ export class NbRestoreScrollTopHelper {
                 filter((event) => event instanceof NavigationEnd),
                 // The navigation that ends is still the router's current one.
                 map((event) => ({ url: event.url, manual: this.router.currentNavigation()?.extras.scroll === 'manual' })),
-                startWith(this.router.navigated ? { url: this.router.url, manual: false } : undefined),
+                startWith(this.startingPage()),
                 pairwise(),
                 map(([prev, current]) => !current?.manual && this.pageChanged(prev?.url, current?.url ?? '')),
                 filter((res) => !!res)
             )
+    }
+
+    // The page it starts on: made while the router opens a page, e.g. a layout on it, the one the router leaves, as the
+    // router's own URL is already the new one's.
+    private startingPage(): { url: string, manual: boolean } | undefined {
+        const navigation = this.router.currentNavigation()
+        if (navigation) {
+            const left = navigation.previousNavigation?.finalUrl
+            return left ? { url: this.router.serializeUrl(left), manual: false } : undefined
+        }
+        return this.router.navigated ? { url: this.router.url, manual: false } : undefined
     }
 
     private pageChanged(prev: string | undefined, current: string) {
