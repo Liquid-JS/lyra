@@ -642,6 +642,16 @@ Once the user is through, e.g. after a booking, `finished` shows every step comp
 <nb-stepper [finished]="booked()">…</nb-stepper>
 ```
 
+Going back to a step keeps the steps after it completed. To start over, e.g. when the user cancels a booking,
+`reset()` goes back to the first step and clears every step and its `stepControl`:
+```ts
+readonly stepper = viewChild.required(NbStepperComponent)
+
+cancel() {
+  this.stepper().reset()
+}
+```
+
 On a narrow screen, up to 576 px wide, a horizontal stepper shows only the current step's label, under the steps'
 indexes, so any number of steps fits across a phone; the other labels are still there for assistive technologies.
 `compact="false"` keeps every label, for a few short ones:

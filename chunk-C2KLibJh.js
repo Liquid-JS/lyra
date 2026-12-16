@@ -1,0 +1,1 @@
+import{t as u}from"./chunk-Ckf_fKK9.js";import"./chunk-B4AElM08.js";import"./chunk-2ExrkMG1.js";import"./main-KN54QSWY.js";export{u as SidebarCompactedComponent};

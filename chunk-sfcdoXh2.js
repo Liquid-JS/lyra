@@ -1,1 +1,0 @@
-import{n as vt,t as qn}from"./chunk-aBtEfnu7.js";import{h as Ot}from"./chunk-DEKEsCN1.js";import{$o as r$1,es as s}from"./main-267S7MZB.js";function r(f){let t=this;t.compiler=a;function a(s$1){return Ot(s$1,s(r$1(r$1({},t.data(`settings`)),f),{extensions:t.data(`toMarkdownExtensions`)||[]}))}}var w=qn().use(vt).use(r).freeze();export{w as t};

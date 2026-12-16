@@ -2,7 +2,8 @@
 
 Lyra's [design kit](docs/guides/design-kit) comes with a Sketch plugin whose scripts an agent, or a script runner, uses
 to design through Sketch's plugin API: apply a theme, check a design, place and change the kit's symbols. A run-code
-tool, e.g. a design tool's MCP server, runs them with `require()`, from `Contents/Sketch/` in the plugin.
+tool, e.g. a design tool's MCP server, runs them with `require()`, from `Contents/Sketch/` in the plugin. The kit, its
+plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](docs/guides/design-kit#get-the-kit) lists.
 
 **Before you start**, what costs scripts the most time:
 

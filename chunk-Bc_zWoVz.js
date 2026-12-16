@@ -1,0 +1,1 @@
+import{at as rt}from"./main-KN54QSWY.js";var i=[rt()];export{i as providers};

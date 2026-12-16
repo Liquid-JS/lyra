@@ -8,6 +8,29 @@ variables and its typography as text styles. It's for Sketch; Figma and Penpot f
 style to the inputs it stands for, each colour variable to its CSS variable. Developers and agents use it to turn a
 design into Angular.
 
+## Get the kit
+
+<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.21/Lyra-design-kit.zip">Download the design kit</a></p>
+
+`Lyra-design-kit.zip` is one folder with everything the kit needs, and a README that says what each file is and where
+to start:
+
+- **Lyra design kit.sketch**: the kit, for Sketch 2026.3 or later. Save it where you keep your designs, open it, and
+  add it as a library in Sketch's Settings › Libraries.
+- **Lyra design kit.sketchplugin**: the kit's plugin, with **Lyra › Apply theme**, **Check design**, **Mirror for right
+  to left**, **Unwrap starters** and **Update from kit**. Double-click it to install it.
+- **lyra-kit.json**: the map to code, for developers and agents.
+- **tokens.json**: the default theme's variables as design tokens, in the W3C format, for other tools.
+- **LICENSE.txt**: the licence.
+
+Each Lyra release has the kit as it is at that version, on its [GitHub release](https://github.com/Liquid-JS/lyra/releases),
+with `lyra-kit.json` and `tokens.json` on their own too, for tools that fetch them. The button downloads the kit for
+22.0.0-alpha.21, the version these docs are for, from [v22.0.0-alpha.21](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.21).
+
+The kit is free to use under the MIT License, as Lyra is. The Lyra name and icon aren't part of it: a kit or product
+made from it may say it's based on Lyra, but not use them as its own. `LICENSE.txt` has the licence in full, with the
+notices for Eva Icons and Nebular, which the kit's icons and components come from.
+
 **A first screen, in short:**
 
 1. Apply your theme to your copy of the kit, as [Your brand](#your-brand) says, and add the kit as a library.
@@ -90,7 +113,9 @@ Swapping keeps your overrides wherever the new symbol has a layer of the same na
 Components that take their container's width in code, such as inputs, list items and alerts, stretch when you resize
 them: give each the width of its column as you place it, its `frame.width` in `placeSymbols` in a script. Buttons, tags and badges
 grow with their text, so resizing one doesn't widen it: a button as wide as its container, e.g. a phone's main action,
-is `Button/…/Full Width`, `fullWidth` in code, which you unwrap a starter to with a `width`. Texts that wrap in code,
+is `Button/…/Full Width`, `fullWidth` in code, which you unwrap a starter to with a `width`. A button group across a row
+is `Button Group/…/Full Width`, or toggles of your own set side by side, each `Button Group Toggle/…/Full Width` an equal
+share of the row, as code shares it: the group's `fullWidth`. Texts that wrap in code,
 such as a toast's message, a field's hint or a textarea's value, wrap at the width you give them; draw a textarea as
 tall as its text where it grows with its value, `nbAutosize` in code, or taller, where it keeps its rows and scrolls a
 longer value. Where a component lays its content out by its

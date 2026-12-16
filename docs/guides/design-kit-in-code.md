@@ -2,7 +2,8 @@
 
 How a design made with Lyra's [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md) becomes an Angular app: its theme as files, each
 screen's outline, and `lyra-kit.json`, the map from the kit's symbols and styles to Lyra's components, inputs and CSS
-variables.
+variables. The designer hands over the design file; `lyra-kit.json` and the plugin are on the kit's release, as [Get
+the kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#get-the-kit) lists.
 
 **From a design to code, in short:**
 

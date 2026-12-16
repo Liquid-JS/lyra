@@ -1,0 +1,1 @@
+import{W as ot}from"./main-KN54QSWY.js";var i=[ot()];export{i as providers};

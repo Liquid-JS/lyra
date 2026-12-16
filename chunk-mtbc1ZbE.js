@@ -1,0 +1,1 @@
+import{t as ie}from"./chunk-BpipxaRK.js";import"./main-KN54QSWY.js";export{ie as NbQrCodeComponent};
