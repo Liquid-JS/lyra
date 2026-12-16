@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.22](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.21...v22.0.0-alpha.22) (2026-12-16)
+
+### Bug Fixes
+
+* **design-kit:** name the kit's one-command build build-kit, so yarn build doesn't run it ([44da5a2](https://github.com/Liquid-JS/lyra/commit/44da5a2ce5707f8f8f97942d01b1f8e95dd08e32))
+* **design-kit:** name the repository when putting the kit on its GitHub release ([728dad7](https://github.com/Liquid-JS/lyra/commit/728dad7f9b4aac120ad337dd8600783cf4694db8))
+
+### Features
+
+* **core:** name an overlay's corner by the edge it lines up with, as Floating UI does ([855e3d3](https://github.com/Liquid-JS/lyra/commit/855e3d3f75ee9c18a1c639aebd00c774b505ff4a))
+
 # [22.0.0-alpha.21](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.20...v22.0.0-alpha.21) (2026-12-16)
 
 ### Bug Fixes
