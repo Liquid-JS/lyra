@@ -52,6 +52,22 @@ export function getLyraPeerDependencyVersion(packageName: string): string {
     return range
 }
 
+/**
+ * The range to add `@angular/cdk` at: the project's own Angular major, e.g. `^22.0.0` for `@angular/core` `^22.3.0`,
+ * as the CDK's versions follow Angular's. Core's peer range, which its build records, is only for a project that names
+ * no `@angular/core`: a release that changes core's peers needn't bump this package. `undefined` keeps the project's
+ * `@angular/cdk` when it's already of that major.
+ */
+export function angularCdkRange(tree: Tree): string | undefined {
+    const packageJson = tree.exists(packageJsonName) ? readPackageJson(tree) : undefined
+    const major = (range?: string) => /(\d+)\./.exec(range ?? '')?.[1]
+    const angular = major(packageJson?.dependencies?.['@angular/core'])
+    if (!angular) {
+        return getLyraPeerDependencyVersion('@angular/cdk')
+    }
+    return major(packageJson?.dependencies?.['@angular/cdk']) === angular ? undefined : `^${angular}.0.0`
+}
+
 /** The version of a dependency in the project's `package.json`; throws when there's no such dependency. */
 export function getDependencyVersionFromPackageJson(tree: Tree, packageName: string): string {
     if (!tree.exists(packageJsonName)) {

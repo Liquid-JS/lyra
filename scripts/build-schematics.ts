@@ -10,7 +10,8 @@ import { dirname, join, relative, sep } from 'node:path'
  * It records the data `ng add` needs beside the schematics, as it runs before any other Lyra package is installed:
  * the version each Lyra package has in this build (`lyra-packages.json`), to add them at, since a release only bumps
  * the packages it changes and a range of the whole major line would let npm install whatever its `latest` tag points
- * at; and core's peer dependencies (`core-peer-dependencies.json`), to add `@angular/cdk` at the range core asks.
+ * at; and core's peer dependencies (`core-peer-dependencies.json`), for `@angular/cdk` in a project that names no
+ * `@angular/core`, whose major it otherwise follows.
  */
 const source = join('packages', 'lyra')
 const out = join('dist', 'lyra')

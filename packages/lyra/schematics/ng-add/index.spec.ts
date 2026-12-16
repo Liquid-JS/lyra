@@ -138,12 +138,32 @@ describe('ng-add', () => {
             tree = await runNgAddSchematic()
         })
 
-        it('should add @angular/cdk in package.json', () => {
+        it('should add @angular/cdk in package.json, at the project\'s Angular major', () => {
             const dependencies = getPackageDependencies(tree)
-            const angularCdkVersion = require('../../../../packages/core/package.json').peerDependencies['@angular/cdk']
+            const angularMajor = /(\d+)\./.exec(dependencies['@angular/core'])?.[1]
 
-            expect(dependencies['@angular/cdk']).toBeDefined()
-            expect(dependencies['@angular/cdk']).toBe(angularCdkVersion)
+            expect(angularMajor).toBeDefined()
+            expect(dependencies['@angular/cdk']).toBe(`^${angularMajor}.0.0`)
+        })
+
+        it('should keep the project\'s @angular/cdk of its Angular major, and replace one of another', async () => {
+            const packageJson = JSON.parse(appTree.readText('/package.json'))
+            const angularMajor = Number(/(\d+)\./.exec(packageJson.dependencies['@angular/core'])?.[1])
+            for (const [cdk, expected] of [[`~${angularMajor}.1.2`, `~${angularMajor}.1.2`], [`^${angularMajor - 1}.0.0`, `^${angularMajor}.0.0`]]) {
+                appTree.overwrite('/package.json', JSON.stringify({ ...packageJson, dependencies: { ...packageJson.dependencies, '@angular/cdk': cdk } }))
+                const result = await runNgAddSchematic()
+                expect(getPackageDependencies(result)['@angular/cdk']).toBe(expected)
+            }
+        })
+
+        it('should add @angular/cdk at core\'s peer range to a project without @angular/core', async () => {
+            const packageJson = JSON.parse(appTree.readText('/package.json'))
+            delete packageJson.dependencies['@angular/core']
+            appTree.overwrite('/package.json', JSON.stringify(packageJson))
+            const result = await runNgAddSchematic()
+            const corePeer = require('../../../../packages/core/package.json').peerDependencies['@angular/cdk']
+
+            expect(getPackageDependencies(result)['@angular/cdk']).toBe(corePeer)
         })
 
         it('should add @liquid-js/lyr-core in package.json', () => {
