@@ -1,4 +1,5 @@
 @use "../../styles/theming" as *;
+@use "../../styles/global/breakpoints" as *;
 
 @mixin nb-datepicker-theme {
     $border: nb-theme(datepicker-border-width) nb-theme(datepicker-border-style) nb-theme(datepicker-border-color);
@@ -52,6 +53,38 @@
         .picker-title {
             height: nb-theme(timepicker-title-height);
             padding: nb-theme(timepicker-title-padding);
+        }
+
+        // On a phone, where the time doesn't fit beside the days, it's under them: as wide as the calendar, and a few
+        // hours high.
+        @include media-breakpoint-down(is) {
+            .picker-body {
+                flex-direction: column;
+            }
+
+            // The line between it and the days is its title's, or without a title, its columns' header's.
+            .timepicker-section {
+                @include nb-ltr(border-left, none);
+                @include nb-rtl(border-right, none);
+
+                .picker-title {
+                    border-top: $border;
+
+                    &:empty {
+                        display: none;
+                    }
+                }
+
+                &.timepicker-single-column-width,
+                &.timepicker-multiple-column-width {
+                    width: auto;
+                }
+
+                nb-card.nb-timepicker-container {
+                    flex: none;
+                    height: calc(#{nb-theme(timepicker-header-cell-height)} + 4 * #{nb-theme(timepicker-cell-height)});
+                }
+            }
         }
     }
 }

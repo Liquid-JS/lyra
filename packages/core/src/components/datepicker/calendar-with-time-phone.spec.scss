@@ -1,0 +1,29 @@
+// The default theme's date-time picker, with its calendar and time columns, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "datepicker-container.component.theme" as datepicker;
+@use "../calendar/calendar.component.theme" as calendar;
+@use "../calendar-kit/calendar-kit.theme" as kit;
+@use "../timepicker/timepicker.component.theme" as timepicker;
+@use "../card/card.component.theme" as card;
+@use "../list/list.component.theme" as list;
+@use "../button/button.component.theme" as button;
+@use "../icon/icon.component.theme" as icon;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include card.nb-card-theme;
+    @include list.nb-list-theme;
+    @include button.nb-buttons-theme;
+    @include icon.nb-icon-theme;
+    @include calendar.nb-calendar-theme;
+    @include kit.nb-calendar-kit-theme;
+    @include timepicker.nb-timepicker-theme;
+    @include datepicker.nb-datepicker-theme;
+}
+
+// Sized by their borders, as Lyra's global styles size every element.
+.calendar-with-time-host * {
+    box-sizing: border-box;
+}
