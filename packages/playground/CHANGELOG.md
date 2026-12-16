@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
+
+### Bug Fixes
+
+* **playground:** correct the examples' texts, labels and missing parts ([dbb66f9](https://github.com/Liquid-JS/lyra/commit/dbb66f9dbcc79eedb8189650588523c9eee7ac83))
+* **playground:** fit the examples into a phone's width ([0f88f90](https://github.com/Liquid-JS/lyra/commit/0f88f90850ff5e924faa570bef892268798058c4))
+* **playground:** fold the showcase headers' links into More when they don't fit ([278dbf0](https://github.com/Liquid-JS/lyra/commit/278dbf0946645c91e06c470159fa5ac83cd626eb))
+
+### Features
+
+* **core:** let tabsets scroll, fold tabs into a More menu, or wrap them, as overflow says ([4c24c1e](https://github.com/Liquid-JS/lyra/commit/4c24c1eb2fe16de969e86ff27aca1d42c6a12fa3))
+* **docs:** show the infinite lists, responsive tree grid and markdown templates in their pages ([a540139](https://github.com/Liquid-JS/lyra/commit/a540139af670f58d09389c2e11e8b8afcda3a448))
+* **docs:** show the layout, sidebar and context menu examples in their pages ([ce357a8](https://github.com/Liquid-JS/lyra/commit/ce357a8ca2712e8eb5e7ac3e301522ac58634ce5))
+
 # [22.0.0-alpha.19](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.18...v22.0.0-alpha.19) (2026-12-15)
 
 ### Features

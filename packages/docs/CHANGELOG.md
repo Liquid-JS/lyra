@@ -3,6 +3,34 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
+
+### Bug Fixes
+
+* **docs:** bundle routed examples' components rather than load them as their routers start ([cb31e7a](https://github.com/Liquid-JS/lyra/commit/cb31e7a24387249f1b7bf74c26883ee9dc6f989e))
+* **docs:** keep the docs page's layout styles out of the examples in it ([784441b](https://github.com/Liquid-JS/lyra/commit/784441b284c133f25c0475f7e3d7af6d4d6f77ad))
+* **docs:** keep the footer clear of the page's right column on wide screens ([f7f1b75](https://github.com/Liquid-JS/lyra/commit/f7f1b7545102048329468574a8158a0272c3e852))
+* **docs:** serve the playground and the framed examples as pages, not as not found ([f77c16b](https://github.com/Liquid-JS/lyra/commit/f77c16b12b9f5ddc0c109eb13969931ca08518a4))
+* **docs:** show the code view's active tab on its own background ([0fc38c7](https://github.com/Liquid-JS/lyra/commit/0fc38c7845e3f3ebdc0cf45985e5d2bee7904eb6))
+* **docs:** size the theme editor's device screens in CSS, so the server-rendered page fits ([9cfd360](https://github.com/Liquid-JS/lyra/commit/9cfd360f840d2c23b290fa03c67f2b42b9d0132c))
+
+### Features
+
+* **core:** let tabsets scroll, fold tabs into a More menu, or wrap them, as overflow says ([4c24c1e](https://github.com/Liquid-JS/lyra/commit/4c24c1eb2fe16de969e86ff27aca1d42c6a12fa3))
+* **docs:** show an example's dialogs, windows and toasts in the example ([c0e8f48](https://github.com/Liquid-JS/lyra/commit/c0e8f48b17f64139c8e97d9aceb95e26335f3957))
+* **docs:** show the infinite lists, responsive tree grid and markdown templates in their pages ([a540139](https://github.com/Liquid-JS/lyra/commit/a540139af670f58d09389c2e11e8b8afcda3a448))
+* **docs:** show the layout, sidebar and context menu examples in their pages ([ce357a8](https://github.com/Liquid-JS/lyra/commit/ce357a8ca2712e8eb5e7ac3e301522ac58634ce5))
+* **docs:** show the navigating examples in their pages, with a router of their own or none ([4a2e31d](https://github.com/Liquid-JS/lyra/commit/4a2e31d1751958486fcca2fadeb16ae5a19b3596))
+* **docs:** show the search examples in the page, their field over the example alone ([e295c43](https://github.com/Liquid-JS/lyra/commit/e295c43d256ccc1ebde93f143aee91ed63c98848))
+* **docs:** show the theme select example in its page, with a theme service of its own ([91acf7f](https://github.com/Liquid-JS/lyra/commit/91acf7f5f054eb9aac8b96b29da2e7fd07c4e275))
+
+### Performance Improvements
+
+* **docs:** bundle each page's examples and their code with the page ([32a6a8d](https://github.com/Liquid-JS/lyra/commit/32a6a8da5ad6d71307d052c6e4d60d788012e70a))
+* **docs:** generate each docs page with what it shows, rather than load the API data ([3be1b72](https://github.com/Liquid-JS/lyra/commit/3be1b726cf057028700422a5fa5acc994873d942))
+* **docs:** open the home page without loading the API data ([e82007c](https://github.com/Liquid-JS/lyra/commit/e82007cdfca73ea09a3c4014a02c3fe752f02d33))
+* **docs:** prerender the playground's first page, and load its code with its own API data ([9c89112](https://github.com/Liquid-JS/lyra/commit/9c89112e9052bcfafdd8d57ac3208355e1b4fae3))
+
 # [22.0.0-alpha.19](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.18...v22.0.0-alpha.19) (2026-12-15)
 
 ### Features

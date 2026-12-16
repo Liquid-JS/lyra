@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
+
+### Bug Fixes
+
+* **core:** centre a compacted sidebar's menu icons at their full size ([adae3a6](https://github.com/Liquid-JS/lyra/commit/adae3a65f46d39f8407959932cb869a1c09ebeee))
+* **core:** define the date-time picker's adapter beside it, so loading the date picker first works ([2d6a3c6](https://github.com/Liquid-JS/lyra/commit/2d6a3c6f2b4d65296d7037a872b0b452a63b241d))
+* **core:** fit a calendar, its arrows and its title's year into a narrow row ([3aa6dac](https://github.com/Liquid-JS/lyra/commit/3aa6dacc520f7660de3ca2f05cc0e43aa3d0c1b8))
+* **core:** fit a compact stepper's steps across a phone's card ([79c71b8](https://github.com/Liquid-JS/lyra/commit/79c71b8f886e236f0a7eed958c3df20e1d81b720))
+* **core:** keep a radio's own disabled when its group's form control is enabled ([e054b66](https://github.com/Liquid-JS/lyra/commit/e054b66ceb91e16809e95bea45f5a1293c599851))
+* **core:** keep a select's wrapped chips off its edges ([70dc118](https://github.com/Liquid-JS/lyra/commit/70dc11888992bd39c5edf996f73de5d707cccbdc))
+* **core:** keep the focus in a modal dialog opened without autoFocus ([faab8ca](https://github.com/Liquid-JS/lyra/commit/faab8ca54c70b2f926838116dc6204bbd1c197d6))
+* **core:** keep the table of contents' section while an overlay blocks scrolling ([1f3cf74](https://github.com/Liquid-JS/lyra/commit/1f3cf741d43d9d983395a4b71b4171206259d0d2))
+* **core:** let the list page tracker render on a server ([851e027](https://github.com/Liquid-JS/lyra/commit/851e0273c017343eb371a1e732e36618b22585dd))
+* **core:** name the select's and autocomplete's lists, and the dialog by its title ([4297272](https://github.com/Liquid-JS/lyra/commit/4297272303ad805e1369f8c6da5ade62c5690657))
+* **core:** narrow an input group's fields and selects to fit its container ([11a6e44](https://github.com/Liquid-JS/lyra/commit/11a6e44e0227e56894e4bd6955207f5e64ab7491))
+* **core:** open and close tree grid rows in one smooth motion, with what's under them ([48b28ed](https://github.com/Liquid-JS/lyra/commit/48b28ed6bbe7ed4342d3cdcd007b2b1ac9a8d313))
+* **core:** scroll a time picker's columns from the first touch ([4a221f7](https://github.com/Liquid-JS/lyra/commit/4a221f78e7c6082e48774a6448bb22c286a85c1c))
+* **core:** scroll a toc heading in its scrolling element alone, not the page around it ([34141d6](https://github.com/Liquid-JS/lyra/commit/34141d63d03f040d147a2f5811697f690f4896fb))
+* **core:** select a menu's items from the address of the router it's under ([0482598](https://github.com/Liquid-JS/lyra/commit/0482598acf6f35515fb75de6d60fc4e764383f6c))
+* **core:** show a date-time picker's time under its days on a phone ([bc93cba](https://github.com/Liquid-JS/lyra/commit/bc93cba1e150d91660a05105d91b17b7c5715e9f))
+* **core:** show a select's value on the server when its options arrive after the value ([65e9961](https://github.com/Liquid-JS/lyra/commit/65e996139612aa6e5a4efd872e1a0c5fefab4a35))
+* **core:** show a server-rendered responsive sidebar by its breakpoints until the width is known ([6947c67](https://github.com/Liquid-JS/lyra/commit/6947c678425ff9f8b03764ae4159d766b91d8bb5))
+* **core:** show a swatch group's More button on a card or the page ([ca3b4de](https://github.com/Liquid-JS/lyra/commit/ca3b4de5f90087407487cf59687d910ab39281df))
+* **core:** size the search's animations by its overlay container rather than the viewport ([77756e2](https://github.com/Liquid-JS/lyra/commit/77756e2dffe3182162cdf2379e41d69d850bea51))
+
+### Features
+
+* **core:** let tabsets scroll, fold tabs into a More menu, or wrap them, as overflow says ([4c24c1e](https://github.com/Liquid-JS/lyra/commit/4c24c1eb2fe16de969e86ff27aca1d42c6a12fa3))
+* make the date, time and colour pickers' fields comboboxes that open a dialog ([f0ee356](https://github.com/Liquid-JS/lyra/commit/f0ee356668eea6373aa53485453c53f2f52c5c02))
+
 # [22.0.0-alpha.19](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.18...v22.0.0-alpha.19) (2026-12-15)
 
 ### Features

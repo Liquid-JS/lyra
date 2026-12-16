@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
+
+### Bug Fixes
+
+* **extras:** leave a markdown editor's text its room on a phone ([bef4227](https://github.com/Liquid-JS/lyra/commit/bef42271da7815653dd2cc196ab8732256228d55))
+* **extras:** scroll a markdown code block's long lines inside it ([e83f35e](https://github.com/Liquid-JS/lyra/commit/e83f35eac0a50833ef70532524400d006b2a9470))
+
+### Features
+
+* make the date, time and colour pickers' fields comboboxes that open a dialog ([f0ee356](https://github.com/Liquid-JS/lyra/commit/f0ee356668eea6373aa53485453c53f2f52c5c02))
+
 # [22.0.0-alpha.19](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.18...v22.0.0-alpha.19) (2026-12-15)
 
 ### Features

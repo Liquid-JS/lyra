@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
+
+### Features
+
+* **core:** let tabsets scroll, fold tabs into a More menu, or wrap them, as overflow says ([4c24c1e](https://github.com/Liquid-JS/lyra/commit/4c24c1eb2fe16de969e86ff27aca1d42c6a12fa3))
+
 # [22.0.0-alpha.19](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.18...v22.0.0-alpha.19) (2026-12-15)
 
 ### Features
