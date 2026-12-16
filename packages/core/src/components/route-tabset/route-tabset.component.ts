@@ -6,7 +6,7 @@ import { filter } from 'rxjs/operators'
 
 import { NbBadgeComponent } from '../badge/badge.component'
 import { belowBreakpoint } from '../shared/breakpoint'
-import { scrollEdges } from '../shared/scroll-edges'
+import { scrollEdges, scrollIntoRow } from '../shared/scroll-edges'
 import { overflowMore } from '../shared/overflow-more'
 import type { NbTabsetOverflow } from '../tabset/tabset.component'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
@@ -318,10 +318,16 @@ export class NbRouteTabsetComponent {
             )
             .subscribe(({ item }) => this.selectTab(item.data as NbRouteTab))
 
-        // On one line, the active tab is in view once the router has gone to its route.
+        // On one line, the active tab is in view once the router has gone to its route; the page doesn't move.
         this.router.events.pipe(filter((event) => event instanceof NavigationEnd), takeUntilDestroyed()).subscribe(() => {
             if (this.overflowing() === 'scroll') {
-                afterNextRender(() => this.hostElement.nativeElement.querySelector('.route-tab.active')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }), { injector: this.injector })
+                afterNextRender(() => {
+                    const list = this.list()?.nativeElement
+                    const active = this.hostElement.nativeElement.querySelector('.route-tab.active')
+                    if (list && active) {
+                        scrollIntoRow(list, active)
+                    }
+                }, { injector: this.injector })
             }
         })
     }

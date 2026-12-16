@@ -72,3 +72,22 @@ export function scrollEdges(row: () => HTMLElement | undefined): NbScrollEdges {
         }
     }
 }
+
+/**
+ * Scrolls a row sideways just enough to show one of its items, as `scrollIntoView` with `nearest` would, but only the
+ * row: the page and whatever else it's in stay where they are.
+ */
+export function scrollIntoRow(row: HTMLElement, item: Element) {
+    // A server's document, which a page prerenders in, measures nothing.
+    if (typeof item.getBoundingClientRect !== 'function') {
+        return
+    }
+    const box = item.getBoundingClientRect()
+    const start = row.getBoundingClientRect().left + row.clientLeft
+    const end = start + row.clientWidth
+    if (box.left < start) {
+        row.scrollLeft += box.left - start
+    } else if (box.right > end) {
+        row.scrollLeft += box.right - end
+    }
+}

@@ -80,6 +80,19 @@ class RouteResponsiveTestComponent {
     ]
 }
 
+const DAYS = ['Monday 23', 'Tuesday 24', 'Wednesday 25', 'Thursday 26', 'Friday 27', 'Saturday 28', 'Sunday 29']
+
+@Component({
+    template: `
+    <div style="height: 3000px"></div>
+    <nb-route-tabset [tabs]="tabs" outlet="false" style="width: 12rem" />
+  `,
+    imports: [NbRouteTabsetComponent]
+})
+class RouteBelowTestComponent {
+    readonly tabs: NbRouteTab[] = DAYS.map((title, day) => ({ title, route: `/day/${day}` }))
+}
+
 describe('nb-route-tabset', () => {
     it('should isolate the direction of the tab titles', () => {
         TestBed.configureTestingModule({ providers: [provideRouter([])] })
@@ -128,6 +141,23 @@ describe('nb-route-tabset', () => {
         await TestBed.inject(Router).navigateByUrl('/archive/12')
         fixture.detectChanges()
         expect(active()).toEqual(['Archive'])
+    })
+
+    it('should scroll only its tabs to the active one, not the page they are in', async () => {
+        TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'day/:day', children: [] }])] })
+        const fixture = TestBed.createComponent(RouteBelowTestComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const page = document.scrollingElement as HTMLElement
+        page.scrollTop = 0
+
+        await TestBed.inject(Router).navigateByUrl(`/day/${DAYS.length - 1}`)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        expect((fixture.nativeElement.querySelector('.route-tabset') as HTMLElement).scrollLeft).toBeGreaterThan(0)
+        expect(page.scrollTop).toBe(0)
+        fixture.destroy()
     })
 
     it('should leave out its outlet when the tabs are navigation alone', () => {

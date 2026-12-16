@@ -26,7 +26,7 @@ import { NgTemplateOutlet } from '@angular/common'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { nbSwipeAcross } from '../shared/swipe-across'
-import { scrollEdges } from '../shared/scroll-edges'
+import { scrollEdges, scrollIntoRow } from '../shared/scroll-edges'
 import { overflowMore } from '../shared/overflow-more'
 import { NbContextMenuDirective } from '../context-menu/context-menu.directive'
 import { NbMenuItem, NbMenuService } from '../menu/menu.service'
@@ -403,9 +403,10 @@ export class NbTabsetComponent implements AfterContentInit {
         if (!selectedTab.disabled()) {
             this.tabs().forEach((tab) => tab.isActive.set(tab === selectedTab))
             this.tabChange.emit(selectedTab)
-            // On one line, the selected tab is in view, as the tabs scroll rather than wrap.
-            if (this.overflow() === 'scroll') {
-                this.hostElement.nativeElement.querySelector(`[id="${selectedTab.labelId}"]`)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+            // On one line, the selected tab is in view, as the tabs scroll rather than wrap; the page doesn't move.
+            const label = this.hostElement.nativeElement.querySelector(`[id="${selectedTab.labelId}"]`)
+            if (this.overflow() === 'scroll' && label) {
+                scrollIntoRow(this.list().nativeElement, label)
             }
         }
     }
