@@ -34,6 +34,26 @@ interface MarkdownPage {
     text: string
 }
 
+/** Where the design kit's files are: a release of their own, whose files a rebuilt kit replaces, so the links last. */
+export const DESIGN_KIT_RELEASE = 'https://github.com/Liquid-JS/lyra/releases/tag/design-kit'
+const DESIGN_KIT_FILES = 'https://github.com/Liquid-JS/lyra/releases/download/design-kit/'
+
+/** What llms.txt lists before the pages: how to get Lyra, its code and its design kit, and its tools. */
+function resources(siteUrl: string): string[] {
+    const npm = (name: string) => `https://www.npmjs.com/package/@liquid-js/${name}`
+    return [
+        '## Resources',
+        '',
+        '- Install: `ng add @liquid-js/lyr-core` in an Angular CLI project; [Install Lyra](' + siteUrl + 'docs/guides/install-lyra.md) has the rest.',
+        `- Packages on npm: [@liquid-js/lyr-core](${npm('lyr-core')}) (components and themes), [@liquid-js/lyr-icons](${npm('lyr-icons')}), [@liquid-js/lyr-auth](${npm('lyr-auth')}), [@liquid-js/lyr-security](${npm('lyr-security')}), [@liquid-js/lyr-extras](${npm('lyr-extras')}) (charts, QR codes, markdown, pickers, masks)`,
+        '- Source, issues and releases: [github.com/Liquid-JS/lyra](https://github.com/Liquid-JS/lyra), MIT licensed',
+        `- Design kit for Sketch: [Lyra-design-kit.sketch](${DESIGN_KIT_FILES}Lyra-design-kit.sketch), its plugin [Lyra-design-kit.sketchplugin.zip](${DESIGN_KIT_FILES}Lyra-design-kit.sketchplugin.zip), [lyra-kit.json](${DESIGN_KIT_FILES}lyra-kit.json) (every symbol, style and colour variable mapped to code) and [tokens.json](${DESIGN_KIT_FILES}tokens.json) (the default theme as design tokens); [release notes](${DESIGN_KIT_RELEASE})`,
+        `- Tools in the browser: the [theme editor](${siteUrl}theme/theme-editor/) makes a theme and exports it as Sass, CSS variables or for the design kit; the [playground](${siteUrl}playground/) has every component's stories`,
+        `- Every page below in one file: [llms-full.txt](${siteUrl}llms-full.txt)`,
+        ''
+    ]
+}
+
 const FENCES: Record<string, string> = { '.ts': 'ts', '.html': 'html', '.scss': 'scss', '.css': 'css', '.json': 'json' }
 
 export function writeMarkdown(options: { dist: string, publicDir: string, structure: NgdAreaEntry[], siteUrl: string }): number {
@@ -222,7 +242,8 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
         '> An Angular UI library: components, themes as CSS variables, authentication and security, and a design kit for Sketch. Each page of its docs is here as Markdown, with its examples\' code and its API.',
         '',
         'Start with the install guide and the components\' pages. A component\'s page has its description, examples, inputs, outputs, methods and theme variables.',
-        ''
+        '',
+        ...resources(siteUrl)
     ]
     for (const area of structure) {
         const inArea = pages.filter((page) => page.area === area.name)
@@ -238,6 +259,10 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
         }
     }
     writeFileSync(join(dist, 'llms.txt'), lines.join('\n'))
+    // llms-full.txt: every page's Markdown in one file, in llms.txt's order, for tools that index the docs whole.
+    const full = structure.flatMap((area) => pages.filter((page) => page.area === area.name))
+        .map((page) => readFileSync(join(dist, `${page.route}.md`), 'utf8').trim())
+    writeFileSync(join(dist, 'llms-full.txt'), [lines.slice(0, 3).join('\n'), ...full].join('\n\n---\n\n') + '\n')
     return pages.length
 }
 
