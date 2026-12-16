@@ -58,6 +58,7 @@
         "design-kit:sketch": "yarn workspace design-kit sketch",
         "design-kit:manifest": "yarn workspace design-kit manifest",
         "design-kit:devices": "yarn workspace design-kit devices",
+        "design-kit:bundle": "yarn workspace design-kit bundle",
         "docs:prepare": "node scripts/docs/prepare.ts",
         "docs:example-pictures": "node scripts/docs/example-pictures.ts",
         "docs:home-devices": "node scripts/docs/home-devices.ts",
@@ -67,7 +68,8 @@
         "docs:build": "yarn docs:prepare && yarn workspace docs build --configuration production-wp --base-href /lyra/ && node scripts/docs/postbuild.ts",
         "docs:publish": "yarn docs:build && angular-cli-ghpages --dir=dist/docs --no-notfound --no-silent",
         "release": "lerna version --sync-workspace-lock",
-        "publish": "node scripts/publish.ts"
+        "publish": "node scripts/publish.ts",
+        "publish:design-kit": "node scripts/design-kit-release.ts"
     },
     "devDependencies": {
         "@angular-devkit/core": "^22.3.1",

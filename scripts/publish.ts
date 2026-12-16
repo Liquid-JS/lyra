@@ -2,6 +2,8 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { checkDesignKit, releaseVersion, uploadDesignKit } from './design-kit-release.ts'
+
 interface Manifest {
     name?: string
     version?: string
@@ -52,6 +54,9 @@ const hasStableRelease = (name: string) => {
  * prerelease of the other packages.
  *
  * Every build must have its package's current version, so a build from before the release isn't published.
+ *
+ * The release's GitHub release then gets the design kit, bundled for its version with `yarn design-kit:bundle`, which
+ * is checked first, so a release isn't published without its kit.
  */
 const sources = new Map(readManifests('packages').map((manifest) => [manifest.name, manifest.version]))
 const builds = readManifests('dist').filter(({ name, private: isPrivate }) => !isPrivate && name?.startsWith('@liquid-js/'))
@@ -63,6 +68,10 @@ if (stale.length) {
     process.exit(1)
 }
 
+const args = process.argv.slice(2)
+const release = releaseVersion()
+checkDesignKit(release)
+
 for (const { dir, name, version } of builds) {
     if (!name || !version) {
         continue
@@ -71,11 +80,16 @@ for (const { dir, name, version } of builds) {
         console.log(`Skipping ${name}@${version}, already published`)
         continue
     }
-    const args = process.argv.slice(2)
     const prerelease = version.includes('-')
     console.log(`Publishing ${name}@${version} from ${dir}`)
     execFileSync('npm', ['publish', '--access', 'public', ...(prerelease && !args.includes('--tag') ? ['--tag', 'prerelease'] : []), ...args], { cwd: dir, stdio: 'inherit', shell })
     if (prerelease && !args.includes('--dry-run') && !hasStableRelease(name)) {
         execFileSync('npm', ['dist-tag', 'add', `${name}@${version}`, 'latest'], { stdio: 'inherit', shell })
     }
+}
+
+if (args.includes('--dry-run')) {
+    console.log(`Would upload the design kit to v${release}`)
+} else {
+    await uploadDesignKit(release)
 }

@@ -34,6 +34,9 @@ All in `dist/design-kit`:
 - `sketch/typography.<hash>.js`: adds the theme's typographies the kit lacks, e.g. a display size, as text styles and
   rows on its Typography page; run it on the kit after the theme gains one.
 - `lyra-kit.json`: the kit's map to code, published with the kit.
+- `Lyra-design-kit.zip`: the download: the kit, its plugin, `lyra-kit.json`, `tokens.json`, `LICENSE.txt` (from
+  `KIT-LICENSE.txt`) and `README.md` (from `BUNDLE-README.md`, with the version and date), in a `Lyra design kit`
+  folder.
 
 ## Regenerate
 
@@ -54,6 +57,11 @@ All in `dist/design-kit`:
 7. `yarn design-kit:manifest` writes `lyra-kit.json`. It reads the docs' API data, so run `yarn docs:prepare` first
    after changing a component's inputs; it stops where a kit input can't be set in code, which `code` in the
    component's spec then explains.
+8. Save a copy of the kit from Sketch, then `yarn design-kit:bundle <kit path>` writes `Lyra-design-kit.zip` from it
+   and the files above, for the release's version in `lerna.json`. Each release's GitHub release has it, with
+   `lyra-kit.json` and `tokens.json` on their own, and the docs link to their version's: `yarn publish` checks the
+   bundle is for the release before it publishes anything, and uploads the three once it has published the packages.
+   `yarn publish:design-kit` uploads them again, e.g. for a kit rebuilt after its release.
 
 A component's spec (`components.ts`) says which inputs make symbols and which name styles, and its specimen page
 (`packages/playground/src/design-kit`) renders every combination of them.
