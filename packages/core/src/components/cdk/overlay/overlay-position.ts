@@ -204,10 +204,17 @@ export class NbAdjustableConnectedPositionStrategy
         })
     )
 
+    // The overlay attached and not placed yet.
+    protected unplaced?: HTMLElement
+
     override attach(overlayRef: NbOverlayRef) {
     // Before super.attach(), which throws without positions.
         this.applyPositions()
         super.attach(overlayRef)
+        // Until it's placed, after the next render, the overlay fills the window from its corner, and a frame drawn in
+        // between would move it from there: a layout shift.
+        this.unplaced = overlayRef.hostElement
+        this.unplaced.style.visibility = 'hidden'
     }
 
     direction(direction: NbLayoutDirection): this {
@@ -217,6 +224,9 @@ export class NbAdjustableConnectedPositionStrategy
 
     override apply() {
         this.applyPositions()
+        // Shown before it's placed, in the same task, since what it holds may take focus as it's placed.
+        this.unplaced?.style.removeProperty('visibility')
+        this.unplaced = undefined
         super.apply()
     }
 

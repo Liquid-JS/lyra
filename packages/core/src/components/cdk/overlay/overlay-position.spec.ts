@@ -72,6 +72,16 @@ describe('NbAdjustableConnectedPositionStrategy', () => {
         expect(strategy.originElement).toBe(overlayHostElement)
     })
 
+    it('should keep the overlay hidden until it is placed', () => {
+        const overlayService: NbOverlayService = TestBed.inject(NbOverlayService)
+        overlayRef = overlayService.create({ positionStrategy: strategy })
+        overlayRef.attach(new NbComponentPortal(PortalComponent))
+        expect(getComputedStyle(overlayRef.hostElement).visibility).toBe('hidden')
+
+        overlayRef.updatePosition()
+        expect(getComputedStyle(overlayRef.hostElement).visibility).toBe('visible')
+    })
+
     it('should create strategy with position start and adjustment noop', () => {
         const withPositionsSpy = vi.spyOn(strategy, 'withPositions')
 
