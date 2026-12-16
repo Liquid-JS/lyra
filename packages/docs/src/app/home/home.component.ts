@@ -9,7 +9,7 @@ import {
     themeId
 } from '../blocks/components/example-gallery-block/example-apps'
 import { NgdFooterComponent } from '../@theme/components/footer/footer.component'
-import { NGD_SITE_DESCRIPTION, NGD_SITE_TITLE, NgdSeoService } from '../@theme/services'
+import { NGD_SITE_DESCRIPTION, NGD_SITE_TITLE, NGD_SITE_URL, NgdSeoService } from '../@theme/services'
 import { NgdHeaderComponent } from '../@theme/components/header/header.component'
 
 /** A picture of an example app's first screen, linking to it in its theme. */
@@ -185,7 +185,27 @@ export class NgdHomeComponent {
     protected readonly collage = viewChild.required<ElementRef<HTMLElement>>('collage')
 
     constructor() {
-        inject(NgdSeoService).setPage({ title: NGD_SITE_TITLE, description: NGD_SITE_DESCRIPTION, path: '' })
+        inject(NgdSeoService).setPage({
+            title: NGD_SITE_TITLE,
+            description: NGD_SITE_DESCRIPTION,
+            path: '',
+            structuredData: {
+                '@context': 'https://schema.org',
+                '@graph': [
+                    { '@type': 'WebSite', 'name': 'Lyra', 'url': NGD_SITE_URL, 'description': NGD_SITE_DESCRIPTION },
+                    {
+                        '@type': 'SoftwareSourceCode',
+                        'name': 'Lyra',
+                        'description': NGD_SITE_DESCRIPTION,
+                        'url': NGD_SITE_URL,
+                        'codeRepository': 'https://github.com/Liquid-JS/lyra',
+                        'programmingLanguage': 'TypeScript',
+                        'runtimePlatform': 'Angular',
+                        'license': 'https://opensource.org/licenses/MIT'
+                    }
+                ]
+            }
+        })
         inject(NbThemeService).changeTheme('docs-home')
 
         // The collage opens scrolled to its middle; in right-to-left text, scrolling from the start is to the left.

@@ -2,6 +2,8 @@
 
 [![GitHub license](https://img.shields.io/github/license/Liquid-JS/lyra.svg)](https://github.com/Liquid-JS/lyra/blob/master/LICENSE.txt)
 
+[![Lyra: Angular components, themes and a design kit](packages/docs/public/assets/social-card.jpg)](https://liquid-js.github.io/lyra/)
+
 A customizable Angular UI library: over 50 components, six built-in themes, and Auth and Security packages.
 
 - **[@liquid-js/lyr-core](packages/core)** - components, layout and the theming system
