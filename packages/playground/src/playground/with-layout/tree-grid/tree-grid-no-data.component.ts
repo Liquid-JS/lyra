@@ -53,6 +53,7 @@ const files: Array<TreeNode<FSEntry>> = [
 @Component({
     selector: 'nb-tree-grid-no-data',
     templateUrl: './tree-grid-no-data.component.html',
+    styleUrls: ['./tree-grid-shared.scss'],
     imports: [NbCardComponent, NbCardBodyComponent, NbInputDirective, NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective, NbTreeGridNoDataRowDefDirective, NbTreeGridNoDataCellDirective, NbTreeGridRowToggleComponent]
 })
 export class TreeGridNoDataComponent {

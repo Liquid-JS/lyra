@@ -10,9 +10,17 @@
             (click)="toggleCompact()">Toggle Compact</button>
     </nb-layout-header>
 
-    <nb-sidebar tag="left" />
+    <!-- Collapsed on a phone until toggled, expanded otherwise. -->
+    <nb-sidebar tag="left"
+        responsive
+        [compactedBreakpoints]="[]">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
     <nb-sidebar end
-        tag="right" />
+        state="compacted"
+        tag="right">
+        <nb-menu [items]="items" />
+    </nb-sidebar>
 
     <nb-layout-column class="colored-column-warning">Layout Content</nb-layout-column>
 </nb-layout>

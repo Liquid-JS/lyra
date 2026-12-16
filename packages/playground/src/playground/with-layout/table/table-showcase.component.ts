@@ -31,6 +31,10 @@ import { TABLE_USERS, type TableUser } from './table-users'
     selector: 'nb-table-showcase',
     templateUrl: './table-showcase.component.html',
     styles: `
+    .table {
+      overflow-x: auto;
+    }
+
     nb-card-header {
       display: flex;
       align-items: center;

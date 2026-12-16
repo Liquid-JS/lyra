@@ -1,10 +1,13 @@
+// Side by side, or one below the other where they don't fit, e.g. on a phone.
 :host {
     display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 5%;
 }
 
 nb-card {
-    flex: 1 1 45%;
-    margin: 0 2.5%;
+    flex: 1 1 20rem;
+    min-width: 0;
 
     &.own-scroll {
         height: 30rem;

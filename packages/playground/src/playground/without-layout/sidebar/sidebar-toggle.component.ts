@@ -5,7 +5,9 @@ import {
     NbLayoutHeaderComponent,
     NbLayoutColumnComponent,
     NbButtonComponent,
-    NbSidebarComponent
+    NbSidebarComponent,
+    NbMenuComponent,
+    NbMenuItem
 } from '@liquid-js/lyr-core'
 
 @Component({
@@ -23,11 +25,18 @@ import {
         NbLayoutHeaderComponent,
         NbButtonComponent,
         NbSidebarComponent,
-        NbLayoutColumnComponent
+        NbLayoutColumnComponent,
+        NbMenuComponent
     ]
 })
 export class SidebarToggleComponent {
     private readonly sidebarService = inject(NbSidebarService)
+
+    readonly items: NbMenuItem[] = [
+        { title: 'Home', icon: 'home-outline' },
+        { title: 'Projects', icon: 'folder-outline' },
+        { title: 'Account', icon: 'person-outline' }
+    ]
 
     toggle() {
         this.sidebarService.toggle(false, 'left')

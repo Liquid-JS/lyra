@@ -10,7 +10,8 @@
     <nb-card-body>
         <div class="section">
             <h6>Content</h6>
-            <nb-button-group size="small"
+            <nb-button-group separate
+                size="small"
                 aria-label="Content"
                 [value]="contentKind()"
                 (valueChange)="$event && contentKind.set($event)">
@@ -31,7 +32,8 @@
 
         <div class="section">
             <h6>Trigger</h6>
-            <nb-button-group size="small"
+            <nb-button-group separate
+                size="small"
                 aria-label="Trigger"
                 [value]="trigger()"
                 (valueChange)="$event && trigger.set($event)">
@@ -46,7 +48,8 @@
 
         <div class="section">
             <h6>Placement</h6>
-            <nb-button-group size="small"
+            <nb-button-group separate
+                size="small"
                 aria-label="Placement"
                 [value]="placement()"
                 (valueChange)="$event && placement.set($event)">

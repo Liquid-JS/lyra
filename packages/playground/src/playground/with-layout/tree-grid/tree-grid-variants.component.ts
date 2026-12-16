@@ -62,6 +62,14 @@ const files: Array<TreeNode<FSEntry>> = [
       margin: 0;
       margin-inline-end: auto;
     }
+
+    .table {
+      overflow-x: auto;
+    }
+
+    .table > table {
+      min-width: 30rem;
+    }
   `,
     imports: [NbCardComponent, NbCardHeaderComponent, NbCheckboxComponent, NbTreeGridComponent, NbTreeGridRowDefDirective, NbTreeGridRowComponent, NbTreeGridCellDefDirective, NbTreeGridCellDirective, NbTreeGridHeaderRowDefDirective, NbTreeGridHeaderRowComponent, NbTreeGridHeaderCellDefDirective, NbTreeGridHeaderCellDirective, NbTreeGridColumnDefDirective, NbTreeGridRowToggleComponent]
 })

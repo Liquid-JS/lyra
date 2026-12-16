@@ -14,17 +14,17 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: space-around;
+        gap: 1.5rem;
     }
 
     .example-items-rows {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-start;
-        margin: -0.5rem;
+        align-content: flex-start;
 
-        > * {
-            margin: 0.5rem;
-        }
+        // Apart by a gap rather than their margins, which a negative margin on the row took back past its edges.
+        gap: 1rem;
     }
 
     .example-last-child-no-b-margin > :last-child {

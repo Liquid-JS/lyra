@@ -28,8 +28,13 @@ import { TABLE_USERS } from './table-users'
     selector: 'nb-table-selection',
     templateUrl: './table-selection.component.html',
     styles: `
+    .table {
+      overflow-x: auto;
+    }
+
     nb-card-footer {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;

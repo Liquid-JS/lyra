@@ -57,7 +57,7 @@ interface Message {
         position: fixed;
         inset-inline-end: 1.5rem;
         bottom: 6rem;
-        width: min(22rem, calc(100vw - 3rem));
+        width: min(22rem, calc(100% - 3rem));
       }
 
       .chat-toggle {

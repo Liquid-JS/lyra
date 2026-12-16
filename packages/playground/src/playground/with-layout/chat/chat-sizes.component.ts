@@ -28,11 +28,13 @@ interface Chat {
         `
       :host {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
+        gap: 2rem;
       }
       nb-chat {
-        width: 500px;
-        margin: 0.5rem 0 2rem 2rem;
+        flex: 1 1 18rem;
+        max-width: 500px;
       }
     `
     ],
