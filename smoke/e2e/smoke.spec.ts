@@ -49,7 +49,7 @@ test('masks a field with lyr-extras', async ({ page }) => {
 
 test('picks a colour with lyr-extras', async ({ page }) => {
     await page.goto('/')
-    const field = page.getByRole('textbox', { name: 'Brand color' })
+    const field = page.getByRole('combobox', { name: 'Brand color' })
     await expect(field).toHaveValue('#3366ff')
 
     // The user's focus opens the dialog, here with Tab from the field before it; a script's focus doesn't.
