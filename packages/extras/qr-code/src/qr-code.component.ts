@@ -74,11 +74,10 @@ function resolveColor<T>(value: T, color: string): T {
  * ### Installation
  *
  * Install [`@liquid-js/qr-code-styling`](https://www.npmjs.com/package/@liquid-js/qr-code-styling), which draws the
- * code, at 5.7 or later, still a prerelease, which a plain install doesn't pick, and import `NbQrCodeComponent` from
- * `@liquid-js/lyr-extras/qr-code`:
+ * code, and import `NbQrCodeComponent` from `@liquid-js/lyr-extras/qr-code`:
  *
  * ```bash
- * npm install '@liquid-js/qr-code-styling@^5.7.0-4' @liquid-js/qrcode-generator
+ * npm install @liquid-js/qr-code-styling @liquid-js/qrcode-generator
  * ```
  *
  * The library loads when the first code shows. The code also renders on the server, e.g. when a page is

@@ -2586,7 +2586,7 @@ __metadata:
     "@angular/forms": ^22.0.0
     "@angular/platform-browser": ^22.0.0
     "@liquid-js/lyr-core": ^22.0.0-alpha.0
-    "@liquid-js/qr-code-styling": ^5.7.0-4
+    "@liquid-js/qr-code-styling": ^5.7.0
     "@liquid-js/qrcode-generator": ^1.1.7
     "@liquid-js/underflow": ^4.1.0
     "@videojs/core": ^10.5.0
@@ -2700,9 +2700,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@liquid-js/qr-code-styling@npm:^5.7.0-4":
-  version: 5.7.0-5
-  resolution: "@liquid-js/qr-code-styling@npm:5.7.0-5"
+"@liquid-js/qr-code-styling@npm:^5.7.0":
+  version: 5.7.0
+  resolution: "@liquid-js/qr-code-styling@npm:5.7.0"
   peerDependencies:
     "@liquid-js/qrcode-generator": ^1.1.0
     "@xmldom/xmldom": ^0.9.0
@@ -2724,7 +2724,7 @@ __metadata:
       optional: true
     vcf:
       optional: true
-  checksum: 10/b979744e6606004a7fccb1ee24a87317bdb0ce6f6fa137c5c6a4130976752caf177ba7b7484a83cabb44290323fa0f294d4279d59218e9b4f1245c39d8df1eb2
+  checksum: 10/a2a3ae7b6efdb2e2d442555fce74e8707410b31c45dc6d86f8faa6f5ad09d63d5029eda6e768a1056cc5d49b4af0487b15bc604036fed59cefe2aedc54cceb09
   languageName: node
   linkType: hard
 
@@ -5885,7 +5885,7 @@ __metadata:
     "@liquid-js/lyr-firebase-auth": "workspace:*"
     "@liquid-js/lyr-icons": "workspace:*"
     "@liquid-js/lyr-security": "workspace:*"
-    "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
+    "@liquid-js/qr-code-styling": "npm:^5.7.0"
     "@liquid-js/qrcode-generator": "npm:^1.1.9"
     "@liquid-js/underflow": "npm:^4.1.1"
     chart.js: "npm:^4.6.3"
@@ -7756,7 +7756,7 @@ __metadata:
     "@liquid-js/commitlint-plugin-workspace-scopes": "npm:^2.1.1"
     "@liquid-js/lyr-auth": "workspace:*"
     "@liquid-js/lyr-core": "workspace:*"
-    "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
+    "@liquid-js/qr-code-styling": "npm:^5.7.0"
     "@liquid-js/qrcode-generator": "npm:^1.1.9"
     "@liquid-js/underflow": "npm:^4.1.1"
     "@playwright/test": "npm:^1.66.0"
@@ -9197,7 +9197,7 @@ __metadata:
     "@liquid-js/lyr-firebase-auth": "workspace:*"
     "@liquid-js/lyr-icons": "workspace:*"
     "@liquid-js/lyr-security": "workspace:*"
-    "@liquid-js/qr-code-styling": "npm:^5.7.0-4"
+    "@liquid-js/qr-code-styling": "npm:^5.7.0"
     "@liquid-js/qrcode-generator": "npm:^1.1.9"
     "@liquid-js/underflow": "npm:^4.1.1"
     "@videojs/hlsjs-video": "npm:^10.9.0"
