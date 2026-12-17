@@ -68,8 +68,8 @@ const plan = JSON.parse(readFileSync(join(KIT_DIR, 'builds.json'), 'utf8')) as {
 const builds = plan.builds.filter(({ key, file }) => file && (!stale || stale.has(key)))
 if (builds.length) {
     step(`Build in Sketch: ${builds.map(({ component }) => component).join(', ')}`)
-    await buildInSketch({ document: KIT_FILE, theme: plan.theme, builds })
-    const left = staleComponents()
+    const built = await buildInSketch({ document: KIT_FILE, theme: plan.theme, builds })
+    const left = await staleOnceSaved(built)
     if (left.length) {
         console.error(`These didn't build; build them again, e.g. with yarn design-kit:build: ${left.map(({ component }) => component).join(', ')}`)
         process.exit(1)
@@ -125,7 +125,7 @@ async function responds(url: string) {
  * Runs the builds in Sketch with the kit's build plugin, which builds each, applies the default theme and saves the
  * kit, printing each component as it goes; it stops where the plugin reports no result.
  */
-async function buildInSketch(kitRun: { document: string, theme: string, builds: Array<{ component: string, file?: string }> }) {
+async function buildInSketch(kitRun: { document: string, theme: string, builds: Array<{ component: string, file?: string }> }): Promise<string[]> {
     const runFile = join(KIT_DIR, 'sketch', 'run.js')
     writeFileSync(runFile, `module.exports = ${JSON.stringify(kitRun, null, 4)}\n`)
     const plugin = join(KIT_DIR, 'Lyra kit build.sketchplugin')
@@ -153,7 +153,7 @@ async function buildInSketch(kitRun: { document: string, theme: string, builds: 
         throw new Error('The build in Sketch ended without its result: see its output above')
     }
     // Sketch prints a plugin's lines quoted, an apostrophe in them escaped.
-    const result = JSON.parse(line.replaceAll("\\'", "'")) as { error?: string, failed?: Array<{ component: string, error: string }>, themeWarnings?: string[] }
+    const result = JSON.parse(line.replaceAll("\\'", "'")) as { error?: string, built?: string[], failed?: Array<{ component: string, error: string }>, themeWarnings?: string[] }
     if (result.error) {
         throw new Error(`The build in Sketch failed: ${result.error}`)
     }
@@ -162,5 +162,28 @@ async function buildInSketch(kitRun: { document: string, theme: string, builds: 
     }
     for (const warning of result.themeWarnings ?? []) {
         console.warn(`Theme: ${warning}`)
+    }
+    return result.built ?? []
+}
+
+/**
+ * The components still stale in the saved kit, once it shows the ones Sketch built: Sketch reports the save done
+ * before its file is all on disk, so the file is read again, for up to two minutes, until it does.
+ */
+async function staleOnceSaved(built: string[]) {
+    const started = Date.now()
+    for (;;) {
+        try {
+            const left = staleComponents()
+            if (!left.some(({ component }) => built.includes(component)) || Date.now() - started > 2 * 60 * 1000) {
+                return left
+            }
+        } catch (error) {
+            // A file still being written doesn't unzip.
+            if (Date.now() - started > 2 * 60 * 1000) {
+                throw error
+            }
+        }
+        await new Promise((done) => setTimeout(done, 1000))
     }
 }
