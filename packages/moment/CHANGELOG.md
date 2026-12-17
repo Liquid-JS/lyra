@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.24](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.23...v22.0.0-alpha.24) (2026-12-17)
+
+### Bug Fixes
+
+* start peer dependency ranges at a minor's first release ([1f10307](https://github.com/Liquid-JS/lyra/commit/1f103074b1c3ebbe8d0c66828909a217d3361bb2))
+
 # [22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.22...v22.0.0-alpha.23) (2026-12-17)
 
 **Note:** Version bump only for package @liquid-js/lyr-moment

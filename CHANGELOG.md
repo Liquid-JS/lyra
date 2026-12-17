@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.24](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.23...v22.0.0-alpha.24) (2026-12-17)
+
+### Bug Fixes
+
+* **design-kit:** fill in the bundle README's version and date again ([f2823f5](https://github.com/Liquid-JS/lyra/commit/f2823f56f739091085e8d12e89cb2a6291d029cd))
+* **design-kit:** wait for Sketch to save the kit before checking its builds ([39b14f2](https://github.com/Liquid-JS/lyra/commit/39b14f260031e33dbcc25f846110d6527ae88027))
+* **docs:** show the code view's tabs as before, and follow the focus across example blocks ([a46d569](https://github.com/Liquid-JS/lyra/commit/a46d569977f06ae59e6831f77c552bc932862800))
+* start peer dependency ranges at a minor's first release ([1f10307](https://github.com/Liquid-JS/lyra/commit/1f103074b1c3ebbe8d0c66828909a217d3361bb2))
+
 # [22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.22...v22.0.0-alpha.23) (2026-12-17)
 
 ### Bug Fixes

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.24](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.23...v22.0.0-alpha.24) (2026-12-17)
+
+### Bug Fixes
+
+* **docs:** show the code view's tabs as before, and follow the focus across example blocks ([a46d569](https://github.com/Liquid-JS/lyra/commit/a46d569977f06ae59e6831f77c552bc932862800))
+
 # [22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.22...v22.0.0-alpha.23) (2026-12-17)
 
 ### Features
