@@ -4,7 +4,7 @@ The components of [Lyra](https://liquid-js.github.io/lyra/), an Angular UI libra
 shape, appearance, status and state they have in code, made from the components themselves, with the theme's colours
 as colour variables and its typography as text styles. A design made with it maps to code, component by component.
 
-This copy was built from Lyra **VERSION** on **DATE**.
+This copy was built from Lyra {{version}} on {{date}}.
 
 ## What's in this folder
 
@@ -42,6 +42,6 @@ agents that design through Sketch's plugin API.
 ## Updates
 
 Each Lyra release has the kit as it is at that version, on its release at <https://github.com/Liquid-JS/lyra/releases>:
-this one is from **VERSION**. Before you replace your copy, note what you changed in it: apply your theme to the new
+this one is from {{version}}. Before you replace your copy, note what you changed in it: apply your theme to the new
 one, save it in the same place, and accept the **Library Updates** Sketch offers in your designs, or run **Plugins ›
 Lyra › Update from kit** in each.

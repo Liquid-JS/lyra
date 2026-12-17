@@ -51,7 +51,7 @@ copyFileSync(join(root, 'packages', 'design-kit', 'KIT-LICENSE.txt'), join(folde
 // change keeps an earlier one.
 const { version } = JSON.parse(readFileSync(join(root, 'lerna.json'), 'utf8')) as { version: string }
 const readme = readFileSync(join(root, 'packages', 'design-kit', 'BUNDLE-README.md'), 'utf8')
-writeFileSync(join(folder, 'README.md'), readme.replaceAll('__VERSION__', version).replace('__DATE__', new Date().toISOString().slice(0, 10)))
+writeFileSync(join(folder, 'README.md'), readme.replaceAll('{{version}}', version).replace('{{date}}', new Date().toISOString().slice(0, 10)))
 
 // The plugin is a folder Sketch installs as one; zip keeps it whole, and -X leaves out the Mac's extra attributes.
 execFileSync('zip', ['-r', '-X', '-q', zip, 'Lyra design kit'], { cwd: staging, stdio: 'inherit' })
