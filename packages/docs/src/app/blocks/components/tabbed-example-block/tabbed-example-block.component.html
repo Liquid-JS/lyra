@@ -1,6 +1,8 @@
 @if (hasViewSwitch()) {
-<button type="button"
+<button #viewSwitch
+    type="button"
     class="btn action-item action-button"
+    aria-label="Live view"
     (click)="switchToLiveView()">
     <nb-icon icon="image-outline" />
     <span class="text">Live view</span>

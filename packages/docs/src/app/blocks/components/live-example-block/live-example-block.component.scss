@@ -87,6 +87,15 @@
         select {
             font-size: 0.875rem;
             appearance: none;
+
+            // With the buttons' ring beside it, rather than the browser's outline.
+            &:focus {
+                outline: none;
+            }
+
+            &:focus-visible {
+                @include nb-outline(nb-theme(button-outline-width), nb-theme(button-outline-color));
+            }
         }
     }
 

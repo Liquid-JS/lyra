@@ -21,6 +21,16 @@
         background: $code-block-bg;
         overflow: auto;
 
+        // The code scrolls by keyboard where it's wider or taller than the block: a ring inside it, as a tab's, rather
+        // than the browser's outline.
+        &:focus {
+            outline: none;
+        }
+
+        &:focus-visible {
+            box-shadow: inset 0 0 0 nb-theme(outline-width) nb-theme(outline-color);
+        }
+
         .lines {
             display: flex;
             flex-direction: column;

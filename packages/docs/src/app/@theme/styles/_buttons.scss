@@ -45,9 +45,12 @@
         padding: nb-theme(button-filled-medium-padding);
 
         &:focus {
-            @include nb-outline(nb-theme(button-outline-width), nb-theme(button-outline-color));
-
             outline: none;
+        }
+
+        // The keyboard's, as Lyra's buttons; a click doesn't leave the ring.
+        &:focus-visible {
+            @include nb-outline(nb-theme(button-outline-width), nb-theme(button-outline-color));
         }
 
         &[disabled] {

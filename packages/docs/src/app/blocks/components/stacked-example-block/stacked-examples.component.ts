@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core'
+import { Component, ElementRef, Injector, afterNextRender, inject, input, viewChild } from '@angular/core'
 
 import { NgdExampleView } from '../../enum.example-view'
 import { NgdAnalytics } from '../../../@theme/services'
@@ -33,6 +33,10 @@ import { NgdExampleContent } from '../../../docs.model'
 })
 export class NgdStackedExampleComponent {
     private readonly analytics = inject(NgdAnalytics)
+    private readonly element = inject<ElementRef<HTMLElement>>(ElementRef)
+    private readonly injector = inject(Injector)
+    private readonly live = viewChild.required(NgdLiveExampleBlockComponent)
+    private readonly code = viewChild.required(NgdTabbedExampleBlockComponent)
 
     readonly content = input.required<NgdExampleContent>()
     isLive = true
@@ -43,5 +47,11 @@ export class NgdStackedExampleComponent {
         this.analytics.trackEvent('changeExampleView', view)
         this.isLive = view === NgdExampleView.LIVE
         this.pulse = this.pulse === 1 ? 2 : 1
+        // The switch that had the focus is hidden with its view: the focus goes to the other view's, so the keyboard
+        // can switch back, rather than to the page. Not where a click left it elsewhere, e.g. in Safari.
+        if (this.element.nativeElement.contains(this.element.nativeElement.ownerDocument.activeElement)) {
+            const shown = this.isLive ? this.live() : this.code()
+            afterNextRender(() => shown.focusViewSwitch(), { injector: this.injector })
+        }
     }
 }

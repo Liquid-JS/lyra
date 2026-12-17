@@ -7,6 +7,10 @@
     $tab-active-bg: linear-gradient(225deg, #333c66 0%, #1d2447 100%);
     $tabs-bb: #ebeff5;
 
+    // The code over the tabs' last pixel, which their padding makes up for: where the row ends part way into a
+    // pixel, the tab and the code would each cover part of it, and the light row behind them show through between.
+    $code-overlap: 1px;
+
     display: block;
     position: relative;
 
@@ -14,10 +18,22 @@
         background: transparent;
         color: $tab-fg;
         text-transform: inherit;
-        padding: 0.45rem 1.5rem;
+
+        // As tall as the tabs beside it, a tab's padding and its link's around a line of text, so its focus ring
+        // lines up with theirs: a row, which the icon doesn't make taller as it does a line.
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.65rem 1.5rem calc(0.65rem + #{$code-overlap});
+        line-height: 1rem;
+        border: 0;
+        border-radius: 0 0.5rem 0 0;
         position: absolute;
         right: 0;
         top: 0;
+
+        // Over the tabset's row, which comes after it and is positioned too.
+        z-index: 1;
         cursor: pointer;
         font-weight: normal;
         font-size: 0.9rem;
@@ -35,6 +51,11 @@
             outline: 0;
         }
 
+        // A ring inside it, as the tabs have, rather than the docs buttons' around it, over the block's corner.
+        &.btn:focus-visible {
+            box-shadow: inset 0 0 0 nb-theme(button-outline-width) nb-theme(button-outline-color);
+        }
+
         .text {
             display: none;
         }
@@ -43,7 +64,9 @@
     ::ng-deep nb-tabset.tabs-container {
         // The docs theme styles tabsets for the theme editor; the code view has its own tabs, and its code fills the tab.
         --tabset-tab-padding: 0.25rem 0.5rem;
+        --tabset-tab-small-padding: 0.25rem 0.5rem;
         --tabset-content-padding: 0;
+        --tabset-content-small-padding: 0;
         --tabset-divider-width: 0;
         --tabset-tab-underline-color: transparent;
         --tabset-tab-active-underline-color: transparent;
@@ -56,16 +79,19 @@
 
         border-radius: 0.5rem 0.5rem 0 0;
 
-        > ul {
+        // The tabset's list of tabs, in the row it scrolls in.
+        > .scroll-row > ul {
             // Over the docs page's margin for lists in its text, whose selector outranks this one.
             margin: 0 !important;
-            padding: 0;
+
+            // Over the room a one-line tabset leaves under its tabs for an underline, which the code view has none of.
+            padding: 0 !important;
             border-radius: 0.5rem 0.5rem 0 0;
             background-color: $tabs-bb;
             overflow: hidden;
 
             li {
-                padding: 0.4rem;
+                padding: 0.4rem 0.4rem calc(0.4rem + #{$code-overlap});
                 width: 20%;
 
                 // Over the tabset's own -1px, whose encapsulated selector outranks any from outside it.
@@ -80,6 +106,16 @@
                     color: $tab-fg;
                 }
 
+                // The keyboard's tab with a ring filling it, as the button beside the tabs, rather than around its
+                // text.
+                &:focus-visible {
+                    box-shadow: inset 0 0 0 nb-theme(tabset-tab-outline-width) nb-theme(tabset-tab-outline-color);
+
+                    .tab-link {
+                        box-shadow: none;
+                    }
+                }
+
                 &.active {
                     background: $tab-active-bg;
 
@@ -88,6 +124,10 @@
                     }
                 }
             }
+        }
+
+        ngd-code-block {
+            margin-top: -$code-overlap;
         }
 
         .container {

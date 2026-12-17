@@ -54,6 +54,7 @@ export class NgdLiveExampleBlockComponent implements OnInit, OnDestroy {
     private readonly injector = inject(Injector)
 
     readonly iframe = viewChild<ElementRef<HTMLIFrameElement>>('iframe')
+    private readonly viewSwitch = viewChild<ElementRef<HTMLButtonElement>>('viewSwitch')
     /**
      * Whether a framed example is near the viewport: each is the app in a frame, so a page's are opened as they come
      * into view, not all at once.
@@ -235,5 +236,10 @@ export class NgdLiveExampleBlockComponent implements OnInit, OnDestroy {
 
     switchToInlineVew() {
         this.changeView.emit(NgdExampleView.INLINE)
+    }
+
+    /** Focuses the button that switches to the code, e.g. once the live view is shown by the keyboard. */
+    focusViewSwitch() {
+        this.viewSwitch()?.nativeElement.focus()
     }
 }

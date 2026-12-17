@@ -1,7 +1,9 @@
 import {
     Component,
+    ElementRef,
     input,
-    output
+    output,
+    viewChild
 } from '@angular/core'
 import { forkJoin, of as observableOf, Observable } from 'rxjs'
 import { toObservable, toSignal } from '@angular/core/rxjs-interop'
@@ -32,6 +34,8 @@ export class NgdTabbedExampleBlockComponent {
     readonly changeView = output<NgdExampleView>()
     readonly content = input.required<{ files: string[] }>()
 
+    private readonly viewSwitch = viewChild<ElementRef<HTMLButtonElement>>('viewSwitch')
+
     readonly examples = toSignal(toObservable(this.content).pipe(
         switchMap(({ files }) => forkJoin(files.map((file) => this.load(file)))),
         map((loaded) => {
@@ -42,6 +46,11 @@ export class NgdTabbedExampleBlockComponent {
 
     switchToLiveView() {
         this.changeView.emit(NgdExampleView.LIVE)
+    }
+
+    /** Focuses the button that switches to the live view, e.g. once the code view is shown by the keyboard. */
+    focusViewSwitch() {
+        this.viewSwitch()?.nativeElement.focus()
     }
 
     private load(path: string): Observable<NgdLoadedExample> {
