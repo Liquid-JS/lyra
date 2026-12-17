@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.22...v22.0.0-alpha.23) (2026-12-17)
+
+**Note:** Version bump only for package @liquid-js/lyr-auth
+
 # [22.0.0-alpha.22](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.21...v22.0.0-alpha.22) (2026-12-16)
 
 **Note:** Version bump only for package @liquid-js/lyr-auth

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.22...v22.0.0-alpha.23) (2026-12-17)
+
+### Features
+
+* **extras:** format with remark-hugo-lint in the markdown editor ([f1cdfab](https://github.com/Liquid-JS/lyra/commit/f1cdfab795251ca8f243b9f8a36ae8eb2616c409))
+
 # [22.0.0-alpha.22](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.21...v22.0.0-alpha.22) (2026-12-16)
 
 **Note:** Version bump only for package playground

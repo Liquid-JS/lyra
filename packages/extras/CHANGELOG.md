@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.22...v22.0.0-alpha.23) (2026-12-17)
+
+### Bug Fixes
+
+* **extras:** keep each prerendered QR code's SVG ids to itself ([4a9cc5e](https://github.com/Liquid-JS/lyra/commit/4a9cc5e3e49f0f2689e69bce5504c785399b557c))
+
+### Features
+
+* **extras:** format with remark-hugo-lint in the markdown editor ([f1cdfab](https://github.com/Liquid-JS/lyra/commit/f1cdfab795251ca8f243b9f8a36ae8eb2616c409))
+
+### Performance Improvements
+
+* **extras:** draw the QR code as the library shows codes on a page ([963834e](https://github.com/Liquid-JS/lyra/commit/963834e5361f093fe1d1f8b136f0eea96731b56d))
+
 # [22.0.0-alpha.22](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.21...v22.0.0-alpha.22) (2026-12-16)
 
 **Note:** Version bump only for package @liquid-js/lyr-extras
