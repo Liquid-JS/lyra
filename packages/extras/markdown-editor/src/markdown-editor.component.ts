@@ -169,11 +169,11 @@ function languageCode(library: typeof Editor, texts: NbMarkdownEditorTexts) {
  *   prosemirror-keymap prosemirror-model prosemirror-state prosemirror-transform prosemirror-view dompurify
  * ```
  *
- * The Format button formats with [`remark`](https://remark.js.org), which it loads when it's first used, with
- * `remark-gfm` and `remark-frontmatter`:
+ * The Format button formats with [`remark-hugo-lint`](https://www.npmjs.com/package/remark-hugo-lint), which it
+ * loads when it's first used:
  *
  * ```bash
- * npm install remark remark-gfm remark-frontmatter
+ * npm install remark-hugo-lint
  * ```
  *
  * The editor loads when the first one shows; its styles come with the component. It highlights code with the

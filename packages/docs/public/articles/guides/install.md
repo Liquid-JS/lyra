@@ -95,16 +95,16 @@ Other providers set the app's defaults, e.g. `provideNbComponentDefaults()`, `pr
 `@liquid-js/lyr-extras` has each component in an entry point of its own, built on another library, which the app
 installs beside it:
 
-| Entry point                             | Component                               | Install                                                                                                 |
-| --------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `@liquid-js/lyr-extras/chart`           | `nb-chart` and line, bar and pie charts | `chart.js`                                                                                              |
-| `@liquid-js/lyr-extras/qr-code`         | `nb-qr-code`                            | `@liquid-js/qr-code-styling@^5.7.0-4` (a prerelease), `@liquid-js/qrcode-generator`                     |
-| `@liquid-js/lyr-extras/markdown-editor` | `nb-markdown-editor`                    | `@liquid-js/underflow`, `remark`, `remark-gfm`, `remark-frontmatter`, `nxt-highlightjs`, `highlight.js` |
-| `@liquid-js/lyr-extras/markdown-viewer` | `nb-markdown-viewer`                    | `ngx-remark`, `remark`, `remark-gfm`, `remark-smartypants`, `nxt-highlightjs`, `highlight.js`           |
-| `@liquid-js/lyr-extras/phone-input`     | `nb-phone-input`                        | `libphonenumber-js`, `i18n-iso-countries`, `nxt-flags`                                                  |
-| `@liquid-js/lyr-extras/mask`            | `nbMask`                                | `maska`                                                                                                 |
-| `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                                      |
-| `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                                     |
+| Entry point                             | Component                               | Install                                                                                       |
+| --------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `@liquid-js/lyr-extras/chart`           | `nb-chart` and line, bar and pie charts | `chart.js`                                                                                    |
+| `@liquid-js/lyr-extras/qr-code`         | `nb-qr-code`                            | `@liquid-js/qr-code-styling@^5.7.0-4` (a prerelease), `@liquid-js/qrcode-generator`           |
+| `@liquid-js/lyr-extras/markdown-editor` | `nb-markdown-editor`                    | `@liquid-js/underflow`, `remark-hugo-lint`, `nxt-highlightjs`, `highlight.js`                 |
+| `@liquid-js/lyr-extras/markdown-viewer` | `nb-markdown-viewer`                    | `ngx-remark`, `remark`, `remark-gfm`, `remark-smartypants`, `nxt-highlightjs`, `highlight.js` |
+| `@liquid-js/lyr-extras/phone-input`     | `nb-phone-input`                        | `libphonenumber-js`, `i18n-iso-countries`, `nxt-flags`                                        |
+| `@liquid-js/lyr-extras/mask`            | `nbMask`                                | `maska`                                                                                       |
+| `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                            |
+| `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                           |
 
 An app bootstrapped with an NgModule adds the same providers to its root module's `providers`, and imports the
 components, directives and pipes it uses into its modules or components, as a standalone component does.

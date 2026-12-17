@@ -196,7 +196,7 @@ describe('NbMarkdownEditorComponent', () => {
     })
 
     it('should format the markdown with its Format button, which Undo takes back', async () => {
-        host.text.setValue('* one\n* it’s two\n\n<hr>\n\n__bold__')
+        host.text.setValue('* one\n* it’s two\n\n***\n\n__bold__')
         const format = query('.uf-toolbar button.nb-markdown-format')
         expect(format.getAttribute('aria-label')).toBe('Format (Shift+Alt+F)')
         // It looks like the editor's own buttons.
@@ -211,18 +211,18 @@ describe('NbMarkdownEditorComponent', () => {
         await new Promise((resolve) => setTimeout(resolve, 600))
 
         format.click()
-        await vi.waitFor(() => expect(host.text.value).toBe("- one\n- it's two\n\n---\n\n**bold**\n"))
+        await vi.waitFor(() => expect(host.text.value).toBe("-   one\n-   it's two\n\n* * *\n\n**bold**\n"))
         expect(host.text.dirty).toBe(true)
 
         editor().exec('undo')
-        expect(host.text.value).toBe('* one\n* it’s two\n\n<hr>\n\n__bold__')
+        expect(host.text.value).toBe('* one\n* it’s two\n\n***\n\n__bold__')
     })
 
     it('should format the markdown with Shift+Alt+F, unless it is read-only', async () => {
         host.text.setValue('* one')
         editor().moveCursorToEnd(true)
         await userEvent.keyboard('{Shift>}{Alt>}F{/Alt}{/Shift}')
-        await vi.waitFor(() => expect(host.text.value).toBe('- one\n'))
+        await vi.waitFor(() => expect(host.text.value).toBe('-   one\n'))
 
         host.text.setValue('* one')
         host.readonly.set(true)
