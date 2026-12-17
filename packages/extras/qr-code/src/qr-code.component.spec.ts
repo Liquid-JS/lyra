@@ -48,11 +48,11 @@ describe('NbQrCodeComponent', () => {
         expect(element.getBoundingClientRect().height).toBe(160)
     })
 
-    it('should draw the code on a canvas at its size, in the text colour, instead of the SVG', async () => {
+    it("should draw the code on a canvas at twice the screen's pixels, in the text colour, instead of the SVG", async () => {
         await vi.waitFor(() => expect(canvas().hidden).toBe(false))
         expect(element.querySelector<HTMLElement>('.svg')?.hidden).toBe(true)
         expect(canvas().getAttribute('aria-hidden')).toBe('true')
-        expect(canvas().width).toBe(Math.round(160 * devicePixelRatio))
+        expect(canvas().width).toBe(2 * Math.round(160 * devicePixelRatio))
         expect(canvas().getBoundingClientRect().width).toBe(160)
 
         // The top left finder pattern starts after the 2 modules of blank border, of 29 + 4 modules across.
@@ -71,7 +71,7 @@ describe('NbQrCodeComponent', () => {
         expect((position.left * devicePixelRatio) % 1).not.toBeCloseTo(0, 2)
         expect((rect.left * devicePixelRatio) % 1).toBeCloseTo(0, 5)
         expect((rect.top * devicePixelRatio) % 1).toBeCloseTo(0, 5)
-        expect(rect.width * devicePixelRatio).toBe(canvas().width)
+        expect(2 * rect.width * devicePixelRatio).toBe(canvas().width)
     })
 
     it('should draw the code again when the theme changes, e.g. its colour', async () => {

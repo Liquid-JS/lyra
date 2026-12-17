@@ -62,6 +62,16 @@ function resolveColor<T>(value: T, color: string): T {
     return value
 }
 
+/** A canvas off the page, an `OffscreenCanvas` where the browser has one. */
+function createCanvas(size: number): HTMLCanvasElement | OffscreenCanvas {
+    if (typeof OffscreenCanvas !== 'undefined') {
+        return new OffscreenCanvas(size, size)
+    }
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = size
+    return canvas
+}
+
 /**
  * Shows `data` as a QR code, e.g. a link to open on a phone:
  *
@@ -102,9 +112,9 @@ function resolveColor<T>(value: T, color: string): T {
  * image in the colours it shows with:
  * @stacked-example(Styles and download, qr-code/qr-code-download.component)
  *
- * It's an image named by `aria-label`, or by its data without one. In the browser it's drawn on a canvas by the
- * library, aligned to the screen's pixels and scaled down from a larger drawing, so the modules don't show seams
- * where their edges fall between pixels; it's drawn again when its size or the theme changes.
+ * It's an image named by `aria-label`, or by its data without one. In the browser the library draws it on a canvas
+ * at twice the screen's pixels, which the browser halves for smooth edges, lined up with the screen's pixels; it's
+ * drawn again when its size or the theme changes.
  */
 @Component({
     selector: 'nb-qr-code',
@@ -242,29 +252,29 @@ export class NbQrCodeComponent {
         const library = await import('@liquid-js/qr-code-styling')
         const ratio = window.devicePixelRatio || 1
         const rect = this.element.getBoundingClientRect()
-        // A whole number of the screen's pixels, so the canvas isn't scaled again to fit.
-        const size = Math.floor(Math.min(rect.width, rect.height) * ratio)
-        if (!size || !library.browserUtils) {
+        // A whole number of the screen's pixels, so the browser halves the drawing evenly.
+        const pixels = Math.floor(Math.min(rect.width, rect.height) * ratio)
+        if (!pixels || !library.browserUtils) {
             return
         }
 
         // A drawing doesn't inherit the text colour, so it gets the colour the code shows with.
         const qrCode = new library.QRCodeStyling(resolveColor(this.qrOptions(), getComputedStyle(this.element).color))
-        const { canvas: drawn, canvasDrawingPromise } =
-            library.browserUtils.drawToCanvas(qrCode, { width: size, height: size, margin: 0 }) ?? {}
-        await canvasDrawingPromise
-        if (!drawn || drawing !== this.drawing) {
+        // At twice the screen's pixels, apart from the shown canvas, which keeps the last code until this one is done.
+        const drawn = createCanvas(2 * pixels)
+        await library.browserUtils.drawOnCanvas(qrCode, drawn)
+        if (drawing !== this.drawing) {
             return
         }
 
         const canvas = this.canvas().nativeElement
-        canvas.width = canvas.height = size
-        canvas.style.width = canvas.style.height = `${size / ratio}px`
-        // Moved by the part of a pixel the element starts at, so the canvas's pixels are the screen's.
+        canvas.width = canvas.height = 2 * pixels
+        canvas.style.width = canvas.style.height = `${pixels / ratio}px`
+        // Moved by the part of a pixel the element starts at, so the canvas lines up with the screen's pixels.
         const offset = (position: number) => -((((position * ratio) % 1) + 1) % 1) / ratio
         canvas.style.transform = `translate(${offset(rect.left)}px, ${offset(rect.top)}px)`
         const context = canvas.getContext('2d')
-        context?.clearRect(0, 0, size, size)
+        context?.clearRect(0, 0, canvas.width, canvas.height)
         context?.drawImage(drawn, 0, 0)
         this.drawn.set(true)
     }
