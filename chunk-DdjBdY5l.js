@@ -1,1 +1,0 @@
-import{Wi as Y_,X as hr,oa as bv}from"./main-E2WJMBTF.js";var r=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=Y_({type:n,selectors:[[`nb-playground-auth`]],decls:1,vars:0,template:function(e,m){e&1&&bv(0,`router-outlet`)},dependencies:[hr],encapsulation:2})}};export{r as AuthPlaygroundComponent};

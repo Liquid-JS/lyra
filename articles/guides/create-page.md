@@ -49,12 +49,12 @@ names inside them, e.g. `title`, `header` or `page`, so a global class of the ap
 For a page that adapts from a laptop to a phone, with tabs in the header and a tab bar along the bottom, see the
 [Layout](components/global/layout) component's Adaptive example.
 
----
+* * *
 
 ## Related Articles
 
-- [NbLayout, NbLayoutColumn, NbLayoutHeader, NbLayoutFooter](components/global/layout)
-- [Design System Intro](/theme/design-system/design-system-intro)
-- [Design System Rules](theme/design-system/design-system-theme)
-- [Enabling Customizable Themes](theme/customization/enable-customizable-theme)
-- [Deploying to production server](docs/guides/server-deployment)
+-   [NbLayout, NbLayoutColumn, NbLayoutHeader, NbLayoutFooter](components/global/layout)
+-   [Design System Intro](/theme/design-system/design-system-intro)
+-   [Design System Rules](theme/design-system/design-system-theme)
+-   [Enabling Customizable Themes](theme/customization/enable-customizable-theme)
+-   [Deploying to production server](docs/guides/server-deployment)

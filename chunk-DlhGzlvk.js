@@ -1,0 +1,1 @@
+import{t as U}from"./chunk-LeAnRH3-.js";import"./main-MKR5PAIQ.js";export{U as NbPageIndicatorComponent};

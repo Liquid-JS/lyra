@@ -2,7 +2,7 @@
 
 A user can have more than one role: `NbRoleProvider.getRole` returns an array of roles instead of one.
 
----
+* * *
 
 ## Roles configuration
 

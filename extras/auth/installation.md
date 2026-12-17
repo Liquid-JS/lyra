@@ -8,7 +8,7 @@ The built-in Auth components need [Lyra Core](https://liquid-js.github.io/lyra/d
 npm i @liquid-js/lyr-auth
 ```
 
----
+* * *
 
 ## HttpClient
 
@@ -28,7 +28,7 @@ bootstrapApplication(AppComponent, {
 
 `withInterceptorsFromDi()` is needed for the class-based interceptors registered with `HTTP_INTERCEPTORS`, `NbAuthJWTInterceptor` and `NbAuthSimpleInterceptor`, which add the token to requests.
 
----
+* * *
 
 ## Configure a strategy
 
@@ -57,7 +57,7 @@ An app bootstrapped with an NgModule adds `provideNbAuth()` to its root module's
 
 `forms` configures the Auth components; it's empty here and covered in [Configuring UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md).
 
----
+* * *
 
 ## Enable Auth Components
 
@@ -109,7 +109,7 @@ export const routes: Routes = [
 ];
 ```
 
----
+* * *
 
 ## Enable Styles
 
@@ -136,12 +136,12 @@ With a [customizable theme](https://liquid-js.github.io/lyra/theme/customization
 
 Now <http://localhost:4200/auth/login> shows the login form.
 
----
+* * *
 
 ## Related Articles
 
-- [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md)
-- Adjusting [Auth Components UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
-- [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md)
+-   [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md)
+-   Adjusting [Auth Components UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
+-   [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md)
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/installation/

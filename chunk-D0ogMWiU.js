@@ -1,1 +1,0 @@
-import{gn as F,po as pr,ti as Lo}from"./main-E2WJMBTF.js";var t=class extends F{};var M=class a{create(...r){if(r.length===1)return new t(r[0]);let[e,i]=r;return pr(e)?new t(e,i):new t(e)}static{this.ɵfac=function(e){return new(e||a)}}static{this.ɵprov=Lo({token:a,factory:a.ɵfac})}};export{M as t};

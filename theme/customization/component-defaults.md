@@ -23,7 +23,7 @@ export const appConfig: ApplicationConfig = {
 
 A component's own inputs still win: `<button nbButton size="small">` stays small.
 
----
+* * *
 
 ## What they apply to
 
@@ -65,24 +65,24 @@ round. Material 3's buttons are fully round, so with the Material themes give th
 provideNbComponentDefaults({ button: { shape: 'round' } });
 ```
 
----
+* * *
 
 ## Inside other components
 
 Components that render controls of their own keep them as designed, so the defaults change what you place yourself
 without reshaping a calendar or a pagination:
 
-- the shape follows the defaults everywhere, as it's the app's look;
-- a component's own controls take its size, e.g. a pagination's buttons and fields, or are fixed where it has none,
-  e.g. the calendar header's and the window's buttons and the chat's message field;
-- controls that frame a component keep their appearance: ghost window, calendar, pagination and search buttons, the
-  pagination's outline page size select, the outline cards of calendars and pickers, and the floating cards of windows
-  and confirm dialogs;
-- buttons that do a component's main action, such as a date picker's OK, a confirm dialog's confirm button and the
-  chat's send button, follow the buttons' defaults, as do the theme select (a select) and the text size switcher (a
-  button group).
+-   the shape follows the defaults everywhere, as it's the app's look;
+-   a component's own controls take its size, e.g. a pagination's buttons and fields, or are fixed where it has none,
+    e.g. the calendar header's and the window's buttons and the chat's message field;
+-   controls that frame a component keep their appearance: ghost window, calendar, pagination and search buttons, the
+    pagination's outline page size select, the outline cards of calendars and pickers, and the floating cards of windows
+    and confirm dialogs;
+-   buttons that do a component's main action, such as a date picker's OK, a confirm dialog's confirm button and the
+    chat's send button, follow the buttons' defaults, as do the theme select (a select) and the text size switcher (a
+    button group).
 
----
+* * *
 
 ## Changing them at run time
 
@@ -97,7 +97,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
----
+* * *
 
 ## Icon style
 
@@ -105,7 +105,7 @@ export const appConfig: ApplicationConfig = {
 pack has both. With `filled`, `<nb-icon icon="star-outline">` draws `star`, and the components' own icons follow too.
 Icons with one drawing, like the chevrons, stay as they are. Without an `iconStyle`, icons are drawn as named.
 
----
+* * *
 
 ## Part of an app
 

@@ -1,1 +1,0 @@
-import{Go as xS,Wi as Y_,sr as AS}from"./main-E2WJMBTF.js";var m=class t{static{this.ɵfac=function(n){return new(n||t)}}static{this.ɵcmp=(function(){return Y_({type:t,selectors:[[`nb-input-group`]],hostAttrs:[`role`,`group`],ngContentSelectors:[`*`],decls:1,vars:0,template:function(u,s){u&1&&(xS(),AS(0))},encapsulation:2})})()}};export{m as t};

@@ -7,25 +7,25 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](docs/guide
 
 **Before you start**, what costs scripts the most time:
 
-- Resize a board or frame with `helpers.js`'s `resizeLayer`, never by setting its `frame`, `layer.frame = …` or
-  `frame.height = …`, which scales everything in it, e.g. cards squashed when a page grows: Sketch resizes a board's
-  or frame's layers with it unless they're pinned. Set a frame's size as you make it, before anything goes in it.
-- List an instance's overrides before you set them, `setOverrides({ document, layer, list: true })`, and name each by
-  the end of its path, e.g. `'Label Text stringValue'`, which finds it in any of the component's looks, a checked
-  checkbox's or an unchecked one's.
-- Read what a helper couldn't do in its result, as it carries on rather than throw: `setOverrides` and `placeSymbol`
-  list the names they didn't find in `missing`, with the instance's overrides in `available`, and the values they
-  didn't find, e.g. a style's or an icon's name, in `unknown`, an object of each override with its value, e.g. `{
-  'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`; each item
-  `placeSymbols` couldn't place has its `error`, and the others have these as `setOverrides` returns them.
-- Swap an instance for another symbol with `unwrap.js` and its `symbol`, which keeps its texts and looks, rather than
-  by `symbolId`.
-- An instance inside a kit symbol keeps its size when its text changes, e.g. a stepper's steps, whose longer labels
-  run past them, and past the stepper's sides at its first and last step: for labels longer than the kit's, compose the
-  stepper from its `Stepper Step` parts in a stack of your own.
-- A field's textarea shows more of its text when its instance is taller: give it the height, which `setOverrides` keeps.
-- The kit's names are the theme's variables': background colours are `Background/Alternative/…`, as
-  `background-alternative-color-1`, and texts on them `Text/Alternate`, as `text-alternate-color`.
+-   Resize a board or frame with `helpers.js`'s `resizeLayer`, never by setting its `frame`, `layer.frame = …` or
+    `frame.height = …`, which scales everything in it, e.g. cards squashed when a page grows: Sketch resizes a board's
+    or frame's layers with it unless they're pinned. Set a frame's size as you make it, before anything goes in it.
+-   List an instance's overrides before you set them, `setOverrides({ document, layer, list: true })`, and name each by
+    the end of its path, e.g. `'Label Text stringValue'`, which finds it in any of the component's looks, a checked
+    checkbox's or an unchecked one's.
+-   Read what a helper couldn't do in its result, as it carries on rather than throw: `setOverrides` and `placeSymbol`
+    list the names they didn't find in `missing`, with the instance's overrides in `available`, and the values they
+    didn't find, e.g. a style's or an icon's name, in `unknown`, an object of each override with its value, e.g. `{
+    'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`; each item
+    `placeSymbols` couldn't place has its `error`, and the others have these as `setOverrides` returns them.
+-   Swap an instance for another symbol with `unwrap.js` and its `symbol`, which keeps its texts and looks, rather than
+    by `symbolId`.
+-   An instance inside a kit symbol keeps its size when its text changes, e.g. a stepper's steps, whose longer labels
+    run past them, and past the stepper's sides at its first and last step: for labels longer than the kit's, compose the
+    stepper from its `Stepper Step` parts in a stack of your own.
+-   A field's textarea shows more of its text when its instance is taller: give it the height, which `setOverrides` keeps.
+-   The kit's names are the theme's variables': background colours are `Background/Alternative/…`, as
+    `background-alternative-color-1`, and texts on them `Text/Alternate`, as `text-alternate-color`.
 
 ## The plugin's scripts
 
@@ -117,93 +117,93 @@ twice its frame's size first, e.g. `sips -Z 800 photo.jpg --out small.jpg`.
 
 Sketch's plugin API, as a run-code tool uses it, has a few traps:
 
-- Resizing a frame scales what's in it, unless it's a stack or its layers are pinned: size a board before you place
-  layers in it, or resize it after with `helpers.js`'s `resizeLayer`, which keeps its layers as they are.
-- Find a document by its path, never by what's selected or its ID: a copy of a file has the same ID, so with the
-  design and a copy of it open, an ID names either. Sketch gives a path encoded, e.g. a space as `%20`, so decode it,
-  `decodeURIComponent(String(doc.path))`, and a file in `/tmp` as `/tmp/…` or `/private/tmp/…`; the kit's scripts
-  take either, and your own should compare paths so too.
-- Sketch reads a text override as Markdown: `*` and `_` make emphasis, and `[` and `]` a link, e.g. a transcription's
-  `[...]` shows as an underlined `...`. `helpers.js` writes them with a backslash before each, which Sketch shows as
-  they are, unless you pass `markdown: true`; give an override of your own its text so too, e.g. `'CHOL\\[ERA\\]'` in a script.
-- Set a layer's size as a whole frame, `layer.frame = { x, y, width: 358, height }`: setting `frame.width` alone
-  doesn't take on some layers, e.g. an instance just unwrapped.
-- Open a document before the kit's scripts work on it, `sketch.Document.open(path, (error, doc) => …)`: they find
-  the open one by its path.
-- A script can't read files: give it the theme's variables, or anything else it needs, in the script. It can
-  `require()` a module of your own by its absolute path, as it does the plugin's, e.g. helpers you write for your
-  screens, which Sketch reads again each time, so you can change them between calls.
-- A text style's look changes through a text: setting its `style`'s properties, e.g. `textTransform`, doesn't take,
-  and reading them gives nothing. Set them on a text in that style, and give the style that text's look,
-  `shared.style = text.style`. A text's `style.fontSize` can read `NaN`, whatever it is: read it from
-  `text.style.toJSON().fontSize`.
-- A line is dashed with numbers, `style.borderOptions = { dashPattern: [6, 4] }`, as a chart's dashed series is drawn.
-  A layer with a style loses its dashes when the style syncs, so give a chart's dashed line the kit's
-  `Chart Mark/Dashed/…` style, which has them.
-- In a stack, a frame sizes to its content, so one whose layers are placed on their own collapses: set its
-  `horizontalSizing` and `verticalSizing` to `sketch.FlexSizing.Fixed`; they read back `null`, whatever they are.
-- To see a layer as it is, export the board it's on: a frame or an instance exported alone loses what clips it, e.g.
-  a card's corners on its picture, which the board shows.
-- Link a colour to a colour variable with `fill.swatch = swatch`, a text's with `style.textSwatch = swatch`, or an
-  override's with `swatchValue = swatch`, a plain layer's fill too. A swatch's `referencingColor`, a library's or the
-  design's own, can be undefined, throw or give another colour where Sketch takes a colour, e.g. a fill's or an
-  override's value or a board's background, e.g. a gold that comes out blue: link the swatch itself, `{ fillType:
-  'Color', swatch }`, and give a board a fill linked to it.
-- Swap an instance's symbol with `unwrap.js` and the `symbol` to swap to, which keeps its overrides, its texts, styles
-  and colours, wherever the new symbol has a layer of the same name, e.g. a progress bar's `Track` and `Value` as it
-  goes to another size, and gives it the new symbol's width unless you'd resized it, or the `width` you pass, e.g. a
-  full-width button's: a width set in the same script afterwards can be undone as Sketch lays out its overrides. `instance.symbolId =
-  master.symbolId` keeps some of them alone, and a starter swapped so loses its look and label, which are inside it.
-  The colours a starter gives as overrides, e.g. a checked checkbox's mark, which follows
-  `checkbox-basic-checked-checkmark-color`, are copied as they are: after a theme changes such a variable, unwrap the
-  starter again, or set the override, e.g. `Mark fillColor`.
-- Give an instance its `parent` before you set its overrides: one that isn't in the document yet has no `overrides`
-  to set.
-- A script that runs longer than a run-code tool waits, e.g. dressing a layout or checking a big design, still runs
-  after the tool times out, and Sketch runs the next scripts only after it: before running one again, read the document
-  to see whether it's done, e.g. the layers it makes or the setting it keeps its result in.
-- A stack lays out its top layer first, and a layer you add goes on top: add a stack's layers last to first, or set
-  each one's `index`, else they come out in reverse.
-- Make a text style of your own with `sketch.SharedStyle.fromStyle({ name, style: text.style, document })`; pushing
-  one onto `document.sharedTextStyles` throws, yet can leave it made, or made twice.
-- A script that times out at a run-code tool still runs to its end, and what it logs can come with the next call's
-  result.
-- An instance doesn't resize to its overrides by itself: after changing a text in a tag or a button, call
-  `instance.resizeWithSmartLayout()` so it grows with it; a text of your own with a fixed width wraps again after
-  `text.adjustToFit()`, which can move it too: set its `frame.x` and `frame.y` again after.
-- An empty text override goes back to the symbol's own text, e.g. a user's title to "Designer": to leave a text out,
-  use a symbol without it where the kit has one, e.g. `User/Picture/…` for the picture alone, or a single space, which
-  keeps its line.
-- A group's frame follows its layers: moving or resizing a layer can move the group's origin, and the other layers'
-  places in it. Use a frame for layers you place yourself.
-- An override that swaps a symbol holds the master's `symbolId`, not its layer `id`, which Sketch takes and ignores:
-  the design's `getSymbols()` names the kit's symbols it uses.
-- Add the kit as a library once, with `Library.getLibraryForDocumentAtPath`, then find it in `Library.getLibraries()`;
-  `remove()` it when you're done. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
-  few seconds later, as Sketch reads a changed library again after a moment: if nothing updated, run it again. It
-  syncs the kit's symbols, whose layers carry its looks, and the colour variables your own layers use, e.g. a
-  backdrop's. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
-  the active app, not behind a terminal, and the Mac's screen unlocked: it brings the design's window forward, gives
-  a style it couldn't sync another copy of it that's up to date where the design has one, and counts those that still
-  differ from the kit's in `stylesFromMenu`. Bring Sketch to the front, `osascript -e 'tell application "Sketch" to
-  activate'`, and run it again, or accept Library Updates in the design's window. It returns a promise, and keeps
-  its result in the design's `lyra-update-result` setting, with when it `finished`: a big design takes half a minute,
-  which a run-code tool may time out before. Don't import a library style again to update it:
-  Sketch adds another copy, and the layers stay on the old one.
-- Import a kit style where a layer takes it, not ahead of it: Sketch keeps a library's style in the design only while
-  a layer uses it, so one imported for later can be gone by the next script, and a lookup by its name then fails.
-- A text's `style.fontWeight` is on Sketch's scale, 0 to 12, not CSS's 100 to 900: 5 for 400, 6 for 500, 8 for 600 and 9 for 700. It
-  reads `null`, and Sketch shows the family's face nearest to it, which can be a lighter one, e.g. Bold for 800. Set a
-  CSS weight with `helpers.js`'s `setFontWeight({ document, layers: ['<text ID>'], weight: 800 })`, or `styles: ['Hero/Laptop']` for text styles of your own: it tries the faces around it until the text shows that weight's, and
-  lists in `missing` those whose family has no such face. A font's PostScript name as its `fontFamily` falls back to
-  Helvetica.
-- A text with one of the kit's text styles goes back to the style's font, size, line height, spacing and alignment when Sketch
-  syncs the style, after the script: to change them on one text, take it off the style first, `text.sharedStyle =
-  null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class. `theme.js` and
-  `update.js` keep each text's alignment, e.g. a right-aligned price, as they sync the styles; Sketch's own Library
-  Updates don't.
-- A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
-  setting `shapeType` afterwards leaves it a rectangle.
-- Closing a document from a script saves it: to read a design without changing it, open a copy.
-- The kit has thousands of layers: read what you need into plain objects in one script, rather than the whole
-  document, and save as you go.
+-   Resizing a frame scales what's in it, unless it's a stack or its layers are pinned: size a board before you place
+    layers in it, or resize it after with `helpers.js`'s `resizeLayer`, which keeps its layers as they are.
+-   Find a document by its path, never by what's selected or its ID: a copy of a file has the same ID, so with the
+    design and a copy of it open, an ID names either. Sketch gives a path encoded, e.g. a space as `%20`, so decode it,
+    `decodeURIComponent(String(doc.path))`, and a file in `/tmp` as `/tmp/…` or `/private/tmp/…`; the kit's scripts
+    take either, and your own should compare paths so too.
+-   Sketch reads a text override as Markdown: `*` and `_` make emphasis, and `[` and `]` a link, e.g. a transcription's
+    `[...]` shows as an underlined `...`. `helpers.js` writes them with a backslash before each, which Sketch shows as
+    they are, unless you pass `markdown: true`; give an override of your own its text so too, e.g. `'CHOL\\[ERA\\]'` in a script.
+-   Set a layer's size as a whole frame, `layer.frame = { x, y, width: 358, height }`: setting `frame.width` alone
+    doesn't take on some layers, e.g. an instance just unwrapped.
+-   Open a document before the kit's scripts work on it, `sketch.Document.open(path, (error, doc) => …)`: they find
+    the open one by its path.
+-   A script can't read files: give it the theme's variables, or anything else it needs, in the script. It can
+    `require()` a module of your own by its absolute path, as it does the plugin's, e.g. helpers you write for your
+    screens, which Sketch reads again each time, so you can change them between calls.
+-   A text style's look changes through a text: setting its `style`'s properties, e.g. `textTransform`, doesn't take,
+    and reading them gives nothing. Set them on a text in that style, and give the style that text's look,
+    `shared.style = text.style`. A text's `style.fontSize` can read `NaN`, whatever it is: read it from
+    `text.style.toJSON().fontSize`.
+-   A line is dashed with numbers, `style.borderOptions = { dashPattern: [6, 4] }`, as a chart's dashed series is drawn.
+    A layer with a style loses its dashes when the style syncs, so give a chart's dashed line the kit's
+    `Chart Mark/Dashed/…` style, which has them.
+-   In a stack, a frame sizes to its content, so one whose layers are placed on their own collapses: set its
+    `horizontalSizing` and `verticalSizing` to `sketch.FlexSizing.Fixed`; they read back `null`, whatever they are.
+-   To see a layer as it is, export the board it's on: a frame or an instance exported alone loses what clips it, e.g.
+    a card's corners on its picture, which the board shows.
+-   Link a colour to a colour variable with `fill.swatch = swatch`, a text's with `style.textSwatch = swatch`, or an
+    override's with `swatchValue = swatch`, a plain layer's fill too. A swatch's `referencingColor`, a library's or the
+    design's own, can be undefined, throw or give another colour where Sketch takes a colour, e.g. a fill's or an
+    override's value or a board's background, e.g. a gold that comes out blue: link the swatch itself, `{ fillType:
+    'Color', swatch }`, and give a board a fill linked to it.
+-   Swap an instance's symbol with `unwrap.js` and the `symbol` to swap to, which keeps its overrides, its texts, styles
+    and colours, wherever the new symbol has a layer of the same name, e.g. a progress bar's `Track` and `Value` as it
+    goes to another size, and gives it the new symbol's width unless you'd resized it, or the `width` you pass, e.g. a
+    full-width button's: a width set in the same script afterwards can be undone as Sketch lays out its overrides. `instance.symbolId =
+    master.symbolId` keeps some of them alone, and a starter swapped so loses its look and label, which are inside it.
+    The colours a starter gives as overrides, e.g. a checked checkbox's mark, which follows
+    `checkbox-basic-checked-checkmark-color`, are copied as they are: after a theme changes such a variable, unwrap the
+    starter again, or set the override, e.g. `Mark fillColor`.
+-   Give an instance its `parent` before you set its overrides: one that isn't in the document yet has no `overrides`
+    to set.
+-   A script that runs longer than a run-code tool waits, e.g. dressing a layout or checking a big design, still runs
+    after the tool times out, and Sketch runs the next scripts only after it: before running one again, read the document
+    to see whether it's done, e.g. the layers it makes or the setting it keeps its result in.
+-   A stack lays out its top layer first, and a layer you add goes on top: add a stack's layers last to first, or set
+    each one's `index`, else they come out in reverse.
+-   Make a text style of your own with `sketch.SharedStyle.fromStyle({ name, style: text.style, document })`; pushing
+    one onto `document.sharedTextStyles` throws, yet can leave it made, or made twice.
+-   A script that times out at a run-code tool still runs to its end, and what it logs can come with the next call's
+    result.
+-   An instance doesn't resize to its overrides by itself: after changing a text in a tag or a button, call
+    `instance.resizeWithSmartLayout()` so it grows with it; a text of your own with a fixed width wraps again after
+    `text.adjustToFit()`, which can move it too: set its `frame.x` and `frame.y` again after.
+-   An empty text override goes back to the symbol's own text, e.g. a user's title to "Designer": to leave a text out,
+    use a symbol without it where the kit has one, e.g. `User/Picture/…` for the picture alone, or a single space, which
+    keeps its line.
+-   A group's frame follows its layers: moving or resizing a layer can move the group's origin, and the other layers'
+    places in it. Use a frame for layers you place yourself.
+-   An override that swaps a symbol holds the master's `symbolId`, not its layer `id`, which Sketch takes and ignores:
+    the design's `getSymbols()` names the kit's symbols it uses.
+-   Add the kit as a library once, with `Library.getLibraryForDocumentAtPath`, then find it in `Library.getLibraries()`;
+    `remove()` it when you're done. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
+    few seconds later, as Sketch reads a changed library again after a moment: if nothing updated, run it again. It
+    syncs the kit's symbols, whose layers carry its looks, and the colour variables your own layers use, e.g. a
+    backdrop's. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
+    the active app, not behind a terminal, and the Mac's screen unlocked: it brings the design's window forward, gives
+    a style it couldn't sync another copy of it that's up to date where the design has one, and counts those that still
+    differ from the kit's in `stylesFromMenu`. Bring Sketch to the front, `osascript -e 'tell application "Sketch" to
+    activate'`, and run it again, or accept Library Updates in the design's window. It returns a promise, and keeps
+    its result in the design's `lyra-update-result` setting, with when it `finished`: a big design takes half a minute,
+    which a run-code tool may time out before. Don't import a library style again to update it:
+    Sketch adds another copy, and the layers stay on the old one.
+-   Import a kit style where a layer takes it, not ahead of it: Sketch keeps a library's style in the design only while
+    a layer uses it, so one imported for later can be gone by the next script, and a lookup by its name then fails.
+-   A text's `style.fontWeight` is on Sketch's scale, 0 to 12, not CSS's 100 to 900: 5 for 400, 6 for 500, 8 for 600 and 9 for 700. It
+    reads `null`, and Sketch shows the family's face nearest to it, which can be a lighter one, e.g. Bold for 800. Set a
+    CSS weight with `helpers.js`'s `setFontWeight({ document, layers: ['<text ID>'], weight: 800 })`, or `styles: ['Hero/Laptop']` for text styles of your own: it tries the faces around it until the text shows that weight's, and
+    lists in `missing` those whose family has no such face. A font's PostScript name as its `fontFamily` falls back to
+    Helvetica.
+-   A text with one of the kit's text styles goes back to the style's font, size, line height, spacing and alignment when Sketch
+    syncs the style, after the script: to change them on one text, take it off the style first, `text.sharedStyle =
+    null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class. `theme.js` and
+    `update.js` keep each text's alignment, e.g. a right-aligned price, as they sync the styles; Sketch's own Library
+    Updates don't.
+-   A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
+    setting `shapeType` afterwards leaves it a rectangle.
+-   Closing a document from a script saves it: to read a design without changing it, open a copy.
+-   The kit has thousands of layers: read what you need into plain objects in one script, rather than the whole
+    document, and save as you go.

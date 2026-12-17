@@ -7,79 +7,79 @@ so an existing API can be matched instead.
 The token is read from the `data.token` key of a response, messages from `data.messages` and errors from
 `data.errors`, each a string or an array of strings; without them, the strategy's default messages are shown.
 
-- `POST /api/auth/login`
+-   `POST /api/auth/login`
 
-  Signs in. Input:
+    Signs in. Input:
 
-  ```json
-  {
-    "email": "string",
-    "password": "string",
-    "rememberMe": true
-  }
-  ```
-
-  Output:
-
-  ```json
-  {
-    "data": {
-      "token": "string"
+    ```json
+    {
+      "email": "string",
+      "password": "string",
+      "rememberMe": true
     }
-  }
-  ```
+    ```
 
-- `POST /api/auth/register`
+    Output:
 
-  Creates a user. Input:
+    ```json
+    {
+      "data": {
+        "token": "string"
+      }
+    }
+    ```
 
-  ```json
-  {
-    "email": "string",
-    "password": "string",
-    "confirmPassword": "string",
-    "fullName": "string",
-    "terms": true
-  }
-  ```
+-   `POST /api/auth/register`
 
-  Output: as `login`, a token.
+    Creates a user. Input:
 
-- `POST /api/auth/request-pass`
+    ```json
+    {
+      "email": "string",
+      "password": "string",
+      "confirmPassword": "string",
+      "fullName": "string",
+      "terms": true
+    }
+    ```
 
-  Requests a password reset. The backend emails the user a link to the reset password page with a reset token in its
-  query, e.g. `/auth/reset-password?reset_password_token=…`. Input:
+    Output: as `login`, a token.
 
-  ```json
-  {
-    "email": "string"
-  }
-  ```
+-   `POST /api/auth/request-pass`
 
-  Output: `Status 200`
+    Requests a password reset. The backend emails the user a link to the reset password page with a reset token in its
+    query, e.g. `/auth/reset-password?reset_password_token=…`. Input:
 
-- `PUT /api/auth/reset-pass`
+    ```json
+    {
+      "email": "string"
+    }
+    ```
 
-  Sets the new password. The reset token is taken from the page's query, under the strategy's
-  `resetPass.resetPasswordTokenKey` (`reset_password_token` by default), and sent under the same key. Input:
+    Output: `Status 200`
 
-  ```json
-  {
-    "password": "string",
-    "confirmPassword": "string",
-    "reset_password_token": "string"
-  }
-  ```
+-   `PUT /api/auth/reset-pass`
 
-  Output: `Status 200`
+    Sets the new password. The reset token is taken from the page's query, under the strategy's
+    `resetPass.resetPasswordTokenKey` (`reset_password_token` by default), and sent under the same key. Input:
 
-- `DELETE /api/auth/logout`
+    ```json
+    {
+      "password": "string",
+      "confirmPassword": "string",
+      "reset_password_token": "string"
+    }
+    ```
 
-  Clears the sign-in information, if the backend keeps any; a stateless REST service just returns `Status 200`.
+    Output: `Status 200`
 
-- `POST /api/auth/refresh-token`
+-   `DELETE /api/auth/logout`
 
-  Exchanges the current token, sent as the body, for a new one. Output: as `login`, a token.
+    Clears the sign-in information, if the backend keeps any; a stateless REST service just returns `Status 200`.
+
+-   `POST /api/auth/refresh-token`
+
+    Exchanges the current token, sent as the body, for a new one. Output: as `login`, a token.
 
 # Token Validation
 
@@ -108,6 +108,6 @@ export class UserController { }
 
 More on backend implementation:
 
-- <https://github.com/nestjs/passport/>
-- <https://github.com/jaredhanson/passport>
-- <https://docs.nestjs.com/techniques/authentication>
+-   <https://github.com/nestjs/passport/>
+-   <https://github.com/jaredhanson/passport>
+-   <https://docs.nestjs.com/techniques/authentication>

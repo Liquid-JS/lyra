@@ -4,7 +4,7 @@ An ACL (access control list) says "who can do what against what resource". This 
 (`guest`, `user` and `moderator`) with three permissions (`view`, `create`, `remove`) over two resources (`news`,
 `comments`).
 
----
+* * *
 
 ## ACL Configuration
 
@@ -33,7 +33,7 @@ provideNbSecurity({
 Each role lists its permissions with the resources they allow, a string or an array; `parent` inherits another role's;
 `*` allows a permission on any resource.
 
----
+* * *
 
 ## Role Configuration
 
@@ -67,7 +67,7 @@ export const appConfig: ApplicationConfig = {
 
 The role provider isn't tied to the authentication flow, so it can take the role from anywhere.
 
----
+* * *
 
 ## Role Provider
 
@@ -119,7 +119,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
----
+* * *
 
 ## Usage
 

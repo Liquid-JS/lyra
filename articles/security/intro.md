@@ -10,17 +10,17 @@ resources, and lets the app show and hide accordingly.
   </div>
 </div>
 
----
+* * *
 
 ## What's included
 
-- ACL roles/permissions/resources configuration
-- `NbRoleProvider` - tells the current user's role, whatever the authentication
-- `NbAccessChecker` - a service that checks whether access is granted
-- `*nbIsGranted` - a conditional directive that shows content when access is granted
+-   ACL roles/permissions/resources configuration
+-   `NbRoleProvider` - tells the current user's role, whatever the authentication
+-   `NbAccessChecker` - a service that checks whether access is granted
+-   `*nbIsGranted` - a conditional directive that shows content when access is granted
 
----
+* * *
 
 ## Related Articles
 
-- Security Module [Installation](extras/security/installation)
+-   Security Module [Installation](extras/security/installation)

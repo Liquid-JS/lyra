@@ -1,0 +1,1 @@
+import{S as O,b as F,ni as Nt,yr as E}from"./main-MKR5PAIQ.js";function d(s){let c=E(O),m=E(F);return Nt(()=>{let i=s(),t=m.breakpoint();if(!i||!t||isNaN(t.width))return!1;let n=c.getByName(i).width;return!isNaN(n)&&t.width<n})}export{d as t};

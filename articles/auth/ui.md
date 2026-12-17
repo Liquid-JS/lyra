@@ -2,14 +2,14 @@
 
 The Auth module's components:
 
-- `<nb-auth-block></nb-auth-block>` - wrapper with the forms' basic styles, already used by the page components;
-- `<nb-register></nb-register>` - registration page;
-- `<nb-login></nb-login>` - login page;
-- `<nb-logout></nb-logout>` - logout page, shows a "logging out..." message while the logout request is sent;
-- `<nb-request-password></nb-request-password>` - request password page;
-- `<nb-reset-password></nb-reset-password>` - reset password page.
+-   `<nb-auth-block></nb-auth-block>` - wrapper with the forms' basic styles, already used by the page components;
+-   `<nb-register></nb-register>` - registration page;
+-   `<nb-login></nb-login>` - login page;
+-   `<nb-logout></nb-logout>` - logout page, shows a "logging out..." message while the logout request is sent;
+-   `<nb-request-password></nb-request-password>` - request password page;
+-   `<nb-reset-password></nb-reset-password>` - reset password page.
 
----
+* * *
 
 ## UI Settings
 
@@ -103,7 +103,7 @@ export const defaultAuthOptions: NbAuthResolvedOptions = {
 };
 ```
 
----
+* * *
 
 ## Remove redirect delay
 
@@ -178,9 +178,9 @@ provideNbAuth({
 
 The settings are merged over the defaults, so only the changed keys are needed.
 
----
+* * *
 
 ## Where to next
 
-- Receiving [user token after authentication](extras/auth/getting-user-token)
-- [Custom Auth Components](extras/auth/custom-auth-components)
+-   Receiving [user token after authentication](extras/auth/getting-user-token)
+-   [Custom Auth Components](extras/auth/custom-auth-components)

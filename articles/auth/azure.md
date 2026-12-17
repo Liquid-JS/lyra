@@ -9,11 +9,11 @@ A complete code example is on [GitHub](https://github.com/Liquid-JS/lyra/tree/ma
 The [playground example](/example/azure) signs in once its `azure.routes.ts` has your own tenant, application ID and
 policy in place of the placeholders.
 
----
+* * *
 
 ## Related Articles
 
-- [NbAuthService](/extras/auth/nbauthservice)
-- [NbTokenService](/extras/auth/nbtokenservice)
-- Receiving [user token after authentication](/extras/auth/getting-user-token)
-- [NbOAuth2AuthStrategy](/extras/auth/nboauth2authstrategy)
+-   [NbAuthService](/extras/auth/nbauthservice)
+-   [NbTokenService](/extras/auth/nbtokenservice)
+-   Receiving [user token after authentication](/extras/auth/getting-user-token)
+-   [NbOAuth2AuthStrategy](/extras/auth/nboauth2authstrategy)

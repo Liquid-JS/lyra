@@ -1,0 +1,1 @@
+import{t}from"./chunk-CI-l22kI.js";import"./main-MKR5PAIQ.js";export{t as WINDOW_ROUTES};

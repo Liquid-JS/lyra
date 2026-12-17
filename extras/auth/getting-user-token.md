@@ -8,7 +8,7 @@ the user's name in the header. This article assumes the backend returns a JWT, w
 Each strategy has a default token class: `NbPasswordAuthStrategy` uses `NbAuthSimpleToken`, `NbOAuth2AuthStrategy`
 uses `NbAuthOAuth2Token`. Another class can be set, as below.
 
----
+* * *
 
 ## Configure the token type
 
@@ -29,7 +29,7 @@ provideNbAuth({
 }),
 ```
 
----
+* * *
 
 ## Configure token extraction
 
@@ -62,7 +62,7 @@ provideNbAuth({
 }),
 ```
 
----
+* * *
 
 ## Where the token is kept
 
@@ -75,7 +75,7 @@ signing in, a refresh or signing out in one tab reaches the others.
 An app's own `NbTokenStorage` gets the choice as `set(token, { remember })`, and can tell the token service about
 changes from elsewhere with a `changes` Observable.
 
----
+* * *
 
 ## Use token
 
@@ -122,11 +122,11 @@ export class HeaderComponent {
 
 `NbAuthService` can be injected in any component the same way to read or react to the authentication state.
 
----
+* * *
 
 ## Related Articles
 
-- [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
-- [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
+-   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/getting-user-token/

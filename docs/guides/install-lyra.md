@@ -1,6 +1,6 @@
 # Install Lyra
 
----
+* * *
 
 ## Using Angular CLI
 
@@ -28,12 +28,12 @@ Its options, for a run without questions, e.g. `ng add @liquid-js/lyra --theme=d
 
 Something to know before your first build:
 
-- Lyra ships no fonts. The default theme uses Inter: load it in your `index.html`, e.g. from Google Fonts, or set your
-  own in your theme.
-- `@angular/localize` is an optional peer dependency: without it, Lyra shows its texts in English. To translate them,
-  add it with `ng add @angular/localize`, as [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md) shows.
+-   Lyra ships no fonts. The default theme uses Inter: load it in your `index.html`, e.g. from Google Fonts, or set your
+    own in your theme.
+-   `@angular/localize` is an optional peer dependency: without it, Lyra shows its texts in English. To translate them,
+    add it with `ng add @angular/localize`, as [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md) shows.
 
----
+* * *
 
 ## Manually
 
@@ -95,16 +95,16 @@ Other providers set the app's defaults, e.g. `provideNbComponentDefaults()`, `pr
 `@liquid-js/lyr-extras` has each component in an entry point of its own, built on another library, which the app
 installs beside it:
 
-| Entry point                             | Component                               | Install                                                                                                 |
-| --------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `@liquid-js/lyr-extras/chart`           | `nb-chart` and line, bar and pie charts | `chart.js`                                                                                              |
-| `@liquid-js/lyr-extras/qr-code`         | `nb-qr-code`                            | `@liquid-js/qr-code-styling@^5.7.0-4` (a prerelease), `@liquid-js/qrcode-generator`                     |
-| `@liquid-js/lyr-extras/markdown-editor` | `nb-markdown-editor`                    | `@liquid-js/underflow`, `remark`, `remark-gfm`, `remark-frontmatter`, `nxt-highlightjs`, `highlight.js` |
-| `@liquid-js/lyr-extras/markdown-viewer` | `nb-markdown-viewer`                    | `ngx-remark`, `remark`, `remark-gfm`, `remark-smartypants`, `nxt-highlightjs`, `highlight.js`           |
-| `@liquid-js/lyr-extras/phone-input`     | `nb-phone-input`                        | `libphonenumber-js`, `i18n-iso-countries`, `nxt-flags`                                                  |
-| `@liquid-js/lyr-extras/mask`            | `nbMask`                                | `maska`                                                                                                 |
-| `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                                      |
-| `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                                     |
+| Entry point                             | Component                               | Install                                                                                       |
+| --------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `@liquid-js/lyr-extras/chart`           | `nb-chart` and line, bar and pie charts | `chart.js`                                                                                    |
+| `@liquid-js/lyr-extras/qr-code`         | `nb-qr-code`                            | `@liquid-js/qr-code-styling`, `@liquid-js/qrcode-generator`                                   |
+| `@liquid-js/lyr-extras/markdown-editor` | `nb-markdown-editor`                    | `@liquid-js/underflow`, `remark-hugo-lint`, `nxt-highlightjs`, `highlight.js`                 |
+| `@liquid-js/lyr-extras/markdown-viewer` | `nb-markdown-viewer`                    | `ngx-remark`, `remark`, `remark-gfm`, `remark-smartypants`, `nxt-highlightjs`, `highlight.js` |
+| `@liquid-js/lyr-extras/phone-input`     | `nb-phone-input`                        | `libphonenumber-js`, `i18n-iso-countries`, `nxt-flags`                                        |
+| `@liquid-js/lyr-extras/mask`            | `nbMask`                                | `maska`                                                                                       |
+| `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                            |
+| `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                           |
 
 An app bootstrapped with an NgModule adds the same providers to its root module's `providers`, and imports the
 components, directives and pipes it uses into its modules or components, as a standalone component does.
@@ -135,11 +135,11 @@ budget in `angular.json`, e.g. its `maximumWarning` to `2mb` and its `maximumErr
 
 Now you can [create a Lyra page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md).
 
----
+* * *
 
 ## Related Articles
 
-- [Create Lyra Page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md)
-- [Lyra UI Components](https://liquid-js.github.io/lyra/components/all-components.md)
+-   [Create Lyra Page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md)
+-   [Lyra UI Components](https://liquid-js.github.io/lyra/components/all-components.md)
 
 This page on the web: https://liquid-js.github.io/lyra/docs/guides/install-lyra/

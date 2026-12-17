@@ -5,7 +5,7 @@ the application's look & feel. Components read the variables, not fixed values, 
 changing the components' styles, a new theme is a short list of differences from its parent, and themes switch at run
 time without a page reload, as [CSS custom properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md).
 
----
+* * *
 
 ## A Theme
 
@@ -43,14 +43,14 @@ $theme: (
 
 The variables fall into these groups:
 
-- Colors
-- Backgrounds & Borders
-- Text Colors
-- Fonts & Text Styles
-- Control Heights
-- General Theme Variables
+-   Colors
+-   Backgrounds & Borders
+-   Text Colors
+-   Fonts & Text Styles
+-   Control Heights
+-   General Theme Variables
 
----
+* * *
 
 ## Colors
 
@@ -89,7 +89,7 @@ color-primary-active: color-primary-600,
 color-primary-disabled: color-basic-transparent-300,
 ```
 
----
+* * *
 
 ## Backgrounds & Borders
 
@@ -134,8 +134,8 @@ border-primary-color-5: color-primary-900,
 
 The most used are:
 
-- `background-basic-color-1` - the lightest one, for elements on top: cards, headers, etc.
-- `background-basic-color-2` - the layout's background and the input controls (inputs, checkboxes, etc)
+-   `background-basic-color-1` - the lightest one, for elements on top: cards, headers, etc.
+-   `background-basic-color-2` - the layout's background and the input controls (inputs, checkboxes, etc)
 
 Dark themes start from the other end of the basic shades:
 
@@ -152,7 +152,7 @@ border-basic-color-4: color-basic-1100,
 border-basic-color-5: color-basic-1100,
 ```
 
----
+* * *
 
 ## Text Colors
 
@@ -168,7 +168,7 @@ text-disabled-color: color-basic-transparent-600,
 text-hint-color: color-basic-600,
 ```
 
----
+* * *
 
 ## Fonts & Text Styles
 
@@ -177,12 +177,12 @@ the primary for the rest.
 
 There are 14 text styles:
 
-- 6 `heading` styles, used by h1-h6 elements
-- 2 `subtitle` styles, the text of most controls (inputs, menus, etc)
-- 2 `paragraph` styles, regular text
-- 2 `caption` styles, smaller texts like a tooltip or an input caption
-- `label` style, used by label element
-- `button` text style, used by button element
+-   6 `heading` styles, used by h1-h6 elements
+-   2 `subtitle` styles, the text of most controls (inputs, menus, etc)
+-   2 `paragraph` styles, regular text
+-   2 `caption` styles, smaller texts like a tooltip or an input caption
+-   `label` style, used by label element
+-   `button` text style, used by button element
 
 Each style sets `font-family`, `font-size`, `font-weight` and `line-height`, for instance the caption style:
 
@@ -198,7 +198,7 @@ Links take their colours from the primary text colours, `link-text-color`, `link
 focus colour, `link-outline-color`, reaching `link-outline-width` past it with `link-outline-border-radius` corners, as
 a ring doesn't sit well on text; a link that's only an image has the focus ring around the image instead.
 
----
+* * *
 
 ## Control Heights
 
@@ -227,7 +227,7 @@ control-medium-inset: 1rem,
 button-filled-medium-padding: 1.25rem,
 ```
 
----
+* * *
 
 ## General Theme Variables
 
@@ -237,13 +237,13 @@ Other supporting variables, such as `border-radius`, `outline-width` & `outline-
 items, tabs. Each component has its own pair mapped to them, e.g. `menu-item-outline-color`, to change one
 without the others. Fields show focus with their border instead.
 
----
+* * *
 
 ## Related Articles
 
-- [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
-- [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
-- [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md)
-- [Dark Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme.md)
+-   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md)
+-   [Dark Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme.md)
 
 This page on the web: https://liquid-js.github.io/lyra/theme/design-system/design-system-theme/

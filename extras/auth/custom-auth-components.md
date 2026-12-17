@@ -11,7 +11,7 @@ the look.
   </div>
 </div>
 
----
+* * *
 
 ## Create Auth Routes
 
@@ -39,7 +39,7 @@ export const routes: Routes = [
 
 <http://localhost:4200/auth> now shows nothing, without errors or a redirect.
 
----
+* * *
 
 ## Setup Auth Container
 
@@ -62,7 +62,7 @@ export const routes: Routes = [
 
 ![image](assets/images/articles/custom-auth/auth-container.png)
 
----
+* * *
 
 ## Login Component Extension
 
@@ -146,11 +146,11 @@ The package doesn't ship the template sources, so copy Lyra's template from
 A complete code example is on [GitHub](https://github.com/Liquid-JS/lyra/tree/master/packages/playground/src/playground/without-layout/smart-home),
 and in the playground: [custom auth components example](/example/smart-home).
 
----
+* * *
 
 ## Related Articles
 
-- [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md)
-- Configuring [Auth Components](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
+-   [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md)
+-   Configuring [Auth Components](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/custom-auth-components/

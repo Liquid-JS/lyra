@@ -55,11 +55,10 @@ p {
 ### Installation
 
 Install [`@liquid-js/qr-code-styling`](https://www.npmjs.com/package/@liquid-js/qr-code-styling), which draws the
-code, at 5.7 or later, still a prerelease, which a plain install doesn't pick, and import `NbQrCodeComponent` from
-`@liquid-js/lyr-extras/qr-code`:
+code, and import `NbQrCodeComponent` from `@liquid-js/lyr-extras/qr-code`:
 
 ```bash
-npm install '@liquid-js/qr-code-styling@^5.7.0-4' @liquid-js/qrcode-generator
+npm install @liquid-js/qr-code-styling @liquid-js/qrcode-generator
 ```
 
 The library loads when the first code shows. The code also renders on the server, e.g. when a page is
@@ -147,9 +146,9 @@ nb-qr-code {
 }
 ```
 
-It's an image named by `aria-label`, or by its data without one. In the browser it's drawn on a canvas by the
-library, aligned to the screen's pixels and scaled down from a larger drawing, so the modules don't show seams
-where their edges fall between pixels; it's drawn again when its size or the theme changes.
+It's an image named by `aria-label`, or by its data without one. In the browser the library draws it on a canvas
+at twice the screen's pixels, which the browser halves for smooth edges, lined up with the screen's pixels; it's
+drawn again when its size or the theme changes.
 
 ### Inputs
 

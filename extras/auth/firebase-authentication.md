@@ -4,10 +4,10 @@
 
 `@liquid-js/lyr-firebase-auth` adds Firebase authentication to `@liquid-js/lyr-auth`, with these strategies:
 
-- `NbFirebasePasswordStrategy` - authentication with email/password
-- `NbFirebaseGoogleStrategy` - authentication with Google accounts
-- `NbFirebaseFacebookStrategy` - authentication with Facebook accounts
-- `NbFirebaseTwitterStrategy` - authentication with Twitter accounts
+-   `NbFirebasePasswordStrategy` - authentication with email/password
+-   `NbFirebaseGoogleStrategy` - authentication with Google accounts
+-   `NbFirebaseFacebookStrategy` - authentication with Facebook accounts
+-   `NbFirebaseTwitterStrategy` - authentication with Twitter accounts
 
 ## Installation
 
@@ -46,7 +46,7 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
----
+* * *
 
 ## Authentication with email and password
 
@@ -129,7 +129,7 @@ page, e.g. `https://example.com/auth/reset-password`. Firebase adds the reset co
 `NbFirebasePasswordStrategy` reads when the form is sent; change `resetPassword.resetPasswordTokenKey` if your link
 carries it under another name. Without a code, resetting fails with the module's default errors.
 
----
+* * *
 
 ## Social Authentication providers
 
@@ -179,14 +179,14 @@ export class NbFirebaseIdentityProviderStrategyOptions extends NbAuthStrategyOpt
 }
 ```
 
----
+* * *
 
 ## Complete example
 
 A complete code example is on [GitHub](https://github.com/Liquid-JS/lyra/tree/master/packages/playground/src/playground/without-layout/firebase),
 and in the playground:
 
-- [Firebase password example](/example/firebase/password-showcase)
-- [Firebase social authentication providers example](/example/firebase/social-auth-showcase)
+-   [Firebase password example](/example/firebase/password-showcase)
+-   [Firebase social authentication providers example](/example/firebase/social-auth-showcase)
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/firebase-authentication/

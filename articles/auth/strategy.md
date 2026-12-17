@@ -3,13 +3,13 @@
 An `Auth Strategy` holds the logic of one authentication flow (email/password, OAuth2, ...): it takes the user's input,
 talks to the backend and hands the result back to the UI layer. Three come out of the box:
 
-- `NbDummyAuthStrategy` - simulates backend responses, for testing and while the API is in development;
-- `NbPasswordAuthStrategy` - email/password authentication, see [NbPasswordAuthStrategy](extras/auth/nbpasswordauthstrategy);
-- `NbOAuth2AuthStrategy` - sign-in with an OAuth2 provider, see [NbOAuth2AuthStrategy](extras/auth/nboauth2authstrategy).
+-   `NbDummyAuthStrategy` - simulates backend responses, for testing and while the API is in development;
+-   `NbPasswordAuthStrategy` - email/password authentication, see [NbPasswordAuthStrategy](extras/auth/nbpasswordauthstrategy);
+-   `NbOAuth2AuthStrategy` - sign-in with an OAuth2 provider, see [NbOAuth2AuthStrategy](extras/auth/nboauth2authstrategy).
 
 Each has defaults for every option; what you pass to `setup` is merged over them.
 
----
+* * *
 
 ## Configure a strategy
 
@@ -29,7 +29,7 @@ provideNbAuth({
 `email` is the strategy's name, which the forms and `NbAuthService` refer to it by, so an app can configure several
 strategies.
 
----
+* * *
 
 ## Setup API configuration
 
@@ -116,9 +116,9 @@ By default `resetPass` is a `PUT` and `logout` a `DELETE`; an API that accepts o
   </div>
 </div>
 
----
+* * *
 
 ## Related Articles
 
-- Adjusting [Auth Components UI](extras/auth/configuring-ui)
-- Receiving [user token after authentication](extras/auth/getting-user-token)
+-   Adjusting [Auth Components UI](extras/auth/configuring-ui)
+-   Receiving [user token after authentication](extras/auth/getting-user-token)

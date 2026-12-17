@@ -10,7 +10,7 @@ Several themes in one app, switched at run time.
   </div>
 </div>
 
----
+* * *
 
 ## Enable Second Theme
 
@@ -45,12 +45,12 @@ $nb-themes: nb-register-theme(
 Each theme's variables are written on its `.nb-theme-<name>` class, and [Change Theme in Runtime](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md)
 switches between them.
 
----
+* * *
 
 ## Related Articles
 
-- [Change Theme in Runtime](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md)
-- [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
-- [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Change Theme in Runtime](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md)
+-   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
+-   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
 
 This page on the web: https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes/

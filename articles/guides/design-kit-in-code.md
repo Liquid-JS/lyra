@@ -7,56 +7,56 @@ the kit](docs/guides/design-kit#get-the-kit) lists.
 
 **From a design to code, in short:**
 
-1. Write the design's theme to files with the plugin's `theme-files.mjs`, and load it in the app, as
-   [Reading a design](#reading-a-design) shows.
-2. Read a screen's outline with the plugin's `inspect.js` and `outline: true`: its layers, instances and overrides.
-3. Look up each instance's symbol in `lyra-kit.json`: its component's `selector` and inputs, its look's inputs from
-   `layerStyles`, and its `notes`. [From design to code](#from-design-to-code) has the steps.
-4. Lay the components out as the frames are, with the theme's CSS variables and typography classes for the design's
-   own layers; **Lyra › Check design** lists what's the design's own.
-5. Compare a screenshot of the result with the design.
+1.  Write the design's theme to files with the plugin's `theme-files.mjs`, and load it in the app, as
+    [Reading a design](#reading-a-design) shows.
+2.  Read a screen's outline with the plugin's `inspect.js` and `outline: true`: its layers, instances and overrides.
+3.  Look up each instance's symbol in `lyra-kit.json`: its component's `selector` and inputs, its look's inputs from
+    `layerStyles`, and its `notes`. [From design to code](#from-design-to-code) has the steps.
+4.  Lay the components out as the frames are, with the theme's CSS variables and typography classes for the design's
+    own layers; **Lyra › Check design** lists what's the design's own.
+5.  Compare a screenshot of the result with the design.
 
----
+* * *
 
 ## From design to code
 
 `lyra-kit.json` is a map to look things up in by key, e.g. `jq '.components["button-group"]' lyra-kit.json` or
 `jq '.layerStyles["Button/Filled/Primary/Default"]' lyra-kit.json`, rather than to read whole. It has:
 
-- `components`: each component's Angular `class`, `selector`, `docs` page and `inputs`, with how each is set in
-  code; its `import`, the class a template's component imports to use it, or for one a service opens, e.g. a dialog, its `provide`, what the app's providers take, e.g.
-  `provideNbDialog()`; its `symbols` and `starters` with the inputs they stand for; `follows`, the theme variables its own parts'
-  corners, padding, gaps, sizes, borders, fonts and colours follow, which a theme sets for every instance; and
-  `notes`, what its drawings take for granted that code does otherwise unless it's set, e.g. a badge drawn in its
-  place, which is `position="inline"`.
-- `layerStyles` and `textStyles`: the CSS `variables` each style uses, `usedBy`, the component and inputs it stands
-  for, and `follows`, the theme variables its border or font follows. Typography styles name their `typography`, its
-  CSS variables, and the `class` that gives a text both, e.g. `h4 text-hint`.
-- `variables`: each colour variable's CSS variable and value, and `usedBy`: the components' texts and icons whose
-  colour it is in a look, with the inputs it stands for there.
-- `states`: what each state means in code.
+-   `components`: each component's Angular `class`, `selector`, `docs` page and `inputs`, with how each is set in
+    code; its `import`, the class a template's component imports to use it, or for one a service opens, e.g. a dialog, its `provide`, what the app's providers take, e.g.
+    `provideNbDialog()`; its `symbols` and `starters` with the inputs they stand for; `follows`, the theme variables its own parts'
+    corners, padding, gaps, sizes, borders, fonts and colours follow, which a theme sets for every instance; and
+    `notes`, what its drawings take for granted that code does otherwise unless it's set, e.g. a badge drawn in its
+    place, which is `position="inline"`.
+-   `layerStyles` and `textStyles`: the CSS `variables` each style uses, `usedBy`, the component and inputs it stands
+    for, and `follows`, the theme variables its border or font follows. Typography styles name their `typography`, its
+    CSS variables, and the `class` that gives a text both, e.g. `h4 text-hint`.
+-   `variables`: each colour variable's CSS variable and value, and `usedBy`: the components' texts and icons whose
+    colour it is in a look, with the inputs it stands for there.
+-   `states`: what each state means in code.
 
 For each instance in a design:
 
-1. Find its symbol in a component's `symbols`, or its starter in `starters`: that's the component and the inputs its
-   layout stands for, e.g. `Field/Large/Required/Hint` a field whose `size` is `large`, which its `inputs` say is the
-   `fieldSize`: `jq -c --arg s 'Field/Large/Required/Hint' '.components | to_entries[] | select(.value.symbols[$s]) |
-   {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`.
-2. Look up the layer styles in its overrides in `layerStyles`: their `usedBy` gives the inputs for its look, such as
-   `appearance`, `status` and `state`. It lists every combination that looks alike, e.g. a plain card and an outline
-   one: take the one its other styles share, else the one with the fewest inputs set. A part without a layer style, e.g. a text, has its look in its colour: the
-   variable's `usedBy` in `variables` gives the inputs for that layer. An instance without look overrides has its
-   component's `look`, e.g. a button group's filled primary; a component's `parts` name the layers a design changes,
-   with what it changes there. A colour no look stands for, e.g. a header's tab titles in `Text/Basic` where the kit
-   draws them in `Text/Hint`, is the variable that part's colour `follows`, which the starters' `looks` of its component
-   name, e.g. `Title Text` in `route-tabset-tab-text-color`: the app sets it on that instance, e.g.
-   `--route-tabset-tab-text-color: var(--text-basic-color)`.
-3. Write the component's `selector` with those inputs, set as each input's `code` says. `state` isn't an input:
-   `states` says what each one is.
-4. Text overrides are its content. An icon symbol `Icon/Outline/name` is `<nb-icon icon="name-outline" />`, and
-   `Icon/Fill/name` is `<nb-icon icon="name" />`.
-5. Its `notes` say what to set for it to look as drawn, and its `docs` page has what the kit doesn't show, such as a
-   select's options or a table's data.
+1.  Find its symbol in a component's `symbols`, or its starter in `starters`: that's the component and the inputs its
+    layout stands for, e.g. `Field/Large/Required/Hint` a field whose `size` is `large`, which its `inputs` say is the
+    `fieldSize`: `jq -c --arg s 'Field/Large/Required/Hint' '.components | to_entries[] | select(.value.symbols[$s]) |
+    {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`.
+2.  Look up the layer styles in its overrides in `layerStyles`: their `usedBy` gives the inputs for its look, such as
+    `appearance`, `status` and `state`. It lists every combination that looks alike, e.g. a plain card and an outline
+    one: take the one its other styles share, else the one with the fewest inputs set. A part without a layer style, e.g. a text, has its look in its colour: the
+    variable's `usedBy` in `variables` gives the inputs for that layer. An instance without look overrides has its
+    component's `look`, e.g. a button group's filled primary; a component's `parts` name the layers a design changes,
+    with what it changes there. A colour no look stands for, e.g. a header's tab titles in `Text/Basic` where the kit
+    draws them in `Text/Hint`, is the variable that part's colour `follows`, which the starters' `looks` of its component
+    name, e.g. `Title Text` in `route-tabset-tab-text-color`: the app sets it on that instance, e.g.
+    `--route-tabset-tab-text-color: var(--text-basic-color)`.
+3.  Write the component's `selector` with those inputs, set as each input's `code` says. `state` isn't an input:
+    `states` says what each one is.
+4.  Text overrides are its content. An icon symbol `Icon/Outline/name` is `<nb-icon icon="name-outline" />`, and
+    `Icon/Fill/name` is `<nb-icon icon="name" />`.
+5.  Its `notes` say what to set for it to look as drawn, and its `docs` page has what the kit doesn't show, such as a
+    select's options or a table's data.
 
 A `Button/Small/Rectangle/Icon Start` with the `Body` style `Button/Outline/Danger/Default`, `Text/Danger/Default`
 for its label and icon, the text `Delete` and the icon `Icon/Outline/trash-2`. In `lyra-kit.json`, among the rest:
@@ -128,7 +128,7 @@ JSON: parse one that's a string.
 case, are in their group's `$extensions`, under `io.github.liquid-js.lyra` › `css`, by their CSS variable, e.g.
 `--tabset-content-padding`.
 
----
+* * *
 
 ## Reading a design
 
@@ -180,40 +180,40 @@ app to load.
 
 A site's home page, `Home · Laptop`, from the design to its template:
 
-1. Read its outline, `inspect.js` with `{ boards: ['Home · Laptop'], outline: true, depth: 2 }`: the layout, e.g.
-   `Site Layout/Laptop`, and its sections, each a frame with its place and stack, e.g. a hero, a band of figures and
-   a row of cards.
-2. The layout's instance and its overrides are the app's shell: its symbol's `notes` in `lyra-kit.json` say how its
-   header, tabs and footer are written, once, around the router's outlet, with the logo swapped into `Brand`.
-3. Read each section by its ID with `layer`, and look each instance up: a `Card/Outline` frame holding `Card Media`,
-   `Card Body` and `Card Footer` parts is an `<nb-card appearance="outline">` with `nbCardMedia`, `<nb-card-body>` and
-   `<nb-card-footer>`; a `Tag/Outline/Success/Default` starter is `<nb-tag appearance="outline" status="success">`.
-4. What the check lists as the design's own is CSS: a band, e.g. a frame filled with `Palette/Basic/800`, is a section
-   with `background: var(--color-basic-800)`; its texts in `Text/Alternate` take `text-alternate` or `color:
-   var(--text-alternate-color)`; a headline in the design's own `Hero/Laptop` style is the `<id>-hero` class from
-   `theme-files.mjs`; a picture cut to a shape is its `file` with a CSS `mask` or `clip-path`, the shape exported
-   with `svg`.
-5. Lay the sections out as their frames are: a stack is the flexbox its `css` gives, and frames placed side by side
-   are a grid, with the gaps between them. The page's sides come from the layout's gutter, `--nb-layout-gutter`,
-   which the theme's `layout-padding` sets.
-6. Draw it at the other sizes the design has, e.g. `Home · Phone`, from the same template, with media queries at
-   Lyra's breakpoints, and compare a screenshot at each width with the design's export.
+1.  Read its outline, `inspect.js` with `{ boards: ['Home · Laptop'], outline: true, depth: 2 }`: the layout, e.g.
+    `Site Layout/Laptop`, and its sections, each a frame with its place and stack, e.g. a hero, a band of figures and
+    a row of cards.
+2.  The layout's instance and its overrides are the app's shell: its symbol's `notes` in `lyra-kit.json` say how its
+    header, tabs and footer are written, once, around the router's outlet, with the logo swapped into `Brand`.
+3.  Read each section by its ID with `layer`, and look each instance up: a `Card/Outline` frame holding `Card Media`,
+    `Card Body` and `Card Footer` parts is an `<nb-card appearance="outline">` with `nbCardMedia`, `<nb-card-body>` and
+    `<nb-card-footer>`; a `Tag/Outline/Success/Default` starter is `<nb-tag appearance="outline" status="success">`.
+4.  What the check lists as the design's own is CSS: a band, e.g. a frame filled with `Palette/Basic/800`, is a section
+    with `background: var(--color-basic-800)`; its texts in `Text/Alternate` take `text-alternate` or `color:
+    var(--text-alternate-color)`; a headline in the design's own `Hero/Laptop` style is the `<id>-hero` class from
+    `theme-files.mjs`; a picture cut to a shape is its `file` with a CSS `mask` or `clip-path`, the shape exported
+    with `svg`.
+5.  Lay the sections out as their frames are: a stack is the flexbox its `css` gives, and frames placed side by side
+    are a grid, with the gaps between them. The page's sides come from the layout's gutter, `--nb-layout-gutter`,
+    which the theme's `layout-padding` sets.
+6.  Draw it at the other sizes the design has, e.g. `Home · Phone`, from the same template, with media queries at
+    Lyra's breakpoints, and compare a screenshot at each width with the design's export.
 
 ## Building it
 
 With the design read and `lyra-kit.json` at hand:
 
-- Use Lyra's component for every kit symbol in the design, with the inputs the steps above give; don't rebuild one
-  from plain elements.
-- Use the theme's CSS variables for colours and typography that have a variable or a text style, never their values.
-- Lay out the screen with the frames' positions and spacing, as CSS layout around the components.
-- Set what a component's `notes` say it needs to look as drawn, e.g. a badge's `position`.
-- Read the component's `docs` page for inputs and content the design doesn't show.
-- Compare a screenshot of the result with the design.
-- A design with phone and laptop screens is one layout in code: the parts that show at one size alone take
-  `*nbShownBelow="'md'"` or `*nbShownAbove="'md'"`, actions `collapse="menu" below="md"`, and a phone's drawer is a
-  `fixed drawer` sidebar; the `Adaptive Layout` symbols' notes in `lyra-kit.json` show how. What changes in code with
-  the size, e.g. how many tabs a header shows, follows `NbThemeService.breakpoint()`, a signal. Blocks that come in
-  another order at another size, e.g. a page's figures under its picture on a phone and beside it on a laptop, are
-  ordered with CSS, e.g. grid areas in a media query at the breakpoint; blocks that differ too are each an
-  `<ng-template>`, written once, which each size's markup places with `ngTemplateOutlet`.
+-   Use Lyra's component for every kit symbol in the design, with the inputs the steps above give; don't rebuild one
+    from plain elements.
+-   Use the theme's CSS variables for colours and typography that have a variable or a text style, never their values.
+-   Lay out the screen with the frames' positions and spacing, as CSS layout around the components.
+-   Set what a component's `notes` say it needs to look as drawn, e.g. a badge's `position`.
+-   Read the component's `docs` page for inputs and content the design doesn't show.
+-   Compare a screenshot of the result with the design.
+-   A design with phone and laptop screens is one layout in code: the parts that show at one size alone take
+    `*nbShownBelow="'md'"` or `*nbShownAbove="'md'"`, actions `collapse="menu" below="md"`, and a phone's drawer is a
+    `fixed drawer` sidebar; the `Adaptive Layout` symbols' notes in `lyra-kit.json` show how. What changes in code with
+    the size, e.g. how many tabs a header shows, follows `NbThemeService.breakpoint()`, a signal. Blocks that come in
+    another order at another size, e.g. a page's figures under its picture on a phone and beside it on a laptop, are
+    ordered with CSS, e.g. grid areas in a media query at the breakpoint; blocks that differ too are each an
+    `<ng-template>`, written once, which each size's markup places with `ngTemplateOutlet`.

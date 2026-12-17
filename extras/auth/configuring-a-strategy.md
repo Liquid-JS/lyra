@@ -3,13 +3,13 @@
 An `Auth Strategy` holds the logic of one authentication flow (email/password, OAuth2, ...): it takes the user's input,
 talks to the backend and hands the result back to the UI layer. Three come out of the box:
 
-- `NbDummyAuthStrategy` - simulates backend responses, for testing and while the API is in development;
-- `NbPasswordAuthStrategy` - email/password authentication, see [NbPasswordAuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nbpasswordauthstrategy.md);
-- `NbOAuth2AuthStrategy` - sign-in with an OAuth2 provider, see [NbOAuth2AuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md).
+-   `NbDummyAuthStrategy` - simulates backend responses, for testing and while the API is in development;
+-   `NbPasswordAuthStrategy` - email/password authentication, see [NbPasswordAuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nbpasswordauthstrategy.md);
+-   `NbOAuth2AuthStrategy` - sign-in with an OAuth2 provider, see [NbOAuth2AuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md).
 
 Each has defaults for every option; what you pass to `setup` is merged over them.
 
----
+* * *
 
 ## Configure a strategy
 
@@ -29,7 +29,7 @@ provideNbAuth({
 `email` is the strategy's name, which the forms and `NbAuthService` refer to it by, so an app can configure several
 strategies.
 
----
+* * *
 
 ## Setup API configuration
 
@@ -116,11 +116,11 @@ By default `resetPass` is a `PUT` and `logout` a `DELETE`; an API that accepts o
   </div>
 </div>
 
----
+* * *
 
 ## Related Articles
 
-- Adjusting [Auth Components UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
-- Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
+-   Adjusting [Auth Components UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
+-   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy/

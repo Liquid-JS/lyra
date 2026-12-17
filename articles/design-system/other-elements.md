@@ -12,7 +12,7 @@ the active theme, also when it [changes at run time](theme/customization/changin
   </div>
 </div>
 
----
+* * *
 
 ## Style the elements
 
@@ -44,7 +44,7 @@ A third-party component's elements are outside your component's view, so put the
 `styles.scss`, or in a component with `ViewEncapsulation.None`. If the component's own styles are more specific than
 your rule, start the selector with the component's element, as in `vendor-range-picker .vendor-apply`.
 
----
+* * *
 
 ## Buttons
 
@@ -52,10 +52,10 @@ your rule, start the selector with the component's element, as in `vendor-range-
 @include nb-button($appearance: filled, $status: basic, $size: medium, $shape: rectangle);
 ```
 
-- `$appearance`: `filled`, `outline`, `ghost` or `hero`.
-- `$status`: `basic`, `primary`, `success`, `info`, `warning`, `danger`, `control`, or one of your custom statuses.
-- `$size`: `tiny`, `small`, `medium`, `large` or `giant`.
-- `$shape`: `rectangle`, `semi-round` or `round`.
+-   `$appearance`: `filled`, `outline`, `ghost` or `hero`.
+-   `$status`: `basic`, `primary`, `success`, `info`, `warning`, `danger`, `control`, or one of your custom statuses.
+-   `$size`: `tiny`, `small`, `medium`, `large` or `giant`.
+-   `$shape`: `rectangle`, `semi-round` or `round`.
 
 The element gets the button's colours, font, padding, height and corners, its focus outline for the keyboard, and its
 colours under the pointer, pressed and disabled. Its content is laid out in a line, in the middle, as a button's is.
@@ -76,13 +76,13 @@ colours with the focus, under the pointer and disabled. The width stays the fiel
 @include nb-panel($kind: option-list);
 ```
 
-- `option-list`: the list a select or an autocomplete opens, with its background, border, corners, shadow, text and
-  scrollbars.
-- `popover`: a popover's background, border, corners, shadow and text.
+-   `option-list`: the list a select or an autocomplete opens, with its background, border, corners, shadow, text and
+    scrollbars.
+-   `popover`: a popover's background, border, corners, shadow and text.
 
 The padding and layout stay the element's own.
 
----
+* * *
 
 ## Disabled elements
 
@@ -95,10 +95,10 @@ marks it another way, name that with `$disabled`, a selector appended to the ele
 }
 ```
 
----
+* * *
 
 ## Related Articles
 
-- [Use Theme Variables](theme/customization/use-theme-variables)
-- [CSS Custom Properties](theme/customization/css-custom-properties)
-- [Enable Customizable Theme](theme/customization/enable-customizable-theme)
+-   [Use Theme Variables](theme/customization/use-theme-variables)
+-   [CSS Custom Properties](theme/customization/css-custom-properties)
+-   [Enable Customizable Theme](theme/customization/enable-customizable-theme)

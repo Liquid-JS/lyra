@@ -1,0 +1,1 @@
+import{at as rt}from"./main-MKR5PAIQ.js";var i=[rt()];export{i as providers};

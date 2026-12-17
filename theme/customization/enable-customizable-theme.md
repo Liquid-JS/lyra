@@ -9,7 +9,7 @@ Lyra's styles come as prebuilt CSS by default. To customize theme variables, use
   </div>
 </div>
 
----
+* * *
 
 ## Import a theme
 
@@ -22,7 +22,7 @@ Create a `themes.scss` in your `src` folder and import a theme of your choice:
 @use '@liquid-js/lyr-core/styles/themes/default';
 ```
 
----
+* * *
 
 ## Modify theme variables
 
@@ -75,7 +75,7 @@ $nb-themes: nb-register-theme(
 );
 ```
 
----
+* * *
 
 ## Enable Lyra Styles
 
@@ -127,12 +127,12 @@ that names 19 components, from the layout, cards and buttons to selects, date pi
 To write the base rules apart from the components' styles, e.g. in another file, use `nb-theme-base()` and
 `nb-theme-components()`, which takes the same list.
 
----
+* * *
 
 ## Related Articles
 
-- [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
-- [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
-- [Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md)
+-   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
+-   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md)
 
 This page on the web: https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme/

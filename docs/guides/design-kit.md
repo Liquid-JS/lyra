@@ -10,22 +10,22 @@ design into Angular.
 
 ## Get the kit
 
-<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.22/Lyra-design-kit.zip">Download the design kit</a></p>
+<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.23/Lyra-design-kit.zip">Download the design kit</a></p>
 
 `Lyra-design-kit.zip` is one folder with everything the kit needs, and a README that says what each file is and where
 to start:
 
-- **Lyra design kit.sketch**: the kit, for Sketch 2026.3 or later. Save it where you keep your designs, open it, and
-  add it as a library in Sketch's Settings › Libraries.
-- **Lyra design kit.sketchplugin**: the kit's plugin, with **Lyra › Apply theme**, **Check design**, **Mirror for right
-  to left**, **Unwrap starters** and **Update from kit**. Double-click it to install it.
-- **lyra-kit.json**: the map to code, for developers and agents.
-- **tokens.json**: the default theme's variables as design tokens, in the W3C format, for other tools.
-- **LICENSE.txt**: the licence.
+-   **Lyra design kit.sketch**: the kit, for Sketch 2026.3 or later. Save it where you keep your designs, open it, and
+    add it as a library in Sketch's Settings › Libraries.
+-   **Lyra design kit.sketchplugin**: the kit's plugin, with **Lyra › Apply theme**, **Check design**, **Mirror for right
+    to left**, **Unwrap starters** and **Update from kit**. Double-click it to install it.
+-   **lyra-kit.json**: the map to code, for developers and agents.
+-   **tokens.json**: the default theme's variables as design tokens, in the W3C format, for other tools.
+-   **LICENSE.txt**: the licence.
 
 Each Lyra release has the kit as it is at that version, on its [GitHub release](https://github.com/Liquid-JS/lyra/releases),
 with `lyra-kit.json` and `tokens.json` on their own too, for tools that fetch them. The button downloads the kit for
-22.0.0-alpha.22, the version these docs are for, from [v22.0.0-alpha.22](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.22).
+22.0.0-alpha.23, the version these docs are for, from [v22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.23).
 
 The kit is free to use under the MIT License, as Lyra is. The Lyra name and icon aren't part of it: a kit or product
 made from it may say it's based on Lyra, but not use them as its own. `LICENSE.txt` has the licence in full, with the
@@ -33,14 +33,14 @@ notices for Eva Icons and Nebular, which the kit's icons and components come fro
 
 **A first screen, in short:**
 
-1. Apply your theme to your copy of the kit, as [Your brand](#your-brand) says, and add the kit as a library.
-2. Place the layout for the screen's size, e.g. `Adaptive Layout/Laptop`, or `Site Layout/Laptop` for a website, and
-   swap its `Brand` for your logo's symbol.
-3. Place starters for the controls, e.g. `Button/Filled/Primary/Default`, then unwrap them to the size and shape you
-   need, as [Design with it](#design-with-it) says. `lyra-kit.json` names a component's starters and symbols, e.g.
-   `jq -r '.components.alert | (.starters, .symbols) | keys[]' lyra-kit.json`.
-4. Compose cards, lists and tables from their parts, as [Compose your screens](#compose-your-screens) says.
-5. Apply the theme in the design, and run **Lyra › Check design**: it lists what's the design's own.
+1.  Apply your theme to your copy of the kit, as [Your brand](#your-brand) says, and add the kit as a library.
+2.  Place the layout for the screen's size, e.g. `Adaptive Layout/Laptop`, or `Site Layout/Laptop` for a website, and
+    swap its `Brand` for your logo's symbol.
+3.  Place starters for the controls, e.g. `Button/Filled/Primary/Default`, then unwrap them to the size and shape you
+    need, as [Design with it](#design-with-it) says. `lyra-kit.json` names a component's starters and symbols, e.g.
+    `jq -r '.components.alert | (.starters, .symbols) | keys[]' lyra-kit.json`.
+4.  Compose cards, lists and tables from their parts, as [Compose your screens](#compose-your-screens) says.
+5.  Apply the theme in the design, and run **Lyra › Check design**: it lists what's the design's own.
 
 Read the sections below as you need them. Note how each screen is reached, e.g. from which tab or button, where the
 design doesn't show it: the app's flows need it.
@@ -48,65 +48,65 @@ design doesn't show it: the app's flows need it.
 Developers and agents that build a design find how in [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md), and
 agents that design through Sketch's plugin API the kit's scripts in [Scripting the design kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit.md).
 
----
+* * *
 
 ## What's in it
 
-- **Colour variables**: the theme's colours, named by what they're for. `Palette/Primary/500` is
-  `--color-primary-500`, `State/Primary/Hover` is `--color-primary-hover`, `Background/Basic/2` is
-  `--background-basic-color-2`, `Text/Hint` is `--text-hint-color`, and `Text/Control/Warning`, the text on a warning
-  fill, is `--text-control-warning-color`.
-- **Text styles**: the theme's typography in each text colour, such as `Heading/H1/Basic` or `Caption/C1/Hint`, a
-  `Display` size above the headings and `Code` in the theme's third typeface, and components' own fonts, such as
-  `Input Text/Medium/Hint`, or a menu's `Menu Text/…`, which `menu-text-*` sets apart, e.g. in a site's display font.
-- **Symbols**: one for each layout a component has, named by the inputs that change its size or arrangement.
-  `Button/Medium/Rectangle/Icon Start` is a medium, rectangular button with an icon before its text. Its texts have
-  the fonts of its size.
-- **Looks**: layer styles, named by the inputs that change them, such as `Button/Outline/Danger/Hover` for a button's
-  `Body`, with the colours of its texts and icons, which are colour variables.
-- **Starters**: a symbol with its look chosen, ready to place, such as `Button/Outline/Danger/Default`. Each
-  component's board shows its starters by input, with every symbol below them.
+-   **Colour variables**: the theme's colours, named by what they're for. `Palette/Primary/500` is
+    `--color-primary-500`, `State/Primary/Hover` is `--color-primary-hover`, `Background/Basic/2` is
+    `--background-basic-color-2`, `Text/Hint` is `--text-hint-color`, and `Text/Control/Warning`, the text on a warning
+    fill, is `--text-control-warning-color`.
+-   **Text styles**: the theme's typography in each text colour, such as `Heading/H1/Basic` or `Caption/C1/Hint`, a
+    `Display` size above the headings and `Code` in the theme's third typeface, and components' own fonts, such as
+    `Input Text/Medium/Hint`, or a menu's `Menu Text/…`, which `menu-text-*` sets apart, e.g. in a site's display font.
+-   **Symbols**: one for each layout a component has, named by the inputs that change its size or arrangement.
+    `Button/Medium/Rectangle/Icon Start` is a medium, rectangular button with an icon before its text. Its texts have
+    the fonts of its size.
+-   **Looks**: layer styles, named by the inputs that change them, such as `Button/Outline/Danger/Hover` for a button's
+    `Body`, with the colours of its texts and icons, which are colour variables.
+-   **Starters**: a symbol with its look chosen, ready to place, such as `Button/Outline/Danger/Default`. Each
+    component's board shows its starters by input, with every symbol below them.
 
 Names read the way the inputs do in code: `size`, `shape`, `appearance`, `status`, then the state.
 
----
+* * *
 
 ## Design with it
 
 Place a starter for a medium component with its look ready, or the symbol for the size and shape you need, and
 change it in its overrides:
 
-- **Look**: choose the layer style for the part that has one, e.g. `Button/Ghost/Basic/Default` for a button's
-  `Body`, and the colour variables for its texts and icons, e.g. `Text/Basic` for its `Label` and `Icon`. A starter
-  shows which colours go with each style, and `lyra-kit.json` lists them as its `looks`, e.g. a filled warning tag's
-  label in `Text/Control/Warning`. On a dark or coloured surface, e.g. a card in `Background/Alternative/1`, controls
-  take their `Control` look, light on it: `Checkbox/Control/…`, `Radio/Control/…`, `Toggle/Control/…` and
-  `Button/…/Control/…`, `status="control"` in code, rather than a label recoloured by hand.
-- **Size and shape**: swap a symbol you placed for another, e.g. `Button/Small/Round`. Its look stays, and its texts
-  take the new size's fonts. A starter's look is set inside it, so first choose **Lyra › Unwrap starters** with the
-  starters, or the screens that hold them, selected: each becomes the symbol it holds, with the starter's look and
-  your overrides set on it, and then keeps them when you swap it. Place every control of a size first, then unwrap
-  them together: in a script, `unwrap.js` takes them all and the `symbol` for that size, e.g. primary and danger
-  buttons to `Button/Large/Round` at once, each keeping its own look. A state is part of the look, so place the
-  starter of the state you want: a toggle's `On` starter unwrapped to `Toggle/Medium/Off` still looks on. A state's
-  style alone, e.g. a checkbox's `Box` given the checked style, changes its colours, not what it shows, e.g. the check
-  mark, which only the `…/Checked` symbol has.
-- **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
-  phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon
-  placed on its own is drawn in `Text/Basic`: its `Path`'s colour is an override, any colour variable, e.g.
-  `Text/Primary`, as an `<nb-icon>` takes the colour of the text around it.
-- **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
-  their own overrides.
-- **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
-  `…/30%/Value` with its value in it, or
-  `Slider/Medium/Single/70%`, a calendar's day for its `Calendar Cell/…/Selected`, `Today` or `Range Start`, and
-  `…/Marked` for a day with a dot, e.g. an event, or a stepper's step for its `Stepper Step/…/Completed`, `Current` or
-  `Upcoming`, or a page indicator for its current page, `Page Indicator/Page 1` to `/Page 5`. A row of calendar days of your own, e.g. a fortnight's strip, is an `nb-calendar` with `weeks` in code.
-  A user with a picture is `User/…/Image`, whose `Image` takes yours. A picture covers its place whatever its shape,
-  cropped as code crops it, as do a swatch's and a card's media.
-- **Swatches**: `Swatch/…` for a colour, whose `Fill` colour is an override; `/Split` for two, `Fill` and `Second`;
-  `/Picture` for a fabric or a pattern, whose `Image` takes yours; and `/Unavailable` for an option that's out of
-  stock. The `Selected` look rings the chosen one. In code they're an `nb-swatch-group`, one choice or several.
+-   **Look**: choose the layer style for the part that has one, e.g. `Button/Ghost/Basic/Default` for a button's
+    `Body`, and the colour variables for its texts and icons, e.g. `Text/Basic` for its `Label` and `Icon`. A starter
+    shows which colours go with each style, and `lyra-kit.json` lists them as its `looks`, e.g. a filled warning tag's
+    label in `Text/Control/Warning`. On a dark or coloured surface, e.g. a card in `Background/Alternative/1`, controls
+    take their `Control` look, light on it: `Checkbox/Control/…`, `Radio/Control/…`, `Toggle/Control/…` and
+    `Button/…/Control/…`, `status="control"` in code, rather than a label recoloured by hand.
+-   **Size and shape**: swap a symbol you placed for another, e.g. `Button/Small/Round`. Its look stays, and its texts
+    take the new size's fonts. A starter's look is set inside it, so first choose **Lyra › Unwrap starters** with the
+    starters, or the screens that hold them, selected: each becomes the symbol it holds, with the starter's look and
+    your overrides set on it, and then keeps them when you swap it. Place every control of a size first, then unwrap
+    them together: in a script, `unwrap.js` takes them all and the `symbol` for that size, e.g. primary and danger
+    buttons to `Button/Large/Round` at once, each keeping its own look. A state is part of the look, so place the
+    starter of the state you want: a toggle's `On` starter unwrapped to `Toggle/Medium/Off` still looks on. A state's
+    style alone, e.g. a checkbox's `Box` given the checked style, changes its colours, not what it shows, e.g. the check
+    mark, which only the `…/Checked` symbol has.
+-   **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
+    phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon
+    placed on its own is drawn in `Text/Basic`: its `Path`'s colour is an override, any colour variable, e.g.
+    `Text/Primary`, as an `<nb-icon>` takes the colour of the text around it.
+-   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
+    their own overrides.
+-   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
+    `…/30%/Value` with its value in it, or
+    `Slider/Medium/Single/70%`, a calendar's day for its `Calendar Cell/…/Selected`, `Today` or `Range Start`, and
+    `…/Marked` for a day with a dot, e.g. an event, or a stepper's step for its `Stepper Step/…/Completed`, `Current` or
+    `Upcoming`, or a page indicator for its current page, `Page Indicator/Page 1` to `/Page 5`. A row of calendar days of your own, e.g. a fortnight's strip, is an `nb-calendar` with `weeks` in code.
+    A user with a picture is `User/…/Image`, whose `Image` takes yours. A picture covers its place whatever its shape,
+    cropped as code crops it, as do a swatch's and a card's media.
+-   **Swatches**: `Swatch/…` for a colour, whose `Fill` colour is an override; `/Split` for two, `Fill` and `Second`;
+    `/Picture` for a fabric or a pattern, whose `Image` takes yours; and `/Unavailable` for an option that's out of
+    stock. The `Selected` look rings the chosen one. In code they're an `nb-swatch-group`, one choice or several.
 
 Swapping keeps your overrides wherever the new symbol has a layer of the same name, as the kit's values do.
 
@@ -165,7 +165,7 @@ Screens of one app show one set of sample data: the same people, numbers and cho
 on the page that adds to it and on the page that sends it. Say in the hand-over what each screen shows, e.g. who's
 signed in and what's chosen, so the app reaches each screen by doing what the design shows.
 
----
+* * *
 
 ## Compose your screens
 
@@ -173,120 +173,120 @@ Menus, tabs, tables, lists, cards and the app's layout hold your content, so the
 of. Stack them in a frame with auto layout to build your own. The recipes, in order: the app layout; phones, tablets
 and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialogs.
 
-- **App layout**: `Layout Header`, `Sidebar/Expanded` or `Sidebar/Compacted`, and `Layout Footer` around your
-  content, on `Background/Basic/3`, each resized as your screen needs. The sidebar holds a menu. `Layout/Expanded`,
-  `/Compacted` and `/Collapsed` show a whole one, whose `Brand`, `Layout/Brand`, you swap for your logo's symbol.
-- **Phones, tablets and laptops**: `Adaptive Layout/Laptop`, `/Tablet` and `/Phone` show one layout at each size: a
-  header with the sections as tabs, the actions and the user; on a phone, a top bar whose actions fold into a menu,
-  `Route Tabset/Bar/…` with the sections along the bottom, and `/Phone/Drawer`, the drawer with the user and the
-  account's links over the page. Their headers have four sections; `/Laptop/3 Tabs` and `/Laptop/5 Tabs`, and the
-  same for `/Tablet`, have three or five, and the phone's bar swaps for as many, `Route Tabset/Bar/3 Tabs` to
-  `/5 Tabs`, as does each of its tabs, e.g. to put the badge on another. Design each screen at the sizes it's used at, from these: a phone's is narrower than
-  768 px, Lyra's `md` breakpoint, e.g. 390; a tablet's from 768, e.g. 834; a laptop's from 992, e.g. 1440. The
-  header's `Brand` is `Adaptive Layout/Brand`: swap it for your logo's symbol, and the tabs make room for it. Build
-  your logo's symbol as `Adaptive Layout/Brand` is: the symbol itself a stack sized to fit, holding one frame, also a
-  stack sized to fit, with the mark and the wordmark in it; then the logo takes its own size in the slot, where a
-  symbol that isn't a stack is squeezed to the slot's. The same goes for your own symbol in any slot, e.g. a picture
-  in a `List Item`'s start. `helpers.js`'s `makeLogo` builds it from your layers. A longer user's name widens the user too. On a tablet the
-  header's user is its picture alone, so five tabs with short titles fit beside the actions.
-  The tabs' titles and their icons' `Glyph` are overrides too. A layout draws the page's colour over its board: a
-  background of your own across the page, e.g. a texture, goes in a layer just above the layout and under your
-  content, clear of its header and bar.
-- **Websites**: `Site Layout/Laptop`, `/Tablet` and `/Phone` show a website's screen at each size: a header with the
-  brand, the sections as links and the calls to action, which on a phone fold into a menu button; the page; and a
-  footer with the brand, columns of links and a copyright line, lined up with the page's sides. Swap both `Brand`s for
-  your logo's symbol; the sections' titles and the footer's texts are overrides, and a footer laid out otherwise is
-  your own, in place of the layout's. They have four sections; `/Laptop/3 Tabs` and `/Laptop/5 Tabs`, and the
-  tablet's, have three and five. `Site Layout/Phone/Menu Open` shows the phone's menu open, as its button opens it: a
-  menu of the sections, the first one selected, over your page, which the theme's backdrop dims. Each row is a
-  `Context Menu Item`: swap the current page's row for `…/Text/Selected`, and the first for `…/Text/Default`, or none
-  on a page that isn't a section, e.g. the home page, as code selects none there. It draws no page or footer of its
-  own: draw your page with `Site Layout/Phone`, then place `Menu Open` over it, the same size and place. For more
-  sections, swap its last row for `…/Text/Default` and place rows of your own under it, the last one `…/Last`, on a
-  rectangle with the `Site Layout Menu` layer style, as wide as the menu and as tall as they are.
-  On a phone, the menu button follows the calls to action, at the header's end, as it does in code. The header's parts keep their sizes, so a wide logo on a
-  tablet runs the sections into the actions: give the tablet a smaller logo, a symbol of its own made with
-  `makeLogo`'s `height`, or shorter titles. The footer grows with its texts, e.g. links that wrap in your font, and
-  takes that room from the page above it, under your content: measure the footer in your screens, not in the kit's
-  symbols, and make a board taller by as much, with `helpers.js`'s `resizeLayer`. Its notes in `lyra-kit.json` show the
-  markup and the gutter that lines the header and the footer up with the page.
-- **Menus**: `Menu Item/…` for each item, by kind: `Icon`, `Collapsed` and `Expanded` for items with children,
-  `Child`, `Badge` and `Group`, each also `Selected`. Starters show them at rest, hovered and selected. A context
-  menu's rows, e.g. a phone's open menu's, are `Context Menu Item/Text/…` or `/Icon/…`, `Default`, `Hover` or
-  `Selected`, the last one `…/Last`, without a divider below it.
-- **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
-  code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
-- **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Active` look; a `Tabset`'s tabs
-  are these too, `Tabset/2 Tabs` to `/5 Tabs`, with the content under them. Each tab of a tabset or a bar is its own symbol: swap any of them, e.g.
-  to `…/Badge` for a badge on that tab, then give it its title and its title's colour again, e.g. `Title Text
-  textColor` in a header, and the `Active` look below if it's the page's. Tabs that link to pages, e.g. a header's navigation, are `Route Tab/…`, or `Route Tabset/2 Tabs` to `/5 Tabs`, an
-  `nb-route-tabset` with `outlet="false"` in code, and a phone's along the bottom are `Route Tabset/Bar/3 Tabs` to `/5 Tabs`,
-  `appearance="bar"` in a fixed footer, whose tabs are `Route Tab/Bar/…`; one list of tabs serves both, with
-  `showIcons="false"` on the header's where its tabs are text. Give the page's tab the `Active` look and
-  the others `Default`: its `Link` and `Link Before` take `Route Tab Link/Active` and `Route Tab Link Before/Active`,
-  its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Active` starter shows. In a script,
-  `helpers.js`'s `setActiveTab` moves that look to another tab in one call. A tab's badge is drawn `danger`: give its
-  `Badge` a `Badge/<Status>` style for another, e.g. `Badge/Primary`, its `badgeStatus` in code.
-- **Tables**: a row of `Table Header Cell/…`, `Unsorted` or sorted by its column, above rows of `Table Cell/…`, or
-  `Table Cell/Tag/…` for a status, whose tag you swap for its look, each by its place in the row: `First`, as many
-  `Middle` as there are columns between, and `Last`, which pad the table's edges as code does, and the cells between
-  by `table-cell-padding`, side by side at the widths the columns take. A
-  column in another typography, e.g. dates in `Code/Hint`, takes that text style on its cells' `Text`. A row is as
-  tall as its tallest cell, e.g. one whose text takes a taller line: place the rows that far apart, as code does.
-  `Table Cell/Loading`, stretched across the row under the last, is what a table that loads more rows as it scrolls
-  shows while they load.
-- **Lists**: `List Item`, one below another, or `List Item/Actions` with what's at its end, a `Tag` you can swap for
-  another of the kit's symbols, e.g. a badge or a button; `List Item/Start/…` has a part before its title, a user's
-  picture you swap for anything, e.g. an icon or a symbol of your own. In a card, `List Item/In Card/…`, as wide as the card, line up with its
-  header and their dividers reach its edges, as a list straight in a card does in code; `List Item/In Card Body/…`, in
-  a frame padded as a `Card Body`, line up with its text, dividers too, as a list in a card's body does.
-  `List Item/Loading`, in each place, is the item a list that loads more as it scrolls shows while they load: last,
-  or first while earlier items load.
-- **Cards**: a frame with a card's layer style, such as `Card/Outline`, holding a `Card Header` starter for its
-  status, whose text is `Card Header Text/…`, the card header's own font, e.g. a serif the theme gives it through
-  `card-header-text-font-family`, a frame with your content, padded as a `Card Body` is, and a `Card Footer`. The card's corners come with the
-  theme, as a style can't hold them: each time you apply the theme in the design, as [Your brand](#your-brand) says, it
-  rounds the cards composed since, which are square until then; apply it again after composing cards, a run of seconds
-  that changes only them, or round the frame by `card-border-radius` yourself. An accent along
-  its top is a rectangle in it, as wide as the card and `card-accent-height` tall, with a `Card Accent Top/…` style, as
-  `Card/Plain/Accent` draws it. A picture in it is a `Card Media`, whose `Image` takes yours, as a layer with a kit
-  style loses a fill you add each time the style syncs. In code, it's an `nb-card` with the inputs the styles stand for, e.g. `accent="info"`.
-- **Steppers**: `Stepper/Horizontal/Step 1` to `/Step 4` have four steps, the one they're named for current and those
-  before it completed, as `Stepper/Vertical/…` and `Stepper/Horizontal/Phone/…` do: swap the symbol to move along.
-  Each step is a `Stepper Step` you can swap for its state too, except on a phone; it takes the width you give it, its
-  connectors shorter or longer, as in code. Its steps keep their width as their labels change, so a longer label runs
-  past its step, and the first's and the last's past the stepper's sides, where code makes the step wider: for longer
-  labels, or another number of steps, place `Stepper Step/…`
-  symbols in a frame of their own, a row or a column, with rectangles in `Stepper Connector` between them, or `Stepper
-  Past Connector` after a completed step, as far from each step as `stepper-horizontal-connector-margin`, 16 px in the
-  default theme. A step's room beside its index, which its label takes, is `stepper-horizontal-step-margin`, 16 px too; a
-  `Stepper Step` keeps its symbol's width, so give one with a longer label the label's width, its index centred over it.
-  Its upcoming connectors are a line's colour, `border-basic-color-4`, on a card or the page, and
-  `stepper-connector-background-color` gives them another. In code, it's an `nb-stepper`; one that only shows how far along something is has
-  steps without content, and is its steps alone.
-- **Accordions, page indicators and button groups**: as many items as you need, from their parts. Stack
-  `Accordion Item/Open`, `/Closed` or `/Disabled` one below another in a frame with the `Accordion` style, whose
-  corners, `accordion-border-radius`, the theme gives it as it gives a card's; set
-  `Page Indicator Dot` side by side, one of them `/Current`; and set button group toggles side by side in a stack
-  with a gap of −1, as each overlaps the one before by its border in code: a `…/First` starter, as many `…/Middle` as
-  you need and a `…/Last`, e.g. `Button Group Toggle/Filled/Primary/Pressed/Default/First` and
-  `Button Group Toggle/Filled/Primary/Unpressed/Default/Last` for a two-way switch, then unwrapped to the size and
-  shape you need, e.g. `Button Group Toggle/Medium/Round/First`, keeping its place, as its dividers are its place's. The
-  `Accordion`, `Page Indicator` and `Button Group` symbols show one of each. In code, the accordion draws its items' corners and
-  dividers, the indicator its dots, and the group joins its buttons: the check names each with its inputs. Anything
-  else, e.g. a strip of dates, draw as your design needs: the check names the Lyra components closest to it.
-- **Charts**: draw them as you like, with Sketch's own tools, in a frame named `Chart`, e.g. `Chart: visits`.
-  `Chart Mark/…` has a style for each mark in each status, which follows the theme's `chart-*` variables as code draws
-  them: bars in `Chart Mark/Bar/Primary`, the area under a line in `Chart Mark/Area/…`, grid lines in
-  `Chart Mark/Grid/Basic`, and labels in `Chart Mark Text/…`. A line, straight or curved, is a path in
-  `Chart Mark/Line/…`, a border as wide as `chart-line-width`, and a dashed one, e.g. a target, in
-  `Chart Mark/Dashed/…`, as a series' `dashed` draws it. The check says what code takes for the chart: Lyra's chart with the series'
-  statuses, inputs for its grid, axes and points, and the theme's `chart-*` values for what you draw otherwise, e.g. a
-  thinner line. In code, a chart is all of Chart.js: a second scale, a band or a label at a point is its options and
-  plugins, so draw what the data needs. The `Chart` symbol shows Lyra's charts as Chart.js draws them, in shapes and texts, in the kit's own theme.
-- **Dialogs**: `Dialog` is the one `NbDialogService.confirm()` opens, with a title, a message and its two buttons. For
-  other content, a card on a layer filled with `Effect/Backdrop`, over the screen: in code, a component of your own
-  that `open()` opens.
+-   **App layout**: `Layout Header`, `Sidebar/Expanded` or `Sidebar/Compacted`, and `Layout Footer` around your
+    content, on `Background/Basic/3`, each resized as your screen needs. The sidebar holds a menu. `Layout/Expanded`,
+    `/Compacted` and `/Collapsed` show a whole one, whose `Brand`, `Layout/Brand`, you swap for your logo's symbol.
+-   **Phones, tablets and laptops**: `Adaptive Layout/Laptop`, `/Tablet` and `/Phone` show one layout at each size: a
+    header with the sections as tabs, the actions and the user; on a phone, a top bar whose actions fold into a menu,
+    `Route Tabset/Bar/…` with the sections along the bottom, and `/Phone/Drawer`, the drawer with the user and the
+    account's links over the page. Their headers have four sections; `/Laptop/3 Tabs` and `/Laptop/5 Tabs`, and the
+    same for `/Tablet`, have three or five, and the phone's bar swaps for as many, `Route Tabset/Bar/3 Tabs` to
+    `/5 Tabs`, as does each of its tabs, e.g. to put the badge on another. Design each screen at the sizes it's used at, from these: a phone's is narrower than
+    768 px, Lyra's `md` breakpoint, e.g. 390; a tablet's from 768, e.g. 834; a laptop's from 992, e.g. 1440. The
+    header's `Brand` is `Adaptive Layout/Brand`: swap it for your logo's symbol, and the tabs make room for it. Build
+    your logo's symbol as `Adaptive Layout/Brand` is: the symbol itself a stack sized to fit, holding one frame, also a
+    stack sized to fit, with the mark and the wordmark in it; then the logo takes its own size in the slot, where a
+    symbol that isn't a stack is squeezed to the slot's. The same goes for your own symbol in any slot, e.g. a picture
+    in a `List Item`'s start. `helpers.js`'s `makeLogo` builds it from your layers. A longer user's name widens the user too. On a tablet the
+    header's user is its picture alone, so five tabs with short titles fit beside the actions.
+    The tabs' titles and their icons' `Glyph` are overrides too. A layout draws the page's colour over its board: a
+    background of your own across the page, e.g. a texture, goes in a layer just above the layout and under your
+    content, clear of its header and bar.
+-   **Websites**: `Site Layout/Laptop`, `/Tablet` and `/Phone` show a website's screen at each size: a header with the
+    brand, the sections as links and the calls to action, which on a phone fold into a menu button; the page; and a
+    footer with the brand, columns of links and a copyright line, lined up with the page's sides. Swap both `Brand`s for
+    your logo's symbol; the sections' titles and the footer's texts are overrides, and a footer laid out otherwise is
+    your own, in place of the layout's. They have four sections; `/Laptop/3 Tabs` and `/Laptop/5 Tabs`, and the
+    tablet's, have three and five. `Site Layout/Phone/Menu Open` shows the phone's menu open, as its button opens it: a
+    menu of the sections, the first one selected, over your page, which the theme's backdrop dims. Each row is a
+    `Context Menu Item`: swap the current page's row for `…/Text/Selected`, and the first for `…/Text/Default`, or none
+    on a page that isn't a section, e.g. the home page, as code selects none there. It draws no page or footer of its
+    own: draw your page with `Site Layout/Phone`, then place `Menu Open` over it, the same size and place. For more
+    sections, swap its last row for `…/Text/Default` and place rows of your own under it, the last one `…/Last`, on a
+    rectangle with the `Site Layout Menu` layer style, as wide as the menu and as tall as they are.
+    On a phone, the menu button follows the calls to action, at the header's end, as it does in code. The header's parts keep their sizes, so a wide logo on a
+    tablet runs the sections into the actions: give the tablet a smaller logo, a symbol of its own made with
+    `makeLogo`'s `height`, or shorter titles. The footer grows with its texts, e.g. links that wrap in your font, and
+    takes that room from the page above it, under your content: measure the footer in your screens, not in the kit's
+    symbols, and make a board taller by as much, with `helpers.js`'s `resizeLayer`. Its notes in `lyra-kit.json` show the
+    markup and the gutter that lines the header and the footer up with the page.
+-   **Menus**: `Menu Item/…` for each item, by kind: `Icon`, `Collapsed` and `Expanded` for items with children,
+    `Child`, `Badge` and `Group`, each also `Selected`. Starters show them at rest, hovered and selected. A context
+    menu's rows, e.g. a phone's open menu's, are `Context Menu Item/Text/…` or `/Icon/…`, `Default`, `Hover` or
+    `Selected`, the last one `…/Last`, without a divider below it.
+-   **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
+    code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
+-   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Active` look; a `Tabset`'s tabs
+    are these too, `Tabset/2 Tabs` to `/5 Tabs`, with the content under them. Each tab of a tabset or a bar is its own symbol: swap any of them, e.g.
+    to `…/Badge` for a badge on that tab, then give it its title and its title's colour again, e.g. `Title Text
+    textColor` in a header, and the `Active` look below if it's the page's. Tabs that link to pages, e.g. a header's navigation, are `Route Tab/…`, or `Route Tabset/2 Tabs` to `/5 Tabs`, an
+    `nb-route-tabset` with `outlet="false"` in code, and a phone's along the bottom are `Route Tabset/Bar/3 Tabs` to `/5 Tabs`,
+    `appearance="bar"` in a fixed footer, whose tabs are `Route Tab/Bar/…`; one list of tabs serves both, with
+    `showIcons="false"` on the header's where its tabs are text. Give the page's tab the `Active` look and
+    the others `Default`: its `Link` and `Link Before` take `Route Tab Link/Active` and `Route Tab Link Before/Active`,
+    its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Active` starter shows. In a script,
+    `helpers.js`'s `setActiveTab` moves that look to another tab in one call. A tab's badge is drawn `danger`: give its
+    `Badge` a `Badge/<Status>` style for another, e.g. `Badge/Primary`, its `badgeStatus` in code.
+-   **Tables**: a row of `Table Header Cell/…`, `Unsorted` or sorted by its column, above rows of `Table Cell/…`, or
+    `Table Cell/Tag/…` for a status, whose tag you swap for its look, each by its place in the row: `First`, as many
+    `Middle` as there are columns between, and `Last`, which pad the table's edges as code does, and the cells between
+    by `table-cell-padding`, side by side at the widths the columns take. A
+    column in another typography, e.g. dates in `Code/Hint`, takes that text style on its cells' `Text`. A row is as
+    tall as its tallest cell, e.g. one whose text takes a taller line: place the rows that far apart, as code does.
+    `Table Cell/Loading`, stretched across the row under the last, is what a table that loads more rows as it scrolls
+    shows while they load.
+-   **Lists**: `List Item`, one below another, or `List Item/Actions` with what's at its end, a `Tag` you can swap for
+    another of the kit's symbols, e.g. a badge or a button; `List Item/Start/…` has a part before its title, a user's
+    picture you swap for anything, e.g. an icon or a symbol of your own. In a card, `List Item/In Card/…`, as wide as the card, line up with its
+    header and their dividers reach its edges, as a list straight in a card does in code; `List Item/In Card Body/…`, in
+    a frame padded as a `Card Body`, line up with its text, dividers too, as a list in a card's body does.
+    `List Item/Loading`, in each place, is the item a list that loads more as it scrolls shows while they load: last,
+    or first while earlier items load.
+-   **Cards**: a frame with a card's layer style, such as `Card/Outline`, holding a `Card Header` starter for its
+    status, whose text is `Card Header Text/…`, the card header's own font, e.g. a serif the theme gives it through
+    `card-header-text-font-family`, a frame with your content, padded as a `Card Body` is, and a `Card Footer`. The card's corners come with the
+    theme, as a style can't hold them: each time you apply the theme in the design, as [Your brand](#your-brand) says, it
+    rounds the cards composed since, which are square until then; apply it again after composing cards, a run of seconds
+    that changes only them, or round the frame by `card-border-radius` yourself. An accent along
+    its top is a rectangle in it, as wide as the card and `card-accent-height` tall, with a `Card Accent Top/…` style, as
+    `Card/Plain/Accent` draws it. A picture in it is a `Card Media`, whose `Image` takes yours, as a layer with a kit
+    style loses a fill you add each time the style syncs. In code, it's an `nb-card` with the inputs the styles stand for, e.g. `accent="info"`.
+-   **Steppers**: `Stepper/Horizontal/Step 1` to `/Step 4` have four steps, the one they're named for current and those
+    before it completed, as `Stepper/Vertical/…` and `Stepper/Horizontal/Phone/…` do: swap the symbol to move along.
+    Each step is a `Stepper Step` you can swap for its state too, except on a phone; it takes the width you give it, its
+    connectors shorter or longer, as in code. Its steps keep their width as their labels change, so a longer label runs
+    past its step, and the first's and the last's past the stepper's sides, where code makes the step wider: for longer
+    labels, or another number of steps, place `Stepper Step/…`
+    symbols in a frame of their own, a row or a column, with rectangles in `Stepper Connector` between them, or `Stepper
+    Past Connector` after a completed step, as far from each step as `stepper-horizontal-connector-margin`, 16 px in the
+    default theme. A step's room beside its index, which its label takes, is `stepper-horizontal-step-margin`, 16 px too; a
+    `Stepper Step` keeps its symbol's width, so give one with a longer label the label's width, its index centred over it.
+    Its upcoming connectors are a line's colour, `border-basic-color-4`, on a card or the page, and
+    `stepper-connector-background-color` gives them another. In code, it's an `nb-stepper`; one that only shows how far along something is has
+    steps without content, and is its steps alone.
+-   **Accordions, page indicators and button groups**: as many items as you need, from their parts. Stack
+    `Accordion Item/Open`, `/Closed` or `/Disabled` one below another in a frame with the `Accordion` style, whose
+    corners, `accordion-border-radius`, the theme gives it as it gives a card's; set
+    `Page Indicator Dot` side by side, one of them `/Current`; and set button group toggles side by side in a stack
+    with a gap of −1, as each overlaps the one before by its border in code: a `…/First` starter, as many `…/Middle` as
+    you need and a `…/Last`, e.g. `Button Group Toggle/Filled/Primary/Pressed/Default/First` and
+    `Button Group Toggle/Filled/Primary/Unpressed/Default/Last` for a two-way switch, then unwrapped to the size and
+    shape you need, e.g. `Button Group Toggle/Medium/Round/First`, keeping its place, as its dividers are its place's. The
+    `Accordion`, `Page Indicator` and `Button Group` symbols show one of each. In code, the accordion draws its items' corners and
+    dividers, the indicator its dots, and the group joins its buttons: the check names each with its inputs. Anything
+    else, e.g. a strip of dates, draw as your design needs: the check names the Lyra components closest to it.
+-   **Charts**: draw them as you like, with Sketch's own tools, in a frame named `Chart`, e.g. `Chart: visits`.
+    `Chart Mark/…` has a style for each mark in each status, which follows the theme's `chart-*` variables as code draws
+    them: bars in `Chart Mark/Bar/Primary`, the area under a line in `Chart Mark/Area/…`, grid lines in
+    `Chart Mark/Grid/Basic`, and labels in `Chart Mark Text/…`. A line, straight or curved, is a path in
+    `Chart Mark/Line/…`, a border as wide as `chart-line-width`, and a dashed one, e.g. a target, in
+    `Chart Mark/Dashed/…`, as a series' `dashed` draws it. The check says what code takes for the chart: Lyra's chart with the series'
+    statuses, inputs for its grid, axes and points, and the theme's `chart-*` values for what you draw otherwise, e.g. a
+    thinner line. In code, a chart is all of Chart.js: a second scale, a band or a label at a point is its options and
+    plugins, so draw what the data needs. The `Chart` symbol shows Lyra's charts as Chart.js draws them, in shapes and texts, in the kit's own theme.
+-   **Dialogs**: `Dialog` is the one `NbDialogService.confirm()` opens, with a title, a message and its two buttons. For
+    other content, a card on a layer filled with `Effect/Backdrop`, over the screen: in code, a component of your own
+    that `open()` opens.
 
 Each part maps to code as the components do: `lyra-kit.json` says what each part is in its component, e.g. a menu
 item's kind is an `NbMenuItem` with `children` or a `badge`, and the table header cell's sort is its column's
@@ -301,15 +301,15 @@ each, e.g. `Range: Sunday Pot`, or make it a symbol of your own.
 
 ### If something looks off
 
-- **An alert has room under its text**: it's a sized one, `Alert/Medium/…`; `Alert/Auto/…`, as the starters are,
-  grows with its text, as an alert without a `size` does in code.
-- **A card or an accordion you composed has square corners**: apply the theme again; it rounds the cards and accordions
-  composed since.
-- **What's in a frame scaled when a script resized it**: setting a frame's `frame` scales its layers; resize it with
-  `helpers.js`'s `resizeLayer`, which keeps them as they are.
-- **A text in a symbol of your own went back to a kit style's look**, e.g. centred initials, after the theme or an
-  update: kit styles sync; give it a text style of your own.
-- **The theme reset what you'd set**: `theme` is the whole theme each time; `merge: true` changes only what you pass.
+-   **An alert has room under its text**: it's a sized one, `Alert/Medium/…`; `Alert/Auto/…`, as the starters are,
+    grows with its text, as an alert without a `size` does in code.
+-   **A card or an accordion you composed has square corners**: apply the theme again; it rounds the cards and accordions
+    composed since.
+-   **What's in a frame scaled when a script resized it**: setting a frame's `frame` scales its layers; resize it with
+    `helpers.js`'s `resizeLayer`, which keeps them as they are.
+-   **A text in a symbol of your own went back to a kit style's look**, e.g. centred initials, after the theme or an
+    update: kit styles sync; give it a text style of your own.
+-   **The theme reset what you'd set**: `theme` is the whole theme each time; `merge: true` changes only what you pass.
 
 ### Right to left
 
@@ -318,42 +318,42 @@ field's icon or a progress bar's value, and arrows that point along the line poi
 right-to-left layout, so design in the kit's direction and let the plugin mirror the screens that need checking:
 select them and choose **Lyra › Mirror for right to left**.
 
-- Each selected screen gets a mirrored copy beside the others, named like it with ` · RTL`.
-- The kit's components in it become mirrored copies of their symbols, `Right to left/…`, made once on the design's
-  **Right to left** page and reused on the next run, with your overrides kept. The design's own symbols, e.g. a logo,
-  stay as they are: Lyra doesn't mirror what the app draws itself.
-- Texts align to the right and keep their own direction, as Sketch draws them. On the page, English sample text in a
-  right-to-left layout reads that way only where its element has `dir="auto"`, as the texts Lyra's components show
-  do, e.g. a menu's or a tab's titles, a chat's messages and a toast's; in the app's own markup, without it, its
-  punctuation moves to the start of the line. [Right to left](https://liquid-js.github.io/lyra/docs/usability/right-to-left-rtl.md) has a rule that marks the app's text
-  elements all at once. Right-to-left text needs nothing.
+-   Each selected screen gets a mirrored copy beside the others, named like it with ` · RTL`.
+-   The kit's components in it become mirrored copies of their symbols, `Right to left/…`, made once on the design's
+    **Right to left** page and reused on the next run, with your overrides kept. The design's own symbols, e.g. a logo,
+    stay as they are: Lyra doesn't mirror what the app draws itself.
+-   Texts align to the right and keep their own direction, as Sketch draws them. On the page, English sample text in a
+    right-to-left layout reads that way only where its element has `dir="auto"`, as the texts Lyra's components show
+    do, e.g. a menu's or a tab's titles, a chat's messages and a toast's; in the app's own markup, without it, its
+    punctuation moves to the start of the line. [Right to left](https://liquid-js.github.io/lyra/docs/usability/right-to-left-rtl.md) has a rule that marks the app's text
+    elements all at once. Right-to-left text needs nothing.
 
 The copies are for checking, not for handing over as a second design: the app takes one design and lays it out both
 ways, and Lyra › Check design leaves them out. Mirror again after you change a screen: the new copy replaces the one
 made before, where it was. Delete the Right to left page to mirror the kit's symbols afresh, e.g. after a kit update.
 
----
+* * *
 
 ## Your brand
 
 The kit follows Lyra's theme as the app does: its colours, fonts, corners, spacing and borders come from the theme's
 variables, and the kit's plugin, **Lyra design kit.sketchplugin**, applies them. Install it by double-clicking it.
 
-- **In your copy of the kit**, the **Theme** page lists every variable the kit follows: the colours a theme starts from,
-  with the text on filled controls, also each status's own, e.g. dark text on a light warning fill, primary text and
-  borders; the foundations; the typography and its text case, e.g. buttons' and tabs'; and each component's own, with
-  its value or the formula it follows, e.g. `border-radius * 3` for a semi-round button's corners. Change a value or a
-  colour's chip, then choose **Lyra › Apply theme**: everything that follows it changes with it, e.g. every button's
-  corners with `border-radius`, and every danger shade and state with `color-danger-500`. Clear a value to follow the
-  base theme again. Any other variable in `tokens.json` works too: give it to the theme script, as [Scripting the design
-  kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit.md) shows, and the theme keeps it.
-- **From the [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md)**, its **Design kit** tab gives a script that applies the theme you
-  made there in the same way: run it in the kit from Plugins › Run Script. From a script runner, set its
-  `documentPath` and, if the plugin isn't installed, its `themeScript`, in its first lines.
-- **In each design file you hand over**, apply the theme too. The design's symbols and styles come from the kit, as a
-  library; the design records the theme, on its Theme page, which shows the theme's own values, and in its settings as
-  `lyra-theme`, with its CSS and Sass for the app, which the plugin's `theme-files.mjs` writes to files, so the design
-  and the app use one theme.
+-   **In your copy of the kit**, the **Theme** page lists every variable the kit follows: the colours a theme starts from,
+    with the text on filled controls, also each status's own, e.g. dark text on a light warning fill, primary text and
+    borders; the foundations; the typography and its text case, e.g. buttons' and tabs'; and each component's own, with
+    its value or the formula it follows, e.g. `border-radius * 3` for a semi-round button's corners. Change a value or a
+    colour's chip, then choose **Lyra › Apply theme**: everything that follows it changes with it, e.g. every button's
+    corners with `border-radius`, and every danger shade and state with `color-danger-500`. Clear a value to follow the
+    base theme again. Any other variable in `tokens.json` works too: give it to the theme script, as [Scripting the design
+    kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit.md) shows, and the theme keeps it.
+-   **From the [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md)**, its **Design kit** tab gives a script that applies the theme you
+    made there in the same way: run it in the kit from Plugins › Run Script. From a script runner, set its
+    `documentPath` and, if the plugin isn't installed, its `themeScript`, in its first lines.
+-   **In each design file you hand over**, apply the theme too. The design's symbols and styles come from the kit, as a
+    library; the design records the theme, on its Theme page, which shows the theme's own values, and in its settings as
+    `lyra-theme`, with its CSS and Sass for the app, which the plugin's `theme-files.mjs` writes to files, so the design
+    and the app use one theme.
 
 A theme starts from one of Lyra's themes, as in the Theme Editor: Default, Dark, Cosmic, Corporate, Material Light or
 Material Dark. The base theme sets everything your theme doesn't, e.g. Dark's backgrounds, borders, text colours and
@@ -383,10 +383,10 @@ theme says so, with the variables; it warns where the theme makes text hard to r
 beyond the theme is the design's own: the app builds it as custom CSS. Beside the Theme board, **For the app** has the
 theme two ways, for the app to use one:
 
-- **Sass**, a theme of its own: the app's `themes.scss`, with `provideNbTheme({ name: '<id>' })`, the name it
-  registers, e.g. `drumroll` for a theme called Drumroll.
-- **CSS**, variables over the base theme: loaded after the base theme's prebuilt CSS, with the base theme's name in
-  `provideNbTheme`.
+-   **Sass**, a theme of its own: the app's `themes.scss`, with `provideNbTheme({ name: '<id>' })`, the name it
+    registers, e.g. `drumroll` for a theme called Drumroll.
+-   **CSS**, variables over the base theme: loaded after the base theme's prebuilt CSS, with the base theme's name in
+    `provideNbTheme`.
 
 Install your theme's fonts first: Sketch draws text in the fonts installed on your Mac. Use the same fonts the app
 loads, e.g. from Google Fonts; their static files, one per weight, work best. Each weight should show under the
@@ -407,6 +407,6 @@ only with its window in front and the Mac's screen unlocked: with the screen loc
 label still white on a fill a theme made light, until it's unlocked and the update runs again. Don't place a kit style
 again to update it, as that adds another copy. Apply the theme in the design again, to record it for the app.
 
----
+* * *
 
 This page on the web: https://liquid-js.github.io/lyra/docs/guides/design-kit/

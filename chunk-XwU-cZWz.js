@@ -1,1 +1,0 @@
-import{t as c}from"./chunk-kkZ0Rgag.js";import"./chunk-DdjgyVpB.js";import"./chunk-CzyHusom.js";import"./main-E2WJMBTF.js";export{c as UserAvatarSettingsComponent};

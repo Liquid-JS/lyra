@@ -15,14 +15,14 @@ The [Theme Editor](theme/theme-editor) builds one interactively: pick a base the
 and text size, see them on components, and copy the result. This guide does the same by hand, for an `aquamarine`
 theme with a violet primary colour.
 
----
+* * *
 
 ## Select parent Theme
 
 Use `dark` as the parent for coloured and dark themes, and `default` otherwise. `aquamarine` is a coloured one, so its
 parent is `dark`.
 
----
+* * *
 
 ## Register new Theme
 
@@ -47,7 +47,7 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
----
+* * *
 
 ## Start with Basic
 
@@ -81,7 +81,7 @@ $nb-themes: nb-register-theme(
 );
 ```
 
----
+* * *
 
 ## Tweak backgrounds
 
@@ -100,7 +100,7 @@ border-basic-color-4: color-basic-1000,
 border-basic-color-5: color-basic-1100,
 ```
 
----
+* * *
 
 ## Adjust shadows
 
@@ -110,7 +110,7 @@ Lighter backgrounds may need a lighter shadow:
 shadow: 0 0.5rem 1rem 0 rgba(25, 30, 51, 0.24),
 ```
 
----
+* * *
 
 ## Text Colors
 
@@ -121,7 +121,7 @@ Text colours may need a change too. The dark theme's disabled text is a transpar
 text-disabled-color: color-basic-600,
 ```
 
----
+* * *
 
 ## Primary Color
 
@@ -198,10 +198,10 @@ The result:
 The rest of the theme variables change the same way; they are listed under
 [Default Theme Variables](theme/built-in-themes/default-theme).
 
----
+* * *
 
 ## Related Articles
 
-- [Use Theme Variables](theme/customization/use-theme-variables)
-- [Enable Theme Customization](theme/customization/enable-customizable-theme)
-- [CSS Custom Properties](theme/customization/css-custom-properties)
+-   [Use Theme Variables](theme/customization/use-theme-variables)
+-   [Enable Theme Customization](theme/customization/enable-customizable-theme)
+-   [CSS Custom Properties](theme/customization/css-custom-properties)

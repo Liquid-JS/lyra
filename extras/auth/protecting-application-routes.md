@@ -2,13 +2,13 @@
 
 Take an app with two areas:
 
-- `/pages/*` - available only to authenticated users
-- `/auth/*` - login, register, etc.
+-   `/pages/*` - available only to authenticated users
+-   `/auth/*` - login, register, etc.
 
 A [route guard](https://angular.dev/guide/routing/route-guards) with `NbAuthService` keeps anonymous users out of
 `/pages/*`.
 
----
+* * *
 
 ## Create a guard
 
@@ -22,7 +22,7 @@ export const authGuard: CanActivateFn = () => {
 };
 ```
 
----
+* * *
 
 ## Complete the guard
 
@@ -41,14 +41,14 @@ export const authGuard: CanActivateFn = () => {
 `isAuthenticated()` checks the stored token; `isAuthenticatedOrRefresh()` first refreshes one that has expired with
 its strategy.
 
----
+* * *
 
 ## Register the guard
 
 A functional guard runs in the route's injection context, so there is nothing to register: `inject()` gets
 `NbAuthService` from the application providers, where `provideNbAuth()` put it.
 
----
+* * *
 
 ## Add guard to routes
 
@@ -76,7 +76,7 @@ export const routes: Routes = [
 ];
 ```
 
----
+* * *
 
 ## Redirect non-authenticated to the login page
 
@@ -98,11 +98,11 @@ export const authGuard: CanActivateFn = () => {
 };
 ```
 
----
+* * *
 
 ## Related Articles
 
-- [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
-- [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
+-   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/protecting-application-routes/

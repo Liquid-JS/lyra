@@ -1,1 +1,0 @@
-var e=[{path:`overlay-showcase.component`,loadComponent:()=>import(`./chunk-B0tAqpZ2.js`).then(o=>o.OverlayShowcaseComponent)},{path:`overlay-host.component`,loadComponent:()=>import(`./chunk-BV9CH2eO.js`).then(o=>o.OverlayHostComponent)}];export{e as OVERLAY_ROUTES};

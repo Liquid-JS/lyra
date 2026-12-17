@@ -1,6 +1,6 @@
 # Backend Integration
 
----
+* * *
 
 ## Integration with JSON REST server
 
@@ -9,7 +9,7 @@ address, and the browser doesn't send a preflight `OPTIONS` request before each 
 `website.com`, and its API at `website.com/api`. Both the Angular CLI's dev server and production web servers proxy
 like that.
 
----
+* * *
 
 ## angular-cli/webpack-dev-server setup
 
@@ -33,7 +33,7 @@ ng serve --proxy-config proxy.conf.json
 
 Requests to `/api` are forwarded to the API server.
 
----
+* * *
 
 ## Production setup
 

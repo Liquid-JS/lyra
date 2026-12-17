@@ -193,7 +193,7 @@ iconLibraries.registerFontPack('material-icons', { ligature: true });
 
 ## Related Articles
 
-- [Icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md)
-- [NbIconComponent](https://liquid-js.github.io/lyra/components/more/icon.md)
+-   [Icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md)
+-   [NbIconComponent](https://liquid-js.github.io/lyra/components/more/icon.md)
 
 This page on the web: https://liquid-js.github.io/lyra/icons/register-icon-packs/

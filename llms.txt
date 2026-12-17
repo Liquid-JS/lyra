@@ -9,7 +9,7 @@ Start with the install guide and the components' pages. A component's page has i
 - Install: `ng add @liquid-js/lyra` in an Angular CLI project; [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md) has the rest.
 - Packages on npm: [@liquid-js/lyra](https://www.npmjs.com/package/@liquid-js/lyra) (the `ng add` schematic, and where to start), [@liquid-js/lyr-core](https://www.npmjs.com/package/@liquid-js/lyr-core) (components and themes), [@liquid-js/lyr-icons](https://www.npmjs.com/package/@liquid-js/lyr-icons), [@liquid-js/lyr-auth](https://www.npmjs.com/package/@liquid-js/lyr-auth), [@liquid-js/lyr-security](https://www.npmjs.com/package/@liquid-js/lyr-security), [@liquid-js/lyr-extras](https://www.npmjs.com/package/@liquid-js/lyr-extras) (charts, QR codes, markdown, pickers, masks)
 - Source, issues and releases: [github.com/Liquid-JS/lyra](https://github.com/Liquid-JS/lyra), MIT licensed
-- Design kit for Sketch: [Lyra-design-kit.zip](https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.22/Lyra-design-kit.zip), the kit, its plugin, lyra-kit.json, tokens.json and a README; on their own, [lyra-kit.json](https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.22/lyra-kit.json) (every symbol, style and colour variable mapped to code) and [tokens.json](https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.22/tokens.json) (the default theme as design tokens); all on this version's GitHub release, [v22.0.0-alpha.22](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.22)
+- Design kit for Sketch: [Lyra-design-kit.zip](https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.23/Lyra-design-kit.zip), the kit, its plugin, lyra-kit.json, tokens.json and a README; on their own, [lyra-kit.json](https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.23/lyra-kit.json) (every symbol, style and colour variable mapped to code) and [tokens.json](https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.23/tokens.json) (the default theme as design tokens); all on this version's GitHub release, [v22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.23)
 - Tools in the browser: the [theme editor](https://liquid-js.github.io/lyra/theme/theme-editor/) makes a theme and exports it as Sass, CSS variables or for the design kit; the [playground](https://liquid-js.github.io/lyra/playground/) has every component's stories
 - Every page below in one file: [llms-full.txt](https://liquid-js.github.io/lyra/llms-full.txt)
 
@@ -20,9 +20,9 @@ Start with the install guide and the components' pages. A component's page has i
 
 ## Docs: Guides
 
-- [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md): In a project made with the Angular CLI, the schematic installs and configures Lyra:
+- [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md): * * * In a project made with the Angular CLI, the schematic installs and configures Lyra:
 - [Create Lyra Page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md): A page with a sticky header and a sidebar:
-- [Backend integration](https://liquid-js.github.io/lyra/docs/guides/backend-integration.md): The app can call the API server directly with CORS, but a proxy is better:
+- [Backend integration](https://liquid-js.github.io/lyra/docs/guides/backend-integration.md): * * * The app can call the API server directly with CORS, but a proxy is better:
 - [Stored State](https://liquid-js.github.io/lyra/docs/guides/stored-state.md): `declareStorage` keeps an app's state, a cache or settings in IndexedDB, and in step across the app's tabs.
 - [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md): Lyra's components show and announce texts:
 - [Design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md): Lyra's design kit has the components as symbols for design tools, made from the components themselves in the default theme:

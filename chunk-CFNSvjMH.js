@@ -1,0 +1,1 @@
+import{t}from"./chunk-BkUKs28w.js";import"./main-MKR5PAIQ.js";export{t as MENU_ROUTES};

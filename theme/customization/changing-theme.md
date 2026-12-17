@@ -16,7 +16,7 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
----
+* * *
 
 ## Runtime Theme Switch
 
@@ -32,7 +32,7 @@ export class AppComponent {
 }
 ```
 
----
+* * *
 
 ## Follow the System and Remember the User's Choice
 
@@ -57,7 +57,7 @@ is, which scales the root font size. In code, `NbThemeService` has `theme()`, `t
 `setThemePreference()`, `contentSize()` and `setContentSize()`. To keep the preferences elsewhere, e.g. in the user's
 profile on a server, provide `NB_PREFERENCE_STORAGE`; its `get` and `set` may return promises.
 
----
+* * *
 
 ## Listen to Theme Change
 
@@ -79,11 +79,11 @@ export class AppComponent {
 
 The current theme is also a signal, `themeService.theme()`, which templates, `computed()` and `effect()` can read.
 
----
+* * *
 
 ## Related Articles
 
-- [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
-- [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
 
 This page on the web: https://liquid-js.github.io/lyra/theme/customization/changing-theme/

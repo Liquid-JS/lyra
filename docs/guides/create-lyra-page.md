@@ -49,14 +49,14 @@ names inside them, e.g. `title`, `header` or `page`, so a global class of the ap
 For a page that adapts from a laptop to a phone, with tabs in the header and a tab bar along the bottom, see the
 [Layout](https://liquid-js.github.io/lyra/components/global/layout.md) component's Adaptive example.
 
----
+* * *
 
 ## Related Articles
 
-- [NbLayout, NbLayoutColumn, NbLayoutHeader, NbLayoutFooter](https://liquid-js.github.io/lyra/components/global/layout.md)
-- [Design System Intro](https://liquid-js.github.io/lyra/theme/design-system/design-system-intro.md)
-- [Design System Rules](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md)
-- [Enabling Customizable Themes](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
-- [Deploying to production server](https://liquid-js.github.io/lyra/docs/guides/server-deployment.md)
+-   [NbLayout, NbLayoutColumn, NbLayoutHeader, NbLayoutFooter](https://liquid-js.github.io/lyra/components/global/layout.md)
+-   [Design System Intro](https://liquid-js.github.io/lyra/theme/design-system/design-system-intro.md)
+-   [Design System Rules](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md)
+-   [Enabling Customizable Themes](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
+-   [Deploying to production server](https://liquid-js.github.io/lyra/docs/guides/server-deployment.md)
 
 This page on the web: https://liquid-js.github.io/lyra/docs/guides/create-lyra-page/
