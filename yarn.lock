@@ -244,7 +244,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/cdk@npm:^22.3.3, @angular/cdk@npm:^22.3.4":
+"@angular/cdk@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/cdk@npm:22.3.4"
   dependencies:
@@ -284,7 +284,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/common@npm:^22.3.3, @angular/common@npm:^22.3.4":
+"@angular/common@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/common@npm:22.3.4"
   dependencies:
@@ -296,7 +296,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/compiler-cli@npm:^22.3.3, @angular/compiler-cli@npm:^22.3.4":
+"@angular/compiler-cli@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/compiler-cli@npm:22.3.4"
   dependencies:
@@ -321,7 +321,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/compiler@npm:^22.3.3, @angular/compiler@npm:^22.3.4":
+"@angular/compiler@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/compiler@npm:22.3.4"
   dependencies:
@@ -330,7 +330,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/core@npm:^22.3.3, @angular/core@npm:^22.3.4":
+"@angular/core@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/core@npm:22.3.4"
   dependencies:
@@ -372,7 +372,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/forms@npm:^22.3.3, @angular/forms@npm:^22.3.4":
+"@angular/forms@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/forms@npm:22.3.4"
   dependencies:
@@ -395,7 +395,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/localize@npm:^22.3.3, @angular/localize@npm:^22.3.4":
+"@angular/localize@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/localize@npm:22.3.4"
   dependencies:
@@ -413,7 +413,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/platform-browser@npm:^22.3.3, @angular/platform-browser@npm:^22.3.4":
+"@angular/platform-browser@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/platform-browser@npm:22.3.4"
   dependencies:
@@ -445,7 +445,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/router@npm:^22.3.3, @angular/router@npm:^22.3.4":
+"@angular/router@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/router@npm:22.3.4"
   dependencies:
@@ -459,7 +459,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/service-worker@npm:^22.3.3, @angular/service-worker@npm:^22.3.4":
+"@angular/service-worker@npm:^22.3.4":
   version: 22.3.4
   resolution: "@angular/service-worker@npm:22.3.4"
   dependencies:
@@ -473,7 +473,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/ssr@npm:^22.3.1, @angular/ssr@npm:^22.3.2":
+"@angular/ssr@npm:^22.3.2":
   version: 22.3.2
   resolution: "@angular/ssr@npm:22.3.2"
   dependencies:
@@ -2728,7 +2728,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@liquid-js/qrcode-generator@npm:^1.1.10, @liquid-js/qrcode-generator@npm:^1.1.9":
+"@liquid-js/qrcode-generator@npm:^1.1.10":
   version: 1.1.10
   resolution: "@liquid-js/qrcode-generator@npm:1.1.10"
   checksum: 10/631a0f05dedb872c0eb689c8840eb6e9458bbdebeb53178373e0968e67fd4beb9c3942e7d4cfe5082e6bfd8cec81ad731b3b3df93d197517eda910c9da92ddb9
@@ -4757,7 +4757,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@videojs/hlsjs-video@npm:^10.10.0, @videojs/hlsjs-video@npm:^10.9.0":
+"@videojs/hlsjs-video@npm:^10.10.0":
   version: 10.10.0
   resolution: "@videojs/hlsjs-video@npm:10.10.0"
   dependencies:
@@ -7734,21 +7734,21 @@ __metadata:
     "@angular-devkit/core": "npm:^22.3.1"
     "@angular-devkit/schematics": "npm:^22.3.1"
     "@angular/build": "npm:^22.3.1"
-    "@angular/cdk": "npm:^22.3.3"
+    "@angular/cdk": "npm:^22.3.4"
     "@angular/cli": "npm:^22.3.1"
-    "@angular/common": "npm:^22.3.3"
-    "@angular/compiler": "npm:^22.3.3"
-    "@angular/compiler-cli": "npm:^22.3.3"
-    "@angular/core": "npm:^22.3.3"
+    "@angular/common": "npm:^22.3.4"
+    "@angular/compiler": "npm:^22.3.4"
+    "@angular/compiler-cli": "npm:^22.3.4"
+    "@angular/core": "npm:^22.3.4"
     "@angular/fire": "npm:^22.0.0"
-    "@angular/forms": "npm:^22.3.3"
+    "@angular/forms": "npm:^22.3.4"
     "@angular/language-service": "npm:^22.3.3"
-    "@angular/localize": "npm:^22.3.3"
-    "@angular/platform-browser": "npm:^22.3.3"
+    "@angular/localize": "npm:^22.3.4"
+    "@angular/platform-browser": "npm:^22.3.4"
     "@angular/platform-server": "npm:^22.3.3"
-    "@angular/router": "npm:^22.3.3"
-    "@angular/service-worker": "npm:^22.3.3"
-    "@angular/ssr": "npm:^22.3.1"
+    "@angular/router": "npm:^22.3.4"
+    "@angular/service-worker": "npm:^22.3.4"
+    "@angular/ssr": "npm:^22.3.2"
     "@commitlint/cli": "npm:^21.3.0"
     "@commitlint/config-conventional": "npm:^21.3.0"
     "@lerna-lite/cli": "npm:^5.9.2"
@@ -7758,7 +7758,7 @@ __metadata:
     "@liquid-js/lyr-auth": "workspace:*"
     "@liquid-js/lyr-core": "workspace:*"
     "@liquid-js/qr-code-styling": "npm:^5.7.0"
-    "@liquid-js/qrcode-generator": "npm:^1.1.9"
+    "@liquid-js/qrcode-generator": "npm:^1.1.10"
     "@liquid-js/underflow": "npm:^4.1.1"
     "@playwright/test": "npm:^1.66.0"
     "@schematics/angular": "npm:^22.3.1"
@@ -7768,7 +7768,7 @@ __metadata:
     "@types/node": "npm:^26.0.0"
     "@types/sortablejs": "npm:^1.15.9"
     "@videojs/core": "npm:^10.9.0"
-    "@videojs/hlsjs-video": "npm:^10.9.0"
+    "@videojs/hlsjs-video": "npm:^10.10.0"
     "@videojs/media": "npm:^10.9.0"
     "@videojs/store": "npm:^10.9.0"
     "@vitest/browser-playwright": "npm:^5.1.2"
