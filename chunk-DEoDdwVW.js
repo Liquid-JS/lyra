@@ -1,1 +1,0 @@
-import{r as Go}from"./chunk-fkhFJZ_u.js";import{$o as r,es as s}from"./main-MKR5PAIQ.js";function e(i){let t=this;t.compiler=a;function a(s$1){return Go(s$1,s(r(r({},t.data(`settings`)),i),{extensions:t.data(`toMarkdownExtensions`)||[]}))}}export{e as t};

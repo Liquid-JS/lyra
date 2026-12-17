@@ -1,0 +1,1 @@
+import{t as k}from"./chunk-CSCi01jz.js";import"./chunk-CqMDnWuA.js";import"./main-KEHKS4RA.js";export{k as MenuServiceComponent};

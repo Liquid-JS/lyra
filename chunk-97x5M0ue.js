@@ -1,1 +1,0 @@
-import{Cn as T,Sn as H,Tn as a,d,wn as X,xn as E}from"./main-MKR5PAIQ.js";export{X as NbIconComponent};

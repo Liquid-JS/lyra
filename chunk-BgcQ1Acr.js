@@ -1,1 +1,0 @@
-import{t as b}from"./chunk-CI-ZXEDx.js";import"./main-MKR5PAIQ.js";export{b as TemplateWindowComponent};

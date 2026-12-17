@@ -1,0 +1,1 @@
+import{a as bu,i as _u,l as xu,s as mu}from"./chunk-CtXS_Dh6.js";import"./main-KEHKS4RA.js";var v=[xu(...mu,...bu,..._u)];export{v as providers};

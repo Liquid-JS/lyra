@@ -1,1 +1,0 @@
-import{t as r}from"./chunk-FA_y2U5-.js";import"./chunk-CQrA-75c.js";import"./chunk-B9o-ipxD.js";import"./main-MKR5PAIQ.js";export{r as AlertAccentsComponent};

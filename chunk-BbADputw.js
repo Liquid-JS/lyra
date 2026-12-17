@@ -1,1 +1,0 @@
-import{W as ot}from"./main-MKR5PAIQ.js";var i=[ot()];export{i as providers};

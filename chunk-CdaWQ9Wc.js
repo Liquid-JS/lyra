@@ -1,0 +1,1 @@
+var o=[{path:`theme-select-showcase.component`,loadComponent:()=>import(`./chunk-Do2Ee7qb.js`).then(e=>e.ThemeSelectShowcaseComponent)}];export{o as THEME_SELECT_ROUTES};

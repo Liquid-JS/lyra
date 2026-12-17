@@ -1,1 +1,0 @@
-import{t as M}from"./chunk-Bs4AhAsn.js";import"./chunk-CQrA-75c.js";import"./chunk-RPazw4xm.js";import"./chunk-BYoG7-9a.js";import"./main-MKR5PAIQ.js";import"./chunk-Ba38iIqV.js";export{M as SliderSizesComponent};

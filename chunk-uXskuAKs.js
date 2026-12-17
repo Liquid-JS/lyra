@@ -1,1 +1,0 @@
-import{n as m}from"./chunk-C0cRMZte.js";import"./main-MKR5PAIQ.js";var t=m(`/examples/example-apps`,[{path:`example-apps`,loadComponent:()=>import(`./chunk-DgZZhu8P.js`)}]);export{t as routes};

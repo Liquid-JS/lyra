@@ -1,1 +1,0 @@
-import{t as g}from"./chunk-CiHzdnlg.js";import"./chunk-CQrA-75c.js";import"./main-MKR5PAIQ.js";export{g as MenuHorizontalComponent};

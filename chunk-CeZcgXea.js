@@ -1,1 +1,0 @@
-import{t as v}from"./chunk-CDgIFnjr.js";import"./main-MKR5PAIQ.js";export{v as WindowTemplateTitleComponent};

@@ -1,0 +1,1 @@
+import{t as U}from"./chunk-QX0upALk.js";import"./main-KEHKS4RA.js";export{U as NbPageIndicatorComponent};
