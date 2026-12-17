@@ -33,7 +33,7 @@
         "@angular/common": "^22.0.0",
         "@angular/core": "^22.0.0",
         "@liquid-js/lyr-core": "^22.0.0-alpha.0",
-        "moment": "^2.22.2"
+        "moment": "^2.22.0"
     },
     "sideEffects": false,
     "exports": {
