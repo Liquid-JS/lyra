@@ -19,7 +19,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
-* drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
+-   drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
 
 # [22.0.0-alpha.18](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.17...v22.0.0-alpha.18) (2026-12-14)
 
@@ -29,8 +29,8 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Performance Improvements
 
-* import core from its entry points in every library, so an app's pages load only what they use ([a841666](https://github.com/Liquid-JS/lyra/commit/a841666f3b08cca41a5534f6b7fd629a92e6c7a3))
-* keep core's essentials pack to core's icons; extras and auth add theirs when shown ([1ff92e8](https://github.com/Liquid-JS/lyra/commit/1ff92e8ff3d41f3fc23024901cf121983ac18b68))
+-   import core from its entry points in every library, so an app's pages load only what they use ([a841666](https://github.com/Liquid-JS/lyra/commit/a841666f3b08cca41a5534f6b7fd629a92e6c7a3))
+-   keep core's essentials pack to core's icons; extras and auth add theirs when shown ([1ff92e8](https://github.com/Liquid-JS/lyra/commit/1ff92e8ff3d41f3fc23024901cf121983ac18b68))
 
 # [22.0.0-alpha.16](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.15...v22.0.0-alpha.16) (2026-12-14)
 
@@ -88,10 +88,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
-* accept the 22 prereleases of lyr-core and lyr-auth as peers ([1f35960](https://github.com/Liquid-JS/lyra/commit/1f359602ccaf5bab5a8c69f0a03d3b93e4ddbf80))
+-   accept the 22 prereleases of lyr-core and lyr-auth as peers ([1f35960](https://github.com/Liquid-JS/lyra/commit/1f359602ccaf5bab5a8c69f0a03d3b93e4ddbf80))
 
 # 22.0.0-alpha.0 (2026-11-21)
 
 ### Features
 
-* **auth:** add PKCE, a working remember me, translatable pages and strict types to auth ([163dba3](https://github.com/Liquid-JS/lyra/commit/163dba3c3eff08dc149ae42a9afcb93ad456afde))
+-   **auth:** add PKCE, a working remember me, translatable pages and strict types to auth ([163dba3](https://github.com/Liquid-JS/lyra/commit/163dba3c3eff08dc149ae42a9afcb93ad456afde))

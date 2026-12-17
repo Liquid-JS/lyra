@@ -10,7 +10,7 @@ Several themes in one app, switched at run time.
   </div>
 </div>
 
----
+* * *
 
 ## Enable Second Theme
 
@@ -45,10 +45,10 @@ $nb-themes: nb-register-theme(
 Each theme's variables are written on its `.nb-theme-<name>` class, and [Change Theme in Runtime](theme/customization/changing-theme)
 switches between them.
 
----
+* * *
 
 ## Related Articles
 
-- [Change Theme in Runtime](theme/customization/changing-theme)
-- [CSS Custom Properties](theme/customization/css-custom-properties)
-- [Create Custom Theme](theme/customization/create-custom-theme)
+-   [Change Theme in Runtime](theme/customization/changing-theme)
+-   [CSS Custom Properties](theme/customization/css-custom-properties)
+-   [Create Custom Theme](theme/customization/create-custom-theme)

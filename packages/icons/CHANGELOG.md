@@ -19,12 +19,12 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
-* drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
+-   drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
 
 ### Performance Improvements
 
-* give the lazily loaded icons an entry point of their own, so apps with their own set make none ([4f11a9e](https://github.com/Liquid-JS/lyra/commit/4f11a9e494a7a0a1f5687d7b6da1146ef4800eab))
-* import the files that declare what each package uses, not its own entry points ([672df65](https://github.com/Liquid-JS/lyra/commit/672df656732476c248434ef59b87156a15368947))
+-   give the lazily loaded icons an entry point of their own, so apps with their own set make none ([4f11a9e](https://github.com/Liquid-JS/lyra/commit/4f11a9e494a7a0a1f5687d7b6da1146ef4800eab))
+-   import the files that declare what each package uses, not its own entry points ([672df65](https://github.com/Liquid-JS/lyra/commit/672df656732476c248434ef59b87156a15368947))
 
 # [22.0.0-alpha.18](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.17...v22.0.0-alpha.18) (2026-12-14)
 
@@ -34,7 +34,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Performance Improvements
 
-* import core from its entry points in every library, so an app's pages load only what they use ([a841666](https://github.com/Liquid-JS/lyra/commit/a841666f3b08cca41a5534f6b7fd629a92e6c7a3))
+-   import core from its entry points in every library, so an app's pages load only what they use ([a841666](https://github.com/Liquid-JS/lyra/commit/a841666f3b08cca41a5534f6b7fd629a92e6c7a3))
 
 # [22.0.0-alpha.16](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.15...v22.0.0-alpha.16) (2026-12-14)
 
@@ -48,7 +48,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
-* **icons:** load each icon of provideNbIcons() the first time it's shown ([ff374b9](https://github.com/Liquid-JS/lyra/commit/ff374b960819b930908aedfc91a39c612b2e7e03))
+-   **icons:** load each icon of provideNbIcons() the first time it's shown ([ff374b9](https://github.com/Liquid-JS/lyra/commit/ff374b960819b930908aedfc91a39c612b2e7e03))
 
 # [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
 
@@ -94,10 +94,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
-* accept the 22 prereleases of lyr-core and lyr-auth as peers ([1f35960](https://github.com/Liquid-JS/lyra/commit/1f359602ccaf5bab5a8c69f0a03d3b93e4ddbf80))
+-   accept the 22 prereleases of lyr-core and lyr-auth as peers ([1f35960](https://github.com/Liquid-JS/lyra/commit/1f359602ccaf5bab5a8c69f0a03d3b93e4ddbf80))
 
 # 22.0.0-alpha.0 (2026-11-21)
 
 ### Features
 
-* **icons:** ship the icon pack in @liquid-js/lyr-icons, with Lyra's own icons and app extras ([0ebbcf4](https://github.com/Liquid-JS/lyra/commit/0ebbcf4c7f67837871ba9af9e030ba98d836617e))
+-   **icons:** ship the icon pack in @liquid-js/lyr-icons, with Lyra's own icons and app extras ([0ebbcf4](https://github.com/Liquid-JS/lyra/commit/0ebbcf4c7f67837871ba9af9e030ba98d836617e))

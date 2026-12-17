@@ -8,8 +8,8 @@ A date service for Lyra's calendars and datepickers that formats and parses nati
 
 ## Quick links
 
-- [Datepicker](https://liquid-js.github.io/lyra/components/forms/datepicker/overview/)
-- [Documentation](https://liquid-js.github.io/lyra/)
+-   [Datepicker](https://liquid-js.github.io/lyra/components/forms/datepicker/overview/)
+-   [Documentation](https://liquid-js.github.io/lyra/)
 
 ### Installing
 

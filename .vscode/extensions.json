@@ -4,6 +4,6 @@
         "stylelint.vscode-stylelint",
         "editorconfig.editorconfig",
         "angular.ng-template",
-        "unifiedjs.vscode-remark"
+        "HitkoDev.vscode-remark-hugo"
     ]
 }

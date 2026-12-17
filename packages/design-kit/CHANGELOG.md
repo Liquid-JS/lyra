@@ -7,133 +7,133 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
-* **design-kit:** name the kit's one-command build build-kit, so yarn build doesn't run it ([44da5a2](https://github.com/Liquid-JS/lyra/commit/44da5a2ce5707f8f8f97942d01b1f8e95dd08e32))
+-   **design-kit:** name the kit's one-command build build-kit, so yarn build doesn't run it ([44da5a2](https://github.com/Liquid-JS/lyra/commit/44da5a2ce5707f8f8f97942d01b1f8e95dd08e32))
 
 # [22.0.0-alpha.21](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.20...v22.0.0-alpha.21) (2026-12-16)
 
 ### Bug Fixes
 
-* **design-kit:** count a held component's own styles as its look in the check ([ddd7a4f](https://github.com/Liquid-JS/lyra/commit/ddd7a4f459c640ed97869c02bc1fe3aaa873a2b3))
-* **design-kit:** keep the space between a calendar's month and its year ([707d1aa](https://github.com/Liquid-JS/lyra/commit/707d1aaf49d090cf0e7476452883f746033b4b56))
-* **design-kit:** refuse a size a hugging layer would set back in resizeLayer ([d1caa34](https://github.com/Liquid-JS/lyra/commit/d1caa34a0c4fb1287243def548371821e89b12d3))
-* **design-kit:** say in the check that a button group draws dividers ([322c013](https://github.com/Liquid-JS/lyra/commit/322c013edcd4e0b9081ec54c9e2822b68692a2ac))
+-   **design-kit:** count a held component's own styles as its look in the check ([ddd7a4f](https://github.com/Liquid-JS/lyra/commit/ddd7a4f459c640ed97869c02bc1fe3aaa873a2b3))
+-   **design-kit:** keep the space between a calendar's month and its year ([707d1aa](https://github.com/Liquid-JS/lyra/commit/707d1aaf49d090cf0e7476452883f746033b4b56))
+-   **design-kit:** refuse a size a hugging layer would set back in resizeLayer ([d1caa34](https://github.com/Liquid-JS/lyra/commit/d1caa34a0c4fb1287243def548371821e89b12d3))
+-   **design-kit:** say in the check that a button group draws dividers ([322c013](https://github.com/Liquid-JS/lyra/commit/322c013edcd4e0b9081ec54c9e2822b68692a2ac))
 
 ### Features
 
-* **design-kit:** add full-width button groups and toggles ([dd72d8b](https://github.com/Liquid-JS/lyra/commit/dd72d8b490cb23698cfddde9aa867e842d487729))
-* **design-kit:** build the kit with one command, keeping it in an ignored folder ([81b9f94](https://github.com/Liquid-JS/lyra/commit/81b9f9472175fe3271608a5eaf1acda01506fa7d))
-* **design-kit:** bundle the kit as one download on each Lyra release, for its version ([316e7cf](https://github.com/Liquid-JS/lyra/commit/316e7cfbbbba7838646ce9d5e860a3b3347dca8d))
+-   **design-kit:** add full-width button groups and toggles ([dd72d8b](https://github.com/Liquid-JS/lyra/commit/dd72d8b490cb23698cfddde9aa867e842d487729))
+-   **design-kit:** build the kit with one command, keeping it in an ignored folder ([81b9f94](https://github.com/Liquid-JS/lyra/commit/81b9f9472175fe3271608a5eaf1acda01506fa7d))
+-   **design-kit:** bundle the kit as one download on each Lyra release, for its version ([316e7cf](https://github.com/Liquid-JS/lyra/commit/316e7cfbbbba7838646ce9d5e860a3b3347dca8d))
 
 # [22.0.0-alpha.20](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.19...v22.0.0-alpha.20) (2026-12-16)
 
 ### Features
 
-* **core:** let tabsets scroll, fold tabs into a More menu, or wrap them, as overflow says ([4c24c1e](https://github.com/Liquid-JS/lyra/commit/4c24c1eb2fe16de969e86ff27aca1d42c6a12fa3))
+-   **core:** let tabsets scroll, fold tabs into a More menu, or wrap them, as overflow says ([4c24c1e](https://github.com/Liquid-JS/lyra/commit/4c24c1eb2fe16de969e86ff27aca1d42c6a12fa3))
 
 # [22.0.0-alpha.19](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.18...v22.0.0-alpha.19) (2026-12-15)
 
 ### Features
 
-* drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
+-   drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
 
 # [22.0.0-alpha.15](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.14...v22.0.0-alpha.15) (2026-12-14)
 
 ### Bug Fixes
 
-* **design-kit:** lay out end labels, list items, header bars and look-alike cards as code does ([5a0226c](https://github.com/Liquid-JS/lyra/commit/5a0226cdf47e150e10d5c3f0af3ad5a0b9084e0c))
+-   **design-kit:** lay out end labels, list items, header bars and look-alike cards as code does ([5a0226c](https://github.com/Liquid-JS/lyra/commit/5a0226cdf47e150e10d5c3f0af3ad5a0b9084e0c))
 
 ### Features
 
-* **design-kit:** add helpers for text styles at other sizes and pictures, and keep swaps' overrides ([9659f38](https://github.com/Liquid-JS/lyra/commit/9659f38ab4f7476e3eb49747f131e67ff75420f3))
-* **design-kit:** draw parts to stack: breadcrumbs, table of contents entries and context menu rows ([0c023ea](https://github.com/Liquid-JS/lyra/commit/0c023ea13c27b917465879e4c3777d8c47a7e9e5))
+-   **design-kit:** add helpers for text styles at other sizes and pictures, and keep swaps' overrides ([9659f38](https://github.com/Liquid-JS/lyra/commit/9659f38ab4f7476e3eb49747f131e67ff75420f3))
+-   **design-kit:** draw parts to stack: breadcrumbs, table of contents entries and context menu rows ([0c023ea](https://github.com/Liquid-JS/lyra/commit/0c023ea13c27b917465879e4c3777d8c47a7e9e5))
 
 # [22.0.0-alpha.14](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.13...v22.0.0-alpha.14) (2026-12-08)
 
 ### Bug Fixes
 
-* **design-kit:** lay out rows, footers and overlays as code does, and make each style symbols name ([83bc997](https://github.com/Liquid-JS/lyra/commit/83bc9979c0f6fcdbb96e120be0a1009d26571628))
+-   **design-kit:** lay out rows, footers and overlays as code does, and make each style symbols name ([83bc997](https://github.com/Liquid-JS/lyra/commit/83bc9979c0f6fcdbb96e120be0a1009d26571628))
 
 ### Features
 
-* **design-kit:** add parts to compose groups, a phone's open menu, and loading and phone parts ([d52ea05](https://github.com/Liquid-JS/lyra/commit/d52ea051f68d589a2d52d632eceb004767737491))
-* **design-kit:** check composed groups and unnamed controls; speed up the scripts and theme ([ca8e787](https://github.com/Liquid-JS/lyra/commit/ca8e7879c480ba94cf9db9029877405290c905db))
+-   **design-kit:** add parts to compose groups, a phone's open menu, and loading and phone parts ([d52ea05](https://github.com/Liquid-JS/lyra/commit/d52ea051f68d589a2d52d632eceb004767737491))
+-   **design-kit:** check composed groups and unnamed controls; speed up the scripts and theme ([ca8e787](https://github.com/Liquid-JS/lyra/commit/ca8e7879c480ba94cf9db9029877405290c905db))
 
 # [22.0.0-alpha.13](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.12...v22.0.0-alpha.13) (2026-12-05)
 
 ### Bug Fixes
 
-* **design-kit:** draw flags as symbols and follow a text's inherited case and spacing ([054d08e](https://github.com/Liquid-JS/lyra/commit/054d08e98d41b85b3f8e42c807de9d46f55a4c90))
+-   **design-kit:** draw flags as symbols and follow a text's inherited case and spacing ([054d08e](https://github.com/Liquid-JS/lyra/commit/054d08e98d41b85b3f8e42c807de9d46f55a4c90))
 
 ### Features
 
-* **design-kit:** add flags.js and logo heights, and check sizes, padding and own typography ([819586c](https://github.com/Liquid-JS/lyra/commit/819586cfd5834cdf12da55211a31ff69ab01fdbd))
-* **design-kit:** add Site Layout and steppers at each step, with notes on flags and the gutter ([eeb1eec](https://github.com/Liquid-JS/lyra/commit/eeb1eec084edbd0d55196ee8592ec1a84964090a))
+-   **design-kit:** add flags.js and logo heights, and check sizes, padding and own typography ([819586c](https://github.com/Liquid-JS/lyra/commit/819586cfd5834cdf12da55211a31ff69ab01fdbd))
+-   **design-kit:** add Site Layout and steppers at each step, with notes on flags and the gutter ([eeb1eec](https://github.com/Liquid-JS/lyra/commit/eeb1eec084edbd0d55196ee8592ec1a84964090a))
 
 # [22.0.0-alpha.12](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.11...v22.0.0-alpha.12) (2026-12-05)
 
 ### Bug Fixes
 
-* **design-kit:** colour and style symbols' texts as their components do ([f804533](https://github.com/Liquid-JS/lyra/commit/f8045338d64da2088b50b6f2b1f27ffc0cac0ce2))
+-   **design-kit:** colour and style symbols' texts as their components do ([f804533](https://github.com/Liquid-JS/lyra/commit/f8045338d64da2088b50b6f2b1f27ffc0cac0ce2))
 
 ### Features
 
-* **design-kit:** add tabsets of 2 to 5 tabs, progress rings at every 10 %, and notes for new inputs ([aaa170d](https://github.com/Liquid-JS/lyra/commit/aaa170dc204a1665c235e6aeb68baad30ef2fc4d))
-* **design-kit:** check padding and alike drawings, place many symbols, press button group toggles ([2880cb1](https://github.com/Liquid-JS/lyra/commit/2880cb1368500d8e4f28e41f92e7f72f22841d3b))
+-   **design-kit:** add tabsets of 2 to 5 tabs, progress rings at every 10 %, and notes for new inputs ([aaa170d](https://github.com/Liquid-JS/lyra/commit/aaa170dc204a1665c235e6aeb68baad30ef2fc4d))
+-   **design-kit:** check padding and alike drawings, place many symbols, press button group toggles ([2880cb1](https://github.com/Liquid-JS/lyra/commit/2880cb1368500d8e4f28e41f92e7f72f22841d3b))
 
 # [22.0.0-alpha.11](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.10...v22.0.0-alpha.11) (2026-12-03)
 
 ### Bug Fixes
 
-* **design-kit:** lay out symbols as the browser does, and keep each part's own colours ([177617e](https://github.com/Liquid-JS/lyra/commit/177617e53be9b3eb9fab1d9f49735e57f4351e61))
+-   **design-kit:** lay out symbols as the browser does, and keep each part's own colours ([177617e](https://github.com/Liquid-JS/lyra/commit/177617e53be9b3eb9fab1d9f49735e57f4351e61))
 
 ### Features
 
-* **design-kit:** add chat, calendar, list, alert, user and field symbols that match code ([631c9db](https://github.com/Liquid-JS/lyra/commit/631c9db04940a0b305e0beab4e22a859e4cae152))
-* **design-kit:** check charts and composed lists, write own colours, merge themes, place symbols ([db7e8cf](https://github.com/Liquid-JS/lyra/commit/db7e8cfaf672ea34fe9b7cd029ffd002a381382a))
+-   **design-kit:** add chat, calendar, list, alert, user and field symbols that match code ([631c9db](https://github.com/Liquid-JS/lyra/commit/631c9db04940a0b305e0beab4e22a859e4cae152))
+-   **design-kit:** check charts and composed lists, write own colours, merge themes, place symbols ([db7e8cf](https://github.com/Liquid-JS/lyra/commit/db7e8cfaf672ea34fe9b7cd029ffd002a381382a))
 
 # [22.0.0-alpha.10](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.9...v22.0.0-alpha.10) (2026-12-02)
 
 ### Bug Fixes
 
-* **design-kit:** draw components as code lays them out, as they're resized and themed ([9028a81](https://github.com/Liquid-JS/lyra/commit/9028a8185ab63424f3efbd87c323e62ab51738ee))
+-   **design-kit:** draw components as code lays them out, as they're resized and themed ([9028a81](https://github.com/Liquid-JS/lyra/commit/9028a8185ab63424f3efbd87c323e62ab51738ee))
 
 ### Features
 
-* **design-kit:** add chat messages, tag cells, chart marks and vector charts, and more looks ([8b61e88](https://github.com/Liquid-JS/lyra/commit/8b61e88cf339d6045da3bc308b907fd88eca72bc))
-* **design-kit:** check more of a design, and add helpers for overrides, logos, tabs and calendars ([820c150](https://github.com/Liquid-JS/lyra/commit/820c15082d130fa883e825c890b6f3011bb315d9))
+-   **design-kit:** add chat messages, tag cells, chart marks and vector charts, and more looks ([8b61e88](https://github.com/Liquid-JS/lyra/commit/8b61e88cf339d6045da3bc308b907fd88eca72bc))
+-   **design-kit:** check more of a design, and add helpers for overrides, logos, tabs and calendars ([820c150](https://github.com/Liquid-JS/lyra/commit/820c15082d130fa883e825c890b6f3011bb315d9))
 
 # [22.0.0-alpha.9](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.8...v22.0.0-alpha.9) (2026-11-27)
 
 ### Bug Fixes
 
-* **design-kit:** keep the kit's parts right when they're resized, as code lays them out ([5693570](https://github.com/Liquid-JS/lyra/commit/56935704adf438f1bf3e46b3396a52236c6c45db))
+-   **design-kit:** keep the kit's parts right when they're resized, as code lays them out ([5693570](https://github.com/Liquid-JS/lyra/commit/56935704adf438f1bf3e46b3396a52236c6c45db))
 
 ### Features
 
-* **design-kit:** add swatches, card media and typographies, and parts designs needed ([865b20b](https://github.com/Liquid-JS/lyra/commit/865b20b6fb6d117ac6a8606a5494d7295d3f84ed))
-* **design-kit:** mirror, inspect, unwrap, update and check designs with the plugin ([dd2edc4](https://github.com/Liquid-JS/lyra/commit/dd2edc4d2eccbb059fe5a8709c918b1c4ff4b6f7))
+-   **design-kit:** add swatches, card media and typographies, and parts designs needed ([865b20b](https://github.com/Liquid-JS/lyra/commit/865b20b6fb6d117ac6a8606a5494d7295d3f84ed))
+-   **design-kit:** mirror, inspect, unwrap, update and check designs with the plugin ([dd2edc4](https://github.com/Liquid-JS/lyra/commit/dd2edc4d2eccbb059fe5a8709c918b1c4ff4b6f7))
 
 # [22.0.0-alpha.8](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.7...v22.0.0-alpha.8) (2026-11-26)
 
 ### Bug Fixes
 
-* **design-kit:** carry a symbol named like its component over to its new name ([cc20cbf](https://github.com/Liquid-JS/lyra/commit/cc20cbf30299e1122528b55df20497fa835a8df1))
-* **design-kit:** fit composites to their content, and record themes in moments ([3ea76b8](https://github.com/Liquid-JS/lyra/commit/3ea76b87b73681c70f1e67af235c19018a86dcdb))
-* **design-kit:** quote lists in a theme's Sass, so it compiles ([271e067](https://github.com/Liquid-JS/lyra/commit/271e067ae3f823ec023c6c3ee6fc882eb1992790))
+-   **design-kit:** carry a symbol named like its component over to its new name ([cc20cbf](https://github.com/Liquid-JS/lyra/commit/cc20cbf30299e1122528b55df20497fa835a8df1))
+-   **design-kit:** fit composites to their content, and record themes in moments ([3ea76b8](https://github.com/Liquid-JS/lyra/commit/3ea76b87b73681c70f1e67af235c19018a86dcdb))
+-   **design-kit:** quote lists in a theme's Sass, so it compiles ([271e067](https://github.com/Liquid-JS/lyra/commit/271e067ae3f823ec023c6c3ee6fc882eb1992790))
 
 ### Features
 
-* **design-kit:** add an adaptive layout and a phone's tab bar ([157a0e6](https://github.com/Liquid-JS/lyra/commit/157a0e6887a1ea4594a877b5b019ef50283cb7d6))
-* **design-kit:** check the components on a phone and right to left ([acec202](https://github.com/Liquid-JS/lyra/commit/acec202d71aec2687bde78ec1b386e5bd1d91891))
+-   **design-kit:** add an adaptive layout and a phone's tab bar ([157a0e6](https://github.com/Liquid-JS/lyra/commit/157a0e6887a1ea4594a877b5b019ef50283cb7d6))
+-   **design-kit:** check the components on a phone and right to left ([acec202](https://github.com/Liquid-JS/lyra/commit/acec202d71aec2687bde78ec1b386e5bd1d91891))
 
 # [22.0.0-alpha.7](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.6...v22.0.0-alpha.7) (2026-11-26)
 
 ### Features
 
-* **design-kit:** show values with symbols, wrap texts, and check and hand over designs better ([f838c55](https://github.com/Liquid-JS/lyra/commit/f838c5542fc1984af924f7e08df7b9208865a801))
+-   **design-kit:** show values with symbols, wrap texts, and check and hand over designs better ([f838c55](https://github.com/Liquid-JS/lyra/commit/f838c5542fc1984af924f7e08df7b9208865a801))
 
 # [22.0.0-alpha.6](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.5...v22.0.0-alpha.6) (2026-11-26)
 
 ### Features
 
-* **design-kit:** add a design kit for Sketch, made from the components themselves ([0df0074](https://github.com/Liquid-JS/lyra/commit/0df00746bebd6df688e22945794d75fef2544650))
+-   **design-kit:** add a design kit for Sketch, made from the components themselves ([0df0074](https://github.com/Liquid-JS/lyra/commit/0df00746bebd6df688e22945794d75fef2544650))

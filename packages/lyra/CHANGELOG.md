@@ -7,4 +7,4 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
-* **lyra:** move ng add into @liquid-js/lyra, the package to start from ([ac4a629](https://github.com/Liquid-JS/lyra/commit/ac4a6294e87973c485fe777061806116c235afe8))
+-   **lyra:** move ng add into @liquid-js/lyra, the package to start from ([ac4a629](https://github.com/Liquid-JS/lyra/commit/ac4a6294e87973c485fe777061806116c235afe8))

@@ -3,7 +3,7 @@
 The `nb-theme` Sass function gives a theme variable as its CSS custom property: `nb-theme(border-radius)` is
 `var(--border-radius)`, so the style follows the theme the element is in.
 
----
+* * *
 
 ## Import Theme
 
@@ -15,7 +15,7 @@ In your `*.component.scss`, use Lyra's theming by its package name, which works 
 @use '@liquid-js/lyr-core/styles/theming' as *;
 ```
 
----
+* * *
 
 ## Access Variable
 
@@ -29,7 +29,7 @@ In your `*.component.scss`, use Lyra's theming by its package name, which works 
 
 The variables are listed under [Default Theme Variables](theme/built-in-themes/default-theme).
 
----
+* * *
 
 ## Where They Are
 
@@ -43,7 +43,7 @@ body {
 }
 ```
 
----
+* * *
 
 ## Multiple Runtime Themes
 
@@ -61,7 +61,7 @@ with nothing more to do. `nb-install-component` puts its content in the componen
 
 ## Related Articles
 
-- [Style Other Elements](theme/customization/style-other-elements)
-- [Design System Theme](theme/design-system/design-system-theme)
-- [Enable Customizable Theme](theme/customization/enable-customizable-theme)
-- [Create Custom Theme](theme/customization/create-custom-theme)
+-   [Style Other Elements](theme/customization/style-other-elements)
+-   [Design System Theme](theme/design-system/design-system-theme)
+-   [Enable Customizable Theme](theme/customization/enable-customizable-theme)
+-   [Create Custom Theme](theme/customization/create-custom-theme)

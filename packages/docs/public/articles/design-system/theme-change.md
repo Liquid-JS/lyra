@@ -16,7 +16,7 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
----
+* * *
 
 ## Runtime Theme Switch
 
@@ -32,7 +32,7 @@ export class AppComponent {
 }
 ```
 
----
+* * *
 
 ## Follow the System and Remember the User's Choice
 
@@ -57,7 +57,7 @@ is, which scales the root font size. In code, `NbThemeService` has `theme()`, `t
 `setThemePreference()`, `contentSize()` and `setContentSize()`. To keep the preferences elsewhere, e.g. in the user's
 profile on a server, provide `NB_PREFERENCE_STORAGE`; its `get` and `set` may return promises.
 
----
+* * *
 
 ## Listen to Theme Change
 
@@ -79,9 +79,9 @@ export class AppComponent {
 
 The current theme is also a signal, `themeService.theme()`, which templates, `computed()` and `effect()` can read.
 
----
+* * *
 
 ## Related Articles
 
-- [Enable Theme Customization](theme/customization/enable-customizable-theme)
-- [Create Custom Theme](theme/customization/create-custom-theme)
+-   [Enable Theme Customization](theme/customization/enable-customizable-theme)
+-   [Create Custom Theme](theme/customization/create-custom-theme)

@@ -53,5 +53,5 @@ provideNbAuth({
 
 ## Related Articles
 
-- Receiving [user token after authentication](extras/auth/getting-user-token)
-- [Custom Auth Components](extras/auth/custom-auth-components)
+-   Receiving [user token after authentication](extras/auth/getting-user-token)
+-   [Custom Auth Components](extras/auth/custom-auth-components)

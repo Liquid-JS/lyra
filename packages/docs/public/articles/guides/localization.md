@@ -4,7 +4,7 @@ Lyra's components show and announce texts: labels of buttons, placeholders, mess
 validation messages and the authentication pages. They're English; translate them with Angular's i18n, or set them
 in code.
 
----
+* * *
 
 ## Translate with Angular i18n
 
@@ -21,7 +21,7 @@ or at run time with `loadTranslations`. Messages with values name them, e.g. `nb
 
 Without `@angular/localize`, Lyra shows the English texts.
 
----
+* * *
 
 ## Set texts in code
 

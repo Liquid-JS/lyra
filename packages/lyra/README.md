@@ -51,15 +51,15 @@ Package majors track the Angular major they support.
 
 ## Resources
 
-- [Documentation](https://liquid-js.github.io/lyra/), with [every component](https://liquid-js.github.io/lyra/components/all-components/)
-- [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor/): make a theme, see it on the components and the
-  example apps, and copy it as Sass, CSS variables or for the design kit
-- [Example apps](https://liquid-js.github.io/lyra/examples/) and the [playground](https://liquid-js.github.io/lyra/playground/)
-- [Design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit/): the components as Sketch symbols, a plugin that
-  applies your theme, and a map from the kit to code
-- [llms.txt](https://liquid-js.github.io/lyra/llms.txt) and [llms-full.txt](https://liquid-js.github.io/lyra/llms-full.txt):
-  the docs as Markdown, for agents and other tools
-- [Source, issues and releases](https://github.com/Liquid-JS/lyra) on GitHub
+-   [Documentation](https://liquid-js.github.io/lyra/), with [every component](https://liquid-js.github.io/lyra/components/all-components/)
+-   [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor/): make a theme, see it on the components and the
+    example apps, and copy it as Sass, CSS variables or for the design kit
+-   [Example apps](https://liquid-js.github.io/lyra/examples/) and the [playground](https://liquid-js.github.io/lyra/playground/)
+-   [Design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit/): the components as Sketch symbols, a plugin that
+    applies your theme, and a map from the kit to code
+-   [llms.txt](https://liquid-js.github.io/lyra/llms.txt) and [llms-full.txt](https://liquid-js.github.io/lyra/llms-full.txt):
+    the docs as Markdown, for agents and other tools
+-   [Source, issues and releases](https://github.com/Liquid-JS/lyra) on GitHub
 
 ## License
 

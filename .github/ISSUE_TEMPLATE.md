@@ -10,21 +10,25 @@ existing issues (both open and closed) prior to opening any new issue and ensure
 
 **I'm submitting a ...**  (check one with "x")
 
-* [ ] bug report
-* [ ] feature request
+-   [ ] bug report
+-   [ ] feature request
 
 ### Issue description
 
 **Current behavior:**
+
 <!-- Describe how the bug manifests. -->
 
 **Expected behavior:**
+
 <!-- Describe what the behavior would be without the bug. -->
 
 **Steps to reproduce:**
+
 <!--  Please explain the steps required to duplicate the issue, especially if you are able to provide a sample application. -->
 
 **Related code:**
+
 <!-- 
 If you are able to illustrate the bug or feature request with an example, please provide a sample application via one of the following means:
 
@@ -35,24 +39,20 @@ A StackBlitz project or a minimal GitHub repository
 
 -->
 
-```
-insert short code snippets here
-```
+    insert short code snippets here
 
 ### Other information:
 
 **npm, node, OS, Browser**
-```
-<!--
-Node, npm: `node --version` and `npm --version`
-OS: Windows (7/8/10). Linux (incl. distribution). macOS (El Capitan? Sierra?)
-Browser: Chrome/Safari/Firefox/etc?
--->
-```
+
+    <!--
+    Node, npm: `node --version` and `npm --version`
+    OS: Windows (7/8/10). Linux (incl. distribution). macOS (El Capitan? Sierra?)
+    Browser: Chrome/Safari/Firefox/etc?
+    -->
 
 **Angular, Lyra**
-```
-<!--
-Check your `package-lock.json` or locate a `package.json` in the `node_modules` folder.
--->
-```
+
+    <!--
+    Check your `package-lock.json` or locate a `package.json` in the `node_modules` folder.
+    -->

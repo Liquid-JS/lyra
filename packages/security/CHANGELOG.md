@@ -7,10 +7,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
-* drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
+-   drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
 
 # 22.0.0-alpha.0 (2026-11-21)
 
 ### Features
 
-* **security:** add provideNbSecurity and a signal-based nbIsGranted ([c4c89fb](https://github.com/Liquid-JS/lyra/commit/c4c89fb2f5b9c270ea982164f660d648231613cf))
+-   **security:** add provideNbSecurity and a signal-based nbIsGranted ([c4c89fb](https://github.com/Liquid-JS/lyra/commit/c4c89fb2f5b9c270ea982164f660d648231613cf))

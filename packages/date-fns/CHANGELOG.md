@@ -19,7 +19,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Features
 
-* drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
+-   drop the NgModules for the standalone components and provide functions ([346349f](https://github.com/Liquid-JS/lyra/commit/346349f24ed64e0350dc141af34ed081e744496f))
 
 # [22.0.0-alpha.18](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.17...v22.0.0-alpha.18) (2026-12-14)
 
@@ -29,7 +29,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Performance Improvements
 
-* import core from its entry points in every library, so an app's pages load only what they use ([a841666](https://github.com/Liquid-JS/lyra/commit/a841666f3b08cca41a5534f6b7fd629a92e6c7a3))
+-   import core from its entry points in every library, so an app's pages load only what they use ([a841666](https://github.com/Liquid-JS/lyra/commit/a841666f3b08cca41a5534f6b7fd629a92e6c7a3))
 
 # [22.0.0-alpha.16](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.15...v22.0.0-alpha.16) (2026-12-14)
 
@@ -87,10 +87,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ### Bug Fixes
 
-* accept the 22 prereleases of lyr-core and lyr-auth as peers ([1f35960](https://github.com/Liquid-JS/lyra/commit/1f359602ccaf5bab5a8c69f0a03d3b93e4ddbf80))
+-   accept the 22 prereleases of lyr-core and lyr-auth as peers ([1f35960](https://github.com/Liquid-JS/lyra/commit/1f359602ccaf5bab5a8c69f0a03d3b93e4ddbf80))
 
 # 22.0.0-alpha.0 (2026-11-21)
 
 ### Features
 
-* **date-fns:** add provideNbDateFnsDate and support date-fns 4 ([d7da9d5](https://github.com/Liquid-JS/lyra/commit/d7da9d57e31efff68fc6c8553239f47bde561c8a))
+-   **date-fns:** add provideNbDateFnsDate and support date-fns 4 ([d7da9d5](https://github.com/Liquid-JS/lyra/commit/d7da9d57e31efff68fc6c8553239f47bde561c8a))

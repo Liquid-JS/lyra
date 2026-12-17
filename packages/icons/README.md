@@ -8,9 +8,9 @@ Lyra's icon pack for `nb-icon`: SVG icons, most in a fill and an outline style.
 
 ## Quick links
 
-- [Icon browser](https://liquid-js.github.io/lyra/icons/browse-icons/)
-- [Register icon packs](https://liquid-js.github.io/lyra/icons/register-icon-packs/)
-- [Icon component](https://liquid-js.github.io/lyra/components/more/icon/overview/)
+-   [Icon browser](https://liquid-js.github.io/lyra/icons/browse-icons/)
+-   [Register icon packs](https://liquid-js.github.io/lyra/icons/register-icon-packs/)
+-   [Icon component](https://liquid-js.github.io/lyra/components/more/icon/overview/)
 
 ### Installing
 

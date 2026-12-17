@@ -42,12 +42,13 @@
         "e2e": "playwright test",
         "e2e:install": "playwright install --with-deps chromium firefox webkit",
         "e2e:safari": "playwright test -c playwright.safari.config.ts",
-        "lint": "yarn constraints && node scripts/check-versions.ts && node scripts/check-theme-references.ts && node scripts/icons.ts --check && node scripts/essential-icons.ts --check && node scripts/core-entry-points.ts --check && node scripts/format-md.ts --check && node scripts/docs/live-examples.ts --check && node scripts/check-example-styles.ts && node scripts/check-spec-templates.ts && node scripts/docs/stories.ts && node scripts/docs/pages.ts && eslint . && yarn workspaces foreach -vipA -j unlimited run lint",
+        "lint": "yarn constraints && node scripts/check-versions.ts && node scripts/check-theme-references.ts && node scripts/icons.ts --check && node scripts/essential-icons.ts --check && node scripts/core-entry-points.ts --check && remark-hugo-lint ':!*CHANGELOG.md' && node scripts/docs/live-examples.ts --check && node scripts/check-example-styles.ts && node scripts/check-spec-templates.ts && node scripts/docs/stories.ts && node scripts/docs/pages.ts && eslint . && yarn workspaces foreach -vipA -j unlimited run lint",
         "lint:fix": "eslint . --fix && yarn workspaces foreach -vipA -j unlimited run lint:fix",
         "lint:html": "yarn workspaces foreach -vipA -j unlimited run lint:html",
         "lint:sass": "yarn workspaces foreach -vipA -j unlimited run lint:sass",
         "lint:sass:fix": "yarn workspaces foreach -vipA -j unlimited run lint:sass:fix",
-        "format:md": "node scripts/format-md.ts",
+        "lint:md": "remark-hugo-lint ':!*CHANGELOG.md'",
+        "lint:md:fix": "remark-hugo-lint --fix ':!*CHANGELOG.md'",
         "icons": "node scripts/icons.ts && node scripts/essential-icons.ts",
         "gen:playground": "ng g .:playground",
         "gen:playground-module": "ng g .:playground-module",
@@ -156,6 +157,7 @@
         "remark": "^15.0.1",
         "remark-frontmatter": "^5.0.0",
         "remark-gfm": "^4.0.1",
+        "remark-hugo-lint": "^0.4.0",
         "remark-parse": "^11.0.0",
         "remark-smartypants": "^3.1.0",
         "rxjs": "^7.8.2",
@@ -188,6 +190,6 @@
         "*.{ts,js,mjs,cjs}": "eslint --cache --fix",
         "*.{scss,css}": "stylelint --fix",
         "*.html": "js-beautify --type html -r --config js-beautify.json",
-        "*.md": "node scripts/format-md.ts"
+        "*.md": "remark-hugo-lint --fix ':!*CHANGELOG.md'"
     }
 }

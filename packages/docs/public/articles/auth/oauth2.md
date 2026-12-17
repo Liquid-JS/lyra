@@ -6,14 +6,14 @@
 This article sets up `NbOAuth2AuthStrategy` for [Google](https://developers.google.com/identity/protocols/OAuth2UserAgent)
 with the [implicit](https://tools.ietf.org/html/rfc6749#section-4.2) flow.
 
----
+* * *
 
 ## Step 1. Obtain keys
 
 Register an application with the provider, as in Google's [Enable APIs for your project](https://developers.google.com/identity/protocols/OAuth2UserAgent#enable-apis),
 to get its `client_id`.
 
----
+* * *
 
 ## Step 2. Enable a Strategy
 
@@ -34,7 +34,7 @@ provideNbAuth({
 The strategy's `name`, `google`, is how it's called
 later.
 
----
+* * *
 
 ## Step 3. Configure
 
@@ -58,7 +58,7 @@ provideNbAuth({
 }),
 ```
 
----
+* * *
 
 ## Step 4. Routes
 
@@ -78,7 +78,7 @@ export const routes: Routes = [
 ];
 ```
 
----
+* * *
 
 ## Step 5. Redirect URI
 
@@ -104,7 +104,7 @@ provideNbAuth({
 }),
 ```
 
----
+* * *
 
 ## Step 6. Complete your components
 
@@ -166,7 +166,7 @@ export class OAuth2CallbackComponent {
 }
 ```
 
----
+* * *
 
 ## The code flow, PKCE and state
 
@@ -181,7 +181,7 @@ Every redirect also sends a `state`, random unless `authorize.state` sets one, a
 unless it brings the same state, so a sign-in this browser didn't start can't complete. The verifier and the state
 are kept in `sessionStorage` while the browser is away.
 
----
+* * *
 
 ## Complete example
 
@@ -189,11 +189,11 @@ A complete code example is on [GitHub](https://github.com/Liquid-JS/lyra/tree/ma
 The [playground example](/example/oauth2) signs in once its `oauth2.routes.ts` has your own client ID in place of the
 placeholder.
 
----
+* * *
 
 ## Related Articles
 
-- [NbAuthService](/extras/auth/nbauthservice)
-- [NbTokenService](/extras/auth/nbtokenservice)
-- Receiving [user token after authentication](/extras/auth/getting-user-token)
-- [NbOAuth2AuthStrategy](/extras/auth/nboauth2authstrategy)
+-   [NbAuthService](/extras/auth/nbauthservice)
+-   [NbTokenService](/extras/auth/nbtokenservice)
+-   Receiving [user token after authentication](/extras/auth/getting-user-token)
+-   [NbOAuth2AuthStrategy](/extras/auth/nboauth2authstrategy)

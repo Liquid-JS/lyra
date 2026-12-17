@@ -9,9 +9,9 @@ use.
 
 ## Quick links
 
-- [Introduction](https://liquid-js.github.io/lyra/extras/security/introduction/)
-- [Configuration and usage](https://liquid-js.github.io/lyra/extras/security/acl-configuration-usage/)
-- [Multiple user roles](https://liquid-js.github.io/lyra/extras/security/multiple-user-roles/)
+-   [Introduction](https://liquid-js.github.io/lyra/extras/security/introduction/)
+-   [Configuration and usage](https://liquid-js.github.io/lyra/extras/security/acl-configuration-usage/)
+-   [Multiple user roles](https://liquid-js.github.io/lyra/extras/security/multiple-user-roles/)
 
 ### Installing
 

@@ -31,9 +31,9 @@
     "[html]": {
         "editor.defaultFormatter": "vscode.html-language-features"
     },
-    // Markdown uses remark's extension, with `.remarkrc.mjs`, the settings of `yarn format:md`.
+    // Markdown uses remark-hugo-lint's extension, which formats as `yarn lint:md:fix` and the markdown editor do.
     "[markdown]": {
-        "editor.defaultFormatter": "unifiedjs.vscode-remark"
+        "editor.defaultFormatter": "HitkoDev.vscode-remark-hugo"
     },
     "eslint.validate": [
         "javascript",

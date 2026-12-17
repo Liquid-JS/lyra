@@ -35,24 +35,24 @@ and how to set Lyra up by hand.
 
 ## Packages
 
-- **[@liquid-js/lyra](packages/lyra)** - where to start: `ng add @liquid-js/lyra` sets Lyra up in an Angular CLI project
-- **[@liquid-js/lyr-core](packages/core)** - components, layout and the theming system
-- **[@liquid-js/lyr-icons](packages/icons)** - icons for `nb-icon`
-- **[@liquid-js/lyr-auth](packages/auth)** - authentication components and strategies
-- **[@liquid-js/lyr-firebase-auth](packages/firebase-auth)** - Firebase authentication strategies
-- **[@liquid-js/lyr-security](packages/security)** - roles and permissions
-- **[@liquid-js/lyr-moment](packages/moment)** - Moment.js date adapter
-- **[@liquid-js/lyr-date-fns](packages/date-fns)** - date-fns date adapter
-- **[@liquid-js/lyr-extras](packages/extras)** - components built on other libraries, such as a markdown editor and QR codes
+-   **[@liquid-js/lyra](packages/lyra)** - where to start: `ng add @liquid-js/lyra` sets Lyra up in an Angular CLI project
+-   **[@liquid-js/lyr-core](packages/core)** - components, layout and the theming system
+-   **[@liquid-js/lyr-icons](packages/icons)** - icons for `nb-icon`
+-   **[@liquid-js/lyr-auth](packages/auth)** - authentication components and strategies
+-   **[@liquid-js/lyr-firebase-auth](packages/firebase-auth)** - Firebase authentication strategies
+-   **[@liquid-js/lyr-security](packages/security)** - roles and permissions
+-   **[@liquid-js/lyr-moment](packages/moment)** - Moment.js date adapter
+-   **[@liquid-js/lyr-date-fns](packages/date-fns)** - date-fns date adapter
+-   **[@liquid-js/lyr-extras](packages/extras)** - components built on other libraries, such as a markdown editor and QR codes
 
 Package majors track the Angular major they support.
 
 ## Quick links
 
-- [Documentation](https://liquid-js.github.io/lyra/)
-- [Getting started](https://liquid-js.github.io/lyra/docs/guides/install-lyra/)
-- [Components](https://liquid-js.github.io/lyra/components/all-components/)
-- [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular/)
+-   [Documentation](https://liquid-js.github.io/lyra/)
+-   [Getting started](https://liquid-js.github.io/lyra/docs/guides/install-lyra/)
+-   [Components](https://liquid-js.github.io/lyra/components/all-components/)
+-   [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular/)
 
 ## Development
 

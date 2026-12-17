@@ -4,6 +4,6 @@ Resized placeholders for the intranet example; the sources and licences are as i
 
 ## Photos: Unsplash License
 
-| File | Photographer | Source |
-|---|---|---|
-| `offsite.webp` | Timur Seyfelmlyukov | https://unsplash.com/photos/oPfWHEp1zoc |
+| File           | Photographer        | Source                                    |
+| -------------- | ------------------- | ----------------------------------------- |
+| `offsite.webp` | Timur Seyfelmlyukov | <https://unsplash.com/photos/oPfWHEp1zoc> |

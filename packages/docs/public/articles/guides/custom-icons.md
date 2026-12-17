@@ -193,5 +193,5 @@ iconLibraries.registerFontPack('material-icons', { ligature: true });
 
 ## Related Articles
 
-- [Icon browser](icons/browse-icons)
-- [NbIconComponent](components/more/icon/overview)
+-   [Icon browser](icons/browse-icons)
+-   [NbIconComponent](components/more/icon/overview)

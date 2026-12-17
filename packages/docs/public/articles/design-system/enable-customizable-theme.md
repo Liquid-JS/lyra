@@ -9,7 +9,7 @@ Lyra's styles come as prebuilt CSS by default. To customize theme variables, use
   </div>
 </div>
 
----
+* * *
 
 ## Import a theme
 
@@ -22,7 +22,7 @@ Create a `themes.scss` in your `src` folder and import a theme of your choice:
 @use '@liquid-js/lyr-core/styles/themes/default';
 ```
 
----
+* * *
 
 ## Modify theme variables
 
@@ -75,7 +75,7 @@ $nb-themes: nb-register-theme(
 );
 ```
 
----
+* * *
 
 ## Enable Lyra Styles
 
@@ -127,10 +127,10 @@ that names 19 components, from the layout, cards and buttons to selects, date pi
 To write the base rules apart from the components' styles, e.g. in another file, use `nb-theme-base()` and
 `nb-theme-components()`, which takes the same list.
 
----
+* * *
 
 ## Related Articles
 
-- [Use Theme Variables](theme/customization/use-theme-variables)
-- [Create Custom Theme](theme/customization/create-custom-theme)
-- [Multiple Runtime Themes](theme/customization/enable-multiple-runtime-themes)
+-   [Use Theme Variables](theme/customization/use-theme-variables)
+-   [Create Custom Theme](theme/customization/create-custom-theme)
+-   [Multiple Runtime Themes](theme/customization/enable-multiple-runtime-themes)
