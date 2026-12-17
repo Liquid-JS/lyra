@@ -62,6 +62,19 @@ function resolveColor<T>(value: T, color: string): T {
     return value
 }
 
+let nextScope = 0
+
+/**
+ * Adds `-` + `scope` to the SVG's ids and the references to them (`url(#id)`, `href="#id"`), so codes rendered into one
+ * page on the server don't show each other's gradients. Their SVG has no logo, so no style rules that name ids.
+ */
+function scopeIds(svg: string, scope: string) {
+    const ids = new Set(Array.from(svg.matchAll(/\sid="([^"]+)"/g), ([, id]) => id))
+    return svg.replace(/(\sid="|url\(#|href="#)([^")]+)/g, (match, before: string, id: string) =>
+        ids.has(id) ? `${before}${id}-${scope}` : match
+    )
+}
+
 /** A canvas off the page, an `OffscreenCanvas` where the browser has one. */
 function createCanvas(size: number): HTMLCanvasElement | OffscreenCanvas {
     if (typeof OffscreenCanvas !== 'undefined') {
@@ -185,6 +198,8 @@ export class NbQrCodeComponent {
     protected readonly themeStyle = inject(NbThemeStyleChanges).changes
     protected drawing = 0
 
+    protected readonly scope = `nb-qr-code-${nextScope++}`
+
     /**
      * The code's SVG. A resource, so a server render waits for it and the page has the code.
      */
@@ -193,7 +208,9 @@ export class NbQrCodeComponent {
         params: () => (this.browser ? this.qrOptions() : { ...this.qrOptions(), image: undefined }),
         loader: async ({ params }) => {
             const { QRCodeStyling } = await import('@liquid-js/qr-code-styling')
-            return new QRCodeStyling(params).serialize()
+            const svg = await new QRCodeStyling(params).serialize()
+            // In the browser the canvas soon shows the code in place of the SVG.
+            return svg && !this.browser ? scopeIds(svg, this.scope) : svg
         }
     })
 

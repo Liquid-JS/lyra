@@ -155,3 +155,37 @@ describe('NbQrCodeComponent with a logo', () => {
         expect((await render('server')).querySelector('image')).toBeNull()
     })
 })
+
+@Component({
+    template: `
+    <nb-qr-code data="https://example.com/a" [options]="red" />
+    <nb-qr-code data="https://example.com/b" [options]="blue" />
+  `,
+    imports: [NbQrCodeComponent]
+})
+class TwoCodesHostComponent {
+    readonly red: NbQrCodeOptions = { dotsOptions: { gradient: { type: 'linear', colorStops: [{ offset: 0, color: '#ff0000' }, { offset: 1, color: '#ff0000' }] } } }
+    readonly blue: NbQrCodeOptions = { dotsOptions: { gradient: { type: 'linear', colorStops: [{ offset: 0, color: '#0000ff' }, { offset: 1, color: '#0000ff' }] } } }
+}
+
+describe('NbQrCodeComponent beside another code on the server', () => {
+    it('should keep its ids to itself, so each SVG shows its own gradient', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), { provide: PLATFORM_ID, useValue: 'server' }] })
+        const fixture = TestBed.createComponent(TwoCodesHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element: HTMLElement = fixture.nativeElement
+        await vi.waitFor(() => expect(element.querySelectorAll('.svg > svg').length).toBe(2))
+
+        const svgs = Array.from(element.querySelectorAll<SVGSVGElement>('.svg > svg'))
+        const ids = svgs.flatMap((svg) => Array.from(svg.querySelectorAll('[id]'), (node) => node.id))
+        expect(ids.length).toBeGreaterThan(2)
+        expect(new Set(ids).size).toBe(ids.length)
+        // Each SVG's dots point at a gradient inside that SVG, in its own colour.
+        const colours = svgs.map((svg) => {
+            const reference = /url\(#([^)]+)\)/.exec(svg.querySelector('[fill^="url("]')?.getAttribute('fill') ?? '')?.[1] ?? ''
+            return svg.querySelector(`[id="${reference}"] stop`)?.getAttribute('stop-color')
+        })
+        expect(colours).toEqual(['#ff0000', '#0000ff'])
+    })
+})
