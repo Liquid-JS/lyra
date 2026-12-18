@@ -40,7 +40,7 @@ const SERIES = ['basic', 'primary', 'success', 'info', 'warning', 'danger'] as c
                     [attr.data-kit]="kit('chart-mark', { mark: 'grid', status: 'basic' })"></div>
                 <div class="mark axis"
                     [attr.data-kit]="kit('chart-mark', { mark: 'axis', status: 'basic' })"></div>
-                <span class="mark label"
+                <span class="mark tick"
                     [attr.data-kit]="kit('chart-mark', { mark: 'label', status: 'basic' })">Jan</span>
                 <span class="mark text"
                     [attr.data-kit]="kit('chart-mark', { mark: 'text', status: 'basic' })">Visits</span>
@@ -114,7 +114,8 @@ const SERIES = ['basic', 'primary', 'success', 'info', 'warning', 'danger'] as c
             background-color: var(--chart-grid-color);
         }
 
-        .label,
+        /* Not .label, the label's global typography class, which a chart's text doesn't take. */
+        .tick,
         .text {
             display: inline-block;
             font-family: var(--chart-text-font-family);
@@ -123,7 +124,7 @@ const SERIES = ['basic', 'primary', 'success', 'info', 'warning', 'danger'] as c
             line-height: 1.2;
         }
 
-        .label {
+        .tick {
             color: var(--chart-axis-text-color);
         }
 
