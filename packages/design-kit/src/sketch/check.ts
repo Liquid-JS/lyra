@@ -81,6 +81,8 @@ interface CheckProgress {
 
 function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document, showProgress: (state: CheckProgress) => void): string {
     const findings: CheckFinding[] = []
+    // The sizes of the design's own text styles that screens of those sizes show another size of, by style and size.
+    const missingSizes = new Map<string, { base: string, size: string, instead: string, drawn: Set<string>, layer: sketch.Layer }>()
 
     // The colour variables the design can use, its own and the kit's, by their colours, for the nearest to a colour.
     // A design that uses the kit as a library has the kit's as those its styles and symbols use, in the kit's theme,
@@ -1128,6 +1130,20 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             // A screen, with a layout, rather than a board that shows the styles.
             const screen = board.type === 'Artboard' && childrenOf(board).some((child) => child.type === 'SymbolInstance' && SCREEN_LAYOUT.test(unmirrored((child as sketch.SymbolInstance).master?.name ?? '')))
             const elsewhere = size && screen && size !== boardSize ? ` on a ${boardSize}'s screen, where .${className} has the size it has at a ${boardSize}'s width` : ''
+            // That size's look where the design has no style for it, e.g. no `Lead/Tablet`: the next wider one's, as
+            // theme-files.mjs writes it, unlike the one drawn.
+            if (elsewhere && size) {
+                const base = ownTextStyle.name.replace(/\s*\/\s*(laptop|tablet|phone)\s*$/i, '')
+                const has = (wanted: string) => doc.sharedTextStyles.some((candidate) => !candidate.getLibrary() && candidate.name.replace(/\s*\/\s*/g, '/').toLowerCase() === `${base.replace(/\s*\/\s*/g, '/')}/${wanted}`.toLowerCase())
+                const order = ['laptop', 'tablet', 'phone']
+                const instead = has(boardSize) ? undefined : order.slice(0, order.indexOf(boardSize)).filter(has).pop()
+                if (instead && instead !== size) {
+                    const key = `${base}/${boardSize}`
+                    const missing = missingSizes.get(key) ?? { base, size: boardSize, instead, drawn: new Set<string>(), layer }
+                    missing.drawn.add(ownTextStyle.name)
+                    missingSizes.set(key, missing)
+                }
+            }
             add(
                 'Own text style',
                 layer,
@@ -1439,6 +1455,19 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
     // titles in H5 and H6: code changes it by the screen's width, which a developer only finds in the overrides.
     if (!isKitDocument) {
         checkTextBySize(boards.filter((board) => board.type === 'Artboard'))
+    }
+
+    // A size of a text style of the design's own that a screen of that size shows another size of, e.g. `Lead/Phone`
+    // on a tablet's screen without a `Lead/Tablet`: code shows the next wider size's there.
+    for (const { base, size, instead, drawn, layer } of missingSizes.values()) {
+        const title = (name: string) => `${name[0]?.toUpperCase() ?? ''}${name.slice(1)}`
+        const className = ownClassOf(themeId, base)
+        add(
+            'Missing text size',
+            layer,
+            `${base} has no ${title(size)} size: on a ${size}'s screen, .${className} has ${base}/${title(instead)}'s look, not ${[...drawn].join(' or ')}'s as drawn`,
+            `Add ${base}/${title(size)} to the design, as theme-files.mjs notes, or keep the look drawn with .${className}-${(/(laptop|tablet|phone)\s*$/i.exec([...drawn][0] ?? '')?.[1] ?? '').toLowerCase()} at every width.`
+        )
     }
 
     // Dates with their weekdays, e.g. "Tuesday 2 December": an app works them out, so one the design's year doesn't have
