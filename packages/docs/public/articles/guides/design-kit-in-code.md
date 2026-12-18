@@ -138,7 +138,8 @@ theme variables in one file, and `https://liquid-js.github.io/lyra/llms.txt` lis
 
 Read the design with the plugin's `inspect.js`, `Contents/Sketch/inspect.js` in the plugin: `require('…/inspect.js')({
 document: '<path>' })` returns each screen as a JSON string, or those named in `boards`, which can name the design's
-own symbols too, e.g. its logo: every layer's place in its screen, its
+own symbols too, e.g. its logo; a name it can't find stops it with the screens' names, and one that differs only in
+punctuation, e.g. an export's `Project – Home` for `Project: Home`, finds its screen: every layer's place in its screen, its
 frame's stack, its styles and colour variables by name, and each instance's `symbol`, the kit's `component` it is and
 its `overrides`, by the names of the layers they change, e.g. `Label stringValue` or `Input/Body layerStyle`. A whole
 design is a lot of JSON: read a screen at a time, its outline first with `depth: 1`, whose layers say how many they
@@ -153,7 +154,8 @@ logo, a map or a photo, go to that folder as SVG, or PNG for a picture, named by
 each one's `file` names its file, and its `colours` which of the SVG's colours are colour variables, e.g. `#A8BAE8` as
 `var(--sodalite-wash)`, the design's own or the theme's, to write in their place so the drawing follows the theme. A
 picture a layer is filled with, e.g. a card's photo, goes there as its layer shows it, at 2×, named by its layer,
-once for each size it's shown at, and the fill is `image <file>`. A drawing or picture is written as itself, without
+once for each size it's shown at, and the fill is `image <file>`; without `svg`, the fill says how the picture
+covers its layer as CSS, e.g. `image, object-fit: cover`, as Sketch centres it and crops what's past the layer. A drawing or picture is written as itself, without
 what masks or clips it, e.g. a print cropped by its band: its frame says where it is on the screen, and the band's
 frame where it's cut, which is CSS's `overflow: hidden` on the band. A picture bigger than what holds it, e.g. a
 photo cropped by an arch, has its `crop`: its place in its parent in percentages of the parent's size, and the CSS

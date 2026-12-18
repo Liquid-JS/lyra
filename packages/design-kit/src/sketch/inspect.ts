@@ -17,6 +17,17 @@ const JUSTIFY = ['start', 'center', 'end', 'between', 'around', 'evenly']
 
 const round = (value: number) => Math.round(value * 100) / 100
 
+/** How an image fill covers its layer, as CSS: Sketch's `Fill` centres the picture and crops what's past the layer. */
+const PICTURE_FIT: Record<string, string> = {
+    Fill: 'object-fit: cover',
+    Fit: 'object-fit: contain',
+    Stretch: 'object-fit: fill',
+    Tile: 'background-repeat: repeat, at its own size'
+}
+
+/** A screen's name without its punctuation, so `Project – Home` finds `Project: Home`, e.g. from an export's file name. */
+const looseName = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+
 export function inspectDesign(components: string[], options: InspectOptions, swatches: Record<string, string> = {}): string {
     const doc = openDocument(options.document)
     const componentOf = (name: string) => {
@@ -40,7 +51,7 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
             return `linear-gradient(${angle}deg, ${colours})`
         }
         if (paint.fillType === 'Pattern') {
-            return pictureOf(paint, layer) ?? 'image'
+            return pictureOf(paint, layer) ?? `image, ${PICTURE_FIT[paint.pattern?.patternType ?? ''] ?? 'object-fit: cover'}`
         }
         return paint.swatch ? paint.swatch.name : paint.color
     }
@@ -323,10 +334,21 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         const inspected = visit(layer, origin, 1)
         return options.outline ? (inspected ? outlineOf(inspected, 0, options.fullTexts) : '') : JSON.stringify(inspected ?? null)
     }
-    const wanted = options.boards
-    const boards = doc.pages
+    const screens = doc.pages
         .filter((page) => page.name !== 'Symbols' && page.name !== 'Theme' && page.name !== 'Check' && page.name !== 'Right to left')
-        .flatMap((page) => page.layers.filter((layer) => layer.type === 'Artboard' && (!wanted || wanted.includes(layer.name) || wanted.includes(layer.id))).map((board) => ({ page: page.name, board })))
+        .flatMap((page) => page.layers.filter((layer) => layer.type === 'Artboard').map((board) => ({ page: page.name, board })))
+    // A name that isn't a screen's or a symbol's exactly finds the one it is but for punctuation, else stops the read.
+    const wanted = options.boards?.map((name) => {
+        if (screens.some(({ board }) => board.name === name || board.id === name) || doc.getSymbols().some((master) => master.name === name || master.id === name)) {
+            return name
+        }
+        const near = screens.filter(({ board }) => looseName(board.name) === looseName(name))
+        if (near.length === 1) {
+            return near[0].board.name
+        }
+        throw new Error(`No screen ${name} in the design; its screens: ${screens.map(({ board }) => board.name).join(', ')}`)
+    })
+    const boards = screens.filter(({ board }) => !wanted || wanted.includes(board.name) || wanted.includes(board.id))
     // The design's own symbols it names, e.g. its logo, as screens are read.
     const symbols = wanted
         ? doc.getSymbols()

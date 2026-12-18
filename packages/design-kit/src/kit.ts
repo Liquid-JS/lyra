@@ -367,7 +367,11 @@ export interface CheckOptions {
 
 export interface InspectOptions {
     document: string
-    /** The screens to read, by name or ID, or the design's own symbols, e.g. its logo: every screen of the design's pages by default. */
+    /**
+     * The screens to read, by name or ID, or the design's own symbols, e.g. its logo: every screen of the design's pages by
+     * default. A name that differs from a screen's only in punctuation finds it, e.g. an export's `Project – Home`, and
+     * one that finds nothing stops the read with the screens' names.
+     */
     boards?: string[]
     /** A layer to read, by ID, with what's in it, rather than whole screens, e.g. a card. */
     layer?: string
@@ -378,7 +382,7 @@ export interface InspectOptions {
      * each named by its layer's name, e.g. `river-ribbon.svg`; each drawing's `file` names its file, and its `colours`
      * which of its colours are colour variables, as CSS, e.g. `#A8BAE8` → `var(--sodalite-wash)`. A picture a layer is
      * filled with goes there as its layer shows it, at 2×, once for each size it's shown at, and the fill reads `image
-     * <file>`. A layer exported alone isn't clipped by what masks it: its frame says where it is on the screen.
+     * <file>`; without a folder, it reads how the picture covers its layer, e.g. `image, object-fit: cover`. A layer exported alone isn't clipped by what masks it: its frame says where it is on the screen.
      */
     svg?: string
     /**
