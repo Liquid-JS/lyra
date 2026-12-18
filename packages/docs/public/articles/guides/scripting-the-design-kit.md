@@ -85,8 +85,8 @@ a board or frame without scaling what's in it, or any other layer but a group, w
 '<ID>', height: 1800 })`, and `setCalendarMonth`, which sets a calendar instance to a month, with its title,
 weekdays and days, and the days in its other looks: `setCalendarMonth({ document: '<path>', layer: '<ID>', month:
 '2026-11', firstDay: 1, selected: [28], today: 27, disabled: [30] })`, and `setActiveTab`, which makes another of an
-instance's tabs the active one, e.g. a header's, by its title or its number from 1: `setActiveTab({ document:
-'<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
+instance's tabs the active one, e.g. a header's, by its title or its number from 1, or none with `tab: null`, e.g. on a
+home page that isn't a section: `setActiveTab({ document: '<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
 text or its number from 1, as code presses any of them: `setPressed({ document: '<path>', layer: '<ID>', toggle: '60 min' })`,
 and `setProgress`, which sets a progress bar or ring, or a starter with one, to a value from 0 to 100: the kit draws
 them in steps of 10, so it takes the nearest, and one that shows its value shows the one given, e.g. `37%` on the 40%

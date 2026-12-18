@@ -616,8 +616,11 @@ export interface ActiveTabOptions {
     document: string
     /** The instance with the tabs, by ID, e.g. an Adaptive Layout's or a Route Tabset's. */
     layer: string
-    /** The tab to make active: its title, e.g. `Shed`, or its number from the start, from 1. */
-    tab: string | number
+    /**
+     * The tab to make active: its title, e.g. `Shed`, or its number from the start, from 1; `null` for none, e.g. on a
+     * home page that isn't one of the sections.
+     */
+    tab: string | number | null
 }
 
 export interface ProgressOptions {

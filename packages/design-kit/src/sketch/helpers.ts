@@ -171,6 +171,17 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
     return JSON.stringify({ calendar: instance.name, symbol: instance.master.name, month: `${MONTHS[month - 1]} ${year}`, cells: days.length, warnings })
 }
 
+/** The instance's setting with the active look of each row of tabs that `setActiveTab` left with none. */
+const ACTIVE_LOOK = 'lyra-active-tab-look'
+
+/** An active tab's look as it's kept: each override by its layer's name and property, its colour variable by ID. */
+interface KeptLook {
+    layer: string
+    property: string
+    value: string
+    swatch?: string
+}
+
 /** The layers whose looks make a tab the active one: its link's styles and its title's and icon's colours. */
 const TAB_LOOK_LAYERS = ['Link', 'Link Before', 'Title Text', 'Icon', 'Icon Glyph']
 const LOOK_PROPERTIES = ['layerStyle', 'textStyle', 'textColor', 'fillColor']
@@ -179,6 +190,8 @@ const LOOK_PROPERTIES = ['layerStyle', 'textStyle', 'textColor', 'fillColor']
  * Makes one of an instance's tabs the active one, e.g. in a header or a phone's tab bar: the active tab's look, its
  * link's `…/Active` styles and its title's and icon's colours, swaps with the tab named, by its title or its number
  * from the start. Each keeps its own title, icon and badge; tabs in another row, e.g. a drawer's, stay as they are.
+ * With no tab, `null`, each row's active tab takes the look of another tab beside it, as code shows a page that isn't
+ * one of the sections.
  */
 export function setActiveTab(options: ActiveTabOptions): string {
     const doc = openDocument(options.document)
@@ -204,17 +217,7 @@ export function setActiveTab(options: ActiveTabOptions): string {
         const title = overrides.find((override) => override.property === 'stringValue' && override.affectedLayer.name === 'Title Text')
         return [{ path, row: path.slice(0, Math.max(0, path.lastIndexOf('/'))), overrides, title: String(title?.value ?? ''), active: styleOf(link).endsWith('/Active') }]
     })
-    const target = typeof options.tab === 'number' ? tabs[options.tab - 1] : tabs.find((tab) => tab.title === options.tab)
-    if (!target) {
-        throw new Error(`No tab ${String(options.tab)} in ${instance.name}: its tabs are ${tabs.map((tab) => tab.title).join(', ')}`)
-    }
-    const current = tabs.find((tab) => tab.active && tab.row === target.row)
-    if (!current) {
-        throw new Error(`No tab beside ${target.title} has the active look to swap with: give one of them its link's …/Active style, e.g. as the symbol draws it`)
-    }
-    if (current === target) {
-        return JSON.stringify({ active: target.title, changed: 0 })
-    }
+    const lookOf = (tab: (typeof tabs)[number]) => tab.overrides.filter((override) => LOOK_PROPERTIES.includes(override.property) && TAB_LOOK_LAYERS.includes(override.affectedLayer.name))
     const set = (override: sketch.Override, value: unknown, swatch: sketch.Swatch | undefined) => {
         if (swatch) {
             override.swatchValue = swatch
@@ -222,8 +225,56 @@ export function setActiveTab(options: ActiveTabOptions): string {
             override.value = value as string
         }
     }
+    // The active look of each row that has none now, kept on the instance for the tab made active next.
+    const kept = (sketch.Settings.layerSettingForKey(instance, ACTIVE_LOOK) ?? {}) as Record<string, KeptLook[]>
+    if (options.tab === null) {
+        const cleared: string[] = []
+        let reset = 0
+        for (const active of tabs.filter((tab) => tab.active)) {
+            const other = tabs.find((tab) => !tab.active && tab.row === active.row)
+            if (!other) {
+                continue
+            }
+            kept[active.row] = lookOf(active).map((override) => ({ layer: override.affectedLayer.name, property: override.property, value: String(override.value), swatch: override.swatchValue?.id }))
+            for (const override of lookOf(active)) {
+                const to = other.overrides.find((candidate) => candidate.property === override.property && candidate.affectedLayer.name === override.affectedLayer.name)
+                if (to) {
+                    set(override, to.value, to.swatchValue)
+                    reset++
+                }
+            }
+            cleared.push(active.title)
+        }
+        sketch.Settings.setLayerSettingForKey(instance, ACTIVE_LOOK, kept)
+        return JSON.stringify({ from: cleared, active: null, changed: reset })
+    }
+    const target = typeof options.tab === 'number' ? tabs[options.tab - 1] : tabs.find((tab) => tab.title === options.tab)
+    if (!target) {
+        throw new Error(`No tab ${String(options.tab)} in ${instance.name}: its tabs are ${tabs.map((tab) => tab.title).join(', ')}`)
+    }
+    const current = tabs.find((tab) => tab.active && tab.row === target.row)
+    const look = kept[target.row]
+    if (!current && look) {
+        let given = 0
+        for (const { layer, property, value, swatch } of look) {
+            const to = target.overrides.find((override) => override.property === property && override.affectedLayer.name === layer)
+            if (to) {
+                set(to, value, swatch ? doc.swatches.find((candidate) => candidate.id === swatch) : undefined)
+                given++
+            }
+        }
+        delete kept[target.row]
+        sketch.Settings.setLayerSettingForKey(instance, ACTIVE_LOOK, kept)
+        return JSON.stringify({ from: null, active: target.title, changed: given })
+    }
+    if (!current) {
+        throw new Error(`No tab beside ${target.title} has the active look to swap with: give one of them its link's …/Active style, e.g. as the symbol draws it`)
+    }
+    if (current === target) {
+        return JSON.stringify({ active: target.title, changed: 0 })
+    }
     let changed = 0
-    for (const from of current.overrides.filter((override) => LOOK_PROPERTIES.includes(override.property) && TAB_LOOK_LAYERS.includes(override.affectedLayer.name))) {
+    for (const from of lookOf(current)) {
         const to = target.overrides.find((override) => override.property === from.property && override.affectedLayer.name === from.affectedLayer.name)
         if (to) {
             const [value, swatch] = [from.value, from.swatchValue]

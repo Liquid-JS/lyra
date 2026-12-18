@@ -230,7 +230,8 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     `showIcons="false"` on the header's where its tabs are text. Give the page's tab the `Active` look and
     the others `Default`: its `Link` and `Link Before` take `Route Tab Link/Active` and `Route Tab Link Before/Active`,
     its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Active` starter shows. In a script,
-    `helpers.js`'s `setActiveTab` moves that look to another tab in one call. A tab's badge is drawn `danger`: give its
+    `helpers.js`'s `setActiveTab` moves that look to another tab in one call, or takes it off, for a page that isn't
+    one of the tabs, e.g. a home page. A tab's badge is drawn `danger`: give its
     `Badge` a `Badge/<Status>` style for another, e.g. `Badge/Primary`, its `badgeStatus` in code.
 -   **Tables**: a row of `Table Header Cell/…`, `Unsorted` or sorted by its column, above rows of `Table Cell/…`, or
     `Table Cell/Tag/…` for a status, whose tag you swap for its look, each by its place in the row: `First`, as many
