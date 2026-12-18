@@ -111,13 +111,16 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         layer.type === 'ShapePath' || layer.type === 'Shape' || layer.type === 'Image' || (layer.type === 'Group' && childrenOf(layer).length > 0 && childrenOf(layer).every(isDrawing))
     // The files written, so two drawings of one name, e.g. two screens' contours, get a file each.
     const files = new Set<string>()
-    /** A drawing of the design's own, written to the `svg` folder by its name: a picture as PNG, the others as SVG. */
+    /** A drawing of the design's own, written to the `svg` folder by its name: one with a picture as PNG, the others as SVG. */
     const exported = (layer: sketch.Layer): string | undefined => {
         const folder = options.svg
         if (!folder || !isDrawing(layer)) {
             return undefined
         }
-        const format = layer.type === 'Image' ? 'png' : 'svg'
+        // A picture, or a drawing with one, e.g. a photo in a shape: an SVG would hold it as a picture too, many times larger.
+        const pictured = (inner: sketch.Layer): boolean =>
+            inner.type === 'Image' || (inner.style?.fills ?? []).some((fill) => fill.enabled !== false && fill.fillType === 'Pattern') || childrenOf(inner).some(pictured)
+        const format = pictured(layer) ? 'png' : 'svg'
         const base = cssNameOf(layer.name) || 'drawing'
         let name = base
         for (let count = 2; files.has(name); count++) {

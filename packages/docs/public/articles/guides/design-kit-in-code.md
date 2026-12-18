@@ -150,7 +150,8 @@ true`, e.g. to take a page's copy from it. A frame's `stack` has its layout as C
 file has them, a fill its gradient as CSS, a layer that's turned its `rotate`, in degrees clockwise, as CSS's `rotate`,
 e.g. a tilted photo's `rotate 2deg`, and a layer that blends with what's under it its `blend`, e.g. `multiply`. A drawing of the design's own, a group of shapes alone, is one layer with its number of `shapes`, unless
 `shapes: true` reads every one. With `svg: '<folder>'`, the design's own drawings, e.g. a
-logo, a map or a photo, go to that folder as SVG, or PNG for a picture, named by their layers, e.g. `river-ribbon.svg`;
+logo, a map or a photo, go to that folder as SVG, or PNG for a picture or a drawing with one, e.g. a photo in its
+mount, named by their layers, e.g. `river-ribbon.svg`;
 each one's `file` names its file, and its `colours` which of the SVG's colours are colour variables, e.g. `#A8BAE8` as
 `var(--sodalite-wash)`, the design's own or the theme's, to write in their place so the drawing follows the theme. A
 picture a layer is filled with, e.g. a card's photo, goes there as its layer shows it, at 2×, named by its layer,
