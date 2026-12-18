@@ -119,6 +119,12 @@ export interface ComponentSpec {
     floats?: string[]
     /** Rows whose parts share their width alike, as it's drawn narrower or wider, e.g. a calendar's weeks. */
     shares?: string[]
+    /**
+     * Overlays, by their layers' names, that hang from another part, e.g. a site's open menu from its menu button: they
+     * keep their offset from it as the theme lays the symbol out again, e.g. in a taller header.
+     */
+    hangs?: Record<string, string>
+
     /** Where another component holds this one, its texts in order are the instance's, e.g. a step's number and label. */
     refTexts?: boolean
     /** The part whose styles have the component's own name, if not the root, e.g. a select's button. */
@@ -1160,6 +1166,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         scrolls: 'Column',
         // The footer's columns of links share its width, as a grid's do, however wide the about column leaves it.
         shares: ['Link Columns'],
+        // The open menu is under its button, wherever a taller or shorter header puts that.
+        hangs: { Menu: 'Menu Button' },
         // The header's bar is `header-height` tall, whatever it holds.
         sized: ['nb-layout-header > nav'],
         slots: ['Brand'],

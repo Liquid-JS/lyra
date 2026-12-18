@@ -583,6 +583,10 @@ class ComponentBuilder {
             const at = { radius: layer.radius ?? [0, 0, 0, 0], padding: layer.layout?.padding, gap: layer.layout?.gap, width: layer.width, height: layer.height }
             sketch.Settings.setLayerSettingForKey(made, 'lyra-bindings', { ...layer.bindings, at })
         }
+        // Where it hangs from another part, e.g. a site's open menu under its button, for the theme to keep it there.
+        if (layer.hangs) {
+            sketch.Settings.setLayerSettingForKey(made, 'lyra-hangs', layer.hangs)
+        }
         if (parentLayer && (layer.absolute || !parentLayer.layout)) {
             // Placed on its own, or in a frame without a stack: kept to the edges it's at when the symbol is resized,
             // stretching with the parent where it spans more than half of it, e.g. a select's value or a layout's

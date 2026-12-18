@@ -1928,6 +1928,9 @@ function draftOf(
     for (const rows of spec.shares ?? []) {
         shareRows(top, rows)
     }
+    for (const [overlay, host] of Object.entries(spec.hangs ?? {})) {
+        hangFrom(top, overlay, host)
+    }
     if (spec.stretches && top.layout) {
         stretchToField(top)
     }
@@ -1977,6 +1980,35 @@ function layerNamed(layer: Layer | undefined, name: string): Layer | undefined {
         }
     }
     return undefined
+}
+
+/**
+ * An overlay of the root's, e.g. a site's open menu, kept under the part it opens from, e.g. its menu button: the way to
+ * that part by names, and where the overlay is from its bottom, and from its end where their ends line up.
+ */
+function hangFrom(top: Layer, overlayName: string, hostName: string): void {
+    const overlay = top.children.find((child) => child.absolute && child.name === overlayName)
+    // The way down to the part, with where each frame on it is in the root.
+    const pathTo = (layer: Layer, x: number, y: number, names: string[]): { names: string[], x: number, y: number, layer: Layer } | undefined => {
+        for (const child of layer.children) {
+            const at = { x: x + child.x, y: y + child.y }
+            if (child.name === hostName) {
+                return { names: [...names, child.name], ...at, layer: child }
+            }
+            const found = child !== overlay ? pathTo(child, at.x, at.y, [...names, child.name]) : undefined
+            if (found) {
+                return found
+            }
+        }
+        return undefined
+    }
+    const host = pathTo(top, 0, 0, [])
+    if (!overlay || !host) {
+        return
+    }
+    const hostEnd = host.x + host.layer.width
+    const end = Math.abs(overlay.x + overlay.width - hostEnd) < 0.5
+    overlay.hangs = { from: host.names, x: round(end ? overlay.x + overlay.width - hostEnd : overlay.x - host.x), y: round(overlay.y - (host.y + host.layer.height)), end }
 }
 
 /** A layer tree's icons' symbols, by their layers' names. */

@@ -137,6 +137,12 @@ export interface Layer {
      * pinned to that edge, or its middle at its share of its parent, as its parent is drawn wider or narrower.
      */
     anchored?: { along: 'x' | 'y', at: 'end' | 'center' }
+    /**
+     * An overlay that hangs from another layer of its symbol, e.g. a site's open menu from its menu button: the layer's
+     * names from the symbol's root down, and its offset from that layer's bottom, and from its end where it's lined up
+     * with that, else from its start; the theme places it there again as the layout moves that layer.
+     */
+    hangs?: { from: string[], x: number, y: number, end: boolean }
     clip?: boolean
     children: Layer[]
 }

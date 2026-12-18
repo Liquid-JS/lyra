@@ -3,7 +3,7 @@ import sketch = require('sketch')
 import { withLayoutGutters } from '../../../../docs/src/app/blocks/components/theme-editor-block/layout-gutters.ts'
 import { contrast, MINIMUM_CONTRAST } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 import { cssNameOf } from '../../names.ts'
-import type { Binding, KitTheme, LayerBindings, StyleMeasure, ThemeOptions, ThemeOutcome } from '../../kit.ts'
+import type { Binding, KitTheme, Layer, LayerBindings, StyleMeasure, ThemeOptions, ThemeOutcome } from '../../kit.ts'
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, REBUILT, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
@@ -994,6 +994,9 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                 })
             }
             master.stackLayout?.apply()
+            if (hangOverlays(master)) {
+                laidOut.add(master.name)
+            }
             await pace()
         }
     }
@@ -1331,6 +1334,47 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
 
     lap('theme board')
     return { counts, changed: [...changedSymbols].slice(0, 12), changedStyles: [...changedStyles].slice(0, 12), warnings: warnings.slice(0, 20), warningCount: warnings.length, seconds }
+}
+
+/**
+ * Puts a symbol's overlays back where they hang from a part the layout has moved, e.g. a site's open menu under its
+ * button in a taller header; whether any moved. They're the symbol's own layers, or its root frame's, e.g. a site
+ * layout's, and the way to the part starts beside them.
+ */
+function hangOverlays(master: sketch.SymbolMaster): boolean {
+    const layersOf = (layer: sketch.Layer): sketch.Layer[] => ('layers' in layer && Array.isArray(layer.layers) ? (layer.layers as sketch.Layer[]) : [])
+    const candidates = [...master.layers, ...master.layers.flatMap(layersOf)]
+    let moved = false
+    for (const overlay of candidates) {
+        const hangs = sketch.Settings.layerSettingForKey(overlay, 'lyra-hangs') as Layer['hangs'] | undefined
+        if (!hangs) {
+            continue
+        }
+        // The part, down its names from the overlay's parent, and where it is in that parent.
+        let at: sketch.Layer | undefined
+        let x = 0
+        let y = 0
+        let layers = layersOf(overlay.parent as sketch.Layer)
+        for (const name of hangs.from) {
+            at = layers.find((layer) => layer.name === name)
+            if (!at) {
+                break
+            }
+            x += at.frame.x
+            y += at.frame.y
+            layers = layersOf(at)
+        }
+        if (!at) {
+            continue
+        }
+        const frame = overlay.frame
+        const place = { x: hangs.end ? x + at.frame.width + hangs.x - frame.width : x + hangs.x, y: y + at.frame.height + hangs.y }
+        if (Math.abs(frame.x - place.x) > 0.01 || Math.abs(frame.y - place.y) > 0.01) {
+            overlay.frame = { x: place.x, y: place.y, width: frame.width, height: frame.height }
+            moved = true
+        }
+    }
+    return moved
 }
 
 /** Whether a layer, as the file format keeps it, or one inside it, follows the theme. */
