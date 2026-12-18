@@ -4,7 +4,10 @@ import { NbInputDirective, NbLabelComponent, NbValidationDirective, NbValidation
 
 import { combinations, kit, SIZES } from './specimen'
 
-/** A field as the docs lay one out: a label, the control, an input or a textarea, and its hint or error under it. */
+/**
+ * A field as the docs lay one out: a label, the control, an input or a textarea, and its hint or error under it, or
+ * nothing, where it has no hint and no error, as an empty `nb-validation-errors` takes no room.
+ */
 @Component({
     template: `
         <div class="specimens">
@@ -23,7 +26,7 @@ import { combinations, kit, SIZES } from './specimen'
                     nbValidation
                     #validation="nbValidation"
                     placeholder="Anything we should know"></textarea>
-                <nb-validation-errors [for]="validation">Shown to the lender.</nb-validation-errors>
+                <nb-validation-errors [for]="validation">@if (field.message !== 'none') {Shown to the lender.}</nb-validation-errors>
                 } @else {
                 <label nbLabel
                     [for]="validation">Email</label>
@@ -34,7 +37,7 @@ import { combinations, kit, SIZES } from './specimen'
                     nbValidation
                     #validation="nbValidation"
                     placeholder="name@example.com" />
-                <nb-validation-errors [for]="validation">We'll send the receipt here.</nb-validation-errors>
+                <nb-validation-errors [for]="validation">@if (field.message !== 'none') {We'll send the receipt here.}</nb-validation-errors>
                 }
             </div>
             }
@@ -53,7 +56,7 @@ export class FieldSpecimenComponent {
         size: SIZES,
         control: ['input', 'textarea'] as const,
         required: [false, true],
-        message: ['hint', 'error'] as const,
+        message: ['hint', 'error', 'none'] as const,
         state: ['default', 'focus'] as const
     })
 

@@ -136,7 +136,8 @@ for its toolbar, which code shows as `nb-markdown-editor` with a form control. A
 `Alert/<Appearance>/<Status>`, are, a file
 drop as wide as its container `File Drop/…/Full Width`, and a horizontal stepper on a phone `Stepper/Horizontal/Phone/Step <n>`,
 which shows the current step's label alone. An input with an icon before or after its text, e.g. a search's magnifier, is `Form Field/…/Prefix`, `/Suffix` or
-`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A field with a textarea is `Field/…/Textarea`; a required field is
+`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A field without a hint is `Field/…/Plain`, as code gives it no
+room for one, and a field with a textarea is `Field/…/Textarea`; a required field is
 `Field/…/Required` in every state, as the app marks its label throughout; a form that marks none of its fields, e.g.
 one where every field is needed, draws them all `Optional` and says so in the hand-over, as the app then leaves the
 marker out. Keep instances attached: a detached copy no

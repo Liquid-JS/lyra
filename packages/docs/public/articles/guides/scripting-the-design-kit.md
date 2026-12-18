@@ -105,8 +105,9 @@ layer names are its `parts` in `lyra-kit.json`. It lists what it couldn't find, 
 overrides there are. It lays the instance out as its new texts and symbols need and returns its `frame`, e.g. a
 button's width after a longer label, as `placeSymbol` does: place what's beside it from that. An override set
 through Sketch's API, `override.value = …`, leaves the frame as it was until Sketch lays it out later, so a size read
-in the same script is the old one. An empty text shows nothing, e.g. `'Message Text stringValue': ''` for a field
-without a hint, where Sketch's API would keep the symbol's own. With `list: true` and no `overrides`, it returns the instance's
+in the same script is the old one. An empty text shows nothing, keeping its line, e.g. `'Description Text
+stringValue': ''` for a list item without its description, where Sketch's API would keep the symbol's own; a field
+without a hint is `Field/…/Plain`, without that line, as code lays it out. With `list: true` and no `overrides`, it returns the instance's
 overrides by those names, with their values. A slot swapped to another symbol, e.g. `'Second Action symbolID':
 'Button/Medium/Round'` in a layout's header, keeps the overrides you set inside it wherever the new symbol has a
 layer of the same name, e.g. its label and look, and the result counts them in `kept`. `makeLogo` makes your logo's

@@ -451,7 +451,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
                 control: 'An `input[nbInput]` or a `textarea[nbInput]`; another control, e.g. a select, takes the input\'s place.',
                 size: 'The `nbInput`\'s `fieldSize`.',
                 required: 'Whether the label shows the required marker: a required control\'s `label[nbLabel]` shows it. A design that draws every field without it, though they\'re needed, is `provideNbValidation({ requiredMarker: false })`, with the controls still `required`.',
-                message: '`<nb-validation-errors>` shows its content as the hint, and the errors once the control is touched and invalid.'
+                message: '`<nb-validation-errors>` shows its content as the hint, and the errors once the control is touched and invalid; `Plain`, with no hint, is one without content, which takes no room until an error shows.'
             },
             notes: [
                 'Its label is above the control, `label-margin` from it, as `label[nbLabel]` is in code; a label beside its control, e.g. in a horizontal form, is the form\'s own CSS.',
@@ -464,7 +464,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: {
             size,
             required: (value) => (value ? 'Required' : 'Optional'),
-            message: (value) => (value === 'error' ? 'Error' : 'Hint'),
+            message: (value) => (value === 'error' ? 'Error' : value === 'none' ? 'Plain' : 'Hint'),
             control: (value) => (value === 'textarea' ? 'Textarea' : '')
         },
         style: ['state'],
@@ -1391,12 +1391,12 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'popover': {
         name: 'Popover',
-        page: 'Feedback',
         code: {
             notes: [
                 'A popover with content of your own, e.g. a card, is `[nbPopover]` with an `ng-template`, whose `let-` variable takes `nbPopoverContext` as it is, e.g. `[nbPopoverContext]="item"` and `let-item`, not `{ $implicit: item }`. `popover-padding` pads a popover\'s text only: a template brings its own, e.g. an `nb-card`\'s body.'
             ]
         },
+        page: 'Feedback',
         board: 'Popovers',
         symbol: {},
         style: [],
