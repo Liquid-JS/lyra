@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.25](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.24...v22.0.0-alpha.25) (2026-12-18)
+
+### Features
+
+* **design-kit:** find screens by a name that differs only in punctuation, and say how pictures fill ([6fe312b](https://github.com/Liquid-JS/lyra/commit/6fe312b613a6a2b9dde30fb2728f0e872544f15b))
+* **design-kit:** show a theme run's progress, and warn of fonts Sketch doesn't have ([8c02a71](https://github.com/Liquid-JS/lyra/commit/8c02a718baeaed612037b588a6c0bc19b5898d1d))
+
 # [22.0.0-alpha.24](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.23...v22.0.0-alpha.24) (2026-12-17)
 
 ### Bug Fixes

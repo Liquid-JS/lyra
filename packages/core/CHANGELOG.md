@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.25](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.24...v22.0.0-alpha.25) (2026-12-18)
+
+### Bug Fixes
+
+* **core:** point a sort header's chevron down while it sorts descending ([501fe65](https://github.com/Liquid-JS/lyra/commit/501fe651e31580a35292d793942f8357fc66452f))
+
 # [22.0.0-alpha.23](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.22...v22.0.0-alpha.23) (2026-12-17)
 
 **Note:** Version bump only for package @liquid-js/lyr-core
