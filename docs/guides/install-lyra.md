@@ -126,6 +126,10 @@ The prebuilt themes are `default`, `dark`, `cosmic`, `corporate`, `material-ligh
 The theme is about 740 kB of CSS before it's compressed, more than a new app's budget allows: raise the `initial`
 budget in `angular.json`, e.g. its `maximumWarning` to `2mb` and its `maximumError` to `3mb`.
 
+Its page-wide rules make every box `border-box` by inheriting its parent's `box-sizing`: a `content-box` on a
+container reaches what's in it too, e.g. full-width fields and buttons that then run past it. Give such a container
+its width with `calc()` instead, or set `box-sizing: border-box` again on what it holds.
+
 <div class="note note-info">
   <div class="note-title">Customizable Theme Configuration</div>
   <div class="note-body">

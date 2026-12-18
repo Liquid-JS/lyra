@@ -1,1 +1,0 @@
-import{n as m}from"./chunk-BLPX4hcz.js";import"./main-KEHKS4RA.js";var t=m(`/examples/example-apps`,[{path:`example-apps`,loadComponent:()=>import(`./chunk-AxroABsR.js`)}]);export{t as routes};

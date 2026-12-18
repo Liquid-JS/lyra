@@ -1,0 +1,1 @@
+import{t as m}from"./chunk-CUFdcdZ_.js";import"./chunk-Cewns_o6.js";import"./main-UIM7G65U.js";export{m as MenuAutoCollapseComponent};

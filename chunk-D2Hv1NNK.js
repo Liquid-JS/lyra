@@ -1,1 +1,0 @@
-import{a as bu,l as xu}from"./chunk-CtXS_Dh6.js";import"./main-KEHKS4RA.js";var e=[xu(...bu)];export{e as providers};

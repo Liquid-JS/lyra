@@ -1,0 +1,1 @@
+import{t as v}from"./chunk-CRxVI6nF.js";import"./main-UIM7G65U.js";export{v as WindowTemplateTitleComponent};

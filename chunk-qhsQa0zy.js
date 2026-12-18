@@ -1,1 +1,0 @@
-var e=[{path:`scroll-window.component`,loadComponent:()=>import(`./chunk-B4Gjy5G3.js`).then(o=>o.ScrollWindowComponent)}];export{e as SCROLL_ROUTES};

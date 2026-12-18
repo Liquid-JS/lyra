@@ -1,0 +1,1 @@
+import{t as h}from"./chunk-CVg8EupV.js";import"./chunk-Cewns_o6.js";import"./main-UIM7G65U.js";export{h as DialogTemplateComponent};

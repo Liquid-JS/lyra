@@ -1,0 +1,1 @@
+import{t as y}from"./chunk-B0z6hh8v.js";import"./main-UIM7G65U.js";export{y as SiteMockupComponent};

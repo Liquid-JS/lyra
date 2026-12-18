@@ -218,6 +218,10 @@ The prebuilt themes are `default`, `dark`, `cosmic`, `corporate`, `material-ligh
 The theme is about 740 kB of CSS before it's compressed, more than a new app's budget allows: raise the `initial`
 budget in `angular.json`, e.g. its `maximumWarning` to `2mb` and its `maximumError` to `3mb`.
 
+Its page-wide rules make every box `border-box` by inheriting its parent's `box-sizing`: a `content-box` on a
+container reaches what's in it too, e.g. full-width fields and buttons that then run past it. Give such a container
+its width with `calc()` instead, or set `box-sizing: border-box` again on what it holds.
+
 <div class="note note-info">
   <div class="note-title">Customizable Theme Configuration</div>
   <div class="note-body">
@@ -555,7 +559,7 @@ design into Angular.
 
 ## Get the kit
 
-<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.24/Lyra-design-kit.zip">Download the design kit</a></p>
+<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.25/Lyra-design-kit.zip">Download the design kit</a></p>
 
 `Lyra-design-kit.zip` is one folder with everything the kit needs, and a README that says what each file is and where
 to start:
@@ -570,7 +574,7 @@ to start:
 
 Each Lyra release has the kit as it is at that version, on its [GitHub release](https://github.com/Liquid-JS/lyra/releases),
 with `lyra-kit.json` and `tokens.json` on their own too, for tools that fetch them. The button downloads the kit for
-22.0.0-alpha.24, the version these docs are for, from [v22.0.0-alpha.24](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.24).
+22.0.0-alpha.25, the version these docs are for, from [v22.0.0-alpha.25](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.25).
 
 The kit is free to use under the MIT License, as Lyra is. The Lyra name and icon aren't part of it: a kit or product
 made from it may say it's based on Lyra, but not use them as its own. `LICENSE.txt` has the licence in full, with the
@@ -600,7 +604,9 @@ agents that design through Sketch's plugin API the kit's scripts in [Scripting t
 -   **Colour variables**: the theme's colours, named by what they're for. `Palette/Primary/500` is
     `--color-primary-500`, `State/Primary/Hover` is `--color-primary-hover`, `Background/Basic/2` is
     `--background-basic-color-2`, `Text/Hint` is `--text-hint-color`, and `Text/Control/Warning`, the text on a warning
-    fill, is `--text-control-warning-color`.
+    fill, is `--text-control-warning-color`. A colour with states names them, e.g. `Text/Primary/Default` and
+    `Text/Primary/Hover`, where `Text/Basic` and `Text/Hint` have none: `jq -r '.variables | keys[]' lyra-kit.json`
+    lists them all, and `.variables["Text/Hint"].css` gives one's CSS variable.
 -   **Text styles**: the theme's typography in each text colour, such as `Heading/H1/Basic` or `Caption/C1/Hint`, a
     `Display` size above the headings and `Code` in the theme's third typeface, and components' own fonts, such as
     `Input Text/Medium/Hint`, or a menu's `Menu Text/…`, which `menu-text-*` sets apart, e.g. in a site's display font.
@@ -639,7 +645,7 @@ change it in its overrides:
 -   **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
     phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon
     placed on its own is drawn in `Text/Basic`: its `Path`'s colour is an override, any colour variable, e.g.
-    `Text/Primary`, as an `<nb-icon>` takes the colour of the text around it.
+    `Text/Primary/Default`, as an `<nb-icon>` takes the colour of the text around it.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -749,6 +755,9 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     own: draw your page with `Site Layout/Phone`, then place `Menu Open` over it, the same size and place. For more
     sections, swap its last row for `…/Text/Default` and place rows of your own under it, the last one `…/Last`, on a
     rectangle with the `Site Layout Menu` layer style, as wide as the menu and as tall as they are.
+    The header is as tall on every size, the theme's `header-height`, 72 px in Default, even where it has the page's
+    colour and no shadow, which hides where it ends: start the page under the layout's `Header` layer, whose frame
+    shows it, as the check's `Page padding` reports a page drawn closer.
     On a phone, the menu button follows the calls to action, at the header's end, as it does in code. The header's parts keep their sizes, so a wide logo on a
     tablet runs the sections into the actions: give the tablet a smaller logo, a symbol of its own made with
     `makeLogo`'s `height`, or shorter titles. The footer grows with its texts, e.g. links that wrap in your font, and
@@ -820,7 +829,9 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     `Accordion`, `Page Indicator` and `Button Group` symbols show one of each. In code, the accordion draws its items' corners and
     dividers, the indicator its dots, and the group joins its buttons: the check names each with its inputs. Anything
     else, e.g. a strip of dates, draw as your design needs: the check names the Lyra components closest to it.
--   **Charts**: draw them as you like, with Sketch's own tools, in a frame named `Chart`, e.g. `Chart: visits`.
+-   **Charts**: draw them as you like, with Sketch's own tools, in a frame named `Chart`, e.g. `Chart: visits`. A
+    drawing that shows data but isn't a chart, e.g. a pictogram of a hundred tiles or a progress track, is one of your
+    own: name it for what it is, e.g. `Roof: standings`, not `Chart`, and the check lists it as your own drawing.
     `Chart Mark/…` has a style for each mark in each status, which follows the theme's `chart-*` variables as code draws
     them: bars in `Chart Mark/Bar/Primary`, the area under a line in `Chart Mark/Area/…`, grid lines in
     `Chart Mark/Grid/Basic`, and labels in `Chart Mark Text/…`. A line, straight or curved, is a path in
@@ -933,7 +944,8 @@ theme two ways, for the app to use one:
 -   **CSS**, variables over the base theme: loaded after the base theme's prebuilt CSS, with the base theme's name in
     `provideNbTheme`.
 
-Install your theme's fonts first: Sketch draws text in the fonts installed on your Mac. Use the same fonts the app
+Install your theme's fonts first: Sketch draws text in the fonts installed on your Mac when it started, so quit it and
+open it again after installing one; a text style can't take a family Sketch doesn't have, which the theme script warns of. Use the same fonts the app
 loads, e.g. from Google Fonts; their static files, one per weight, work best. Each weight should show under the
 family's own name in Sketch's font menu: a weight listed as a family of its own, e.g. "IBM Plex Mono Medium", isn't
 one Sketch picks for the family, and the theme script warns of it. For a family with optical sizes or widths, e.g.
@@ -1098,7 +1110,8 @@ theme variables in one file, and `https://liquid-js.github.io/lyra/llms.txt` lis
 
 Read the design with the plugin's `inspect.js`, `Contents/Sketch/inspect.js` in the plugin: `require('…/inspect.js')({
 document: '<path>' })` returns each screen as a JSON string, or those named in `boards`, which can name the design's
-own symbols too, e.g. its logo: every layer's place in its screen, its
+own symbols too, e.g. its logo; a name it can't find stops it with the screens' names, and one that differs only in
+punctuation, e.g. an export's `Project – Home` for `Project: Home`, finds its screen: every layer's place in its screen, its
 frame's stack, its styles and colour variables by name, and each instance's `symbol`, the kit's `component` it is and
 its `overrides`, by the names of the layers they change, e.g. `Label stringValue` or `Input/Body layerStyle`. A whole
 design is a lot of JSON: read a screen at a time, its outline first with `depth: 1`, whose layers say how many they
@@ -1113,7 +1126,8 @@ logo, a map or a photo, go to that folder as SVG, or PNG for a picture, named by
 each one's `file` names its file, and its `colours` which of the SVG's colours are colour variables, e.g. `#A8BAE8` as
 `var(--sodalite-wash)`, the design's own or the theme's, to write in their place so the drawing follows the theme. A
 picture a layer is filled with, e.g. a card's photo, goes there as its layer shows it, at 2×, named by its layer,
-once for each size it's shown at, and the fill is `image <file>`. A drawing or picture is written as itself, without
+once for each size it's shown at, and the fill is `image <file>`; without `svg`, the fill says how the picture
+covers its layer as CSS, e.g. `image, object-fit: cover`, as Sketch centres it and crops what's past the layer. A drawing or picture is written as itself, without
 what masks or clips it, e.g. a print cropped by its band: its frame says where it is on the screen, and the band's
 frame where it's cut, which is CSS's `overflow: hidden` on the band. A picture bigger than what holds it, e.g. a
 photo cropped by an arch, has its `crop`: its place in its parent in percentages of the parent's size, and the CSS
@@ -1229,7 +1243,9 @@ contrast fixes its warnings name, pass them with `merge: true`, which applies th
 for one to go back to the base's. A value that isn't CSS text, e.g. `null` without `merge`, stops the script before it
 applies anything. Name the
 document by its path: copies of a file share its ID. The first theme applied to a document changes everything that follows it, which
-takes from a few minutes to a quarter of an hour for the whole kit, with nothing to show for it meanwhile; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
+takes from a few minutes to a quarter of an hour for the whole kit; meanwhile, a terminal reads where it is, `defaults
+read com.bohemiancoding.sketch3 lyra-theme-progress`, its `phase`, e.g. `symbols`, as its `step` of the 9 it goes
+through, and the `seconds` each one before it took, then when it `finished`, as no script can while it runs; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
 changes everything again. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
 before it's done, and Sketch runs other scripts only after it, so they wait, or time out too. When it's done, the
 document's `lyra-theme-result` setting has what changed, with `finished`, or the `error`, with the `phase` it was in,
@@ -1303,6 +1319,10 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
 
 -   Resizing a frame scales what's in it, unless it's a stack or its layers are pinned: size a board before you place
     layers in it, or resize it after with `helpers.js`'s `resizeLayer`, which keeps its layers as they are.
+-   A frame clips what's in it, as a board does: `frame.clipsContents = false` lets it show past its edges, e.g. a
+    picture that bleeds into the page's margin.
+-   Round a layer's corners with `style.corners.radii`, e.g. `[8, 8, 0, 0]` for its top ones, from the top left
+    clockwise: setting `style.corners` to an object, e.g. `{ radius: 8 }`, throws.
 -   Find a document by its path, never by what's selected or its ID: a copy of a file has the same ID, so with the
     design and a copy of it open, an ID names either. Sketch gives a path encoded, e.g. a space as `%20`, so decode it,
     `decodeURIComponent(String(doc.path))`, and a file in `/tmp` as `/tmp/…` or `/private/tmp/…`; the kit's scripts
@@ -1386,6 +1406,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class. `theme.js` and
     `update.js` keep each text's alignment, e.g. a right-aligned price, as they sync the styles; Sketch's own Library
     Updates don't.
+-   Sketch has the fonts installed when it started: a text given a family it doesn't have keeps the one it had, e.g.
+    a new text's Helvetica, so `text.style.fontFamily = 'Gloock'`, then reading `text.style.fontFamily`, tells whether a
+    font you've installed needs Sketch to start again before you use it.
 -   A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
     setting `shapeType` afterwards leaves it a rectangle.
 -   Closing a document from a script saves it: to read a design without changing it, open a copy.
@@ -1665,6 +1688,8 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
 -   A table's or tree grid's rows are in its `<thead>`, `<tbody>` and `<tfoot>`, where the browser keeps a table's rows,
     so a page rendered on the server hydrates; a style of the app's for `table > tr` selects
     `table > :is(thead, tbody, tfoot) > tr`. A `<caption>` or `<colgroup>` in it shows.
+-   A sort header's chevron points up while it sorts ascending and down while it sorts descending, the other way round
+    from Nebular's; a custom `*nbSortHeaderIcon` draws its own.
 -   One Escape closes one overlay: the dialog, window, popover, context menu or tooltip opened, or brought to the front,
     last (`NbEscapeStack`). Stacked dialogs close one at a time, a confirmation cancels without its dialog, only the
     window in front closes (not a minimized one), and a dialog that doesn't close on Escape keeps it from what's under
