@@ -1269,22 +1269,37 @@ function stacks(layer: Layer, retried = false, bare = false): boolean {
             layout.gap = gap
         }
         // Uneven spacing, e.g. a field's label's margin above its input: the smallest as the gap, and the rest as the
-        // padding at the end of the frame before it, where that's a frame with a layout of its own.
+        // padding at the end of the frame before it, or else at the start of the frame after it, e.g. a menu item's
+        // title between its icon and a badge that touches it, where that's a frame with a layout of its own.
         const base = Math.max(0, Math.min(...spaces))
         const extra = spaces.map((space) => space - base)
-        const absorbs = extra.every((space, index) => space < 0.6 || (inFlow[index].kind === 'frame' && !!inFlow[index].layout))
+        const laidOut = (child: Layer | undefined) => child?.kind === 'frame' && !!child.layout
+        const absorbs = extra.every((space, index) => space < 0.6 || laidOut(inFlow[index]) || laidOut(inFlow[index + 1]))
         if (!retried && spaces.length && spaces.every((space) => space > -0.6) && absorbs && extra.some((space) => space >= 0.6)) {
-            const before = inFlow.map((child) => ({ width: child.width, height: child.height, padding: child.layout ? ([...child.layout.padding] as [number, number, number, number]) : undefined }))
+            const before = inFlow.map((child) => ({ x: child.x, y: child.y, width: child.width, height: child.height, padding: child.layout ? ([...child.layout.padding] as [number, number, number, number]) : undefined }))
             const gap = layout.gap
             layout.gap = round(base)
             extra.forEach((space, index) => {
-                const child = inFlow[index]
-                if (space >= 0.6 && child.layout) {
-                    child.layout.padding[row ? 1 : 2] = round(child.layout.padding[row ? 1 : 2] + space)
+                const previous = inFlow[index]
+                const next = inFlow[index + 1]
+                if (space < 0.6) {
+                    return
+                }
+                if (previous.layout) {
+                    previous.layout.padding[row ? 1 : 2] = round(previous.layout.padding[row ? 1 : 2] + space)
                     if (row) {
-                        child.width = round(child.width + space)
+                        previous.width = round(previous.width + space)
                     } else {
-                        child.height = round(child.height + space)
+                        previous.height = round(previous.height + space)
+                    }
+                } else if (next?.layout) {
+                    next.layout.padding[row ? 3 : 0] = round(next.layout.padding[row ? 3 : 0] + space)
+                    if (row) {
+                        next.x = round(next.x - space)
+                        next.width = round(next.width + space)
+                    } else {
+                        next.y = round(next.y - space)
+                        next.height = round(next.height + space)
                     }
                 }
             })
@@ -1293,6 +1308,8 @@ function stacks(layer: Layer, retried = false, bare = false): boolean {
             }
             layout.gap = gap
             inFlow.forEach((child, index) => {
+                child.x = before[index].x
+                child.y = before[index].y
                 child.width = before[index].width
                 child.height = before[index].height
                 if (child.layout && before[index].padding) {
