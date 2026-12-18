@@ -32,16 +32,26 @@ function syncWithKit(doc: sketch.Document): string {
     // Whether Sketch had no document window in front for a sync, e.g. with the Mac's screen locked.
     let windowless = false
     const withoutLibrary = new Set<string>()
-    // A sync succeeds whether or not the kit changed: what counts is a symbol or style whose content did.
-    for (const symbol of doc.getSymbols().filter((candidate) => candidate.getLibrary())) {
-        const before = sortedJson(fileFormatOf(symbol).layers)
-        if (symbol.syncWithLibrary()) {
-            const synced = doc.getSymbolMasterWithID(symbol.symbolId) ?? symbol
-            if (sortedJson(fileFormatOf(synced).layers) !== before) {
-                counts.symbols++
+    // A sync succeeds whether or not the kit changed: what counts is a symbol or style whose content did. A symbol
+    // synced can bring new copies of the kit's symbols it holds, which the next pass syncs, until one changes nothing.
+    const synced = new Set<string>()
+    for (let pass = 0; pass < 4; pass++) {
+        let changed = false
+        for (const symbol of doc.getSymbols().filter((candidate) => candidate.getLibrary())) {
+            const before = sortedJson(fileFormatOf(symbol).layers)
+            if (symbol.syncWithLibrary()) {
+                const after = doc.getSymbolMasterWithID(symbol.symbolId) ?? symbol
+                if (sortedJson(fileFormatOf(after).layers) !== before) {
+                    synced.add(symbol.symbolId)
+                    changed = true
+                }
             }
         }
+        if (!changed) {
+            break
+        }
     }
+    counts.symbols = synced.size
     // The kit's own styles, by kind and name, from its document as Sketch has read it: a sync that Sketch skips, e.g.
     // with another app in front, leaves a copy that still differs from them.
     // Each library's document and its styles by kind and name, read once: a kit's styles are many.
