@@ -55,6 +55,31 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     if (options.again === false && last?.findings) {
         return pageOf(last, options)
     }
+    // Where the check is, in Sketch's own settings, which a terminal reads while Sketch is busy with it, as no script
+    // runs then: `defaults read com.bohemiancoding.sketch3 lyra-check-progress`.
+    const run = { document: decodeURIComponent(String(doc.path)), started: new Date().toISOString() }
+    const showProgress = (state: CheckProgress) => sketch.Settings.setGlobalSettingForKey('lyra-check-progress', { ...run, ...state, at: new Date().toISOString() })
+    try {
+        const result = checkBoards(kit, options, doc, showProgress)
+        showProgress({ finished: new Date().toISOString() })
+        return result
+    } catch (error) {
+        showProgress({ error: String(error), finished: new Date().toISOString() })
+        throw error
+    }
+}
+
+/** Where a check is: the board it's on, as its `step` of the boards it goes through, then its Check page. */
+interface CheckProgress {
+    phase?: 'boards' | 'design' | 'Check page'
+    board?: string
+    step?: number
+    of?: number
+    finished?: string
+    error?: string
+}
+
+function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document, showProgress: (state: CheckProgress) => void): string {
     const findings: CheckFinding[] = []
 
     // The colour variables the design can use, its own and the kit's, by their colours, for the nearest to a colour.
@@ -1320,11 +1345,15 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     // The kit's own pages, and its boards elsewhere, e.g. a design's Theme board, aren't the design, nor are the
     // screens mirrored for right to left, copies of the design's.
     // Nor are pages of notes, e.g. a hand-over's.
-    for (const page of doc.pages.filter((candidate) => !kit.pages.includes(candidate.name) && !isNotes(candidate.name))) {
-        const boards = page.layers.filter((layer) => layer.name !== 'Theme' && layer.name !== 'Check' && !isMirroredBoard(layer))
-        boards.forEach(visit)
-        boards.filter((board) => board.type === 'Artboard').forEach(checkPagePadding)
-    }
+    const boards = doc.pages
+        .filter((candidate) => !kit.pages.includes(candidate.name) && !isNotes(candidate.name))
+        .flatMap((page) => page.layers.filter((layer) => layer.name !== 'Theme' && layer.name !== 'Check' && !isMirroredBoard(layer)))
+    boards.forEach((board, index) => {
+        showProgress({ phase: 'boards', board: board.name, step: index + 1, of: boards.length })
+        visit(board)
+    })
+    boards.filter((board) => board.type === 'Artboard').forEach(checkPagePadding)
+    showProgress({ phase: 'design' })
 
     // Dates with their weekdays, e.g. "Tuesday 2 December": an app works them out, so one the design's year doesn't have
     // on that weekday can't be shown as drawn.
@@ -1355,6 +1384,7 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     }
 
     if (options.board !== false) {
+        showProgress({ phase: 'Check page' })
         writeCheckPage(doc, findings)
     }
 
