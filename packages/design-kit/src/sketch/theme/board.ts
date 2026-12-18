@@ -82,6 +82,8 @@ export async function writeThemeBoard(page: sketch.Page, board: sketch.Artboard 
         made.style.textColor = colour
         made.fixedWidth = true
         made.frame = { x: frame.x, y: frame.y, width: frame.width, height: made.frame.height }
+        // As tall as its text wraps to at that width, or Sketch fixes it when the file next opens, and saves it.
+        made.adjustToFit()
         return made
     }
     write(titleOf(values), { x: PADDING, y: PADDING, width: 1200 }, 28, 8, DARK, 'Title')
@@ -161,6 +163,7 @@ async function updateThemeBoard(board: sketch.Artboard, boardData: FileLayer, ki
             layer.style.fontWeight = own ? 8 : 5
             layer.style.textColor = own ? DARK : VALUE
         }
+        layer.adjustToFit()
     }
     if (textOf('Title') !== titleOf(values)) {
         setText('Title', titleOf(values))
