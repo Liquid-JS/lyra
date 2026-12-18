@@ -954,7 +954,26 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
                         ...paint.borders.filter((border) => border.enabled !== false).map((border) => border.swatch?.name ?? String(border.color).toLowerCase())
                     ]
                 }))]
-                add('Own drawing', holder, `${describeShapes(siblings)} ${layered ? 'over one another' : 'side by side'}${colours.length ? `, in ${colours.slice(0, 3).join(', ')}` : ''}`, 'The design\'s own element, e.g. an SVG or a CSS pattern, with the theme\'s variables for colours that follow the theme: one component in the app where the design draws it in several places.')
+                // Shapes alike in a row or a column, e.g. a battlement's notches, with the numbers to build them by: their
+                // size, and how far apart they start, and the room between them, where that's the same each time.
+                const [first] = frames
+                const alike = !layered && !!first && frames.every((frame) => Math.abs(frame.width - first.width) < 0.5 && Math.abs(frame.height - first.height) < 0.5)
+                const spread = (along: 'x' | 'y') => Math.max(...frames.map((frame) => frame[along])) - Math.min(...frames.map((frame) => frame[along]))
+                const across = spread('x') >= spread('y') ? 'x' : 'y'
+                const starts = frames.map((frame) => frame[across]).sort((a, b) => a - b)
+                const gaps = starts.slice(1).map((start, index) => start - (starts[index] ?? 0))
+                const [step = 0] = gaps
+                const even = gaps.every((other) => Math.abs(other - step) < 0.5)
+                const measures =
+                    alike && first
+                        ? `, each ${Math.round(first.width)} × ${Math.round(first.height)}${even ? `, every ${Math.round(step)} px (${Math.round(step - (across === 'x' ? first.width : first.height))} px between)` : ''}`
+                        : ''
+                add(
+                    'Own drawing',
+                    holder,
+                    `${describeShapes(siblings)} ${layered ? 'over one another' : 'side by side'}${measures}${colours.length ? `, in ${colours.slice(0, 3).join(', ')}` : ''}`,
+                    'The design\'s own element, e.g. an SVG or a CSS pattern, with the theme\'s variables for colours that follow the theme: one component in the app where the design draws it in several places.'
+                )
             }
         }
         if (holder && shapeRuns.get(holder.id)) {
@@ -1512,7 +1531,8 @@ function pageOf(stored: StoredCheck, options: CheckOptions): string {
 function rowsOf(items: CheckFinding[]): CheckRow[] {
     const rows = new Map<string, CheckRow>()
     const sizes = new Map<CheckRow, Set<string>>()
-    const SIZE = /\d+ × \d+/
+    // A drawing's size, or its shapes' with how far apart they are, e.g. `each 40 × 24, every 80 px (40 px between)`.
+    const SIZE = /(each )?\d+ × \d+(, every -?\d+ px \(-?\d+ px between\))?/
     const unnumbered = (where: string) =>
         where
             .split(' › ')
@@ -1546,9 +1566,11 @@ function rowsOf(items: CheckFinding[]): CheckRow[] {
     }
     for (const [row, found] of sizes) {
         if (found.size > 1) {
-            const area = (size: string) => size.split(' × ').reduce((total, side) => total * Number(side), 1)
+            const area = (size: string) => (/(\d+) × (\d+)/.exec(size) ?? []).slice(1).reduce((total, side) => total * Number(side), 1)
             const sorted = [...found].sort((a, b) => area(a) - area(b))
-            row.detail = row.detail.replace(SIZE, `${found.size} sizes, ${sorted[0]} to ${sorted[sorted.length - 1]}`)
+            // Shapes with their spacing in a few sizes, e.g. a battlement's on a laptop and a phone, each with its numbers.
+            const spaced = sorted.some((size) => size.includes('every'))
+            row.detail = row.detail.replace(SIZE, spaced && found.size <= 4 ? `in ${found.size} sizes: ${sorted.join('; ')}` : `${found.size} sizes, ${sorted[0]} to ${sorted[sorted.length - 1]}`)
         }
     }
     // Many drawings in one group, e.g. a map's labels, are that group's row: one element of the design's own.
