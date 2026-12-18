@@ -147,8 +147,8 @@ hold in `more`, then a part of it by its ID with `layer`. With `outline: true` i
 layer a line, indented by depth, with its frame, symbol or style, overrides, text and font: a screen's structure at a
 glance, with a text's first 60 characters, `…` where it goes on, as the JSON has it whole, or whole with `fullTexts:
 true`, e.g. to take a page's copy from it. A frame's `stack` has its layout as CSS too, a text's `font` its size, line height, spacing and case as the
-file has them, a fill its gradient as CSS, and a layer that blends with what's under it its `blend`, e.g.
-`multiply`. A drawing of the design's own, a group of shapes alone, is one layer with its number of `shapes`, unless
+file has them, a fill its gradient as CSS, a layer that's turned its `rotate`, in degrees clockwise, as CSS's `rotate`,
+e.g. a tilted photo's `rotate 2deg`, and a layer that blends with what's under it its `blend`, e.g. `multiply`. A drawing of the design's own, a group of shapes alone, is one layer with its number of `shapes`, unless
 `shapes: true` reads every one. With `svg: '<folder>'`, the design's own drawings, e.g. a
 logo, a map or a photo, go to that folder as SVG, or PNG for a picture, named by their layers, e.g. `river-ribbon.svg`;
 each one's `file` names its file, and its `colours` which of the SVG's colours are colour variables, e.g. `#A8BAE8` as

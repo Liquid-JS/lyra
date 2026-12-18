@@ -418,6 +418,8 @@ export interface InspectedLayer {
     borders?: Array<{ paint?: string, width?: number }>
     radius?: number[]
     opacity?: number
+    /** How far it's turned, in degrees clockwise, as CSS's `rotate`, e.g. a tilted photo's `-1.7`. */
+    rotate?: number
     /** How it blends with what's under it, as CSS's `mix-blend-mode`, e.g. `multiply`; normal isn't given. */
     blend?: string
     text?: string

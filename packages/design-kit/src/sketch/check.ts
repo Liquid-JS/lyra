@@ -198,11 +198,14 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             .map((paint) => `a ${['linear', 'radial', 'angular'][paint.gradient?.gradientType ?? 0] ?? 'linear'} gradient, ${(paint.gradient?.stops ?? []).map((stop) => hexOf(stop.color)).join(' to ')}`)
         return [...new Set([...own, ...(data.layers ?? []).flatMap(gradientsOf)])]
     }
-    /** A layer's tilt and its shadows, as CSS takes them, e.g. `, rotated -4°, shadow 4px 4px 0 Text/Basic`. */
-    const placementOf = (layer: sketch.Layer) => {
-        const rotation = Math.round((layer.transform?.rotation ?? 0) * 10) / 10
+    /**
+     * A layer's tilt and its shadows, as CSS takes them, e.g. `, rotated 4° (clockwise)` with CSS's `rotate: 4deg`, and
+     * `, shadow 4px 4px 0 Text/Basic`: its tilt as the file has it, as the API's `transform.rotation` reads nothing.
+     */
+    const placementOf = (layer: sketch.Layer, data = fileFormatOf(layer)) => {
+        const rotation = -Math.round((data.rotation ?? 0) * 10) / 10
         const shadows = (layer.style?.shadows ?? []).filter((shadow) => shadow.enabled !== false).map((shadow) => `shadow ${shadow.x}px ${shadow.y}px ${shadow.blur}px${shadow.spread ? ` ${shadow.spread}px` : ''} ${shadow.swatch?.name ?? String(shadow.color).toLowerCase()}`)
-        return `${rotation ? `, rotated ${-rotation}°` : ''}${shadows.length ? `, ${shadows.join(', ')}` : ''}`
+        return `${rotation ? `, rotated ${rotation}° (clockwise), CSS's \`rotate: ${rotation}deg\`` : ''}${shadows.length ? `, ${shadows.join(', ')}` : ''}`
     }
     /** A colour with the colour variable nearest to it, e.g. `#141110ff, nearest Background/Basic/3 (#151211ff)`. */
     const colourText = ({ colour, role, layer }: LooseColour) => {
@@ -1067,7 +1070,7 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             add(
                 'Own drawing',
                 layer,
-                `${sizeOf(layer)}, ${count(data)} shapes${colours.length ? `, in colours not linked to a colour variable: ${colours.slice(0, 4).map(colourText).join('; ')}${colours.length > 4 ? ` and ${colours.length - 4} more` : ''}` : ''}${gradients.length ? `, with ${gradients.slice(0, 2).join('; ')}` : ''}${blendText(data)}${placementOf(layer)}`,
+                `${sizeOf(layer)}, ${count(data)} shapes${colours.length ? `, in colours not linked to a colour variable: ${colours.slice(0, 4).map(colourText).join('; ')}${colours.length > 4 ? ` and ${colours.length - 4} more` : ''}` : ''}${gradients.length ? `, with ${gradients.slice(0, 2).join('; ')}` : ''}${blendText(data)}${placementOf(layer, data)}`,
                 `The design's own element, e.g. an SVG or an image in the app, with the theme's variables for colours that follow the theme.${linkable.length ? ` Link ${linkable.slice(0, 3).join(', ')}, for it to follow the theme in the design too.` : ''}`
             )
             return
@@ -1094,7 +1097,7 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             add(
                 'Own drawing',
                 layer,
-                `${line ? `A ${layer.frame.width < layer.frame.height ? 'vertical' : 'horizontal'} line, ` : ''}${sizeOf(layer)}${radii.length ? `, corners ${radii.join(' ')}` : ''}${paints.length ? `, ${paints.join(', ')}` : ''}${image}${gradients.length ? `, ${gradients.join('; ')}` : ''}${shared}${blendText({ ...data, layers: [] })}${placementOf(layer)}`,
+                `${line ? `A ${layer.frame.width < layer.frame.height ? 'vertical' : 'horizontal'} line, ` : ''}${sizeOf(layer)}${radii.length ? `, corners ${radii.join(' ')}` : ''}${paints.length ? `, ${paints.join(', ')}` : ''}${image}${gradients.length ? `, ${gradients.join('; ')}` : ''}${shared}${blendText({ ...data, layers: [] })}${placementOf(layer, data)}`,
                 line
                     ? 'A border of the element beside it, or Lyra\'s Divider (`nb-divider`) between blocks, with the theme\'s colour variable.'
                     : pattern

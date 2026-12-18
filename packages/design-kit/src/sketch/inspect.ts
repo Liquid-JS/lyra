@@ -2,6 +2,7 @@ import sketch = require('sketch')
 
 import type { InspectOptions, InspectedLayer } from '../kit.ts'
 import { cssNameOf } from '../names.ts'
+import type { FileLayer } from './file-format.ts'
 import { childrenOf, fileFormatOf, isLocal, namedOverrides, openDocument, shownText, unmirrored } from './document.ts'
 
 /**
@@ -156,6 +157,21 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         return colours
     }
 
+    // Each layer's corners and tilt as the file has them: the API's `style.corners` gives a layer without corners some
+    // of its own, which changes the document, and Sketch saves it, though the design is only read; its
+    // `transform.rotation` reads nothing. A layer read first, e.g. a screen, has its layers' read with it.
+    const filed = new Map<string, { radii?: number[], rotation?: number }>()
+    const filedOf = (layer: sketch.Layer) => {
+        if (!filed.has(layer.id)) {
+            const note = (data: FileLayer) => {
+                filed.set(data.do_objectID, { radii: data.style?.corners?.radii, rotation: data.rotation })
+                data.layers?.forEach(note)
+            }
+            note(fileFormatOf(layer))
+        }
+        return filed.get(layer.id)
+    }
+
     const visit = (layer: sketch.Layer, origin: { x: number, y: number }, depth = 0): InspectedLayer | undefined => {
         if (layer.hidden) {
             return undefined
@@ -174,9 +190,13 @@ export function inspectDesign(components: string[], options: InspectOptions, swa
         if (borders.length && layer.type !== 'Text') {
             inspected.borders = borders
         }
-        const radii = look?.corners?.radii?.filter(Boolean)
-        if (radii?.length) {
-            inspected.radius = look?.corners.radii
+        const { radii, rotation } = filedOf(layer) ?? {}
+        if (radii?.some(Boolean)) {
+            inspected.radius = radii
+        }
+        // Clockwise, as CSS turns it: the file's is anticlockwise.
+        if (rotation) {
+            inspected.rotate = -round(rotation)
         }
         if (look && look.opacity < 1) {
             inspected.opacity = round(look.opacity)
@@ -377,6 +397,7 @@ function outlineOf(layer: InspectedLayer, depth = 0, fullTexts = false): string 
         layer.style,
         layer.fills?.length ? `fills ${layer.fills.join(', ')}` : undefined,
         layer.blend ? `blend ${layer.blend}` : undefined,
+        layer.rotate ? `rotate ${layer.rotate}deg` : undefined,
         layer.text !== undefined ? `"${shortText(layer.text)}"` : undefined,
         layer.font ? [layer.font.postscript ?? layer.font.family, layer.font.size && `${layer.font.size}px`, layer.font.lineHeight && `/${layer.font.lineHeight}`, layer.font.transform].filter(Boolean).join(' ') : undefined,
         layer.color,

@@ -25,6 +25,8 @@ export interface FilePaint {
 export interface FileStyle {
     fills?: FilePaint[]
     borders?: FilePaint[]
+    /** Its corners' radii, where it has any: a layer without them has no `corners`. */
+    corners?: { radii?: number[] }
     /** How the layer blends with what's under it: `blendMode` 0 is normal, e.g. 2 multiply. */
     contextSettings?: { blendMode?: number, opacity?: number }
     textStyle?: {
@@ -44,6 +46,8 @@ export interface FileLayer {
     name: string
     isVisible: boolean
     frame: { x: number, y: number, width: number, height: number }
+    /** How far it's turned, in degrees anticlockwise: CSS's `rotate` is its negative. */
+    rotation?: number
     layers?: FileLayer[]
     style?: FileStyle
     /** A stack's, as `MSImmutableFlexGroupLayout`: its direction, 0 a row and 1 a column, and the gap between parts. */
