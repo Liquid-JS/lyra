@@ -198,6 +198,10 @@ export function nbSelectFormFieldControlConfigFactory() {
  * Besides `outline`, the `appearance` can be `filled`:
  * @stacked-example(Filled select, select/select-filled.component)
  *
+ * In the light themes, a `filled` `basic` select has the page's own colour, `color-basic-default` as
+ * `layout-background-color`: on a card it shows, but directly on the page only its value does. There, keep it
+ * `outline` or give it another status, or set `--select-filled-basic-background-color` where it sits.
+ *
  * and `hero`:
  * @stacked-example(Select colors, select/select-hero.component)
  *

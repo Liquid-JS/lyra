@@ -159,7 +159,7 @@ const PAGE_TABLE_NOTE = 'Cells drawn straight on the page, not on a card, are a 
 export const COMPONENTS: Record<string, ComponentSpec> = {
     'button': {
         name: 'Button',
-        code: { inputs: { icon: 'An `<nb-icon>` before the text (`start`) or after it (`end`).' }, notes: ['A ghost button whose label lines up with the content beside it, e.g. at a card\'s edge, is `edge="start"` or `edge="end"`: its box reaches past by its inset. At a phone page\'s own edge, 1rem from the window, a medium or larger one would reach past the window: make it small there, or leave `edge` off.', 'An outline or ghost button is see-through, e.g. `button-outline-basic-background-color` a transparent basic: over a picture or a map it shows what\'s under it, where a `filled` one, or a `control` one on a dark picture, doesn\'t. The theme\'s outline background sets every outline button\'s, e.g. `var(--background-basic-color-1)`; a backing drawn under one is the app\'s own CSS.'] },
+        code: { inputs: { icon: 'An `<nb-icon>` before the text (`start`) or after it (`end`).' }, notes: ['A ghost button whose label lines up with the content beside it, e.g. at a card\'s edge, is `edge="start"` or `edge="end"`: its box reaches past by its inset. At a phone page\'s own edge, 1rem from the window, a medium or larger one would reach past the window: make it small there, or leave `edge` off.', 'An outline or ghost button is see-through, e.g. `button-outline-basic-background-color` a transparent basic: over a picture or a map it shows what\'s under it, where a `filled` one, or a `control` one on a dark picture, doesn\'t. The theme\'s outline background sets every outline button\'s, e.g. `var(--background-basic-color-1)`; a backing drawn under one is the app\'s own CSS.', 'In the light themes, a filled basic button has the page\'s own colour, `color-basic-default` as `layout-background-color`: on a card it shows, but directly on the page only its label or icon does, and the design check lists it as Not seen. There, make it outline or give it another status, or set `--button-filled-basic-background-color` where it sits.'] },
         selector: '[nbButton]',
         refInputs: { fullWidth: { classes: { 'full-width': 'true' }, otherwise: 'false' } },
         page: 'Buttons',
@@ -385,7 +385,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Select',
         code: {
             inputs: { content: 'The `placeholder` shows until an option is selected.' },
-            notes: ['A select is at least as wide as `--select-{size}-width`, an input\'s width: one drawn narrower takes that variable, e.g. `--select-medium-width: 100%` with the width it\'s drawn at.']
+            notes: ['A select is at least as wide as `--select-{size}-width`, an input\'s width: one drawn narrower takes that variable, e.g. `--select-medium-width: 100%` with the width it\'s drawn at.', 'In the light themes, a filled basic select has the page\'s own colour, `color-basic-default` as `layout-background-color`: on a card it shows, but directly on the page only its value does, and the design check lists it as Not seen. There, keep it outline or give it another status, or set `--select-filled-basic-background-color` where it sits.']
         },
         selector: 'nb-select',
         page: 'Form controls',
@@ -566,7 +566,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'tag': {
         name: 'Tag',
-        code: { notes: ['Tags side by side are an `<nb-tag-list>`\'s, which wraps them onto more lines; with `wrap="false"` they stay on one line that scrolls sideways, e.g. a phone\'s filters.'] },
+        code: { notes: ['Tags side by side are an `<nb-tag-list>`\'s, which wraps them onto more lines; with `wrap="false"` they stay on one line that scrolls sideways, e.g. a phone\'s filters.', 'In the light themes, a filled basic tag has the page\'s own colour, `color-basic-default` as `layout-background-color`: on a card it shows, but directly on the page only its label does, and the design check lists it as Not seen. There, make it outline or give it another status, or set `--tag-filled-basic-background-color` where it sits.'] },
         selector: 'nb-tag',
         page: 'Form controls',
         board: 'Tags',

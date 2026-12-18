@@ -46,6 +46,10 @@ let tagUniqueId = 0
  * The `appearance` is `filled` (default), `outline` or `hero`, the hero button's gradient:
  * @stacked-example(Tag Appearance, tag/tag-appearance.component)
  *
+ * In the light themes, a `filled` `basic` tag has the page's own colour, `color-basic-default` as
+ * `layout-background-color`: on a card it shows, but directly on the page only its label does. There, make it
+ * `outline` or give it another status, or set `--tag-filled-basic-background-color` where it sits.
+ *
  * The `status` colours it:
  * @stacked-example(Tag Status, tag/tag-status.component)
  * @styles

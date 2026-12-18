@@ -34,6 +34,10 @@ import { NbButton } from './base-button'
  * Besides the default `filled` appearance there are `outline` and `ghost`:
  * @stacked-example(Outline Buttons, button/button-outline.component.html)
  *
+ * In the light themes, a `filled` `basic` button has the page's own colour, `color-basic-default` as
+ * `layout-background-color`: on a card it shows, but directly on the page only its label does. There, make it
+ * `outline` or give it another status, or set `--button-filled-basic-background-color` where it sits.
+ *
  * and `hero`, with a gradient and a glow:
  * @stacked-example(Button Hero, button/button-hero.component.html)
  *
