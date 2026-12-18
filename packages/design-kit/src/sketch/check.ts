@@ -236,6 +236,109 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
     const ownerOf = (name: string) =>
         kit.styles[name] ?? (kit.typography.some((prefix) => kit.typographyColours.some((colour) => name === `${prefix}/${colour}`)) ? 'typography' : undefined)
 
+    /**
+     * A style's colour on top, its last fill's: `unknown` for a picture, a gradient or a see-through colour, which the
+     * check can't tell what's seen through, and nothing without a fill.
+     */
+    const fillOf = (style: sketch.Style | undefined) => {
+        const fill = style?.fills.filter((paint) => paint.enabled !== false).slice(-1)[0]
+        if (!fill) {
+            return undefined
+        }
+        const colour = String(fill.color).toLowerCase()
+        return fill.fillType === 'Color' && alphaOf(colour) >= 0.95 ? colour : 'unknown'
+    }
+    /** A layer's own colour, its fill's, or a board's background, white without one. */
+    const surfaceOf = (layer: sketch.Layer) => {
+        const fill = fillOf(layer.style)
+        if (fill) {
+            return layer.style && layer.style.opacity < 0.95 ? 'unknown' : fill
+        }
+        if (layer.type === 'Artboard' || layer.type === 'SymbolMaster') {
+            const background = (layer as sketch.Artboard).background
+            return background?.enabled ? String(background.color).toLowerCase() : layer.type === 'Artboard' ? '#ffffffff' : undefined
+        }
+        return undefined
+    }
+    /** Whether a layer is drawn at a point in its parent: a text or a hidden layer isn't a backdrop. */
+    const drawnAt = (layer: sketch.Layer, x: number, y: number) =>
+        !layer.hidden && layer.type !== 'Text' && layer.type !== 'HotSpot' && layer.type !== 'Slice' && x >= layer.frame.x && y >= layer.frame.y && x <= layer.frame.x + layer.frame.width && y <= layer.frame.y + layer.frame.height
+    /** The colour seen at a point of a layer: its layers', the top's first, then its own; an instance's, its symbol's. */
+    const colourAt = (layer: sketch.Layer, x: number, y: number): string | undefined => {
+        const master = layer.type === 'SymbolInstance' ? (layer as sketch.SymbolInstance).master : undefined
+        const scale = master ? { x: master.frame.width / (layer.frame.width || 1), y: master.frame.height / (layer.frame.height || 1) } : { x: 1, y: 1 }
+        const inner = master ?? layer
+        if (layer.type !== 'Shape' && layer.type !== 'ShapePath') {
+            for (const child of childrenOf(inner).slice().reverse()) {
+                if (drawnAt(child, x * scale.x, y * scale.y)) {
+                    const colour = colourAt(child, x * scale.x - child.frame.x, y * scale.y - child.frame.y)
+                    if (colour) {
+                        return colour
+                    }
+                }
+            }
+        }
+        return surfaceOf(inner)
+    }
+    /** The colour under a layer's middle: of what's below it, then of the frames it's in, then of its board. */
+    const backdropOf = (layer: sketch.Layer) => {
+        let x = layer.frame.x + layer.frame.width / 2
+        let y = layer.frame.y + layer.frame.height / 2
+        let child = layer
+        for (let container: sketch.Group | sketch.Page = layer.parent; container.type !== 'Page'; container = container.parent) {
+            const siblings = childrenOf(container)
+            const below = siblings.slice(0, siblings.findIndex((sibling) => sibling.id === child.id)).reverse()
+            for (const under of below) {
+                if (drawnAt(under, x, y)) {
+                    const colour = colourAt(under, x - under.frame.x, y - under.frame.y)
+                    if (colour) {
+                        return colour
+                    }
+                }
+            }
+            const own = surfaceOf(container)
+            if (own) {
+                return own
+            }
+            x += container.frame.x
+            y += container.frame.y
+            child = container
+        }
+        return undefined
+    }
+    /** Whether two colours look the same, but for rounding. */
+    const looksAlike = (one: string, other: string) => channels(one).slice(0, 3).every((channel, index) => Math.abs(channel - (channels(other)[index] ?? 0)) <= 3)
+    /**
+     * An instance's parts that can't be seen: each a part its look styles, e.g. a select's `Body`, at least a quarter
+     * of it, filled with the colour under the instance, its border, if any, too, or too faint to show.
+     */
+    const lostParts = (layer: sketch.SymbolInstance, overrides: sketch.Override[]) => {
+        const area = layer.frame.width * layer.frame.height
+        const styled = overrides.filter((override) => override.property === 'layerStyle' && !override.affectedLayer.hidden).map((override) => override.affectedLayer)
+        // A part on another, e.g. a toggle's knob on its track, is on that part's colour, not what's under the instance:
+        // a symbol's parts are placed in it alike, and an override's layer can't tell its parent.
+        const within = (part: sketch.Layer, other: sketch.Layer) =>
+            other.id !== part.id &&
+            part.frame.x >= other.frame.x &&
+            part.frame.y >= other.frame.y &&
+            part.frame.x + part.frame.width <= other.frame.x + other.frame.width &&
+            part.frame.y + part.frame.height <= other.frame.y + other.frame.height
+        const looks = overrides
+            .filter((override) => override.property === 'layerStyle' && !override.affectedLayer.hidden && override.affectedLayer.frame.width * override.affectedLayer.frame.height >= area / 4)
+            .filter((override) => !styled.some((other) => within(override.affectedLayer, other)))
+            .map((override) => ({ part: override.affectedLayer.name, style: doc.getSharedLayerStyleWithID(override.value)?.style }))
+            .map(({ part, style }) => ({ part, style, fill: fillOf(style) }))
+            .filter((look) => look.fill && look.fill !== 'unknown')
+        const backdrop = looks.length && !layer.hidden ? backdropOf(layer) : undefined
+        if (!backdrop || backdrop === 'unknown') {
+            return undefined
+        }
+        const shows = (border: sketch.Border) => border.enabled !== false && (border.thickness ?? 1) > 0 && border.fillType === 'Color' && alphaOf(String(border.color)) >= 0.25 && !looksAlike(String(border.color).toLowerCase(), backdrop)
+        const parts = looks.filter((look) => looksAlike(look.fill ?? '', backdrop) && !look.style?.borders.some(shows)).map((look) => look.part.replace(/ \d+$/, ''))
+        const swatch = nearest(backdrop)
+        return parts.length ? { parts: [...new Set(parts)], colour: swatch && looksAlike(swatch.color, backdrop) ? `${swatch.name} (${backdrop.slice(0, 7)})` : backdrop.slice(0, 7) } : undefined
+    }
+
     // Frames that hold calendar days of their own, e.g. a strip of a fortnight, each found once.
     const cellRows = new Set<string>()
     const visitInstance = (layer: sketch.SymbolInstance) => {
@@ -281,6 +384,17 @@ export function checkDesign(kit: KitCheck, options: CheckOptions): string {
             if (label && !String(label.value ?? '').trim()) {
                 add('No name', layer, `A ${component.toLowerCase()} without its label`, `aria-label on the nb-${component.toLowerCase()}, e.g. aria-label="Extra bag", or aria-labelledby with the ID of the text that names it: screen readers read its name.`)
             }
+        }
+        // A control filled with the colour it's on, its border too, e.g. a filled basic select straight on a page in
+        // the default theme, where both are color-basic-default: code draws it so too, and it can't be seen.
+        const lost = lostParts(layer, overrides)
+        if (lost) {
+            add(
+                'Not seen',
+                layer,
+                `${master.name}'s ${lost.parts.join(' and ')}, filled with ${lost.colour}, the colour ${lost.parts.length > 1 ? 'they\'re' : 'it\'s'} on, with no border that shows`,
+                `The same in code, where ${lost.parts.length > 1 ? 'they\'re' : 'it\'s'} drawn in the same colour: a look that shows there, e.g. appearance="outline", or a card under ${lost.parts.length > 1 ? 'them' : 'it'}, or a theme whose fill for this look, as lyra-kit.json's layerStyles name it, differs from the colour under it.`
+            )
         }
         // A look of another component, e.g. a card's style on a button, isn't one the component has in the app.
         for (const override of overrides) {
