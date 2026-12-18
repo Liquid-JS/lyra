@@ -442,19 +442,37 @@ export class PartsSpecimenComponent {
     })
 
     constructor() {
-        afterNextRender(() => {
-            // A table's header sorted ascending, then descending, by its column's button.
-            for (const table of Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('.kit-cells'))) {
-                const clicks = { none: 0, asc: 1, desc: 2 }[table.dataset['sort'] as 'none' | 'asc' | 'desc']
-                const header = table.querySelectorAll<HTMLElement>('th')[CELL_PLACES.indexOf(table.dataset['place'] as CellPlace)]
-                for (let click = 0; click < clicks; click++) {
-                    header?.querySelector<HTMLElement>('button')?.click()
-                }
+        afterNextRender(() => this.whenMenusRender(() => this.prepare()))
+    }
+
+    /**
+     * Runs once every menu shows its items, which can come a moment after the page, e.g. on a machine busy with a
+     * capture: tagged before, a menu's items would never be, as the capture reads the page once something is tagged.
+     */
+    private whenMenusRender(then: () => void, tries = 100) {
+        const menus = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('nb-menu.kit-menu'))
+        const shown = menus.every((menu) =>
+            Array.from(menu.querySelectorAll<HTMLElement>('li.menu-item')).some((item) => !!MENU_KINDS[item.querySelector(':scope > a .menu-title, :scope > span')?.textContent?.trim() ?? '']))
+        if (shown || !tries) {
+            then()
+            return
+        }
+        setTimeout(() => this.whenMenusRender(then, tries - 1), 50)
+    }
+
+    /** Sorts the tables' headers, asks for more loading rows and tags the parts once that has rendered. */
+    private prepare() {
+        // A table's header sorted ascending, then descending, by its column's button.
+        for (const table of Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('.kit-cells'))) {
+            const clicks = { none: 0, asc: 1, desc: 2 }[table.dataset['sort'] as 'none' | 'asc' | 'desc']
+            const header = table.querySelectorAll<HTMLElement>('th')[CELL_PLACES.indexOf(table.dataset['place'] as CellPlace)]
+            for (let click = 0; click < clicks; click++) {
+                header?.querySelector<HTMLElement>('button')?.click()
             }
-            this.loadingRows.loadMore()
-            // Tagged once the clicks have rendered.
-            setTimeout(() => this.tag(), 100)
-        })
+        }
+        this.loadingRows.loadMore()
+        // Tagged once the clicks have rendered.
+        setTimeout(() => this.tag(), 100)
     }
 
     /** The items of a menu in a state: every kind, selected in the selected state; the group only at rest. */
