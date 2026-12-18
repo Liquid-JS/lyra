@@ -16,8 +16,10 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](docs/guide
 -   Read what a helper couldn't do in its result, as it carries on rather than throw: `setOverrides` and `placeSymbol`
     list the names they didn't find in `missing`, with the instance's overrides in `available`, and the values they
     didn't find, e.g. a style's or an icon's name, in `unknown`, an object of each override with its value, e.g. `{
-    'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`; each item
-    `placeSymbols` couldn't place has its `error`, and the others have these as `setOverrides` returns them.
+    'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`, and the names
+    that fit several overrides in `ambiguous`, with the overrides each could be, e.g. `text` on a stepper step with
+    an index and a label; each item `placeSymbols` couldn't place has its `error`, and the others have these as
+    `setOverrides` returns them.
 -   Swap an instance for another symbol with `unwrap.js` and its `symbol`, which keeps its texts and looks, rather than
     by `symbolId`.
 -   An instance inside a kit symbol keeps its size when its text changes, e.g. a stepper's steps, whose longer labels
@@ -97,7 +99,8 @@ stringValue': 'Inbox', 'Tag/Body layerStyle': 'Tag/Filled/Warning/Default' } })`
 variable by its name, and a picture, e.g. a `Card Media`'s or a swatch's `Image image`, by its file's path. A name
 can be the end of the layers' way where one override alone ends so, e.g. `'Label Text stringValue'` for a checkbox
 starter's `Checkbox/Medium/Checked/Label Text`, whichever look it has. `text` sets the text of an instance with
-one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`. A component's
+one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`; one with more,
+e.g. a current stepper step's index and label, takes the end of a path, `'Label Text stringValue'`. A component's
 layer names are its `parts` in `lyra-kit.json`. It lists what it couldn't find, and the
 overrides there are. It lays the instance out as its new texts and symbols need and returns its `frame`, e.g. a
 button's width after a longer label, as `placeSymbol` does: place what's beside it from that. An override set
