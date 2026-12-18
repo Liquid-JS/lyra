@@ -620,6 +620,14 @@ export interface ActiveTabOptions {
     tab: string | number
 }
 
+export interface ProgressOptions {
+    document: string
+    /** The progress bar's instance, or a starter's, by ID. */
+    layer: string
+    /** How far along, from 0 to 100, as code's `value`. */
+    value: number
+}
+
 export interface PressedOptions {
     document: string
     /** The button group's instance, by ID. */

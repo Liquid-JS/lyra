@@ -85,7 +85,10 @@ weekdays and days, and the days in its other looks: `setCalendarMonth({ document
 '2026-11', firstDay: 1, selected: [28], today: 27, disabled: [30] })`, and `setActiveTab`, which makes another of an
 instance's tabs the active one, e.g. a header's, by its title or its number from 1: `setActiveTab({ document:
 '<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
-text or its number from 1, as code presses any of them: `setPressed({ document: '<path>', layer: '<ID>', toggle: '60 min' })`. `setCalendarMonth`'s `marked` days get a dot, e.g. those with an event,
+text or its number from 1, as code presses any of them: `setPressed({ document: '<path>', layer: '<ID>', toggle: '60 min' })`,
+and `setProgress`, which sets a progress bar or ring, or a starter with one, to a value from 0 to 100: the kit draws
+them in steps of 10, so it takes the nearest, and one that shows its value shows the one given, e.g. `37%` on the 40%
+bar: `setProgress({ document: '<path>', layer: '<ID>', value: 37 })`. `setCalendarMonth`'s `marked` days get a dot, e.g. those with an event,
 a range calendar's `range: [12, 15]` its first, last and in-between days,
 and a month whose days take six weeks the calendar's `…/6 Weeks` symbol, and four its `…/4 Weeks`, as code shows each.
 `setOverrides` sets an instance's overrides by the layers' names, as `inspect.js` names them, rather than by the IDs

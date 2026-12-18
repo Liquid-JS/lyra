@@ -1240,7 +1240,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         page: 'Feedback',
         board: 'Progress bars',
         code: {
-            inputs: { value: '`value`; the kit has bars and rings in steps of 10.', displayValue: '`displayValue`, the value shown in the bar or the ring, `…/Value`; without it, as code draws by default, none.' },
+            inputs: { value: '`value`; the kit has bars and rings in steps of 10, and `helpers.js`\' `setProgress` sets one to the nearest, showing the exact value where it shows one.', displayValue: '`displayValue`, the value shown in the bar or the ring, `…/Value`; without it, as code draws by default, none.' },
             notes: ['Its track is the page\'s colour, `background-basic-color-3`: on the page itself rather than a card, it needs its own, e.g. `progress-bar-primary-background-color`.']
         },
         // How full it is changes its layout, so each value is a symbol; swapping one for another keeps the overrides.

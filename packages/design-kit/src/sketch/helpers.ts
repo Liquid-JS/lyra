@@ -1,6 +1,6 @@
 import sketch = require('sketch')
 
-import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PictureOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ResizeOptions, TextStyleSizeOptions, WeightOptions } from '../kit.ts'
+import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PictureOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ProgressOptions, ResizeOptions, TextStyleSizeOptions, WeightOptions } from '../kit.ts'
 import { childrenOf, fileFormatOf, LOGO, namedOverrides, openDocument, overrideText, samePath, shownText, unmirrored } from './document.ts'
 import { weightOf, weightOfFace } from './theme/values.ts'
 
@@ -233,6 +233,65 @@ export function setActiveTab(options: ActiveTabOptions): string {
         }
     }
     return JSON.stringify({ from: current.title, active: target.title, changed })
+}
+
+/** A progress bar's or ring's symbol by its name: its shape and size, its value, and whether it shows it. */
+const PROGRESS = /^(Progress Bar\/(?:Bar|Ring)\/[^/]+\/)(\d+)%(\/Value)?$/
+
+/**
+ * Sets a progress bar or ring, or a starter holding one, to a value from 0 to 100: the kit draws them in steps of 10,
+ * so it takes the symbol of the nearest, keeping its look and size, and one that shows its value shows the value
+ * given, e.g. `37%` on the 40% bar, as code draws `value` exactly.
+ */
+export function setProgress(options: ProgressOptions): string {
+    const doc = openDocument(options.document)
+    const instance = doc.getLayerWithID(options.layer) as sketch.SymbolInstance | undefined
+    if (instance?.type !== 'SymbolInstance' || !instance.master) {
+        throw new Error(`${options.layer} isn't an instance`)
+    }
+    if (!Number.isFinite(options.value) || options.value < 0 || options.value > 100) {
+        throw new Error(`The value is from 0 to 100, not ${String(options.value)}`)
+    }
+    const nameOf = (id: unknown) => doc.getSymbolMasterWithID(String(id))?.name ?? ''
+    // The bar itself, or the one a starter holds, as its one swap.
+    const own = PROGRESS.test(unmirrored(instance.master.name))
+    const held = own ? undefined : instance.overrides.find((override) => override.property === 'symbolID' && !override.path.includes('/') && PROGRESS.test(unmirrored(nameOf(override.value))))
+    const currentName = own ? instance.master.name : nameOf(held?.value)
+    const match = PROGRESS.exec(unmirrored(currentName))
+    if (!match) {
+        throw new Error(`${instance.name} isn't one of the kit's progress bars or rings, or a starter with one`)
+    }
+    const [, base, , shows = ''] = match
+    const step = Math.round(options.value / 10) * 10
+    const mirrored = currentName.slice(0, currentName.length - unmirrored(currentName).length)
+    const wantedName = `${mirrored}${base}${String(step)}%${shows}`
+    if (wantedName !== currentName) {
+        const current = own ? instance.master : doc.getSymbolMasterWithID(String(held?.value))
+        const library = current?.getLibrary()
+        const wanted = doc.getSymbols().find((master) => master.name === wantedName) ?? library?.getImportableSymbolReferencesForDocument(doc).find((reference) => reference.name === wantedName)?.import()
+        if (!wanted) {
+            throw new Error(`No ${wantedName} in the design or the kit's library`)
+        }
+        if (own) {
+            // A bar keeps the width it's drawn at; a ring is the size its symbol is.
+            const { width, height } = instance.frame
+            instance.symbolId = wanted.symbolId
+            instance.frame = { ...instance.frame, width, height }
+        } else if (held) {
+            held.value = wanted.symbolId
+        }
+    }
+    // The value it shows, in each text of the bar's own, e.g. `Span Text`.
+    let texts = 0
+    if (shows) {
+        for (const override of instance.overrides) {
+            if (override.property === 'stringValue' && /%$/.test(String(override.value)) && override.affectedLayer.name === 'Span Text') {
+                override.value = `${String(Math.round(options.value))}%`
+                texts++
+            }
+        }
+    }
+    return JSON.stringify({ value: options.value, drawn: step, symbol: wantedName, texts })
 }
 
 /** A button group's toggle by its layer's name, e.g. `Pressed Toggle` or `Toggle 2`, and its text's. */

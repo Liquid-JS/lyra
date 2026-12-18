@@ -443,7 +443,7 @@ function checkData(swatches: Record<string, string>): KitCheck {
  * theme, Lyra › Mirror for right to left makes right-to-left copies of the selected screens, and Lyra › Unwrap
  * starters turns the selected starters into their symbols with their looks, to swap for another size, and Lyra ›
  * Update from kit brings a design's symbols and styles up to date with the kit; double-click the
- * bundle to install it. Beside them, `helpers.js` has `placeSymbol`, `placeSymbols`, `resizeLayer`, `setCalendarMonth`, `setActiveTab`, `setPressed`, `setOverrides`, `makeLogo` and `setFontWeight` for scripts that make a
+ * bundle to install it. Beside them, `helpers.js` has `placeSymbol`, `placeSymbols`, `resizeLayer`, `setCalendarMonth`, `setActiveTab`, `setPressed`, `setProgress`, `setOverrides`, `makeLogo` and `setFontWeight` for scripts that make a
  * design, `inspect.js` reads a design's screens as JSON, for whoever builds them, and
  * `theme-files.mjs`, run with Node, writes the theme a saved design records to CSS, Sass and JSON files.
  */
