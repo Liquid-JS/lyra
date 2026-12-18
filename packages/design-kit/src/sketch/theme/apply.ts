@@ -7,7 +7,7 @@ import type { Binding, KitTheme, LayerBindings, StyleMeasure, ThemeOptions, Them
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, REBUILT, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
-import { colourIn, cssOf, cssValue, derive, display, firstFamily, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
+import { colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
 
 /**
  * Applies a theme to a Sketch document made with the Lyra design kit, the way the app applies it: the theme's
@@ -43,6 +43,11 @@ export async function applyTheme(kit: KitTheme, options: ThemeOptions): Promise<
     }
     const started = new Date().toISOString()
     recordResult({ started })
+    // Where the run is, in Sketch's own settings, which a terminal reads while Sketch is busy with it, as no script runs
+    // then: `defaults read com.bohemiancoding.sketch3 lyra-theme-progress`.
+    const document = decodeURIComponent(String(doc.path))
+    const showProgress = (state: object) => sketch.Settings.setGlobalSettingForKey('lyra-theme-progress', { document, started, ...state })
+    showProgress({ phase: 'start', step: 0, of: THEME_PHASES.length })
     try {
         // Where it is, which the result keeps if it fails, and how long each phase took, in seconds.
         const seconds: Record<string, number> = {}
@@ -56,9 +61,11 @@ export async function applyTheme(kit: KitTheme, options: ThemeOptions): Promise<
             lap()
             phaseNow = phase
             recordResult({ started, phase, at: new Date().toISOString(), seconds })
+            showProgress({ phase, step: THEME_PHASES.indexOf(phase) + 1, of: THEME_PHASES.length, at: new Date().toISOString(), seconds })
         }
         const outcome = await apply(doc, kit, options, progress)
         lap()
+        showProgress({ finished: new Date().toISOString(), seconds })
         const changedNothing = Object.values(outcome.counts).every((count) => !count) && !outcome.warningCount
         const changedBefore = previous?.finished && previous.counts && Object.values(previous.counts).some((count) => count)
         recordResult(changedNothing && changedBefore ? { ...previous, checkedAgain: new Date().toISOString() } : { ...outcome, seconds, finished: new Date().toISOString() })
@@ -67,9 +74,16 @@ export async function applyTheme(kit: KitTheme, options: ThemeOptions): Promise<
         const reached = sketch.Settings.documentSettingForKey(doc, 'lyra-theme-result') as { phase?: string } | string | undefined
         const phase = (typeof reached === 'string' ? (JSON.parse(reached) as { phase?: string }) : reached)?.phase
         recordResult({ error: String(error), phase, finished: new Date().toISOString() })
+        showProgress({ error: String(error), phase, finished: new Date().toISOString() })
         throw error
     }
 }
+
+/** A family's name to compare by, as Sketch may space or capitalise it otherwise, e.g. `IBMPlexMono`. */
+const sameFamily = (family: string) => family.toLowerCase().replace(/[\s_-]+/g, '')
+
+/** The phases a run goes through, in order, as its progress names them. */
+const THEME_PHASES = ['variables', 'colours', 'styles', 'starters', 'symbols', 'boards', 'cards', 'typography', 'theme board']
 
 /** What the document recorded of its theme, for the app, and to apply it again. */
 interface RecordedTheme {
@@ -670,6 +684,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // Faces a family lacks, by the weight wanted and the one shown, with the styles that want them and the variables
     // that give them that weight.
     const missingFaces = new Map<string, { styles: string[], variables: Set<string> }>()
+    // The families the theme names that Sketch doesn't have, e.g. installed after it started, with the styles in them.
+    const missingFamilies = new Map<string, string[]>()
     // The variables parts give values of their own, by the typography whose style stands for them, e.g. `Subtitle/S2`.
     const typographyApart = new Map<string, Set<string>>()
     // And the typography each stands for, e.g. `subtitle-2`.
@@ -731,8 +747,16 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const family = value('family')
         // The family first: a weight is one of its faces, e.g. Inter's Bold, which a weight set before would look for in
         // the family it replaces.
-        if (family) {
-            style.fontFamily = firstFamily(String(family))
+        const wantedFamily = family ? firstFamily(String(family)) : undefined
+        if (wantedFamily) {
+            style.fontFamily = wantedFamily
+        }
+        // A family Sketch doesn't have leaves the text in the font it had: its weights aren't looked for.
+        const familyMissing = !!wantedFamily && !isUnnamedFont(wantedFamily) && sameFamily(String(style.fontFamily)) !== sameFamily(wantedFamily)
+        if (familyMissing) {
+            const styles = missingFamilies.get(wantedFamily) ?? []
+            styles.push(shared.name)
+            missingFamilies.set(wantedFamily, styles)
         }
         // As the theme gives them: a length worked out, or a variable's value.
         if (size !== undefined) {
@@ -741,7 +765,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         if (lineHeight !== undefined) {
             style.lineHeight = lineHeight as number
         }
-        if (weight !== undefined) {
+        if (weight !== undefined && !familyMissing) {
             // Sketch picks the family's face nearest to its index of the weight, which can be a lighter one, e.g. a
             // family's ExtraBold for 900 where its Black has an index of its own: the indices around it are tried, and
             // a family without the weight is a warning, as the design then shows another than the app.
@@ -802,6 +826,10 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             changedTextStyles.add(shared.name)
         }
         text.remove()
+    }
+    for (const [family, names] of missingFamilies) {
+        const groups = [...new Set(names.map((name) => name.split('/').slice(0, -1).join('/') || name))]
+        warnings.push(`Font: Sketch doesn't have ${family}, so ${groups.slice(0, 6).join(', ')}${groups.length > 6 ? ` and ${groups.length - 6} more` : ''} (${names.length} styles) keep the font they had. Install it, then quit Sketch and open it again, as it reads the Mac's fonts when it starts, and apply the theme again with \`full: true\`.`)
     }
     // One warning for each face, with the styles that want it by their typography, e.g. Heading/H1 in every colour.
     for (const [face, { styles: names, variables }] of missingFaces) {

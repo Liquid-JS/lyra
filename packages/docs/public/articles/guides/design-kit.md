@@ -388,7 +388,8 @@ theme two ways, for the app to use one:
 -   **CSS**, variables over the base theme: loaded after the base theme's prebuilt CSS, with the base theme's name in
     `provideNbTheme`.
 
-Install your theme's fonts first: Sketch draws text in the fonts installed on your Mac. Use the same fonts the app
+Install your theme's fonts first: Sketch draws text in the fonts installed on your Mac when it started, so quit it and
+open it again after installing one; a text style can't take a family Sketch doesn't have, which the theme script warns of. Use the same fonts the app
 loads, e.g. from Google Fonts; their static files, one per weight, work best. Each weight should show under the
 family's own name in Sketch's font menu: a weight listed as a family of its own, e.g. "IBM Plex Mono Medium", isn't
 one Sketch picks for the family, and the theme script warns of it. For a family with optical sizes or widths, e.g.

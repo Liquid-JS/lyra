@@ -348,6 +348,9 @@ export const weightOfFace = (name: string): number => {
 /** Names in a font stack a design tool can't use: CSS's generic families and the system fonts' aliases. */
 const UNNAMED_FONTS = new Set(['ui-monospace', 'ui-sans-serif', 'ui-serif', 'ui-rounded', 'system-ui', '-apple-system', 'blinkmacsystemfont', 'sfmono-regular', 'monospace', 'sans-serif', 'serif', 'cursive', 'fantasy', 'math', 'emoji'])
 
+/** Whether a font's name is one a design tool can't use, e.g. `serif` or `system-ui`. */
+export const isUnnamedFont = (family: string): boolean => UNNAMED_FONTS.has(family.toLowerCase())
+
 /**
  * A font stack's first font a design tool can use, e.g. `Menlo` of `ui-monospace, SFMono-Regular, Menlo, monospace`;
  * else its first.

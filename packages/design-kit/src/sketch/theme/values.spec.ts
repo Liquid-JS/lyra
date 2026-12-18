@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseHex } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 
-import { colourIn, cssOf, cssValue, derive, display, firstFamily, following, numberOf, partsOf, pixels, shadowsOf, sketchColour, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
+import { colourIn, cssOf, cssValue, derive, display, firstFamily, following, isUnnamedFont, numberOf, partsOf, pixels, shadowsOf, sketchColour, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
 
 describe('the theme values', () => {
     it('works out variables as the browser does, with fallbacks', () => {
@@ -89,6 +89,8 @@ describe('the theme values', () => {
         expect(firstFamily('ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace')).toBe('Menlo')
         expect(firstFamily('"Big Shoulders Display", system-ui')).toBe('Big Shoulders Display')
         expect(firstFamily('monospace')).toBe('monospace')
+        expect(isUnnamedFont('Serif')).toBe(true)
+        expect(isUnnamedFont('Menlo')).toBe(false)
     })
 
     it('reads a font\'s weight from its face\'s name', () => {

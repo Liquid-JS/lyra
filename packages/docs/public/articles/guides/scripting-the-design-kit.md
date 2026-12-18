@@ -45,7 +45,9 @@ contrast fixes its warnings name, pass them with `merge: true`, which applies th
 for one to go back to the base's. A value that isn't CSS text, e.g. `null` without `merge`, stops the script before it
 applies anything. Name the
 document by its path: copies of a file share its ID. The first theme applied to a document changes everything that follows it, which
-takes from a few minutes to a quarter of an hour for the whole kit, with nothing to show for it meanwhile; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
+takes from a few minutes to a quarter of an hour for the whole kit; meanwhile, a terminal reads where it is, `defaults
+read com.bohemiancoding.sketch3 lyra-theme-progress`, its `phase`, e.g. `symbols`, as its `step` of the 9 it goes
+through, and the `seconds` each one before it took, then when it `finished`, as no script can while it runs; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
 changes everything again. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
 before it's done, and Sketch runs other scripts only after it, so they wait, or time out too. When it's done, the
 document's `lyra-theme-result` setting has what changed, with `finished`, or the `error`, with the `phase` it was in,
@@ -202,6 +204,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class. `theme.js` and
     `update.js` keep each text's alignment, e.g. a right-aligned price, as they sync the styles; Sketch's own Library
     Updates don't.
+-   Sketch has the fonts installed when it started: a text given a family it doesn't have keeps the one it had, e.g.
+    a new text's Helvetica, so `text.style.fontFamily = 'Gloock'`, then reading `text.style.fontFamily`, tells whether a
+    font you've installed needs Sketch to start again before you use it.
 -   A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
     setting `shapeType` afterwards leaves it a rectangle.
 -   Closing a document from a script saves it: to read a design without changing it, open a copy.
