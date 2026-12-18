@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.27](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.26...v22.0.0-alpha.27) (2026-12-18)
+
+**Note:** Version bump only for package @liquid-js/lyr-icons
+
 # [22.0.0-alpha.25](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.24...v22.0.0-alpha.25) (2026-12-18)
 
 **Note:** Version bump only for package @liquid-js/lyr-icons

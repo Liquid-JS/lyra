@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.27](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.26...v22.0.0-alpha.27) (2026-12-18)
+
+### Bug Fixes
+
+* **design-kit:** draw a chart's texts without the label's case and spacing, as Chart.js does ([21b85d8](https://github.com/Liquid-JS/lyra/commit/21b85d85452790e5ca1804d79c959818020ca97b))
+
+### Features
+
+* **design-kit:** draw a field without a hint as Field/…/Plain, as code lays it out ([14989c1](https://github.com/Liquid-JS/lyra/commit/14989c1dda7ff1c4593497beae234166798f69a5))
+
 # [22.0.0-alpha.26](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.25...v22.0.0-alpha.26) (2026-12-18)
 
 ### Bug Fixes

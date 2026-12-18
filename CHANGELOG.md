@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.27](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.26...v22.0.0-alpha.27) (2026-12-18)
+
+### Bug Fixes
+
+* **design-kit:** capture a specimen again when its page has none of the component ([667193b](https://github.com/Liquid-JS/lyra/commit/667193bba55ab15e68a435af8f11033fd398a929))
+* **design-kit:** draw a chart's texts without the label's case and spacing, as Chart.js does ([21b85d8](https://github.com/Liquid-JS/lyra/commit/21b85d85452790e5ca1804d79c959818020ca97b))
+* **design-kit:** give lyra-kit.json the release's version, as the bundle's README has ([c8d2de1](https://github.com/Liquid-JS/lyra/commit/c8d2de162d6f017ece42a90137135a9f771db30f))
+* **design-kit:** keep a site's open phone menu under its button as the theme moves it ([1652706](https://github.com/Liquid-JS/lyra/commit/1652706a25f02a08df05309b7bbf97de6542a78b))
+* **design-kit:** lay out a menu item whose title touches its badge ([000c612](https://github.com/Liquid-JS/lyra/commit/000c612fb0530e8f8ffad7973168709a4ffedbef))
+* **design-kit:** say how a chart's dashed line over bars is drawn, as a mixed chart ([dc85537](https://github.com/Liquid-JS/lyra/commit/dc85537ff6a045282ffa161e6c48bb6fe27542b4))
+* **design-kit:** sync the kit symbols a synced symbol brings in the same update ([9792a25](https://github.com/Liquid-JS/lyra/commit/9792a25febf6d6960d7b5ec6383e070f1edd3077))
+
+### Features
+
+* **design-kit:** draw a field without a hint as Field/…/Plain, as code lays it out ([14989c1](https://github.com/Liquid-JS/lyra/commit/14989c1dda7ff1c4593497beae234166798f69a5))
+* **design-kit:** list a screen's own text style its size has none of in the design check ([adff2ed](https://github.com/Liquid-JS/lyra/commit/adff2edac7a446c21a54400e66832948320ae67e))
+* **design-kit:** set a progress bar or ring to any value with setProgress ([7350596](https://github.com/Liquid-JS/lyra/commit/73505965247ffb9e0fa90a893cd1e9f8bd4bfd5e))
+* **design-kit:** take the active look off a layout's tabs with setActiveTab and tab null ([794e9f0](https://github.com/Liquid-JS/lyra/commit/794e9f0d160df30a4c7848fcda61794e594eeba2))
+
 # [22.0.0-alpha.26](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.25...v22.0.0-alpha.26) (2026-12-18)
 
 ### Bug Fixes

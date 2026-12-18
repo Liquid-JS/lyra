@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.27](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.26...v22.0.0-alpha.27) (2026-12-18)
+
+### Features
+
+* **design-kit:** draw a field without a hint as Field/…/Plain, as code lays it out ([14989c1](https://github.com/Liquid-JS/lyra/commit/14989c1dda7ff1c4593497beae234166798f69a5))
+* **design-kit:** list a screen's own text style its size has none of in the design check ([adff2ed](https://github.com/Liquid-JS/lyra/commit/adff2edac7a446c21a54400e66832948320ae67e))
+* **design-kit:** set a progress bar or ring to any value with setProgress ([7350596](https://github.com/Liquid-JS/lyra/commit/73505965247ffb9e0fa90a893cd1e9f8bd4bfd5e))
+* **design-kit:** take the active look off a layout's tabs with setActiveTab and tab null ([794e9f0](https://github.com/Liquid-JS/lyra/commit/794e9f0d160df30a4c7848fcda61794e594eeba2))
+
 # [22.0.0-alpha.26](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.25...v22.0.0-alpha.26) (2026-12-18)
 
 ### Features
