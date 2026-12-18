@@ -34,7 +34,8 @@ const tokens = JSON.parse(readFileSync(join(kitDir, 'tokens.json'), 'utf8')) as 
 const textExtensions = ((tokens['text']?.['$extensions'] as { 'io.github.liquid-js.lyra'?: { css?: Record<string, string> } } | undefined)?.['io.github.liquid-js.lyra']?.css ?? {})
 const api = JSON.parse(readFileSync(join(root, 'packages', 'docs', 'public', 'output.json'), 'utf8')) as { classes: ApiClass[] }
 const classes = new Map(api.classes.map((entry) => [entry.name, entry]))
-const version = (JSON.parse(readFileSync(join(root, 'packages', 'core', 'package.json'), 'utf8')) as { version: string }).version
+// The release's version, as the bundle's README has it: a package the release didn't change keeps an earlier one.
+const { version } = JSON.parse(readFileSync(join(root, 'lerna.json'), 'utf8')) as { version: string }
 
 // ---- Colour variables: the theme variable each one is ----
 
