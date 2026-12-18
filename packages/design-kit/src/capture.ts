@@ -1160,7 +1160,18 @@ for (const component of components) {
             await tab.screenshot({ path: join(screenshots, `${[component, variant].filter(Boolean).join('-').replace(/[^\w-]+/g, '-')}.png`), fullPage: true, clip, scale: 'css' })
         }
         const selectors = Object.fromEntries(Object.entries(kitSelectors).filter(([key]) => !spec?.inline?.includes(key)))
-        const captured = await tab.evaluate(read, { properties: STYLES, selectors, refs: kitRefs })
+        let captured = await tab.evaluate(read, { properties: STYLES, selectors, refs: kitRefs })
+        // A page tagged before all its parts showed, e.g. a menu's items on a machine busy with the capture, has none of
+        // the component: it's opened again, and a page that still has none stops the capture, rather than the kit
+        // losing the component's symbols.
+        for (let retry = 1; !captured.some((entry) => entry.component === component) && retry <= 2; retry++) {
+            console.warn(`${component}${variant ? ` (${variant})` : ''}: none on the page, opening it again`)
+            await open(tab, component, variant)
+            captured = await tab.evaluate(read, { properties: STYLES, selectors, refs: kitRefs })
+        }
+        if (!captured.some((entry) => entry.component === component)) {
+            throw new Error(`${component}${variant ? ` (${variant})` : ''}: its specimen page has none of it`)
+        }
         // What the theme's variables set, before the colour probes change the page.
         const inUse = await tab.evaluate(themeVariablesInUse)
         await bindAll(tab, captured, inUse, { properties: STYLES, selectors, refs: kitRefs })
