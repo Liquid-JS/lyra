@@ -45,6 +45,9 @@ There are 16 text styles, each a combination of `font-size`, `font-weight`, `lin
     `<code>`, `<kbd>` and `<samp>` take its font in their text's size
 -   **button** text style, used by buttons
 
+The classes are global, as are the text colours' above: a class of your app's own with one of their names, e.g.
+`.label` for a chart's labels, takes that style too, so name yours apart, e.g. `.note-label`.
+
 * * *
 
 ## Apply text styles classes and properties

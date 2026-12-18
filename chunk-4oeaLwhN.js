@@ -1,0 +1,1 @@
+import{t as u}from"./chunk-CAJ1iXTI.js";import"./chunk-BIZPhGtc.js";import"./chunk-C4YAq3Yx.js";import"./main-RFQPZQXC.js";export{u as LayoutWFooterComponent};

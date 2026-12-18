@@ -16,8 +16,10 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](https://li
 -   Read what a helper couldn't do in its result, as it carries on rather than throw: `setOverrides` and `placeSymbol`
     list the names they didn't find in `missing`, with the instance's overrides in `available`, and the values they
     didn't find, e.g. a style's or an icon's name, in `unknown`, an object of each override with its value, e.g. `{
-    'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`; each item
-    `placeSymbols` couldn't place has its `error`, and the others have these as `setOverrides` returns them.
+    'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`, and the names
+    that fit several overrides in `ambiguous`, with the overrides each could be, e.g. `text` on a stepper step with
+    an index and a label; each item `placeSymbols` couldn't place has its `error`, and the others have these as
+    `setOverrides` returns them.
 -   Swap an instance for another symbol with `unwrap.js` and its `symbol`, which keeps its texts and looks, rather than
     by `symbolId`.
 -   An instance inside a kit symbol keeps its size when its text changes, e.g. a stepper's steps, whose longer labels
@@ -83,9 +85,12 @@ a board or frame without scaling what's in it, or any other layer but a group, w
 '<ID>', height: 1800 })`, and `setCalendarMonth`, which sets a calendar instance to a month, with its title,
 weekdays and days, and the days in its other looks: `setCalendarMonth({ document: '<path>', layer: '<ID>', month:
 '2026-11', firstDay: 1, selected: [28], today: 27, disabled: [30] })`, and `setActiveTab`, which makes another of an
-instance's tabs the active one, e.g. a header's, by its title or its number from 1: `setActiveTab({ document:
-'<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
-text or its number from 1, as code presses any of them: `setPressed({ document: '<path>', layer: '<ID>', toggle: '60 min' })`. `setCalendarMonth`'s `marked` days get a dot, e.g. those with an event,
+instance's tabs the active one, e.g. a header's, by its title or its number from 1, or none with `tab: null`, e.g. on a
+home page that isn't a section: `setActiveTab({ document: '<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
+text or its number from 1, as code presses any of them: `setPressed({ document: '<path>', layer: '<ID>', toggle: '60 min' })`,
+and `setProgress`, which sets a progress bar or ring, or a starter with one, to a value from 0 to 100: the kit draws
+them in steps of 10, so it takes the nearest, and one that shows its value shows the one given, e.g. `37%` on the 40%
+bar: `setProgress({ document: '<path>', layer: '<ID>', value: 37 })`. `setCalendarMonth`'s `marked` days get a dot, e.g. those with an event,
 a range calendar's `range: [12, 15]` its first, last and in-between days,
 and a month whose days take six weeks the calendar's `…/6 Weeks` symbol, and four its `…/4 Weeks`, as code shows each.
 `setOverrides` sets an instance's overrides by the layers' names, as `inspect.js` names them, rather than by the IDs
@@ -94,13 +99,15 @@ stringValue': 'Inbox', 'Tag/Body layerStyle': 'Tag/Filled/Warning/Default' } })`
 variable by its name, and a picture, e.g. a `Card Media`'s or a swatch's `Image image`, by its file's path. A name
 can be the end of the layers' way where one override alone ends so, e.g. `'Label Text stringValue'` for a checkbox
 starter's `Checkbox/Medium/Checked/Label Text`, whichever look it has. `text` sets the text of an instance with
-one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`. A component's
+one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`; one with more,
+e.g. a current stepper step's index and label, takes the end of a path, `'Label Text stringValue'`. A component's
 layer names are its `parts` in `lyra-kit.json`. It lists what it couldn't find, and the
 overrides there are. It lays the instance out as its new texts and symbols need and returns its `frame`, e.g. a
 button's width after a longer label, as `placeSymbol` does: place what's beside it from that. An override set
 through Sketch's API, `override.value = …`, leaves the frame as it was until Sketch lays it out later, so a size read
-in the same script is the old one. An empty text shows nothing, e.g. `'Message Text stringValue': ''` for a field
-without a hint, where Sketch's API would keep the symbol's own. With `list: true` and no `overrides`, it returns the instance's
+in the same script is the old one. An empty text shows nothing, keeping its line, e.g. `'Description Text
+stringValue': ''` for a list item without its description, where Sketch's API would keep the symbol's own; a field
+without a hint is `Field/…/Plain`, without that line, as code lays it out. With `list: true` and no `overrides`, it returns the instance's
 overrides by those names, with their values. A slot swapped to another symbol, e.g. `'Second Action symbolID':
 'Button/Medium/Round'` in a layout's header, keeps the overrides you set inside it wherever the new symbol has a
 layer of the same name, e.g. its label and look, and the result counts them in `kept`. `makeLogo` makes your logo's

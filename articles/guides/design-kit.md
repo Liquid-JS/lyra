@@ -136,7 +136,8 @@ for its toolbar, which code shows as `nb-markdown-editor` with a form control. A
 `Alert/<Appearance>/<Status>`, are, a file
 drop as wide as its container `File Drop/…/Full Width`, and a horizontal stepper on a phone `Stepper/Horizontal/Phone/Step <n>`,
 which shows the current step's label alone. An input with an icon before or after its text, e.g. a search's magnifier, is `Form Field/…/Prefix`, `/Suffix` or
-`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A field with a textarea is `Field/…/Textarea`; a required field is
+`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A field without a hint is `Field/…/Plain`, as code gives it no
+room for one, and a field with a textarea is `Field/…/Textarea`; a required field is
 `Field/…/Required` in every state, as the app marks its label throughout; a form that marks none of its fields, e.g.
 one where every field is needed, draws them all `Optional` and says so in the hand-over, as the app then leaves the
 marker out. Keep instances attached: a detached copy no
@@ -155,7 +156,8 @@ part as its class. A
 colour variable of the design's own, e.g. `Scoreboard/Chalk`, is a CSS custom property for the app, `--scoreboard-chalk`,
 which its classes and its own CSS use.
 Styles named for a size, e.g. `Greeting/Laptop` and `Greeting/Phone`, are one class, `.acme-greeting`, that changes at
-Lyra's breakpoints: `Greeting/Tablet` is that text on a tablet's screen, not a size to use anywhere. A text that keeps
+Lyra's breakpoints: `Greeting/Tablet` is that text on a tablet's screen, not a size to use anywhere. Without one, a
+tablet's screen has the laptop's size, so the check lists `Greeting/Phone` there as a `Missing text size`. A text that keeps
 one look on every screen has a style without a size, e.g. `Price`, and one that's smaller on a laptop than a hero is,
 e.g. a page's title, a family of its own, e.g. `Page Title/Laptop` to `/Phone`. The theme has one display size, `Display`: a headline bigger than it, e.g. a site's hero, is such a
 style of your own, `Hero/Laptop` to `Hero/Phone`, named apart from the kit's styles, which `Display/…` is.
@@ -230,7 +232,8 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     `showIcons="false"` on the header's where its tabs are text. Give the page's tab the `Active` look and
     the others `Default`: its `Link` and `Link Before` take `Route Tab Link/Active` and `Route Tab Link Before/Active`,
     its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Active` starter shows. In a script,
-    `helpers.js`'s `setActiveTab` moves that look to another tab in one call. A tab's badge is drawn `danger`: give its
+    `helpers.js`'s `setActiveTab` moves that look to another tab in one call, or takes it off, for a page that isn't
+    one of the tabs, e.g. a home page. A tab's badge is drawn `danger`: give its
     `Badge` a `Badge/<Status>` style for another, e.g. `Badge/Primary`, its `badgeStatus` in code.
 -   **Tables**: a row of `Table Header Cell/…`, `Unsorted` or sorted by its column, above rows of `Table Cell/…`, or
     `Table Cell/Tag/…` for a status, whose tag you swap for its look, each by its place in the row: `First`, as many

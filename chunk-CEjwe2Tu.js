@@ -1,0 +1,1 @@
+import{t as U}from"./chunk-DIGNl-_D.js";import"./main-RFQPZQXC.js";export{U as NbPageIndicatorComponent};

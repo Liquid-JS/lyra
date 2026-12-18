@@ -1,0 +1,1 @@
+import{t as l}from"./chunk-C6XVjkN1.js";import"./chunk-D1GqCDrM.js";import"./chunk-BM7tzCH1.js";import"./chunk-DBeQ-KtJ.js";import"./main-RFQPZQXC.js";export{l as TabsetDisabledComponent};
