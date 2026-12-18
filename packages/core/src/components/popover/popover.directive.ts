@@ -31,12 +31,12 @@ let lastPopoverId = 0
  *
  * @stacked-example(Showcase, popover/popover-showcase.component)
  *
- * A template:
+ * A template, with `nbPopoverContext` as its `$implicit` context, e.g. the item it's about:
  *
  * ```html
- * <button [nbPopover]="templateRef"></button>
- * <ng-template #templateRef>
- *   <span>Hello, Popover!</span>
+ * <button [nbPopover]="templateRef" [nbPopoverContext]="item"></button>
+ * <ng-template #templateRef let-item>
+ *   <span>{{ item.name }}</span>
  * </ng-template>
  * ```
  * ### Installation
@@ -57,7 +57,8 @@ let lastPopoverId = 0
  * <button [nbPopover]="MyPopoverComponent"></button>
  * ```
  *
- * A template gets `nbPopoverContext` as its `$implicit` context, a component as its inputs.
+ * A component gets `nbPopoverContext` as its inputs. `popover-padding` pads a text: a template or a component brings
+ * its own, e.g. an `nb-card`'s body.
  *
  * A text:
  *

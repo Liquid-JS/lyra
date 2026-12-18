@@ -1391,6 +1391,11 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     'popover': {
         name: 'Popover',
         page: 'Feedback',
+        code: {
+            notes: [
+                'A popover with content of your own, e.g. a card, is `[nbPopover]` with an `ng-template`, whose `let-` variable takes `nbPopoverContext` as it is, e.g. `[nbPopoverContext]="item"` and `let-item`, not `{ $implicit: item }`. `popover-padding` pads a popover\'s text only: a template brings its own, e.g. an `nb-card`\'s body.'
+            ]
+        },
         board: 'Popovers',
         symbol: {},
         style: [],
