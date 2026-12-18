@@ -1,1 +1,0 @@
-import{t as b}from"./chunk-BLmi8_nU.js";import"./main-UIM7G65U.js";export{b as TemplateWindowComponent};

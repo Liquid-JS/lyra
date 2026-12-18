@@ -1,1 +1,0 @@
-import{t as h}from"./chunk-B_Kw-0J6.js";import"./chunk-D3MRTq-R.js";import"./chunk-B8cjnivg.js";import"./main-UIM7G65U.js";export{h as LayoutSidebarSubheaderComponent};

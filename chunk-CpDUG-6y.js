@@ -1,1 +1,0 @@
-import{t as P}from"./chunk-C3TE60fY.js";import"./chunk-CwkbWzs6.js";import"./chunk-CXshmvFv.js";import"./main-UIM7G65U.js";export{P as ChatCustomMessageComponent};

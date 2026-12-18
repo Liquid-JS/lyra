@@ -10,7 +10,7 @@ design into Angular.
 
 ## Get the kit
 
-<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.25/Lyra-design-kit.zip">Download the design kit</a></p>
+<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.26/Lyra-design-kit.zip">Download the design kit</a></p>
 
 `Lyra-design-kit.zip` is one folder with everything the kit needs, and a README that says what each file is and where
 to start:
@@ -25,7 +25,7 @@ to start:
 
 Each Lyra release has the kit as it is at that version, on its [GitHub release](https://github.com/Liquid-JS/lyra/releases),
 with `lyra-kit.json` and `tokens.json` on their own too, for tools that fetch them. The button downloads the kit for
-22.0.0-alpha.25, the version these docs are for, from [v22.0.0-alpha.25](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.25).
+22.0.0-alpha.26, the version these docs are for, from [v22.0.0-alpha.26](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.26).
 
 The kit is free to use under the MIT License, as Lyra is. The Lyra name and icon aren't part of it: a kit or product
 made from it may say it's based on Lyra, but not use them as its own. `LICENSE.txt` has the licence in full, with the
@@ -312,6 +312,10 @@ each, e.g. `Range: Sunday Pot`, or make it a symbol of your own.
     grows with its text, as an alert without a `size` does in code.
 -   **A card or an accordion you composed has square corners**: apply the theme again; it rounds the cards and accordions
     composed since.
+-   **A control can't be seen on the page**, e.g. a filled basic select or button: its fill and border are
+    `color-basic-default`, which is the page's colour in the default theme, as in code. Use its `Outline` look, put it
+    on a card, or give the page or the look another shade in the theme; Lyra › Check design lists those it finds as
+    `Not seen`.
 -   **What's in a frame scaled when a script resized it**: setting a frame's `frame` scales its layers; resize it with
     `helpers.js`'s `resizeLayer`, which keeps them as they are.
 -   **A text in a symbol of your own went back to a kit style's look**, e.g. centred initials, after the theme or an

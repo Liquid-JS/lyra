@@ -1,1 +1,0 @@
-import{B as Gt}from"./main-UIM7G65U.js";var i=[Gt()];export{i as providers};

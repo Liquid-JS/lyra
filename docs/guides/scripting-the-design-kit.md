@@ -59,7 +59,10 @@ the design's Check page, which `board: false` leaves out, and every finding in i
 scripts do, the counts by kind and 50 rows at a time, as the Check page lists them, e.g. one row for a symbol of your
 own on every screen, with its count, boards and first layers' IDs, so they fit a tool's reply: `kind` lists one kind's,
 e.g. `'Own drawing'`, `offset` the page from the `next` it gave, `each: true` the findings one by one, and
-`again: false` the last check's, without checking again. Its `mirror.js` is Lyra › Mirror for right to
+`again: false` the last check's, without checking again. A big design's check can outlast a run-code tool's timeout,
+and Sketch runs nothing else until it's done: meanwhile a terminal reads where it is, `defaults read
+com.bohemiancoding.sketch3 lyra-check-progress`, the `board` it's on as its `step` of the boards, then the `Check page`,
+then when it `finished`, or its `error`; then `again: false` lists what it found. Its `mirror.js` is Lyra › Mirror for right to
 left, for the screens you name: `require('…/mirror.js')({ document: '<path>', boards: ['Home · Phone'] })`. Its
 `unwrap.js` is Lyra › Unwrap starters, for the layers you name, and swaps each for `symbol` with its look:
 `require('…/unwrap.js')({ document: '<path>', layers: ['<ID>'], symbol: 'Tag/Small/Plain' })`, or a symbol named short

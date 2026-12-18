@@ -1,0 +1,1 @@
+import{l as xu,s as mu}from"./chunk-BuDJdPYN.js";import"./main-46N76XCF.js";var e=[xu(...mu)];export{e as providers};

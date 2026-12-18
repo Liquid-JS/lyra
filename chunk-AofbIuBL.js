@@ -1,1 +1,0 @@
-import{i as _u,l as xu}from"./chunk-Cw4UvMvp.js";import"./main-UIM7G65U.js";var e=[xu(..._u)];export{e as providers};

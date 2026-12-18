@@ -312,6 +312,10 @@ each, e.g. `Range: Sunday Pot`, or make it a symbol of your own.
     grows with its text, as an alert without a `size` does in code.
 -   **A card or an accordion you composed has square corners**: apply the theme again; it rounds the cards and accordions
     composed since.
+-   **A control can't be seen on the page**, e.g. a filled basic select or button: its fill and border are
+    `color-basic-default`, which is the page's colour in the default theme, as in code. Use its `Outline` look, put it
+    on a card, or give the page or the look another shade in the theme; Lyra › Check design lists those it finds as
+    `Not seen`.
 -   **What's in a frame scaled when a script resized it**: setting a frame's `frame` scales its layers; resize it with
     `helpers.js`'s `resizeLayer`, which keeps them as they are.
 -   **A text in a symbol of your own went back to a kit style's look**, e.g. centred initials, after the theme or an
