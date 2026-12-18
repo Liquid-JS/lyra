@@ -57,7 +57,8 @@ e.g. `symbols`; read it before running other scripts on the document. A run star
 one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing
 keeps the result before it, with `checkedAgain`. Its `check.js` is Lyra › Check design:
 `require('…/check.js')({ document: '<path>' })` lists what a design does beyond the kit and its theme, and puts it on
-the design's Check page, which `board: false` leaves out, and every finding in its `lyra-check` setting. It returns, as JSON text, as the plugin's other
+the design's Check page, which `board: false` leaves out, and every finding in its `lyra-check` setting: first what may
+be a slip, e.g. a colour not linked to a colour variable, then what's the design's own, e.g. its text styles. It returns, as JSON text, as the plugin's other
 scripts do, the counts by kind and 50 rows at a time, as the Check page lists them, e.g. one row for a symbol of your
 own on every screen, with its count, boards and first layers' IDs, so they fit a tool's reply: `kind` lists one kind's,
 e.g. `'Own drawing'`, `offset` the page from the `next` it gave, `each: true` the findings one by one, and

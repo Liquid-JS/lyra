@@ -1501,6 +1501,11 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
         }
     }
 
+    // What may be a slip first, e.g. a colour not linked to a colour variable, which a few rows list, then what the
+    // design adds on purpose, e.g. its own text styles, which can be hundreds.
+    const kindRank = (kind: string) => (KIND_ORDER.includes(kind) ? KIND_ORDER.indexOf(kind) : KIND_ORDER.length)
+    findings.sort((a, b) => kindRank(a.kind) - kindRank(b.kind))
+
     if (options.board !== false) {
         showProgress({ phase: 'Check page' })
         writeCheckPage(doc, findings)
@@ -1517,6 +1522,25 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
     sketch.Settings.setDocumentSettingForKey(doc, 'lyra-check', stored)
     return pageOf(stored, options)
 }
+
+/** The kinds of findings in the order the Check page lists them: what may be a slip, then the design's own. */
+const KIND_ORDER = [
+    'Colour',
+    'Text without a style',
+    'Missing text size',
+    'Text by size',
+    'Page padding',
+    'Detached',
+    'Changed symbol',
+    'Instance style',
+    'No name',
+    'Own colour variable',
+    'Own component',
+    'Composed',
+    'Chart',
+    'Own text style',
+    'Own drawing'
+]
 
 /** A check's findings as the document keeps them, with the rows its Check page lists them in. */
 interface StoredCheck {
