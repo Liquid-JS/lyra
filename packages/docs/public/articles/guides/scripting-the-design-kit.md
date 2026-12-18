@@ -121,6 +121,10 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
 
 -   Resizing a frame scales what's in it, unless it's a stack or its layers are pinned: size a board before you place
     layers in it, or resize it after with `helpers.js`'s `resizeLayer`, which keeps its layers as they are.
+-   A frame clips what's in it, as a board does: `frame.clipsContents = false` lets it show past its edges, e.g. a
+    picture that bleeds into the page's margin.
+-   Round a layer's corners with `style.corners.radii`, e.g. `[8, 8, 0, 0]` for its top ones, from the top left
+    clockwise: setting `style.corners` to an object, e.g. `{ radius: 8 }`, throws.
 -   Find a document by its path, never by what's selected or its ID: a copy of a file has the same ID, so with the
     design and a copy of it open, an ID names either. Sketch gives a path encoded, e.g. a space as `%20`, so decode it,
     `decodeURIComponent(String(doc.path))`, and a file in `/tmp` as `/tmp/…` or `/private/tmp/…`; the kit's scripts

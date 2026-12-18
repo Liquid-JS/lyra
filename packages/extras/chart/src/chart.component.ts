@@ -77,7 +77,9 @@ export const NB_PIE_CHART_PARTS: ChartComponentLike[] = [
 
 /**
  * Registers the chart.js controllers, elements, scales and plugins an app's charts use, so the rest stays out of its
- * bundle; `provideNbCharts(...registerables)` registers all of them.
+ * bundle; `provideNbCharts(...registerables)` registers all of them. In the `providers` of a route in a routes file
+ * that `loadChildren` loads, rather than the app's, chart.js loads with that route alone, e.g. a reports page, and
+ * stays out of the app's first load.
  *
  * ```ts
  * bootstrapApplication(AppComponent, {

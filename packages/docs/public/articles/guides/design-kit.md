@@ -55,7 +55,9 @@ agents that design through Sketch's plugin API the kit's scripts in [Scripting t
 -   **Colour variables**: the theme's colours, named by what they're for. `Palette/Primary/500` is
     `--color-primary-500`, `State/Primary/Hover` is `--color-primary-hover`, `Background/Basic/2` is
     `--background-basic-color-2`, `Text/Hint` is `--text-hint-color`, and `Text/Control/Warning`, the text on a warning
-    fill, is `--text-control-warning-color`.
+    fill, is `--text-control-warning-color`. A colour with states names them, e.g. `Text/Primary/Default` and
+    `Text/Primary/Hover`, where `Text/Basic` and `Text/Hint` have none: `jq -r '.variables | keys[]' lyra-kit.json`
+    lists them all, and `.variables["Text/Hint"].css` gives one's CSS variable.
 -   **Text styles**: the theme's typography in each text colour, such as `Heading/H1/Basic` or `Caption/C1/Hint`, a
     `Display` size above the headings and `Code` in the theme's third typeface, and components' own fonts, such as
     `Input Text/Medium/Hint`, or a menu's `Menu Text/…`, which `menu-text-*` sets apart, e.g. in a site's display font.
@@ -94,7 +96,7 @@ change it in its overrides:
 -   **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
     phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon
     placed on its own is drawn in `Text/Basic`: its `Path`'s colour is an override, any colour variable, e.g.
-    `Text/Primary`, as an `<nb-icon>` takes the colour of the text around it.
+    `Text/Primary/Default`, as an `<nb-icon>` takes the colour of the text around it.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -204,6 +206,9 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     own: draw your page with `Site Layout/Phone`, then place `Menu Open` over it, the same size and place. For more
     sections, swap its last row for `…/Text/Default` and place rows of your own under it, the last one `…/Last`, on a
     rectangle with the `Site Layout Menu` layer style, as wide as the menu and as tall as they are.
+    The header is as tall on every size, the theme's `header-height`, 72 px in Default, even where it has the page's
+    colour and no shadow, which hides where it ends: start the page under the layout's `Header` layer, whose frame
+    shows it, as the check's `Page padding` reports a page drawn closer.
     On a phone, the menu button follows the calls to action, at the header's end, as it does in code. The header's parts keep their sizes, so a wide logo on a
     tablet runs the sections into the actions: give the tablet a smaller logo, a symbol of its own made with
     `makeLogo`'s `height`, or shorter titles. The footer grows with its texts, e.g. links that wrap in your font, and
@@ -275,7 +280,9 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     `Accordion`, `Page Indicator` and `Button Group` symbols show one of each. In code, the accordion draws its items' corners and
     dividers, the indicator its dots, and the group joins its buttons: the check names each with its inputs. Anything
     else, e.g. a strip of dates, draw as your design needs: the check names the Lyra components closest to it.
--   **Charts**: draw them as you like, with Sketch's own tools, in a frame named `Chart`, e.g. `Chart: visits`.
+-   **Charts**: draw them as you like, with Sketch's own tools, in a frame named `Chart`, e.g. `Chart: visits`. A
+    drawing that shows data but isn't a chart, e.g. a pictogram of a hundred tiles or a progress track, is one of your
+    own: name it for what it is, e.g. `Roof: standings`, not `Chart`, and the check lists it as your own drawing.
     `Chart Mark/…` has a style for each mark in each status, which follows the theme's `chart-*` variables as code draws
     them: bars in `Chart Mark/Bar/Primary`, the area under a line in `Chart Mark/Area/…`, grid lines in
     `Chart Mark/Grid/Basic`, and labels in `Chart Mark Text/…`. A line, straight or curved, is a path in
