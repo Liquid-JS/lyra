@@ -209,6 +209,10 @@ With the design read and `lyra-kit.json` at hand:
 -   Use Lyra's component for every kit symbol in the design, with the inputs the steps above give; don't rebuild one
     from plain elements.
 -   Use the theme's CSS variables for colours and typography that have a variable or a text style, never their values.
+-   Name your own classes apart from Lyra's typography and text colour classes, which are global: `.h1` to `.h6`,
+    `.subtitle`, `.subtitle-2`, `.paragraph`, `.paragraph-2`, `.caption`, `.caption-2`, `.label`, `.code` and
+    `.text-*`, e.g. `.halt-label` rather than `.label`. They're for templates: a component's styles, which Angular
+    builds apart, can't `@extend` them, and take a style's CSS variables instead, e.g. `var(--text-label-font-size)`.
 -   Lay out the screen with the frames' positions and spacing, as CSS layout around the components.
 -   Set what a component's `notes` say it needs to look as drawn, e.g. a badge's `position`.
 -   Read the component's `docs` page for inputs and content the design doesn't show.
