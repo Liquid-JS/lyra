@@ -341,6 +341,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         code: {
             notes: [
                 'The flag is the number\'s country\'s, from its calling code or the input\'s `country`, e.g. `country="GB"`: its `Flag` layer takes another country\'s symbol, e.g. `Flag/GB`, as the number the design shows has.',
+                'The field shows a number of a known country in that country\'s own format, without its calling code, which the flag stands for, e.g. 55 1234 5678 with Mexico\'s flag for +52 55 1234 5678: draw it so.',
                 'Code checks the number, so a sample number must be one its country gives out, e.g. +44 7400 123456: one set aside for films, e.g. 07700 900xxx in the UK, is refused as invalid, and some UK-looking numbers are another country\'s, e.g. 07911 123456, Guernsey\'s.'
             ]
         },
