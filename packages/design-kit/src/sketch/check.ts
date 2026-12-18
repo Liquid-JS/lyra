@@ -1178,6 +1178,67 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
      * dates cross a new year, e.g. December's and January's, those without a year on the design's other side are in
      * the year beside it.
      */
+    /**
+     * The text styles of the kit's components' texts on each size of a screen, its boards named alike but for the size,
+     * e.g. `The Residency · Laptop` and `The Residency · Phone`: a part whose styles on one size share none with
+     * another's, e.g. an accordion item's `Title` in H5 and H6, is one finding, as the app sets it by the screen's
+     * width. Parts in some of the same styles on each, e.g. cards of several kinds, aren't.
+     */
+    function checkTextBySize(screens: sketch.Layer[]) {
+        const SIZES = /^(laptop|desktop|tablet|phone|mobile)$/i
+        const screenOf = (board: sketch.Layer) =>
+            board.name
+                .split(' · ')
+                .filter((part) => !SIZES.test(part.trim()))
+                .join(' · ')
+        const sizes = new Map<string, sketch.Layer[]>()
+        for (const board of screens) {
+            sizes.set(screenOf(board), [...(sizes.get(screenOf(board)) ?? []), board])
+        }
+        for (const same of [...sizes.values()].filter((group) => group.length > 1)) {
+            // Each board's styles by component and part, e.g. `Accordion Item › Title`, with an instance to point at.
+            const styles = same.map((board) => {
+                const found = new Map<string, { styles: Set<string>, layer: sketch.Layer }>()
+                for (const instance of sketch.find('SymbolInstance', board) as sketch.SymbolInstance[]) {
+                    const component = instance.master ? kitSymbols[unmirrored(instance.master.name)] : undefined
+                    if (!component || instance.hidden) {
+                        continue
+                    }
+                    for (const override of instance.overrides) {
+                        if (override.property !== 'textStyle' || override.affectedLayer.hidden) {
+                            continue
+                        }
+                        const style = doc.getSharedTextStyleWithID(override.value)?.name
+                        const key = `${component} › ${override.affectedLayer.name.replace(/ \d+$/, '')}`
+                        if (style) {
+                            const entry = found.get(key) ?? { styles: new Set<string>(), layer: instance }
+                            entry.styles.add(style)
+                            found.set(key, entry)
+                        }
+                    }
+                }
+                return { board, found }
+            })
+            const keys = new Set(styles.flatMap(({ found }) => [...found.keys()]))
+            for (const key of keys) {
+                const on = styles.filter(({ found }) => found.has(key)).map(({ board, found }) => ({ board, entry: found.get(key) as { styles: Set<string>, layer: sketch.Layer } }))
+                // Two sizes that share no style, e.g. H5 on the laptop's and the tablet's and H6 on the phone's.
+                const apart = on.some(({ entry }, index) => on.some((other, at) => at > index && ![...entry.styles].some((style) => other.entry.styles.has(style))))
+                if (!apart) {
+                    continue
+                }
+                const [component = '', part = ''] = key.split(' › ')
+                const bySize = on.map(({ board, entry }) => `${[...entry.styles].join(' and ')} on ${board.name} (${Math.round(board.frame.width)} px)`)
+                add(
+                    'Text by size',
+                    on[on.length - 1]?.entry.layer ?? same[0],
+                    `${component}'s ${part} in ${bySize.join(', ')}`,
+                    `The ${component.toLowerCase()}'s text set by the screen's width in code: the other style's \`css\` variables from lyra-kit.json's textStyles, on its part, in a media query between the boards' widths, e.g. \`@media (max-width: 575.98px)\` for a phone's.`
+                )
+            }
+        }
+    }
+
     function checkWeekdays() {
         const texts: Array<{ text: string, layer: sketch.Layer }> = []
         const collectTexts = (layer: sketch.Layer) => {
@@ -1354,6 +1415,12 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
     })
     boards.filter((board) => board.type === 'Artboard').forEach(checkPagePadding)
     showProgress({ phase: 'design' })
+
+    // A component's text in one text style on a screen's laptop board and another on its phone's, e.g. an accordion's
+    // titles in H5 and H6: code changes it by the screen's width, which a developer only finds in the overrides.
+    if (!isKitDocument) {
+        checkTextBySize(boards.filter((board) => board.type === 'Artboard'))
+    }
 
     // Dates with their weekdays, e.g. "Tuesday 2 December": an app works them out, so one the design's year doesn't have
     // on that weekday can't be shown as drawn.
