@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.26](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.25...v22.0.0-alpha.26) (2026-12-18)
+
+### Bug Fixes
+
+* **design-kit:** capture the menu items once their menus show them ([549843c](https://github.com/Liquid-JS/lyra/commit/549843cc8e1c9c38887bec33c34d17fbff9e91cf))
+* **design-kit:** say that a table's rows come from column and row definitions ([cb0e396](https://github.com/Liquid-JS/lyra/commit/cb0e396c46bdaf3c1bf37aea43b9926e21485c26))
+* **design-kit:** size the Theme board's texts to their wrapped lines ([01897db](https://github.com/Liquid-JS/lyra/commit/01897dbdf31285f41ab32e1b450170d947f4a360))
+
+### Features
+
+* **design-kit:** find a component's text styled differently on a screen's sizes ([c271e08](https://github.com/Liquid-JS/lyra/commit/c271e08912648fec670aa4887ccc52af637ac04a))
+* **design-kit:** find controls filled with the colour they're on ([2812a02](https://github.com/Liquid-JS/lyra/commit/2812a02c02fe2b3ccbd16b7ea6761138bfc466be))
+* **design-kit:** give the sizes and spacing of shapes a design repeats ([84daaaf](https://github.com/Liquid-JS/lyra/commit/84daaaf7d56d28166e0859222f909214b86b2bca))
+* **design-kit:** show a design check's progress ([82a3ca4](https://github.com/Liquid-JS/lyra/commit/82a3ca4ece57eec90cc9f8054cacc00ef952ec05))
+
 # [22.0.0-alpha.25](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.24...v22.0.0-alpha.25) (2026-12-18)
 
 ### Bug Fixes

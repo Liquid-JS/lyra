@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.26](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.25...v22.0.0-alpha.26) (2026-12-18)
+
+### Features
+
+* **design-kit:** find controls filled with the colour they're on ([2812a02](https://github.com/Liquid-JS/lyra/commit/2812a02c02fe2b3ccbd16b7ea6761138bfc466be))
+* **design-kit:** show a design check's progress ([82a3ca4](https://github.com/Liquid-JS/lyra/commit/82a3ca4ece57eec90cc9f8054cacc00ef952ec05))
+
 # [22.0.0-alpha.25](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.24...v22.0.0-alpha.25) (2026-12-18)
 
 ### Bug Fixes

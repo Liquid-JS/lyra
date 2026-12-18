@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.26](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.25...v22.0.0-alpha.26) (2026-12-18)
+
+### Bug Fixes
+
+* **design-kit:** capture the menu items once their menus show them ([549843c](https://github.com/Liquid-JS/lyra/commit/549843cc8e1c9c38887bec33c34d17fbff9e91cf))
+
 # [22.0.0-alpha.25](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.24...v22.0.0-alpha.25) (2026-12-18)
 
 **Note:** Version bump only for package playground
