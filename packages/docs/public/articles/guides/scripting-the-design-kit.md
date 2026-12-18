@@ -74,7 +74,9 @@ icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label
 starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
 label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to }] }`, each one's `id`, the `was` of
 the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
-Update from kit: `require('…/update.js')({ document: '<path>' })`. Its `helpers.js` has `placeSymbol`, which places a
+Update from kit: `require('…/update.js')({ document: '<path>' })`; a big design's update can outlast the tool's
+timeout too, and `defaults read com.bohemiancoding.sketch3 lyra-update-progress` reads its `phase` meanwhile, then
+when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `helpers.js` has `placeSymbol`, which places a
 symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
 document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
 { 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet, and

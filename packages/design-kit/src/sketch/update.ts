@@ -13,7 +13,8 @@ import { childrenOf, documentName, fileFormatOf, openDocument } from './document
  * locked, gives its layers and overrides another copy of that kit style that's up to date, where the design has one,
  * e.g. one a symbol of the kit brought; those that still differ are counted in `stylesFromMenu`, with a `note`, and
  * those whose library Sketch doesn't have, in `stylesWithoutLibrary`. The result is
- * the design's `lyra-update-result` setting too, with when it `finished`, as a big design takes a while.
+ * the design's `lyra-update-result` setting too, with when it `finished`, as a big design takes a while; while it runs,
+ * `defaults read com.bohemiancoding.sketch3 lyra-update-progress` reads its `phase` from a terminal.
  */
 export function updateFromKit(options: UpdateOptions): Promise<string> {
     const doc = openDocument(options.document)
@@ -27,6 +28,21 @@ export function updateFromKit(options: UpdateOptions): Promise<string> {
 }
 
 function syncWithKit(doc: sketch.Document): string {
+    // Where the update is, in Sketch's own settings, which a terminal reads while Sketch is busy with it, as no script
+    // runs then.
+    const run = { document: decodeURIComponent(String(doc.path)), started: new Date().toISOString() }
+    const showProgress = (state: object) => sketch.Settings.setGlobalSettingForKey('lyra-update-progress', { ...run, ...state, at: new Date().toISOString() })
+    try {
+        const result = syncSymbolsAndStyles(doc, showProgress)
+        showProgress({ finished: new Date().toISOString() })
+        return result
+    } catch (error) {
+        showProgress({ error: String(error), finished: new Date().toISOString() })
+        throw error
+    }
+}
+
+function syncSymbolsAndStyles(doc: sketch.Document, showProgress: (state: object) => void): string {
     const counts = { symbols: 0, layerStyles: 0, textStyles: 0 }
     const fromMenu = new Set<string>()
     // Whether Sketch had no document window in front for a sync, e.g. with the Mac's screen locked.
@@ -36,6 +52,7 @@ function syncWithKit(doc: sketch.Document): string {
     // synced can bring new copies of the kit's symbols it holds, which the next pass syncs, until one changes nothing.
     const synced = new Set<string>()
     for (let pass = 0; pass < 4; pass++) {
+        showProgress({ phase: 'symbols', pass: pass + 1 })
         let changed = false
         for (const symbol of doc.getSymbols().filter((candidate) => candidate.getLibrary())) {
             const before = sortedJson(fileFormatOf(symbol).layers)
@@ -133,8 +150,10 @@ function syncWithKit(doc: sketch.Document): string {
             fromMenu.add(shared.name)
         }
     }
+    showProgress({ phase: 'styles' })
     doc.sharedLayerStyles.forEach((shared) => update(shared, 'layerStyles'))
     doc.sharedTextStyles.forEach((shared) => update(shared, 'textStyles'))
+    showProgress({ phase: 'colours' })
     const colours = updateColours(doc)
     doc.processPendingChanges()
     const notes = [
