@@ -2544,7 +2544,7 @@ __metadata:
     "@angular/core": ^22.0.0
     "@angular/forms": ^22.0.0
     "@angular/router": ^22.0.0
-    "@liquid-js/lyr-core": ^22.0.0-alpha.0
+    "@liquid-js/lyr-core": ^22.0.0
     rxjs: ^6.5.3 || ^7.4.0
   languageName: unknown
   linkType: soft
@@ -2572,7 +2572,7 @@ __metadata:
   resolution: "@liquid-js/lyr-date-fns@workspace:packages/date-fns"
   peerDependencies:
     "@angular/core": ^22.0.0
-    "@liquid-js/lyr-core": ^22.0.0-alpha.0
+    "@liquid-js/lyr-core": ^22.0.0
     date-fns: ^4.4.0
   languageName: unknown
   linkType: soft
@@ -2585,7 +2585,7 @@ __metadata:
     "@angular/core": ^22.0.0
     "@angular/forms": ^22.0.0
     "@angular/platform-browser": ^22.0.0
-    "@liquid-js/lyr-core": ^22.0.0-alpha.0
+    "@liquid-js/lyr-core": ^22.0.0
     "@liquid-js/qr-code-styling": ^5.7.0
     "@liquid-js/qrcode-generator": ^1.1.0
     "@liquid-js/underflow": ^4.1.0
@@ -2655,7 +2655,7 @@ __metadata:
     "@angular/core": ^22.0.0
     "@angular/fire": ^22.0.0
     "@angular/router": ^22.0.0
-    "@liquid-js/lyr-auth": ^22.0.0-alpha.0
+    "@liquid-js/lyr-auth": ^22.0.0
     firebase: ^13.4.0
     rxjs: ^6.5.3 || ^7.4.0
   languageName: unknown
@@ -2667,7 +2667,7 @@ __metadata:
   peerDependencies:
     "@angular/common": ^22.0.0
     "@angular/core": ^22.0.0
-    "@liquid-js/lyr-core": ^22.0.0-alpha.0
+    "@liquid-js/lyr-core": ^22.0.0
   languageName: unknown
   linkType: soft
 
@@ -2677,7 +2677,7 @@ __metadata:
   peerDependencies:
     "@angular/common": ^22.0.0
     "@angular/core": ^22.0.0
-    "@liquid-js/lyr-core": ^22.0.0-alpha.0
+    "@liquid-js/lyr-core": ^22.0.0
     moment: ^2.22.0
   languageName: unknown
   linkType: soft

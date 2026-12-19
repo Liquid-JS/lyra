@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.28...v22.0.0) (2026-12-19)
+
+**Note:** Version bump only for package docs
+
 # [22.0.0-alpha.28](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.27...v22.0.0-alpha.28) (2026-12-19)
 
 ### Bug Fixes
