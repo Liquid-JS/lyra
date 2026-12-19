@@ -823,3 +823,7 @@ the app's repository beside its pages.
 - `url`: `string` — A plain `href` in place of `route`, e.g. a page outside the app. The tab opens it as any link does, in the tab row and in the menu the tabs fold into, and is never the active tab; the `routerLink` options don't apply to it.
 
 This page on the web: https://liquid-js.github.io/lyra/components/navigation/tabs/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

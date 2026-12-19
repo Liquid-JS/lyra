@@ -2,6 +2,10 @@
 
 > An Angular UI library: components, themes as CSS variables, authentication and security, and a design kit for Sketch. Each page of its docs is here as Markdown, with its examples' code and its API.
 
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.
+
 ---
 
 # What is Lyra?

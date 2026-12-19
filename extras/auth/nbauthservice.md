@@ -21,3 +21,7 @@ go through it rather than a strategy.
 - `resetPassword(strategyName: string, data: unknown): Observable<NbAuthResult>` — Sets a new password with the strategy, from `data`, e.g. the reset password form's.
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbauthservice/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

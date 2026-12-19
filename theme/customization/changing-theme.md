@@ -87,3 +87,7 @@ The current theme is also a signal, `themeService.theme()`, which templates, `co
 -   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
 
 This page on the web: https://liquid-js.github.io/lyra/theme/customization/changing-theme/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

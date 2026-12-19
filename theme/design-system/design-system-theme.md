@@ -247,3 +247,7 @@ without the others. Fields show focus with their border instead.
 -   [Dark Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme.md)
 
 This page on the web: https://liquid-js.github.io/lyra/theme/design-system/design-system-theme/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

@@ -9,3 +9,7 @@ It gives the theme as a Sass theme to register and as plain CSS, the component d
 To write a theme by hand instead, see [Create custom theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md), [Enable customizable theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md) and [Component defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md).
 
 This page on the web: https://liquid-js.github.io/lyra/theme/theme-editor/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

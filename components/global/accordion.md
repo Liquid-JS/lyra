@@ -358,3 +358,7 @@ template is created when the item is first expanded, and kept from then on; on t
 - `init`: `WritableSignal<boolean>` — Whether the `nbAccordionItemBodyContent` is rendered: since the item was first expanded, or on the server with the accordion's `renderOnServer`, which the browser's first render leaves out again until it's expanded.
 
 This page on the web: https://liquid-js.github.io/lyra/components/global/accordion/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

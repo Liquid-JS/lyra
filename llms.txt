@@ -13,6 +13,10 @@ Start with the install guide and the components' pages. A component's page has i
 - Tools in the browser: the [theme editor](https://liquid-js.github.io/lyra/theme/theme-editor/) makes a theme and exports it as Sass, CSS variables or for the design kit; the [playground](https://liquid-js.github.io/lyra/playground/) has every component's stories
 - Every page below in one file: [llms-full.txt](https://liquid-js.github.io/lyra/llms-full.txt)
 
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.
+
 ## Docs: Getting Started
 
 - [What is Lyra?](https://liquid-js.github.io/lyra/docs/getting-started/what-is-lyra.md): Lyra is an Angular UI library with a design system of its own:

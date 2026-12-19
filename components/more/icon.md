@@ -187,3 +187,7 @@ icons it shows, and hands them to the browser with the page, so they show there 
 - `setDefaultPack(name: string): void` — Makes a registered pack the one icons are taken from when no pack is named; throws when it isn't registered.
 
 This page on the web: https://liquid-js.github.io/lyra/components/more/icon/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

@@ -1112,3 +1112,7 @@ Marks content of an `nb-form-field` to show before its control, e.g. an icon.
 Marks content of an `nb-form-field` to show after its control, e.g. a button that shows a password.
 
 This page on the web: https://liquid-js.github.io/lyra/components/forms/input/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

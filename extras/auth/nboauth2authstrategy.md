@@ -106,3 +106,7 @@ sign-in this browser didn't start can't complete. Both are kept in `sessionStora
 - `static setup(options: NbOAuth2AuthStrategyOptions): [NbAuthStrategyClass, NbOAuth2AuthStrategyOptions]`
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

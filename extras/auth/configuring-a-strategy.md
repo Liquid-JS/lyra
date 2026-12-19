@@ -124,3 +124,7 @@ By default `resetPass` is a `PUT` and `logout` a `DELETE`; an API that accepts o
 -   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
 
 This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.

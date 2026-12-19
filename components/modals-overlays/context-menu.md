@@ -397,3 +397,7 @@ The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
 - `context-menu-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
 
 This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/
+
+## Search
+
+This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_796be5ffa84b122f12ae5169&query=<URL-encoded question>`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.
