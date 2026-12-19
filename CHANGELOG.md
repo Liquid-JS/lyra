@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [22.0.0-alpha.28](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.27...v22.0.0-alpha.28) (2026-12-19)
+
+### Bug Fixes
+
+* **design-kit:** read a design's corners and tilt from its file, leaving it as it was ([75a63db](https://github.com/Liquid-JS/lyra/commit/75a63db2e80e8668e8d2497cf691ed5d09745fed))
+* **design-kit:** write a drawing with a picture in it as PNG, not as a much larger SVG ([ff8e655](https://github.com/Liquid-JS/lyra/commit/ff8e6558223a23cae5346e6a3aa05d771426b024))
+
+### Features
+
+* **design-kit:** list what may be a slip first on a design's Check page ([021b91d](https://github.com/Liquid-JS/lyra/commit/021b91d70b6b0e856f1d93c3dc6c832f48345c78))
+* **design-kit:** show where update.js is, as the theme and the check do ([fca78c5](https://github.com/Liquid-JS/lyra/commit/fca78c5b8551789ad9b08b5471baf96fa6303969))
+
 # [22.0.0-alpha.27](https://github.com/Liquid-JS/lyra/compare/v22.0.0-alpha.26...v22.0.0-alpha.27) (2026-12-18)
 
 ### Bug Fixes
