@@ -5,7 +5,7 @@ import type { NgdPlaygroundData } from '../../packages/docs/src/app/playground/p
 import { docsPages } from '../../packages/docs/src/pages.ts'
 import { structure } from '../../packages/docs/src/structure.ts'
 import { PLAYGROUND_COMPONENTS, type ComponentLink } from '../../packages/playground/src/app/playground-components.ts'
-import { writeMarkdown } from './markdown.ts'
+import { CONTEXT7_ASK, writeMarkdown } from './markdown.ts'
 
 /**
  * Runs after `ng build docs`, which prerenders the home page and every docs page into its own index.html:
@@ -151,6 +151,7 @@ function redirect(url: string): string {
     <title>Redirecting</title>
     <meta http-equiv="refresh" content="0; url=${url}">
     <link rel="canonical" href="${url}">
+    <meta name="context7-site-verification" content="${CONTEXT7_ASK}">
 ${hasMarkdown ? `    <link rel="alternate" type="text/markdown" href="${asMarkdown}">\n` : ''}  </head>
   <body>
     <pre>Redirecting to <a href="${url}">${url}</a>

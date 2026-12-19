@@ -55,6 +55,18 @@ function resources(siteUrl: string): string[] {
     ]
 }
 
+/**
+ * Context7's search over the docs, which an agent can ask a question: the site's key, which also verifies the site with
+ * the tag in its pages' heads, and the section llms.txt has after its resources, llms-full.txt after its title and each
+ * page's Markdown at its end.
+ */
+export const CONTEXT7_ASK = 'ask_796be5ffa84b122f12ae5169'
+const SEARCH = [
+    '## Search',
+    '',
+    `This site has a search endpoint: \`https://context7.com/api/v2/ask?siteKey=${CONTEXT7_ASK}&query=<URL-encoded question>\`. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.`
+].join('\n')
+
 const FENCES: Record<string, string> = { '.ts': 'ts', '.html': 'html', '.scss': 'scss', '.css': 'css', '.json': 'json' }
 
 export function writeMarkdown(options: { dist: string, publicDir: string, structure: NgdAreaEntry[], siteUrl: string }): number {
@@ -224,7 +236,7 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
         const file = join(dist, `${page.route}.md`)
         mkdirSync(dirname(file), { recursive: true })
         const heading = page.text.startsWith('# ') ? '' : `# ${page.title}\n\n`
-        writeFileSync(file, `${heading}${linked(page.text)}\n\nThis page on the web: ${siteUrl}${page.route}/\n`)
+        writeFileSync(file, `${heading}${linked(page.text)}\n\nThis page on the web: ${siteUrl}${page.route}/\n\n${SEARCH}\n`)
         // Each of its pages in HTML names it, for a tool that reads the page.
         for (const html of [join(dist, page.route, 'index.html'), ...['overview', 'api', 'theme', 'examples'].map((tab) => join(dist, page.route, tab, 'index.html'))]) {
             if (existsSync(html)) {
@@ -244,7 +256,9 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
         '',
         'Start with the install guide and the components\' pages. A component\'s page has its description, examples, inputs, outputs, methods and theme variables.',
         '',
-        ...resources(siteUrl)
+        ...resources(siteUrl),
+        SEARCH,
+        ''
     ]
     for (const area of structure) {
         const inArea = pages.filter((page) => page.area === area.name)
@@ -262,8 +276,8 @@ export function writeMarkdown(options: { dist: string, publicDir: string, struct
     writeFileSync(join(dist, 'llms.txt'), lines.join('\n'))
     // llms-full.txt: every page's Markdown in one file, in llms.txt's order, for tools that index the docs whole.
     const full = structure.flatMap((area) => pages.filter((page) => page.area === area.name))
-        .map((page) => readFileSync(join(dist, `${page.route}.md`), 'utf8').trim())
-    writeFileSync(join(dist, 'llms-full.txt'), [lines.slice(0, 3).join('\n'), ...full].join('\n\n---\n\n') + '\n')
+        .map((page) => readFileSync(join(dist, `${page.route}.md`), 'utf8').replace(SEARCH, '').trim())
+    writeFileSync(join(dist, 'llms-full.txt'), [`${lines.slice(0, 3).join('\n')}\n\n${SEARCH}`, ...full].join('\n\n---\n\n') + '\n')
     return pages.length
 }
 
