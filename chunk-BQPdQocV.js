@@ -1,1 +1,0 @@
-import{t as s}from"./chunk-DOwW87wK.js";import"./chunk-Buma_Nnh.js";import"./main-4X7TD4JV.js";export{s as MenuLinkParamsComponent};

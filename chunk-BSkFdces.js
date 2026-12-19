@@ -1,1 +1,0 @@
-import{a as bu,l as xu}from"./chunk-DonBFne7.js";import"./main-4X7TD4JV.js";var e=[xu(...bu)];export{e as providers};

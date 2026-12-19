@@ -1,1 +1,0 @@
-import{t as v}from"./chunk-v4iEUq-G.js";import"./chunk-B4_RpMGZ.js";import"./chunk-DWT4xXQN.js";import"./main-4X7TD4JV.js";export{v as ChatSizesComponent};

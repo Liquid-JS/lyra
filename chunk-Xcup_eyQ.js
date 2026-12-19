@@ -1,0 +1,1 @@
+import{t as U}from"./chunk-DXfGImaT.js";import"./main-6ZPAWXT2.js";export{U as NbPageIndicatorComponent};

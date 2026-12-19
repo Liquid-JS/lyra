@@ -1,1 +1,0 @@
-import{r as Go}from"./chunk-Cbfx_vpJ.js";import{$o as r,es as s}from"./main-4X7TD4JV.js";function e(i){let t=this;t.compiler=a;function a(s$1){return Go(s$1,s(r(r({},t.data(`settings`)),i),{extensions:t.data(`toMarkdownExtensions`)||[]}))}}export{e as t};

@@ -564,7 +564,7 @@ design into Angular.
 
 ## Get the kit
 
-<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.28/Lyra-design-kit.zip">Download the design kit</a></p>
+<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0/Lyra-design-kit.zip">Download the design kit</a></p>
 
 `Lyra-design-kit.zip` is one folder with everything the kit needs, and a README that says what each file is and where
 to start:
@@ -579,7 +579,7 @@ to start:
 
 Each Lyra release has the kit as it is at that version, on its [GitHub release](https://github.com/Liquid-JS/lyra/releases),
 with `lyra-kit.json` and `tokens.json` on their own too, for tools that fetch them. The button downloads the kit for
-22.0.0-alpha.28, the version these docs are for, from [v22.0.0-alpha.28](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.28).
+22.0.0, the version these docs are for, from [v22.0.0](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0).
 
 The kit is free to use under the MIT License, as Lyra is. The Lyra name and icon aren't part of it: a kit or product
 made from it may say it's based on Lyra, but not use them as its own. `LICENSE.txt` has the licence in full, with the

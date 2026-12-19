@@ -1,1 +1,0 @@
-import{t as u}from"./chunk-C15FirL4.js";import"./chunk-Buma_Nnh.js";import"./main-4X7TD4JV.js";export{u as ButtonColorsComponent};

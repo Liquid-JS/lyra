@@ -1,0 +1,1 @@
+import{t as L}from"./chunk-BO2A9DEL.js";import"./main-6ZPAWXT2.js";export{L as NbAlertComponent};
