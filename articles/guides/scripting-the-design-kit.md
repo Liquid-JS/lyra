@@ -57,7 +57,8 @@ e.g. `symbols`; read it before running other scripts on the document. A run star
 one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing
 keeps the result before it, with `checkedAgain`. Its `check.js` is Lyra › Check design:
 `require('…/check.js')({ document: '<path>' })` lists what a design does beyond the kit and its theme, and puts it on
-the design's Check page, which `board: false` leaves out, and every finding in its `lyra-check` setting. It returns, as JSON text, as the plugin's other
+the design's Check page, which `board: false` leaves out, and every finding in its `lyra-check` setting: first what may
+be a slip, e.g. a colour not linked to a colour variable, then what's the design's own, e.g. its text styles. It returns, as JSON text, as the plugin's other
 scripts do, the counts by kind and 50 rows at a time, as the Check page lists them, e.g. one row for a symbol of your
 own on every screen, with its count, boards and first layers' IDs, so they fit a tool's reply: `kind` lists one kind's,
 e.g. `'Own drawing'`, `offset` the page from the `next` it gave, `each: true` the findings one by one, and
@@ -74,7 +75,9 @@ icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label
 starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
 label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to }] }`, each one's `id`, the `was` of
 the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
-Update from kit: `require('…/update.js')({ document: '<path>' })`. Its `helpers.js` has `placeSymbol`, which places a
+Update from kit: `require('…/update.js')({ document: '<path>' })`; a big design's update can outlast the tool's
+timeout too, and `defaults read com.bohemiancoding.sketch3 lyra-update-progress` reads its `phase` meanwhile, then
+when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `helpers.js` has `placeSymbol`, which places a
 symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
 document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
 { 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet, and

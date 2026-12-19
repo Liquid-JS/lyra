@@ -1,0 +1,1 @@
+import{t as o}from"./chunk-CmGABCJY.js";export{o as BREADCRUMBS_ROUTES};

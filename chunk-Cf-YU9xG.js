@@ -1,1 +1,0 @@
-import{Ii as X_,Kr as LS,Ra as kS}from"./main-RFQPZQXC.js";var m=class t{static{this.ɵfac=function(n){return new(n||t)}}static{this.ɵcmp=(function(){return X_({type:t,selectors:[[`nb-input-group`]],hostAttrs:[`role`,`group`],ngContentSelectors:[`*`],decls:1,vars:0,template:function(u,s){u&1&&(kS(),LS(0))},encapsulation:2})})()}};export{m as t};

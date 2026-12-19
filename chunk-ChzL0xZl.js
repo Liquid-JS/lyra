@@ -1,1 +1,0 @@
-import{t as c}from"./chunk-SYa8JThW.js";import"./chunk-DBeQ-KtJ.js";import"./main-RFQPZQXC.js";export{c as MenuBadgeComponent};

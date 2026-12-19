@@ -1,1 +1,0 @@
-import{t as c}from"./chunk-T_xv7t7T.js";import"./chunk-DBeQ-KtJ.js";import"./chunk-aEuDv2sB.js";import"./main-RFQPZQXC.js";import"./chunk-v2F1nXPJ.js";export{c as ToggleSizesComponent};

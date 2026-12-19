@@ -1,0 +1,1 @@
+import{t as b}from"./chunk-CrzxNYka.js";import"./main-4X7TD4JV.js";export{b as TemplateWindowComponent};

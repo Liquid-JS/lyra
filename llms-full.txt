@@ -198,6 +198,11 @@ installs beside it:
 | `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                            |
 | `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                           |
 
+The phone input's flags are images the app serves: add them to the `assets` in `angular.json`,
+`{ "glob": "*.svg", "input": "node_modules/nxt-flags/assets/flags", "output": "assets/flags" }`, or set their path
+with `provideFlagsPath()` from `nxt-flags`, e.g. a CDN's. The markdown viewer's `remark` uses a CommonJS module,
+`extend`, which Angular's build warns about unless it's in `allowedCommonJsDependencies`.
+
 An app bootstrapped with an NgModule adds the same providers to its root module's `providers`, and imports the
 components, directives and pipes it uses into its modules or components, as a standalone component does.
 
@@ -559,7 +564,7 @@ design into Angular.
 
 ## Get the kit
 
-<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.27/Lyra-design-kit.zip">Download the design kit</a></p>
+<p><a class="download" href="https://github.com/Liquid-JS/lyra/releases/download/v22.0.0-alpha.28/Lyra-design-kit.zip">Download the design kit</a></p>
 
 `Lyra-design-kit.zip` is one folder with everything the kit needs, and a README that says what each file is and where
 to start:
@@ -574,7 +579,7 @@ to start:
 
 Each Lyra release has the kit as it is at that version, on its [GitHub release](https://github.com/Liquid-JS/lyra/releases),
 with `lyra-kit.json` and `tokens.json` on their own too, for tools that fetch them. The button downloads the kit for
-22.0.0-alpha.27, the version these docs are for, from [v22.0.0-alpha.27](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.27).
+22.0.0-alpha.28, the version these docs are for, from [v22.0.0-alpha.28](https://github.com/Liquid-JS/lyra/releases/tag/v22.0.0-alpha.28).
 
 The kit is free to use under the MIT License, as Lyra is. The Lyra name and icon aren't part of it: a kit or product
 made from it may say it's based on Lyra, but not use them as its own. `LICENSE.txt` has the licence in full, with the
@@ -1126,10 +1131,11 @@ hold in `more`, then a part of it by its ID with `layer`. With `outline: true` i
 layer a line, indented by depth, with its frame, symbol or style, overrides, text and font: a screen's structure at a
 glance, with a text's first 60 characters, `…` where it goes on, as the JSON has it whole, or whole with `fullTexts:
 true`, e.g. to take a page's copy from it. A frame's `stack` has its layout as CSS too, a text's `font` its size, line height, spacing and case as the
-file has them, a fill its gradient as CSS, and a layer that blends with what's under it its `blend`, e.g.
-`multiply`. A drawing of the design's own, a group of shapes alone, is one layer with its number of `shapes`, unless
+file has them, a fill its gradient as CSS, a layer that's turned its `rotate`, in degrees clockwise, as CSS's `rotate`,
+e.g. a tilted photo's `rotate 2deg`, and a layer that blends with what's under it its `blend`, e.g. `multiply`. A drawing of the design's own, a group of shapes alone, is one layer with its number of `shapes`, unless
 `shapes: true` reads every one. With `svg: '<folder>'`, the design's own drawings, e.g. a
-logo, a map or a photo, go to that folder as SVG, or PNG for a picture, named by their layers, e.g. `river-ribbon.svg`;
+logo, a map or a photo, go to that folder as SVG, or PNG for a picture or a drawing with one, e.g. a photo in its
+mount, named by their layers, e.g. `river-ribbon.svg`;
 each one's `file` names its file, and its `colours` which of the SVG's colours are colour variables, e.g. `#A8BAE8` as
 `var(--sodalite-wash)`, the design's own or the theme's, to write in their place so the drawing follows the theme. A
 picture a layer is filled with, e.g. a card's photo, goes there as its layer shows it, at 2×, named by its layer,
@@ -1187,6 +1193,10 @@ With the design read and `lyra-kit.json` at hand:
 -   Use Lyra's component for every kit symbol in the design, with the inputs the steps above give; don't rebuild one
     from plain elements.
 -   Use the theme's CSS variables for colours and typography that have a variable or a text style, never their values.
+-   Name your own classes apart from Lyra's typography and text colour classes, which are global: `.h1` to `.h6`,
+    `.subtitle`, `.subtitle-2`, `.paragraph`, `.paragraph-2`, `.caption`, `.caption-2`, `.label`, `.code` and
+    `.text-*`, e.g. `.halt-label` rather than `.label`. They're for templates: a component's styles, which Angular
+    builds apart, can't `@extend` them, and take a style's CSS variables instead, e.g. `var(--text-label-font-size)`.
 -   Lay out the screen with the frames' positions and spacing, as CSS layout around the components.
 -   Set what a component's `notes` say it needs to look as drawn, e.g. a badge's `position`.
 -   Read the component's `docs` page for inputs and content the design doesn't show.
@@ -1262,7 +1272,8 @@ e.g. `symbols`; read it before running other scripts on the document. A run star
 one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing
 keeps the result before it, with `checkedAgain`. Its `check.js` is Lyra › Check design:
 `require('…/check.js')({ document: '<path>' })` lists what a design does beyond the kit and its theme, and puts it on
-the design's Check page, which `board: false` leaves out, and every finding in its `lyra-check` setting. It returns, as JSON text, as the plugin's other
+the design's Check page, which `board: false` leaves out, and every finding in its `lyra-check` setting: first what may
+be a slip, e.g. a colour not linked to a colour variable, then what's the design's own, e.g. its text styles. It returns, as JSON text, as the plugin's other
 scripts do, the counts by kind and 50 rows at a time, as the Check page lists them, e.g. one row for a symbol of your
 own on every screen, with its count, boards and first layers' IDs, so they fit a tool's reply: `kind` lists one kind's,
 e.g. `'Own drawing'`, `offset` the page from the `next` it gave, `each: true` the findings one by one, and
@@ -1279,7 +1290,9 @@ icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label
 starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
 label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to }] }`, each one's `id`, the `was` of
 the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
-Update from kit: `require('…/update.js')({ document: '<path>' })`. Its `helpers.js` has `placeSymbol`, which places a
+Update from kit: `require('…/update.js')({ document: '<path>' })`; a big design's update can outlast the tool's
+timeout too, and `defaults read com.bohemiancoding.sketch3 lyra-update-progress` reads its `phase` meanwhile, then
+when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `helpers.js` has `placeSymbol`, which places a
 symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
 document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
 { 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet, and

@@ -106,6 +106,11 @@ installs beside it:
 | `@liquid-js/lyr-extras/color-picker`    | `nb-color-picker`                       | `nxt-color-picker`                                                                            |
 | `@liquid-js/lyr-extras/media`           | `nb-video` and `nb-audio`               | `@videojs/core`, `@videojs/media`, `@videojs/store`                                           |
 
+The phone input's flags are images the app serves: add them to the `assets` in `angular.json`,
+`{ "glob": "*.svg", "input": "node_modules/nxt-flags/assets/flags", "output": "assets/flags" }`, or set their path
+with `provideFlagsPath()` from `nxt-flags`, e.g. a CDN's. The markdown viewer's `remark` uses a CommonJS module,
+`extend`, which Angular's build warns about unless it's in `allowedCommonJsDependencies`.
+
 An app bootstrapped with an NgModule adds the same providers to its root module's `providers`, and imports the
 components, directives and pipes it uses into its modules or components, as a standalone component does.
 

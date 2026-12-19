@@ -1,0 +1,1 @@
+import{t}from"./chunk-D5SYAWIP.js";export{t as TABSET_ROUTES};

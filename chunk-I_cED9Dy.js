@@ -1,1 +1,0 @@
-import{B as Gt}from"./main-RFQPZQXC.js";var i=[Gt()];export{i as providers};
