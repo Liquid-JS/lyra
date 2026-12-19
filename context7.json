@@ -1,0 +1,25 @@
+{
+    "$schema": "https://context7.com/schema/context7.json",
+    "projectTitle": "Lyra source",
+    "description": "Source of Lyra's Angular packages: lyr-core's components and themes, lyr-icons, lyr-auth, lyr-security, lyr-extras, the date adapters and the ng add schematic, with their doc comments. The guides and component pages are in Lyra's docs, liquid-js.github.io/lyra.",
+    "folders": [
+        "packages/core",
+        "packages/icons",
+        "packages/auth",
+        "packages/firebase-auth",
+        "packages/security",
+        "packages/extras",
+        "packages/date-fns",
+        "packages/moment",
+        "packages/lyra"
+    ],
+    "excludeFolders": ["**/node_modules", "packages/icons/svg"],
+    "excludeFiles": ["CHANGELOG.md", "LICENSE.txt", "LICENSE.md"],
+    "rules": [
+        "Set Lyra up with `ng add @liquid-js/lyra`; the packages are @liquid-js/lyr-core, lyr-icons, lyr-auth, lyr-security and lyr-extras.",
+        "Components are standalone: add them to a component's imports and configure them with provideNb*() functions. There are no NgModules or forRoot().",
+        "Selectors and theme variables keep the nb- prefix, but imports come from @liquid-js/lyr-*, never @nebular/*.",
+        "Style through the theme's CSS variables, e.g. var(--text-label-font-size), not by overriding component internals.",
+        "Lyra's major version follows Angular's: Lyra 22 is for Angular 22."
+    ]
+}
