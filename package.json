@@ -71,6 +71,7 @@
         "docs:build": "yarn docs:prepare && yarn workspace docs build --configuration production-wp --base-href /lyra/ && node scripts/docs/postbuild.ts",
         "docs:publish": "yarn docs:build && angular-cli-ghpages --dir=dist/docs --no-notfound --no-silent",
         "release": "lerna version --sync-workspace-lock",
+        "version": "yarn constraints --fix && yarn install --mode update-lockfile",
         "publish": "node scripts/publish.ts",
         "publish:design-kit": "node scripts/design-kit-release.ts"
     },
