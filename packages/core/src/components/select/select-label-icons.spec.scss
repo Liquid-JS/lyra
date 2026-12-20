@@ -1,0 +1,20 @@
+// A theme whose selects' chevrons are red, for icons in a select's label to keep their own colour beside them.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "select.component.theme" as select;
+
+$nb-themes: nb-register-theme(
+    (
+        select-filled-basic-icon-color: rgb(255, 0, 0),
+        select-outline-basic-icon-color: rgb(255, 0, 0),
+        select-hero-basic-icon-color: rgb(255, 0, 0),
+    ),
+    red-chevrons,
+    default
+);
+
+$nb-enabled-themes: (red-chevrons);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include select.nb-select-theme;
+}

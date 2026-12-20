@@ -62,12 +62,12 @@
                 border-color: nb-theme(select-filled-#{$status}-disabled-border-color);
                 color: nb-theme(select-filled-#{$status}-disabled-text-color);
 
-                nb-icon {
+                > nb-icon {
                     color: nb-theme(select-filled-#{$status}-disabled-icon-color);
                 }
             }
 
-            nb-icon {
+            > nb-icon {
                 color: nb-theme(select-filled-#{$status}-icon-color);
             }
         }

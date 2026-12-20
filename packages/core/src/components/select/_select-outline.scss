@@ -32,7 +32,7 @@
                 color: nb-theme(select-outline-#{$status}-placeholder-text-color);
             }
 
-            nb-icon {
+            > nb-icon {
                 color: nb-theme(select-outline-#{$status}-icon-color);
             }
 
@@ -60,7 +60,7 @@
                 background-color: nb-theme(select-outline-#{$status}-disabled-background-color);
                 border-color: nb-theme(select-outline-#{$status}-disabled-border-color);
 
-                nb-icon {
+                > nb-icon {
                     color: nb-theme(select-outline-#{$status}-disabled-icon-color);
                 }
             }
