@@ -188,8 +188,10 @@
                     color: var(--link-text-focus-color);
                 }
 
-                &:hover {
-                    color: var(--link-text-hover-color);
+                @media (hover: hover) {
+                    &:hover {
+                        color: var(--link-text-hover-color);
+                    }
                 }
             }
 

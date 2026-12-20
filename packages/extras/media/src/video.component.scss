@@ -132,8 +132,10 @@ nb-video {
         cursor: pointer;
         transition: transform 0.15s ease;
 
-        &:hover {
-            transform: scale(1.05);
+        @media (hover: hover) {
+            &:hover {
+                transform: scale(1.05);
+            }
         }
 
         // Its icon at the size above, which an icon doesn't take from what holds it.

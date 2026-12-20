@@ -88,11 +88,13 @@ nb-markdown-editor {
     }
 
     // A field's colours under the pointer, with focus, and with both, as an input's.
-    &:not([aria-disabled=true]):hover {
-        --nb-markdown-background: var(--nb-markdown-hover-background);
+    @media (hover: hover) {
+        &:not([aria-disabled=true]):hover {
+            --nb-markdown-background: var(--nb-markdown-hover-background);
 
-        .uf-default-ui {
-            border-color: var(--nb-markdown-hover-border-color);
+            .uf-default-ui {
+                border-color: var(--nb-markdown-hover-border-color);
+            }
         }
     }
 
@@ -104,11 +106,13 @@ nb-markdown-editor {
         }
     }
 
-    &:not([aria-disabled=true]):focus-within:hover {
-        --nb-markdown-background: var(--nb-markdown-focus-and-hover-background);
+    @media (hover: hover) {
+        &:not([aria-disabled=true]):focus-within:hover {
+            --nb-markdown-background: var(--nb-markdown-focus-and-hover-background);
 
-        .uf-default-ui {
-            border-color: var(--nb-markdown-focus-and-hover-border-color);
+            .uf-default-ui {
+                border-color: var(--nb-markdown-focus-and-hover-border-color);
+            }
         }
     }
 
@@ -242,9 +246,11 @@ nb-markdown-editor {
             transition: transform 0.15s linear;
         }
 
-        &:hover {
-            border-color: var(--toggle-basic-hover-border-color);
-            background-color: var(--toggle-basic-hover-background-color);
+        @media (hover: hover) {
+            &:hover {
+                border-color: var(--toggle-basic-hover-border-color);
+                background-color: var(--toggle-basic-hover-background-color);
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -283,9 +289,11 @@ nb-markdown-editor {
             transform: translateX(var(--nb-markdown-switch-travel));
         }
 
-        &:hover {
-            border-color: var(--toggle-basic-hover-checked-border-color);
-            background-color: var(--toggle-basic-hover-checked-background-color);
+        @media (hover: hover) {
+            &:hover {
+                border-color: var(--toggle-basic-hover-checked-border-color);
+                background-color: var(--toggle-basic-hover-checked-background-color);
+            }
         }
 
         .nb-markdown-switch-checkmark {
@@ -331,10 +339,12 @@ nb-markdown-editor {
         border-color: var(--color-danger-default);
     }
 
-    .uf-table-remove-button:hover {
-        border-color: var(--color-danger-default);
-        background-color: var(--color-danger-default);
-        color: var(--text-control-color);
+    @media (hover: hover) {
+        .uf-table-remove-button:hover {
+            border-color: var(--color-danger-default);
+            background-color: var(--color-danger-default);
+            color: var(--text-control-color);
+        }
     }
 
     // The markdown's syntax, in the order of the editor's rules, which decides the colour of tokens they share.
@@ -415,8 +425,10 @@ nb-markdown-editor {
                 color: var(--text-primary-color);
             }
 
-            &:hover {
-                background-color: var(--option-hover-background-color);
+            @media (hover: hover) {
+                &:hover {
+                    background-color: var(--option-hover-background-color);
+                }
             }
         }
     }
