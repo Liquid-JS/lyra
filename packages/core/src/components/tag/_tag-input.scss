@@ -17,7 +17,6 @@
 
         @each $size in nb-get-sizes() {
             &.size-#{$size} {
-                font-size: nb-theme(tag-input-#{$size}-text-font-size);
                 font-weight: nb-theme(tag-input-#{$size}-text-font-weight);
                 line-height: nb-theme(tag-input-#{$size}-text-line-height);
 
@@ -25,11 +24,12 @@
                 box-sizing: content-box;
                 height: nb-theme(tag-input-#{$size}-text-line-height);
                 padding: nb-theme(tag-input-#{$size}-padding);
+                @include nb-field-font-size(nb-theme(tag-input-#{$size}-text-font-size));
 
                 &::placeholder {
-                    font-size: nb-theme(tag-input-#{$size}-placeholder-text-font-size);
                     font-weight: nb-theme(tag-input-#{$size}-placeholder-text-font-weight);
                     line-height: nb-theme(tag-input-#{$size}-placeholder-text-line-height);
+                    @include nb-field-font-size(nb-theme(tag-input-#{$size}-placeholder-text-font-size));
                 }
             }
         }

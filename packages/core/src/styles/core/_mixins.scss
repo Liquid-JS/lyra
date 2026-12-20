@@ -61,6 +61,16 @@
     }
 }
 
+/// A field's text size: `$size`, but at least 16px on iOS, which zooms into a field of smaller text as it takes the
+/// focus, and stays zoomed. `-webkit-touch-callout` is iOS's alone, its browsers' and apps' web views.
+@mixin nb-field-font-size($size) {
+    font-size: $size;
+
+    @supports (-webkit-touch-callout: none) {
+        font-size: max(16px, #{$size});
+    }
+}
+
 @mixin hover-focus-active {
     &:focus,
     &:active,
