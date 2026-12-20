@@ -95,6 +95,16 @@ import { NbFormFieldControl } from '../form-field/form-field-control'
  * @stacked-example(Input with text, form-field/form-field-text.component)
  * @styles
  *
+ * control-tiny-height:
+ * control-small-height:
+ * control-medium-height:
+ * control-large-height:
+ * control-giant-height:
+ * control-tiny-inset:
+ * control-small-inset:
+ * control-medium-inset:
+ * control-large-inset:
+ * control-giant-inset:
  * input-ghost-background-color:
  * input-ghost-border-color:
  * input-tiny-width:

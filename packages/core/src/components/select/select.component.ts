@@ -224,6 +224,16 @@ export function nbSelectFormFieldControlConfigFactory() {
  * ```
  * @styles
  *
+ * control-tiny-height:
+ * control-small-height:
+ * control-medium-height:
+ * control-large-height:
+ * control-giant-height:
+ * control-tiny-inset:
+ * control-small-inset:
+ * control-medium-inset:
+ * control-large-inset:
+ * control-giant-inset:
  * select-cursor:
  * select-disabled-cursor:
  * select-ghost-background-color:

@@ -82,6 +82,16 @@ import { NbButton } from './base-button'
  * ```
  * @styles
  *
+ * control-tiny-height:
+ * control-small-height:
+ * control-medium-height:
+ * control-large-height:
+ * control-giant-height:
+ * control-tiny-inset:
+ * control-small-inset:
+ * control-medium-inset:
+ * control-large-inset:
+ * control-giant-inset:
  * button-cursor:
  * button-outline-width:
  * button-outline-color:

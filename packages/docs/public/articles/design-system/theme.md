@@ -206,8 +206,10 @@ Buttons, button groups, fields, selects and tag inputs of one size share a heigh
 text line height, its padding and its border, which is 24, 32, 40, 48 and 56px from `tiny` to `giant` in the built-in
 themes. Each control is at least that tall, with its content in the middle, so controls of one size line up beside each
 other. Bigger text, from the text styles or the browser's text size, makes them all taller together, and a line height
-set on single elements, e.g. by a reading tool, doesn't pull them apart. To make the controls taller or shorter, set the
-heights:
+set on single elements, e.g. by a reading tool, doesn't pull them apart. The heights and the insets below are listed
+with the theme variables of [Button](components/forms/button/theme),
+[Input](components/forms/input/theme) and [Select](components/forms/select/theme). To make the controls taller or
+shorter, set the heights:
 
 ```scss
 control-medium-height: 2.75rem,
