@@ -283,7 +283,8 @@ export class NbSidebarComponent {
     /**
      * Whether a touch that starts at the screen's edge on the drawer's side and swipes inward opens a collapsed drawer,
      * as many phone apps' menus open. In Safari, a swipe in from the left edge also goes back a page, so a drawer on the
-     * left opens this way best in an app added to the home screen.
+     * left opens this way best in an app added to the home screen. Android's gesture navigation takes a swipe from
+     * either edge as its back gesture, so there it doesn't open the drawer, in the browser or an app.
      */
     readonly swipeToOpen = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
