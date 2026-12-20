@@ -4,10 +4,11 @@ import { join, resolve } from 'node:path'
 
 /**
  * Packs the built packages as tarballs to try a build before it's released, e.g. in a test app:
- * `node scripts/pack-local.ts <folder>`, after `yarn build`. Each gets a version of its own, the package's with
- * `.local.<time>` after it, so nothing of npm's is taken for it, and `ng add` with the `@liquid-js/lyra` tarball adds
- * the other packages from their tarballs in the folder. It changes the builds in `dist`, so build again before
- * publishing.
+ * `node scripts/pack-local.ts <folder>`, after `yarn build`. Each gets a version of its own, a prerelease of the
+ * package's, e.g. `22.0.0-local.<time>`, so nothing of npm's is taken for it, and the packages ask for each other at
+ * these versions. `ng add` with the `@liquid-js/lyra` tarball adds the other packages from their tarballs where they
+ * were packed: pack into the folder the test app will use, rather than moving them after. It changes the builds in
+ * `dist`, so build again before publishing.
  */
 const root = resolve(import.meta.dirname, '..')
 const folder = resolve(process.argv[2] ?? '')
@@ -19,12 +20,29 @@ mkdirSync(folder, { recursive: true })
 
 const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12)
 const packages = ['lyra', 'core', 'icons', 'auth', 'extras', 'date-fns', 'moment'].filter((name) => existsSync(join(root, 'dist', name, 'package.json')))
-const tarballs: Record<string, string> = {}
+type Manifest = { name: string, version: string } & Partial<Record<'dependencies' | 'peerDependencies' | 'optionalDependencies', Record<string, string>>>
+const manifests = new Map<string, Manifest>()
+const local = new Map<string, string>()
 for (const name of packages) {
-    const file = join(root, 'dist', name, 'package.json')
-    const manifest = JSON.parse(readFileSync(file, 'utf8')) as { name: string, version: string }
-    manifest.version = `${manifest.version.replace(/\.local\.\d+$/, '')}.local.${stamp}`
-    writeFileSync(file, `${JSON.stringify(manifest, undefined, 2)}\n`)
+    const manifest = JSON.parse(readFileSync(join(root, 'dist', name, 'package.json'), 'utf8')) as Manifest
+    // A prerelease of the release: `22.0.0-local.<time>`, or `22.0.0-alpha.3.local.<time>` of a prerelease.
+    const release = manifest.version.replace(/[-.]local\.\d+$/, '')
+    manifest.version = `${release}${release.includes('-') ? '.' : '-'}local.${stamp}`
+    manifests.set(name, manifest)
+    local.set(manifest.name, manifest.version)
+}
+const tarballs: Record<string, string> = {}
+for (const [name, manifest] of manifests) {
+    // A release's ranges, e.g. `^22.0.0`, don't take a prerelease of it: the packages ask for each other's local build.
+    for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies'] as const) {
+        for (const dependency of Object.keys(manifest[field] ?? {})) {
+            const version = local.get(dependency)
+            if (version && manifest[field]) {
+                manifest[field][dependency] = version
+            }
+        }
+    }
+    writeFileSync(join(root, 'dist', name, 'package.json'), `${JSON.stringify(manifest, undefined, 2)}\n`)
     tarballs[manifest.name] = join(folder, `${manifest.name.replace('@', '').replace('/', '-')}-${manifest.version}.tgz`)
 }
 
