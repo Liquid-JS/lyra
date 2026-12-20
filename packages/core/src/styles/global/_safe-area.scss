@@ -10,3 +10,12 @@ $safe-left: var(--nb-safe-area-left, env(safe-area-inset-left, 0px));
 @function safe-beyond($inset, $overlap) {
     @return max(0px, calc(#{$inset} - #{$overlap}));
 }
+
+// A desktop app's window controls, where it draws its page over its title bar, e.g. Electron's `titleBarOverlay` or an
+// installed web app's window controls overlay: the title bar's area beside them, from `env(titlebar-area-*)`, and the
+// window's width without them. An app sets them where the page isn't told, e.g. with Tauri's overlay title bar, with
+// `--nb-titlebar-area-x` and `--nb-titlebar-area-width`. The controls' width on the left and on the right follows.
+$titlebar-x: var(--nb-titlebar-area-x, env(titlebar-area-x, 0px));
+$titlebar-width: var(--nb-titlebar-area-width, env(titlebar-area-width, 100vw));
+$titlebar-left: $titlebar-x;
+$titlebar-right: max(0px, calc(100vw - #{$titlebar-x} - #{$titlebar-width}));

@@ -296,10 +296,32 @@ $footer-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-safe-area-overlap
             min-height: calc(#{nb-theme(layout-min-height)} - #{nb-theme(header-height)});
         }
 
+        // A top header's bar, its shadow across the window, has its content beside a desktop app's window controls,
+        // where they lie over it.
+        &:not(.subheader) > nav {
+            border-left: $titlebar-left solid transparent;
+            border-right: $titlebar-right solid transparent;
+        }
+
+        // A subheader, beside a sidebar that runs to the top, as a Mac app's toolbar, reaches the window's end: its
+        // content ends beside the controls there. Those at the start lie over the sidebar.
+        &.subheader > nav {
+            border-right: $titlebar-right solid transparent;
+        }
+
         // A fixed header spans the screen, over the page's edges, its bar clear of a phone's notch on its sides.
         &.fixed {
             padding-left: $safe-left;
             padding-right: $safe-right;
+        }
+
+        // With the window controls over it, the bar moves the window, as a title bar does, and its controls work.
+        &.window-controls-overlay > nav {
+            app-region: drag;
+
+            :is(a, button, input, select, textarea, label, summary, [role], [tabindex], [contenteditable]) {
+                app-region: no-drag;
+            }
         }
 
         &.fixed ~ .layout-container {
@@ -320,6 +342,16 @@ $footer-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-safe-area-overlap
 
         @include hover-focus-active {
             color: nb-theme(footer-text-highlight-color);
+        }
+    }
+
+    // With a subheader under the window controls, the header of the sidebar beside it, under the controls at the start,
+    // moves the window too.
+    .layout-container:has(> .content > nb-layout-header.subheader.window-controls-overlay) > nb-sidebar nb-sidebar-header {
+        app-region: drag;
+
+        :is(a, button, input, select, textarea, label, summary, [role], [tabindex], [contenteditable]) {
+            app-region: no-drag;
         }
     }
 

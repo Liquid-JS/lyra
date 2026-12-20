@@ -11,6 +11,7 @@ import {
     NbLayoutFooterComponent,
     NbLayoutHeaderComponent,
     NbSidebarComponent,
+    NbSidebarHeaderComponent,
     provideNbDialog,
     provideNbTheme,
     provideNbSidebar,
@@ -156,6 +157,83 @@ describe('A layout on a phone that draws under its notch and home bar', () => {
         expect(box('nb-layout-header > nav').top).toBe(0)
         expect(box('nb-layout-footer > nav').bottom).toBeCloseTo(innerHeight, 0)
         expect(box('.page').left).toBeLessThan(47)
+        fixture.destroy()
+    })
+
+    it('should start the header\'s bar beside a desktop app\'s window controls', async () => {
+        const { fixture, element, box } = await create()
+        const layout = element.querySelector('nb-layout') as HTMLElement
+        // As Tauri's overlay title bar would set them: the controls on the left, and others on the right.
+        layout.style.setProperty('--nb-titlebar-area-x', '78px')
+        layout.style.setProperty('--nb-titlebar-area-width', 'calc(100vw - 78px - 138px)')
+        // The bar and its shadow span the window; its content starts beside the controls.
+        const nav = element.querySelector('nb-layout-header > nav') as HTMLElement
+        expect(box('nb-layout-header > nav').left).toBe(0)
+        expect(box('.brand').left).toBeGreaterThanOrEqual(78)
+        expect(getComputedStyle(nav).borderLeftWidth).toBe('78px')
+        expect(parseFloat(getComputedStyle(nav).borderRightWidth)).toBeCloseTo(138, 0)
+        fixture.destroy()
+    })
+
+    it('should move the window from the header\'s bar under window controls, its controls still working', async () => {
+        const { fixture, element } = await create()
+        const header = element.querySelector('nb-layout-header') as HTMLElement
+        const nav = header.querySelector('nav') as HTMLElement
+        const button = nav.appendChild(document.createElement('button'))
+        const region = (target: HTMLElement) => getComputedStyle(target).getPropertyValue('app-region')
+        expect(region(nav)).not.toBe('drag')
+        header.classList.add('window-controls-overlay')
+        expect(region(nav)).toBe('drag')
+        expect(region(button)).toBe('no-drag')
+        fixture.destroy()
+    })
+})
+
+// A desktop app's layout as a Mac app's: the sidebar runs to the top, under the window controls at the start, and the
+// subheader, its toolbar, beside it.
+@Component({
+    template: `
+    <div class="nb-theme-default">
+      <nb-layout>
+        <nb-layout-header subheader><span class="title">Projects</span><button>Add</button></nb-layout-header>
+        <nb-sidebar><nb-sidebar-header><button>Back</button></nb-sidebar-header>Menu</nb-sidebar>
+        <nb-layout-column>Page</nb-layout-column>
+      </nb-layout>
+    </div>
+  `,
+    styleUrl: './layout-safe-area.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbLayoutHeaderComponent, NbSidebarComponent, NbSidebarHeaderComponent]
+})
+class SubheaderHostComponent {}
+
+describe('A desktop app\'s subheader under its window controls', () => {
+    it('should move the window from the subheader and the sidebar\'s header, end beside the controls, its controls still working', async () => {
+        TestBed.configureTestingModule({ imports: [SubheaderHostComponent], providers: [provideNbTheme(), provideNbSidebar()] })
+        const fixture = TestBed.createComponent(SubheaderHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        const header = element.querySelector('nb-layout-header') as HTMLElement
+        const nav = header.querySelector('nav') as HTMLElement
+        const sidebarHeader = element.querySelector('nb-sidebar-header') as HTMLElement
+        const region = (target: Element) => getComputedStyle(target).getPropertyValue('app-region')
+        expect(region(nav)).not.toBe('drag')
+        expect(region(sidebarHeader)).not.toBe('drag')
+
+        header.classList.add('window-controls-overlay')
+        // As Tauri's overlay title bar would set them: the controls at the start, and others at the end.
+        const layout = element.querySelector('nb-layout') as HTMLElement
+        layout.style.setProperty('--nb-titlebar-area-x', '78px')
+        layout.style.setProperty('--nb-titlebar-area-width', 'calc(100vw - 78px - 138px)')
+        expect(region(nav)).toBe('drag')
+        expect(region(nav.querySelector('button') as Element)).toBe('no-drag')
+        expect(region(sidebarHeader)).toBe('drag')
+        expect(region(sidebarHeader.querySelector('button') as Element)).toBe('no-drag')
+        // The controls at the start lie over the sidebar; those at the end over the subheader, which ends beside them.
+        expect(getComputedStyle(nav).borderLeftWidth).toBe('0px')
+        expect(parseFloat(getComputedStyle(nav).borderRightWidth)).toBeCloseTo(138, 0)
         fixture.destroy()
     })
 })

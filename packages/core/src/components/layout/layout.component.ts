@@ -504,6 +504,15 @@ export class NbLayoutColumnComponent {
  *
  * A layout can have both, a fixed header and a subheader:
  * @stacked-example(Header and subheader, layout/layout-subheader.component)
+ *
+ * In a desktop app that draws its page over its title bar, e.g. Electron's `titleBarOverlay` or an installed web app's
+ * window controls overlay, a top header's bar starts beside the window controls, and moves the window as a title bar
+ * does, its links, buttons and fields still working. A subheader, beside a sidebar that runs to the top as a Mac app's
+ * does, moves it too, and so does that sidebar's header, under the controls at the start. Where the page isn't told where the controls are, e.g. with
+ * Tauri's overlay title bar, the app sets the title bar's area beside them, as `env(titlebar-area-*)` would:
+ * ```css
+ * nb-layout { --nb-titlebar-area-x: 78px; }
+ * ```
  * @styles
  *
  * header-background-color:
@@ -522,11 +531,16 @@ export class NbLayoutColumnComponent {
     templateUrl: './layout-header.component.html',
     host: {
         '[class.fixed]': 'fixedValue()',
-        '[class.subheader]': 'subheader()'
+        '[class.subheader]': 'subheader()',
+        '[class.window-controls-overlay]': 'windowControlsOverlay()'
     }
 })
 export class NbLayoutHeaderComponent {
     private readonly layout = inject(NbLayoutComponent)
+    private readonly window = inject(NB_WINDOW)
+
+    /** Whether a desktop app's window controls lie over the page, e.g. Electron's `titleBarOverlay`. */
+    protected readonly windowControlsOverlay = signal(false)
 
     /** The header stays at the top of the view port while the page scrolls. */
     readonly fixed = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
@@ -539,6 +553,16 @@ export class NbLayoutHeaderComponent {
 
     constructor() {
         effect(() => this.layout.withSubheader.set(this.subheader()))
+
+        const overlay = isPlatformBrowser(inject(PLATFORM_ID))
+            ? (this.window?.navigator as { windowControlsOverlay?: EventTarget & { visible: boolean } } | undefined)?.windowControlsOverlay
+            : undefined
+        if (overlay) {
+            const update = () => this.windowControlsOverlay.set(overlay.visible)
+            update()
+            overlay.addEventListener('geometrychange', update)
+            inject(DestroyRef).onDestroy(() => overlay.removeEventListener('geometrychange', update))
+        }
     }
 }
 
