@@ -241,8 +241,13 @@
             height: nb-theme(sidebar-footer-height);
         }
 
+        // A menu reaches the sidebar's edges, and its bottom when nothing follows it; what does follows its last item.
         nb-menu {
-            margin: 0 calc(#{nb-theme(sidebar-padding)} * -1) calc(#{nb-theme(sidebar-padding)} * -1);
+            margin: 0 calc(#{nb-theme(sidebar-padding)} * -1);
+
+            &:last-child {
+                margin-bottom: calc(#{nb-theme(sidebar-padding)} * -1);
+            }
         }
     }
 

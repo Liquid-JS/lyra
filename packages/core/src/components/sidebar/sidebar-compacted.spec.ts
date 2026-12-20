@@ -17,6 +17,38 @@ class CompactedHostComponent {
     readonly items: NbMenuItem[] = [{ title: 'Home', icon: 'home-outline' }]
 }
 
+@Component({
+    template: `
+    <div class="nb-theme-default">
+      <nb-sidebar><nb-menu [items]="items" /><p class="after">After the menu</p></nb-sidebar>
+      <nb-sidebar class="alone"><nb-menu [items]="items" /></nb-sidebar>
+    </div>
+  `,
+    styleUrl: './sidebar-compacted.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbMenuComponent, NbSidebarComponent]
+})
+class MenuAndMoreHostComponent {
+    readonly items: NbMenuItem[] = [{ title: 'Home' }, { title: 'Settings' }]
+}
+
+describe('A sidebar\'s menu', () => {
+    it('should keep what follows it below its last item, and reach the bottom alone', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
+        const fixture = TestBed.createComponent(MenuAndMoreHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        const items = element.querySelectorAll('nb-sidebar:not(.alone) .menu-item')
+        const last = (items[items.length - 1] as HTMLElement).getBoundingClientRect()
+        const after = (element.querySelector('.after') as HTMLElement).getBoundingClientRect()
+
+        expect(after.top).toBeGreaterThanOrEqual(last.bottom)
+        expect(getComputedStyle(element.querySelector('nb-sidebar.alone nb-menu') as HTMLElement).marginBottom).toBe('-20px')
+        fixture.destroy()
+    })
+})
+
 describe('A compacted sidebar', () => {
     it('should show its menu\'s icons whole, centred across it', async () => {
         TestBed.configureTestingModule({ providers: [provideNbTheme()] })
