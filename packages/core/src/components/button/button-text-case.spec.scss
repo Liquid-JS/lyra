@@ -1,0 +1,14 @@
+// The default theme, one over it whose buttons' labels keep their case, and one where the ghost buttons' alone are
+// upper case again.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "button.component.theme" as button;
+
+$nb-themes: nb-register-theme((button-text-transform: none), sentence-case, default);
+$nb-themes: nb-register-theme((button-ghost-text-transform: uppercase), sentence-case-ghost, sentence-case);
+
+$nb-enabled-themes: (default, sentence-case, sentence-case-ghost);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include button.nb-buttons-theme;
+}

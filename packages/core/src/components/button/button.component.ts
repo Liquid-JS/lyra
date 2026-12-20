@@ -87,6 +87,7 @@ import { NbButton } from './base-button'
  * button-outline-color:
  * button-text-font-family:
  * button-text-font-weight:
+ * button-text-transform:
  * button-disabled-cursor:
  * button-loading-cursor:
  * button-spinner-border-width:
