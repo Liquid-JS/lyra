@@ -1,10 +1,11 @@
-import { Component, ViewEncapsulation } from '@angular/core'
+import { Component, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { page } from 'vitest/browser'
 
 import {
     NbCardBodyComponent,
     NbCardComponent,
+    NbCardHeaderComponent,
     NbDialogConfig,
     NbDialogService,
     provideNbDialog,
@@ -126,5 +127,102 @@ describe('A sheet\'s backdrop', () => {
         expect(getComputedStyle(sheet.backdrop).backgroundColor).toBe('rgba(0, 0, 0, 0)')
         sheet.ref.close()
         await wait(600)
+    })
+})
+
+// A dialog's component whose template is a card with a header, as a full-screen task's is.
+@Component({
+    selector: 'nb-full-screen-test-dialog',
+    template: `<nb-card>
+      <nb-card-header><span class="title">Recording</span></nb-card-header>
+      <nb-card-body><span class="details">Details</span></nb-card-body>
+    </nb-card>`,
+    imports: [NbCardComponent, NbCardHeaderComponent, NbCardBodyComponent]
+})
+class FullScreenCardComponent {}
+
+@Component({
+    selector: 'nb-full-screen-template-test-dialog',
+    template: '<ng-template #content><div class="photo" style="background: black">Photo</div></ng-template>'
+})
+class FullScreenTemplateHostComponent {
+    readonly content = viewChild.required<TemplateRef<unknown>>('content')
+}
+
+describe('A full-screen dialog on a phone that draws under its notch and home bar', () => {
+    const INSETS = { top: 47, right: 0, bottom: 34, left: 0 }
+    const SIDEWAYS = { top: 0, right: 47, bottom: 21, left: 47 }
+    const setInsets = (insets: Record<string, number>) => {
+        for (const [side, value] of Object.entries(insets)) {
+            document.documentElement.style.setProperty(`--nb-safe-area-${side}`, `${value}px`)
+        }
+    }
+
+    beforeEach(async () => {
+        await page.viewport(390, 844)
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbDialog()] })
+        const fixture = TestBed.createComponent(ThemeHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+    })
+
+    afterEach(async () => {
+        for (const side of ['top', 'right', 'bottom', 'left']) {
+            document.documentElement.style.removeProperty(`--nb-safe-area-${side}`)
+        }
+        await page.viewport(1280, 800)
+    })
+
+    const open = async (config: Partial<NbDialogConfig>) => {
+        const ref = TestBed.inject(NbDialogService).open(FullScreenCardComponent, { fullScreen: true, ...config })
+        await wait(300)
+        const box = (selector: string) => (document.querySelector(`nb-dialog-container ${selector}`) as HTMLElement).getBoundingClientRect()
+        return { ref, box }
+    }
+
+    it('should leave the content where it is by default, for it to keep clear of them itself', async () => {
+        setInsets(INSETS)
+        const { ref, box } = await open({})
+        expect(box('.title').top).toBeLessThan(INSETS.top)
+        ref.close()
+        await wait(300)
+    })
+
+    it('should keep the content clear of them with fullScreenSafeArea, the card\'s padding sharing their space', async () => {
+        setInsets(INSETS)
+        const { ref, box } = await open({ fullScreenSafeArea: true })
+        // The card's colour reaches the screen's edges; its header's 1rem of top padding lies under the notch, inside
+        // the card's 1px border.
+        expect(box('nb-card').top).toBe(0)
+        expect(box('nb-card').bottom).toBeCloseTo(innerHeight, 0)
+        expect(box('nb-card-header').top).toBe(INSETS.top - 16 + 1)
+        expect(box('.title').top).toBeGreaterThanOrEqual(INSETS.top)
+        expect(box('nb-card-body').bottom).toBeCloseTo(innerHeight - (INSETS.bottom - 16) - 1, 0)
+        expect(box('.details').bottom).toBeLessThanOrEqual(innerHeight - INSETS.bottom)
+        ref.close()
+        await wait(300)
+    })
+
+    it('should keep the content clear of them held sideways', async () => {
+        setInsets(SIDEWAYS)
+        const { ref, box } = await open({ fullScreenSafeArea: true })
+        expect(box('nb-card-header').left).toBe(SIDEWAYS.left + 1)
+        expect(box('nb-card-header').right).toBeCloseTo(innerWidth - SIDEWAYS.right - 1, 0)
+        ref.close()
+        await wait(300)
+    })
+
+    it('should pad content that isn\'t a card by the whole of them', async () => {
+        setInsets(INSETS)
+        const fixture = TestBed.createComponent(FullScreenTemplateHostComponent)
+        fixture.detectChanges()
+        const ref = TestBed.inject(NbDialogService).open(fixture.componentInstance.content(), { fullScreen: true, fullScreenSafeArea: true })
+        await wait(300)
+        const photo = document.querySelector('nb-dialog-container .photo') as HTMLElement
+        expect(getComputedStyle(photo).paddingTop).toBe(`${INSETS.top}px`)
+        expect(getComputedStyle(photo).paddingBottom).toBe(`${INSETS.bottom}px`)
+        expect(photo.getBoundingClientRect().height).toBeCloseTo(innerHeight, 0)
+        ref.close()
+        await wait(300)
     })
 })

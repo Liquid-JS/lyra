@@ -34,8 +34,11 @@ let lastDialogTitleId = 0
     // or wider than that scroll instead of overflowing it.
     // A sheet spans the screen up to 36rem, its content flush with the bottom and clear of a phone's home bar, sharing
     // its space with as much of the content's own bottom padding as `--nb-sheet-safe-area-overlap` says, e.g. a card's.
-    // A full-screen dialog fills the window, its content stretched as a flex item, whatever its own display.
+    // A full-screen dialog fills the window, its content stretched as a flex item, whatever its own display; with
+    // `fullScreenSafeArea`, the content is padded clear of a phone's notch, home bar and rounded corners, its own top
+    // and bottom padding sharing their space as a sheet's does.
     // What draws the dialog takes its shape: the content, or the card that a content component's template is.
+    // A card that draws it is kept to the room, its body scrolling, so its shadow shows round it.
     styles: `
         :host { display: block; max-width: 100%; max-height: 100%; overflow: auto; overscroll-behavior: contain; }
         /* It takes the focus itself only so that the focus is in it, with nothing to show the keyboard there. */
@@ -45,6 +48,23 @@ let lastDialogTitleId = 0
         :host(.full-screen) ::ng-deep > *,
         :host(.full-screen) ::ng-deep > :not(nb-card) > nb-card:only-child { flex: 1 0 auto; margin: 0; border-radius: 0; }
         :host(.full-screen) ::ng-deep > :has(> nb-card:only-child):not(nb-card) { display: flex; flex-direction: column; }
+        :host(.full-screen.safe-area) ::ng-deep > :not(:has(> nb-card:only-child)),
+        :host(.full-screen.safe-area) ::ng-deep > nb-card,
+        :host(.full-screen.safe-area) ::ng-deep > :not(nb-card) > nb-card:only-child {
+            padding: max(0px, calc(
+                var(--nb-safe-area-top, env(safe-area-inset-top, 0px)) - var(--nb-sheet-safe-area-overlap, 0px)
+            )) var(--nb-safe-area-right, env(safe-area-inset-right, 0px)) max(0px, calc(
+                var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px)) - var(--nb-sheet-safe-area-overlap, 0px)
+            )) var(--nb-safe-area-left, env(safe-area-inset-left, 0px));
+        }
+        :host(:not(.full-screen):has(> nb-card:only-child, > :not(nb-card) > nb-card:only-child)) {
+            display: flex; flex-direction: column; overflow: visible;
+        }
+        :host(:not(.full-screen)) ::ng-deep > :not(nb-card):has(> nb-card:only-child) {
+            display: flex; flex-direction: column; min-height: 0;
+        }
+        :host(:not(.full-screen)) ::ng-deep > nb-card:only-child,
+        :host(:not(.full-screen)) ::ng-deep > :not(nb-card) > nb-card:only-child { min-height: 0; }
         :host(.sheet) { width: 100vw; max-width: 36rem; }
         :host(.sheet) ::ng-deep > * { margin: 0; }
         :host(.sheet) ::ng-deep > :not(:has(> nb-card:only-child)),
@@ -61,6 +81,7 @@ let lastDialogTitleId = 0
     host: {
         '[class.sheet]': 'config.sheet',
         '[class.full-screen]': 'config.fullScreen && !config.sheet',
+        '[class.safe-area]': 'config.fullScreenSafeArea',
         // Without a backdrop the page stays usable, so the dialog isn't modal.
         '[attr.aria-modal]': 'config.hasBackdrop',
         '[attr.role]': 'config.role',

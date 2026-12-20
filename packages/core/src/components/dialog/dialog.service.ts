@@ -127,9 +127,10 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  *
  * `fullScreen` - the dialog over the whole window, e.g. a step that takes a phone's whole attention, its content
  * filling it with square corners. The content keeps clear of a phone's notch and home bar itself, e.g. with
- * `padding-top: env(safe-area-inset-top)`.
+ * `padding-top: env(safe-area-inset-top)`, or `fullScreenSafeArea` pads it clear of them, its colour reaching the
+ * screen's edges and a card's own padding sharing their space.
  * ```ts
- * this.dialogService.open(RecordingComponent, { fullScreen: true, closeOnBackdropClick: false })
+ * this.dialogService.open(RecordingComponent, { fullScreen: true, fullScreenSafeArea: true, closeOnBackdropClick: false })
  * ```
  *
  * ### Confirm dialog

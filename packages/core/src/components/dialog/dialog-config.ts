@@ -94,9 +94,18 @@ export class NbDialogConfig<D = unknown> {
     /**
      * Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content (as for
      * `sheet`) filling it with square corners; `position` and `positionOffset` don't apply. The content keeps clear of
-     * a phone's notch and home bar itself, e.g. with `env(safe-area-inset-top)`.
+     * a phone's notch and home bar itself, e.g. with `env(safe-area-inset-top)`, unless `fullScreenSafeArea` does it.
      */
     fullScreen = false
+
+    /**
+     * Pads a `fullScreen` dialog's content clear of a phone's notch, home bar and rounded corners, as a sheet's is of
+     * the home bar: its colour reaches the screen's edges, and its own top and bottom padding shares the space, a
+     * card's by the theme's `card-safe-area-overlap` and a component's host that draws the dialog itself by its
+     * `--nb-sheet-safe-area-overlap`. The padding replaces the content's own, so a host that draws the dialog pads an
+     * element inside it.
+     */
+    fullScreenSafeArea = false
 
     /**
      * The dialog's ARIA role: `dialog`, or `alertdialog` for one that asks the user to confirm or acknowledge something.

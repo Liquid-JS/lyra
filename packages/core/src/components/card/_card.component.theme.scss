@@ -15,9 +15,10 @@
 }
 
 @mixin nb-card-theme() {
-    // A card as a sheet, or the card a sheet's component wraps: its bottom padding shares a phone's home bar's space.
-    nb-dialog-container.sheet > nb-card,
-    nb-dialog-container.sheet > :not(nb-card) > nb-card:only-child {
+    // A card as a sheet, or the card a sheet's component wraps: its bottom padding shares a phone's home bar's space;
+    // a full-screen one's top and bottom padding share the notch's and the home bar's.
+    nb-dialog-container:is(.sheet, .full-screen) > nb-card,
+    nb-dialog-container:is(.sheet, .full-screen) > :not(nb-card) > nb-card:only-child {
         --nb-sheet-safe-area-overlap: #{nb-theme(card-safe-area-overlap)};
     }
 
