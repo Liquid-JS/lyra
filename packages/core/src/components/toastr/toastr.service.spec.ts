@@ -194,6 +194,39 @@ describe('toastr-component', () => {
     })
 })
 
+describe('toastr motion', () => {
+    afterEach(() => {
+        document.body.style.cssText = ''
+    })
+
+    async function show() {
+        TestBed.configureTestingModule({
+            imports: [RouterModule.forRoot([]), NbToastrTestComponent],
+            providers: [provideNbTheme(), provideNbToastr()],
+            animationsEnabled: true
+        })
+        const fixture = TestBed.createComponent(NbToastrTestComponent)
+        fixture.detectChanges()
+        fixture.componentInstance.showToast('toast-test-class')
+        fixture.detectChanges()
+        await fixture.whenStable()
+        return query<HTMLElement>('nb-toast').getAnimations()
+    }
+
+    it('should slide a toast in over the theme\'s time and curve', async () => {
+        document.body.style.setProperty('--toastr-enter-animation-duration', '250ms')
+        document.body.style.setProperty('--toastr-enter-animation-timing-function', 'ease-out')
+        const [animation] = await show()
+        expect(animation?.effect?.getTiming().duration).toBe(250)
+        expect(animation?.effect?.getTiming().easing).toBe('ease-out')
+    })
+
+    it('should show a toast at once with a duration of 0', async () => {
+        document.body.style.setProperty('--toastr-enter-animation-duration', '0s')
+        expect(await show()).toEqual([])
+    })
+})
+
 describe('toastr actions', () => {
     let fixture: ComponentFixture<NbToastrTestComponent>
     let errors: unknown[]

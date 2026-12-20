@@ -158,6 +158,37 @@ describe('dialog-service', () => {
         overlayContainer.remove()
     })
 
+    it('should fade and scale the pane as the theme\'s dialog variables set, or not at all with a duration of 0', async () => {
+        document.body.appendChild(overlayContainer)
+        document.body.style.setProperty('--dialog-enter-animation-duration', '250ms')
+        document.body.style.setProperty('--dialog-enter-animation-timing-function', 'cubic-bezier(0, 0, 0, 1)')
+        document.body.style.setProperty('--dialog-hidden-transform', 'scale(1.05)')
+        dialog.open(NbTestDialogComponent, { autoFocus: false })
+        const pane = overlayContainer.querySelector('nb-dialog-container')?.parentElement as HTMLElement
+        const [animation] = pane.getAnimations()
+        const effect = animation?.effect as KeyframeEffect | null
+        expect(effect?.getTiming().duration).toBe(250)
+        expect(effect?.getTiming().easing).toBe('cubic-bezier(0, 0, 0, 1)')
+        expect(effect?.getKeyframes()[0]['transform']).toBe('scale(1.05)')
+
+        document.body.style.setProperty('--dialog-enter-animation-duration', '0s')
+        dialog.open(NbTestDialogComponent, { autoFocus: false })
+        const panes = overlayContainer.querySelectorAll('nb-dialog-container')
+        expect(panes[1].parentElement?.getAnimations()).toEqual([])
+        document.body.style.cssText = ''
+        overlayContainer.remove()
+    })
+
+    it('should slide a sheet over the theme\'s fixed time instead of one for its height', () => {
+        document.body.appendChild(overlayContainer)
+        document.body.style.setProperty('--dialog-sheet-enter-animation-duration', '400ms')
+        dialog.open(NbTestDialogComponent, { autoFocus: false, sheet: true })
+        const pane = overlayContainer.querySelector('nb-dialog-container')?.parentElement as HTMLElement
+        expect(pane.getAnimations()[0]?.effect?.getTiming().duration).toBe(400)
+        document.body.style.cssText = ''
+        overlayContainer.remove()
+    })
+
     it('should assign default backdropClass', () => {
         dialog.open(NbTestDialogComponent)
         expect(queryBackdrop()).toBeTruthy()

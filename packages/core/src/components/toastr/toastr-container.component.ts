@@ -2,10 +2,9 @@ import { AnimationCallbackEvent, Component, computed, inject, input, viewChildre
 
 import { NbLayoutDirectionService } from '../../services/direction.service'
 import { NbGlobalPosition, NbPositionHelper } from '../cdk/overlay/position-helper'
+import { prefersReducedMotion, themeMotion } from '../shared/theme-motion'
 import { NbToastComponent } from './toast.component'
 import { NbToast } from './model'
-
-const SLIDE_DURATION = 100
 
 @Component({
     selector: 'nb-toastr-container',
@@ -43,12 +42,18 @@ export class NbToastrContainerComponent {
 
     private slide(event: AnimationCallbackEvent, leaving: boolean) {
         const toast = event.target as HTMLElement
-        if (typeof toast.animate !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (typeof toast.animate !== 'function' || prefersReducedMotion()) {
             event.animationComplete()
             return
         }
 
         const style = getComputedStyle(toast)
+        // The theme's `toastr-enter-animation-*` and `toastr-leave-animation-*`; a duration of 0 shows or hides it at once.
+        const { duration, easing } = themeMotion(toast, 'toastr', leaving ? 'leave' : 'enter', { duration: '100ms', easing: 'linear' }, style)
+        if (!duration) {
+            event.animationComplete()
+            return
+        }
         const shown: Keyframe = {
             transform: 'none',
             height: style.height,
@@ -66,7 +71,8 @@ export class NbToastrContainerComponent {
             marginLeft: '0'
         }
         const animation = toast.animate(leaving ? [shown, hidden] : [hidden, shown], {
-            duration: SLIDE_DURATION,
+            duration,
+            easing,
             // A leaving toast stays hidden until it's removed.
             fill: leaving ? 'forwards' : 'none'
         })

@@ -1,0 +1,21 @@
+// The overlays' base styles and theme variables, and an app's own animation on a popover.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "../../popover/popover.component.theme" as popover;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include popover.nb-popover-theme;
+}
+
+// As an app would write it, less specific than a class.
+:where(.app-motion) nb-popover {
+    animation: app-motion-fade 1s linear;
+}
+
+@keyframes app-motion-fade {
+    from {
+        opacity: 0.5;
+    }
+}

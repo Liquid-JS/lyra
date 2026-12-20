@@ -14,6 +14,7 @@ import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbPlatform } from '../cdk/platform/platform-service'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NbPortalDirective } from '../cdk/overlay/mapping'
+import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
 import { NbDateService, NbDayPeriod } from '../calendar-kit/services/date.service'
 import { range, rangeFromTo } from '../calendar-kit/helpers'
 import { NbCalendarTimeModelService } from '../calendar-kit/services/calendar-time-model.service'
@@ -55,6 +56,7 @@ const SECONDS_IN_DAY = 24 * 3600
     exportAs: 'nbTimepicker',
     imports: [
         NbPortalDirective,
+        NbOverlayAnimationDirective,
         NbCardComponent,
         NbCardHeaderComponent,
         NbListComponent,

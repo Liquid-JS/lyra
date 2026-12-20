@@ -1,6 +1,7 @@
 @use "../../styles/theming" as *;
 
 $arrow-size: nb-theme(tooltip-arrow-size);
+
 // Beside the tooltip, its tip a little inside it; rounded to a whole pixel.
 $side-offset: round(calc(-1 * #{$arrow-size} - #{$arrow-size} / 2.5), 1px);
 
@@ -190,23 +191,22 @@ $side-offset: round(calc(-1 * #{$arrow-size} - #{$arrow-size} / 2.5), 1px);
     }
 }
 
-// Fades in when shown and out when hidden.
-:host(.nb-tooltip-enter) {
-    animation: nb-tooltip-fade 100ms linear;
-}
-
+// Fades in with a script animation (NbTooltipComponent), which leaves an app's own CSS animation on it alone, and out
+// as it's hidden.
 :host(.nb-tooltip-leave) {
-    animation: nb-tooltip-fade 100ms linear reverse forwards;
+    animation:
+        nb-tooltip-leave nb-theme(tooltip-leave-animation-duration) nb-theme(tooltip-leave-animation-timing-function)
+        forwards;
 }
 
-@keyframes nb-tooltip-fade {
-    from {
+@keyframes nb-tooltip-leave {
+    to {
         opacity: 0;
+        transform: nb-theme(tooltip-hidden-transform);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    :host(.nb-tooltip-enter),
     :host(.nb-tooltip-leave) {
         animation: none;
     }

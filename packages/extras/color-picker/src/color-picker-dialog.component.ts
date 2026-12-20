@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, TemplateRef, viewChild } from '@angular/core'
-import { NbOverlayContainerComponent, NbOverlayContent, NbPositionedContainerComponent, NbRenderableContainer, NbTemplatePortal } from '@liquid-js/lyr-core/cdk'
+import { NbOverlayAnimationDirective, NbOverlayContainerComponent, NbOverlayContent, NbPositionedContainerComponent, NbRenderableContainer, NbTemplatePortal } from '@liquid-js/lyr-core/cdk'
 
 /**
  * The colour picker's overlay: the dialog of `nb-color-picker`, framed as the date picker's is. The dialog is
@@ -9,14 +9,11 @@ import { NbOverlayContainerComponent, NbOverlayContent, NbPositionedContainerCom
  */
 @Component({
     selector: 'nb-color-picker-dialog',
+    hostDirectives: [NbOverlayAnimationDirective],
     template: '<nb-overlay-container />',
     // Hosted content may not use signals, so it's checked on every change detection.
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NbOverlayContainerComponent],
-    host: {
-        'animate.enter': 'nb-overlay-enter',
-        'animate.leave': 'nb-overlay-leave'
-    }
+    imports: [NbOverlayContainerComponent]
 })
 export class NbColorPickerDialogComponent extends NbPositionedContainerComponent implements NbRenderableContainer {
     readonly overlayContainer = viewChild.required(NbOverlayContainerComponent)

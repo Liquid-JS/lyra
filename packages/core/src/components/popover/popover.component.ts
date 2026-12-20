@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input, TemplateRef, Type, viewChild
 import { NbComponentPortal, NbTemplatePortal } from '../cdk/overlay/mapping'
 import { NbOverlayContainerComponent, NbPositionedContainerComponent, NbRenderableContainer } from '../cdk/overlay/overlay-container'
 import { NbOverlayContent } from '../cdk/overlay/overlay-service'
+import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
 
 /**
  * The container `nbPopover` opens: an arrowed overlay with the directive's content, a template, a component or a
@@ -21,18 +22,20 @@ import { NbOverlayContent } from '../cdk/overlay/overlay-service'
  * popover-shadow:
  * popover-arrow-size:
  * popover-padding:
+ * overlay-enter-animation-duration:
+ * overlay-enter-animation-timing-function:
+ * overlay-leave-animation-duration:
+ * overlay-leave-animation-timing-function:
+ * overlay-hidden-transform:
  * */
 @Component({
     selector: 'nb-popover',
+    hostDirectives: [NbOverlayAnimationDirective],
     styleUrls: ['./popover.component.scss'],
     templateUrl: './popover.component.html',
     // Hosted content may not use signals, so it's checked on every change detection.
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NbOverlayContainerComponent],
-    host: {
-        'animate.enter': 'nb-overlay-enter',
-        'animate.leave': 'nb-overlay-leave'
-    }
+    imports: [NbOverlayContainerComponent]
 })
 export class NbPopoverComponent extends NbPositionedContainerComponent implements NbRenderableContainer {
     readonly overlayContainer = viewChild.required(NbOverlayContainerComponent)

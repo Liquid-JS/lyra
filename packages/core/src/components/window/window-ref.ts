@@ -126,7 +126,7 @@ export class NbWindowRef<T = unknown, R = unknown> {
         this._closed = true
         const windowComponentRef = this.windowComponentRefValue
         const card = windowComponentRef?.location.nativeElement.querySelector('nb-card')
-        const faded = card instanceof HTMLElement ? animatePane(card, false) : Promise.resolve()
+        const faded = card instanceof HTMLElement ? animatePane(card, false, false, 'window') : Promise.resolve()
         void faded.then(() => {
             windowComponentRef?.destroy()
             this.componentRef = undefined

@@ -136,6 +136,13 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  * this.dialogService.open(RecordingComponent, { fullScreen: true, fullScreenSafeArea: true, closeOnBackdropClick: false })
  * ```
  *
+ * ### Motion
+ *
+ * The pane fades in from `dialog-hidden-transform`, a slight scale, and out to it, over the times and curves of the
+ * `dialog-enter-animation-*` and `dialog-leave-animation-*` theme variables; a sheet slides as `dialog-sheet-*` set,
+ * over a time that suits its height while it's `auto`. Set a duration to `0` to give the pane an animation of the app's
+ * own instead. With reduced motion, the pane doesn't move.
+ *
  * ### Confirm dialog
  *
  * `confirm` asks the user to confirm an action and resolves to whether they did. Pass `action` to run it from the
@@ -177,6 +184,16 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  * dialog-sheet-handle-height:
  * dialog-sheet-handle-border-radius:
  * dialog-sheet-handle-margin:
+ * overlay-backdrop-transition-duration:
+ * dialog-enter-animation-duration:
+ * dialog-enter-animation-timing-function:
+ * dialog-leave-animation-duration:
+ * dialog-leave-animation-timing-function:
+ * dialog-hidden-transform:
+ * dialog-sheet-enter-animation-duration:
+ * dialog-sheet-enter-animation-timing-function:
+ * dialog-sheet-leave-animation-duration:
+ * dialog-sheet-leave-animation-timing-function:
  */
 @Service({ autoProvided: false })
 export class NbDialogService {

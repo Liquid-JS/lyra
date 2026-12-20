@@ -16,7 +16,7 @@
         $height: nb-theme(dialog-sheet-handle-height);
         $margin: nb-theme(dialog-sheet-handle-margin);
 
-        &::before {
+        &:before {
             content: "";
             display: block;
             position: sticky;
@@ -57,27 +57,25 @@
 
     // A backdrop fades at the pace of the pane over it (the CDK's is 400ms).
     .cdk-overlay-backdrop {
-        transition-duration: 0.15s;
+        transition-duration: nb-theme(overlay-backdrop-transition-duration);
     }
 
-    // Overlays fade in, rising a little, and fade out: lists, pickers, popovers and context menus.
-    .nb-overlay-enter {
-        animation: nb-overlay-fade 0.12s ease-out;
-    }
-
+    // Overlays fade out as they close, to their hidden transform: lists, pickers, popovers and context menus. They fade
+    // in with a script animation (NbOverlayAnimationDirective), which leaves an app's own CSS animation on them alone.
     .nb-overlay-leave {
-        animation: nb-overlay-fade 0.1s ease-in reverse forwards;
+        animation:
+            nb-overlay-leave nb-theme(overlay-leave-animation-duration)
+            nb-theme(overlay-leave-animation-timing-function) forwards;
     }
 
-    @keyframes nb-overlay-fade {
-        from {
+    @keyframes nb-overlay-leave {
+        to {
             opacity: 0;
-            transform: translateY(-0.25rem);
+            transform: nb-theme(overlay-hidden-transform);
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .nb-overlay-enter,
         .nb-overlay-leave {
             animation: none;
         }

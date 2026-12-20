@@ -1,6 +1,7 @@
 export * from './overlay/overlay-service'
 export * from './overlay/overlay-position'
 export * from './overlay/overlay-container'
+export * from './overlay/overlay-animation'
 export * from './overlay/overlay-host.directive'
 export * from './overlay/overlay-trigger'
 export * from './overlay/mapping'

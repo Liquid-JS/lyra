@@ -112,6 +112,11 @@ let lastPopoverId = 0
  *
  * The settings are inputs, so bindings can change them while the popover is in use, and it follows at once:
  * @stacked-example(Popover Settings, popover/popover-dynamic.component)
+ *
+ * It fades in from the theme's `overlay-hidden-transform`, a slight drop, and out to it, over the times and
+ * curves of the `overlay-enter-animation-*` and `overlay-leave-animation-*` variables, as lists, pickers and
+ * context menus do. With a duration of `0`, an animation of the app's own on `nb-popover` takes over; Lyra's never
+ * replaces or restarts it.
  * @additional-example(Template Ref, popover/popover-template-ref.component)
  * @additional-example(Custom Component, popover/popover-custom-component.component)
  * */

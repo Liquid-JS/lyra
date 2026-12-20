@@ -3,9 +3,11 @@ import { Component, ComponentRef, viewChild, ChangeDetectionStrategy, input } fr
 import { NbComponentPortal } from '../cdk/overlay/mapping'
 import { NbOverlayContainerComponent, NbPositionedContainerComponent } from '../cdk/overlay/overlay-container'
 import { injectNbCalendarTexts } from '../calendar-kit/calendar-texts'
+import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
 
 @Component({
     selector: 'nb-datepicker-container',
+    hostDirectives: [NbOverlayAnimationDirective],
     template: ' <nb-overlay-container /> ',
     // Hosted content may not use signals, so it's checked on every change detection.
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -13,9 +15,7 @@ import { injectNbCalendarTexts } from '../calendar-kit/calendar-texts'
     host: {
         'role': 'dialog',
         '[id]': 'dialogId()',
-        '[attr.aria-label]': 'texts().dialog',
-        'animate.enter': 'nb-overlay-enter',
-        'animate.leave': 'nb-overlay-leave'
+        '[attr.aria-label]': 'texts().dialog'
     }
 })
 export class NbDatepickerContainerComponent extends NbPositionedContainerComponent {

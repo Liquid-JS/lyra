@@ -221,7 +221,7 @@ export class NbWindowComponent implements OnInit, AfterViewInit, OnDestroy {
     // The card fades and grows in, as a dialog's pane does; the host's transform places a full-screen window.
         const card = this.card()
         if (card) {
-            void animatePane(card, true)
+            void animatePane(card, true, false, 'window')
         }
         this.observeCardHeight()
         const content = this.content

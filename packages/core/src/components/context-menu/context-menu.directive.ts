@@ -121,6 +121,11 @@ let lastContextMenuId = 0
  *
  * A right click or a long press on a row opens its menu with `contextmenu`, and its "More" button with `click`:
  * @stacked-example(Right Click, context-menu/context-menu-right-click.component)
+ *
+ * It fades in from the theme's `overlay-hidden-transform`, a slight drop, and out to it, over the times and
+ * curves of the `overlay-enter-animation-*` and `overlay-leave-animation-*` variables, as lists, pickers and
+ * popovers do. With a duration of `0`, an animation of the app's own on `nb-context-menu` takes over; Lyra's never
+ * replaces or restarts it.
  */
 @Directive({
     selector: '[nbContextMenu]',

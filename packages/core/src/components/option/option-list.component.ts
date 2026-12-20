@@ -3,6 +3,7 @@ import { AfterViewInit, Component, DestroyRef, ElementRef, inject, input, viewCh
 import { NbComponentSize } from '../component-size'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbPosition } from '../cdk/overlay/overlay-position'
+import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
 import { NB_OPTION_REVEAL_EVENT } from './option-reveal'
 
 /**
@@ -24,16 +25,20 @@ import { NB_OPTION_REVEAL_EVENT } from './option-reveal'
  * option-list-adjacent-border-color:
  * option-list-adjacent-border-style:
  * option-list-adjacent-border-width:
+ * overlay-enter-animation-duration:
+ * overlay-enter-animation-timing-function:
+ * overlay-leave-animation-duration:
+ * overlay-leave-animation-timing-function:
+ * overlay-hidden-transform:
  * */
 @Component({
     selector: 'nb-option-list',
+    hostDirectives: [NbOverlayAnimationDirective],
     templateUrl: './option-list.component.html',
     host: {
         '[class]': "'size-' + size()",
         '[class.position-top]': "position() === 'top'",
-        '[class.position-bottom]': "position() === 'bottom'",
-        'animate.enter': 'nb-overlay-enter',
-        'animate.leave': 'nb-overlay-leave'
+        '[class.position-bottom]': "position() === 'bottom'"
     }
 })
 export class NbOptionListComponent implements AfterViewInit {

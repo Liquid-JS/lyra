@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core'
 import { NbMenuItem } from '../menu/menu.service'
 import { NbMenuComponent } from '../menu/menu.component'
 import { NbPositionedContainerComponent, NbRenderableContainer } from '../cdk/overlay/overlay-container'
+import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
 
 /**
  * The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
@@ -18,17 +19,19 @@ import { NbPositionedContainerComponent, NbRenderableContainer } from '../cdk/ov
  * context-menu-min-width:
  * context-menu-max-width:
  * context-menu-shadow:
+ * overlay-enter-animation-duration:
+ * overlay-enter-animation-timing-function:
+ * overlay-leave-animation-duration:
+ * overlay-leave-animation-timing-function:
+ * overlay-hidden-transform:
  * */
 @Component({
     selector: 'nb-context-menu',
+    hostDirectives: [NbOverlayAnimationDirective],
     template: '<nb-menu class="context-menu" [items]="context().items" [tag]="context().tag" />',
     // The menu inside reads items that apps change in place.
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NbMenuComponent],
-    host: {
-        'animate.enter': 'nb-overlay-enter',
-        'animate.leave': 'nb-overlay-leave'
-    }
+    imports: [NbMenuComponent]
 })
 export class NbContextMenuComponent extends NbPositionedContainerComponent implements NbRenderableContainer {
     /**

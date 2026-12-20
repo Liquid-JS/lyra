@@ -97,6 +97,7 @@ import {
  * window-border-radius:
  * window-shadow:
  * overlay-backdrop-background-color:
+ * overlay-backdrop-transition-duration:
  */
 @Service({ autoProvided: false })
 export class NbWindowService {
