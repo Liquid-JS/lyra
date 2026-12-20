@@ -7,7 +7,8 @@ import {
     makeEnvironmentProviders,
     PLATFORM_ID,
     Signal,
-    signal
+    signal,
+    untracked
 } from '@angular/core'
 import { Observable, Subject } from 'rxjs'
 
@@ -51,6 +52,7 @@ export type NbStorageChange<T> =
 export type NbStoredSignal<V> = Signal<V> & {
     /** Sets the value now; resolves once it's stored and other tabs have heard of it. */
     set(value: V): Promise<void>
+    /** Sets the value from the current one, which it reads untracked, as a writable signal's `update()` does. */
     update(change: (value: V) => V): Promise<void>
     /** Removes the stored value, so the key has its default again. */
     remove(): Promise<void>
@@ -195,7 +197,7 @@ export class NbStorage<T> {
         void loaded.finally(() => loading.set(false))
         Object.assign(stored, {
             set: (value: T[K]) => write(this.set(key, value)),
-            update: (change: (value: T[K]) => T[K]) => write(this.set(key, change(state() as T[K]))),
+            update: (change: (value: T[K]) => T[K]) => write(this.set(key, change(untracked(state) as T[K]))),
             remove: () => write(this.remove(key)),
             loading: loading.asReadonly(),
             error: error.asReadonly(),

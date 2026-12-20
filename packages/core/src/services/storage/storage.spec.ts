@@ -1,4 +1,11 @@
-import { createEnvironmentInjector, EnvironmentInjector, PLATFORM_ID, runInInjectionContext } from '@angular/core'
+import {
+    ApplicationRef,
+    createEnvironmentInjector,
+    effect,
+    EnvironmentInjector,
+    PLATFORM_ID,
+    runInInjectionContext
+} from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
 import {
@@ -79,6 +86,25 @@ describe('declareStorage', () => {
 
         await search.loaded
         expect(search()).toBe('typed')
+    })
+
+    it("should update a value from an effect without the effect depending on it, as a writable signal's update does", async () => {
+        const { injector, storage } = open()
+        const drafts = storage.signal('drafts')
+        await drafts.loaded
+        let runs = 0
+        runInInjectionContext(injector, () =>
+            effect(() => {
+                runs++
+                void drafts.update((list) => [...list, { name: `Draft ${runs}`, primary: '#000' }])
+            })
+        )
+        for (let i = 0; i < 3; i++) {
+            TestBed.inject(ApplicationRef).tick()
+            await tick()
+        }
+        expect(runs).toBe(1)
+        expect(drafts()).toEqual([{ name: 'Draft 1', primary: '#000' }])
     })
 
     it('should migrate what an older version stored as it loads', async () => {
