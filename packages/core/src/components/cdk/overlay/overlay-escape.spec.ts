@@ -5,6 +5,7 @@ import { userEvent } from 'vitest/browser'
 
 import {
     NbDialogService,
+    NbEscapeStack,
     NbWindowService,
     NbPopoverDirective,
     NbTooltipDirective,
@@ -139,6 +140,38 @@ describe('Escape with overlays open', () => {
         await settle()
         expect(closed).not.toHaveBeenCalled()
         expect(document.querySelector('.in-popover')).toBeTruthy()
+    })
+
+    it('should close the overlay on top without a key, telling whether one took it', async () => {
+        const escapes = TestBed.inject(NbEscapeStack)
+        expect(escapes.closeTop()).toBe(false)
+
+        const closed = vi.fn()
+        dialogs.open(fixture.componentInstance.withPopover()).onClose.subscribe(closed)
+        await render()
+        await openPopover('.dialog-popover')
+
+        expect(escapes.closeTop()).toBe(true)
+        await render()
+        expect(document.querySelector('.in-popover')).toBeNull()
+        await settle()
+        expect(closed).not.toHaveBeenCalled()
+
+        expect(escapes.closeTop()).toBe(true)
+        await expect.poll(() => closed.mock.calls.length).toBe(1)
+        await settle()
+        expect(escapes.closeTop()).toBe(false)
+    })
+
+    it('should keep a dialog that does not close on Escape open, taking the back button', async () => {
+        const escapes = TestBed.inject(NbEscapeStack)
+        const closed = vi.fn()
+        dialogs.open(fixture.componentInstance.plain(), { closeOnEsc: false }).onClose.subscribe(closed)
+        await render()
+
+        expect(escapes.closeTop()).toBe(true)
+        await settle()
+        expect(closed).not.toHaveBeenCalled()
     })
 
     it('should close the window in front, not a minimized one', async () => {

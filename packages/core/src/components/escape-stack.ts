@@ -17,9 +17,10 @@ interface NbEscapeItem {
 }
 
 /**
- * One Escape closes one overlay: the dialog, window, popover, context menu or tooltip opened, or brought to the
- * front, last. A control that handles Escape itself, e.g. a select closing its options, prevents its default, and then
- * nothing here closes. Overlays add themselves while they're open.
+ * One Escape closes one overlay: the dialog, window, popover, context menu, tooltip or drawer opened, or brought to
+ * the front, last. A control that handles Escape itself, e.g. a select closing its options, prevents its default, and
+ * then nothing here closes. Overlays add themselves while they're open; `closeTop()` closes the one on top without a
+ * key, e.g. for a phone's back button.
  */
 @Service()
 export class NbEscapeStack {
@@ -31,7 +32,7 @@ export class NbEscapeStack {
         if (event.key !== 'Escape' || event.defaultPrevented || isComposing(event)) {
             return
         }
-        const item = [...this.items].reverse().find(({ enabled }) => enabled())
+        const item = this.top()
         if (item) {
             event.preventDefault()
             item.close(event)
@@ -40,6 +41,29 @@ export class NbEscapeStack {
 
     constructor() {
         inject(DestroyRef).onDestroy(() => this.document.removeEventListener('keydown', this.listener))
+    }
+
+    /**
+     * Closes the overlay on top as Escape would, e.g. for a phone's back button in an app built with Capacitor or
+     * Cordova. Returns whether one took it, so the back button goes back a page only when none did. A dialog that
+     * doesn't close on Escape takes it too, staying open.
+     *
+     * ```ts
+     * App.addListener('backButton', ({ canGoBack }) => {
+     *     if (!escapeStack.closeTop()) {
+     *         canGoBack ? history.back() : App.exitApp()
+     *     }
+     * })
+     * ```
+     */
+    closeTop(): boolean {
+        const item = this.top()
+        item?.close(new KeyboardEvent('keydown', { key: 'Escape' }))
+        return !!item
+    }
+
+    protected top(): NbEscapeItem | undefined {
+        return [...this.items].reverse().find(({ enabled }) => enabled())
     }
 
     /**
