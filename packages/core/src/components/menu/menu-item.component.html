@@ -57,7 +57,8 @@
 <a [attr.target]="menuItem().target"
     tabindex="0"
     [attr.title]="menuItem().title"
-    [attr.role]="menuItem().ariaRole || 'button'"
+    [attr.role]="menuItem().ariaRole || (isChoice() ? 'checkbox' : 'button')"
+    [attr.aria-checked]="isChoice() ? !!menuItem().checked : null"
     [class.active]="isActive()"
     (mouseenter)="onHoverItem(menuItem())"
     (click)="$event.preventDefault(); onItemClick(menuItem())"
@@ -70,6 +71,13 @@
     <span class="menu-title"><span dir="auto">{{ menuItem().title }}</span></span>
     @if (badge()) {
     <ng-container [ngTemplateOutlet]="badgeTemplate" />
+    }
+    @if (isChoice()) {
+    <!-- Shown while it's checked; the space stays, so the menu keeps its width as the check moves. -->
+    <nb-icon class="menu-checkmark"
+        aria-hidden="true"
+        icon="checkmark-outline"
+        pack="essentials" />
     }
 </a>
 }
@@ -155,7 +163,9 @@
     #submenu
     class="menu-items">
     @for (item of menuItem().children; track item) {
-    @if (!item.hidden) {
+    @if (item.divider && !item.hidden) {
+    <li class="menu-divider"><hr></li>
+    } @else if (!item.hidden) {
     <li nbMenuItem
         [menuItem]="item"
         [badge]="item.badge"
@@ -185,6 +195,6 @@
     @if (badge(); as badge) {
     <nb-badge [text]="badge.text"
         [dotMode]="badge.dotMode"
-        [status]="badge.status" />
+        [status]="badge.status ?? 'basic'" />
     }
 </ng-template>

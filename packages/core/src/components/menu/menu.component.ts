@@ -30,12 +30,23 @@ import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NB_MENU_PARENT } from '../menu-parent'
 import { NbIconComponent } from '../icon/icon.component'
 import { NbBadgeComponent } from '../badge/badge.component'
+import { NbStatusService } from '../../services/status.service'
 import { NbMenuInternalService, NbMenuItem, NbMenuBag, NbMenuService, NbMenuBadgeConfig } from './menu.service'
 
 /** @internal */
 declare const $localize: NbLocalize
 
 export type NbMenuOrientation = 'vertical' | 'horizontal'
+
+/** Whether any of the items shows as an item: one that isn't hidden or a divider. */
+function hasVisibleItems(items?: NbMenuItem[]): boolean {
+    return !!items?.some((item) => !item.hidden && !item.divider)
+}
+
+/** Whether a choice is one of a set, which a click checks rather than turns on or off. */
+function isRadio(item: NbMenuItem): boolean {
+    return item.checked !== undefined && (item.ariaRole === 'radio' || item.ariaRole === 'menuitemradio')
+}
 
 export enum NbToggleStates {
     Expanded = 'expanded',
@@ -47,12 +58,16 @@ export enum NbToggleStates {
     templateUrl: './menu-item.component.html',
     // Menu items are plain objects that apps and the menu service change in place.
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NbIconComponent, RouterLink, NgTemplateOutlet, NbBadgeComponent]
+    imports: [NbIconComponent, RouterLink, NgTemplateOutlet, NbBadgeComponent],
+    host: {
+        '[class]': 'statusClass()'
+    }
 })
 export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChecked {
     protected readonly menuService = inject(NbMenuService)
     protected readonly directionService = inject(NbLayoutDirectionService)
     protected readonly destroyRef = inject(DestroyRef)
+    protected readonly statusService = inject(NbStatusService)
     protected readonly texts = injectNbTexts('menu', () => ({
         submenu: (title: string) => $localize`:@@nb.menu.submenu:${title}:title: submenu`
     }))
@@ -162,7 +177,18 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
 
     /** An item whose children are all hidden renders as a plain item, without an expand toggle. */
     hasVisibleChildren(): boolean {
-        return !!this.menuItem().children?.some((child) => !child.hidden)
+        return hasVisibleItems(this.menuItem().children)
+    }
+
+    /** Whether the item is a choice, which shows a check mark while it's checked. */
+    isChoice(): boolean {
+        const item = this.menuItem()
+        return item.checked !== undefined && !item.link && !item.url && !item.group && !this.hasToggle()
+    }
+
+    /** @internal The class of the item's status, which colours it. */
+    statusClass(): string {
+        return this.statusService.getStatusClass(this.menuItem().status) ?? ''
     }
 
     /** Whether the submenu opens and closes: unless the item says otherwise, and always as a dropdown. */
@@ -273,6 +299,19 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * An item's `badge` shows an `nb-badge` after its title:
  * @stacked-example(Menu item badge, menu/menu-badge.component)
  *
+ * An item with `divider` is a line between groups of items. An item's `status` colours it, e.g. `danger` for one
+ * that deletes. An action item with `checked` is a choice with a check mark: a `checkbox`, or with `ariaRole: 'radio'`
+ * one of the radios up to the next divider or group heading, e.g. a sort order. The menu checks it as it's clicked:
+ * ```ts
+ * items: NbMenuItem[] = [
+ *   { title: 'Name', ariaRole: 'radio', checked: true },
+ *   { title: 'Date modified', ariaRole: 'radio', checked: false },
+ *   { title: 'Show archived', checked: false },
+ *   { divider: true, title: '' },
+ *   { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
+ * ]
+ * ```
+ *
  * With `orientation="horizontal"` the top-level items are in a row, e.g. in the layout header, and their children
  * open in a dropdown below them. One dropdown is open at a time, and it closes when an item in it is picked, on
  * Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown. In the layout header,
@@ -330,6 +369,18 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * menu-item-divider-color:
  * menu-item-divider-style:
  * menu-item-divider-width:
+ * menu-item-checkmark-color:
+ * menu-item-basic-text-color:
+ * menu-item-primary-text-color:
+ * menu-item-success-text-color:
+ * menu-item-info-text-color:
+ * menu-item-warning-text-color:
+ * menu-item-danger-text-color:
+ * menu-item-control-text-color:
+ * menu-divider-color:
+ * menu-divider-style:
+ * menu-divider-width:
+ * menu-divider-margin:
  * menu-submenu-background-color:
  * menu-submenu-text-color:
  * menu-submenu-margin:
@@ -532,8 +583,11 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
     }
 
     onItemClick(item: NbMenuItem) {
+        if (item.checked !== undefined && !item.link && !item.url && !item.group && !hasVisibleItems(item.children)) {
+            this.check(item)
+        }
         this.menuInternalService.itemClick(item, this.tag())
-        if (!item.children?.some((child) => !child.hidden)) {
+        if (!hasVisibleItems(item.children)) {
             this.closeDropdowns()
         }
     }
@@ -610,7 +664,34 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         const elements = [
             ...this.elementRef.nativeElement.querySelectorAll<HTMLElement>(':scope > .menu-items > .menu-item')
         ]
-        return this.items().map((item) => (item.hidden ? undefined : elements.shift()))
+        return this.items().map((item) => (item.hidden || item.divider ? undefined : elements.shift()))
+    }
+
+    /**
+     * Turns a checkbox on or off, or checks a radio and unchecks the radios beside it, up to a divider or a group
+     * heading.
+     */
+    protected check(item: NbMenuItem) {
+        if (!isRadio(item)) {
+            item.checked = !item.checked
+            return
+        }
+        const siblings = item.parent?.children ?? this.items()
+        const index = siblings.indexOf(item)
+        // The runs of items between dividers and group headings; the item's run is its set.
+        let run = new Array<NbMenuItem>()
+        for (const sibling of siblings.slice(0, index)) {
+            run = sibling.divider || sibling.group ? [] : [...run, sibling]
+        }
+        for (const sibling of siblings.slice(index)) {
+            if (sibling.divider || sibling.group) {
+                break
+            }
+            run.push(sibling)
+        }
+        for (const sibling of run.filter(isRadio)) {
+            sibling.checked = sibling === item
+        }
     }
 
     protected collapseAll() {

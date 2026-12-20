@@ -1,5 +1,22 @@
 @use "../../styles/theming" as *;
 
+// The menu's colours for an item's title and icons, which an item in a status sets to its own.
+$-status-colored: (
+    menu-text-color,
+    menu-item-icon-color,
+    menu-item-hover-text-color,
+    menu-item-icon-hover-color,
+    menu-item-active-text-color,
+    menu-item-icon-active-color,
+    menu-submenu-text-color,
+    menu-submenu-item-hover-text-color,
+    menu-submenu-item-icon-hover-color,
+    menu-submenu-item-active-text-color,
+    menu-submenu-item-icon-active-color,
+    menu-submenu-item-active-hover-text-color,
+    menu-submenu-item-icon-active-hover-color
+);
+
 @mixin nb-menu-theme() {
     nb-menu {
         background-color: nb-theme(menu-background-color);
@@ -129,13 +146,38 @@
                 border-top: none;
             }
 
-            &:last-child {
+            // A divider item draws the line between the groups.
+            &:last-child,
+            &:has(+ .menu-divider) {
                 border-bottom: none;
             }
 
             .menu-item:first-child {
                 border-top: $divider;
             }
+        }
+
+        .menu-divider {
+            margin: nb-theme(menu-divider-margin);
+
+            hr {
+                margin: 0;
+                border: none;
+                border-top: nb-theme(menu-divider-width) nb-theme(menu-divider-style) nb-theme(menu-divider-color);
+            }
+        }
+
+        // A choice's check mark, at the end, in the space it keeps while it's unchecked.
+        .menu-checkmark {
+            flex: none;
+            color: nb-theme(menu-item-checkmark-color);
+            font-size: nb-theme(menu-item-icon-width);
+            width: 1em;
+            margin-inline-start: nb-theme(menu-item-icon-end-margin);
+        }
+
+        [aria-checked="false"] > .menu-checkmark {
+            visibility: hidden;
         }
 
         .menu-item > .menu-items {
@@ -218,6 +260,20 @@
             &,
             & nb-icon.menu-icon {
                 color: nb-theme(menu-group-text-color);
+            }
+        }
+    }
+
+    // An item in a status has its colour for its title and icons in every state, e.g. a red "Delete".
+    @each $status in nb-get-statuses() {
+        nb-menu .menu-item.status-#{$status} {
+            > a,
+            > .menu-item-row {
+                $color: nb-theme(menu-item-#{$status}-text-color);
+
+                @each $variable in $-status-colored {
+                    --#{$variable}: #{$color};
+                }
             }
         }
     }

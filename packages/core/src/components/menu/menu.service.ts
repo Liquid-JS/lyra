@@ -5,6 +5,7 @@ import { Observable, BehaviorSubject, ReplaySubject, Subject } from 'rxjs'
 import { share } from 'rxjs/operators'
 import { NbIconConfig } from '../icon/icon.component'
 import { NbBadge } from '../badge/badge.component'
+import type { NbComponentOrCustomStatus } from '../component-status'
 import {
     isFragmentContain,
     isFragmentEqual,
@@ -137,8 +138,26 @@ export class NbMenuItem<D = unknown> {
     data?: D
     fragment?: string
     preserveFragment?: boolean
-    /** ARIA role of the link; an item with neither `link` nor `url` is a `button` by default. */
+    /**
+     * ARIA role of the link; an item with neither `link` nor `url` is a `button` by default, or a `checkbox` when it
+     * has `checked`. `radio` makes such a choice one of a set.
+     */
     ariaRole?: string
+    /**
+     * A line between groups of items rather than an item: its other fields don't apply.
+     */
+    divider?: boolean
+    /**
+     * Colours the title and the icon, e.g. `danger` for an item that deletes. Some platforms don't, e.g. macOS, so a
+     * look of their kind leaves it out.
+     */
+    status?: NbComponentOrCustomStatus
+    /**
+     * Makes an item without `link`, `url` or children a choice, which shows a check mark while it's `true`. A click
+     * turns a `checkbox` on or off; with `ariaRole: 'radio'` it checks the item and unchecks the radios beside it, up
+     * to a divider or a group heading, e.g. a sort order. The menu changes `checked` in place, before the click event.
+     */
+    checked?: boolean
 
     /**
      * The item's parents, from the top down.
