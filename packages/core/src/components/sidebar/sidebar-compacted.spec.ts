@@ -1,7 +1,14 @@
 import { Component, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 
-import { NbIconLibraries, NbMenuComponent, NbMenuItem, NbSidebarComponent, provideNbTheme } from '@liquid-js/lyr-core'
+import {
+    NbIconLibraries,
+    NbMenuComponent,
+    NbMenuItem,
+    NbSidebarComponent,
+    NbSidebarFooterComponent,
+    provideNbTheme
+} from '@liquid-js/lyr-core'
 
 @Component({
     template: `
@@ -31,6 +38,36 @@ class CompactedHostComponent {
 class MenuAndMoreHostComponent {
     readonly items: NbMenuItem[] = [{ title: 'Home' }, { title: 'Settings' }]
 }
+
+@Component({
+    template: `
+    <div class="nb-theme-default">
+      <nb-sidebar><nb-sidebar-footer class="short" /></nb-sidebar>
+      <nb-sidebar><nb-sidebar-footer class="tall"><p>Next</p><p>Thursday, 19:30</p><p>Harbour Hall</p></nb-sidebar-footer></nb-sidebar>
+    </div>
+  `,
+    styleUrl: './sidebar-compacted.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbSidebarComponent, NbSidebarFooterComponent]
+})
+class FooterHostComponent {}
+
+describe('A sidebar\'s footer', () => {
+    it('should be at least sidebar-footer-height tall, and as tall as what it holds', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
+        const fixture = TestBed.createComponent(FooterHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const element = fixture.nativeElement as HTMLElement
+        const short = element.querySelector('nb-sidebar-footer.short') as HTMLElement
+        const tall = element.querySelector('nb-sidebar-footer.tall') as HTMLElement
+
+        expect(short.offsetHeight).toBe(56)
+        expect(tall.offsetHeight).toBeGreaterThan(100)
+        expect(tall.scrollHeight).toBe(tall.clientHeight)
+        fixture.destroy()
+    })
+})
 
 describe('A sidebar\'s menu', () => {
     it('should keep what follows it below its last item, and reach the bottom alone', async () => {

@@ -236,9 +236,11 @@
             border-bottom: nb-theme(sidebar-header-divider-width) nb-theme(sidebar-header-divider-style) nb-theme(sidebar-header-divider-color);
         }
 
+        // At least as tall as `sidebar-footer-height`, and as tall as what it holds, as the header is.
         nb-sidebar-footer {
             padding: nb-theme(sidebar-padding);
-            height: nb-theme(sidebar-footer-height);
+            min-height: nb-theme(sidebar-footer-height);
+            box-sizing: border-box;
         }
 
         // A menu reaches the sidebar's edges, and its bottom when nothing follows it; what does follows its last item.
