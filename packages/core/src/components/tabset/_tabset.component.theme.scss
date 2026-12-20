@@ -1,5 +1,63 @@
 @use "../../styles/theming" as *;
 
+/// The tabs' colours, from the theme's `<$prefix>-tab-*` and `<$prefix>-divider-color` variables.
+@mixin -tabset-colors($prefix) {
+    .tabset {
+        border-bottom-color: nb-theme(#{$prefix}-divider-color);
+    }
+
+    &.nowrap .scroll-row {
+        background-image: linear-gradient(nb-theme(#{$prefix}-divider-color) 0 0);
+    }
+
+    .tab-link {
+        background-color: nb-theme(#{$prefix}-tab-background-color);
+        color: nb-theme(#{$prefix}-tab-text-color);
+
+        &:before {
+            background-color: nb-theme(#{$prefix}-tab-underline-color);
+        }
+    }
+
+    .tab.active .tab-link {
+        background-color: nb-theme(#{$prefix}-tab-active-background-color);
+        color: nb-theme(#{$prefix}-tab-active-text-color);
+
+        &:before {
+            background-color: nb-theme(#{$prefix}-tab-active-underline-color);
+        }
+    }
+
+    .tab:focus-visible .tab-link {
+        background-color: nb-theme(#{$prefix}-tab-focus-background-color);
+        color: nb-theme(#{$prefix}-tab-focus-text-color);
+
+        &:before {
+            background-color: nb-theme(#{$prefix}-tab-focus-underline-color);
+        }
+    }
+
+    @include nb-hover {
+        .tab:hover .tab-link {
+            color: nb-theme(#{$prefix}-tab-hover-text-color);
+            background-color: nb-theme(#{$prefix}-tab-hover-background-color);
+
+            &:before {
+                background-color: nb-theme(#{$prefix}-tab-hover-underline-color);
+            }
+        }
+    }
+
+    .tab.disabled .tab-link {
+        background-color: nb-theme(#{$prefix}-tab-disabled-background-color);
+        color: nb-theme(#{$prefix}-tab-disabled-text-color);
+
+        &:before {
+            background-color: nb-theme(#{$prefix}-tab-disabled-underline-color);
+        }
+    }
+}
+
 @mixin nb-tabset-theme() {
     nb-tabset {
         background-color: nb-theme(tabset-background-color);
@@ -7,7 +65,7 @@
         box-shadow: nb-theme(tabset-shadow);
 
         .tabset {
-            border-bottom: nb-theme(tabset-divider-width) nb-theme(tabset-divider-style) nb-theme(tabset-divider-color);
+            border-bottom: nb-theme(tabset-divider-width) nb-theme(tabset-divider-style);
         }
 
         // On one line, the divider is drawn 2px up from the bottom of the row the list is in, under the underline the
@@ -17,13 +75,10 @@
         }
 
         &.nowrap .scroll-row {
-            background:
-                linear-gradient(nb-theme(tabset-divider-color) 0 0) left 0 bottom 2px / 100%
-                nb-theme(tabset-divider-width) no-repeat;
+            background: left 0 bottom 2px / 100% nb-theme(tabset-divider-width) no-repeat;
         }
 
         .tab-link {
-            background-color: nb-theme(tabset-tab-background-color);
             cursor: pointer;
             padding: nb-theme(tabset-tab-padding);
 
@@ -32,7 +87,6 @@
                 padding: nb-theme(tabset-tab-small-padding);
             }
 
-            color: nb-theme(tabset-tab-text-color);
             font-family: nb-theme(tabset-tab-text-font-family);
             font-size: nb-theme(tabset-tab-text-font-size);
             font-weight: nb-theme(tabset-tab-text-font-weight);
@@ -41,7 +95,6 @@
             @include nb-component-animation(background-color, color);
 
             &:before {
-                background-color: nb-theme(tabset-tab-underline-color);
                 height: nb-theme(tabset-tab-underline-width);
                 @include nb-component-animation(background-color);
             }
@@ -65,17 +118,6 @@
             @include nb-rtl(left, nb-theme(tabset-tab-badge-dot-mode-horizontal-offset));
         }
 
-        .tab.active {
-            .tab-link {
-                background-color: nb-theme(tabset-tab-active-background-color);
-                color: nb-theme(tabset-tab-active-text-color);
-
-                &:before {
-                    background-color: nb-theme(tabset-tab-active-underline-color);
-                }
-            }
-        }
-
         // A sliding underline shows on the selected tab at once, as it slides there from the tab selected before
         // (NbTabsetComponent).
         &.sliding-underline .tab.active .tab-link:before {
@@ -87,29 +129,8 @@
             outline: none;
         }
 
-        .tab:focus-visible {
-            .tab-link {
-                background-color: nb-theme(tabset-tab-focus-background-color);
-                color: nb-theme(tabset-tab-focus-text-color);
-                box-shadow: inset 0 0 0 nb-theme(tabset-tab-outline-width) nb-theme(tabset-tab-outline-color);
-
-                &:before {
-                    background-color: nb-theme(tabset-tab-focus-underline-color);
-                }
-            }
-        }
-
-        @include nb-hover {
-            .tab:hover {
-                .tab-link {
-                    color: nb-theme(tabset-tab-hover-text-color);
-                    background-color: nb-theme(tabset-tab-hover-background-color);
-
-                    &:before {
-                        background-color: nb-theme(tabset-tab-hover-underline-color);
-                    }
-                }
-            }
+        .tab:focus-visible .tab-link {
+            box-shadow: inset 0 0 0 nb-theme(tabset-tab-outline-width) nb-theme(tabset-tab-outline-color);
         }
 
         .tab.disabled {
@@ -117,16 +138,12 @@
             pointer-events: none;
 
             .tab-link {
-                background-color: nb-theme(tabset-tab-disabled-background-color);
-                color: nb-theme(tabset-tab-disabled-text-color);
                 cursor: default;
                 pointer-events: none;
-
-                &:before {
-                    background-color: nb-theme(tabset-tab-disabled-underline-color);
-                }
             }
         }
+
+        @include -tabset-colors(tabset);
 
         .tab.responsive {
             @media screen and (max-width: $tabset-tab-text-hide-breakpoint) {
@@ -155,6 +172,15 @@
                 nb-theme(tabset-scrollbar-background-color),
                 nb-theme(tabset-scrollbar-width)
             );
+        }
+
+        // On a coloured surface, e.g. a header in the brand's colour, the tabs and their content's text are drawn light.
+        &.status-control {
+            @include -tabset-colors(tabset-control);
+
+            nb-tab {
+                color: nb-theme(tabset-control-content-text-color);
+            }
         }
     }
 

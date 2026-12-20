@@ -9,7 +9,7 @@ import { slideIndicator } from '../shared/slide-indicator'
 import { belowBreakpoint } from '../shared/breakpoint'
 import { scrollEdges, scrollIntoRow } from '../shared/scroll-edges'
 import { overflowMore } from '../shared/overflow-more'
-import type { NbTabsetOverflow } from '../tabset/tabset.component'
+import type { NbTabsetOverflow, NbTabsetStatus } from '../tabset/tabset.component'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NbComponentOrCustomStatus } from '../component-status'
@@ -132,6 +132,13 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * context menu: a theme styles it with the Context Menu's variables, e.g. its width `context-menu-min-width`, and its
  * items with the Menu's, e.g. `menu-item-padding`.
  *
+ * In a header in the brand's colour, or on another coloured surface, `status="control"` draws the tabs light, with
+ * their underline, hover and focus, and the buttons beside them, e.g. the one they fold into:
+ *
+ * ```html
+ * <nb-route-tabset [tabs]="sections" outlet="false" status="control" />
+ * ```
+ *
  * ### Installation
  *
  * Import `NbRouteTabsetComponent` into your standalone component:
@@ -178,6 +185,22 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * route-tabset-divider-color:
  * route-tabset-divider-style:
  * route-tabset-divider-width:
+ * route-tabset-control-tab-background-color:
+ * route-tabset-control-tab-text-color:
+ * route-tabset-control-tab-underline-color:
+ * route-tabset-control-tab-active-background-color:
+ * route-tabset-control-tab-active-text-color:
+ * route-tabset-control-tab-active-underline-color:
+ * route-tabset-control-tab-focus-background-color:
+ * route-tabset-control-tab-focus-text-color:
+ * route-tabset-control-tab-focus-underline-color:
+ * route-tabset-control-tab-hover-background-color:
+ * route-tabset-control-tab-hover-text-color:
+ * route-tabset-control-tab-hover-underline-color:
+ * route-tabset-control-tab-disabled-background-color:
+ * route-tabset-control-tab-disabled-text-color:
+ * route-tabset-control-tab-disabled-underline-color:
+ * route-tabset-control-divider-color:
  * route-tabset-scrollbar-color:
  * route-tabset-scrollbar-background-color:
  * route-tabset-scrollbar-width:
@@ -212,6 +235,7 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
         '[class.full-width]': 'fullWidth()',
         '[class.sliding-underline]': 'slidingUnderline()',
         '[class.appearance-bar]': 'appearance() === \'bar\'',
+        '[class.status-control]': 'status() === \'control\'',
         '[class.collapsed]': 'collapsed()',
         '[class.nowrap]': 'overflowing() !== \'wrap\'',
         '[class.overflow-more]': 'overflowing() === \'more\'',
@@ -256,6 +280,12 @@ export class NbRouteTabsetComponent {
 
     /** `tabs`, the default, or `bar`: a phone's navigation along the bottom, its tabs sharing the width. */
     readonly appearance = input<NbRouteTabsetAppearance>('tabs')
+
+    /**
+     * `control` draws the tabs light, for a coloured surface, e.g. a header in the brand's colour, and the buttons
+     * beside them and the one they fold into with them; `basic` by default.
+     */
+    readonly status = input<NbTabsetStatus>('basic')
 
     /**
      * Folds the tabs into a menu button below the `below` breakpoint, e.g. in a phone's header: `menu`. The button shows

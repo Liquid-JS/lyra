@@ -1663,6 +1663,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Tabset Sliding Underline'
             },
             {
+                path: 'tabset-control.component',
+                link: '/tabset/tabset-control.component',
+                component: 'TabsetControlComponent',
+                name: 'Tabset Control'
+            },
+            {
                 path: 'tabset-disabled.component',
                 link: '/tabset/tabset-disabled.component',
                 component: 'TabsetDisabledComponent',

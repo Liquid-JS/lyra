@@ -4,7 +4,7 @@
 @defer (on idle, interaction) {
 <button nbButton
     appearance="ghost"
-    status="basic"
+    [status]="status()"
     type="button"
     class="menu-button"
     [attr.aria-label]="texts().menu"
@@ -18,7 +18,7 @@
 } @placeholder {
 <button nbButton
     appearance="ghost"
-    status="basic"
+    [status]="status()"
     type="button"
     class="menu-button"
     [attr.aria-label]="texts().menu"
@@ -116,7 +116,7 @@
     <button nbButton
         ghost
         size="small"
-        status="basic"
+        [status]="status()"
         type="button"
         class="scroll-button start"
         tabIndex="-1"
@@ -130,7 +130,7 @@
     <button nbButton
         ghost
         size="small"
-        status="basic"
+        [status]="status()"
         type="button"
         class="scroll-button end"
         tabIndex="-1"

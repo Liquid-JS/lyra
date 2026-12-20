@@ -1,5 +1,63 @@
 @use "../../styles/theming" as *;
 
+/// The tabs' colours, from the theme's `<$prefix>-tab-*` and `<$prefix>-divider-color` variables.
+@mixin -route-tabset-colors($prefix) {
+    .route-tabset {
+        border-bottom-color: nb-theme(#{$prefix}-divider-color);
+    }
+
+    &.nowrap:not(.appearance-bar) .scroll-row {
+        background-image: linear-gradient(nb-theme(#{$prefix}-divider-color) 0 0);
+    }
+
+    .tab-link {
+        background-color: nb-theme(#{$prefix}-tab-background-color);
+        color: nb-theme(#{$prefix}-tab-text-color);
+
+        &:before {
+            background-color: nb-theme(#{$prefix}-tab-underline-color);
+        }
+    }
+
+    .route-tab.active .tab-link {
+        background-color: nb-theme(#{$prefix}-tab-active-background-color);
+        color: nb-theme(#{$prefix}-tab-active-text-color);
+
+        &:before {
+            background-color: nb-theme(#{$prefix}-tab-active-underline-color);
+        }
+    }
+
+    .tab-link:focus-visible {
+        background-color: nb-theme(#{$prefix}-tab-focus-background-color);
+        color: nb-theme(#{$prefix}-tab-focus-text-color);
+
+        &:before {
+            background-color: nb-theme(#{$prefix}-tab-focus-underline-color);
+        }
+    }
+
+    @include nb-hover {
+        .tab-link:hover {
+            background-color: nb-theme(#{$prefix}-tab-hover-background-color);
+            color: nb-theme(#{$prefix}-tab-hover-text-color);
+
+            &:before {
+                background-color: nb-theme(#{$prefix}-tab-hover-underline-color);
+            }
+        }
+    }
+
+    .route-tab.disabled .tab-link {
+        background-color: nb-theme(#{$prefix}-tab-disabled-background-color);
+        color: nb-theme(#{$prefix}-tab-disabled-text-color);
+
+        &:before {
+            background-color: nb-theme(#{$prefix}-tab-disabled-underline-color);
+        }
+    }
+}
+
 @mixin nb-route-tabset-theme() {
     nb-route-tabset {
         background-color: nb-theme(route-tabset-background-color);
@@ -13,9 +71,7 @@
         );
 
         .route-tabset {
-            border-bottom:
-                nb-theme(route-tabset-divider-width) nb-theme(route-tabset-divider-style)
-                nb-theme(route-tabset-divider-color);
+            border-bottom: nb-theme(route-tabset-divider-width) nb-theme(route-tabset-divider-style);
         }
 
         // Each tab runs over the divider, its underline in the divider's place; without a divider it sits on the list.
@@ -30,13 +86,10 @@
         }
 
         &.nowrap:not(.appearance-bar) .scroll-row {
-            background:
-                linear-gradient(nb-theme(route-tabset-divider-color) 0 0) left 0 bottom 2px / 100%
-                nb-theme(route-tabset-divider-width) no-repeat;
+            background: left 0 bottom 2px / 100% nb-theme(route-tabset-divider-width) no-repeat;
         }
 
         .tab-link {
-            background-color: nb-theme(route-tabset-tab-background-color);
             cursor: pointer;
             padding: nb-theme(route-tabset-tab-padding);
 
@@ -45,7 +98,6 @@
                 padding: nb-theme(route-tabset-tab-small-padding);
             }
 
-            color: nb-theme(route-tabset-tab-text-color);
             font-family: nb-theme(route-tabset-tab-text-font-family);
             font-size: nb-theme(route-tabset-tab-text-font-size);
             font-weight: nb-theme(route-tabset-tab-text-font-weight);
@@ -54,20 +106,8 @@
             @include nb-component-animation(background-color, color);
 
             &:before {
-                background-color: nb-theme(route-tabset-tab-underline-color);
                 height: nb-theme(route-tabset-tab-underline-width);
                 @include nb-component-animation(background-color);
-            }
-        }
-
-        .route-tab.active {
-            .tab-link {
-                background-color: nb-theme(route-tabset-tab-active-background-color);
-                color: nb-theme(route-tabset-tab-active-text-color);
-
-                &:before {
-                    background-color: nb-theme(route-tabset-tab-active-underline-color);
-                }
             }
         }
 
@@ -83,24 +123,7 @@
         }
 
         .tab-link:focus-visible {
-            background-color: nb-theme(route-tabset-tab-focus-background-color);
-            color: nb-theme(route-tabset-tab-focus-text-color);
             box-shadow: inset 0 0 0 nb-theme(route-tabset-tab-outline-width) nb-theme(route-tabset-tab-outline-color);
-
-            &:before {
-                background-color: nb-theme(route-tabset-tab-focus-underline-color);
-            }
-        }
-
-        @include nb-hover {
-            .tab-link:hover {
-                background-color: nb-theme(route-tabset-tab-hover-background-color);
-                color: nb-theme(route-tabset-tab-hover-text-color);
-
-                &:before {
-                    background-color: nb-theme(route-tabset-tab-hover-underline-color);
-                }
-            }
         }
 
         .route-tab.disabled {
@@ -108,15 +131,16 @@
             pointer-events: none;
 
             .tab-link {
-                background-color: nb-theme(route-tabset-tab-disabled-background-color);
-                color: nb-theme(route-tabset-tab-disabled-text-color);
                 cursor: default;
                 pointer-events: none;
-
-                &:before {
-                    background-color: nb-theme(route-tabset-tab-disabled-underline-color);
-                }
             }
+        }
+
+        @include -route-tabset-colors(route-tabset);
+
+        // On a coloured surface, e.g. a header in the brand's colour, the tabs are drawn light.
+        &.status-control {
+            @include -route-tabset-colors(route-tabset-control);
         }
 
         &.appearance-bar {

@@ -49,6 +49,9 @@ declare const $localize: NbLocalize
  */
 export type NbTabsetOverflow = 'scroll' | 'more' | 'wrap'
 
+/** A tabset's colours: `basic`, or `control`, drawn light for a coloured surface, e.g. a header in the brand's colour. */
+export type NbTabsetStatus = 'basic' | 'control'
+
 /**
  * A tab of an `nb-tabset`: its title, icon and badge, and its content.
  *
@@ -193,6 +196,10 @@ export class NbTabComponent {
  * A `disabled` tab can't be selected:
  * @stacked-example(Disabled Tab, tabset/tabset-disabled.component)
  *
+ * On a coloured surface, e.g. a header or a card in the brand's colour, `status="control"` draws the tabs light, with
+ * their underline, hover and focus, and their content's text:
+ * @stacked-example(Control, tabset/tabset-control.component)
+ *
  * With `swipe`, a touch swiping the content sideways selects the next or the previous tab, as a phone's tabs often
  * do; what scrolls sideways in a tab, e.g. a wide table, scrolls instead.
  *
@@ -266,6 +273,23 @@ export class NbTabComponent {
  * tabset-divider-color:
  * tabset-divider-style:
  * tabset-divider-width:
+ * tabset-control-tab-background-color:
+ * tabset-control-tab-text-color:
+ * tabset-control-tab-underline-color:
+ * tabset-control-tab-active-background-color:
+ * tabset-control-tab-active-text-color:
+ * tabset-control-tab-active-underline-color:
+ * tabset-control-tab-focus-background-color:
+ * tabset-control-tab-focus-text-color:
+ * tabset-control-tab-focus-underline-color:
+ * tabset-control-tab-hover-background-color:
+ * tabset-control-tab-hover-text-color:
+ * tabset-control-tab-hover-underline-color:
+ * tabset-control-tab-disabled-background-color:
+ * tabset-control-tab-disabled-text-color:
+ * tabset-control-tab-disabled-underline-color:
+ * tabset-control-divider-color:
+ * tabset-control-content-text-color:
  * tabset-content-background-color:
  * tabset-content-padding:
  * tabset-content-small-padding:
@@ -286,6 +310,7 @@ export class NbTabComponent {
     host: {
         '[class.full-width]': 'fullWidth()',
         '[class.sliding-underline]': 'slidingUnderline()',
+        '[class.status-control]': 'status() === \'control\'',
         '[class.nowrap]': 'overflow() !== \'wrap\'',
         '[class.overflow-more]': 'overflow() === \'more\'',
         '[class.clip-start]': 'edges.start()',
@@ -301,6 +326,12 @@ export class NbTabsetComponent implements AfterContentInit {
 
     /** The tabs share the tabset's width. */
     readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    /**
+     * `control` draws the tabs and their content's text light, for a coloured surface, e.g. a card in the brand's
+     * colour; `basic` by default.
+     */
+    readonly status = input<NbTabsetStatus>('basic')
 
     /**
      * What it does with tabs that don't fit: `scroll` sideways on one line, the default, move them into a `more` menu,
