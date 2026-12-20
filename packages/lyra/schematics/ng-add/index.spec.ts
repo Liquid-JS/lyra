@@ -13,6 +13,7 @@ import { Schema as WorkspaceOptions } from '@schematics/angular/workspace/schema
 import { Schema as ApplicationOptions, Style } from '@schematics/angular/application/schema'
 
 import { lyraPackageRange } from '../util/package.js'
+import { coverViewport } from './cover-viewport/index.js'
 import { Schema as NgAddOptions } from './schema.js'
 
 const require = createRequire(import.meta.url)
@@ -242,6 +243,20 @@ describe('ng-add', () => {
         appTree.overwrite('/angular.json', JSON.stringify(workspace))
         const kept = JSON.parse((await runSetupSchematic()).readContent('/angular.json'))
         expect(kept.projects.app.architect.build.configurations.production.budgets[0]).toMatchObject({ maximumWarning: '4mb', maximumError: '3mb' })
+    })
+
+    it('should let the page reach under a phone\'s notch, once', async () => {
+        const tree = await runSetupSchematic()
+        const html = tree.readContent('/projects/app/src/index.html')
+        expect(html).toMatch(/<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">/)
+        expect(coverViewport(html)).toBeUndefined()
+    })
+
+    it('should keep a viewport-fit the page sets', async () => {
+        appTree.overwrite('/projects/app/src/index.html', appTree.readText('/projects/app/src/index.html').replace('initial-scale=1', 'initial-scale=1, viewport-fit=contain'))
+        const html = (await runSetupSchematic()).readContent('/projects/app/src/index.html')
+        expect(html).toContain('viewport-fit=contain')
+        expect(html).not.toContain('viewport-fit=cover')
     })
 
     it('should create theme.scss and plug it into the project', async () => {
