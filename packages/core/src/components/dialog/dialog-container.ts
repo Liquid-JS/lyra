@@ -35,15 +35,21 @@ let lastDialogTitleId = 0
     // A sheet spans the screen up to 36rem, its content flush with the bottom and clear of a phone's home bar, sharing
     // its space with as much of the content's own bottom padding as `--nb-sheet-safe-area-overlap` says, e.g. a card's.
     // A full-screen dialog fills the window, its content stretched as a flex item, whatever its own display.
+    // What draws the dialog takes its shape: the content, or the card that a content component's template is.
     styles: `
         :host { display: block; max-width: 100%; max-height: 100%; overflow: auto; overscroll-behavior: contain; }
         /* It takes the focus itself only so that the focus is in it, with nothing to show the keyboard there. */
         :host:focus { outline: none; }
         :host(:not(.sheet):not(.full-screen)) { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
         :host(.full-screen) { display: flex; flex-direction: column; width: 100vw; height: 100dvh; }
-        :host(.full-screen) ::ng-deep > * { flex: 1 0 auto; margin: 0; border-radius: 0; }
+        :host(.full-screen) ::ng-deep > *,
+        :host(.full-screen) ::ng-deep > :not(nb-card) > nb-card:only-child { flex: 1 0 auto; margin: 0; border-radius: 0; }
+        :host(.full-screen) ::ng-deep > :has(> nb-card:only-child):not(nb-card) { display: flex; flex-direction: column; }
         :host(.sheet) { width: 100vw; max-width: 36rem; }
-        :host(.sheet) ::ng-deep > * {
+        :host(.sheet) ::ng-deep > * { margin: 0; }
+        :host(.sheet) ::ng-deep > :not(:has(> nb-card:only-child)),
+        :host(.sheet) ::ng-deep > nb-card,
+        :host(.sheet) ::ng-deep > :not(nb-card) > nb-card:only-child {
             margin: 0;
             border-end-start-radius: 0;
             border-end-end-radius: 0;

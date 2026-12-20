@@ -15,8 +15,9 @@
 }
 
 @mixin nb-card-theme() {
-    // A card as a sheet: its bottom padding shares a phone's home bar's space.
-    nb-dialog-container.sheet > nb-card {
+    // A card as a sheet, or the card a sheet's component wraps: its bottom padding shares a phone's home bar's space.
+    nb-dialog-container.sheet > nb-card,
+    nb-dialog-container.sheet > :not(nb-card) > nb-card:only-child {
         --nb-sheet-safe-area-overlap: #{nb-theme(card-safe-area-overlap)};
     }
 

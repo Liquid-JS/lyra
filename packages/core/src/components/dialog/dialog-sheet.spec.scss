@@ -1,0 +1,11 @@
+// The default theme's cards and overlays, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "../card/card.component.theme" as card;
+@use "../cdk/overlay/overlay.theme" as overlay;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include card.nb-card-theme;
+    @include overlay.nb-overlay-theme;
+}

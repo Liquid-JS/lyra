@@ -84,16 +84,17 @@ export class NbDialogConfig<D = unknown> {
     /**
      * Shows the dialog as a sheet along the bottom of the screen, as a phone's: at the bottom whatever its `position`,
      * as wide as the screen up to 36rem, its content's bottom corners square and its end clear of a phone's home bar.
-     * The content's own bottom padding shares the home bar's space: a card's by the theme's `card-safe-area-overlap`,
-     * and a component's host that draws the sheet itself by its `--nb-sheet-safe-area-overlap`, e.g. its bottom padding.
+     * The content is what the dialog shows, or the card that a component's template is. Its own bottom padding shares
+     * the home bar's space: a card's by the theme's `card-safe-area-overlap`, and a component's host that draws the
+     * sheet itself by its `--nb-sheet-safe-area-overlap`, e.g. its bottom padding.
      * With `closeOnBackdropClick`, it's swiped down to close too.
      */
     sheet = false
 
     /**
-     * Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content filling it
-     * with square corners; `position` and `positionOffset` don't apply. The content keeps clear of a phone's notch and
-     * home bar itself, e.g. with `env(safe-area-inset-top)`.
+     * Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content (as for
+     * `sheet`) filling it with square corners; `position` and `positionOffset` don't apply. The content keeps clear of
+     * a phone's notch and home bar itself, e.g. with `env(safe-area-inset-top)`.
      */
     fullScreen = false
 
