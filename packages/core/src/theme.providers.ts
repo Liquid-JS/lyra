@@ -1,7 +1,7 @@
-import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core'
+import { EnvironmentProviders, inject, makeEnvironmentProviders, PLATFORM_ID, provideEnvironmentInitializer } from '@angular/core'
 import { DatePipe, isPlatformBrowser } from '@angular/common'
 
-import { NB_MEDIA_BREAKPOINTS, NbThemeOptions, NB_THEME_OPTIONS, NB_JS_THEMES, DEFAULT_MEDIA_BREAKPOINTS } from './theme.options'
+import { NB_DOCUMENT, NB_MEDIA_BREAKPOINTS, NbThemeOptions, NB_THEME_OPTIONS, NB_JS_THEMES, DEFAULT_MEDIA_BREAKPOINTS } from './theme.options'
 import { NbJSThemeOptions } from './services/js-themes/theme.options'
 import { NbMediaBreakpoint } from './services/breakpoints.service'
 import { NbLayoutDirection, NB_LAYOUT_DIRECTION } from './services/direction.service'
@@ -15,6 +15,17 @@ export function windowFactory(platformId: Parameters<typeof isPlatformBrowser>[0
     // can provide its own through `NB_WINDOW`.
     return undefined
 }
+
+// Safari on iOS and iPadOS shows an element's `:active` style on touch only while a touch listener is on it or around
+// it; one that does nothing, on the document, shows the pressed states of buttons, list items and other controls as a
+// finger touches them, as the platform's own controls do. It's passive, so it never holds up scrolling.
+function showPressedOnTouch() {
+    if (isPlatformBrowser(inject(PLATFORM_ID))) {
+        inject(NB_DOCUMENT).addEventListener('touchstart', pressedOnTouch, { passive: true })
+    }
+}
+
+function pressedOnTouch() {}
 
 /**
  * Provides the theme and the services every Lyra component relies on.
@@ -36,6 +47,7 @@ export function provideNbTheme(
         { provide: NB_JS_THEMES, useValue: nbJSThemes || [] },
         { provide: NB_MEDIA_BREAKPOINTS, useValue: nbMediaBreakpoints || DEFAULT_MEDIA_BREAKPOINTS },
         { provide: NB_LAYOUT_DIRECTION, useValue: layoutDirection || NbLayoutDirection.LTR },
-        DatePipe
+        DatePipe,
+        provideEnvironmentInitializer(showPressedOnTouch)
     ])
 }
