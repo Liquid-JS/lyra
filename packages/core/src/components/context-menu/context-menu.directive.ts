@@ -112,6 +112,10 @@ let lastContextMenuId = 0
  * `noop` is for a menu opened from code, e.g. after a request or a check:
  * @stacked-example(Manual Control, context-menu/context-menu-noop.component)
  *
+ * `show()` works with any trigger, and as the page starts too, e.g. from an effect that reads a state in the URL: called
+ * before the view initialises, it opens the menu once it's built. A menu shown from code closes as its trigger closes
+ * it, e.g. `click`'s on a click elsewhere or Escape; with `noop`, only `hide()` does.
+ *
  * A right click or a long press on a row opens its menu with `contextmenu`, and its "More" button with `click`:
  * @stacked-example(Right Click, context-menu/context-menu-right-click.component)
  */
@@ -213,6 +217,8 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     }))
 
     private dynamicOverlay?: NbDynamicOverlay
+    /** Whether `show()` was called before the menu was built. */
+    private openOnBuild = false
 
     private readonly dynamicOverlayHandler =
         inject(NbDynamicOverlayHandler, { optional: true, self: true }) ?? nbCreateDynamicOverlayHandler()
@@ -255,6 +261,9 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
                     { injector: this.injector }
                 )
             )
+        if (this.openOnBuild) {
+            overlay.show()
+        }
     }
 
     // Whether the host was last activated by the keyboard: its click then has no mouse button presses.
@@ -280,27 +289,36 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
             .rebuild()
     }
 
+    /**
+     * Opens the context menu. Called before the view initialises, e.g. from an effect as the page starts, it opens once the
+     * context menu is built.
+     */
     show() {
-        this.builtOverlay().show()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.show()
+        } else {
+            this.openOnBuild = true
+        }
     }
 
     hide() {
-        this.builtOverlay().hide()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.hide()
+        } else {
+            this.openOnBuild = false
+        }
     }
 
     toggle() {
-        this.builtOverlay().toggle()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.toggle()
+        } else {
+            this.openOnBuild = !this.openOnBuild
+        }
     }
 
     ngOnDestroy() {
         this.dynamicOverlayHandler.destroy()
-    }
-
-    private builtOverlay(): NbDynamicOverlay {
-        if (!this.dynamicOverlay) {
-            throw new Error('NbContextMenuDirective: the context menu is built once the view initialises.')
-        }
-        return this.dynamicOverlay
     }
 
     protected configureDynamicOverlay() {

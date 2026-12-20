@@ -94,6 +94,10 @@ let lastPopoverId = 0
  * `noop` fits a popover the app controls, e.g. shown after a request or a validation check:
  * @stacked-example(Manual Control, popover/popover-noop.component)
  *
+ * `show()` works with any trigger, and as the page starts too, e.g. from an effect that reads a state in the URL: called
+ * before the view initialises, it opens the popover once it's built. A popover shown from code closes as its trigger
+ * closes it; with `noop`, only `hide()` does.
+ *
  * The settings are inputs, so bindings can change them while the popover is in use, and it follows at once:
  * @stacked-example(Popover Settings, popover/popover-dynamic.component)
  * @additional-example(Template Ref, popover/popover-template-ref.component)
@@ -114,6 +118,8 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
 
     protected popoverComponent = NbPopoverComponent
     protected dynamicOverlay?: NbDynamicOverlay
+    /** Whether `show()` was called before the popover was built. */
+    protected openOnBuild = false
 
     /** The popover's content: a template, a component or a text. */
     readonly content = input<NbOverlayContent>(undefined, { alias: 'nbPopover' })
@@ -193,6 +199,9 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
         overlay.isShown
             .pipe(skip(1), takeUntilDestroyed(this.destroyRef))
             .subscribe((isShown: boolean) => this.nbPopoverShowStateChange.emit({ isShown }))
+        if (this.openOnBuild) {
+            overlay.show()
+        }
     }
 
     /** Applies settings changed in code; bindings apply on their own. */
@@ -200,27 +209,36 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
         this.dynamicOverlay = this.configureDynamicOverlay().rebuild()
     }
 
+    /**
+     * Opens the popover. Called before the view initialises, e.g. from an effect as the page starts, it opens once the
+     * popover is built.
+     */
     show() {
-        this.builtOverlay().show()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.show()
+        } else {
+            this.openOnBuild = true
+        }
     }
 
     hide() {
-        this.builtOverlay().hide()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.hide()
+        } else {
+            this.openOnBuild = false
+        }
     }
 
     toggle() {
-        this.builtOverlay().toggle()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.toggle()
+        } else {
+            this.openOnBuild = !this.openOnBuild
+        }
     }
 
     ngOnDestroy() {
         this.dynamicOverlayHandler.destroy()
-    }
-
-    private builtOverlay(): NbDynamicOverlay {
-        if (!this.dynamicOverlay) {
-            throw new Error('NbPopoverDirective: the popover is built once the view initialises.')
-        }
-        return this.dynamicOverlay
     }
 
     protected configureDynamicOverlay() {

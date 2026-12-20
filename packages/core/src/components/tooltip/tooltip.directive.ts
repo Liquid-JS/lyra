@@ -85,6 +85,8 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
 
     protected tooltipComponent = NbTooltipComponent
     protected dynamicOverlay?: NbDynamicOverlay
+    /** Whether `show()` was called before the tooltip was built. */
+    protected openOnBuild = false
     protected readonly tooltipId = `nb-tooltip-${lastTooltipId++}`
     // A host with `nbValidation` binds its own `aria-describedby`; the tooltip joins its descriptions.
     protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
@@ -181,6 +183,9 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
         this.dynamicOverlay.isShown
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((isShown: boolean) => this.describeHost(isShown))
+        if (this.openOnBuild) {
+            this.dynamicOverlay.show()
+        }
     }
 
     /** Applies settings changed in code; bindings apply on their own. */
@@ -188,16 +193,32 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
         this.dynamicOverlay = this.configureDynamicOverlay().rebuild()
     }
 
+    /**
+     * Opens the tooltip. Called before the view initialises, e.g. from an effect as the page starts, it opens once the
+     * tooltip is built.
+     */
     show() {
-        this.builtOverlay().show()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.show()
+        } else {
+            this.openOnBuild = true
+        }
     }
 
     hide() {
-        this.builtOverlay().hide()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.hide()
+        } else {
+            this.openOnBuild = false
+        }
     }
 
     toggle() {
-        this.builtOverlay().toggle()
+        if (this.dynamicOverlay) {
+            this.dynamicOverlay.toggle()
+        } else {
+            this.openOnBuild = !this.openOnBuild
+        }
     }
 
     ngOnDestroy() {
@@ -229,13 +250,6 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
         } else {
             host.removeAttribute('aria-describedby')
         }
-    }
-
-    private builtOverlay(): NbDynamicOverlay {
-        if (!this.dynamicOverlay) {
-            throw new Error('NbTooltipDirective: the tooltip is built once the view initialises.')
-        }
-        return this.dynamicOverlay
     }
 
     protected configureDynamicOverlay() {
