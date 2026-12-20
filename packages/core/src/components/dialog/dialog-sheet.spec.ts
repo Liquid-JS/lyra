@@ -88,3 +88,43 @@ describe('A dialog whose component wraps a card', () => {
         await wait(300)
     })
 })
+
+describe('A sheet\'s backdrop', () => {
+    beforeEach(() => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbDialog()] })
+        const fixture = TestBed.createComponent(ThemeHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+    })
+
+    const backdropOf = async (config: Partial<NbDialogConfig>) => {
+        const ref = TestBed.inject(NbDialogService).open(WrappedCardComponent, config)
+        await wait(0)
+        const backdrops = document.querySelectorAll<HTMLElement>('.cdk-overlay-backdrop')
+        const backdrop = backdrops[backdrops.length - 1]
+        return { ref, backdrop }
+    }
+
+    it('should dim the page as a dialog\'s does, unless the theme gives the sheet a colour of its own', async () => {
+        const dialog = await backdropOf({})
+        const sheet = await backdropOf({ sheet: true })
+        expect(getComputedStyle(sheet.backdrop).backgroundColor).toBe(getComputedStyle(dialog.backdrop).backgroundColor)
+        expect(getComputedStyle(dialog.backdrop).backgroundColor).toBe('rgba(0, 0, 0, 0.35)')
+
+        document.body.style.setProperty('--dialog-sheet-backdrop-background-color', 'rgb(0 0 0 / 32%)')
+        expect(getComputedStyle(sheet.backdrop).backgroundColor).toBe('rgba(0, 0, 0, 0.32)')
+        expect(getComputedStyle(dialog.backdrop).backgroundColor).toBe('rgba(0, 0, 0, 0.35)')
+        document.body.style.removeProperty('--dialog-sheet-backdrop-background-color')
+        sheet.ref.close()
+        dialog.ref.close()
+        await wait(600)
+    })
+
+    it('should leave an app\'s own backdrop class alone', async () => {
+        const sheet = await backdropOf({ sheet: true, backdropClass: 'app-backdrop' })
+        expect(sheet.backdrop.classList).toContain('app-backdrop')
+        expect(getComputedStyle(sheet.backdrop).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+        sheet.ref.close()
+        await wait(600)
+    })
+})

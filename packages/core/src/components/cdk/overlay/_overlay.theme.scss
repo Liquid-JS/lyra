@@ -6,6 +6,11 @@
         background: nb-theme(overlay-backdrop-background-color);
     }
 
+    // A dialog's sheet dims the page by a colour of its own, as phones dim less under a sheet than under a dialog.
+    .overlay-backdrop.nb-sheet-backdrop {
+        background: nb-theme(dialog-sheet-backdrop-background-color);
+    }
+
     // Above the fixed layout header (1040), so overlays opened from it aren't covered by it.
     .cdk-overlay-container {
         z-index: 1045;

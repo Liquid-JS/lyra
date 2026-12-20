@@ -119,7 +119,8 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  *
  * `sheet` - a sheet along the bottom of the screen, as a phone's: a card's details under the thumb, as wide as the
  * screen up to 36rem, flush with the bottom. It slides up as it opens and back down as it closes, rather than fading.
- * One that `closeOnBackdropClick` closes is swiped down to close too, once its content is scrolled to the top.
+ * One that `closeOnBackdropClick` closes is swiped down to close too, once its content is scrolled to the top. The
+ * page dims under it by the theme's `dialog-sheet-backdrop-background-color`, the dialogs' backdrop colour unless set.
  * ```ts
  * this.dialogService.open(DetailsComponent, { sheet: true, closeOnBackdropClick: true })
  * ```
@@ -156,6 +157,7 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  * @styles
  *
  * overlay-backdrop-background-color:
+ * dialog-sheet-backdrop-background-color:
  */
 @Service({ autoProvided: false })
 export class NbDialogService {
@@ -241,7 +243,8 @@ export class NbDialogService {
             positionStrategy,
             scrollStrategy,
             hasBackdrop: config.hasBackdrop,
-            backdropClass: config.backdropClass,
+            // A sheet's backdrop takes the sheet's colour, where it has the default backdrop's class.
+            backdropClass: config.sheet ? [config.backdropClass, 'nb-sheet-backdrop'] : config.backdropClass,
             panelClass: config.dialogClass
         })
     }
