@@ -17,6 +17,13 @@ const LABELABLE = 'input, select, textarea, button, meter, output, progress'
  * <nb-validation-errors [for]="email" />
  * ```
  *
+ * `for` takes the control's `nbValidation`, not an id (`for="email"` is a type error): through it the label reaches a
+ * field inside a control, such as `nb-select`'s, and knows when the control is required. `nbValidation` needs no
+ * validators, and works outside a form too, e.g. on a select bound to a signal,
+ * `<nb-select nbValidation #teamField="nbValidation" [selected]="team()">`. A native field labelled by its id, without
+ * `nbValidation`, takes a plain label in the same text style, `<label class="label" for="email">`, laid out by the
+ * form's own CSS and with no required marker.
+ *
  * It labels a native field with `for`, giving the field an id when it has none, and a control whose field is inside
  * it, such as `nb-select`, with `aria-labelledby`; clicking the label focuses the field either way. A required
  * control, in any kind of form, gets a `*` after the label, which assistive technologies skip, as the field is
@@ -25,10 +32,6 @@ const LABELABLE = 'input, select, textarea, button, meter, output, progress'
  * It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it. A
  * label beside its control, e.g. in a horizontal form, is the form's own CSS, `display: inline` or a grid. Its text is
  * the theme's label style, `text-label-*`, in `text-label-color`.
- *
- * `for` takes the control's `nbValidation`, not an id: `nbValidation` works outside a form too, e.g. on a select bound
- * to a signal, `<nb-select nbValidation #teamField="nbValidation" [selected]="team()">`. A label for a native field by its
- * id alone, styled as Lyra's, is `<label class="label" for="email">`.
  *
  * @styles
  *
