@@ -303,7 +303,7 @@ $nb-mapping: (
     route-tabset-scrollbar-color: scrollbar-color,
     route-tabset-scrollbar-background-color: scrollbar-background-color,
     route-tabset-scrollbar-width: scrollbar-width,
-    route-tabset-bar-background-color: transparent,
+    route-tabset-bar-background-color: route-tabset-background-color,
     route-tabset-bar-tab-padding: 0.5rem 0.25rem,
     route-tabset-bar-tab-gap: 0.25rem,
     route-tabset-bar-tab-icon-size: 1.5rem,
