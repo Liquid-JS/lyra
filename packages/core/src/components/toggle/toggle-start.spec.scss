@@ -1,0 +1,9 @@
+// The default theme's toggle, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "toggle.component.theme" as toggle;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include toggle.nb-toggle-theme;
+}

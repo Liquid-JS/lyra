@@ -35,6 +35,14 @@
     .toggle {
         @include nb-component-animation(background-color, border, box-shadow);
     }
+
+    .toggle-switcher {
+        transition: left 0.15s linear, right 0.15s linear;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
 }
 
 .toggle-label {
@@ -53,11 +61,6 @@
     position: absolute;
     border-radius: 50%;
     margin: 1px;
-    transition: left 0.15s linear, right 0.15s linear;
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
 
     nb-icon {
         position: absolute;
