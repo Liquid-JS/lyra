@@ -1,5 +1,7 @@
 @use "sass:list";
 @use "sass:map";
+@use "sass:meta";
+@use "sass:string";
 @use "../../themes/mapping";
 @use "../../theming-variables";
 @use "../functions";
@@ -41,6 +43,76 @@
     @return $theme;
 }
 
+/// The name without its last part, `button-filled` for `button-filled-color`, or null for a name of one part.
+@function -parent-name($name) {
+    $name: "#{$name}";
+    @for $at from string.length($name) through 2 {
+        @if string.slice($name, $at, $at) == "-" {
+            @return string.slice($name, 1, $at - 1);
+        }
+    }
+    @return null;
+}
+
+/// Whether other variables start like a name: a variable of the parent theme starts with the name's parent name of two
+/// parts or more, e.g. `button-filled-` for `button-filled-colour`. One part, as `color-` or `header-`, is the start of
+/// many an app's own variables, e.g. `color-accent`.
+@function -looks-like-variable($name, $known) {
+    $parent: -parent-name($name);
+    @if not $parent or not string.index($parent, "-") {
+        @return false;
+    }
+    $prefix: $parent + "-";
+    $length: string.length($prefix);
+    @each $var, $value in $known {
+        @if string.slice("#{$var}", 1, $length) == $prefix {
+            @return true;
+        }
+    }
+    @return false;
+}
+
+/// A theme's names that are likely misspelt, as messages: a variable the parent theme doesn't have, or a value naming
+/// one, where other variables start like it (`button-filled-colour`). An app's own variables pass where they don't
+/// start like Lyra's, e.g. `app-header-logo-size`. `nb-register-theme` warns of them.
+@function nb-theme-name-problems($theme, $parent-theme) {
+    $known: map.merge(mapping.$nb-mapping, $parent-theme);
+    $problems: ();
+    @each $var, $value in $theme {
+        @if not map.has-key($known, $var) and -looks-like-variable($var, $known) {
+            $problems: list.append(
+                $problems,
+                "`#{$var}` isn't a theme variable, though others start like it. Misspelt? " +
+                    "Name variables of your own apart from Lyra's, e.g. `app-#{$var}`.",
+                $separator: comma
+            );
+        }
+        @if meta.type-of($value) == "string" and not map.has-key($known, $value) and
+            not map.has-key($theme, $value) and -is-name($value) and -looks-like-variable($value, $known) {
+            $problems: list.append(
+                $problems,
+                "`#{$var}: #{$value}` names no theme variable, though others start like it. Misspelt?",
+                $separator: comma
+            );
+        }
+    }
+    @return $problems;
+}
+
+/// Whether a value is an unquoted, variable-like name, as `text-basic-color`.
+@function -is-name($value) {
+    $text: meta.inspect($value);
+    @if string.slice($text, 1, 1) == '"' or string.slice($text, 1, 1) == "'" {
+        @return false;
+    }
+    @for $at from 1 through string.length($text) {
+        @if not string.index("abcdefghijklmnopqrstuvwxyz0123456789-", string.slice($text, $at, $at)) {
+            @return false;
+        }
+    }
+    @return true;
+}
+
 // Entry point
 // Registers a new theme
 @function nb-register-theme($theme, $name, $parent-name: null) {
@@ -54,6 +126,9 @@
         $parent-theme: map.get(theming-variables.$nb-themes, $parent-name);
         @if not $parent-theme {
             @error "Lyra Theme: parent theme `" + $parent-name + "` is not registered or imported.";
+        }
+        @each $problem in nb-theme-name-problems($theme, $parent-theme) {
+            @warn "Lyra Theme `#{$name}`: #{$problem}";
         }
         $theme: map.merge($parent-theme, $theme);
     }

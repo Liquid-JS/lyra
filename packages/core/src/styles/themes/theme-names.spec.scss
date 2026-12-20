@@ -1,0 +1,19 @@
+// The names a theme gives that `nb-register-theme` warns of, as `--problems` on `.names` for the test to read.
+@use "../core/theming/register";
+@use "default";
+
+.names {
+    --problems: "#{register.nb-theme-name-problems(
+        (
+            button-filled-primary-background-colour: red,
+            card-text-color: text-hint-colour,
+            card-border-color: text-hint-color,
+            color-accent: red,
+            app-header-logo-size: 2rem,
+            button-filled-brand-background-color: color-brand-500,
+            text-paragraph-font-family: "open-sans",
+            my-font-family: sans-serif,
+        ),
+        default.$theme
+    )}";
+}
