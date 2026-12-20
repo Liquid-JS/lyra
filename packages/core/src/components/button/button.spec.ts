@@ -159,3 +159,25 @@ describe('Component: NbButton loading', () => {
         expect(input.childNodes.length).toBe(0)
     })
 })
+
+// A `tabindex` written in the template, as HTML spells it, which the button's own binding mustn't replace.
+@Component({
+    template: `
+    <button nbButton tabindex="-1">Written</button>
+    <button nbButton [tabIndex]="-1">Bound</button>
+    <button nbButton>Plain</button>
+  `,
+    imports: [NbButtonComponent]
+})
+class NbButtonTabindexTestComponent {}
+
+describe('Component: NbButton tabindex', () => {
+    it('should keep a tabindex attribute, as the tabIndex input does', () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
+        const fixture = TestBed.createComponent(NbButtonTabindexTestComponent)
+        fixture.detectChanges()
+        const tabindexes = Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLElement>)
+            .map((button) => button.getAttribute('tabindex'))
+        expect(tabindexes).toEqual(['-1', '-1', '0'])
+    })
+})

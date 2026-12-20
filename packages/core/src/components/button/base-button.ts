@@ -6,6 +6,7 @@ import {
     Directive,
     ElementRef,
     EmbeddedViewRef,
+    HostAttributeToken,
     inject,
     input,
     linkedSignal,
@@ -137,11 +138,14 @@ implements AfterContentChecked {
     readonly disabled = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /**
-     * Tabindex of the button, e.g. `tabIndex="-1"`, as a select's.
+     * Tabindex of the button, e.g. `tabIndex="-1"`, as a select's. A plain `tabindex` attribute counts too.
      */
     readonly tabIndex = input<number | undefined, unknown>(undefined, {
         transform: (value: unknown) => (value == null || value === '' ? undefined : numberAttribute(value))
     })
+
+    // The `tabindex` attribute the button is written with, which the host binding would otherwise replace.
+    protected readonly tabindexAttribute = inject(new HostAttributeToken('tabindex'), { optional: true })
 
     /**
      * The properties the button renders with: its own, or its group's.
@@ -173,7 +177,7 @@ implements AfterContentChecked {
         if (this.properties().disabled) {
             return '-1'
         }
-        return String(this.tabIndex() ?? 0)
+        return String(this.tabIndex() ?? this.tabindexAttribute ?? 0)
     })
 
     protected readonly hostClasses = computed(() => {
