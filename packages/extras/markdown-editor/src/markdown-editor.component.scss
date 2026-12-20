@@ -13,6 +13,13 @@
 
 @include contents.nb-markdown-contents;
 
+// iOS zooms into text under 16px as it takes the focus, and stays zoomed; there what's typed is at least 16px.
+@supports (-webkit-touch-callout: none) {
+    .nb-markdown .ProseMirror {
+        font-size: max(16px, var(--text-paragraph-font-size));
+    }
+}
+
 nb-markdown-editor {
     display: block;
 

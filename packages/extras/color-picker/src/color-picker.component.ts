@@ -217,6 +217,13 @@ function cssColor(text: string | null): string | undefined {
       --nxt-color-picker-button-font-size: var(--button-small-text-font-size);
       --nxt-color-picker-button-font-weight: var(--button-text-font-weight);
     }
+
+    /* iOS zooms into a field of text under 16px as it takes the focus, and stays zoomed; there the fields' is 16px. */
+    @supports (-webkit-touch-callout: none) {
+      nb-color-picker-dialog .color-picker__input-field {
+        --nxt-color-picker-font-size: max(16px, var(--color-picker-text-font-size));
+      }
+    }
   `,
     imports: [ColorPickerDirective, NbButtonComponent, NbFormFieldComponent, NbPrefixDirective, NbSuffixDirective, NbIconComponent, NbInputDirective],
     providers: [
