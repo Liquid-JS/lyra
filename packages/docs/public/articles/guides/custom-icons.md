@@ -112,7 +112,18 @@ declare module '*.svg' {
 }
 ```
 
-To add icons later, e.g. in a lazy route, list `provideNbSvgIcons` after the pack's provider:
+SVG files from a package, e.g. `import add from '@fluentui/svg-icons/icons/add_20_regular.svg' with { loader: 'text' };`,
+come as text in a build, but `ng serve` hands packages to Vite, which ignores `loader` and gives a URL (small files as
+`data:` URLs), so the icons render empty. Leave the package out of the dev server's prebundling in `angular.json`:
+
+```json
+"serve": {
+  "builder": "@angular/build:dev-server",
+  "options": { "prebundle": { "exclude": ["@fluentui/svg-icons"] } }
+}
+```
+
+To add icons later, e.g. in a lazy route, use `provideNbSvgIcons`:
 
 ```ts
 import { provideNbSvgIcons } from '@liquid-js/lyr-core';
@@ -120,11 +131,28 @@ import { provideNbSvgIcons } from '@liquid-js/lyr-core';
 export const ROUTES: Routes = [{ path: '', providers: [provideNbSvgIcons('icons', { vegan })], children: [/* … */] }];
 ```
 
-`NbIconLibraries.registerSvgIcons(pack, icons)` does the same from code, for any registered SVG pack.
+`NbIconLibraries.registerSvgIcons(pack, icons)` does the same from code.
 
 ### A pack of their own
 
-Icons can also be a pack of their own, whole SVGs by name:
+Icons can also be a pack of their own, whole SVGs by name. `provideNbSvgIcons` with a new pack name makes the pack:
+
+```ts
+import { provideNbSvgIcons } from '@liquid-js/lyr-core';
+
+import facebook from './icons/facebook.svg' with { loader: 'text' };
+import twitter from './icons/twitter.svg' with { loader: 'text' };
+
+providers: [provideNbSvgIcons('social-networks', { facebook, twitter })];
+```
+
+```html
+<nb-icon icon="facebook" pack="social-networks" />
+```
+
+`NbIconLibraries.registerSvgPack` registers a pack with parameters, or replaces one whole. Icons that
+`provideNbSvgIcons` gave the name earlier stay in the pack, over its own of the same name, so the order of the two
+doesn't matter:
 
 ```ts
 import { inject, provideEnvironmentInitializer } from '@angular/core';
@@ -140,9 +168,8 @@ providers: [
 ];
 ```
 
-```html
-<nb-icon icon="facebook" pack="social-networks" />
-```
+To use a pack without `pack`, make it the default one with `NbIconLibraries.setDefaultPack('social-networks')` (in
+an initializer like the one above). Lyra's components keep taking their own icons from `essentials`.
 
 An icon can also load when it's first shown, from a module with it as the default export, e.g. one an app writes for
 each icon:

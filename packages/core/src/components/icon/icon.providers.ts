@@ -4,8 +4,8 @@ import { NbIconLibraries } from './icon-libraries'
 import { NbIcons } from './icon-pack'
 
 /**
- * Adds icons to a registered SVG pack when the app starts, as `NbIconLibraries.registerSvgIcons` does; list it after the
- * pack's own provider (e.g. `provideNbIcons()`), which registers the pack.
+ * Adds icons to an SVG pack when the app starts, as `NbIconLibraries.registerSvgIcons` does: to a registered pack (e.g.
+ * `provideNbIcons()`'s), or to a new one of that name. A pack registered later with `registerSvgPack` keeps them.
  *
  * ```ts
  * import vegan from './icons/vegan.svg' with { loader: 'text' };

@@ -49,6 +49,8 @@ function throwWrongPackTypeError(name: string, type: string, desiredType: string
 export class NbIconLibraries {
     protected packs = new Map<string, NbIconPack>()
     protected defaultPack?: NbIconPack
+    // SVG packs `registerSvgIcons` made for icons given before their pack: registering the pack keeps those icons.
+    protected readonly addedPacks = new WeakSet<NbIconPack>()
 
     protected readonly pendingTasks = inject(PendingTasks)
     protected readonly errorHandler = inject(ErrorHandler)
@@ -65,28 +67,36 @@ export class NbIconLibraries {
         this.registerSvgPack(NB_ESSENTIAL_ICONS_PACK, NB_ESSENTIAL_ICONS)
     }
 
-    /** Registers an SVG pack, or replaces the one of that name; `icons` maps names to `NbIcon`s or markup. */
+    /**
+     * Registers an SVG pack, or replaces the one of that name; `icons` maps names to `NbIcon`s or markup. Icons that
+     * `registerSvgIcons` (or `provideNbSvgIcons`) gave the name before the pack was registered stay in it, over the
+     * pack's own of the same name.
+     */
     registerSvgPack(name: string, icons: NbIcons, params: NbIconPackParams = {}) {
-        this.packs.set(name, {
+        const existing = this.packs.get(name)
+        const added = existing && this.addedPacks.has(existing) ? existing.icons : []
+        this.setPack({
             name,
-            icons: new Map(Object.entries(icons)),
+            icons: new Map([...Object.entries(icons), ...added]),
             params,
             type: NbIconPackType.SVG
         })
-        this.changed(name)
     }
 
     /**
-     * Adds icons to a registered SVG pack, or replaces ones of the same name: `NbIcon`s, or markup the pack makes icons
-     * of (whole SVG files, unless the pack says otherwise with `createIcon`). An SVG file can be imported as text with
+     * Adds icons to an SVG pack, or replaces ones of the same name: `NbIcon`s, or markup the pack makes icons of (whole
+     * SVG files, unless the pack says otherwise with `createIcon`). An SVG file can be imported as text with
      * `import vegan from './vegan.svg' with { loader: 'text' };`.
+     *
+     * A pack that isn't registered yet is made, with no parameters; when `registerSvgPack` registers it later, it keeps
+     * these icons.
      *
      * ```ts
      * iconLibraries.registerSvgIcons('icons', { vegan, 'gluten-free': glutenFree });
      * ```
      */
     registerSvgIcons(name: string, icons: NbIcons) {
-        const pack = this.getPackOrThrow(name)
+        const pack = this.packs.get(name) ?? this.addPack(name)
         if (pack.type !== NbIconPackType.SVG) {
             throwWrongPackTypeError(pack.name, pack.type, 'SVG')
         }
@@ -118,13 +128,12 @@ export class NbIconLibraries {
      * name, with `iconClassPrefix`), with the name as its content when the font uses ligatures.
      */
     registerFontPack(name: string, params: NbFontIconPackParams = {}) {
-        this.packs.set(name, {
+        this.setPack({
             name,
             params,
             icons: new Map(),
             type: NbIconPackType.FONT
         })
-        this.changed(name)
     }
 
     getPack(name: string): NbIconPack | undefined {
@@ -225,6 +234,24 @@ export class NbIconLibraries {
     // A pack's icon is a character or ligature, or an icon of its own.
     protected createFontIcon(name: string, content: NbIcon | string, params: NbFontIconPackParams): NbIcon {
         return typeof content === 'string' ? new NbFontIcon(name, content, params) : content
+    }
+
+    // Registers a pack, which also replaces the default pack when it has the same name.
+    protected setPack(pack: NbIconPack) {
+        this.packs.set(pack.name, pack)
+        if (this.defaultPack?.name === pack.name) {
+            this.defaultPack = pack
+            this.defaultRevision.update((revision) => revision + 1)
+        }
+        this.changed(pack.name)
+    }
+
+    // An SVG pack for icons given before their pack.
+    protected addPack(name: string): NbIconPack {
+        const pack: NbIconPack = { name, icons: new Map(), params: {}, type: NbIconPackType.SVG }
+        this.packs.set(name, pack)
+        this.addedPacks.add(pack)
+        return pack
     }
 
     protected getPackOrThrow(name: string): NbIconPack {

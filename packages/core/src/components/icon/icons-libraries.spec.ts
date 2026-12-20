@@ -1,7 +1,7 @@
 import { assert } from 'vitest'
 import { ApplicationRef, ErrorHandler, makeStateKey, PLATFORM_ID, TransferState } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
-import { NbIconLibraries, NbSvgIcon, ɵaddNbEssentialIcons } from '@liquid-js/lyr-core'
+import { NbIconLibraries, NbSvgIcon, provideNbSvgIcons, ɵaddNbEssentialIcons } from '@liquid-js/lyr-core'
 
 describe('icons-library', () => {
     let iconsLibrary: NbIconLibraries
@@ -194,9 +194,41 @@ describe('icons-library', () => {
         expect(() => iconsLibrary.registerSvgIcons('font-pack', { home: '<svg></svg>' })).toThrow(
             "Pack 'font-pack' is not an 'SVG' Pack and its type is 'font'"
         )
-        expect(() => iconsLibrary.registerSvgIcons('unknown-pack', { home: '<svg></svg>' })).toThrow(
-            "Icon Pack 'unknown-pack' is not registered"
-        )
+    })
+
+    it('should make an svg pack for icons added to a pack that is not registered', () => {
+        iconsLibrary.registerSvgIcons('new-pack', { home: '<svg></svg>' })
+
+        expect(iconsLibrary.getSvgIcon('home', 'new-pack')?.icon.getContent()).toEqual('<svg></svg>')
+        expect(iconsLibrary.getPack('new-pack')?.type).toEqual('svg')
+    })
+
+    it('should keep icons added before their pack was registered, over the pack\'s own', () => {
+        iconsLibrary.registerSvgIcons('own-pack', { home: '<svg>added</svg>' })
+        const createIcon = vi.fn((name: string, content: string) => new NbSvgIcon(name, `<svg class="own">${content}</svg>`))
+        iconsLibrary.registerSvgPack('own-pack', { home: 'own', gear: 'gear' }, { createIcon })
+
+        expect(iconsLibrary.getSvgIcon('home', 'own-pack')?.icon.getContent()).toEqual('<svg class="own"><svg>added</svg></svg>')
+        expect(iconsLibrary.getSvgIcon('gear', 'own-pack')?.icon.getContent()).toEqual('<svg class="own">gear</svg>')
+
+        // Once registered, registering the pack again replaces it whole, as before.
+        iconsLibrary.registerSvgPack('own-pack', { gear: '<svg></svg>' })
+        expect(iconsLibrary.getSvgIcon('home', 'own-pack')).toBeUndefined()
+    })
+
+    it('should give an app started with provideNbSvgIcons for a new pack its icons', () => {
+        TestBed.resetTestingModule()
+        TestBed.configureTestingModule({ providers: [provideNbSvgIcons('app-pack', { home: '<svg></svg>' })] })
+
+        expect(TestBed.inject(NbIconLibraries).getSvgIcon('home', 'app-pack')?.icon.getContent()).toEqual('<svg></svg>')
+    })
+
+    it('should look icons up in the pack that replaced the default one', () => {
+        iconsLibrary.registerSvgPack('super-pack', { home: '<svg>old</svg>' })
+        iconsLibrary.setDefaultPack('super-pack')
+        iconsLibrary.registerSvgPack('super-pack', { home: '<svg>new</svg>' })
+
+        expect(iconsLibrary.getSvgIcon('home')?.icon.getContent()).toEqual('<svg>new</svg>')
     })
 
     describe('loaders', () => {
