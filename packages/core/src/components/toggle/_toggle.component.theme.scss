@@ -114,13 +114,15 @@
             }
         }
 
-        .native-input:enabled + .toggle:hover {
-            background-color: nb-theme(toggle-#{$status}-hover-background-color);
-            border-color: nb-theme(toggle-#{$status}-hover-border-color);
+        @include nb-hover {
+            .native-input:enabled + .toggle:hover {
+                background-color: nb-theme(toggle-#{$status}-hover-background-color);
+                border-color: nb-theme(toggle-#{$status}-hover-border-color);
 
-            &.checked {
-                background-color: nb-theme(toggle-#{$status}-hover-checked-background-color);
-                border-color: nb-theme(toggle-#{$status}-hover-checked-border-color);
+                &.checked {
+                    background-color: nb-theme(toggle-#{$status}-hover-checked-background-color);
+                    border-color: nb-theme(toggle-#{$status}-hover-checked-border-color);
+                }
             }
         }
 

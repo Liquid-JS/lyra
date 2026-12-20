@@ -191,9 +191,11 @@
     nb-card:has(.card-link):where(:not(:has(nb-card .card-link))) {
         @include nb-component-animation(background-color, border-color, box-shadow);
 
-        &:has(.card-link:hover) {
-            background-color: nb-theme(card-hover-background-color);
-            border-color: nb-theme(card-hover-border-color);
+        @include nb-hover {
+            &:has(.card-link:hover) {
+                background-color: nb-theme(card-hover-background-color);
+                border-color: nb-theme(card-hover-border-color);
+            }
         }
 
         &:has(.card-link:active) {
@@ -207,9 +209,11 @@
         }
 
         &.appearance-filled {
-            &:has(.card-link:hover) {
-                background-color: nb-theme(card-filled-hover-background-color);
-                border-color: transparent;
+            @include nb-hover {
+                &:has(.card-link:hover) {
+                    background-color: nb-theme(card-filled-hover-background-color);
+                    border-color: transparent;
+                }
             }
 
             &:has(.card-link:active) {

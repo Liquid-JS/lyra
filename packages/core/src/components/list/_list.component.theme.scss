@@ -83,8 +83,10 @@
     nb-list-item:has(.list-item-link) {
         @include nb-component-animation(background-color, box-shadow);
 
-        &:has(.list-item-link:hover) {
-            background-color: nb-theme(list-item-hover-background-color);
+        @include nb-hover {
+            &:has(.list-item-link:hover) {
+                background-color: nb-theme(list-item-hover-background-color);
+            }
         }
 
         &:has(.list-item-link:active) {

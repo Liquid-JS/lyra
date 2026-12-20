@@ -42,12 +42,16 @@
     // chips take their active colours, a step apart from the field.
     @each $status in nb-get-statuses() {
         nb-select:is(.appearance-outline, .appearance-ghost).status-#{$status} .select-button:has(.select-chips) {
-            &:hover:not(:focus) {
-                background-color: nb-theme(select-outline-#{$status}-background-color);
+            @include nb-hover {
+                &:hover:not(:focus) {
+                    background-color: nb-theme(select-outline-#{$status}-background-color);
+                }
             }
 
-            &:focus:hover {
-                background-color: nb-theme(select-outline-#{$status}-focus-background-color);
+            @include nb-hover {
+                &:focus:hover {
+                    background-color: nb-theme(select-outline-#{$status}-focus-background-color);
+                }
             }
         }
     }

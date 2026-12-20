@@ -107,13 +107,15 @@
             }
 
             &:not(.disabled, .empty) {
-                &:hover .cell-content {
-                    background-color: nb-theme(calendar-cell-hover-background-color);
-                    border-color: nb-theme(calendar-cell-hover-border-color);
-                    color: nb-theme(calendar-cell-hover-text-color);
-                    font-size: nb-theme(calendar-cell-hover-text-font-size);
-                    font-weight: nb-theme(calendar-cell-hover-text-font-weight);
-                    line-height: nb-theme(calendar-cell-hover-text-line-height);
+                @include nb-hover {
+                    &:hover .cell-content {
+                        background-color: nb-theme(calendar-cell-hover-background-color);
+                        border-color: nb-theme(calendar-cell-hover-border-color);
+                        color: nb-theme(calendar-cell-hover-text-color);
+                        font-size: nb-theme(calendar-cell-hover-text-font-size);
+                        font-weight: nb-theme(calendar-cell-hover-text-font-weight);
+                        line-height: nb-theme(calendar-cell-hover-text-line-height);
+                    }
                 }
 
                 &:active .cell-content {
@@ -133,9 +135,11 @@
                     font-weight: nb-theme(calendar-cell-today-text-font-weight);
                     line-height: nb-theme(calendar-cell-today-text-line-height);
 
-                    &:hover {
-                        background-color: nb-theme(calendar-cell-today-hover-background-color);
-                        border-color: nb-theme(calendar-cell-today-hover-border-color);
+                    @include nb-hover {
+                        &:hover {
+                            background-color: nb-theme(calendar-cell-today-hover-background-color);
+                            border-color: nb-theme(calendar-cell-today-hover-border-color);
+                        }
                     }
 
                     &:active {
@@ -152,9 +156,11 @@
                     font-weight: nb-theme(calendar-cell-selected-text-font-weight);
                     line-height: nb-theme(calendar-cell-selected-text-line-height);
 
-                    &:hover {
-                        background-color: nb-theme(calendar-cell-selected-hover-background-color);
-                        border-color: nb-theme(calendar-cell-selected-hover-border-color);
+                    @include nb-hover {
+                        &:hover {
+                            background-color: nb-theme(calendar-cell-selected-hover-background-color);
+                            border-color: nb-theme(calendar-cell-selected-hover-border-color);
+                        }
                     }
 
                     &:active {
@@ -172,9 +178,11 @@
                         border-color: nb-theme(calendar-cell-today-selected-border-color);
                         color: nb-theme(calendar-cell-today-selected-text-color);
 
-                        &:hover {
-                            background-color: nb-theme(calendar-cell-today-selected-hover-background-color);
-                            border-color: nb-theme(calendar-cell-today-selected-hover-border-color);
+                        @include nb-hover {
+                            &:hover {
+                                background-color: nb-theme(calendar-cell-today-selected-hover-background-color);
+                                border-color: nb-theme(calendar-cell-today-selected-hover-border-color);
+                            }
                         }
 
                         &:focus {
@@ -204,9 +212,11 @@
                 border-color: nb-theme(calendar-cell-today-in-range-border-color);
                 color: nb-theme(calendar-cell-today-in-range-text-color);
 
-                &:hover {
-                    background-color: nb-theme(calendar-cell-today-in-range-hover-background-color);
-                    border-color: nb-theme(calendar-cell-today-in-range-hover-border-color);
+                @include nb-hover {
+                    &:hover {
+                        background-color: nb-theme(calendar-cell-today-in-range-hover-background-color);
+                        border-color: nb-theme(calendar-cell-today-in-range-hover-border-color);
+                    }
                 }
 
                 &:active {

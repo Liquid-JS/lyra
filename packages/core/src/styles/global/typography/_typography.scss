@@ -137,8 +137,10 @@
             }
         }
 
-        &:hover {
-            color: nb-theme(link-text-hover-color);
+        @include nb-hover {
+            &:hover {
+                color: nb-theme(link-text-hover-color);
+            }
         }
 
         &.link-control,

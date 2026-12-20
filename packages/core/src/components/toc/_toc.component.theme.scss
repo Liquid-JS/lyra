@@ -17,8 +17,10 @@
             padding: nb-theme(toc-item-padding);
             border-inline-start: nb-theme(toc-border-width) solid nb-theme(toc-border-color);
 
-            &:hover {
-                color: nb-theme(toc-hover-text-color);
+            @include nb-hover {
+                &:hover {
+                    color: nb-theme(toc-hover-text-color);
+                }
             }
 
             &:focus {

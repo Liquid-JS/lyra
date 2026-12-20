@@ -54,18 +54,22 @@
                 }
             }
 
-            &.status-#{$status} label:hover .native-input:enabled + .outer-circle {
-                background-color: nb-theme(radio-#{$status}-hover-background-color);
-                border-color: nb-theme(radio-#{$status}-hover-border-color);
-            }
-            &.status-#{$status} label:hover .native-input:checked:enabled {
-                + .outer-circle {
-                    background-color: nb-theme(radio-#{$status}-hover-checked-background-color);
-                    border-color: nb-theme(radio-#{$status}-hover-checked-border-color);
+            @include nb-hover {
+                &.status-#{$status} label:hover .native-input:enabled + .outer-circle {
+                    background-color: nb-theme(radio-#{$status}-hover-background-color);
+                    border-color: nb-theme(radio-#{$status}-hover-border-color);
                 }
+            }
+            @include nb-hover {
+                &.status-#{$status} label:hover .native-input:checked:enabled {
+                    + .outer-circle {
+                        background-color: nb-theme(radio-#{$status}-hover-checked-background-color);
+                        border-color: nb-theme(radio-#{$status}-hover-checked-border-color);
+                    }
 
-                + .outer-circle .inner-circle {
-                    background-color: nb-theme(radio-#{$status}-hover-inner-circle-color);
+                    + .outer-circle .inner-circle {
+                        background-color: nb-theme(radio-#{$status}-hover-inner-circle-color);
+                    }
                 }
             }
 

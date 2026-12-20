@@ -61,8 +61,10 @@ $nb-input-group-full-width: ".input-full-width, .full-width, nb-form-field:not(.
             margin-inline-start: calc(#{nb-theme(input-border-width)} * -1);
         }
 
-        > :hover {
-            z-index: 1;
+        @include nb-hover {
+            > :hover {
+                z-index: 1;
+            }
         }
 
         > :focus-within {

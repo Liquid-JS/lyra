@@ -49,8 +49,10 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
             font-weight: nb-theme(table-row-text-font-weight);
             line-height: nb-theme(table-row-text-line-height);
 
-            &:hover {
-                background: nb-theme(table-row-hover-background-color);
+            @include nb-hover {
+                &:hover {
+                    background: nb-theme(table-row-hover-background-color);
+                }
             }
         }
 
@@ -100,16 +102,32 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
     // Even rows, as in the tree grid; not a selected one, which keeps its own background.
     .nb-table {
         #{rows.$even-body-row} {
-            &.nb-row:not(.nb-detail-row, :hover, :has(> .nb-select-cell input:checked)) {
-                background-color: nb-theme(table-row-even-background-color);
+            @include nb-hover {
+                &.nb-row:not(.nb-detail-row, :hover, :has(> .nb-select-cell input:checked)) {
+                    background-color: nb-theme(table-row-even-background-color);
+                }
+            }
+
+            @include nb-without-hover {
+                &.nb-row:not(.nb-detail-row, :has(> .nb-select-cell input:checked)) {
+                    background-color: nb-theme(table-row-even-background-color);
+                }
             }
         }
     }
 
     .nb-table-striped {
         #{rows.$even-body-row} {
-            &.nb-row:not(.nb-detail-row, :hover) {
-                background-color: nb-theme(table-striped-row-background-color);
+            @include nb-hover {
+                &.nb-row:not(.nb-detail-row, :hover) {
+                    background-color: nb-theme(table-striped-row-background-color);
+                }
+            }
+
+            @include nb-without-hover {
+                &.nb-row:not(.nb-detail-row) {
+                    background-color: nb-theme(table-striped-row-background-color);
+                }
             }
         }
     }

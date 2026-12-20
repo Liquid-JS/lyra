@@ -17,8 +17,10 @@
             transition-property: width, background-color;
         }
 
-        .page-dot:hover:before {
-            background-color: nb-theme(page-indicator-dot-hover-color);
+        @include nb-hover {
+            .page-dot:hover:before {
+                background-color: nb-theme(page-indicator-dot-hover-color);
+            }
         }
 
         .page-dot.active:before {

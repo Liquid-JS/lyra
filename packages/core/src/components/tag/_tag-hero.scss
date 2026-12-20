@@ -38,14 +38,16 @@
                         );
                 }
 
-                &:hover {
-                    background-image:
-                        linear-gradient(
-                            nb-theme(tag-hero-gradient-direction),
-                            nb-theme(tag-hero-#{$status}-hover-left-background-color),
-                            nb-theme(tag-hero-gradient-midpoint),
-                            nb-theme(tag-hero-#{$status}-hover-right-background-color)
-                        );
+                @include nb-hover {
+                    &:hover {
+                        background-image:
+                            linear-gradient(
+                                nb-theme(tag-hero-gradient-direction),
+                                nb-theme(tag-hero-#{$status}-hover-left-background-color),
+                                nb-theme(tag-hero-gradient-midpoint),
+                                nb-theme(tag-hero-#{$status}-hover-right-background-color)
+                            );
+                    }
                 }
             }
         }

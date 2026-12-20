@@ -43,14 +43,18 @@
                 border-color: nb-theme(select-filled-#{$status}-focus-border-color);
             }
 
-            &:hover {
-                background-color: nb-theme(select-filled-#{$status}-hover-background-color);
-                border-color: nb-theme(select-filled-#{$status}-hover-border-color);
+            @include nb-hover {
+                &:hover {
+                    background-color: nb-theme(select-filled-#{$status}-hover-background-color);
+                    border-color: nb-theme(select-filled-#{$status}-hover-border-color);
+                }
             }
 
-            &:focus:hover {
-                background-color: nb-theme(select-filled-#{$status}-focus-and-hover-background-color);
-                border-color: nb-theme(select-filled-#{$status}-focus-and-hover-border-color);
+            @include nb-hover {
+                &:focus:hover {
+                    background-color: nb-theme(select-filled-#{$status}-focus-and-hover-background-color);
+                    border-color: nb-theme(select-filled-#{$status}-focus-and-hover-border-color);
+                }
             }
 
             &[disabled] {

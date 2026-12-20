@@ -20,9 +20,11 @@
         }
     }
 
-    nb-swatch .swatch:hover:not(:disabled),
-    nb-swatch-group .swatch-more:hover:not(:disabled) {
-        border-color: nb-theme(swatch-hover-ring-color);
+    @include nb-hover {
+        nb-swatch .swatch:hover:not(:disabled),
+        nb-swatch-group .swatch-more:hover:not(:disabled) {
+            border-color: nb-theme(swatch-hover-ring-color);
+        }
     }
 
     nb-swatch.selected .swatch,

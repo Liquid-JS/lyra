@@ -24,6 +24,16 @@ $appearances: ("filled", "outline", "ghost", "hero");
     }
 }
 
+// A state's colours: its background, border and, but for a filled button, which keeps its own, its text.
+@mixin -state-colors($appearance, $status, $state) {
+    background-color: nb-theme(button-#{$appearance}-#{$status}-#{$state}-background-color);
+    border-color: nb-theme(button-#{$appearance}-#{$status}-#{$state}-border-color);
+
+    @if $appearance != "filled" {
+        color: nb-theme(button-#{$appearance}-#{$status}-#{$state}-text-color);
+    }
+}
+
 /// The font, the cursor and the focus outline, of every appearance.
 @mixin base($disabled) {
     cursor: nb-theme(button-cursor);
@@ -133,11 +143,13 @@ $appearances: ("filled", "outline", "ghost", "hero");
             box-shadow: $hero-box-shadows, 0 0 0 nb-theme(button-hero-outline-width) nb-theme(button-hero-outline-color);
         }
 
-        &:hover {
-            $left-hover-color: nb-theme(button-hero-#{$status}-hover-left-background-color);
-            $right-hover-color: nb-theme(button-hero-#{$status}-hover-right-background-color);
+        @include nb-hover {
+            &:hover {
+                $left-hover-color: nb-theme(button-hero-#{$status}-hover-left-background-color);
+                $right-hover-color: nb-theme(button-hero-#{$status}-hover-right-background-color);
 
-            background-image: -hero-gradient($left-hover-color, $right-hover-color);
+                background-image: -hero-gradient($left-hover-color, $right-hover-color);
+            }
         }
 
         &:active {
@@ -161,17 +173,19 @@ $appearances: ("filled", "outline", "ghost", "hero");
 
         color: nb-theme(button-#{$appearance}-#{$status}-text-color);
 
-        // The focus shows for the keyboard.
-        @each $state, $pseudo-class in (focus: focus-visible, hover: hover, active: active) {
-            &:#{$pseudo-class} {
-                background-color: nb-theme(button-#{$appearance}-#{$status}-#{$state}-background-color);
-                border-color: nb-theme(button-#{$appearance}-#{$status}-#{$state}-border-color);
+        // The focus shows for the keyboard, and the hover only where the pointer hovers.
+        &:focus-visible {
+            @include -state-colors($appearance, $status, focus);
+        }
 
-                // A filled button keeps its text colour.
-                @if $appearance != "filled" {
-                    color: nb-theme(button-#{$appearance}-#{$status}-#{$state}-text-color);
-                }
+        @include nb-hover {
+            &:hover {
+                @include -state-colors($appearance, $status, hover);
             }
+        }
+
+        &:active {
+            @include -state-colors($appearance, $status, active);
         }
 
         @include look.suffixed($disabled) {

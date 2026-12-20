@@ -20,10 +20,12 @@
                     color: nb-theme(tag-outline-#{$status}-active-text-color);
                 }
 
-                &:hover {
-                    background-color: nb-theme(tag-outline-#{$status}-hover-background-color);
-                    border-color: nb-theme(tag-outline-#{$status}-hover-border-color);
-                    color: nb-theme(tag-outline-#{$status}-hover-text-color);
+                @include nb-hover {
+                    &:hover {
+                        background-color: nb-theme(tag-outline-#{$status}-hover-background-color);
+                        border-color: nb-theme(tag-outline-#{$status}-hover-border-color);
+                        color: nb-theme(tag-outline-#{$status}-hover-text-color);
+                    }
                 }
             }
         }

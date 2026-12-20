@@ -50,16 +50,26 @@ $-in-card: "nb-card > .nb-tree-grid, nb-card > :not(nb-card-header, nb-card-body
         font-weight: nb-theme(tree-grid-row-text-font-weight);
         line-height: nb-theme(tree-grid-row-text-line-height);
 
-        &:hover {
-            background: nb-theme(tree-grid-row-hover-background-color);
+        @include nb-hover {
+            &:hover {
+                background: nb-theme(tree-grid-row-hover-background-color);
+            }
         }
     }
 
     // Even rows. The grid in :where(), as specific as a row alone.
     :where(.nb-tree-grid) {
         #{rows.$even-body-row} {
-            &.nb-tree-grid-row:not(:hover) {
-                background-color: nb-theme(tree-grid-row-even-background-color);
+            @include nb-hover {
+                &.nb-tree-grid-row:not(:hover) {
+                    background-color: nb-theme(tree-grid-row-even-background-color);
+                }
+            }
+
+            @include nb-without-hover {
+                &.nb-tree-grid-row {
+                    background-color: nb-theme(tree-grid-row-even-background-color);
+                }
             }
         }
     }
@@ -74,8 +84,16 @@ $-in-card: "nb-card > .nb-tree-grid, nb-card > :not(nb-card-header, nb-card-body
 
     .nb-tree-grid-striped {
         #{rows.$even-body-row} {
-            &.nb-tree-grid-row:not(:hover) {
-                background-color: nb-theme(tree-grid-striped-row-background-color);
+            @include nb-hover {
+                &.nb-tree-grid-row:not(:hover) {
+                    background-color: nb-theme(tree-grid-striped-row-background-color);
+                }
+            }
+
+            @include nb-without-hover {
+                &.nb-tree-grid-row {
+                    background-color: nb-theme(tree-grid-striped-row-background-color);
+                }
             }
         }
     }

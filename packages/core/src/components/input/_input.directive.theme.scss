@@ -2,6 +2,11 @@
 @use "../form-field/form-field.component.theme" as form-field-theme;
 @use "input-look" as look;
 
+@mixin -ghost-at-rest {
+    background-color: nb-theme(input-ghost-background-color);
+    border-color: nb-theme(input-ghost-border-color);
+}
+
 @mixin nb-input-theme() {
     // The width a field starts at, by size. :where() leaves it no specificity, so fullWidth and nb-form-field, which
     // fill the space instead, always win.
@@ -74,10 +79,20 @@
     // Ghost has no background or border at rest; under the pointer and with focus it looks as usual.
     @each $status in nb-get-statuses() {
         [nbInput].input-ghost.status-#{$status} {
-            &:not(:hover, :focus),
+            @include nb-hover {
+                &:not(:hover, :focus) {
+                    @include -ghost-at-rest;
+                }
+            }
+
+            @include nb-without-hover {
+                &:not(:focus) {
+                    @include -ghost-at-rest;
+                }
+            }
+
             &:disabled {
-                background-color: nb-theme(input-ghost-background-color);
-                border-color: nb-theme(input-ghost-border-color);
+                @include -ghost-at-rest;
             }
         }
     }

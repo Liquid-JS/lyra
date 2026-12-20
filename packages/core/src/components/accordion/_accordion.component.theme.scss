@@ -40,8 +40,10 @@
         }
 
         // A button: it shows the pointer over it, and the keyboard's focus with a ring inside the accordion's edges.
-        &:not([aria-disabled=true]):hover {
-            background-color: nb-theme(accordion-header-hover-background-color);
+        @include nb-hover {
+            &:not([aria-disabled=true]):hover {
+                background-color: nb-theme(accordion-header-hover-background-color);
+            }
         }
 
         &:focus-visible {

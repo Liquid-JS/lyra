@@ -57,12 +57,14 @@
                 }
             }
 
-            a:hover {
-                color: nb-theme(menu-item-hover-text-color);
-                cursor: nb-theme(menu-item-hover-cursor);
+            @include nb-hover {
+                a:hover {
+                    color: nb-theme(menu-item-hover-text-color);
+                    cursor: nb-theme(menu-item-hover-cursor);
 
-                .menu-icon {
-                    color: nb-theme(menu-item-icon-hover-color);
+                    .menu-icon {
+                        color: nb-theme(menu-item-icon-hover-color);
+                    }
                 }
             }
 
@@ -72,8 +74,10 @@
                     background-color: nb-theme(menu-item-active-background-color);
                 }
 
-                &:hover {
-                    background-color: nb-theme(menu-item-hover-background-color);
+                @include nb-hover {
+                    &:hover {
+                        background-color: nb-theme(menu-item-hover-background-color);
+                    }
                 }
 
                 &:focus-visible {
@@ -102,8 +106,10 @@
             .menu-toggle {
                 border-radius: nb-theme(menu-item-border-radius);
 
-                &:hover .expand-state {
-                    color: nb-theme(menu-item-icon-hover-color);
+                @include nb-hover {
+                    &:hover .expand-state {
+                        color: nb-theme(menu-item-icon-hover-color);
+                    }
                 }
 
                 // Inside the button, as the menu clips what's outside its items.
@@ -163,12 +169,14 @@
                 }
             }
 
-            a:hover {
-                border-color: nb-theme(menu-submenu-item-hover-border-color);
-                color: nb-theme(menu-submenu-item-hover-text-color);
+            @include nb-hover {
+                a:hover {
+                    border-color: nb-theme(menu-submenu-item-hover-border-color);
+                    color: nb-theme(menu-submenu-item-hover-text-color);
 
-                .menu-icon {
-                    color: nb-theme(menu-submenu-item-icon-hover-color);
+                    .menu-icon {
+                        color: nb-theme(menu-submenu-item-icon-hover-color);
+                    }
                 }
             }
 
@@ -177,25 +185,31 @@
                     background-color: nb-theme(menu-submenu-item-active-background-color);
                 }
 
-                &:hover {
-                    background-color: nb-theme(menu-submenu-item-hover-background-color);
+                @include nb-hover {
+                    &:hover {
+                        background-color: nb-theme(menu-submenu-item-hover-background-color);
+                    }
                 }
 
                 &:focus-visible {
                     background-color: nb-theme(menu-submenu-item-focus-background-color);
                 }
 
-                &.active:hover {
-                    background-color: nb-theme(menu-submenu-item-active-hover-background-color);
+                @include nb-hover {
+                    &.active:hover {
+                        background-color: nb-theme(menu-submenu-item-active-hover-background-color);
+                    }
                 }
             }
 
-            a.active:hover {
-                border-color: nb-theme(menu-submenu-item-active-hover-border-color);
-                color: nb-theme(menu-submenu-item-active-hover-text-color);
+            @include nb-hover {
+                a.active:hover {
+                    border-color: nb-theme(menu-submenu-item-active-hover-border-color);
+                    color: nb-theme(menu-submenu-item-active-hover-text-color);
 
-                .menu-icon {
-                    color: nb-theme(menu-submenu-item-icon-active-hover-color);
+                    .menu-icon {
+                        color: nb-theme(menu-submenu-item-icon-active-hover-color);
+                    }
                 }
             }
         }

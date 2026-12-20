@@ -71,11 +71,32 @@
     }
 }
 
+/// Hover styles, for devices whose main pointer hovers, e.g. a mouse: a phone keeps an element it tapped hovered until
+/// the next tap, which would leave them on.
+@mixin nb-hover {
+    @media (hover: hover) {
+        @content;
+    }
+}
+
+/// Styles for devices whose main pointer doesn't hover, e.g. a phone's touch screen, where an element at rest can't
+/// be told by `:not(:hover)`, as the last one tapped stays hovered.
+@mixin nb-without-hover {
+    @media not (hover: hover) {
+        @content;
+    }
+}
+
 @mixin hover-focus-active {
     &:focus,
-    &:active,
-    &:hover {
+    &:active {
         @content;
+    }
+
+    @include nb-hover {
+        &:hover {
+            @content;
+        }
     }
 }
 

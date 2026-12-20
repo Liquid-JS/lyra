@@ -55,9 +55,11 @@
                 color: nb-theme(toastr-#{$status}-text-color);
             }
 
-            &.destroy-by-click:hover {
-                background: nb-theme(toastr-destroyable-#{$status}-hover-background-color);
-                border-color: nb-theme(toastr-destroyable-#{$status}-hover-border-color);
+            @include nb-hover {
+                &.destroy-by-click:hover {
+                    background: nb-theme(toastr-destroyable-#{$status}-hover-background-color);
+                    border-color: nb-theme(toastr-destroyable-#{$status}-hover-border-color);
+                }
             }
 
             .icon-container {

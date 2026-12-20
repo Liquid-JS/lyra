@@ -72,6 +72,8 @@ a.icon-container {
     }
 }
 
-nb-icon:hover {
-    cursor: pointer;
+@include nb-hover {
+    nb-icon:hover {
+        cursor: pointer;
+    }
 }

@@ -102,14 +102,16 @@
             }
         }
 
-        .custom-checkbox:hover {
-            background-color: nb-theme(checkbox-#{$status}-hover-background-color);
-            border-color: nb-theme(checkbox-#{$status}-hover-border-color);
+        @include nb-hover {
+            .custom-checkbox:hover {
+                background-color: nb-theme(checkbox-#{$status}-hover-background-color);
+                border-color: nb-theme(checkbox-#{$status}-hover-border-color);
 
-            &.indeterminate,
-            &.checked {
-                background-color: nb-theme(checkbox-#{$status}-hover-checked-background-color);
-                border-color: nb-theme(checkbox-#{$status}-hover-checked-border-color);
+                &.indeterminate,
+                &.checked {
+                    background-color: nb-theme(checkbox-#{$status}-hover-checked-background-color);
+                    border-color: nb-theme(checkbox-#{$status}-hover-checked-border-color);
+                }
             }
         }
 

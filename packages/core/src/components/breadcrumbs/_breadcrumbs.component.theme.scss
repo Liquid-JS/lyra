@@ -25,9 +25,11 @@
             text-decoration: none;
             border-radius: nb-theme(breadcrumbs-link-border-radius);
 
-            &:hover {
-                color: nb-theme(breadcrumbs-link-hover-text-color);
-                text-decoration: underline;
+            @include nb-hover {
+                &:hover {
+                    color: nb-theme(breadcrumbs-link-hover-text-color);
+                    text-decoration: underline;
+                }
             }
 
             &:focus {

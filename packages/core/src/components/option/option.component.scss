@@ -9,8 +9,10 @@
         display: none;
     }
 
-    &:hover {
-        cursor: pointer;
+    @include nb-hover {
+        &:hover {
+            cursor: pointer;
+        }
     }
 
     nb-checkbox {

@@ -86,12 +86,14 @@
             }
         }
 
-        .tab-link:hover {
-            background-color: nb-theme(route-tabset-tab-hover-background-color);
-            color: nb-theme(route-tabset-tab-hover-text-color);
+        @include nb-hover {
+            .tab-link:hover {
+                background-color: nb-theme(route-tabset-tab-hover-background-color);
+                color: nb-theme(route-tabset-tab-hover-text-color);
 
-            &:before {
-                background-color: nb-theme(route-tabset-tab-hover-underline-color);
+                &:before {
+                    background-color: nb-theme(route-tabset-tab-hover-underline-color);
+                }
             }
         }
 

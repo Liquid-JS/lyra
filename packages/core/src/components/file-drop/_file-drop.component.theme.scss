@@ -80,9 +80,11 @@
         .file-remove {
             border-radius: nb-theme(file-drop-remove-border-radius);
 
-            &:enabled:hover {
-                background-color: nb-theme(file-drop-remove-hover-background-color);
-                color: nb-theme(file-drop-remove-highlight-color);
+            @include nb-hover {
+                &:enabled:hover {
+                    background-color: nb-theme(file-drop-remove-hover-background-color);
+                    color: nb-theme(file-drop-remove-highlight-color);
+                }
             }
 
             &:enabled:focus-visible {
@@ -128,9 +130,11 @@
                     color: nb-theme(select-outline-#{$status}-icon-color);
                 }
 
-                &:hover {
-                    background-color: nb-theme(input-#{$status}-hover-background-color);
-                    border-color: nb-theme(input-#{$status}-hover-border-color);
+                @include nb-hover {
+                    &:hover {
+                        background-color: nb-theme(input-#{$status}-hover-background-color);
+                        border-color: nb-theme(input-#{$status}-hover-border-color);
+                    }
                 }
 
                 &.focused {
@@ -138,9 +142,11 @@
                     border-color: nb-theme(input-#{$status}-focus-border-color);
                 }
 
-                &.focused:hover {
-                    background-color: nb-theme(input-#{$status}-focus-and-hover-background-color);
-                    border-color: nb-theme(input-#{$status}-focus-and-hover-border-color);
+                @include nb-hover {
+                    &.focused:hover {
+                        background-color: nb-theme(input-#{$status}-focus-and-hover-background-color);
+                        border-color: nb-theme(input-#{$status}-focus-and-hover-border-color);
+                    }
                 }
 
                 &.disabled {

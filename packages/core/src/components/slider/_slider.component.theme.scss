@@ -116,8 +116,10 @@
                     background-color: nb-theme(slider-#{$status}-color);
                 }
 
-                .slider-thumb:hover {
-                    background-color: nb-theme(slider-#{$status}-hover-color);
+                @include nb-hover {
+                    .slider-thumb:hover {
+                        background-color: nb-theme(slider-#{$status}-hover-color);
+                    }
                 }
 
                 .slider-thumb.dragging,
