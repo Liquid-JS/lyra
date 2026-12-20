@@ -643,6 +643,8 @@ $nb-mapping: (
     button-outline-border-width: 0.0625rem,
     button-outline-text-transform: button-text-transform,
     button-outline-focus-inset-shadow-length: 0 0 0 100vmax,
+    // The tint over a focused outline button, under its focus ring.
+    button-outline-focus-inset-shadow-color: button-outline-color,
     button-outline-tiny-padding: nb-sum(control-tiny-inset, nb-scale(button-outline-border-width, -1)),
     button-outline-small-padding: nb-sum(control-small-inset, nb-scale(button-outline-border-width, -1)),
     button-outline-medium-padding: nb-sum(control-medium-inset, nb-scale(button-outline-border-width, -1)),
@@ -759,6 +761,8 @@ $nb-mapping: (
     button-ghost-border-width: 0.0625rem,
     button-ghost-text-transform: button-text-transform,
     button-ghost-focus-inset-shadow-length: 0 0 0 100vmax,
+    // The tint over a focused ghost button, under its focus ring.
+    button-ghost-focus-inset-shadow-color: button-outline-color,
     button-ghost-tiny-padding: nb-sum(control-tiny-inset, nb-scale(button-ghost-border-width, -1)),
     button-ghost-small-padding: nb-sum(control-small-inset, nb-scale(button-ghost-border-width, -1)),
     button-ghost-medium-padding: nb-sum(control-medium-inset, nb-scale(button-ghost-border-width, -1)),

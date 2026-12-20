@@ -220,6 +220,7 @@ import { NbButton } from './base-button'
  * button-outline-border-width:
  * button-outline-text-transform:
  * button-outline-focus-inset-shadow-length:
+ * button-outline-focus-inset-shadow-color:
  * button-outline-tiny-padding:
  * icon-button-outline-tiny-padding:
  * button-outline-small-padding:
@@ -341,6 +342,7 @@ import { NbButton } from './base-button'
  * button-ghost-border-width:
  * button-ghost-text-transform:
  * button-ghost-focus-inset-shadow-length:
+ * button-ghost-focus-inset-shadow-color:
  * button-ghost-tiny-padding:
  * icon-button-ghost-tiny-padding:
  * button-ghost-small-padding:

@@ -1,0 +1,20 @@
+// The default theme, and one over it whose outline and ghost buttons have no tint under their focus ring.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "button.component.theme" as button;
+
+$nb-themes: nb-register-theme(
+    (
+        outline-color: rgb(255, 0, 0),
+        button-outline-focus-inset-shadow-color: transparent,
+        button-ghost-focus-inset-shadow-color: rgb(0, 0, 255),
+    ),
+    focus-untinted,
+    default
+);
+
+$nb-enabled-themes: (default, focus-untinted);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include button.nb-buttons-theme;
+}
