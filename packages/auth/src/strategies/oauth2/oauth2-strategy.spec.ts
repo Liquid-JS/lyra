@@ -186,6 +186,22 @@ describe('oauth2-auth-strategy', () => {
             strategy.authenticate().subscribe(() => {})
         }))
 
+        it('opens the sign-in page with authorize.open, leaving the window where it is', () => new Promise<void>((done) => {
+            strategy.setOptions({
+                ...basicOptions,
+                authorize: {
+                    open: (url: string) => {
+                        expect(url.startsWith('http://example.com/authorize?response_type=code&client_id=clientId&state=')).toBe(true)
+                        expect(queryOf(url)['state']).toBe(pending().state)
+                        expect(windowMock.location.href).toBe('')
+                        done()
+                    }
+                }
+            })
+
+            strategy.authenticate().subscribe(() => {})
+        }))
+
         it('handle success redirect and sends correct token request', () => new Promise<void>((done) => {
             routeMock.snapshot.queryParams = { code: 'code', state: 'state' }
             signInStarted()

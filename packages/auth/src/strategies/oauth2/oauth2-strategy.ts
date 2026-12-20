@@ -99,6 +99,7 @@ async function pkceChallenge(verifier: string): Promise<{ challenge: string, met
  *     state?: string;
  *     pkce?: boolean;
  *     params?: { [key: string]: string };
+ *     open?: (url: string) => unknown;
  *   } = {
  *     endpoint: 'authorize',
  *     responseType: NbOAuth2ResponseType.CODE,
@@ -138,6 +139,24 @@ async function pkceChallenge(verifier: string): Promise<{ challenge: string, met
  * `authorize`, and the verifier with the code to `token`; `authorize.pkce: false` turns it off. Every redirect sends a
  * state, random unless `authorize.state` sets one, and the way back is refused unless it brings the same state, so a
  * sign-in this browser didn't start can't complete. Both are kept in `sessionStorage` while the browser is away.
+ *
+ * In an app built with Capacitor, Cordova or Tauri, `authorize.open` opens the sign-in page in the system browser, and
+ * `authorize.redirectUri` is a link that opens the app, e.g. `com.example.app://auth/callback`. As the app opens, it
+ * navigates to its callback route with the link's query or fragment, where `authenticate()` completes the sign-in:
+ *
+ * ```ts
+ * NbOAuth2AuthStrategy.setup({
+ *     name: 'google',
+ *     clientId: '…',
+ *     authorize: { redirectUri: 'com.example.app://auth/callback', open: (url) => Browser.open({ url }) }
+ * })
+ *
+ * App.addListener('appUrlOpen', ({ url }) => {
+ *     const link = new URL(url)
+ *     void Browser.close()
+ *     void router.navigateByUrl(`/auth/callback${link.search}${link.hash}`)
+ * })
+ * ```
  */
 @Service({ autoProvided: false })
 export class NbOAuth2AuthStrategy extends NbAuthStrategy<NbOAuth2AuthStrategyOptions> {
@@ -301,9 +320,14 @@ export class NbOAuth2AuthStrategy extends NbAuthStrategy<NbOAuth2AuthStrategyOpt
 
     protected authorizeRedirect() {
         void this.startAuthorization().then((url) => {
+            const open = this.getOption('authorize.open')
+            if (open) {
+                return open(url)
+            }
             if (this.window) {
                 this.window.location.href = url
             }
+            return undefined
         })
     }
 

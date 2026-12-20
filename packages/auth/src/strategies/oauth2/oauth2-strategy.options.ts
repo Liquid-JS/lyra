@@ -41,6 +41,11 @@ export class NbOAuth2AuthStrategyOptions extends NbAuthStrategyOptions {
         /** Whether the code flow uses PKCE (RFC 7636), with an S256 challenge; on unless `false`. */
         pkce?: boolean
         params?: { [key: string]: string }
+        /**
+         * Opens the provider's sign-in page at `url`; without it, the window goes there. An app built with Capacitor,
+         * Cordova or Tauri opens it in the system browser instead, as the provider may refuse to show it in the app.
+         */
+        open?: (url: string) => unknown
     } = {
         endpoint: 'authorize',
         responseType: NbOAuth2ResponseType.CODE,
