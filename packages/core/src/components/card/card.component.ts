@@ -173,6 +173,7 @@ export class NbCardActionsComponent {}
  * card-border-radius:
  * card-accent-height:
  * card-padding:
+ * card-safe-area-overlap:
  * card-shadow:
  * card-floating-shadow:
  * card-divider-color:

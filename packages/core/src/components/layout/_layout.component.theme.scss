@@ -2,6 +2,13 @@
 @use "../../styles/global/safe-area" as *;
 @use "../../styles/theming" as *;
 
+// What the notch adds above the header's bar, which its top padding shares, and what a phone's home bar and notch add
+// to an open drawer and a fixed footer beyond their own padding.
+$header-safe-top: safe-beyond($safe-top, nb-theme(header-safe-area-overlap));
+$drawer-safe-top: safe-beyond($safe-top, nb-theme(sidebar-safe-area-overlap));
+$drawer-safe-bottom: safe-beyond($safe-bottom, nb-theme(sidebar-safe-area-overlap));
+$footer-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-safe-area-overlap));
+
 @mixin window-mode($padding-top) {
     padding-top: $padding-top;
 
@@ -173,7 +180,7 @@
             > nb-sidebar {
                 &.fixed,
                 .main-container-fixed {
-                    top: calc(#{nb-theme(header-height)} + #{$safe-top});
+                    top: calc(#{nb-theme(header-height)} + #{$header-safe-top});
                 }
             }
 
@@ -190,11 +197,12 @@
                     z-index: 1050;
                 }
 
-                // Its panel reaches the screen's edges, its content clear of a phone's notch and home bar.
+                // Its panel reaches the screen's edges, its content clear of a phone's notch and home bar, its own
+                // padding sharing their space.
                 .main-container {
                     height: nb-theme(sidebar-height);
-                    padding-top: $safe-top;
-                    padding-bottom: $safe-bottom;
+                    padding-top: $drawer-safe-top;
+                    padding-bottom: $drawer-safe-bottom;
                     box-sizing: border-box;
                 }
             }
@@ -205,10 +213,15 @@
                 > nb-layout-footer {
                     box-shadow: nb-theme(footer-shadow);
 
-                    // Clear of a phone's home bar, in the footer's colour.
+                    // Clear of a phone's home bar, in the footer's colour, its bar's bottom padding sharing the space;
+                    // a phone's navigation, which has no padding, keeps all of it.
                     &.fixed {
-                        padding-bottom: $safe-bottom;
+                        padding-bottom: $footer-safe-bottom;
                         background-color: nb-theme(footer-background-color);
+
+                        &:has(> nav nb-route-tabset.appearance-bar) {
+                            padding-bottom: $safe-bottom;
+                        }
                     }
 
                     // A phone's navigation spans the footer.
@@ -254,8 +267,8 @@
     }
 
     nb-layout-header {
-        // Under a phone's notch in its own colour, its bar below it.
-        padding-top: $safe-top;
+        // Under a phone's notch in its own colour, its bar below it, the bar's top padding sharing the notch's space.
+        padding-top: $header-safe-top;
         background-color: nb-theme(header-background-color);
         color: nb-theme(header-text-color);
         font-family: nb-theme(header-text-font-family);
@@ -290,13 +303,13 @@
         }
 
         &.fixed ~ .layout-container {
-            padding-top: calc(#{nb-theme(header-height)} + #{$safe-top});
+            padding-top: calc(#{nb-theme(header-height)} + #{$header-safe-top});
             min-height: nb-theme(layout-min-height);
         }
 
         // The sidebar container stays fixed below the header, fixed or not, so it is shorter by the header height.
         & ~ .layout-container nb-sidebar .main-container {
-            height: calc(#{nb-theme(sidebar-height)} - #{nb-theme(header-height)} - #{$safe-top});
+            height: calc(#{nb-theme(sidebar-height)} - #{nb-theme(header-height)} - #{$header-safe-top});
         }
     }
 

@@ -48,8 +48,10 @@ import { PulsePlanItem } from '../pulse-data'
   `,
     styles: `
     // The dialog's sheet places it along the bottom of the screen, as wide as it up to 36rem, and keeps it clear of a
-    // phone's home bar; this is its glass, and its content's padding.
+    // phone's home bar, which the body's bottom padding shares; this is its glass, and its content's padding.
     :host {
+      --nb-sheet-safe-area-overlap: 1.5rem;
+
       display: block;
       border: 1px solid var(--border-basic-color-4);
       border-bottom: 0;

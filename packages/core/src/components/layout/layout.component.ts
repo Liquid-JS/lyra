@@ -75,6 +75,13 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * sideways. The browser gives the insets; a native shell that knows them otherwise sets `--nb-safe-area-top`,
  * `--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`.
  *
+ * Their own padding shares the insets' space rather than adding to it, as far as the theme's overlaps say: the header's
+ * bar's top padding by `header-safe-area-overlap`, a fixed footer's bottom padding by `footer-safe-area-overlap`, an
+ * open drawer's by `sidebar-safe-area-overlap`, and a card's bottom padding in a sheet by `card-safe-area-overlap`,
+ * each its padding by default, so the content sits just inside the insets. An app that pads one less sets its overlap
+ * to that padding at most, e.g. `nb-layout { --footer-padding: 0.5rem 1rem; --footer-safe-area-overlap: 0.5rem; }`,
+ * and the header's to the space above its bar's content, e.g. less for a shorter `header-height`.
+ *
  * ```html
  * <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
  * ```
@@ -507,6 +514,7 @@ export class NbLayoutColumnComponent {
  * header-text-line-height:
  * header-height:
  * header-padding:
+ * header-safe-area-overlap:
  * header-shadow:
  */
 @Component({
@@ -559,6 +567,7 @@ export class NbLayoutHeaderComponent {
  * footer-text-line-height:
  * footer-text-highlight-color:
  * footer-padding:
+ * footer-safe-area-overlap:
  * footer-divider-color:
  * footer-divider-style:
  * footer-divider-width:

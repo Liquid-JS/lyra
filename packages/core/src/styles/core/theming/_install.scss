@@ -70,7 +70,8 @@
         not string.index("#{$var}", "opacity") and
         (-ends-with($var, "width") or -ends-with($var, "radius") or -ends-with($var, "padding") or
         -ends-with($var, "margin") or -ends-with($var, "gap") or -ends-with($var, "height") or
-        -ends-with($var, "offset") or -ends-with($var, "size") or -ends-with($var, "spacing")) {
+        -ends-with($var, "offset") or -ends-with($var, "size") or -ends-with($var, "spacing") or
+        -ends-with($var, "overlap")) {
         // A unit by multiplying, which writes 0px.
         @return 0 * 1px;
     }

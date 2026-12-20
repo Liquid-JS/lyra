@@ -138,6 +138,7 @@ export class NbSidebarFooterComponent {}
  * sidebar-width-compact:
  * sidebar-transition-duration:
  * sidebar-padding:
+ * sidebar-safe-area-overlap:
  * sidebar-header-height:
  * sidebar-header-divider-color:
  * sidebar-header-divider-style:

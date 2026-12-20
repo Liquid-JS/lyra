@@ -1,0 +1,12 @@
+// A theme whose header shares none of the notch's space, given as a bare 0, as a theme may give it.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "layout.component.theme" as layout;
+
+$nb-themes: nb-register-theme((header-safe-area-overlap: 0), flush, default);
+$nb-enabled-themes: (flush);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include layout.nb-layout-theme;
+}

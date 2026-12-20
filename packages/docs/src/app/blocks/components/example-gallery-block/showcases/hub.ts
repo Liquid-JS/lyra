@@ -41,10 +41,13 @@ export const HUB_APP: NgdExampleApp = {
             'header-text-color': '#e9ede9',
             'header-shadow': 'none',
             'header-height': '3.5rem',
+            // Under a phone's notch, as much of the shorter bar as is clear above its buttons.
+            'header-safe-area-overlap': '0.5rem',
             // A light sidebar with a hairline edge, and menu items as soft pills.
             'sidebar-background-color': 'var(--color-basic-100)',
             'sidebar-shadow': 'inset -1px 0 0 var(--color-basic-400)',
             'sidebar-padding': '0.75rem',
+            'sidebar-safe-area-overlap': '0.75rem',
             'sidebar-menu-item-active-background-color': 'var(--color-primary-transparent-100)',
             'sidebar-menu-item-hover-background-color': 'var(--color-basic-300)',
             'menu-item-border-radius': 'var(--border-radius)',

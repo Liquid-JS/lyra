@@ -4,3 +4,9 @@ $safe-top: var(--nb-safe-area-top, env(safe-area-inset-top, 0px));
 $safe-right: var(--nb-safe-area-right, env(safe-area-inset-right, 0px));
 $safe-bottom: var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px));
 $safe-left: var(--nb-safe-area-left, env(safe-area-inset-left, 0px));
+
+// What of an inset a part still adds, e.g. under a header's bar: the inset less `$overlap`, the part's own padding on
+// that side that may lie inside it, and never less than nothing; the part's content then sits just inside the inset.
+@function safe-beyond($inset, $overlap) {
+    @return max(0px, calc(#{$inset} - #{$overlap}));
+}

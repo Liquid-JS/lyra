@@ -32,7 +32,8 @@ let lastDialogTitleId = 0
     template: '<ng-template nbPortalOutlet />',
     // The overlay pane is capped to the viewport, and a dialog keeps 1rem from its edges, e.g. on a phone; dialogs taller
     // or wider than that scroll instead of overflowing it.
-    // A sheet spans the screen up to 36rem, its content flush with the bottom and clear of a phone's home bar.
+    // A sheet spans the screen up to 36rem, its content flush with the bottom and clear of a phone's home bar, sharing
+    // its space with as much of the content's own bottom padding as `--nb-sheet-safe-area-overlap` says, e.g. a card's.
     // A full-screen dialog fills the window, its content stretched as a flex item, whatever its own display.
     styles: `
         :host { display: block; max-width: 100%; max-height: 100%; overflow: auto; overscroll-behavior: contain; }
@@ -46,7 +47,9 @@ let lastDialogTitleId = 0
             margin: 0;
             border-end-start-radius: 0;
             border-end-end-radius: 0;
-            padding-bottom: var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px));
+            padding-bottom: max(0px, calc(
+                var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px)) - var(--nb-sheet-safe-area-overlap, 0px)
+            ));
         }
     `,
     host: {
