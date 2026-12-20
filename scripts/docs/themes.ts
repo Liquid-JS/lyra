@@ -101,12 +101,16 @@ function toJs(value: sass.Value): unknown {
     if (value instanceof sass.SassMap) {
         const out: Record<string, unknown> = {}
         value.contents.forEach((entry, key) => {
-            out[String(toJs(key))] = toJs(entry)
+            const name = String(toJs(key))
+            // A sum's terms stay a list, which the themes resolve term by term.
+            out[name] = name === 'nb-sum' ? entry.asList.toArray().map(toJs) : toJs(entry)
         })
         return out
     }
+    // Any other list is a value as CSS writes it, e.g. `0.75rem 1rem` or a font stack, with its own separator.
     if (value instanceof sass.SassList) {
-        return value.asList.toArray().map(toJs)
+        const separator = value.separator === ',' ? ', ' : value.separator === '/' ? ' / ' : ' '
+        return value.asList.toArray().map((item) => String(toJs(item))).join(separator)
     }
     if (value instanceof sass.SassColor) {
         const rgb = value.toSpace('rgb')
