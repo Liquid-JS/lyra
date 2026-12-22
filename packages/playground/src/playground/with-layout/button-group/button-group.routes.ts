@@ -22,6 +22,10 @@ export const BUTTON_GROUP_ROUTES: Routes = [
         loadComponent: () => import('./button-group-shapes.component').then((m) => m.ButtonGroupShapesComponent)
     },
     {
+        path: 'button-group-segmented.component',
+        loadComponent: () => import('./button-group-segmented.component').then((m) => m.ButtonGroupSegmentedComponent)
+    },
+    {
         path: 'button-and-button-toggle-groups.component',
         loadComponent: () => import('./button-and-button-toggle-groups.component').then((m) => m.ButtonAndButtonToggleGroupsComponent)
     },

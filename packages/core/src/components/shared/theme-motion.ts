@@ -27,19 +27,20 @@ export interface NbThemeMotion {
 }
 
 /**
- * The motion a theme sets for `<name>-<phase>`: its `<name>-<phase>-animation-duration` and
- * `<name>-<phase>-animation-timing-function` variables, read from the element, so an app can set them for one element
- * too. Each falls back to its default where no theme sets it, and an easing CSS doesn't take to its default.
+ * The motion a theme sets for `<name>-<phase>`, or for `<name>` without a phase: its `<name>-<phase>-animation-duration`
+ * and `<name>-<phase>-animation-timing-function` variables, read from the element, so an app can set them for one
+ * element too. Each falls back to its default where no theme sets it, and an easing CSS doesn't take to its default.
  */
 export function themeMotion(
     element: Element,
     name: string,
-    phase: 'enter' | 'leave',
+    phase: 'enter' | 'leave' | undefined,
     defaults: { duration: string, easing: string },
     style = getComputedStyle(element)
 ): NbThemeMotion {
-    const duration = cssTime(themeValue(style, `${name}-${phase}-animation-duration`, defaults.duration))
-    const easing = themeValue(style, `${name}-${phase}-animation-timing-function`, defaults.easing)
+    const prefix = phase ? `${name}-${phase}` : name
+    const duration = cssTime(themeValue(style, `${prefix}-animation-duration`, defaults.duration))
+    const easing = themeValue(style, `${prefix}-animation-timing-function`, defaults.easing)
     const supported = typeof CSS === 'undefined' || CSS.supports('animation-timing-function', easing)
     return { duration, easing: supported ? easing : defaults.easing }
 }

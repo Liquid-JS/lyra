@@ -281,6 +281,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Button Group Shapes'
             },
             {
+                path: 'button-group-segmented.component',
+                link: '/button-group/button-group-segmented.component',
+                component: 'ButtonGroupSegmentedComponent',
+                name: 'Button Group Segmented'
+            },
+            {
                 path: 'button-and-button-toggle-groups.component',
                 link: '/button-group/button-and-button-toggle-groups.component',
                 component: 'ButtonAndButtonToggleGroupsComponent',

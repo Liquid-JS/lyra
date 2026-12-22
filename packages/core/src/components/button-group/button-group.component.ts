@@ -10,6 +10,7 @@ import {
     Injector,
     input,
     linkedSignal,
+    afterNextRender,
     output,
     PLATFORM_ID,
     untracked
@@ -29,6 +30,7 @@ import { NbComponentOrCustomStatus } from '../component-status'
 import { type NbButtonToggleAppearance } from '../component-appearance'
 import { NB_BUTTON_GROUP, NbButtonGroupContext } from '../button/button-group-injection-tokens'
 import { NbButtonProperties } from '../button/base-button'
+import { slideIndicator } from '../shared/slide-indicator'
 import { NbButtonToggleDirective } from './button-toggle.directive'
 
 // The value a group starts with, until it or the app sets one.
@@ -104,6 +106,12 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
  *
  * Buttons group shapes:
  * @additional-example(Button Group Shapes, button-group/button-group-shapes.component)
+ *
+ * `segmented` draws the group as a segmented control: its toggles on a track, the pressed one on a thumb that slides to
+ * the toggle pressed next. Its toggles are `ghost`, whatever the group's `appearance`, and it's as tall as the
+ * fields of its size. The thumb takes the time the theme's `button-group-segmented-thumb-animation-duration` gives,
+ * one that suits the distance while it's `auto`, and doesn't move with reduced motion.
+ * @stacked-example(Segmented Button Group, button-group/button-group-segmented.component)
  * @playground
  * ```html
  * <nb-button-group>
@@ -130,6 +138,12 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
  * button-group-filled-control-divider-color:
  * button-group-ghost-divider-color:
  * button-group-separate-gap:
+ * button-group-segmented-background-color:
+ * button-group-segmented-padding:
+ * button-group-segmented-thumb-background-color:
+ * button-group-segmented-thumb-shadow:
+ * button-group-segmented-thumb-animation-duration:
+ * button-group-segmented-thumb-animation-timing-function:
  */
 @Component({
     selector: 'nb-button-group',
@@ -140,8 +154,9 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
     ],
     host: {
         'role': 'group',
-        '[class]': 'customStatusClass()',
-        '[class.separate]': 'separate()',
+        '[class]': 'hostClasses()',
+        '[class.separate]': 'separate() && !segmented()',
+        '[class.segmented]': 'segmented()',
         '[class.full-width]': 'fullWidth()'
     }
 })
@@ -197,6 +212,12 @@ implements ControlValueAccessor, NbButtonGroupContext {
      */
     readonly separate = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
+    /**
+     * Draws the group as a segmented control: its `ghost` toggles on a track, the pressed one on a thumb that slides to
+     * the next one pressed. It's joined, whatever `separate` says.
+     */
+    readonly segmented = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     /** The group takes its container's width, its buttons sharing it, e.g. a segmented control across a form. */
     readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
@@ -239,17 +260,19 @@ implements ControlValueAccessor, NbButtonGroupContext {
      * The properties the buttons in the group render with.
      */
     readonly buttonProperties = computed<NbButtonProperties>(() => ({
-        appearance: (this.ghost() && 'ghost') || (this.outline() && 'outline') || (this.filled() && 'filled') ||
-            this.appearance(),
+        appearance: ((this.segmented() || this.ghost()) && 'ghost') || (this.outline() && 'outline') ||
+            (this.filled() && 'filled') || this.appearance(),
         size: this.size(),
         shape: this.shape(),
         status: this.status(),
         disabled: this.isDisabled()
     }))
 
-    protected readonly customStatusClass = computed(() =>
-        this.statusService.isCustomStatus(this.status()) ? [this.statusService.getStatusClass(this.status())] : []
-    )
+    // A custom status's class, and a segmented group's shape, which rounds its track as its toggles.
+    protected readonly hostClasses = computed(() => [
+        ...(this.statusService.isCustomStatus(this.status()) ? [this.statusService.getStatusClass(this.status())] : []),
+        ...(this.segmented() ? [`shape-${this.shape()}`] : [])
+    ])
 
     // The value the group set itself, or the default it starts with; a value other than this came from the app.
     protected ownValue: T | T[] | null | typeof NO_VALUE = NO_VALUE
@@ -264,6 +287,18 @@ implements ControlValueAccessor, NbButtonGroupContext {
     constructor() {
         if (isPlatformBrowser(inject(PLATFORM_ID))) {
             this.subscribeOnBlur()
+
+            // A segmented group's thumb slides to the toggle pressed next.
+            const destroyRef = inject(DestroyRef)
+            afterNextRender(() => {
+                const stop = slideIndicator(this.hostElement.nativeElement, {
+                    selected: ':scope.segmented > :is([aria-pressed=true], [aria-current=page])',
+                    pseudoElement: '::after',
+                    name: 'button-group-segmented-thumb',
+                    defaults: { duration: 'auto', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+                })
+                destroyRef.onDestroy(stop)
+            })
         }
 
         // The app's value presses the toggles with its values, and only those.

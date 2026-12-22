@@ -7,6 +7,7 @@ import { ButtonGroupMultipleComponent } from '../../../../../playground/src/play
 import { ButtonGroupSizesComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-sizes.component'
 import { ButtonGroupAppearancesComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-appearances.component'
 import { ButtonGroupShapesComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-shapes.component'
+import { ButtonGroupSegmentedComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-segmented.component'
 import { ButtonAndButtonToggleGroupsComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-and-button-toggle-groups.component'
 import { ButtonGroupInteractiveComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-interactive.component'
 import { ButtonGroupDisabledComponent } from '../../../../../playground/src/playground/with-layout/button-group/button-group-disabled.component'
@@ -38,6 +39,9 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         @case ('button-group/button-group-shapes.component') {
           <nb-button-group-shapes />
         }
+        @case ('button-group/button-group-segmented.component') {
+          <nb-button-group-segmented />
+        }
         @case ('button-group/button-and-button-toggle-groups.component') {
           <nb-button-and-button-toggle-groups />
         }
@@ -68,6 +72,7 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         ButtonGroupSizesComponent,
         ButtonGroupAppearancesComponent,
         ButtonGroupShapesComponent,
+        ButtonGroupSegmentedComponent,
         ButtonAndButtonToggleGroupsComponent,
         ButtonGroupInteractiveComponent,
         ButtonGroupDisabledComponent,

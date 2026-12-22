@@ -1,0 +1,28 @@
+<nb-card>
+    <nb-card-body class="example-items-col">
+        <nb-button-group segmented
+            fullWidth
+            [(value)]="priority">
+            <button nbButtonToggle
+                value="low">Low</button>
+            <button nbButtonToggle
+                value="medium">Medium</button>
+            <button nbButtonToggle
+                value="high">High</button>
+        </nb-button-group>
+
+        <nb-button-group segmented
+            shape="round"
+            size="small"
+            [(value)]="view">
+            <button nbButtonToggle
+                value="day">Day</button>
+            <button nbButtonToggle
+                value="week">Week</button>
+            <button nbButtonToggle
+                value="month">Month</button>
+            <button nbButtonToggle
+                value="year">Year</button>
+        </nb-button-group>
+    </nb-card-body>
+</nb-card>

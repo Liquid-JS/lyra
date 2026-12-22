@@ -44,6 +44,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'button-group/button-group-sizes.component',
     'button-group/button-group-appearances.component',
     'button-group/button-group-shapes.component',
+    'button-group/button-group-segmented.component',
     'button-group/button-and-button-toggle-groups.component',
     'button-group/button-group-interactive.component',
     'button-group/button-group-disabled.component',
