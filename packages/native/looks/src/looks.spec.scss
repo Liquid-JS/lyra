@@ -1,0 +1,77 @@
+// Look themes made with the shared helpers, not a platform's, so that the platform looks can change freely: two
+// themes of one look, one of another, and a theme with the brand's fonts. Structure CSS for each look checks that it
+// applies only under its own themes; the platforms' looks are set up the same way.
+@use "sass:map";
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-native/styles/looks";
+
+$brand: (
+    primary: #0f8b8d,
+    display-font: ("Fraunces", serif),
+);
+
+$nb-themes: nb-register-theme(map.merge((look: alpha), looks.nb-brand-palette($brand)), alpha, default);
+$nb-themes: nb-register-theme(map.merge((look: alpha), looks.nb-brand-palette($brand)), alpha-dark, dark);
+$nb-themes: nb-register-theme(map.merge((look: beta), looks.nb-brand-palette(())), beta, default);
+
+// A look's theme from the shared helper, with the brand's fonts over a system font list.
+$nb-themes: nb-register-theme(
+    looks.nb-look-theme(custom, $brand, (-apple-system, "Helvetica Neue", sans-serif), (card-border-radius: 1rem)),
+    custom,
+    default
+);
+
+// Which type roles take the display font: the look's default, a look's own default, the brand's list over a look's
+// own variables, and none.
+$fonts: (-apple-system, "Helvetica Neue", sans-serif);
+$nb-themes: nb-register-theme(
+    looks.nb-look-theme(custom, $brand, $fonts, (), $display-font-on: (display, heading-1, heading-2)),
+    look-roles,
+    default
+);
+$nb-themes: nb-register-theme(
+    looks.nb-look-theme(
+        custom,
+        map.merge($brand, (display-font-on: (heading-2, subtitle))),
+        $fonts,
+        (text-heading-3-font-family: font-family-secondary)
+    ),
+    brand-roles,
+    default
+);
+$nb-themes: nb-register-theme(
+    looks.nb-look-theme(custom, map.merge($brand, (display-font-on: ())), $fonts, (), $display-font-on: (display)),
+    no-roles,
+    default
+);
+
+@include nb-install;
+
+@include looks.nb-for-look(alpha) {
+    .look-probe {
+        outline-color: rgb(1, 2, 3);
+    }
+}
+
+@include looks.nb-for-look(beta) {
+    .look-probe {
+        outline-color: rgb(4, 5, 6);
+    }
+}
+
+// No enabled theme has this look: nothing is written.
+@include looks.nb-for-look(gamma) {
+    .look-probe {
+        outline-color: rgb(7, 8, 9);
+    }
+}
+
+.look-probe {
+    outline-style: solid;
+}
+
+.look-brand-surface:after {
+    content: "#{looks.nb-brand-has-surface((brand-surfaces: (header, tab-bar)), tab-bar)} #{looks.nb-brand-has-surface($brand, header)}";
+}

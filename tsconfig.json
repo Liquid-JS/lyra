@@ -241,6 +241,12 @@
             ],
             "@liquid-js/lyr-extras/*": [
                 "./packages/extras/*/src/public-api.ts"
+            ],
+            "@liquid-js/lyr-native": [
+                "./packages/native/src/public-api.ts"
+            ],
+            "@liquid-js/lyr-native/*": [
+                "./packages/native/*/src/public-api.ts"
             ]
         }
     },
@@ -283,6 +289,9 @@
             "path": "./packages/extras/tsconfig.lib.json"
         },
         {
+            "path": "./packages/native/tsconfig.lib.json"
+        },
+        {
             "path": "./packages/core/tsconfig.spec.json"
         },
         {
@@ -305,6 +314,9 @@
         },
         {
             "path": "./packages/extras/tsconfig.spec.json"
+        },
+        {
+            "path": "./packages/native/tsconfig.spec.json"
         },
         {
             "path": "./packages/playground/tsconfig.app.json"

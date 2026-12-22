@@ -1,0 +1,78 @@
+{
+    "name": "@liquid-js/lyr-native",
+    "description": "Lyra for apps that run on phones and desktops: platform looks for iOS, Android, macOS, Windows, GNOME and KDE",
+    "bugs": {
+        "url": "https://github.com/Liquid-JS/lyra/issues"
+    },
+    "version": "22.0.0",
+    "license": "MIT",
+    "author": "HitkoDev <development@hitko.si>",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Liquid-JS/lyra.git"
+    },
+    "homepage": "https://github.com/Liquid-JS/lyra/tree/master/packages/native#readme",
+    "keywords": [
+        "angular",
+        "typescript",
+        "lyra",
+        "ui",
+        "components",
+        "theme",
+        "native",
+        "ios",
+        "android",
+        "macos",
+        "windows",
+        "gnome",
+        "kde"
+    ],
+    "scripts": {
+        "watch": "run -T ng build native --configuration development --watch",
+        "build": "run -T ng build native --configuration production",
+        "lint": "run -T ng lint native",
+        "lint:fix": "yarn lint --fix",
+        "lint:sass": "run -T stylelint \"**/*.scss\"",
+        "lint:sass:fix": "yarn lint:sass --fix",
+        "test": "run -T ng test native --no-watch",
+        "test:watch": "run -T ng test native"
+    },
+    "peerDependencies": {
+        "@angular/common": "^22.0.0",
+        "@angular/core": "^22.0.0",
+        "@liquid-js/lyr-core": "^22.0.0"
+    },
+    "sideEffects": false,
+    "exports": {
+        ".": "./src/public-api.ts",
+        "./android": "./android/src/public-api.ts",
+        "./gnome": "./gnome/src/public-api.ts",
+        "./ios": "./ios/src/public-api.ts",
+        "./kde": "./kde/src/public-api.ts",
+        "./looks": "./looks/src/public-api.ts",
+        "./macos": "./macos/src/public-api.ts",
+        "./windows": "./windows/src/public-api.ts",
+        "./styles/android": {
+            "sass": "./styles/_android.scss"
+        },
+        "./styles/gnome": {
+            "sass": "./styles/_gnome.scss"
+        },
+        "./styles/ios": {
+            "sass": "./styles/_ios.scss"
+        },
+        "./styles/kde": {
+            "sass": "./styles/_kde.scss"
+        },
+        "./styles/looks": {
+            "sass": "./styles/_looks.scss"
+        },
+        "./styles/macos": {
+            "sass": "./styles/_macos.scss"
+        },
+        "./styles/windows": {
+            "sass": "./styles/_windows.scss"
+        }
+    }
+}

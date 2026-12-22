@@ -1,0 +1,59 @@
+// Structure CSS every platform look shares.
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+
+/// A checkbox or radio beside a label that wraps sits by its first line, its middle level with the line's, as AppKit's
+/// and WinUI's do; Lyra's own centres it on the whole label. A switch stays in the middle, as theirs do beside a two-line
+/// setting. Whichever of the box and the line is shorter moves down to the other's middle, the box by whole pixels.
+@mixin first-line-boxes() {
+    // The label's text in the selector outranks the component's own centring, and leaves a box without one alone.
+    nb-checkbox:has(.text:not(:empty)) .checkbox-label,
+    nb-radio:has(.text:not(:empty)) label {
+        align-items: flex-start;
+    }
+
+    @each $size in theming.nb-get-sizes() {
+        $checkbox: "(var(--checkbox-#{$size}-text-line-height) - var(--checkbox-#{$size}-height)) / 2";
+        $radio: "(var(--radio-#{$size}-text-line-height) - var(--radio-#{$size}-height)) / 2";
+
+        nb-checkbox.size-#{$size}:has(.text:not(:empty)) {
+            .custom-checkbox {
+                margin-block-start: max(0px, round(#{$checkbox}, 1px));
+            }
+
+            .text {
+                margin-block-start: max(0px, -1 * #{$checkbox});
+            }
+        }
+
+        nb-radio.size-#{$size}:has(.text:not(:empty)) {
+            .outer-circle {
+                margin-block-start: max(0px, round(#{$radio}, 1px));
+            }
+
+            .text {
+                margin-block-start: max(0px, -1 * #{$radio});
+            }
+        }
+    }
+}
+
+/// A select's chevron as the up-and-down pair of iOS's menu pickers and macOS's pop-up buttons, in the select's icon
+/// colour. It stays still while the list is open, as theirs do; Lyra's own turns over.
+@mixin up-down-chevrons() {
+    $svg: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 10L12 6.5l3.5 3.5M8.5 14l3.5 3.5 3.5-3.5'/></svg>";
+
+    nb-select .select-button > nb-icon {
+        background-color: currentcolor;
+        mask: url("data:image/svg+xml,#{$svg}") center / contain no-repeat;
+
+        > svg {
+            visibility: hidden;
+        }
+    }
+
+    // Each class twice, to win over the select's own rule for an open select, which its component's scope makes as
+    // specific as five classes.
+    nb-select.open.open .select-button.select-button > nb-icon {
+        transform: translateY(-50%);
+    }
+}

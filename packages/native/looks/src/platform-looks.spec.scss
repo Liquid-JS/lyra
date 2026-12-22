@@ -1,0 +1,11 @@
+// Themes that name the looks the spec registers, made without the platforms' own Sass, so that the platform looks
+// can change freely: the service reads only a theme's `look`.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+
+$nb-themes: nb-register-theme((look: ios), ios, default);
+$nb-themes: nb-register-theme((look: ios), ios-dark, dark);
+$nb-themes: nb-register-theme((look: android), android, default);
+
+@include nb-install;

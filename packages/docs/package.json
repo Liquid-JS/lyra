@@ -32,6 +32,7 @@
         "@liquid-js/lyr-extras": "workspace:*",
         "@liquid-js/lyr-firebase-auth": "workspace:*",
         "@liquid-js/lyr-icons": "workspace:*",
+        "@liquid-js/lyr-native": "workspace:*",
         "@liquid-js/lyr-security": "workspace:*",
         "@liquid-js/qr-code-styling": "^5.7.2",
         "@liquid-js/qrcode-generator": "^1.1.10",

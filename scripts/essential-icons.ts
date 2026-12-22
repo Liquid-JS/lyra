@@ -8,12 +8,13 @@ import { readIconSources } from './icon-sources.ts'
  * components use, a subset of the icon pack's, drawn from the same SVG sources, so the two never differ. With
  * `--check`, it fails instead when the file isn't up to date.
  *
- * It takes the icons the components in core, auth and extras show, and fails on one whose name it can't tell, so none
- * is left out of the pack unnoticed. A component names its icons so the script sees them:
+ * It takes the icons the components in core, auth and extras show, and those the native looks' settings name, and
+ * fails on one whose name it can't tell, so none is left out of the pack unnoticed. A component names its icons so the
+ * script sees them:
  * - in a template, an `<nb-icon>` with `pack="essentials"` and either `icon="name"`, or an `[icon]` binding whose results
  *   are quoted names (`open ? 'chevron-up-outline' : 'chevron-down-outline'`), or a method, `computed` or input of the
  *   component's (in its own file or its folder) whose `return`s, result or default are such names;
- * - in code, an icon setting written out whole: `{ icon: 'name', pack: 'essentials' }`.
+ * - in code, an icon setting written out whole: `{ icon: 'name', pack: 'essentials' }`, with an `iconStyle` or without.
  *
  * A component's own icon always comes from the `essentials` pack, so an app without `@liquid-js/lyr-icons`, or with
  * another default pack, still shows it; an `<nb-icon>` that names an icon without it fails the script too. Icons the
@@ -21,7 +22,7 @@ import { readIconSources } from './icon-sources.ts'
  */
 const root = resolve(import.meta.dirname, '..')
 const output = join(root, 'packages/core/src/components/icon/essential-icons.ts')
-const libraries = ['packages/core/src', 'packages/auth/src', ...extrasSources()].map((folder) => join(root, folder))
+const libraries = ['packages/core/src', 'packages/auth/src', ...extrasSources(), ...lookSources()].map((folder) => join(root, folder))
 const ESSENTIALS = 'essentials'
 
 function extrasSources(): string[] {
@@ -29,6 +30,14 @@ function extrasSources(): string[] {
     return readdirSync(extras)
         .filter((entry) => existsSync(join(extras, entry, 'src')))
         .map((entry) => `packages/extras/${entry}/src`)
+}
+
+/** The native looks' entries, whose settings name icons of their own, e.g. their alerts' status icons. */
+function lookSources(): string[] {
+    const native = join(root, 'packages/native')
+    return readdirSync(native)
+        .filter((entry) => entry !== 'src' && existsSync(join(native, entry, 'src')))
+        .map((entry) => `packages/native/${entry}/src`)
 }
 
 function filesOf(folder: string): string[] {
@@ -204,7 +213,7 @@ for (const file of files) {
     }
     if (file.endsWith('.ts') && !file.includes('/components/icon/')) {
     // An icon setting in code: written out whole, or the script can't tell which icon it is.
-        const settings = /\{\s*icon:\s*'([a-z0-9-]+)',\s*pack:\s*(?:'essentials'|NB_ESSENTIAL_ICONS_PACK)\s*,?\s*\}/g
+        const settings = /\{\s*icon:\s*'([a-z0-9-]+)',\s*pack:\s*(?:'essentials'|NB_ESSENTIAL_ICONS_PACK)\s*(?:,\s*iconStyle:\s*'(?:filled|outline)'\s*)?,?\s*\}/g
         for (const [, name] of text.matchAll(settings)) {
             use(name, shown)
         }
@@ -224,7 +233,7 @@ for (const file of files) {
  * entry's, those core's don't have, into a file of the entry's own, which its components add to the pack.
  */
 const entryOf = (file: string) =>
-    /^packages\/extras\/[^/]+\/src\//.exec(file)?.[0] ?? /^packages\/auth\/src\//.exec(file)?.[0] ?? 'packages/core/src/'
+    /^packages\/(?:extras|native)\/[^/]+\/src\//.exec(file)?.[0] ?? /^packages\/auth\/src\//.exec(file)?.[0] ?? 'packages/core/src/'
 const CORE = 'packages/core/src/'
 const coreNames = new Set([...used].filter(([, users]) => [...users].some((file) => entryOf(file) === CORE)).map(([name]) => name))
 const entryNames = new Map<string, Set<string>>()
@@ -238,7 +247,8 @@ for (const [name, users] of used) {
             if (!(texts.get(join(root, component)) ?? '').includes('NB_ESSENTIAL_ICONS')) {
                 problems.push(
                     `${component}: shows ${name}, which core's essentials pack doesn't have: add its entry's icons with ` +
-                        '`ɵaddNbEssentialIcons(NB_ESSENTIAL_ICONS)` (from ./essential-icons) in its constructor.'
+                        '`ɵaddNbEssentialIcons(NB_ESSENTIAL_ICONS)` (from ./essential-icons) in its constructor, or a ' +
+                        'look\'s as its `essentialIcons`.'
                 )
             }
         }

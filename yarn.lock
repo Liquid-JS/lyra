@@ -2682,6 +2682,16 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@liquid-js/lyr-native@workspace:*, @liquid-js/lyr-native@workspace:packages/native":
+  version: 0.0.0-use.local
+  resolution: "@liquid-js/lyr-native@workspace:packages/native"
+  peerDependencies:
+    "@angular/common": ^22.0.0
+    "@angular/core": ^22.0.0
+    "@liquid-js/lyr-core": ^22.0.0
+  languageName: unknown
+  linkType: soft
+
 "@liquid-js/lyr-security@workspace:*, @liquid-js/lyr-security@workspace:packages/security":
   version: 0.0.0-use.local
   resolution: "@liquid-js/lyr-security@workspace:packages/security"
@@ -5912,6 +5922,7 @@ __metadata:
     "@liquid-js/lyr-extras": "workspace:*"
     "@liquid-js/lyr-firebase-auth": "workspace:*"
     "@liquid-js/lyr-icons": "workspace:*"
+    "@liquid-js/lyr-native": "workspace:*"
     "@liquid-js/lyr-security": "workspace:*"
     "@liquid-js/qr-code-styling": "npm:^5.7.2"
     "@liquid-js/qrcode-generator": "npm:^1.1.10"
@@ -9233,6 +9244,7 @@ __metadata:
     "@liquid-js/lyr-extras": "workspace:*"
     "@liquid-js/lyr-firebase-auth": "workspace:*"
     "@liquid-js/lyr-icons": "workspace:*"
+    "@liquid-js/lyr-native": "workspace:*"
     "@liquid-js/lyr-security": "workspace:*"
     "@liquid-js/qr-code-styling": "npm:^5.7.2"
     "@liquid-js/qrcode-generator": "npm:^1.1.10"

@@ -19,7 +19,7 @@ if (!process.argv[2]) {
 mkdirSync(folder, { recursive: true })
 
 const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12)
-const packages = ['lyra', 'core', 'icons', 'auth', 'extras', 'date-fns', 'moment'].filter((name) => existsSync(join(root, 'dist', name, 'package.json')))
+const packages = ['lyra', 'core', 'icons', 'auth', 'extras', 'native', 'date-fns', 'moment'].filter((name) => existsSync(join(root, 'dist', name, 'package.json')))
 type Manifest = { name: string, version: string } & Partial<Record<'dependencies' | 'peerDependencies' | 'optionalDependencies', Record<string, string>>>
 const manifests = new Map<string, Manifest>()
 const local = new Map<string, string>()

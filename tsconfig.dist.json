@@ -224,6 +224,12 @@
             ],
             "@liquid-js/lyr-extras/*": [
                 "./dist/extras/*"
+            ],
+            "@liquid-js/lyr-native": [
+                "./dist/native"
+            ],
+            "@liquid-js/lyr-native/*": [
+                "./dist/native/*"
             ]
         }
     }

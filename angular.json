@@ -958,6 +958,81 @@
                     }
                 }
             }
+        },
+        "native": {
+            "projectType": "library",
+            "root": "packages/native",
+            "sourceRoot": "packages/native",
+            "prefix": "nb",
+            "schematics": {
+                "@schematics/angular:component": {
+                    "style": "scss",
+                    "changeDetection": "OnPush"
+                }
+            },
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "outputPath": "dist/native",
+                        "tsConfig": "packages/native/tsconfig.lib.json",
+                        "assets": [
+                            {
+                                "glob": "LICENSE.txt",
+                                "input": "packages/native",
+                                "output": ""
+                            },
+                            {
+                                "glob": "styles/**/*.scss",
+                                "input": "packages/native",
+                                "ignore": [
+                                    "**/*.spec.*"
+                                ],
+                                "output": ""
+                            }
+                        ],
+                        "allowedNonPeerDependencies": []
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "packages/native/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "compilationMode": "full"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "buildTarget": "core:test-build",
+                        "tsConfig": "packages/native/tsconfig.spec.json",
+                        "runner": "vitest",
+                        "runnerConfig": true,
+                        "browsers": [
+                            "chromium"
+                        ],
+                        "headless": true,
+                        "browserViewport": "1024x768",
+                        "setupFiles": [
+                            "packages/test-setup.ts"
+                        ]
+                    }
+                },
+                "lint": {
+                    "builder": "@angular-eslint/builder:lint",
+                    "options": {
+                        "lintFilePatterns": [
+                            "packages/native/**/*.ts",
+                            "packages/native/**/*.js",
+                            "packages/native/**/*.cjs",
+                            "packages/native/**/*.html"
+                        ],
+                        "eslintConfig": "packages/native/eslint.config.js"
+                    }
+                }
+            }
         }
     }
 }

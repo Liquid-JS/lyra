@@ -1,0 +1,361 @@
+// What every platform look shares: which themes have a look, and the product's identity, `$brand`, which each look
+// builds its themes from.
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:string";
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+
+/// Lyra's primary colour, for a `$brand` without one.
+$default-primary: #3469d1;
+
+/// The keys of `$brand`, the same for every look:
+/// - `primary`: the brand's colour, whose palette the look derives with Lyra's palette functions;
+/// - `display-font`: a font list for large titles; the text font otherwise;
+/// - `display-font-on`: the type roles that take the display font, e.g. `(display, heading-1, heading-2)`; the look's
+///   default otherwise, `$default-display-font-on` unless the look says another. The other headings take the text
+///   font;
+/// - `text-font`: a font list for all other text; the platform's system font otherwise;
+/// - `brand-surfaces`: the surfaces that carry the brand's colour, e.g. `(header, tab-bar)`; each look says which it
+///   supports, and the platform's own colours fill the rest.
+$brand-keys: (primary, display-font, display-font-on, text-font, brand-surfaces);
+
+/// Lyra's type roles, as its `text-<role>-*` theme variables name them, that `display-font-on` can name.
+$type-roles: (
+    display,
+    heading-1,
+    heading-2,
+    heading-3,
+    heading-4,
+    heading-5,
+    heading-6,
+    subtitle,
+    subtitle-2,
+    paragraph,
+    paragraph-2,
+    label,
+    caption,
+    caption-2,
+    button
+);
+
+/// The type roles in the display font when neither the look nor the brand names others: the largest titles.
+$default-display-font-on: (display, heading-1);
+
+/// The roles that are headings: those not in the display font take the text font, as the others already do.
+$-heading-roles: (display, heading-1, heading-2, heading-3, heading-4, heading-5, heading-6);
+
+/// The enabled themes whose `look` is `$look`, by name, in the order they were registered.
+@function nb-look-themes($look) {
+    $enabled: theming.$nb-enabled-themes;
+    @if list.length($enabled) == 0 {
+        $enabled: map.keys(theming.$nb-themes);
+    }
+    $themes: ();
+    @each $name in $enabled {
+        $theme: map.get(theming.$nb-themes, $name);
+        @if $theme and "#{map.get($theme, look)}" == "#{$look}" {
+            $themes: list.append($themes, $name, comma);
+        }
+    }
+    @return $themes;
+}
+
+/// The selector of the enabled themes whose `look` is `$look`, e.g. `.nb-theme-ios, .nb-theme-ios-dark`; `null` when
+/// none has it.
+@function nb-look-selector($look) {
+    $selector: ();
+    @each $name in nb-look-themes($look) {
+        $selector: list.append($selector, ".nb-theme-#{$name}", comma);
+    }
+    @if list.length($selector) == 0 {
+        @return null;
+    }
+    @return $selector;
+}
+
+/// Styles for the enabled themes whose `look` is `$look`: `@content` inside their classes, with `&` for the element
+/// that has the class, e.g. the body. Nothing when no enabled theme has the look.
+@mixin nb-for-look($look) {
+    $selector: nb-look-selector($look);
+    @if $selector {
+        #{$selector} {
+            @content;
+        }
+    }
+}
+
+/// `$brand` checked and with its defaults: fails the build on a key that isn't one of `$brand-keys`, a `primary` that
+/// isn't a colour, or a `display-font-on` role that isn't one of `$type-roles`. `display-font-on` stays `null` when the
+/// brand doesn't give it, for the look's default.
+@function nb-brand($brand: ()) {
+    @if meta.type-of($brand) != "map" {
+        @if list.length($brand) == 0 {
+            $brand: ();
+        } @else {
+            @error "Lyra look: `$brand` is a map, e.g. `(primary: #0f8b8d)`; got `#{meta.inspect($brand)}`.";
+        }
+    }
+    @each $key, $value in $brand {
+        @if not list.index($brand-keys, $key) {
+            @error "Lyra look: `#{$key}` isn't a `$brand` key; they are #{list.join($brand-keys, (), $separator: comma)}.";
+        }
+    }
+    $primary: map.get($brand, primary);
+    @if $primary != null and meta.type-of($primary) != "color" {
+        @error "Lyra look: the brand's `primary` is a colour; got `#{meta.inspect($primary)}`.";
+    }
+    $roles: map.get($brand, display-font-on);
+    @if $roles {
+        $roles: -check-roles($roles, "the brand's `display-font-on`");
+    }
+    @return map.merge(
+        (
+            primary: $default-primary,
+            display-font: null,
+            display-font-on: null,
+            text-font: null,
+            brand-surfaces: (),
+        ),
+        $brand
+    );
+}
+
+/// Whether the brand's colour is on a surface, one of its `brand-surfaces`.
+@function nb-brand-has-surface($brand, $surface) {
+    $surfaces: map.get(nb-brand($brand), brand-surfaces);
+    @return list.index($surfaces, $surface) != null;
+}
+
+/// The theme variables of the brand's primary colour: `color-primary-100` to `-900` and the transparent shades, derived
+/// from `primary` with Lyra's palette function; `$style` as `nb-status-palette` takes it.
+@function nb-brand-palette($brand, $style: lyra) {
+    @return theming.nb-status-palette(primary, map.get(nb-brand($brand), primary), $style);
+}
+
+/// The theme's font variables: `font-family-primary` from the brand's `text-font`, or `$system-font`, the platform's
+/// system font list; `font-family-secondary`, the display font, from its `display-font`, or the text font; and the
+/// type roles' fonts, the display font on the brand's `display-font-on` roles, or `$display-font-on`, the look's
+/// default, and the text font on the other headings.
+@function nb-brand-fonts($brand, $system-font, $display-font-on: $default-display-font-on) {
+    $brand: nb-brand($brand);
+    $text: map.get($brand, text-font) or $system-font;
+    $display: map.get($brand, display-font);
+    $secondary: font-family-primary;
+    @if $display {
+        $secondary: -font-list($display);
+    }
+    @return map.merge(
+        (
+            font-family-primary: -font-list($text),
+            font-family-secondary: $secondary,
+        ),
+        -role-fonts(map.get($brand, display-font-on) or -check-roles($display-font-on, "the look's `$display-font-on`"))
+    );
+}
+
+/// `$roles`, after failing the build on one that isn't one of `$type-roles`; `$source` says where they come from.
+@function -check-roles($roles, $source) {
+    @each $role in $roles {
+        @if not list.index($type-roles, $role) {
+            @error "Lyra look: `#{meta.inspect($role)}` in #{$source} isn't a type role; they are #{list.join($type-roles, (), $separator: comma)}.";
+        }
+    }
+    @return $roles;
+}
+
+/// The `text-<role>-font-family` variables: the display font on `$roles`, the text font on the other headings.
+@function -role-fonts($roles) {
+    $fonts: ();
+    @each $role in $-heading-roles {
+        $fonts: map.set($fonts, text-#{$role}-font-family, font-family-primary);
+    }
+    @each $role in $roles {
+        $fonts: map.set($fonts, text-#{$role}-font-family, font-family-secondary);
+    }
+    @return $fonts;
+}
+
+/// A look's theme over Lyra's light or dark one: `look: <look>`, which tells the look's structure CSS and
+/// `NbPlatformLookService` which look the theme is, the brand's primary palette and fonts, and the look's own variables,
+/// `$theme`, over them. `$display-font-on` is the look's default for the brand's `display-font-on`; a brand that
+/// names its roles has them over the look's own variables too.
+@function nb-look-theme($look, $brand, $system-font, $theme: (), $display-font-on: $default-display-font-on) {
+    $theme: map.merge(
+        map.merge(
+            map.merge((look: $look), nb-brand-palette($brand)),
+            nb-brand-fonts($brand, $system-font, $display-font-on)
+        ),
+        $theme
+    );
+    $roles: map.get(nb-brand($brand), display-font-on);
+    @if $roles {
+        $theme: map.merge($theme, -role-fonts($roles));
+    }
+    @return $theme;
+}
+
+/// A font list as a theme variable takes it, e.g. `("Fraunces", serif)` as `"Fraunces", serif`: names quoted in Sass
+/// stay quoted.
+@function -font-list($fonts) {
+    $text: "";
+    @each $font in $fonts {
+        @if $text == "" {
+            $text: meta.inspect($font);
+        } @else {
+            $text: "#{$text}, #{meta.inspect($font)}";
+        }
+    }
+    @return string.unquote($text);
+}
+
+/// A look's controls in every size on Lyra's steps, as a map to merge into its theme, so a size is the same step in
+/// every look: the platform's regular controls at the step they match, e.g. `small` for 32px ones, and the other sizes
+/// a step smaller or larger as Lyra's are. Each argument lists the sizes from tiny to giant, in px: `$heights` the
+/// controls' heights, `$insets` the text's from a button's edge, `$text` and `$lines` the buttons' and fields' text and
+/// its line, and `$icons` the buttons' icons. Selects and options take the fields' text, and fields, selects and
+/// options their medium weight in every size; an option's row is the control's height less 2px. `$regular` is the size
+/// the platform's regular controls are at: what has no size of its own and takes Lyra's medium text, as tabs, a
+/// card's actions, a spinner's text and a calendar's title, takes that size's text.
+@function nb-look-sizes($heights, $insets, $text, $lines, $icons, $regular) {
+    $theme: (
+        tabset-tab-text-line-height: text-button-#{$regular}-line-height,
+        route-tabset-tab-text-line-height: text-button-#{$regular}-line-height,
+        actions-text-line-height: text-button-#{$regular}-line-height,
+        spinner-text-font-size: text-button-#{$regular}-font-size,
+        spinner-text-line-height: text-button-#{$regular}-line-height,
+        calendar-navigation-title-text-font-size: text-button-#{$regular}-font-size,
+        calendar-navigation-title-text-line-height: text-button-#{$regular}-line-height,
+    );
+
+    @for $i from 1 through 5 {
+        $size: list.nth($-sizes, $i);
+        $height: list.nth($heights, $i);
+        $line: list.nth($lines, $i);
+        $theme: map.merge(
+            $theme,
+            (
+                control-#{$size}-height: -rem($height),
+                control-#{$size}-inset: -rem(list.nth($insets, $i)),
+                text-button-#{$size}-font-size: -rem(list.nth($text, $i)),
+                text-button-#{$size}-line-height: -rem($line),
+                input-#{$size}-text-font-size: -rem(list.nth($text, $i)),
+                input-#{$size}-text-line-height: -rem($line),
+                select-#{$size}-text-font-size: input-#{$size}-text-font-size,
+                select-#{$size}-text-line-height: input-#{$size}-text-line-height,
+                option-#{$size}-text-font-size: input-#{$size}-text-font-size,
+                option-#{$size}-text-line-height: input-#{$size}-text-line-height,
+                option-#{$size}-padding: -px(math.div($height - $line, 2) - 1),
+                button-#{$size}-icon-size: -rem(list.nth($icons, $i)),
+            )
+        );
+
+        @if $size != medium {
+            $theme: map.merge(
+                $theme,
+                (
+                    input-#{$size}-text-font-weight: input-medium-text-font-weight,
+                    select-#{$size}-text-font-weight: select-medium-text-font-weight,
+                    option-#{$size}-text-font-weight: option-medium-text-font-weight,
+                )
+            );
+        }
+    }
+
+    @return $theme;
+}
+
+/// Checkboxes, radios and switches in every size, for a look that draws them at one size, as a map to merge into its
+/// theme: each size's label takes the fields' text of that size, and its controls are the medium ones a step smaller
+/// or larger as Lyra's are, to whole pixels, so a control sits with the fields and buttons of its size in every look.
+/// A switch's knob keeps its inset in step, rounded to an even number of pixels to stay in the middle.
+/// `$checkbox` and `$radio` are the medium ones' size in px, and `$toggle` the medium switch's width, height and knob
+/// size in px, borders aside.
+@function nb-sized-controls($checkbox, $radio, $toggle) {
+    $theme: (
+        checkbox-medium-width: -rem($checkbox),
+        checkbox-medium-height: -rem($checkbox),
+        radio-medium-width: -rem($radio),
+        radio-medium-height: -rem($radio),
+        toggle-medium-width: -rem(list.nth($toggle, 1)),
+        toggle-medium-height: -rem(list.nth($toggle, 2)),
+        toggle-medium-switcher-size: -rem(list.nth($toggle, 3)),
+    );
+    $inset: list.nth($toggle, 2) - list.nth($toggle, 3);
+
+    @each $size in $-sizes {
+        @each $control in (checkbox, radio, toggle) {
+            $theme: map.merge(
+                $theme,
+                (
+                    #{$control}-#{$size}-text-font-size: input-#{$size}-text-font-size,
+                    #{$control}-#{$size}-text-line-height: input-#{$size}-text-line-height,
+                )
+            );
+
+            @if $size != medium {
+                $theme: map.merge($theme, (#{$control}-#{$size}-text-font-weight: #{$control}-medium-text-font-weight));
+            }
+        }
+
+        @if $size != medium {
+            $height: math.round(list.nth($toggle, 2) * map.get($-toggle-height-steps, $size));
+            $theme: map.merge(
+                $theme,
+                (
+                    checkbox-#{$size}-width: -px($checkbox * map.get($-box-steps, $size)),
+                    checkbox-#{$size}-height: -px($checkbox * map.get($-box-steps, $size)),
+                    radio-#{$size}-width: -px($radio * map.get($-box-steps, $size)),
+                    radio-#{$size}-height: -px($radio * map.get($-box-steps, $size)),
+                    toggle-#{$size}-width: -px(list.nth($toggle, 1) * map.get($-toggle-width-steps, $size)),
+                    toggle-#{$size}-height: -px($height),
+                    toggle-#{$size}-switcher-size:
+                    -px($height - 2 * math.round(math.div($inset * map.get($-toggle-height-steps, $size), 2))),
+                    toggle-#{$size}-switcher-icon-size: toggle-medium-switcher-icon-size,
+                )
+            );
+        }
+    }
+
+    @return $theme;
+}
+
+$-sizes: (tiny, small, medium, large, giant);
+
+// Each size's controls against the medium ones', as Lyra's own: checkboxes and radios 14, 16, 20, 24 and 28px,
+// switches 32×18, 40×22, 50×30, 60×36 and 70×42.
+$-box-steps: (tiny: 0.7, small: 0.8, large: 1.2, giant: 1.4);
+$-toggle-width-steps: (tiny: 0.64, small: 0.8, large: 1.2, giant: 1.4);
+$-toggle-height-steps: (tiny: 0.6, small: math.div(22, 30), large: 1.2, giant: 1.4);
+
+// A length in px, in rem.
+/// Tags in every size with their sides in step with their height, as a map to merge into a look's theme: 8px at tiny
+/// up to 15px at giant, for a look whose small tags would otherwise keep Lyra's 15px sides, more than the room around
+/// them in a select or a tag input. Above and below they keep Lyra's padding, and a remove button stays 5px inside the
+/// tag's end, as in Lyra.
+@function nb-compact-tags() {
+    $blocks: (tiny: 1, small: 1, medium: 3, large: 5, giant: 7);
+    $sides: (tiny: 8, small: 10, medium: 12, large: 14, giant: 15);
+    $theme: ();
+    @each $size in $-sizes {
+        $side: map.get($sides, $size);
+        $theme: map.merge(
+            $theme,
+            (
+                tag-#{$size}-padding: -rem(map.get($blocks, $size)) -rem($side),
+                tag-#{$size}-close-offset: -rem($side - 5),
+            )
+        );
+    }
+    @return $theme;
+}
+
+@function -rem($px) {
+    @return math.div($px, 16) * 1rem;
+}
+
+// A length in px, rounded to a whole pixel, in rem.
+@function -px($px) {
+    @return math.div(math.round($px), 16) * 1rem;
+}

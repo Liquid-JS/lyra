@@ -1,0 +1,531 @@
+// The Windows look's structure CSS: what no theme variable says. `nb-windows-look` puts it under the look's themes, so
+// it applies only there. Colours come from the theme's variables, which the look sets for each scheme, e.g.
+// `color-basic-transparent-500` is WinUI's ControlStrokeColorSecondary and `border-basic-color-5` its strong stroke.
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+
+/// The acrylic of menus and flyouts: their translucent fill, blurred over what's behind them.
+@mixin -acrylic() {
+    backdrop-filter: blur(1.875rem) saturate(1.25);
+}
+
+// Segoe Fluent Icons' ChevronUp and ChevronDown, for masks.
+$-chevron-up: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'><path d='M3 10.5l5-5 5 5'/></svg>";
+$-chevron-down: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'><path d='M3 5.5l5 5 5-5'/></svg>";
+
+/// The structure CSS, for inside the selector of the look's themes.
+@mixin nb-windows-structure() {
+    // The navigation pane: items 4px apart, the selected one marked by a 3×16px accent pill at its start rather than a
+    // bar along its height.
+    nb-sidebar nb-menu:not(.horizontal) .menu-item + .menu-item {
+        margin-top: 0.25rem;
+    }
+
+    nb-menu:not(.horizontal) .menu-item > a.selected:before,
+    nb-menu:not(.horizontal) .menu-item > .menu-item-row:has(> a.selected):before {
+        inset-block: calc(50% - 0.5rem);
+        border-radius: 0.125rem;
+    }
+
+    // Lists on the page, not in a card, are settings cards: each row a card of its own, 4px from the next, as in
+    // Windows Settings.
+    nb-list:not(nb-card nb-list) {
+        gap: 0.25rem;
+
+        --list-item-hover-background-color: var(--card-hover-background-color);
+        --list-item-active-background-color: var(--card-active-background-color);
+
+        > nb-list-item {
+            background-color: var(--card-background-color);
+            border: 1px solid var(--card-border-color);
+            border-radius: var(--border-radius);
+        }
+    }
+
+    // A list right in a card is a list view's: its rows inset 4px from the card's edges with 4px corners, so the
+    // subtle fill under the pointer is rounded inside the card, and divided by lines inset to their content. The rows'
+    // content stays where the card's header has it.
+    nb-card > nb-list {
+        padding-block: 0.25rem;
+
+        > nb-list-item {
+            position: relative;
+            margin-inline: 0.25rem;
+            border-width: 0;
+            border-radius: var(--border-radius);
+            padding-inline: calc(var(--list-card-edge-padding) - 0.25rem);
+        }
+
+        > nb-list-item + nb-list-item:before {
+            content: "";
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline: calc(var(--list-card-edge-padding) - 0.25rem);
+            border-top: 1px solid var(--list-item-divider-color);
+            pointer-events: none;
+        }
+    }
+
+    // A list's selected row has the navigation pane's accent pill at its start, beside its fill. (After, as a row in a
+    // card has its divider before.)
+    nb-list-item {
+        @include theming.nb-list-item-selected {
+            position: relative;
+
+            &:after {
+                content: "";
+                position: absolute;
+                inset-inline-start: 0;
+                inset-block: calc(50% - 0.5rem);
+                width: var(--menu-item-selected-indicator-width);
+                border-radius: 0.125rem;
+                background-color: var(--menu-item-selected-indicator-color);
+                pointer-events: none;
+            }
+        }
+    }
+
+    // A page title with a subtitle under it takes a line as tall as its text, so both fit the 48px title bar.
+    :is(nb-page-header, nb-page-header-outlet) > .page-header-title:has(> .page-header-subtitle) {
+        --page-header-title-text-line-height: var(--page-header-title-text-font-size);
+    }
+
+    // Standard buttons and combo boxes: WinUI's elevation border, a darker bottom edge. Accent buttons have theirs too.
+    [nbButton]:is(.appearance-filled, .appearance-outline).status-basic:not(:focus-visible, [disabled], .btn-disabled),
+    nb-select.appearance-outline.status-basic .select-button:not(:focus-visible, [disabled]) {
+        box-shadow: inset 0 -1px 0 var(--color-basic-transparent-500);
+    }
+
+    [nbButton].appearance-filled.status-primary:not(:focus-visible, [disabled], .btn-disabled) {
+        box-shadow: inset 0 -1px 0 rgb(0, 0, 0, 0.25);
+    }
+
+    // A combo box shows keyboard focus with the focus rectangle, as buttons do.
+    nb-select .select-button:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 var(--outline-width) var(--outline-color);
+    }
+
+    // Text fields: a strong bottom edge, which turns into a 2px accent line with the focus, instead of a focus
+    // rectangle.
+    [nbInput].status-basic:not([disabled]) {
+        box-shadow: inset 0 -1px 0 var(--border-basic-color-5);
+
+        &:focus {
+            box-shadow: inset 0 -2px 0 var(--color-primary-default);
+        }
+    }
+
+    // Flyouts: acrylic.
+    nb-context-menu,
+    nb-option-list,
+    nb-popover,
+    nb-datepicker-container nb-card {
+        @include -acrylic;
+    }
+
+    // Menus (MenuFlyout): 4px inside the flyout, items inset by 4px with rounded subtle fills, Body text.
+    nb-context-menu {
+        padding-block: 0.25rem;
+
+        --menu-item-padding: 0.375rem 0.75rem;
+        --menu-item-border-radius: var(--border-radius);
+        --menu-item-selected-background-color: var(--color-basic-transparent-200);
+        --menu-item-icon-end-margin: 0.75rem;
+
+        nb-menu {
+            overflow: visible;
+        }
+
+        // A group's heading too, so its title lines up with its items'.
+        .menu-item > a,
+        .menu-group {
+            margin-inline: 0.25rem;
+        }
+    }
+
+    // A radio menu item marks its choice with a dot, as RadioMenuFlyoutItem does, where a toggle item has a check.
+    nb-menu .menu-checkmark.radio {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            display: none;
+        }
+
+        &:before {
+            content: "";
+            width: 0.375em;
+            height: 0.375em;
+            border-radius: 50%;
+            background-color: currentcolor;
+        }
+    }
+
+    // Combo box lists: 4px inside, options inset with rounded fills, the selected one marked by the accent pill.
+    nb-option-list .option-list {
+        padding: 0.25rem;
+    }
+
+    nb-option {
+        position: relative;
+        border-radius: var(--border-radius);
+
+        &.selected:not(.multiple):before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 0;
+            inset-block: calc(50% - 0.5rem);
+            width: 0.1875rem;
+            border-radius: 0.125rem;
+            background-color: var(--color-primary-default);
+        }
+    }
+
+    // Toggle switches: a 12px knob, 4px inside the track, that grows to 14px under the pointer. The knob's box keeps the
+    // size the toggle places it by; only its middle is drawn.
+    nb-toggle .toggle-switcher {
+        box-sizing: border-box;
+        padding: 0.125rem;
+        background-clip: content-box;
+        transition-property: inset-inline-start, padding;
+    }
+
+    nb-toggle .native-input:enabled + .toggle:hover .toggle-switcher {
+        padding: 0.0625rem;
+    }
+
+    // Tabs (SelectorBar): the selected one's pill is 16px wide, under the middle of its title. The tabs' own styles
+    // size and place the underline, so the pill is its content box.
+    nb-tabset .tab a:before,
+    nb-route-tabset .route-tab a:before {
+        padding-inline: calc(50% - 0.5rem);
+        background-clip: content-box;
+    }
+
+    // An anchored confirmation is a Flyout: a click beside it cancels, so its Cancel button is out of sight, still
+    // there for screen readers, and for keyboards, shown while it has the keyboard's focus.
+    nb-dialog-container.anchored nb-confirm-dialog [nbButton].response-cancel:not(:focus-visible) {
+        position: absolute;
+        width: 1px;
+        min-width: 0;
+        height: 1px;
+        min-height: 0;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    // A confirmation is a ContentDialog, 320 to 548px wide whatever its text, within a narrower screen; one anchored
+    // to what opened it is a Flyout, as wide as a TeachingTip, 320px.
+    nb-dialog-container:not(.anchored) nb-confirm-dialog {
+        min-width: min(20rem, 100vw - 2rem);
+        max-width: min(34.25rem, 100vw - 2rem);
+    }
+
+    nb-dialog-container.anchored nb-confirm-dialog {
+        width: min(20rem, 100vw - 2rem);
+    }
+
+    // Dialogs (ContentDialog): an 8px solid surface with a deep shadow, 24px inside, the title 20px semibold in the
+    // text face, as ContentDialog's is whatever the app's display face and headings, and the buttons on a band of the
+    // window's colour under a hairline. The corners go through the card's radius, so its parts keep to them. The card
+    // is the dialog's own content, or that of the component it opens.
+    nb-dialog-container > nb-card,
+    nb-dialog-container > * > nb-card {
+        --card-border-radius: 0.5rem;
+
+        box-shadow: 0 2rem 4rem rgb(0, 0, 0, 0.19), 0 0.125rem 1.3125rem rgb(0, 0, 0, 0.15);
+        overflow: hidden;
+
+        > nb-card-header {
+            padding: 1.5rem 1.5rem 0.75rem;
+            border-bottom: 0;
+            font-family: var(--font-family-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.75rem;
+        }
+
+        > nb-card-header + nb-card-body {
+            padding-top: 0;
+        }
+
+        > nb-card-body {
+            padding: 1.5rem;
+        }
+
+        > nb-card-footer {
+            padding: 1.5rem;
+            background-color: var(--layout-background-color);
+            border-top: 1px solid var(--card-border-color);
+        }
+    }
+
+    // An anchored confirmation is a Flyout, laid out as a TeachingTip: 16px inside, the question in Body Strong, 14px
+    // semibold, over its message, and the button 12px under them, with no band of its own.
+    nb-dialog-container.anchored nb-confirm-dialog > nb-card {
+        > nb-card-header {
+            padding: 1rem 1rem 0;
+            font-size: 0.875rem;
+            font-weight: 600;
+            line-height: 1.25rem;
+        }
+
+        > nb-card-body {
+            padding: 0 1rem;
+        }
+
+        > nb-card-footer {
+            padding: 0.75rem 1rem 1rem;
+            background-color: transparent;
+            border-top: 0;
+        }
+    }
+
+    // Toasts as app notifications: the status's icon (sized by the theme) on the title's line; the actions as standard
+    // buttons sharing a row under the text, as a notification's buttons do; and the close button in the text's colour
+    // on every status.
+    nb-toast {
+        align-items: flex-start;
+
+        --button-ghost-control-text-color: var(--button-ghost-basic-text-color);
+        --button-ghost-control-hover-text-color: var(--button-ghost-basic-hover-text-color);
+        --button-ghost-control-focus-text-color: var(--button-ghost-basic-focus-text-color);
+        --button-ghost-control-active-text-color: var(--button-ghost-basic-active-text-color);
+
+        .icon-container {
+            margin-top: 0.125rem;
+        }
+
+        .actions {
+            display: grid;
+            grid-auto-columns: 1fr;
+            grid-auto-flow: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .actions [nbButton]:not([disabled]) {
+            min-height: var(--control-small-height);
+            margin: 0;
+            border-color: var(--button-outline-basic-border-color);
+            background-color: var(--button-outline-basic-background-color);
+            color: var(--button-outline-basic-text-color);
+            font-size: var(--text-button-small-font-size);
+            line-height: var(--text-button-small-line-height);
+
+            &:not(:focus-visible) {
+                box-shadow: inset 0 -1px 0 var(--color-basic-transparent-500);
+            }
+
+            &:hover {
+                background-color: var(--button-outline-basic-hover-background-color);
+            }
+
+            &:active {
+                background-color: var(--button-outline-basic-active-background-color);
+                color: var(--button-outline-basic-active-text-color);
+            }
+        }
+    }
+
+    // Alerts in the outline appearance, the look's default, are InfoBars: 48px tall on one line, the severity's icon
+    // (the look's `alert.statusIcons`) at the start; a leading heading, `strong` or `b` in the message is a title,
+    // semibold before the message on the same line, as an `nb-alert-title` is on a line of its own; the close button
+    // at the end.
+    nb-alert.appearance-outline {
+        min-height: 3rem;
+
+        > .main > .text > :is(h1, h2, h3, h4, h5, h6, strong, b):first-of-type {
+            display: inline;
+            margin: 0;
+            margin-inline-end: 0.75rem;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: 600;
+            line-height: inherit;
+        }
+
+        // The close button in the middle of the first line, its glyph 24px from the end.
+        .close {
+            inset-block-start: calc(1.5rem - var(--control-small-height) / 2);
+            inset-inline-end: calc(1.5rem - var(--control-small-height) / 2);
+        }
+    }
+
+    @include -spin-and-split-buttons;
+    @include -content-layer;
+}
+
+// The content layer: as a NavigationView puts its content, the outermost layout's page sits on a lighter layer under
+// its header and beside its sidebar, edged along its top and, beside an open sidebar, along that side, with a rounded
+// corner between them; with only a header, along its top, square, as in a top navigation view. A layout with neither
+// has no layer, as a window without a NavigationView.
+@mixin -content-layer() {
+    $layout: "nb-layout:not(nb-layout nb-layout) > .scrollable-container > .layout";
+
+    #{$layout}:is(:has(> nb-layout-header:not([subheader])), :has(> .layout-container > nb-sidebar)) {
+        > .layout-container > .content {
+            border-block-start: 1px solid var(--windows-content-layer-border-color);
+            background-color: var(--windows-content-layer-background-color);
+        }
+
+        // Its columns in the layer's colour; as weak as can be, so an app's colour for a column wins.
+        > .layout-container > .content > .columns > :where(nb-layout-column) {
+            background-color: var(--windows-content-layer-background-color);
+        }
+    }
+
+    // Beside an open sidebar, edged on that side, the corner between the edges rounded, the columns clipped to it.
+    #{$layout} > .layout-container > nb-sidebar:not(.collapsed) {
+        & ~ .content {
+            overflow: clip;
+        }
+
+        &.start ~ .content {
+            border-inline-start: 1px solid var(--windows-content-layer-border-color);
+            border-start-start-radius: var(--windows-content-layer-border-radius);
+        }
+
+        &.end ~ .content {
+            border-inline-end: 1px solid var(--windows-content-layer-border-color);
+            border-start-end-radius: var(--windows-content-layer-border-radius);
+        }
+
+        &.left ~ .content {
+            border-left: 1px solid var(--windows-content-layer-border-color);
+            border-top-left-radius: var(--windows-content-layer-border-radius);
+        }
+
+        &.right ~ .content {
+            border-right: 1px solid var(--windows-content-layer-border-color);
+            border-top-right-radius: var(--windows-content-layer-border-radius);
+        }
+    }
+}
+
+// Spin buttons and split buttons, as WinUI draws them.
+@mixin -spin-and-split-buttons() {
+    // NumberBox's inline spin buttons: an up and a down chevron at the box's end, 4px in from its edges and apart, with
+    // subtle fills under the pointer and pressed.
+    nb-spin-buttons.layout-inline {
+        --spin-buttons-padding: 0.25rem;
+        --spin-buttons-gap: 0.25rem;
+        --spin-buttons-text-color: var(--text-basic-color);
+        --spin-buttons-hover-text-color: var(--text-basic-color);
+        --spin-buttons-active-text-color: var(--text-hint-color);
+        --spin-buttons-inline-tiny-width: 1.5rem;
+        --spin-buttons-inline-small-width: 2rem;
+        --spin-buttons-inline-medium-width: 2.5rem;
+        --spin-buttons-inline-large-width: 2.75rem;
+        --spin-buttons-inline-giant-width: 3rem;
+        --spin-buttons-inline-tiny-icon-size: 0.625rem;
+        --spin-buttons-inline-small-icon-size: 0.75rem;
+        --spin-buttons-inline-medium-icon-size: 0.875rem;
+        --spin-buttons-inline-large-icon-size: 1rem;
+        --spin-buttons-inline-giant-icon-size: 1.125rem;
+
+        .spin-button-increase {
+            order: -1;
+        }
+
+        .spin-button nb-icon {
+            background-color: currentcolor;
+            mask: center / contain no-repeat;
+
+            > svg {
+                visibility: hidden;
+            }
+        }
+
+        .spin-button-increase nb-icon {
+            mask-image: url("data:image/svg+xml,#{$-chevron-up}");
+        }
+
+        .spin-button-decrease nb-icon {
+            mask-image: url("data:image/svg+xml,#{$-chevron-down}");
+        }
+    }
+
+    // SplitButton: a small chevron, which doesn't turn over while the flyout is open.
+    nb-split-button > .split-button-menu nb-icon {
+        font-size: 0.75rem;
+    }
+
+    nb-split-button > .split-button-menu.overlay-open nb-icon {
+        transform: none;
+    }
+
+    // BreadcrumbBar's items: no underline under the pointer, only the lighter text.
+    nb-breadcrumb a:hover {
+        text-decoration: none;
+    }
+
+    // Expander: each accordion item a card of its own, 4px from the next, rather than one card with dividers. The
+    // header is 48px, 16px from its start, its chevron in a 32px box 8px from its end that takes the subtle fills
+    // under the pointer and pressed, the header's own fill unchanged; the content sits on the card's secondary fill,
+    // under the header's line.
+    nb-accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        border: 0;
+        box-shadow: none;
+        background: none;
+    }
+
+    nb-accordion-item {
+        border: 1px solid var(--card-border-color);
+        border-radius: var(--accordion-border-radius);
+        overflow: hidden;
+    }
+
+    nb-accordion-item > nb-accordion-item-header {
+        box-sizing: border-box;
+        min-height: 3rem;
+        padding-block: 0;
+        padding-inline: 1rem 0.5rem;
+
+        .expansion-indicator {
+            box-sizing: content-box;
+            width: 0.75rem;
+            height: 0.75rem;
+            padding: 0.625rem;
+            border-radius: var(--accordion-border-radius);
+        }
+
+        &:not([aria-disabled=true]):hover .expansion-indicator {
+            background-color: var(--color-basic-transparent-200);
+        }
+
+        &:not([aria-disabled=true]):active .expansion-indicator {
+            background-color: var(--color-basic-transparent-100);
+        }
+    }
+
+    // A collapsed item's header has no line under it; an item after an expanded one, none over it.
+    nb-accordion-item.collapsed > nb-accordion-item-header {
+        border-bottom-color: transparent;
+    }
+
+    nb-accordion-item:not(.collapsed) + nb-accordion-item > nb-accordion-item-header {
+        border-top: 0;
+    }
+
+    nb-accordion-item > nb-accordion-item-body {
+        background-color: var(--card-hover-background-color);
+    }
+
+    // A heading marked `nbSectionHeader` heads its section as a settings page's group header does: BodyStrong, semibold
+    // at the body's size, 8px above the group's cards.
+    [nbSectionHeader] {
+        margin-block-end: 0.5rem;
+        font-size: var(--text-paragraph-font-size);
+        font-weight: 600;
+        line-height: var(--text-paragraph-line-height);
+    }
+}

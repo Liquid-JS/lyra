@@ -1,0 +1,185 @@
+// The Windows look's colours: WinUI's neutral resources in each scheme, its status colours, and the accent's shades
+// from the brand's colour.
+@use "sass:color";
+@use "sass:map";
+@use "sass:math";
+
+/// WinUI 3's colour resources for each scheme, as solid colours over the window's base where WinUI's are translucent
+/// layers, so that they look the same on any surface Lyra puts them on. Controls keep WinUI's translucent fills, which
+/// take the colour of the surface under them, as WinUI's do.
+$schemes: (
+    light: (
+        // Mica's solid fallback, the window, and the layers on it.
+        base: #f3f3f3,
+        card: #fbfbfb,
+        card-hover: #f6f6f6,
+        card-pressed: #f5f5f5,
+        card-stroke: #e5e5e5,
+        surface: #ffffff,
+        surface-footer: #f3f3f3,
+        acrylic: rgb(252, 252, 252, 0.85),
+        acrylic-solid: #f9f9f9,
+        // Text: primary, secondary, tertiary, disabled.
+        text: #1b1b1b,
+        text-secondary: #616161,
+        text-tertiary: #8a8a8a,
+        text-disabled: #a0a0a0,
+        // Controls: a translucent fill, a hairline stroke and a darker bottom edge; text fields' strong edge.
+        control: rgb(255, 255, 255, 0.7),
+        control-hover: rgb(249, 249, 249, 0.5),
+        control-pressed: rgb(249, 249, 249, 0.3),
+        control-disabled: rgb(249, 249, 249, 0.3),
+        control-input-active: #ffffff,
+        control-stroke: rgb(0, 0, 0, 0.0578),
+        control-stroke-bottom: rgb(0, 0, 0, 0.1622),
+        control-strong-stroke: rgb(0, 0, 0, 0.447),
+        control-strong-stroke-disabled: rgb(0, 0, 0, 0.2169),
+        // Check boxes, radios and switches before they're on.
+        control-alt: rgb(0, 0, 0, 0.0241),
+        control-alt-hover: rgb(0, 0, 0, 0.0578),
+        control-alt-pressed: rgb(0, 0, 0, 0.0924),
+        // Subtle fills: list rows, menu items and subtle buttons under the pointer and pressed.
+        subtle-hover: rgb(0, 0, 0, 0.0373),
+        subtle-pressed: rgb(0, 0, 0, 0.0241),
+        divider: rgb(0, 0, 0, 0.0803),
+        flyout-stroke: rgb(0, 0, 0, 0.0578),
+        flyout-shadow: 0 0.5rem 1rem rgb(0, 0, 0, 0.14),
+        dialog-shadow: (0 2rem 4rem rgb(0, 0, 0, 0.19), 0 0.125rem 1.3125rem rgb(0, 0, 0, 0.15)),
+        smoke: rgb(0, 0, 0, 0.3),
+        focus-outer: #000000,
+        focus-inner: #ffffff,
+        person: #e3e3e3,
+        // The status colours: SystemFillColorSuccess, Caution, Critical, and their InfoBar backgrounds.
+        success: #0f7b0f,
+        warning: #9d5d00,
+        danger: #c42b1c,
+        success-background: #dff6dd,
+        warning-background: #fff4ce,
+        danger-background: #fde7e9,
+        info-background: #f6f6f6,
+        // The content layer: LayerFillColorDefault (#80ffffff), solid over the backdrop, and CardStrokeColorDefault.
+        layer: #ffffff,
+        layer-opacity: 50%,
+        layer-stroke: rgb(0, 0, 0, 0.0588),
+    ),
+    dark: (
+        base: #202020,
+        card: #2b2b2b,
+        card-hover: #323232,
+        card-pressed: #272727,
+        card-stroke: #1c1c1c,
+        surface: #2b2b2b,
+        surface-footer: #202020,
+        acrylic: rgb(44, 44, 44, 0.96),
+        acrylic-solid: #2c2c2c,
+        text: #ffffff,
+        text-secondary: #cfcfcf,
+        text-tertiary: #999999,
+        text-disabled: #717171,
+        control: rgb(255, 255, 255, 0.0605),
+        control-hover: rgb(255, 255, 255, 0.0837),
+        control-pressed: rgb(255, 255, 255, 0.0326),
+        control-disabled: rgb(255, 255, 255, 0.0419),
+        control-input-active: rgb(30, 30, 30, 0.7),
+        control-stroke: rgb(255, 255, 255, 0.0698),
+        control-stroke-bottom: rgb(255, 255, 255, 0.093),
+        control-strong-stroke: rgb(255, 255, 255, 0.545),
+        control-strong-stroke-disabled: rgb(255, 255, 255, 0.1581),
+        control-alt: rgb(0, 0, 0, 0.1),
+        control-alt-hover: rgb(255, 255, 255, 0.0419),
+        control-alt-pressed: rgb(255, 255, 255, 0.0698),
+        subtle-hover: rgb(255, 255, 255, 0.0605),
+        subtle-pressed: rgb(255, 255, 255, 0.0419),
+        divider: rgb(255, 255, 255, 0.0837),
+        flyout-stroke: rgb(0, 0, 0, 0.2),
+        flyout-shadow: 0 0.5rem 1rem rgb(0, 0, 0, 0.26),
+        dialog-shadow: (0 2rem 4rem rgb(0, 0, 0, 0.37), 0 0.125rem 1.3125rem rgb(0, 0, 0, 0.37)),
+        smoke: rgb(0, 0, 0, 0.3),
+        focus-outer: #ffffff,
+        focus-inner: rgb(0, 0, 0, 0.7),
+        person: #3d3d3d,
+        success: #6ccb5f,
+        warning: #fce100,
+        danger: #ff99a4,
+        success-background: #393d1b,
+        warning-background: #433519,
+        danger-background: #442726,
+        info-background: #2e2e2e,
+        // The content layer: LayerFillColorDefault (#4c3a3a3a), solid over the backdrop, and CardStrokeColorDefault.
+        layer: #3a3a3a,
+        layer-opacity: 30%,
+        layer-stroke: rgb(0, 0, 0, 0.098),
+    ),
+);
+
+/// A WinUI colour resource of `$scheme`, by its name in `$schemes`.
+@function color($scheme, $name) {
+    $value: map.get($schemes, $scheme, $name);
+    @if not $value {
+        @error "nb-windows-theme: no colour `#{$name}`.";
+    }
+    @return $value;
+}
+
+/// A colour's relative luminance, as WCAG measures contrast with it.
+@function -luminance($color) {
+    $total: 0;
+    @each $channel, $weight in ("red": 0.2126, "green": 0.7152, "blue": 0.0722) {
+        $value: math.div(color.channel($color, $channel, $space: rgb), 255);
+        @if $value <= 0.04045 {
+            $value: math.div($value, 12.92);
+        } @else {
+            $value: math.pow(math.div($value + 0.055, 1.055), 2.4);
+        }
+        $total: $total + $weight * $value;
+    }
+    @return $total;
+}
+
+/// Text on `$color`: black or white, whichever has more contrast with it. WinUI's accent shades take white text in the
+/// light scheme and black in the dark one; a brand's colour picks its own.
+@function on($color) {
+    $luminance: -luminance($color);
+    @if math.div($luminance + 0.05, 0.05) > math.div(1.05, $luminance + 0.05) {
+        @return #000000;
+    }
+    @return #ffffff;
+}
+
+/// `$color` at `$lightness` in OKLCH, its chroma and hue kept as far as the screen shows them: an accent shade as
+/// Windows derives `SystemAccentColorLight1-3` and `Dark1-3` from the accent.
+@function -at-lightness($color, $lightness) {
+    $color: color.to-space($color, oklch);
+    $color: color.change($color, $lightness: $lightness, $space: oklch);
+    $color: color.to-space(color.to-gamut($color, $space: rgb, $method: local-minde), rgb);
+    @return rgb(
+        math.round(color.channel($color, "red", $space: rgb)),
+        math.round(color.channel($color, "green", $space: rgb)),
+        math.round(color.channel($color, "blue", $space: rgb))
+    );
+}
+
+/// The accent's colours in `$scheme`, from the brand's `$primary`: `fill`, for accent buttons and controls that are on;
+/// `text`, for links and accent text on the window; `on`, text on the fill. The light scheme fills with the brand's own
+/// colour; the dark one, as WinUI's Light2 shade, with a lighter one, and its text lighter still. `$fill`, an app's own
+/// accent for the scheme, fills instead, as it is; the text follows it.
+@function accent($scheme, $primary, $fill: null) {
+    @if $fill {
+        $primary: $fill;
+    }
+    $lightness: color.channel(color.to-space($primary, oklch), "lightness", $space: oklch);
+    @if $scheme == light {
+        // Accent text is a shade darker than the fill (WinUI's Dark2), so it reads on the window.
+        $text: -at-lightness($primary, math.min($lightness, 50%));
+        @return (fill: $primary, text: $text, on: on($primary));
+    }
+    @if not $fill {
+        $fill: -at-lightness($primary, math.max($lightness, 76%));
+    }
+    @return (fill: $fill, text: -at-lightness($primary, math.max($lightness, 86%)), on: on($fill));
+}
+
+/// `$color` over `$background` at `$opacity`: WinUI's accent states, at 90% under the pointer and 80% pressed.
+@function over($color, $background, $opacity) {
+    @return color.mix($color, $background, $opacity);
+}
