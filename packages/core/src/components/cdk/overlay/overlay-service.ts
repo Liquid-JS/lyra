@@ -36,6 +36,15 @@ export function createContainer<T>(
     return containerRef
 }
 
+// The classes of a class input, e.g. 'menu wide' or ['menu', 'wide large'], one each, as the overlay adds them one at
+// a time; undefined stays undefined, so the overlay's own default applies.
+function splitClasses(classes?: string | Array<string | undefined>): string[] | undefined {
+    if (classes === undefined) {
+        return undefined
+    }
+    return (Array.isArray(classes) ? classes : [classes]).flatMap((c) => c?.split(/\s+/) ?? []).filter(Boolean)
+}
+
 @Service()
 export class NbOverlayService {
     protected readonly overlay = inject(NbOverlay)
@@ -45,8 +54,13 @@ export class NbOverlayService {
         return this.overlay.scrollStrategies
     }
 
+    /** Creates an overlay; its `panelClass` and `backdropClass` may each hold several classes in one string. */
     create(config?: NbOverlayConfig): NbOverlayRef {
-        const overlayRef = this.overlay.create(config)
+        const overlayRef = this.overlay.create(config && {
+            ...config,
+            panelClass: splitClasses(config.panelClass),
+            backdropClass: splitClasses(config.backdropClass)
+        })
         const direction = this.layoutDirection
             .onDirectionChange()
             .subscribe((dir) => overlayRef.setDirection(dir))
