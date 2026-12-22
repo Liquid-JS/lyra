@@ -16,6 +16,9 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
             padding: nb-theme(table-cell-padding);
             border: $border;
             text-align: start;
+
+            // A th is bold of its own; the cells take their row's weight.
+            font-weight: inherit;
         }
 
         // Lines only between the rows, not between the columns or at the sides.

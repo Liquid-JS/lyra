@@ -22,6 +22,9 @@ $-in-card: "nb-card > .nb-tree-grid, nb-card > :not(nb-card-header, nb-card-body
     // Headers start where their column's text does, as a data table's do; not centred, as a browser's `th` is.
     .nb-tree-grid-header-cell {
         text-align: start;
+
+        // A th is bold of its own; the cells take their row's weight.
+        font-weight: inherit;
     }
 
     .nb-tree-grid-header-row {

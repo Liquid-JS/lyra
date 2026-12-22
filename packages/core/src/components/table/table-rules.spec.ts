@@ -61,4 +61,18 @@ describe('nbTable rules', () => {
         expect(cell('rows').borderTopWidth).not.toBe('0px')
         fixture.destroy()
     })
+
+    it('should give the header cells the header text weight, not the bold of a th', async () => {
+        TestBed.configureTestingModule({ imports: [TableRulesHostComponent],
+            providers: [provideNbTheme()] })
+        const fixture = TestBed.createComponent(TableRulesHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const table = fixture.nativeElement.querySelector('[data-rules="all"]') as HTMLElement
+        table.style.setProperty('--table-header-text-font-weight', '400')
+        expect(getComputedStyle(table.querySelector('th.nb-header-cell') as HTMLElement).fontWeight).toBe('400')
+        fixture.destroy()
+    })
 })

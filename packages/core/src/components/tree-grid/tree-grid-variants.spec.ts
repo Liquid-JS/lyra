@@ -176,6 +176,11 @@ describe('NbTreeGridComponent no-data row and variants', () => {
             expect(style(cell('plain', 'th')).paddingTop).toBe('6px')
         })
 
+        it('should give the header cells the header text weight, not the bold of a th', () => {
+            grid('plain').style.setProperty('--tree-grid-header-text-font-weight', '400')
+            expect(style(cell('plain', 'th')).fontWeight).toBe('400')
+        })
+
         it('should give every other row a background when striped', async () => {
             const rows = () => Array.from(grid('plain').querySelectorAll('tr[nbTreeGridRow]'), (row) => style(row).backgroundColor)
             const [odd, even] = rows()
