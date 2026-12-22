@@ -52,7 +52,7 @@ function snapshot({ inDocs, n, properties }: { inDocs: boolean, n: number, prope
         ? document.querySelectorAll('ngd-live-example-block')[n]?.querySelector('[data-example] > .ngd-examples')
         : document.querySelector('nb-layout-column')
     const root = inDocs
-        ? area?.querySelector(':scope > .ngd-examples > *')
+        ? area?.querySelector(':scope > :not(style, script)')
         : [...(area?.children ?? [])].find((child) => child.localName !== 'router-outlet')
     if (!area || !root) {
         return undefined
@@ -78,7 +78,7 @@ function snapshot({ inDocs, n, properties }: { inDocs: boolean, n: number, prope
 /** In the browser: marks the docs' element at a path in the `n`th example, for the rules that style it. */
 function mark({ n, path }: { n: number, path: string }) {
     let element = document.querySelectorAll('ngd-live-example-block')[n]
-        ?.querySelector('[data-example] > .ngd-examples > .ngd-examples > *') ?? undefined
+        ?.querySelector('[data-example] > .ngd-examples > :not(style, script)') ?? undefined
     for (const step of path.split(' > ').slice(1)) {
         const index = Number(/\[(\d+)\]$/.exec(step)?.[1])
         element = [...(element?.children ?? [])].filter((c) => c.localName !== 'style' && c.localName !== 'script')[index]
