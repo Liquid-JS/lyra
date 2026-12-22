@@ -1,12 +1,11 @@
 <nb-layout>
     <nb-layout-column class="colored-column-basic">
         <nb-card>
-            <nb-list>
+            <nb-list arrowKeys>
                 @for (file of files; track file) {
                 <nb-list-item [nbContextMenu]="items"
                     nbContextMenuTrigger="contextmenu"
-                    nbContextMenuTag="file-actions"
-                    tabindex="0">
+                    nbContextMenuTag="file-actions">
                     <nb-icon icon="file-text-outline" />
                     <nb-list-item-title>{{ file }}</nb-list-item-title>
                     <nb-list-item-actions>

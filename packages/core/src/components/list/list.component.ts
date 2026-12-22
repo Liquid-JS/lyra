@@ -1,4 +1,5 @@
 import {
+    afterRenderEffect,
     AfterViewInit,
     Component,
     Directive,
@@ -69,6 +70,18 @@ import { NbSpinnerComponent } from '../spinner/spinner.component'
  *
  * A list that scrolls, e.g. one with a fixed height, takes the keyboard focus so it can be scrolled with the keys; a
  * `tabindex` set on it is left alone.
+ *
+ * With `arrowKeys`, the list is one Tab stop, as a desktop's lists are: Tab reaches the item that last had the focus,
+ * or the first, and the arrow keys, Home and End move between the items. An item's `nbListItemLink` takes the focus, or
+ * the item itself; other controls in the items, such as their actions, keep their own Tab stops.
+ *
+ * ```html
+ * <nb-list arrowKeys>
+ *   @for (file of files; track file.id) {
+ *     <nb-list-item><nb-list-item-title><a nbListItemLink [routerLink]="file.id">{{ file.name }}</a></nb-list-item-title></nb-list-item>
+ *   }
+ * </nb-list>
+ * ```
  * @playground
  * ```html
  * <nb-list>
@@ -121,7 +134,9 @@ import { NbSpinnerComponent } from '../spinner/spinner.component'
     styleUrls: ['./list.component.scss'],
     host: {
         '[attr.role]': 'role()',
-        '[attr.aria-busy]': 'loading() || loadingPrevious() || null'
+        '[attr.aria-busy]': 'loading() || loadingPrevious() || null',
+        '(keydown)': 'onKeydown($event)',
+        '(focusin)': 'onFocusIn($event)'
     },
     imports: [forwardRef(() => NbListItemComponent), NbSpinnerComponent]
 })
@@ -138,9 +153,29 @@ export class NbListComponent implements AfterViewInit, OnDestroy {
     /** Shows a spinner as the first item, e.g. while earlier items load as an infinite list is scrolled to its start. */
     readonly loadingPrevious = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
+    /**
+     * Makes the list one Tab stop, with the arrow keys, Home and End moving the focus between its items.
+     */
+    readonly arrowKeys = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     protected resizeObserver?: ResizeObserver
     protected mutationObserver?: MutationObserver
     protected hasOwnTabIndex = false
+
+    /** Watches for items coming and going while `arrowKeys` is on. */
+    protected itemsObserver?: MutationObserver
+    /** The item target the Tab key reaches. */
+    protected current?: HTMLElement
+    /** The tabindex each target had before the list set its own, to put back. */
+    protected readonly ownTabIndexes = new Map<HTMLElement, string | null>()
+
+    constructor() {
+        afterRenderEffect(() => {
+            this.arrowKeys()
+            this.updateRoving()
+            this.updateTabIndex()
+        })
+    }
 
     ngAfterViewInit() {
         if (typeof ResizeObserver === 'undefined' || typeof MutationObserver === 'undefined') {
@@ -170,11 +205,94 @@ export class NbListComponent implements AfterViewInit, OnDestroy {
     ngOnDestroy() {
         this.resizeObserver?.disconnect()
         this.mutationObserver?.disconnect()
+        this.itemsObserver?.disconnect()
+    }
+
+    /** @internal Moves the focus to the next or previous item, or the first or last, from an item's target. */
+    onKeydown(event: KeyboardEvent) {
+        if (!this.arrowKeys() || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return
+        }
+        const targets = this.targets()
+        const index = targets.indexOf(event.target as HTMLElement)
+        const next = index < 0 ? undefined : { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: targets.length - 1 }[event.key]
+        if (next === undefined) {
+            return
+        }
+        event.preventDefault()
+        const target = targets[Math.max(0, Math.min(next, targets.length - 1))]
+        if (target) {
+            this.updateRoving(target)
+            target.focus()
+        }
+    }
+
+    /** @internal The item the focus goes into is the one Tab comes back to. */
+    onFocusIn(event: FocusEvent) {
+        if (!this.arrowKeys()) {
+            return
+        }
+        const item = this.items().find((candidate) => candidate.contains(event.target as Node))
+        if (item) {
+            this.updateRoving(this.target(item))
+        }
+    }
+
+    protected items(): HTMLElement[] {
+        return Array.from(this.hostRef.nativeElement.children).filter(
+            (child): child is HTMLElement => child.localName === 'nb-list-item' && !child.classList.contains('nb-list-loading')
+        )
+    }
+
+    /** What takes an item's focus: its link, or the item. */
+    protected target(item: HTMLElement): HTMLElement {
+        return item.querySelector<HTMLElement>('.list-item-link') ?? item
+    }
+
+    protected targets(): HTMLElement[] {
+        return this.items().map((item) => this.target(item))
+    }
+
+    /** Gives the current item's target the Tab stop and the others none, or puts their own tabindex back. */
+    protected updateRoving(current?: HTMLElement) {
+        const targets = this.arrowKeys() ? this.targets() : []
+        for (const [element, tabIndex] of this.ownTabIndexes) {
+            if (!targets.includes(element)) {
+                if (tabIndex === null) {
+                    element.removeAttribute('tabindex')
+                } else {
+                    element.setAttribute('tabindex', tabIndex)
+                }
+                this.ownTabIndexes.delete(element)
+            }
+        }
+        if (!targets.length) {
+            this.current = undefined
+            if (!this.arrowKeys()) {
+                this.itemsObserver?.disconnect()
+                this.itemsObserver = undefined
+            }
+            return
+        }
+        this.current = current && targets.includes(current) ? current : this.current && targets.includes(this.current) ? this.current : targets[0]
+        for (const target of targets) {
+            if (!this.ownTabIndexes.has(target)) {
+                this.ownTabIndexes.set(target, target.getAttribute('tabindex'))
+            }
+            target.setAttribute('tabindex', target === this.current ? '0' : '-1')
+        }
+        if (!this.itemsObserver && typeof MutationObserver !== 'undefined') {
+            this.zone.runOutsideAngular(() => {
+                this.itemsObserver = new MutationObserver(() => this.updateRoving())
+                this.itemsObserver.observe(this.hostRef.nativeElement, { childList: true, subtree: true })
+            })
+        }
     }
 
     protected updateTabIndex() {
         const host = this.hostRef.nativeElement
-        const scrollable = host.scrollHeight > host.clientHeight || host.scrollWidth > host.clientWidth
+        // With arrow keys, the items take the focus, and the list scrolls to the focused one.
+        const scrollable = !this.arrowKeys() && (host.scrollHeight > host.clientHeight || host.scrollWidth > host.clientWidth)
 
         // A tabindex set by the app is left alone.
         if (scrollable && !host.hasAttribute('tabindex')) {
