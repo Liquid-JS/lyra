@@ -91,6 +91,15 @@ let lastPopoverId = 0
  * - `noop` leaves it to `show()`, `hide()` and `toggle()`.
  * @stacked-example(Available Triggers, popover/popover-modes.component.html)
  *
+ * While the popover is open, its host has the `overlay-open` class, whatever the trigger, e.g. for a toolbar button
+ * that shows pressed while its popover is open:
+ *
+ * ```css
+ * [nbButton].overlay-open {
+ *   background-color: var(--button-ghost-basic-active-background-color);
+ * }
+ * ```
+ *
  * `noop` fits a popover the app controls, e.g. shown after a request or a validation check:
  * @stacked-example(Manual Control, popover/popover-noop.component)
  *
@@ -112,7 +121,9 @@ let lastPopoverId = 0
     host: {
     // A host the popover opens from on click says whether it's open, and what it opens, as a disclosure does.
         '[attr.aria-expanded]': 'discloses() ? expanded() : null',
-        '[attr.aria-controls]': 'discloses() && expanded() ? containerId : null'
+        '[attr.aria-controls]': 'discloses() && expanded() ? containerId : null',
+        // Whatever opened it, e.g. for a button that shows pressed while its popover is open.
+        '[class.overlay-open]': 'expanded()'
     }
 })
 export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges, AfterViewInit, OnDestroy, OnInit {

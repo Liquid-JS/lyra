@@ -109,6 +109,9 @@ let lastContextMenuId = 0
  * - `noop` leaves it to `show()`, `hide()` and `toggle()`.
  * @stacked-example(Available Triggers, context-menu/context-menu-modes.component.html)
  *
+ * While the menu is open, its host has the `overlay-open` class, whatever the trigger, as a popover's has, e.g. for a
+ * Sort button that shows pressed, or a row that stays highlighted, while its menu is open.
+ *
  * `noop` is for a menu opened from code, e.g. after a request or a check:
  * @stacked-example(Manual Control, context-menu/context-menu-noop.component)
  *
@@ -129,6 +132,8 @@ let lastContextMenuId = 0
         // A host the menu opens from on click says whether it's open, and what it opens, as a disclosure does.
         '[attr.aria-expanded]': 'discloses() ? expanded() : null',
         '[attr.aria-controls]': 'discloses() && expanded() ? containerId : null',
+        // Whatever opened it, e.g. for a button that shows pressed while its menu is open.
+        '[class.overlay-open]': 'expanded()',
         '(click)': 'noteKeyboardOpen($event)',
         '(keydown)': 'noteContextMenuKey($event)',
         '(pointerdown)': 'notePointerDown()'
