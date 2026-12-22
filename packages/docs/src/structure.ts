@@ -872,6 +872,17 @@ export const structure: NgdAreaEntry[] = [
                     },
                     {
                         type: 'page',
+                        name: 'Override Component Styles',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'design-system/override-styles.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
                         name: 'CSS Custom Properties',
                         children: [
                             {

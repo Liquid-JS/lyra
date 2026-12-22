@@ -68,6 +68,9 @@ let lastToggleId = 0
  *
  * Or use reactive forms or `ngModel`:
  * @stacked-example(Toggle form binding, toggle/toggle-form.component)
+ *
+ * A size's `height` and `width` don't include `toggle-border-width`: a medium toggle, 1.875rem by 3.125rem with a 1px
+ * border, takes 2px more each way.
  * @styles
  *
  * toggle-tiny-height:

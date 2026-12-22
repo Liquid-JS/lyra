@@ -31,6 +31,9 @@ function throwFormControlElementNotFound() {
  * Addons are at least `form-field-addon-{size}-width` wide, and grow to fit their content, e.g. a unit or a URL
  * scheme; the control's padding follows their width.
  *
+ * The form field is `form-field-{size}-width` wide, at most `form-field-{size}-max-width`, as its control is. Make the
+ * control `fullWidth` to have both fill their container, rather than setting a width on `nb-form-field`.
+ *
  * @styles
  *
  * form-field-addon-basic-text-color:

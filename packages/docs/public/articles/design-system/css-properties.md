@@ -50,10 +50,15 @@ A variable can be set anywhere CSS can, and everything that refers to it follows
 Variables that refer to other ones follow them too: the semi-round shapes above are three times `--border-radius`, so
 they round off with it. The [Theme Editor](theme/theme-editor) works this way, and exports a theme's changes as CSS.
 
+Give a length its unit, even a zero: `--toggle-border-width: 0px`, not `0`. Components work out sizes from these
+variables in `calc()`, where a bare `0` is a number rather than a length, so the whole rule stops applying, e.g. a
+switch's knob stays at the start. A theme's Sass map adds the unit itself.
+
 * * *
 
 ## Related Articles
 
 -   [Use Theme Variables](theme/customization/use-theme-variables)
+-   [Override Component Styles](theme/customization/override-component-styles)
 -   [Create Custom Theme](theme/customization/create-custom-theme)
 -   [Multiple Runtime Themes](theme/customization/enable-multiple-runtime-themes)

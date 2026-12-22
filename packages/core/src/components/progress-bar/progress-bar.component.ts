@@ -28,7 +28,8 @@ declare const $localize: NbLocalize
  * ### Usage
  *
  * `value` is a percentage, 0 to 100. It's a `progressbar` for assistive technologies, with its value; name it with
- * `aria-label` or `aria-labelledby`:
+ * `aria-label` or `aria-labelledby`. Bind a changing name as `[aria-label]`: the progress bar writes the attribute
+ * itself, over one set with `[attr.aria-label]`.
  *
  * ```html
  * <nb-progress-bar [value]="uploaded" aria-label="Upload" />

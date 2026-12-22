@@ -93,6 +93,34 @@ text-caption-line-height: 1rem,
 
 The typography variables are listed on the [Default Theme Variables](theme/built-in-themes/default-theme) page.
 
+### Which components use which style
+
+The components' text follows the text styles, so a type scale of your own, e.g. a desktop app's smaller, regular-weight
+text, is a few variables, not one per component:
+
+-   **subtitle**: medium and large fields, selects and options, card and accordion headers, calendars
+-   **subtitle-2**: menus, list item titles, medium and small checkboxes, radios and toggles, small fields and selects
+-   **paragraph**: page text, cards, lists, popovers, the header, footer and sidebar, tab panels
+-   **paragraph-2**: list item descriptions, breadcrumbs, pagination, notifications
+-   **caption** and **caption-2**: tooltips, validation messages, slider labels, the tiny sizes of controls
+-   **button**: buttons and button groups, by size (`text-button-medium-font-size`), and their weight
+    (`text-button-font-weight`)
+
+E.g. 13px text of regular weight in the medium controls, menus and lists:
+
+```scss
+text-paragraph-font-size: 0.8125rem,
+text-subtitle-font-size: 0.8125rem,
+text-subtitle-font-weight: 400,
+text-subtitle-2-font-weight: 400,
+text-button-medium-font-size: 0.8125rem,
+text-button-font-weight: 400,
+```
+
+A component's page lists its own variables and the style each follows, to change one component alone. To make the
+whole interface smaller or larger, spacing too, change the root font size, as Lyra's sizes are in `rem`:
+`html { font-size: 87.5%; }` keeps it relative to the size the user chose in their browser.
+
 * * *
 
 ## Related Articles
