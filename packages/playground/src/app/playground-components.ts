@@ -1657,6 +1657,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Tabset Width'
             },
             {
+                path: 'tabset-sliding-underline.component',
+                link: '/tabset/tabset-sliding-underline.component',
+                component: 'TabsetSlidingUnderlineComponent',
+                name: 'Tabset Sliding Underline'
+            },
+            {
                 path: 'tabset-disabled.component',
                 link: '/tabset/tabset-disabled.component',
                 component: 'TabsetDisabledComponent',

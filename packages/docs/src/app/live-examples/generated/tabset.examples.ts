@@ -7,6 +7,7 @@ import { TabsetIconComponent } from '../../../../../playground/src/playground/wi
 import { TabsetShowcaseComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-showcase.component'
 import { TabsetOverflowComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-overflow.component'
 import { TabsetWidthComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-width.component'
+import { TabsetSlidingUnderlineComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-sliding-underline.component'
 import { TabsetDisabledComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-disabled.component'
 import { TabsetTemplateTitleComponent } from '../../../../../playground/src/playground/with-layout/tabset/tabset-template-title.component'
 import { RouteTabsetShowcaseComponent } from '../../../../../playground/src/playground/with-layout/tabset/route-tabset-showcase.component'
@@ -39,6 +40,9 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         @case ('tabset/tabset-width.component') {
           <nb-tabset-width />
         }
+        @case ('tabset/tabset-sliding-underline.component') {
+          <nb-tabset-sliding-underline />
+        }
         @case ('tabset/tabset-disabled.component') {
           <nb-tabset-disabled />
         }
@@ -57,6 +61,7 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         TabsetShowcaseComponent,
         TabsetOverflowComponent,
         TabsetWidthComponent,
+        TabsetSlidingUnderlineComponent,
         TabsetDisabledComponent,
         TabsetTemplateTitleComponent
     ]

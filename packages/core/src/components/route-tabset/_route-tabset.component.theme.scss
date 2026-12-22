@@ -71,6 +71,12 @@
             }
         }
 
+        // A sliding underline shows on the tab of the page at once, as it slides there from the tab of the page before
+        // (NbRouteTabsetComponent).
+        &.sliding-underline .route-tab.active .tab-link:before {
+            transition: none;
+        }
+
         // The keyboard's tab, with a ring inside it as a menu item's; a click doesn't leave the focus colours.
         .tab-link:focus {
             outline: none;

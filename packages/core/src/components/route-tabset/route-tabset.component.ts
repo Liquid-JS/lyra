@@ -1,10 +1,11 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, input, output, signal, untracked, viewChild } from '@angular/core'
+import { afterNextRender, afterRenderEffect, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, Injector, input, output, signal, untracked, viewChild } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NgTemplateOutlet } from '@angular/common'
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router'
 import { filter } from 'rxjs/operators'
 
 import { NbBadgeComponent } from '../badge/badge.component'
+import { slideIndicator } from '../shared/slide-indicator'
 import { belowBreakpoint } from '../shared/breakpoint'
 import { scrollEdges, scrollIntoRow } from '../shared/scroll-edges'
 import { overflowMore } from '../shared/overflow-more'
@@ -158,6 +159,8 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * route-tabset-tab-text-transform:
  * route-tabset-tab-underline-width:
  * route-tabset-tab-underline-color:
+ * route-tabset-tab-underline-animation-duration:
+ * route-tabset-tab-underline-animation-timing-function:
  * route-tabset-tab-active-background-color:
  * route-tabset-tab-active-text-color:
  * route-tabset-tab-active-underline-color:
@@ -207,6 +210,7 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
     ],
     host: {
         '[class.full-width]': 'fullWidth()',
+        '[class.sliding-underline]': 'slidingUnderline()',
         '[class.appearance-bar]': 'appearance() === \'bar\'',
         '[class.collapsed]': 'collapsed()',
         '[class.nowrap]': 'overflowing() !== \'wrap\'',
@@ -230,6 +234,13 @@ export class NbRouteTabsetComponent {
 
     /** The tabs share the tabset's width. */
     readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    /**
+     * The underline, or a bar's line, slides from the tab of the page before to the tab of the page, rather than
+     * fading; the theme's `route-tabset-tab-underline-animation-duration` gives its time, one that suits the distance
+     * while it's `auto`. It doesn't move with reduced motion.
+     */
+    readonly slidingUnderline = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /**
      * Shows the tabs' icons; off, the tabs show their titles alone, e.g. in a header whose tabs are text while the
@@ -301,6 +312,19 @@ export class NbRouteTabsetComponent {
     protected readonly menuRequested = signal(false)
 
     constructor() {
+        afterRenderEffect((onCleanup) => {
+            const list = this.list()?.nativeElement
+            if (this.slidingUnderline() && list) {
+                onCleanup(slideIndicator(list, {
+                    selected: ':scope > .route-tab.active',
+                    indicator: '.tab-link',
+                    pseudoElement: '::before',
+                    name: 'route-tabset-tab-underline',
+                    defaults: { duration: 'auto', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+                }))
+            }
+        })
+
         effect(() => {
             const menu = this.menu()
             if (menu && untracked(this.menuRequested)) {

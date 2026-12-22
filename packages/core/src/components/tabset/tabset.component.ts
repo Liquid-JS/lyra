@@ -26,6 +26,7 @@ import { NgTemplateOutlet } from '@angular/common'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { nbSwipeAcross } from '../shared/swipe-across'
+import { slideIndicator } from '../shared/slide-indicator'
 import { scrollEdges, scrollIntoRow } from '../shared/scroll-edges'
 import { overflowMore } from '../shared/overflow-more'
 import { NbContextMenuDirective } from '../context-menu/context-menu.directive'
@@ -195,6 +196,11 @@ export class NbTabComponent {
  * With `swipe`, a touch swiping the content sideways selects the next or the previous tab, as a phone's tabs often
  * do; what scrolls sideways in a tab, e.g. a wide table, scrolls instead.
  *
+ * With `slidingUnderline`, the underline slides from the tab selected before to the one selected, rather than fading
+ * from one to the other, over the time the theme's `tabset-tab-underline-animation-duration` gives, one that suits
+ * the distance while it's `auto`. It doesn't move with reduced motion.
+ * @stacked-example(Sliding Underline, tabset/tabset-sliding-underline.component)
+ *
  * A tab's content is created with the tabset. Content in an `nbTabContent` template is created when the tab is
  * first selected, and kept from then on:
  * ```html
@@ -240,6 +246,8 @@ export class NbTabComponent {
  * tabset-tab-text-transform:
  * tabset-tab-underline-width:
  * tabset-tab-underline-color:
+ * tabset-tab-underline-animation-duration:
+ * tabset-tab-underline-animation-timing-function:
  * tabset-tab-active-background-color:
  * tabset-tab-active-text-color:
  * tabset-tab-active-underline-color:
@@ -277,6 +285,7 @@ export class NbTabComponent {
     imports: [NbIconComponent, NgTemplateOutlet, NbBadgeComponent, NbButtonComponent, NbContextMenuDirective],
     host: {
         '[class.full-width]': 'fullWidth()',
+        '[class.sliding-underline]': 'slidingUnderline()',
         '[class.nowrap]': 'overflow() !== \'wrap\'',
         '[class.overflow-more]': 'overflow() === \'more\'',
         '[class.clip-start]': 'edges.start()',
@@ -344,6 +353,9 @@ export class NbTabsetComponent implements AfterContentInit {
      */
     readonly swipe = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
+    /** The underline slides from the tab selected before to the one selected, rather than fading. */
+    readonly slidingUnderline = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     /** Emits the tab selected by the user, the route or at the start. */
     readonly tabChange = output<NbTabComponent>()
 
@@ -364,6 +376,18 @@ export class NbTabsetComponent implements AfterContentInit {
                 takeUntilDestroyed()
             )
             .subscribe(({ item }) => this.selectTab(item.data as NbTabComponent))
+
+        afterRenderEffect((onCleanup) => {
+            if (this.slidingUnderline()) {
+                onCleanup(slideIndicator(this.list().nativeElement, {
+                    selected: ':scope > .tab.active',
+                    indicator: '.tab-link',
+                    pseudoElement: '::before',
+                    name: 'tabset-tab-underline',
+                    defaults: { duration: 'auto', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+                }))
+            }
+        })
 
         // Swiping the content, not the tabs, which scroll sideways on one line.
         afterRenderEffect((onCleanup) => {
