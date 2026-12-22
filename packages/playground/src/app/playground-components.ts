@@ -782,6 +782,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Dialog Confirm'
             },
             {
+                path: 'dialog-confirm-buttons.component',
+                link: '/dialog/dialog-confirm-buttons.component',
+                component: 'DialogConfirmButtonsComponent',
+                name: 'Dialog Confirm Buttons'
+            },
+            {
                 path: 'dialog-position.component',
                 link: '/dialog/dialog-position.component',
                 component: 'DialogPositionComponent',

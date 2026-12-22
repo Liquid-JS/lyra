@@ -10,6 +10,7 @@ import { DialogScrollComponent } from '../../../../../playground/src/playground/
 import { DialogShowcaseComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-showcase.component'
 import { DialogTemplateComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-template.component'
 import { DialogConfirmComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-confirm.component'
+import { DialogConfirmButtonsComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-confirm-buttons.component'
 import { DialogPositionComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-position.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
@@ -47,6 +48,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('dialog/dialog-confirm.component') {
           <nb-dialog-confirm />
         }
+        @case ('dialog/dialog-confirm-buttons.component') {
+          <nb-dialog-confirm-buttons />
+        }
         @case ('dialog/dialog-position.component') {
           <nb-dialog-position />
         }
@@ -64,6 +68,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         DialogShowcaseComponent,
         DialogTemplateComponent,
         DialogConfirmComponent,
+        DialogConfirmButtonsComponent,
         DialogPositionComponent
     ]
 })
@@ -82,6 +87,7 @@ export class NgdDialogExamplesComponent {
         'dialog/dialog-showcase.component',
         'dialog/dialog-template.component',
         'dialog/dialog-confirm.component',
+        'dialog/dialog-confirm-buttons.component',
         'dialog/dialog-position.component'
     ])
 }

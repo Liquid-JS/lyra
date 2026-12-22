@@ -142,7 +142,17 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  * dialog: it stays open while the action runs, so a failed request can be retried, and closes once it succeeds.
  * @stacked-example(Confirm, dialog/dialog-confirm.component)
  *
- * Set the default button texts and status, e.g. to translate them, with `provideNbConfirmDialog`.
+ * Its buttons follow the options, as each platform lays them out: `buttonOrder` puts the confirm button first,
+ * `buttonLayout` shares the width between them (`fill`) or stacks them (`stack`), `confirmAppearance`,
+ * `cancelAppearance` and `cancelStatus` style each, e.g. as text buttons, and `focusedButton` gives the confirm
+ * button the focus, so Enter presses it. `icon` shows an icon before the title.
+ * @stacked-example(Confirm buttons, dialog/dialog-confirm-buttons.component)
+ *
+ * Set their defaults, e.g. a platform's button order, or the button texts to translate them, with
+ * `provideNbConfirmDialog`:
+ * ```ts
+ * provideNbConfirmDialog({ buttonOrder: 'confirm-first', buttonLayout: 'fill' })
+ * ```
  * @playground
  * ```html
  * <ng-template #dialog let-ref="dialogRef">
