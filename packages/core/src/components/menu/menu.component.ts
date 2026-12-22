@@ -312,6 +312,18 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * ]
  * ```
  *
+ * The `menu-*` theme variables apply to every menu: in the sidebar, in the header and in context menus. A sidebar's
+ * menu takes its colours from the `sidebar-menu-*` ones (see the sidebar). To size one kind of menu apart, set a
+ * variable on it in CSS, e.g. smaller items in context menus:
+ * ```css
+ * nb-context-menu nb-menu {
+ *   --menu-item-padding: 0.375rem 0.75rem;
+ *   --menu-submenu-item-padding: 0.375rem 0.75rem;
+ * }
+ * ```
+ * A theme's variables that take another's value, such as `menu-submenu-item-padding` from `menu-item-padding`, get it
+ * as the theme is built, so set them too.
+ *
  * With `orientation="horizontal"` the top-level items are in a row, e.g. in the layout header, and their children
  * open in a dropdown below them. One dropdown is open at a time, and it closes when an item in it is picked, on
  * Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown. In the layout header,

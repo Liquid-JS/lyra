@@ -1,0 +1,25 @@
+// The default theme's layout, sidebar, menu and context menu styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "menu.component.theme" as menu;
+@use "../context-menu/context-menu.component.theme" as context-menu;
+@use "../layout/layout.component.theme" as layout;
+@use "../sidebar/sidebar.component.theme" as sidebar;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include layout.nb-layout-theme;
+    @include sidebar.nb-sidebar-theme;
+    @include menu.nb-menu-theme;
+    @include context-menu.nb-context-menu-theme;
+}
+
+// As the docs show: smaller items in context menus only, and a sidebar colour.
+nb-context-menu nb-menu {
+    --menu-item-padding: 0.375rem 0.75rem;
+}
+
+.nb-theme-default nb-sidebar {
+    --sidebar-menu-text-color: rgb(0, 128, 0);
+}

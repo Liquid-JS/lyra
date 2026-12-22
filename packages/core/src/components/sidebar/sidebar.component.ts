@@ -116,11 +116,14 @@ export class NbSidebarFooterComponent {}
  * ```
  * @stacked-example(Closing an overlaying sidebar, sidebar/sidebar-close.component)
  *
- * A menu in the sidebar takes its colours from the sidebar's `sidebar-menu-*` variables, e.g.
- * `sidebar-menu-item-active-background-color`, which follow the menu's `menu-*` ones unless a theme sets them, as a
- * dark sidebar does: set `sidebar-menu-*` for the sidebar's menu alone, `menu-*` for every menu, context menus too. In
- * CSS, set them as the sidebar's, e.g. `--sidebar-menu-text-color`, as the sidebar gives its menu's `--menu-*` colours
- * from them. The menu's sizes and spacing, e.g. `menu-item-padding`, are the menu's own wherever it is; set them on the
+ * A menu in the sidebar takes its colours from the `sidebar-menu-*` variables, e.g. for a dark sidebar beside a light
+ * page, while menus elsewhere, such as context menus, keep the `menu-*` ones. Each is the matching `menu-*` colour
+ * unless a theme sets it. In the sidebar, `sidebar-menu-item-hover-text-color` is also the hover colour of icons and
+ * of submenu items, `sidebar-menu-item-active-text-color` the selected item's icon and submenu item colour,
+ * `sidebar-menu-item-focus-background-color` the submenu items' focus background, `sidebar-menu-item-highlight-color`
+ * the selected item's bar and `sidebar-menu-item-divider-color` the dividers' colour. In CSS, set them as the
+ * sidebar's, e.g. `--sidebar-menu-text-color`, as the sidebar gives its menu's `--menu-*` colours from them. The other
+ * `menu-*` variables, such as sizes, fonts and submenu backgrounds, are shared by every menu; set them on the
  * sidebar's menu in CSS to change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-padding: 0.5rem 1rem; }`.
  * @additional-example(Right Sidebar, sidebar/sidebar-right.component)
  * @additional-example(Fixed Sidebar, sidebar/sidebar-fixed.component)
