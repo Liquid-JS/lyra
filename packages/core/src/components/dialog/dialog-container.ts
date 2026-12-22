@@ -13,6 +13,7 @@ import {
     signal,
     viewChild
 } from '@angular/core'
+import { InputModalityDetector } from '@angular/cdk/a11y'
 
 import { NbComponentPortal, NbPortalOutletDirective, NbTemplatePortal } from '../cdk/overlay/mapping'
 import { NbFocusTrap, NbFocusTrapFactoryService } from '../cdk/a11y/focus-trap'
@@ -118,6 +119,7 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
     protected readonly focusTrapFactory = inject(NbFocusTrapFactoryService)
     protected readonly injector = inject(Injector)
     protected readonly changeDetectorRef = inject(ChangeDetectorRef)
+    protected readonly inputModality = inject(InputModalityDetector)
 
     readonly portalOutlet = viewChild.required(NbPortalOutletDirective)
 
@@ -155,8 +157,11 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
         // The dialog's content is attached after the container starts, and renders with the next change detection, so
         // its first focusable element is there to take focus only once that has run. Without `autoFocus` the dialog
         // takes it: the element that opened it, behind it, doesn't keep it, e.g. for Space to open another.
+        // Opened by a click or a tap, its first element doesn't show the focus ring, as a clicked button doesn't; a
+        // browser shows it for focus from code once the keyboard has been used, e.g. in a field before the click.
         afterNextRender(() => {
-            if (!this.config.autoFocus || !focusTrap.focusInitialElement()) {
+            const pointer = ['mouse', 'touch'].includes(this.inputModality.mostRecentModality ?? '')
+            if (!this.config.autoFocus || !focusTrap.focusInitialElement(pointer ? { focusVisible: false } : undefined)) {
                 element.focus({ preventScroll: true })
             }
         }, { injector: this.injector })

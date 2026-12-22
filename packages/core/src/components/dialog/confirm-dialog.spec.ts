@@ -1,6 +1,7 @@
 import { assert } from 'vitest'
-import { ErrorHandler, Service } from '@angular/core'
+import { Component, ErrorHandler, inject, Service } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
+import { userEvent } from 'vitest/browser'
 import { Subject } from 'rxjs'
 
 import {
@@ -204,6 +205,50 @@ describe('NbDialogService.confirm', () => {
 
             expect(button('Potrdi').classList).toContain('status-primary')
             expect(button('Prekliči')).toBeTruthy()
+        })
+    })
+
+    describe('opened by a click', () => {
+        @Component({
+            selector: 'nb-confirm-opener',
+            template: '<input class="name" /><button type="button" class="opener" (click)="open()">Delete</button>'
+        })
+        class OpenerComponent {
+            readonly dialogs = inject(NbDialogService)
+            open() {
+                void this.dialogs.confirm({ title: 'Delete?' })
+            }
+        }
+
+        const open = async (how: () => Promise<void>) => {
+            const fixture = TestBed.createComponent(OpenerComponent)
+            document.body.appendChild(fixture.nativeElement)
+            fixture.detectChanges()
+            const element = fixture.nativeElement as HTMLElement
+            await how.call(element)
+            await new Promise((resolve) => setTimeout(resolve, 100))
+            expect(document.activeElement).toBe(button('Cancel'))
+            const ring = button('Cancel').matches(':focus-visible')
+            await userEvent.keyboard('{Escape}')
+            fixture.destroy()
+            return ring
+        }
+
+        beforeEach(() => setup())
+
+        it('should not show the focus ring on the button it focuses, even after the keyboard was used', async () => {
+            expect(await open(async function (this: HTMLElement) {
+                await userEvent.click(this.querySelector('.name') as HTMLElement)
+                await userEvent.keyboard('Jane{Tab}')
+                await userEvent.click(this.querySelector('.opener') as HTMLElement)
+            })).toBe(false)
+        })
+
+        it('should show it when opened by the keyboard', async () => {
+            expect(await open(async function (this: HTMLElement) {
+                (this.querySelector('.opener') as HTMLElement).focus()
+                await userEvent.keyboard('{Enter}')
+            })).toBe(true)
         })
     })
 })

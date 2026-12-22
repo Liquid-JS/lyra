@@ -1,4 +1,5 @@
 import { Injector, TemplateRef, Type, inject, Service } from '@angular/core'
+import { InputModalityDetector } from '@angular/cdk/a11y'
 import { NavigationStart, Router, UrlTree } from '@angular/router'
 import { filter, takeUntil } from 'rxjs/operators'
 
@@ -177,6 +178,8 @@ export class NbDialogService {
     protected readonly router = inject(Router, { optional: true })
     protected readonly positionHelper = inject(NbPositionHelper)
     protected readonly escapeStack = inject(NbEscapeStack)
+    // Started with the service, so that a dialog knows whether a click, a tap or a key opened it.
+    protected readonly inputModality = inject(InputModalityDetector)
 
     /**
      * Opens a dialog with the component or template. `R` is the type of the result the dialog closes with, which
