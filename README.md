@@ -44,6 +44,7 @@ and how to set Lyra up by hand.
 -   **[@liquid-js/lyr-moment](packages/moment)** - Moment.js date adapter
 -   **[@liquid-js/lyr-date-fns](packages/date-fns)** - date-fns date adapter
 -   **[@liquid-js/lyr-extras](packages/extras)** - components built on other libraries, such as a markdown editor and QR codes
+-   **[@liquid-js/lyr-native](packages/native)** - platform looks for apps that run on phones and desktops
 
 Package majors track the Angular major they support.
 

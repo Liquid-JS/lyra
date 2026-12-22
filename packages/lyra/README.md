@@ -41,6 +41,7 @@ Its options, for a run without questions, e.g. `ng add @liquid-js/lyra --theme=d
 | [@liquid-js/lyr-core](https://www.npmjs.com/package/@liquid-js/lyr-core)                   | The components, the layout and the theming system               |
 | [@liquid-js/lyr-icons](https://www.npmjs.com/package/@liquid-js/lyr-icons)                 | The icons, for `nb-icon`                                        |
 | [@liquid-js/lyr-extras](https://www.npmjs.com/package/@liquid-js/lyr-extras)               | Charts, QR codes, markdown, a colour picker, phone input, masks |
+| [@liquid-js/lyr-native](https://www.npmjs.com/package/@liquid-js/lyr-native)               | Platform looks for apps on phones and desktops                  |
 | [@liquid-js/lyr-auth](https://www.npmjs.com/package/@liquid-js/lyr-auth)                   | Sign-in pages and authentication strategies                     |
 | [@liquid-js/lyr-firebase-auth](https://www.npmjs.com/package/@liquid-js/lyr-firebase-auth) | Firebase authentication strategies                              |
 | [@liquid-js/lyr-security](https://www.npmjs.com/package/@liquid-js/lyr-security)           | Roles and permissions                                           |

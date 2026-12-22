@@ -138,6 +138,10 @@ export const structure: NgdAreaEntry[] = [
                         ]
                     },
                     {
+                        type: 'group',
+                        name: 'Native apps'
+                    },
+                    {
                         type: 'page',
                         name: 'Native apps',
                         children: [
@@ -145,6 +149,93 @@ export const structure: NgdAreaEntry[] = [
                                 type: 'block',
                                 block: 'markdown',
                                 source: 'guides/native-apps.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'Platform looks',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'native/platform-looks.md'
+                            },
+                            {
+                                type: 'block',
+                                block: 'component',
+                                source: 'NbPlatformLookService'
+                            },
+                            {
+                                type: 'block',
+                                block: 'component',
+                                source: 'NbLookIconDirective'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'iOS look',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'native/look-ios.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'Android look',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'native/look-android.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'macOS look',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'native/look-macos.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'Windows look',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'native/look-windows.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'GNOME look',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'native/look-gnome.md'
+                            }
+                        ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'KDE look',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'native/look-kde.md'
                             }
                         ]
                     }

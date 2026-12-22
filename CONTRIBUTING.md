@@ -75,6 +75,8 @@ Layout follows what the Angular CLI generates (`ng generate library` / `ng gener
     -   `core` - `@liquid-js/lyr-core`, components and the theming system
     -   `extras` - `@liquid-js/lyr-extras`, an entry point per feature (chart, colour picker, markdown, mask, media,
         phone input, QR code)
+    -   `native` - `@liquid-js/lyr-native`, platform looks: the shared API in `looks`, an entry point and a Sass
+        module per platform (iOS, Android, macOS, Windows, GNOME, KDE)
     -   `icons` - `@liquid-js/lyr-icons`, the icons
     -   `auth`, `firebase-auth` - `@liquid-js/lyr-auth` and `@liquid-js/lyr-firebase-auth`
     -   `security` - `@liquid-js/lyr-security`, ACL
@@ -134,7 +136,7 @@ generated from them:
 -   `type` is one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` or `revert`.
     Release commits are made by `yarn release`.
 -   `scope` is optional, and when given it is a workspace's package name without the `@liquid-js/lyr-` prefix: `core`,
-    `extras`, `auth`, `security`, `icons`, `moment`, `date-fns`, `firebase-auth`, `docs` or `playground`.
+    `extras`, `native`, `auth`, `security`, `icons`, `moment`, `date-fns`, `firebase-auth`, `docs` or `playground`.
 -   The body says why, and what changed from before. Lines in the body are not limited.
 -   A breaking change starts a footer line with `BREAKING CHANGE:`; a footer may also name the issues the commit closes.
 -   A revert's header is `revert: ` and the reverted commit's header, with `This reverts commit <hash>.` in the body.
