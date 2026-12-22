@@ -1842,6 +1842,10 @@ $nb-mapping: (
     calendar-month-cell-large-height: calendar-day-cell-large-height,
     calendar-year-cell-large-width: calendar-month-cell-large-width,
     calendar-year-cell-large-height: calendar-month-cell-large-height,
+    // How a component changes state, e.g. its colours under the pointer, pressed or selected: apps can use them for their
+    // own states too.
+    state-transition-duration: 150ms,
+    state-transition-timing-function: ease-in,
     overlay-backdrop-background-color: rgb(0, 0, 0, 0.35),
     dialog-sheet-backdrop-background-color: overlay-backdrop-background-color,
     dialog-sheet-handle-color: text-hint-color,
