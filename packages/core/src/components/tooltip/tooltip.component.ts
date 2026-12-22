@@ -26,6 +26,7 @@ import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
  * tooltip-icon-height:
  * tooltip-icon-width:
  * tooltip-max-width:
+ * tooltip-arrow-size:
  * tooltip-basic-background-color:
  * tooltip-basic-border-color:
  * tooltip-basic-text-color:

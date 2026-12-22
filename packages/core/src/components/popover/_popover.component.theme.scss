@@ -30,6 +30,10 @@
 }
 
 @mixin nb-popover-theme {
+    .nb-overlay-no-arrow > nb-popover > .arrow {
+        display: none;
+    }
+
     nb-popover {
         $arrow-size: nb-theme(popover-arrow-size);
 

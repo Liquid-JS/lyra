@@ -19,8 +19,12 @@
 }
 
 @mixin nb-tooltip-theme {
+    .nb-overlay-no-arrow > nb-tooltip > .arrow {
+        display: none;
+    }
+
     nb-tooltip {
-        $arrow-size: 6px;
+        $arrow-size: nb-theme(tooltip-arrow-size);
 
         box-shadow: nb-theme(tooltip-shadow);
         background: nb-theme(tooltip-background-color);

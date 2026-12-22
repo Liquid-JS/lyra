@@ -61,6 +61,9 @@ let lastTooltipId = 0
  * ```
  * @stacked-example(Template content, tooltip/tooltip-template.component)
  *
+ * `nbTooltipArrow` set to `false` leaves out its arrow, as desktops' tooltips have none; a theme leaves it out of
+ * every tooltip with `tooltip-arrow-size: 0`.
+ *
  * `nbTooltipStatus` colours it:
  * @stacked-example(Colored Tooltips, tooltip/tooltip-colors.component)
  *
@@ -120,6 +123,9 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
     /** A class for the overlay pane. */
     readonly tooltipClass = input('', { alias: 'nbTooltipClass' })
 
+    /** Shows the arrow that points at the host (`true` by default), as a popover's `nbPopoverArrow`. */
+    readonly arrow = input<boolean, NbBooleanInput>(true, { alias: 'nbTooltipArrow', transform: convertToBoolProperty })
+
     /** An icon before the text: its name, or an `NbIconConfig` with its pack, status or options. */
     readonly icon = input<string | NbIconConfig>(undefined, { alias: 'nbTooltipIcon' })
 
@@ -157,7 +163,9 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
         }
     })
 
-    protected readonly overlayConfig = computed<NbOverlayConfig>(() => ({ panelClass: this.tooltipClass() }))
+    protected readonly overlayConfig = computed<NbOverlayConfig>(() => ({
+        panelClass: this.arrow() ? this.tooltipClass() : [this.tooltipClass(), 'nb-overlay-no-arrow'].filter(Boolean)
+    }))
 
     get isShown(): boolean {
         return !!(this.dynamicOverlay && this.dynamicOverlay.isAttached)

@@ -98,6 +98,9 @@ let lastPopoverId = 0
  * before the view initialises, it opens the popover once it's built. A popover shown from code closes as its trigger
  * closes it; with `noop`, only `hide()` does.
  *
+ * `nbPopoverArrow` set to `false` leaves out the arrow, e.g. for a popover that's a menu, as on macOS; a theme leaves
+ * it out of every popover with `popover-arrow-size: 0`. A context menu has none.
+ *
  * The settings are inputs, so bindings can change them while the popover is in use, and it follows at once:
  * @stacked-example(Popover Settings, popover/popover-dynamic.component)
  * @additional-example(Template Ref, popover/popover-template-ref.component)
@@ -164,10 +167,18 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
     /** A class for the overlay pane, e.g. to size the popover. */
     readonly popoverClass = input('', { alias: 'nbPopoverClass' })
 
+    /**
+     * Shows the arrow that points at the host (`true` by default). Without it, e.g. for a popover that's a menu, a
+     * smaller `nbPopoverOffset` brings it closer to the host.
+     */
+    readonly arrow = input<boolean, NbBooleanInput>(true, { alias: 'nbPopoverArrow', transform: convertToBoolProperty })
+
     /** Emits when the popover opens or closes, after the view initialises. */
     readonly nbPopoverShowStateChange = output<{ isShown: boolean }>()
 
-    protected readonly overlayConfig = computed<NbOverlayConfig>(() => ({ panelClass: this.popoverClass() }))
+    protected readonly overlayConfig = computed<NbOverlayConfig>(() => ({
+        panelClass: this.arrow() ? this.popoverClass() : [this.popoverClass(), 'nb-overlay-no-arrow'].filter(Boolean)
+    }))
 
     protected readonly expanded = signal(false)
     protected readonly containerId = `nb-popover-${lastPopoverId++}`
