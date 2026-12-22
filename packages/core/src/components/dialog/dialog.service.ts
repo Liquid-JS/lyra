@@ -107,7 +107,8 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  * until the dialog closes. Open each dialog and try to scroll the page.
  * @stacked-example(Scroll, dialog/dialog-scroll.component)
  *
- * `autoFocus` - focuses the dialog's first focusable element once it opens. Default is true. Without it a modal
+ * `autoFocus` - focuses the dialog's first focusable element once it opens, or the one marked `cdkFocusInitial`, e.g.
+ * the Cancel button of a dialog that deletes something. Default is true. Without it a modal
  * dialog takes the focus itself, e.g. so a phone doesn't open its keyboard for a field, and Tab goes to its first
  * element; either way the focus stays in it while it's open, and returns to the element that opened it when it
  * closes. A dialog without a backdrop, e.g. a notice, leaves the focus where it is without it.
