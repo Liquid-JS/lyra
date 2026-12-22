@@ -1,37 +1,42 @@
-import { Component, viewChild } from '@angular/core'
+import { Component } from '@angular/core'
 import {
-    NbContextMenuDirective,
-    NbLayoutComponent,
-    NbLayoutColumnComponent,
     NbButtonComponent,
-    NbContextMenuDirective as NbContextMenuDirective_1
+    NbCardComponent,
+    NbContextMenuDirective,
+    NbIconComponent,
+    NbLayoutColumnComponent,
+    NbLayoutComponent,
+    NbListComponent,
+    NbListItemActionsComponent,
+    NbListItemComponent,
+    NbListItemTitleComponent,
+    NbMenuItem
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-context-menu-right-click',
     templateUrl: './context-menu-right-click.component.html',
-    styles: [
-        `
-      button {
-        margin-inline-end: 1rem;
-        margin-top: 1rem;
-      }
-    `
-    ],
-    host: { '(document:click)': 'close()' },
-    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbButtonComponent, NbContextMenuDirective_1]
+    imports: [
+        NbLayoutComponent,
+        NbLayoutColumnComponent,
+        NbCardComponent,
+        NbListComponent,
+        NbListItemComponent,
+        NbListItemTitleComponent,
+        NbListItemActionsComponent,
+        NbIconComponent,
+        NbButtonComponent,
+        NbContextMenuDirective
+    ]
 })
 export class ContextMenuRightClickComponent {
-    readonly contextMenu = viewChild.required(NbContextMenuDirective)
+    readonly files = ['Annual report.pdf', 'Budget 2027.xlsx', 'Meeting notes.docx']
 
-    items = [{ title: 'Profile' }, { title: 'Logout' }]
-
-    open() {
-        this.contextMenu().show()
-        return false
-    }
-
-    close() {
-        this.contextMenu().hide()
-    }
+    readonly items: NbMenuItem[] = [
+        { title: 'Open' },
+        { title: 'Rename' },
+        { title: 'Pinned', checked: false },
+        { title: '', divider: true },
+        { title: 'Delete', status: 'danger' }
+    ]
 }

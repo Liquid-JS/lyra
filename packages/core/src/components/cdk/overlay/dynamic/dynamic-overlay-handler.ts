@@ -242,7 +242,14 @@ export class NbDynamicOverlayHandler {
             .container(() => dynamicOverlay.getContainer())
             .build()
 
-        this.triggerStrategy.show$.subscribe(() => dynamicOverlay.show())
+        const triggerStrategy = this.triggerStrategy
+        triggerStrategy.show$.subscribe((event) => {
+            if (triggerStrategy.opensAtPointer) {
+                this.showAtPointer(dynamicOverlay, event)
+            } else {
+                dynamicOverlay.show()
+            }
+        })
         this.triggerStrategy.hide$.subscribe(() => dynamicOverlay.hide())
 
         // While it's shown, it's the first to close on Escape, unless something opened after it, e.g. a popover from it.
@@ -262,6 +269,23 @@ export class NbDynamicOverlayHandler {
                     : undefined
             })
         }
+    }
+
+    /**
+     * Shows the overlay where a mouse or touch event happened, or at the host for another, e.g. a key; the event's
+     * default, such as the browser's menu, is prevented unless the overlay is disabled.
+     */
+    protected showAtPointer(dynamicOverlay: NbDynamicOverlay, event: Event) {
+        if (this._disabled) {
+            return
+        }
+        event.preventDefault()
+        dynamicOverlay.setPositionStrategy(
+            event instanceof MouseEvent
+                ? this.positionBuilder.atPoint({ x: event.clientX, y: event.clientY }).direction(this.directionService.getDirection())
+                : this.createPositionStrategy()
+        )
+        dynamicOverlay.show()
     }
 
     protected subscribeOnDirectionChange() {

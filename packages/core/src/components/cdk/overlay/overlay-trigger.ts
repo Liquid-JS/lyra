@@ -1,5 +1,5 @@
 import { ComponentRef, inject, Service } from '@angular/core'
-import { EMPTY, fromEvent as observableFromEvent, merge as observableMerge, Observable, Subject } from 'rxjs'
+import { EMPTY, fromEvent as observableFromEvent, merge as observableMerge, Observable, Subject, timer } from 'rxjs'
 import {
     debounceTime,
     delay,
@@ -16,13 +16,19 @@ import {
 import { NB_DOCUMENT } from '../../../theme.options'
 import { isComposing } from '../keycodes/keycodes'
 
-export type NbTriggerValues = 'noop' | 'click' | 'hover' | 'hint' | 'focus'
+export type NbTriggerValues = 'noop' | 'click' | 'hover' | 'hint' | 'focus' | 'contextmenu'
 export enum NbTrigger {
     NOOP = 'noop',
     CLICK = 'click',
     HOVER = 'hover',
     HINT = 'hint',
-    FOCUS = 'focus'
+    FOCUS = 'focus',
+    CONTEXT_MENU = 'contextmenu'
+}
+
+/** Whether a key opens a context menu: the ContextMenu key, or Shift+F10. */
+export function isContextMenuKey(event: KeyboardEvent): boolean {
+    return !isComposing(event) && (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey))
 }
 
 /**
@@ -37,6 +43,11 @@ export interface NbTriggerStrategy {
      * `NbEscapeStack`), with the focus in it going back to the host.
      */
     readonly closesOnEscape?: boolean
+    /**
+     * Whether the container opens where the pointer is, at the point of the mouse event `show$` gives, rather than at
+     * the host; the event's default, e.g. the browser's own menu, is prevented as it opens.
+     */
+    readonly opensAtPointer?: boolean
 
     destroy(): void
 }
@@ -325,6 +336,117 @@ export class NbFocusTriggerStrategy extends NbTriggerStrategyBase {
     )
 }
 
+/**
+ * Shows where the pointer is on a right click on the host (`contextmenu`), and on a touch held still for 500 ms, which
+ * moving the finger cancels; at the host with the ContextMenu key or Shift+F10. Hides as the click trigger does: on a
+ * click outside the container, when the page loses focus, and on Escape; and on a right click elsewhere.
+ */
+export class NbContextMenuTriggerStrategy extends NbClickTriggerStrategy {
+    readonly opensAtPointer = true
+
+    /**
+     * Set as it shows, until the next press: the browser's own `contextmenu` that may follow a long press or a key, and
+     * a click that ends the press that showed it, don't show or hide it again.
+     */
+    protected showing = false
+
+    protected readonly press$: Observable<never> = observableFromEvent<Event>(this.document, 'pointerdown', { capture: true })
+        .pipe(
+            tap(() => (this.showing = false)),
+            ignoreElements()
+        )
+
+    protected readonly contextMenu$: Observable<Event> = observableFromEvent<MouseEvent>(this.host, 'contextmenu').pipe(
+        filter((event) => !this.isInField(event)),
+        filter((event) => {
+            if (this.showing && this.container()) {
+                event.preventDefault()
+                return false
+            }
+            return true
+        })
+    )
+
+    protected readonly longPress$: Observable<Event> = observableFromEvent<PointerEvent>(this.host, 'pointerdown').pipe(
+        filter((down) => (down.pointerType === 'touch' || down.pointerType === 'pen') && !this.isInField(down)),
+        switchMap((down) =>
+            timer(500).pipe(
+                map(() => down),
+                takeUntil(
+                    observableMerge(
+                        observableFromEvent(this.document, 'pointerup'),
+                        observableFromEvent(this.document, 'pointercancel'),
+                        // The browser's own, e.g. on Android, shows it first.
+                        observableFromEvent(this.host, 'contextmenu'),
+                        observableFromEvent<PointerEvent>(this.document, 'pointermove').pipe(
+                            filter(
+                                (move) =>
+                                    move.pointerId === down.pointerId &&
+                                    Math.hypot(move.clientX - down.clientX, move.clientY - down.clientY) > 10
+                            )
+                        )
+                    )
+                )
+            )
+        )
+    )
+
+    protected readonly key$: Observable<Event> = observableFromEvent<KeyboardEvent>(this.host, 'keydown').pipe(
+        filter((event) => isContextMenuKey(event) && !this.isInField(event))
+    )
+
+    override readonly show$: Observable<Event> = observableMerge(
+        this.press$,
+        this.contextMenu$,
+        this.longPress$,
+        this.key$
+    ).pipe(
+        tap(() => {
+            this.showing = true
+            if (!this.container()) {
+                this.panesBeforeShow = new Set(Array.from(this.document.querySelectorAll('.cdk-overlay-pane')))
+            }
+        }),
+        takeUntil(this.destroyed$)
+    )
+
+    override readonly hide$: Observable<Event> = observableMerge(
+        this.click$.pipe(
+            filter(([, , path]) => !!this.container() && !this.showing && !this.isInContainer(path) && !this.isInNestedOverlay(path)),
+            map(([, event]) => event)
+        ),
+        observableFromEvent<MouseEvent>(this.document, 'contextmenu').pipe(
+            filter((event) => {
+                const path = event.composedPath()
+                return !!this.container() && !path.includes(this.host) && !this.isInContainer(path)
+            })
+        ),
+        this.pageBlur()
+    ).pipe(takeUntil(this.destroyed$))
+
+    /** A text field in the host keeps the browser's own menu, e.g. to paste. */
+    protected isInField(event: Event): boolean {
+        const field = event.target instanceof Element
+            ? event.target.closest(
+                'textarea, select, [contenteditable]:not([contenteditable="false"]), ' +
+                'input:not([type="button"], [type="checkbox"], [type="radio"], [type="submit"], [type="reset"])'
+            )
+            : null
+        return !!field && field !== this.host && this.host.contains(field)
+    }
+
+    constructor(document: Document, host: HTMLElement, container: () => ComponentRef<unknown> | undefined) {
+        super(document, host, container)
+        // No callout on iOS as a touch is held on a link or a picture.
+        host.style.setProperty('-webkit-touch-callout', 'none')
+    }
+
+    override destroy() {
+        super.destroy()
+        this.host.style.removeProperty('-webkit-touch-callout')
+    }
+}
+
 /** Never shows or hides: the overlay is controlled from code. */
 export class NbNoopTriggerStrategy extends NbTriggerStrategyBase {
     show$: Observable<Event> = EMPTY
@@ -368,6 +490,8 @@ export class NbTriggerStrategyBuilderService {
                 return new NbHoverTriggerStrategy(this._document, host, this._container)
             case NbTrigger.FOCUS:
                 return new NbFocusTriggerStrategy(this._document, host, this._container)
+            case NbTrigger.CONTEXT_MENU:
+                return new NbContextMenuTriggerStrategy(this._document, host, this._container)
             case NbTrigger.NOOP:
                 return new NbNoopTriggerStrategy(this._document, host, this._container)
             default:

@@ -1,11 +1,10 @@
 @use "../../styles/theming" as *;
 
 @mixin nb-context-menu-theme() {
-    .context-menu-host {
-        /*
-      Fixes click not being bubbled to the body in Safari.
-      https://www.quirksmode.org/blog/archives/2014/02/mouse_event_bub.html
-    */
+    // Fixes click not being bubbled to the body in Safari:
+    // https://www.quirksmode.org/blog/archives/2014/02/mouse_event_bub.html. A host whose menu opens at the pointer,
+    // e.g. a row, keeps its own cursor.
+    .context-menu-host:not(.context-menu-at-pointer) {
         cursor: pointer;
     }
 

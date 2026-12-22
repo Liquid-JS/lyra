@@ -301,6 +301,16 @@ export class NbAdjustableConnectedPositionStrategy
     }
 }
 
+/**
+ * Places the overlay at a point, e.g. where the pointer opened a context menu: below it and towards the end, or where
+ * that doesn't fit, above it, towards the start, or both, as a desktop's context menus do.
+ */
+export class NbPointPositionStrategy extends NbAdjustableConnectedPositionStrategy {
+    protected override createPositions(): NbPosition[] {
+        return [NbPosition.BOTTOM_START, NbPosition.TOP_START, NbPosition.BOTTOM_END, NbPosition.TOP_END]
+    }
+}
+
 export class NbGlobalPositionStrategy extends GlobalPositionStrategy {
     // `start()` and `end()`, not `left()` and `right()`, which are physical: the overlay resolves them for its direction.
     position(position: NbGlobalLogicalPosition): this {
@@ -342,5 +352,17 @@ export class NbPositionBuilderService {
         )
             .withFlexibleDimensions(false)
             .withPush(false)
+    }
+
+    /**
+     * Places the overlay at a point in the viewport, e.g. the pointer's, beside it where it fits, and moved into the
+     * viewport where it fits on no side, e.g. a menu at a finger in the middle of a phone's screen.
+     */
+    atPoint(point: { x: number, y: number }): NbPointPositionStrategy {
+        return new NbPointPositionStrategy(point, this.viewportRuler, this.document, this.platform, this.overlayContainer)
+            .withFlexibleDimensions(false)
+            .withPush(true)
+            .position(NbPosition.BOTTOM_START)
+            .offset(0)
     }
 }

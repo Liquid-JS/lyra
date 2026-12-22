@@ -20,7 +20,7 @@ import { NbDynamicOverlay, NbDynamicOverlayController } from '../cdk/overlay/dyn
 import { NbDynamicOverlayHandler, nbCreateDynamicOverlayHandler } from '../cdk/overlay/dynamic/dynamic-overlay-handler'
 import { NbOverlayConfig } from '../cdk/overlay/mapping'
 import { NbAdjustment, NbAdjustmentValues, NbPosition, NbPositionValues } from '../cdk/overlay/overlay-position'
-import { NbTrigger, NbTriggerValues } from '../cdk/overlay/overlay-trigger'
+import { isContextMenuKey, NbTrigger, NbTriggerValues } from '../cdk/overlay/overlay-trigger'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbMenuItem, NbMenuService } from '../menu/menu.service'
 import { NbContextMenuComponent } from './context-menu.component'
@@ -97,6 +97,11 @@ let lastContextMenuId = 0
  * - `click` (default) opens it with a click on the host and closes it with a click elsewhere on the page. The host
  * is a disclosure then, with `aria-expanded` and `aria-controls`; a menu opened by keyboard takes the focus to its
  * first item, and Escape brings it back.
+ * - `contextmenu` opens it where the pointer is, with a right click on the host or a touch held on it for half a
+ * second (moving the finger cancels), instead of the browser's menu; the ContextMenu key and Shift+F10 open it at the
+ * host, in its `nbContextMenuPlacement`, with the focus on its first item. It closes as `click`'s does, and with a
+ * right click elsewhere. Text fields in the host keep the browser's menu. It's a shortcut, so give the host's actions
+ * another way too, such as a "More" button.
  * - `hint` opens it while the pointer is over the host.
  * - `hover` is `hint`, but the menu stays open while the pointer moves from the host onto it, so its items can be
  * clicked.
@@ -104,8 +109,10 @@ let lastContextMenuId = 0
  * - `noop` leaves it to `show()`, `hide()` and `toggle()`.
  * @stacked-example(Available Triggers, context-menu/context-menu-modes.component.html)
  *
- * `noop` is for a menu opened from code, e.g. after a request or a check, or on a right click:
+ * `noop` is for a menu opened from code, e.g. after a request or a check:
  * @stacked-example(Manual Control, context-menu/context-menu-noop.component)
+ *
+ * A right click or a long press on a row opens its menu with `contextmenu`, and its "More" button with `click`:
  * @stacked-example(Right Click, context-menu/context-menu-right-click.component)
  */
 @Directive({
@@ -113,10 +120,14 @@ let lastContextMenuId = 0
     exportAs: 'nbContextMenu',
     host: {
         'class': 'context-menu-host',
+        // A host whose menu opens at the pointer, e.g. a row, isn't a button.
+        '[class.context-menu-at-pointer]': 'atPointer()',
         // A host the menu opens from on click says whether it's open, and what it opens, as a disclosure does.
         '[attr.aria-expanded]': 'discloses() ? expanded() : null',
         '[attr.aria-controls]': 'discloses() && expanded() ? containerId : null',
-        '(click)': 'noteKeyboardOpen($event)'
+        '(click)': 'noteKeyboardOpen($event)',
+        '(keydown)': 'noteContextMenuKey($event)',
+        '(pointerdown)': 'notePointerDown()'
     }
 })
 export class NbContextMenuDirective implements NbDynamicOverlayController, OnChanges, AfterViewInit, OnDestroy, OnInit {
@@ -161,7 +172,7 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     })
 
     /**
-     * What opens and closes the menu: `click` (default), `hover`, `hint`, `focus` or `noop`.
+     * What opens and closes the menu: `click` (default), `contextmenu`, `hover`, `hint`, `focus` or `noop`.
      */
     readonly trigger = input<NbTrigger, NbTriggerValues>(NbTrigger.CLICK, {
         alias: 'nbContextMenuTrigger',
@@ -221,6 +232,7 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     readonly isOpen = this.expanded.asReadonly()
     protected readonly containerId = `nb-context-menu-${lastContextMenuId++}`
     protected readonly discloses = computed(() => this.trigger() === NbTrigger.CLICK)
+    protected readonly atPointer = computed(() => this.trigger() === NbTrigger.CONTEXT_MENU)
 
     ngAfterViewInit() {
         const overlay = this.configureDynamicOverlay().build()
@@ -246,10 +258,21 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     }
 
     // Whether the host was last activated by the keyboard: its click then has no mouse button presses.
-    private openedByKeyboard = false
+    protected openedByKeyboard = false
 
     protected noteKeyboardOpen(event: MouseEvent) {
         this.openedByKeyboard = event.detail === 0
+    }
+
+    // A listener that returns `false` cancels the press, so this returns nothing: the host takes the focus as it would.
+    protected notePointerDown() {
+        this.openedByKeyboard = false
+    }
+
+    protected noteContextMenuKey(event: KeyboardEvent) {
+        if (this.atPointer() && isContextMenuKey(event)) {
+            this.openedByKeyboard = true
+        }
     }
 
     rebuild() {

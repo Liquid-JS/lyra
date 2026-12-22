@@ -86,6 +86,8 @@ let lastPopoverId = 0
  * - `hover` is `hint` for the mouse only, and keeps the popover open while the mouse moves into it, so its content
  * can be used.
  * - `focus` shows it while the focus is in the host or the popover, and hides it on a click outside both.
+ * - `contextmenu` shows it where the pointer is, on a right click or a touch held on the host, and at the host with the
+ * ContextMenu key or Shift+F10, as a context menu's `contextmenu` trigger does; it hides as `click`'s does.
  * - `noop` leaves it to `show()`, `hide()` and `toggle()`.
  * @stacked-example(Available Triggers, popover/popover-modes.component.html)
  *
@@ -138,7 +140,7 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
         transform: (value) => value as NbAdjustment
     })
 
-    /** What shows and hides the popover: `click` (default), `hover`, `hint`, `focus` or `noop`. */
+    /** What shows and hides the popover: `click` (default), `hover`, `hint`, `focus`, `contextmenu` or `noop`. */
     readonly trigger = input<NbTrigger, NbTriggerValues>(NbTrigger.CLICK, {
         alias: 'nbPopoverTrigger',
         transform: (value) => value as NbTrigger
