@@ -6,6 +6,7 @@ import { NbComponentOrCustomStatus } from '../component-status'
 import { NbIconLibraries } from './icon-libraries'
 import { NbIconOptions } from './icon'
 import { NbIconRef } from './icon-ref'
+import { NbIconSource } from './icon-source'
 
 /** An icon as an input that takes one, e.g. an action's or a tab's, instead of its name alone. */
 export interface NbIconConfig {
@@ -105,6 +106,8 @@ export interface NbIconConfig {
 export class NbIconComponent {
     protected readonly sanitizer = inject(DomSanitizer)
     protected readonly iconLibrary = inject(NbIconLibraries)
+    // A directive on this element that gives the icon, e.g. one that picks it by role.
+    protected readonly source = inject(NbIconSource, { self: true, optional: true })
 
     /**
      * The icon's name in its pack.
@@ -130,9 +133,19 @@ export class NbIconComponent {
      */
     readonly config = input<string | NbIconConfig>()
 
-    // The icon to render: `config` when it is set, the separate inputs otherwise.
+    // The icon to render: `config` when it is set, then a source's on this element, the separate inputs otherwise.
     protected readonly resolved = computed<Partial<NbIconConfig>>(() => {
         const config = this.config()
+        const sourced = config || this.icon() ? undefined : this.source?.icon()
+        if (sourced) {
+            const given = typeof sourced === 'string' ? { icon: sourced } : sourced
+            return {
+                icon: given.icon,
+                pack: given.pack ?? this.pack(),
+                status: this.status() ?? given.status,
+                options: this.options() ?? given.options
+            }
+        }
         if (!config) {
             return { icon: this.icon(), pack: this.pack(), status: this.status(), options: this.options() }
         }

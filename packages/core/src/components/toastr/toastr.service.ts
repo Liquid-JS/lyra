@@ -10,7 +10,7 @@ import { NbPositionBuilderService } from '../cdk/overlay/overlay-position'
 import { NbGlobalLogicalPosition, NbGlobalPosition, NbPositionHelper } from '../cdk/overlay/position-helper'
 import { NbToastComponent } from './toast.component'
 import { NbToast } from './model'
-import { NB_TOASTR_CONFIG, NbToastrConfig } from './toastr-config'
+import { NB_BASE_TOASTR_CONFIG, NB_TOASTR_CONFIG, NbToastrConfig } from './toastr-config'
 import { NbToastrContainerComponent } from './toastr-container.component'
 
 export class NbToastRef {
@@ -316,6 +316,7 @@ export class NbToastrContainerRegistry {
 @Service({ autoProvided: false })
 export class NbToastrService {
     protected readonly globalConfig = inject<NbToastrConfig>(NB_TOASTR_CONFIG)
+    protected readonly baseConfig = inject(NB_BASE_TOASTR_CONFIG, { optional: true })
     protected readonly containerRegistry = inject(NbToastrContainerRegistry)
 
     /**
@@ -327,7 +328,7 @@ export class NbToastrService {
      * or `duration`; `success()` and the other statuses' methods take them too
      */
     show(message: string, title?: string, userConfig?: Partial<NbToastrConfig>): NbToastRef | undefined {
-        const config = new NbToastrConfig({ ...this.globalConfig, ...userConfig })
+        const config = new NbToastrConfig({ ...this.baseConfig?.(), ...this.globalConfig, ...userConfig })
         const container = this.containerRegistry.get(config.position)
         const toast = { message, title, config }
         return container.attach(toast)

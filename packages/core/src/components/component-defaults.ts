@@ -125,7 +125,19 @@ const APPEARANCES: Partial<Record<NbComponentDefaultsType, ReadonlyArray<NbCompo
 /** The components' defaults, as a signal, so components follow changes to them. */
 export const NB_COMPONENT_DEFAULTS = new InjectionToken<Signal<NbComponentDefaults>>('Lyra Component Defaults')
 
+/**
+ * Defaults under the app's own: what `provideNbComponentDefaults` builds on, and what the components use where the app
+ * provides none, e.g. a platform look's from `@liquid-js/lyr-native`. Where both set a default, the app's wins. As a
+ * signal, so components follow it as it changes; provide it where the app's own defaults are provided, or above.
+ */
+export const NB_BASE_COMPONENT_DEFAULTS = new InjectionToken<Signal<NbComponentDefaults>>('Lyra Base Component Defaults')
+
 const NO_DEFAULTS: Signal<NbComponentDefaults> = signal({}).asReadonly()
+
+/** The defaults closest to the caller: the app's own, over the base defaults; or the base defaults alone. */
+function injectDefaults(): Signal<NbComponentDefaults> {
+    return inject(NB_COMPONENT_DEFAULTS, { optional: true }) ?? inject(NB_BASE_COMPONENT_DEFAULTS, { optional: true }) ?? NO_DEFAULTS
+}
 
 /**
  * Sets the components' default shape, size, appearance and icon style, e.g. round buttons and large fields across an
@@ -143,14 +155,18 @@ const NO_DEFAULTS: Signal<NbComponentDefaults> = signal({}).asReadonly()
  * ]
  * ```
  *
- * A component's own inputs still win; defaults provided closer to it override, type by type, the ones further up.
+ * A component's own inputs still win; defaults provided closer to it override, type by type, the ones further up, and
+ * the app's own override `NB_BASE_COMPONENT_DEFAULTS`, e.g. a platform look's.
  * Given a signal, e.g. for a setting users change, the components follow it as it changes, without rendering again.
  */
 export function provideNbComponentDefaults(defaults: NbComponentDefaults | Signal<NbComponentDefaults>): Provider {
     return {
         provide: NB_COMPONENT_DEFAULTS,
         useFactory: () => {
-            const parent = inject(NB_COMPONENT_DEFAULTS, { optional: true, skipSelf: true }) ?? NO_DEFAULTS
+            const parent =
+                inject(NB_COMPONENT_DEFAULTS, { optional: true, skipSelf: true }) ??
+                inject(NB_BASE_COMPONENT_DEFAULTS, { optional: true }) ??
+                NO_DEFAULTS
             return computed(() => mergeDefaults(parent(), isSignal(defaults) ? defaults() : defaults))
         }
     }
@@ -163,7 +179,7 @@ export function provideNbComponentDefaults(defaults: NbComponentDefaults | Signa
 export function injectNbDefaults<K extends NbComponentDefaultsType>(
     type: K
 ): Signal<NonNullable<NbComponentDefaults[K]>> {
-    const defaults = inject(NB_COMPONENT_DEFAULTS, { optional: true }) ?? NO_DEFAULTS
+    const defaults = injectDefaults()
     return computed(
         () => {
             const all = defaults()
@@ -182,7 +198,7 @@ export function injectNbDefaults<K extends NbComponentDefaultsType>(
 
 /** The style icons are drawn in, if the app sets one, as a signal. */
 export function injectNbIconStyle(): Signal<NbIconStyle | undefined> {
-    const defaults = inject(NB_COMPONENT_DEFAULTS, { optional: true }) ?? NO_DEFAULTS
+    const defaults = injectDefaults()
     return computed(() => defaults().iconStyle)
 }
 

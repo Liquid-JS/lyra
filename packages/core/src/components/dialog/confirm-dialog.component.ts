@@ -8,6 +8,7 @@ import {
     InjectionToken,
     input,
     Provider,
+    Signal,
     signal,
     TemplateRef
 } from '@angular/core'
@@ -103,8 +104,15 @@ export type NbConfirmDialogDefaults = Omit<NbConfirmDialogOptions, 'title' | 'me
 
 export const NB_CONFIRM_DIALOG_DEFAULTS = new InjectionToken<NbConfirmDialogDefaults>('Lyra Confirm Dialog Defaults', {
     providedIn: 'root',
-    factory: () => ({ status: 'primary' })
+    factory: () => ({})
 })
+
+/**
+ * Confirm dialog defaults under the app's own `provideNbConfirmDialog` ones, e.g. a platform look's from
+ * `@liquid-js/lyr-native`, read as each confirm dialog opens: the app's defaults, then the dialog's own options, win
+ * over them.
+ */
+export const NB_BASE_CONFIRM_DIALOG_DEFAULTS = new InjectionToken<Signal<NbConfirmDialogDefaults>>('Lyra Base Confirm Dialog Defaults')
 
 /**
  * Sets the defaults of `NbDialogService.confirm`'s options other than its title, message and action, e.g. a platform's
@@ -113,7 +121,7 @@ export const NB_CONFIRM_DIALOG_DEFAULTS = new InjectionToken<NbConfirmDialogDefa
 export function provideNbConfirmDialog(defaults: NbConfirmDialogDefaults): Provider {
     return {
         provide: NB_CONFIRM_DIALOG_DEFAULTS,
-        useValue: { status: 'primary', ...defaults }
+        useValue: defaults
     }
 }
 
@@ -230,7 +238,10 @@ let lastConfirmDialogId = 0
 })
 export class NbConfirmDialogComponent {
     protected readonly dialogRef = inject<NbDialogRef<NbConfirmDialogComponent>>(NbDialogRef)
-    protected readonly defaults = inject(NB_CONFIRM_DIALOG_DEFAULTS)
+    protected readonly appDefaults = inject(NB_CONFIRM_DIALOG_DEFAULTS)
+    protected readonly baseDefaults = inject(NB_BASE_CONFIRM_DIALOG_DEFAULTS, { optional: true })
+    // The app's defaults over the base ones, e.g. a platform look's.
+    protected readonly defaults = computed<NbConfirmDialogDefaults>(() => ({ ...this.baseDefaults?.(), ...this.appDefaults }))
     protected readonly texts = injectNbTexts('confirmDialog', () => ({
         confirm: $localize`:@@nb.confirmDialog.confirm:Confirm`,
         cancel: $localize`:@@nb.confirmDialog.cancel:Cancel`
@@ -259,22 +270,22 @@ export class NbConfirmDialogComponent {
     readonly busy = signal(false)
 
     protected readonly confirmText = computed(
-        () => this.options().confirmText ?? this.defaults.confirmText ?? this.texts().confirm
+        () => this.options().confirmText ?? this.defaults().confirmText ?? this.texts().confirm
     )
     protected readonly cancelText = computed(
-        () => this.options().cancelText ?? this.defaults.cancelText ?? this.texts().cancel
+        () => this.options().cancelText ?? this.defaults().cancelText ?? this.texts().cancel
     )
-    protected readonly status = computed(() => this.options().status ?? this.defaults.status ?? 'primary')
+    protected readonly status = computed(() => this.options().status ?? this.defaults().status ?? 'primary')
     // Unset, the confirm button follows the app's default appearance for buttons, as any button does.
-    protected readonly confirmAppearance = computed(() => this.options().confirmAppearance ?? this.defaults.confirmAppearance)
-    protected readonly cancelStatus = computed(() => this.options().cancelStatus ?? this.defaults.cancelStatus ?? 'basic')
+    protected readonly confirmAppearance = computed(() => this.options().confirmAppearance ?? this.defaults().confirmAppearance)
+    protected readonly cancelStatus = computed(() => this.options().cancelStatus ?? this.defaults().cancelStatus ?? 'basic')
     protected readonly cancelAppearance = computed(
-        () => this.options().cancelAppearance ?? this.defaults.cancelAppearance ?? 'outline'
+        () => this.options().cancelAppearance ?? this.defaults().cancelAppearance ?? 'outline'
     )
-    protected readonly icon = computed(() => this.options().icon ?? this.defaults.icon)
-    protected readonly buttonOrder = computed(() => this.options().buttonOrder ?? this.defaults.buttonOrder ?? 'cancel-first')
-    protected readonly buttonLayout = computed(() => this.options().buttonLayout ?? this.defaults.buttonLayout ?? 'end')
-    protected readonly focusedButton = computed(() => this.options().focusedButton ?? this.defaults.focusedButton ?? 'cancel')
+    protected readonly icon = computed(() => this.options().icon ?? this.defaults().icon)
+    protected readonly buttonOrder = computed(() => this.options().buttonOrder ?? this.defaults().buttonOrder ?? 'cancel-first')
+    protected readonly buttonLayout = computed(() => this.options().buttonLayout ?? this.defaults().buttonLayout ?? 'end')
+    protected readonly focusedButton = computed(() => this.options().focusedButton ?? this.defaults().focusedButton ?? 'cancel')
 
     async confirm() {
         const { action } = this.options()

@@ -15,7 +15,7 @@ import { animateDialog } from './dialog-animation'
 import { NbConfirmDialogComponent, NbConfirmDialogOptions } from './confirm-dialog.component'
 import { NbDialogContainerComponent } from './dialog-container'
 import { NbDialogRef } from './dialog-ref'
-import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
+import { NB_BASE_DIALOG_CONFIG, NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
 
 /**
  * Opens dialogs: a component or a template over the page, centred by default, with a backdrop that makes it modal.
@@ -200,6 +200,7 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
 export class NbDialogService {
     protected readonly document = inject(NB_DOCUMENT)
     protected readonly globalConfig = inject(NB_DIALOG_CONFIG)
+    protected readonly baseConfig = inject(NB_BASE_DIALOG_CONFIG, { optional: true })
     protected readonly positionBuilder = inject(NbPositionBuilderService)
     protected readonly overlay = inject(NbOverlayService)
     protected readonly injector = inject(Injector)
@@ -219,7 +220,7 @@ export class NbDialogService {
      */
     open<T, R = unknown>(content: Type<T> | TemplateRef<T>,
         userConfig: Partial<NbDialogConfig<Partial<T> | string>> = {}): NbDialogRef<T, R> {
-        const config = new NbDialogConfig<Partial<T> | string>({ ...this.globalConfig, ...userConfig })
+        const config = new NbDialogConfig<Partial<T> | string>({ ...this.baseConfig?.(), ...this.globalConfig, ...userConfig })
         const overlayRef = this.createOverlay(config)
         const dialogRef = new NbDialogRef<T, R>(overlayRef, !!config.sheet)
         // The dialog takes Escape while it's on top, before its content adds what it opens, e.g. a popover, above it. One

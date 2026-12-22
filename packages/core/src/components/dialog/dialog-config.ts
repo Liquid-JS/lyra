@@ -1,4 +1,4 @@
-import { InjectionToken, ViewContainerRef } from '@angular/core'
+import { InjectionToken, Signal, ViewContainerRef } from '@angular/core'
 
 import { NbComponentContext } from '../component-context'
 import { NbGlobalPosition } from '../cdk/overlay/position-helper'
@@ -10,6 +10,12 @@ import { NbGlobalPosition } from '../cdk/overlay/position-helper'
 export type NbDialogPosition = 'center' | 'top' | 'bottom' | `${NbGlobalPosition}`
 
 export const NB_DIALOG_CONFIG = new InjectionToken<NbDialogConfig>('Default dialog options')
+
+/**
+ * Dialog options under the app's own `provideNbDialog()` options, e.g. a platform look's from `@liquid-js/lyr-native`,
+ * read as each dialog opens: the app's options, then the ones `open` is given, win over them.
+ */
+export const NB_BASE_DIALOG_CONFIG = new InjectionToken<Signal<Partial<NbDialogConfig>>>('Base dialog options')
 
 /**
  * The options of `NbDialogService.open`, and the defaults given to `provideNbDialog`.

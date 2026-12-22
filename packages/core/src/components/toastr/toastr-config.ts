@@ -1,4 +1,4 @@
-import { InjectionToken } from '@angular/core'
+import { InjectionToken, Signal } from '@angular/core'
 
 import { NbGlobalLogicalPosition, NbGlobalPosition } from '../cdk/overlay/position-helper'
 import { NbComponentOrCustomStatus, NbComponentStatus } from '../component-status'
@@ -11,6 +11,12 @@ type StatusIcons = {
 }
 
 export const NB_TOASTR_CONFIG = new InjectionToken<NbToastrConfig>('Default toastr options')
+
+/**
+ * Toast options under the app's own `provideNbToastr()` options, e.g. a platform look's from `@liquid-js/lyr-native`,
+ * read as each toast shows: the app's options, then the ones `show` is given, win over them.
+ */
+export const NB_BASE_TOASTR_CONFIG = new InjectionToken<Signal<Partial<NbToastrConfig>>>('Base toastr options')
 
 export type NbDuplicateToastBehaviour = 'previous' | 'all'
 
