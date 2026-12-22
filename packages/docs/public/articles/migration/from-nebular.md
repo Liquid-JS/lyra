@@ -276,8 +276,8 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
     message.
 -   Windows and confirm dialogs float over the page: a shadow (`card-floating-shadow`) instead of a border.
 -   A window's `states` sets which of full screen, docked and minimized it can be in, and it has a button to each other
-    one; it opens in `initialState` when that's one of them, otherwise in the first. `states: ['docked', 'minimized']`
-    keeps a window docked, like a chat.
+    one; it opens in `initialState` when that's one of them, otherwise in the first.
+    `states: [NbWindowState.DOCKED, NbWindowState.MINIMIZED]` keeps a window docked, like a chat.
 -   A calendar range's corner where it runs on into the next row is square (`calendar-cell-range-joined-border-radius`;
     a theme with gaps between rows can round it).
 -   Layout fixes that apps used to make with overrides:
@@ -660,6 +660,7 @@ in the [icon browser](icons/browse-icons).
     9.5rem row.
 -   Windows have states instead of button flags: `NbWindowConfig.buttons` (`NbWindowControlButtonsConfig`,
     `NB_WINDOW_DEFAULT_BUTTONS_CONFIG`) is replaced by `states`, the states a window can be in, whose buttons follow
-    from them, and `closeButton`. `{ minimize: false }` becomes `states: ['full-screen', 'docked']`, and
+    from them, and `closeButton`. `{ minimize: false }` becomes
+    `states: [NbWindowState.FULL_SCREEN, NbWindowState.DOCKED]`, and
     `{ close: false }` becomes `closeButton: false`. The docked state is `NbWindowState.DOCKED` (`'docked'`) instead of
     `MAXIMIZED` (`'maximized'`), `NbWindowRef.maximize()` is `dock()`, and the window's host class is `docked`.

@@ -79,8 +79,8 @@ import {
  * A window is full screen, over the page, docked at the bottom of the page, or minimized to its header there. `states`
  * sets which of them it can be in, and it has a button to each other one: Minimize, Collapse (to docked, Restore from
  * minimized) and Expand (to full screen). It opens in `initialState` when that's one of them, otherwise in the first,
- * in that order; e.g. `states: ['docked', 'minimized']` keeps a window docked, like a chat. `closeButton: false` leaves
- * out the close button.
+ * in that order; e.g. `states: [NbWindowState.DOCKED, NbWindowState.MINIMIZED]` keeps a window docked, like a chat.
+ * `closeButton: false` leaves out the close button.
  * @stacked-example(States, window/window-controls.component)
  * @playground
  * ```html

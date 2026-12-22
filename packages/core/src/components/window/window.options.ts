@@ -54,9 +54,9 @@ export class NbWindowConfig {
     titleTemplateContext?: object = {}
 
     /**
-     * The states the window can be in, which its buttons move it between: `full-screen`, over the page; `docked`, open at
-     * the bottom of the page; and `minimized`, collapsed to its header there. All three by default; e.g. `['docked',
-     * 'minimized']` keeps a window docked, like a chat.
+     * The states the window can be in, which its buttons move it between: `FULL_SCREEN`, over the page; `DOCKED`, open at
+     * the bottom of the page; and `MINIMIZED`, collapsed to its header there. All three by default; e.g.
+     * `[NbWindowState.DOCKED, NbWindowState.MINIMIZED]` keeps a window docked, like a chat.
      */
     states: NbWindowState[] = [...NB_WINDOW_STATES]
 
