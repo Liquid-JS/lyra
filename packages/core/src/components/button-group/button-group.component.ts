@@ -7,6 +7,7 @@ import {
     ElementRef,
     forwardRef,
     inject,
+    Injector,
     input,
     linkedSignal,
     output,
@@ -252,6 +253,8 @@ implements ControlValueAccessor, NbButtonGroupContext {
 
     // The value the group set itself, or the default it starts with; a value other than this came from the app.
     protected ownValue: T | T[] | null | typeof NO_VALUE = NO_VALUE
+    // The app's value the toggles were last pressed for.
+    protected appliedValue: T | T[] | null | undefined | typeof NO_VALUE = NO_VALUE
 
     protected readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef)
     protected readonly document = inject(NB_DOCUMENT)
@@ -279,8 +282,10 @@ implements ControlValueAccessor, NbButtonGroupContext {
                     toggle.setPressed(toggleValue !== undefined && value.includes(toggleValue))
                 })
             )
+            this.appliedValue = state
         })
 
+        const injector = inject(Injector)
         let pressedBefore = new Set<NbButtonToggleDirective<T>>()
         effect(() => {
             let pressed = this.toggles().filter((toggle) => toggle.isPressed())
@@ -294,7 +299,9 @@ implements ControlValueAccessor, NbButtonGroupContext {
 
             // Emit after change detection, as the group did before, so handlers can update what's already rendered; the
             // toggles pressed then, as the app's value may have pressed others meanwhile, e.g. toggles given their values late.
-            queueMicrotask(() => this.emitValue(this.pressedValues()))
+            // After the render rather than in a microtask, which Safari can run in the middle of one, e.g. while an icon's
+            // markup is parsed, where writing a signal throws.
+            afterNextRender(() => this.emitValue(this.pressedValues()), { injector })
         })
     }
 
@@ -333,6 +340,10 @@ implements ControlValueAccessor, NbButtonGroupContext {
 
     protected emitValue(values: T[]) {
         const state = this.valueState()
+        // The app gave a value the toggles don't show yet, e.g. ngModel's, which comes a tick late: they'll follow it.
+        if (state !== NO_VALUE && state !== this.ownValue && state !== this.appliedValue) {
+            return
+        }
         const last = state === NO_VALUE ? [] : valuesOf<T>(state)
         if (values.length === last.length && values.every((item, index) => item === last[index])) {
             return

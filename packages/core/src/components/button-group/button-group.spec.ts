@@ -1,7 +1,7 @@
 import { assert } from 'vitest'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { Component, viewChild, viewChildren, signal } from '@angular/core'
-import { FormControl, ReactiveFormsModule } from '@angular/forms'
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 
 import {
     NbButtonGroupComponent,
@@ -188,6 +188,39 @@ describe('Component: NbButtonGroup in a form', () => {
         host.plan.disable()
         await render()
         expect(toggles(0).every((toggle) => toggle.disabled || toggle.getAttribute('aria-disabled') === 'true')).toBe(true)
+    })
+})
+
+// ngModel writes its value a tick after the group starts, which mustn't count as the group's own, empty, value.
+@Component({
+    selector: 'nb-button-group-model-test',
+    template: `
+    <nb-button-group [(ngModel)]="priority">
+      <button nbButtonToggle value="low">Low</button>
+      <button nbButtonToggle value="medium">Medium</button>
+    </nb-button-group>
+  `,
+    imports: [NbButtonGroupComponent, NbButtonToggleDirective, FormsModule]
+})
+export class NbButtonGroupModelTestComponent {
+    priority = 'medium'
+}
+
+describe('Component: NbButtonGroup with ngModel', () => {
+    it('should press the toggle of the starting value, and keep the value', async () => {
+        TestBed.configureTestingModule({ imports: [NbButtonGroupModelTestComponent], providers: [provideNbTheme()] })
+        const fixture = TestBed.createComponent(NbButtonGroupModelTestComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const pressed = Array.from(fixture.nativeElement.querySelectorAll('[nbButtonToggle]') as NodeListOf<HTMLElement>)
+            .filter((toggle) => toggle.getAttribute('aria-pressed') === 'true')
+            .map((toggle) => toggle.textContent?.trim())
+        expect(pressed).toEqual(['Medium'])
+        expect(fixture.componentInstance.priority).toBe('medium')
+        fixture.destroy()
     })
 })
 
