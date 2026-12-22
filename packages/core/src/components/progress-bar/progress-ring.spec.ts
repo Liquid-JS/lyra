@@ -1,5 +1,8 @@
+/// <reference types="@vitest/browser-playwright" />
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+
+import { cdp } from 'vitest/browser'
 
 import { NbProgressBarComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
@@ -66,5 +69,19 @@ describe('nb-progress-bar ring', () => {
         await fixture.whenStable()
         expect(host.getAttribute('aria-valuenow')).toBe('80')
         expect(element('.ring .progress-ring').style.getPropertyValue('--nb-progress')).toBe('80')
+    })
+
+    it('should move a bar and a ring to a new value at once with reduced motion', async () => {
+        const reduced = (on: boolean) => cdp().send('Emulation.setEmulatedMedia', {
+            features: [{ name: 'prefers-reduced-motion', value: on ? 'reduce' : '' }]
+        })
+        await reduced(true)
+        try {
+            expect(getComputedStyle(element('.bar .progress-value')).transitionDuration).toBe('0s')
+            expect(getComputedStyle(element('.ring .progress-ring')).transitionDuration).toBe('0s')
+        } finally {
+            await reduced(false)
+        }
+        expect(getComputedStyle(element('.bar .progress-value')).transitionDuration).not.toBe('0s')
     })
 })

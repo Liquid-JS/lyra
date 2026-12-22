@@ -13,12 +13,20 @@
             font-family: nb-theme(progress-bar-text-font-family);
             transition-duration: nb-theme(progress-bar-animation-duration);
             transition-property: width, background-color;
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
         }
 
         .progress-ring {
             font-family: nb-theme(progress-bar-text-font-family);
             color: nb-theme(progress-bar-ring-text-color);
             transition: --nb-progress nb-theme(progress-bar-animation-duration);
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
         }
     }
 
