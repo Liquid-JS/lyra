@@ -505,6 +505,21 @@ $nb-mapping: (
     search-info-text-font-weight: text-subtitle-font-weight,
     search-info-text-line-height: text-subtitle-line-height,
     toastr-offset: 0,
+    // A toast's width (e.g. `fit-content`, as wide as its text), within its least (a length) and most; its margin, from
+    // the other toasts and the screen's edges besides `toastr-offset`.
+    toastr-width: 27.125rem,
+    toastr-min-width: 0,
+    toastr-max-width: 100%,
+    toastr-margin: 0.5rem,
+    // Where its message goes: `auto`, under the title with an icon and beside it without; `below` the title; or
+    // `inline`, on the title's line, both cut short with an ellipsis. Its actions: on a line of their own at the
+    // `bottom`, or at the `end` of the message's line while the title and the message fit beside them, and otherwise
+    // under the message, at the end.
+    toastr-message-position: auto,
+    toastr-actions-position: bottom,
+    // How a toast comes and goes: it slides in from the screen's edge (`slide`), rises a little from it and fades
+    // (`rise`), or fades (`fade`), over its enter and leave animations' duration.
+    toastr-animation: slide,
     toastr-border-style: solid,
     toastr-border-width: 1px,
     toastr-border-radius: border-radius,

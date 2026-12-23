@@ -310,6 +310,26 @@ describe('toastr motion', () => {
         expect(from('end-toast')).toBe('translateX(110%)')
     })
 
+    it('should rise a toast from the screen\'s edge, or fade it, by toastr-animation', async () => {
+        const first = async (animation: string) => {
+            document.body.style.setProperty('--toastr-animation', animation)
+            const [running] = await show()
+            const [hidden] = (running?.effect as KeyframeEffect | undefined)?.getKeyframes() ?? []
+            TestBed.resetTestingModule()
+            return hidden
+        }
+        const rise = await first('rise')
+        // At the top, from above, by half its height as its box opens from none.
+        expect(rise?.['opacity']).toBe('0')
+        expect(rise?.['transform']).toMatch(/^translateY\(calc\(-[1-9][\d.]*px\)\)$/)
+        const fade = await first('fade')
+        expect(fade?.['opacity']).toBe('0')
+        expect(fade?.['transform']).toBe('none')
+        const slide = await first('slide')
+        expect(slide?.['opacity']).toBeUndefined()
+        expect(slide?.['transform']).toBe('translateX(110%)')
+    })
+
     it('should show a toast at once with a duration of 0', async () => {
         document.body.style.setProperty('--toastr-enter-animation-duration', '0s')
         expect(await show()).toEqual([])

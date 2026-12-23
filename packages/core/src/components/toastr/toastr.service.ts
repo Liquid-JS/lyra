@@ -305,10 +305,38 @@ export class NbToastrContainerRegistry {
  * it out.
  * @stacked-example(Has icon, toastr/toastr-icon.component)
  *
- * `actions` - buttons under the message, e.g. to undo what the toast tells about. The toast closes after an action
+ * `actions` - buttons under the message (or at its end, by the theme), e.g. to undo what the toast tells about. The toast closes after an action
  * (unless it sets `close: false`); an action that returns a promise shows a loading button until it completes. The
  * toast's timer is paused while the focus is in it, or an action runs.
  * @stacked-example(Actions, toastr/toastr-actions.component)
+ *
+ * ### Layout
+ *
+ * The theme lays toasts out, e.g. as a platform's snackbars, with no CSS of the app's own:
+ *
+ * - `toastr-width` (by default `27.125rem`), within `toastr-min-width` and `toastr-max-width`: `fit-content` makes a
+ *   toast as wide as its text; `toastr-margin` keeps toasts apart and from the screen's edges;
+ * - `toastr-message-position`: `auto`, under the title with an icon and beside it without; `below` the title; or
+ *   `inline`, on one line with the title, both cut short with an ellipsis;
+ * - `toastr-actions-position`: on a line of their own at the `bottom`, or at the `end` of the message's line, while
+ *   the title and the message fit beside them, and otherwise under the message, at the end;
+ * - `toastr-animation`: toasts `slide` in from the screen's edge, `rise` a little from it and fade, or `fade`.
+ *
+ * ```scss
+ * $nb-themes: nb-register-theme(
+ *   (
+ *     toastr-width: fit-content,
+ *     toastr-max-width: 36rem,
+ *     toastr-message-position: inline,
+ *     toastr-actions-position: end,
+ *     toastr-animation: rise,
+ *   ),
+ *   default,
+ *   default
+ * );
+ * ```
+ *
+ * The toast's own layout rules are weaker than an app's, so a theme's CSS for its parts wins over them.
  * @playground
  * ```html
  * <button nbButton (click)="toastrService.show('Your changes were saved.', 'Saved', options())">Show a toast</button>

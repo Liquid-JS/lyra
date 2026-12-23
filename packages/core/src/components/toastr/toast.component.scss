@@ -1,68 +1,137 @@
 @use "../../styles/theming" as *;
 
-:host {
+// The toast's layout, each rule in :where() so a theme's or a look's own CSS outweighs it. The theme's toastr-*
+// variables lay it out otherwise: its size and margin (in the toast's theme), and where its message and actions go.
+:where(:host) {
     display: flex;
     align-items: center;
-
-    // As wide as 25rem of content in the default padding and border, whatever a theme's are; never wider than its
-    // container, which stays inside the window, less the toast's margins.
     box-sizing: border-box;
-    width: 27.125rem;
-    max-width: calc(100% - 1rem);
-    margin: 0.5rem;
-
-    // The page's direction, not the title's: it takes the direction of its text.
-    .title {
-        @include nb-ltr(margin-right, 0.25rem);
-        @include nb-rtl(margin-left, 0.25rem);
-    }
-
-    &.default,
-    &:not(.has-icon) {
-        .content-container {
-            display: flex;
-            flex-direction: row;
-        }
-    }
-
-    &.destroy-by-click {
-        cursor: pointer;
-    }
-
-    // Actions go on a line of their own under the message, at the end of the toast.
-    &.has-actions .content-container {
-        flex: 1;
-        flex-wrap: wrap;
-        min-width: 0;
-    }
-
-    .actions {
-        display: flex;
-        flex-basis: 100%;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 0.5rem;
-        margin-top: 0.5rem;
-    }
-
-    &.has-close-button {
-        position: relative;
-    }
-
-    // The toast's icon; buttons size their own.
-    .icon-container nb-icon {
-        font-size: 2.5rem;
-    }
-
-    .icon-container svg {
-        width: 2.5rem;
-        height: 2.5rem;
-    }
 }
 
-// Outside :host so an app theme can override it without out-specifying the host attribute.
-.close-button {
+// The page's direction, not the title's: it takes the direction of its text.
+:where(:host) :where(.title) {
+    @include nb-ltr(margin-right, 0.25rem);
+    @include nb-rtl(margin-left, 0.25rem);
+}
+
+// Without an icon, the title and the message share a line (`toastr-message-position: auto`).
+:where(:host(.default), :host(:not(.has-icon))) :where(.text) {
+    display: flex;
+    flex-direction: row;
+}
+
+:where(:host(.destroy-by-click)) {
+    cursor: pointer;
+}
+
+// Actions go on a line of their own under the message, at the end of the toast (`toastr-actions-position: bottom`).
+:where(:host(.has-actions)) :where(.content-container) {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+:where(:host(.has-actions)) :where(.text) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+:where(.actions) {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+:where(:host(.has-close-button)) {
+    position: relative;
+}
+
+// The toast's icon; buttons size their own.
+:where(.icon-container nb-icon) {
+    font-size: 2.5rem;
+}
+
+:where(.icon-container svg) {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+:where(.close-button) {
     position: absolute;
     top: 0.25rem;
     inset-inline-end: 0.25rem;
+}
+
+// `toastr-message-position: below`: the message under the title, with an icon or without.
+@container style(--toastr-message-position: below) {
+    :where(.text) {
+        display: block;
+    }
+}
+
+// `toastr-message-position: inline`: the title and the message on one line, cut short with an ellipsis.
+@container style(--toastr-message-position: inline) {
+    :where(.content-container) {
+        flex: 1;
+        min-width: 0;
+    }
+
+    :where(.text) {
+        display: flex;
+        align-items: baseline;
+        min-width: 0;
+    }
+
+    :where(.title, .message) {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    :where(.title) {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    :where(.message) {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+// `toastr-actions-position: end`: the actions beside the title and the message, centred on them, while those fit
+// beside them, so a short notification keeps to one line; otherwise under the message, at the end, so the text has the
+// toast's width. `toastr-message-position` lays the title and the message out.
+@container style(--toastr-actions-position: end) {
+    :where(.content-container) {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        min-width: 0;
+    }
+
+    :where(.text) {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    :where(.actions) {
+        flex: none;
+        flex-wrap: nowrap;
+        margin: 0;
+        margin-inline-start: auto;
+    }
+}
+
+// An inline message cuts itself short instead, so the actions always stay on its line.
+@container style(--toastr-actions-position: end) and style(--toastr-message-position: inline) {
+    :where(.content-container) {
+        flex-wrap: nowrap;
+    }
 }

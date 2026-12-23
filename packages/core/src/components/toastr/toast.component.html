@@ -4,9 +4,13 @@
 </div>
 }
 <div class="content-container">
-    <span class="title subtitle"
-        dir="auto">{{ toast().title }}</span>
-    <div class="message"><span dir="auto">{{ toast().message }}</span></div>
+    <div class="text">
+        @if (toast().title) {
+        <span class="title subtitle"
+            dir="auto">{{ toast().title }}</span>
+        }
+        <div class="message"><span dir="auto">{{ toast().message }}</span></div>
+    </div>
     @if (actions().length) {
     <div class="actions">
         @for (action of actions(); track action) {

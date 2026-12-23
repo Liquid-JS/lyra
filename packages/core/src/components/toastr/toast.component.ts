@@ -26,10 +26,18 @@ declare const $localize: NbLocalize
 /**
  * A toast, as `NbToastrService` shows it. A `danger` or `warning` toast is a live `alert`, announced at once; the
  * others are a polite `status`. Its auto-dismiss timer pauses while the focus is in it, an action runs, or (with
- * `pauseOnHover`) the pointer is over it.
+ * `pauseOnHover`) the pointer is over it. The theme lays it out: its width, where its message and actions go, and how
+ * it comes and goes; its own layout rules are weaker than an app's CSS.
  *
  * @styles
  *
+ * toastr-width:
+ * toastr-min-width:
+ * toastr-max-width:
+ * toastr-margin:
+ * toastr-message-position:
+ * toastr-actions-position:
+ * toastr-animation:
  * toastr-border-style:
  * toastr-border-width:
  * toastr-border-radius:

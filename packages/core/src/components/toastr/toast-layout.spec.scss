@@ -1,0 +1,20 @@
+// The default theme's icons and toasts, which specs don't load otherwise, and a look's own rules for them.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "../icon/icon.component.theme" as icon;
+@use "toast.component.theme" as toast;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include icon.nb-icon-theme;
+    @include toast.nb-toast-theme;
+}
+
+// A look's structure CSS, which outweighs the toast's own layout.
+.toast-layout-look .toastr-overlay-container nb-toast .actions {
+    margin-top: 3px;
+}
+
+.toast-layout-look .toastr-overlay-container nb-toast .content-container {
+    flex-direction: column;
+}

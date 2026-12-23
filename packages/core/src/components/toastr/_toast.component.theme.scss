@@ -3,6 +3,19 @@
 
 @mixin nb-toast-theme() {
     nb-toast {
+        // As wide as `toastr-width`, within its least and most, and never wider than its container, which stays inside
+        // the window. The least is a length rather than a percentage, so a toast as wide as its text still makes its
+        // container that wide; on a screen narrower than it, the screen's width less the margins is.
+        width: nb-theme(toastr-width);
+        min-width:
+            min(
+                #{nb-theme(toastr-min-width)},
+                calc(100vw - #{$safe-left} - #{$safe-right} - 2 * #{nb-theme(toastr-margin)})
+            );
+        max-width: min(#{nb-theme(toastr-max-width)}, 100%);
+
+        // Its margin from the screen's sides is its container's, which its width then counts, wherever it keeps to.
+        margin: nb-theme(toastr-margin) 0;
         border-style: nb-theme(toastr-border-style);
         border-width: nb-theme(toastr-border-width);
         border-radius: nb-theme(toastr-border-radius);
@@ -73,13 +86,36 @@
         z-index: 1041;
     }
 
-    // The toasts' distance from the screen's edges, besides their own margin, e.g. below a fixed header, and from a
-    // phone's notch and home bar; the toasts narrow to fit inside it on a phone.
+    // The toasts' distance from the screen's edges besides their own margin, e.g. below a fixed header, and from a
+    // phone's notch and home bar; the toasts narrow to fit inside it on a phone. Only the toasts take the pointer, not
+    // the room between and beside them.
     .toastr-overlay-container nb-toastr-container {
         display: block;
         box-sizing: border-box;
-        max-width: calc(100vw - #{$safe-left} - #{$safe-right});
-        margin: $safe-top $safe-right $safe-bottom $safe-left;
+        max-width: calc(100vw - #{$safe-left} - #{$safe-right} - 2 * #{nb-theme(toastr-margin)});
+        margin:
+            $safe-top calc(#{$safe-right} + #{nb-theme(toastr-margin)}) $safe-bottom
+            calc(#{$safe-left} + #{nb-theme(toastr-margin)});
         padding: nb-theme(toastr-offset);
+        pointer-events: none;
+
+        > nb-toast {
+            pointer-events: auto;
+        }
+    }
+
+    // Toasts narrower than their container, e.g. as wide as their text beside a wider one, keep to the screen's side
+    // they're at, or its centre.
+    nb-toastr-container.align-right > nb-toast {
+        margin-left: auto;
+    }
+
+    nb-toastr-container.align-left > nb-toast {
+        margin-right: auto;
+    }
+
+    nb-toastr-container.align-center > nb-toast {
+        margin-right: auto;
+        margin-left: auto;
     }
 }
