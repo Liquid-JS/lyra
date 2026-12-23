@@ -301,6 +301,16 @@ implements ControlValueAccessor, NbButtonGroupContext {
             })
         }
 
+        // Without NbButtonToggleDirective in the component's imports, `nbButtonToggle` is a plain attribute: the group's
+        // buttons show, but don't press, with no error.
+        if (typeof ngDevMode === 'undefined' || ngDevMode) {
+            afterNextRender(() => {
+                if (!this.toggles().length && this.hostElement.nativeElement.querySelector('[nbButtonToggle]')) {
+                    console.warn('nb-button-group: nbButtonToggle has no effect without NbButtonToggleDirective in the component\'s imports.')
+                }
+            })
+        }
+
         // The app's value presses the toggles with its values, and only those.
         effect(() => {
             const state = this.valueState()
