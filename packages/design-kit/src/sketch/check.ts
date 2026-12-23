@@ -1,6 +1,6 @@
 import sketch = require('sketch')
 
-import type { CheckFinding, CheckOptions, CheckRow, KitCheck } from '../kit.ts'
+import { CHECK_KIND_ORDER as KIND_ORDER, type CheckFinding, type CheckOptions, type CheckRow, type KitCheck, type StoredCheck } from '../kit.ts'
 import { cssNameOf, ownClassOf } from '../names.ts'
 import { childrenOf, fileFormatOf, hexOf, isLocal, isLogo, isMirroredBoard, openDocument, readSetting, shownText, unmirrored } from './document.ts'
 import type { FileLayer } from './file-format.ts'
@@ -1540,37 +1540,13 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
     // Every finding, for whoever builds the design, e.g. an agent, in the document's settings, and the rows the Check
     // page lists them in, the same thing on several boards once.
     const rows = [...new Set(findings.map((finding) => finding.kind))].flatMap((kind) => rowsOf(findings.filter((finding) => finding.kind === kind)))
-    const stored: StoredCheck = { counts, total: findings.length, rows, findings, checked: new Date().toISOString() }
+    // Each board's layers, counted as a saved file's are, so a report from the file can tell a board changed since.
+    const layersIn = (layer: { layers?: unknown[] }): number =>
+        1 + ((layer.layers ?? []) as Array<{ layers?: unknown[] }>).reduce((sum, child) => sum + layersIn(child), 0)
+    const checkedBoards = Object.fromEntries(boards.map((board) => [board.id, { name: board.name, layers: layersIn(board as { layers?: unknown[] }) }]))
+    const stored: StoredCheck = { counts, total: findings.length, rows, findings, checked: new Date().toISOString(), boards: checkedBoards }
     sketch.Settings.setDocumentSettingForKey(doc, 'lyra-check', stored)
     return pageOf(stored, options)
-}
-
-/** The kinds of findings in the order the Check page lists them: what may be a slip, then the design's own. */
-const KIND_ORDER = [
-    'Colour',
-    'Text without a style',
-    'Missing text size',
-    'Text by size',
-    'Page padding',
-    'Detached',
-    'Changed symbol',
-    'Instance style',
-    'No name',
-    'Own colour variable',
-    'Own component',
-    'Composed',
-    'Chart',
-    'Own text style',
-    'Own drawing'
-]
-
-/** A check's findings as the document keeps them, with the rows its Check page lists them in. */
-interface StoredCheck {
-    counts: Record<string, number>
-    total: number
-    rows: CheckRow[]
-    findings: CheckFinding[]
-    checked: string
 }
 
 /**

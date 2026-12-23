@@ -660,6 +660,36 @@ export interface TypographyData {
     categories: Array<{ category: string, prefix: string, label: string, family: string, size: number, lineHeight: number, weight: number }>
 }
 
+/** The kinds of findings in the order the Check page lists them: what may be a slip, then the design's own. */
+export const CHECK_KIND_ORDER: ReadonlyArray<string> = [
+    'Colour',
+    'Text without a style',
+    'Missing text size',
+    'Text by size',
+    'Page padding',
+    'Detached',
+    'Changed symbol',
+    'Instance style',
+    'No name',
+    'Own colour variable',
+    'Own component',
+    'Composed',
+    'Chart',
+    'Own text style',
+    'Own drawing'
+]
+
+/** A check's findings as the document keeps them, in its `lyra-check` setting, with the rows its Check page lists them in. */
+export interface StoredCheck {
+    counts: Record<string, number>
+    total: number
+    rows: CheckRow[]
+    findings: CheckFinding[]
+    checked: string
+    /** The boards checked, by ID, with their names and how many layers each held, to tell one changed since. */
+    boards?: Record<string, { name: string, layers: number }>
+}
+
 /** Findings that are the same thing, e.g. a logo on every screen, as the Check page lists them once. */
 export interface CheckRow {
     kind: string

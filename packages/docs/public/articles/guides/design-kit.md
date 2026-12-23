@@ -40,7 +40,8 @@ notices for Eva Icons and Nebular, which the kit's icons and components come fro
     need, as [Design with it](#design-with-it) says. `lyra-kit.json` names a component's starters and symbols, e.g.
     `jq -r '.components.alert | (.starters, .symbols) | keys[]' lyra-kit.json`.
 4.  Compose cards, lists and tables from their parts, as [Compose your screens](#compose-your-screens) says.
-5.  Apply the theme in the design, and run **Lyra › Check design**: it lists what's the design's own.
+5.  Apply the theme in the design, and run **Lyra › Check design**: it lists what's the design's own. Save the design
+    after it: the file keeps the check, which `theme-files.mjs` writes out for whoever builds it without Sketch.
 
 Read the sections below as you need them. Note how each screen is reached, e.g. from which tab or button, where the
 design doesn't show it: the app's flows need it.

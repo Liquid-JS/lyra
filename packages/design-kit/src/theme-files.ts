@@ -2,6 +2,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 
+import { changedBoards, checkJson, checkMarkdown } from './check-report.ts'
+import type { StoredCheck } from './kit.ts'
 import { cssNameOf, ownClassOf } from './names.ts'
 import { weightOfFace } from './sketch/theme/values.ts'
 
@@ -119,6 +121,32 @@ function readDocument(file: string): FileDocument {
         throw new Error(`${file} has no document.json, as a saved .sketch file has.`)
     }
     return JSON.parse(document.toString('utf8')) as FileDocument
+}
+
+/** A layer as a saved page holds it, with the layers it holds. */
+interface FileLayer {
+    do_objectID: string
+    layers?: FileLayer[]
+}
+
+/** Each board's, i.e. each page's top layer's, count of layers, itself among them, by ID, as the kit's check counts them. */
+function boardLayers(file: string): Record<string, number> {
+    const layersIn = (layer: FileLayer): number => 1 + (layer.layers ?? []).reduce((sum, child) => sum + layersIn(child), 0)
+    const pages = readZipEntries(readFileSync(file), (name) => name.startsWith('pages/') && name.endsWith('.json'))
+    return Object.fromEntries(
+        [...pages.values()].flatMap((page) => ((JSON.parse(page.toString('utf8')) as { layers?: FileLayer[] }).layers ?? []).map((board) => [board.do_objectID, layersIn(board)]))
+    )
+}
+
+/** The check a design records, as the kit's check stored it, if it was checked. */
+function recordedCheck(document: FileDocument): StoredCheck | undefined {
+    for (const settings of Object.values(document.userInfo ?? {})) {
+        const value = settings['lyra-check']
+        if (value) {
+            return (typeof value === 'string' ? JSON.parse(value) : value) as StoredCheck
+        }
+    }
+    return undefined
 }
 
 /**
@@ -354,7 +382,10 @@ function recordedTheme(file: string, document = readDocument(file)): RecordedThe
  * theme, the Sass theme of its own and the variables as JSON, named by the theme's ID, e.g. `acme-theme.css`; the
  * design's own colour variables as custom properties, `acme-colours.css`, and its own text styles as classes,
  * `acme-typography.css`, where it has any; it names the fonts the app loads for
- * it, in the CSS and the JSON, and on the console. It reads the saved `.sketch` file, so Sketch needn't run, e.g. for a developer or an agent handed the design:
+ * it, in the CSS and the JSON, and on the console. The design's last check, if it was checked, goes to
+ * `acme-check.md` and `acme-check.json`, with the boards that gained or lost layers since; a design without a theme gets
+ * those alone, named after its file. It reads the saved `.sketch` file, so Sketch needn't run, e.g. for a developer or an
+ * agent handed the design:
  *
  * ```sh
  * node theme-files.mjs "Design.sketch" src/theme
@@ -366,7 +397,20 @@ function main(file: string | undefined, outDir = '.') {
         process.exit(1)
     }
     const document = readDocument(file)
-    const theme = recordedTheme(file, document)
+    const check = recordedCheck(document)
+    let theme: RecordedTheme
+    try {
+        theme = recordedTheme(file, document)
+    } catch (error) {
+        if (!check) {
+            throw error
+        }
+        mkdirSync(outDir, { recursive: true })
+        const id = basename(file).replace(/\.sketch$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design'
+        console.log(`${basename(file)}: ${(error as Error).message}`)
+        writeCheck(file, outDir, id, check)
+        return
+    }
     mkdirSync(outDir, { recursive: true })
     const written: { json: string, css: string, scss: string, colours?: string, typography?: string } = {
         json: join(outDir, `${theme.id}-theme.json`),
@@ -398,6 +442,22 @@ function main(file: string | undefined, outDir = '.') {
         console.log(`Load these fonts in the app, as Lyra ships none: ${line}\nFrom Google Fonts, if they're there: ${googleFonts}`)
     }
     typography?.notes.forEach((note) => console.log(note))
+    if (check) {
+        writeCheck(file, outDir, theme.id, check, { name: theme.name, id: theme.id, base: theme.base })
+    } else {
+        console.log(`${basename(file)} records no check: run Lyra › Check design, or the kit's check script, and save it, for the check's files.`)
+    }
+}
+
+/** Writes a design's check, as `<id>-check.md` and `<id>-check.json`, and says so, and which boards changed since. */
+function writeCheck(file: string, outDir: string, id: string, check: StoredCheck, theme?: { name: string, id: string, base: string }) {
+    const meta = { design: basename(file), theme, boardsNow: boardLayers(file) }
+    const markdown = join(outDir, `${id}-check.md`)
+    const json = join(outDir, `${id}-check.json`)
+    writeFileSync(markdown, checkMarkdown(check, meta))
+    writeFileSync(json, checkJson(check, meta))
+    const changed = changedBoards(check, meta.boardsNow)
+    console.log(`Check of ${check.checked.slice(0, 10)}: ${check.total} findings → ${markdown}, ${json}${changed.length ? `\nThese boards gained or lost layers since: ${changed.join(', ')}; check the design again and save it.` : ''}`)
 }
 
 main(process.argv[2], process.argv[3])
