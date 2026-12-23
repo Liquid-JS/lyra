@@ -27,6 +27,9 @@ describe('Button focus tint', () => {
     // The box shadow of a button focused from the keyboard.
     const focusShadow = async (selector: string) => {
         const button = element.querySelector(selector) as HTMLElement
+        // Hovered, a button drops its tint; the pointer may be anywhere another spec left it.
+        await userEvent.unhover(button)
+        expect(button.matches(':hover')).toBe(false)
         await userEvent.keyboard('{Shift}')
         button.focus()
         expect(button.matches(':focus-visible')).toBe(true)

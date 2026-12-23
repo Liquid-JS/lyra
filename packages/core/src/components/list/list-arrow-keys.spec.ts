@@ -1,5 +1,6 @@
 import { Component, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
+import { userEvent } from 'vitest/browser'
 import {
     NbListComponent,
     NbListItemComponent,
@@ -65,6 +66,8 @@ describe('NbListComponent with arrowKeys', () => {
 
     it('should move between the items with the arrow keys, Home and End, without wrapping', async () => {
         link('Annual report').focus()
+        // A real key, so the browser shows the focus ring however the specs before this one left it.
+        await userEvent.keyboard('{Shift}')
         expect(press('ArrowDown').defaultPrevented).toBe(true)
         expect(document.activeElement).toBe(link('Budget'))
         press('ArrowDown')

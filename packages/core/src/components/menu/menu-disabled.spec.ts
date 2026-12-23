@@ -78,9 +78,11 @@ describe('NbMenuItem disabled', () => {
     it('should send no click or select events and change nothing for a disabled item', async () => {
         const events = new Array<string>()
         const service = TestBed.inject(NbMenuService)
-        service.onItemClick().subscribe((bag: NbMenuBag) => events.push(`click ${bag.item.title}`))
-        service.onItemSelect().subscribe((bag: NbMenuBag) => bag.tag === 'disabled' && events.push(`select ${bag.item.title}`))
-        service.onSubmenuToggle().subscribe((bag: NbMenuBag) => events.push(`toggle ${bag.item.title}`))
+        // The service's events come from every menu, and its toggles replay the last one, so only this menu's count.
+        const record = (kind: string) => (bag: NbMenuBag) => bag.tag === 'disabled' && events.push(`${kind} ${bag.item.title}`)
+        service.onItemClick().subscribe(record('click'))
+        service.onItemSelect().subscribe(record('select'))
+        service.onSubmenuToggle().subscribe(record('toggle'))
 
         for (const title of ['Reports', 'Help', 'Archive', 'Show hidden', 'Projects', 'Team']) {
             link(title).click()

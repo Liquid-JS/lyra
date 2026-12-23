@@ -65,7 +65,18 @@ describe('NbSplitButtonComponent', () => {
         return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius, style.borderBottomLeftRadius]
     }
 
-    afterEach(() => fixture.destroy())
+    // nb-layout sets the document's direction, which another spec's layout may have left; the host's own is the only
+    // one here, as `[dir=ltr]` on an ancestor would match in its RTL too.
+    let documentDir = ''
+    beforeEach(() => {
+        documentDir = document.documentElement.dir
+        document.documentElement.removeAttribute('dir')
+    })
+
+    afterEach(() => {
+        fixture.destroy()
+        document.documentElement.dir = documentDir
+    })
 
     it('should keep the app\'s button as it is, the menu button after it', async () => {
         await create()
