@@ -4,6 +4,7 @@ import { NavigationStart, Router, UrlTree } from '@angular/router'
 import { filter, takeUntil } from 'rxjs/operators'
 
 import { NB_DOCUMENT } from '../../theme.options'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { nbSwipeToDismiss } from '../shared/swipe-to-dismiss'
 import { setComponentContext } from '../component-context'
 import { NbEscapeStack } from '../escape-stack'
@@ -12,10 +13,19 @@ import { NbGlobalPositionStrategy, NbPositionBuilderService } from '../cdk/overl
 import { NbOverlayService } from '../cdk/overlay/overlay-service'
 import { NbGlobalPosition, NbPositionHelper } from '../cdk/overlay/position-helper'
 import { animateDialog } from './dialog-animation'
-import { NbConfirmDialogComponent, NbConfirmDialogOptions } from './confirm-dialog.component'
+import {
+    NbAskDialogOptions,
+    NbConfirmDialogComponent,
+    nbConfirmDialogDefaults,
+    NbConfirmDialogOptions,
+    NbDialogResponse
+} from './confirm-dialog.component'
 import { NbDialogContainerComponent } from './dialog-container'
 import { NbDialogRef } from './dialog-ref'
 import { NB_BASE_DIALOG_CONFIG, NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
+
+/** @internal */
+declare const $localize: NbLocalize
 
 /**
  * Opens dialogs: a component or a template over the page, centred by default, with a backdrop that makes it modal.
@@ -156,11 +166,30 @@ import { NB_BASE_DIALOG_CONFIG, NB_DIALOG_CONFIG, NbDialogConfig } from './dialo
  * button the focus, so Enter presses it. `icon` shows an icon before the title.
  * @stacked-example(Confirm buttons, dialog/dialog-confirm-buttons.component)
  *
+ * `destructive: true` marks an action that destroys something, e.g. deleting: the confirm button takes the
+ * `destructiveStatus` of `provideNbConfirmDialog` (`danger` unless set; a platform look's may differ, e.g. Windows draws
+ * it in the accent), and `focusedButton: 'auto'` focuses Cancel for it, so Enter doesn't destroy anything by mistake,
+ * and the confirm button otherwise. `focusedButton: 'none'` focuses the dialog itself, so Enter presses neither. The
+ * focused button has the `response-default` class, which a theme may tint as its platform's default button.
+ *
  * Set their defaults, e.g. a platform's button order, or the button texts to translate them, with
  * `provideNbConfirmDialog`:
  * ```ts
- * provideNbConfirmDialog({ buttonOrder: 'confirm-first', buttonLayout: 'fill' })
+ * provideNbConfirmDialog({ buttonOrder: 'confirm-first', buttonLayout: 'fill', focusedButton: 'auto' })
  * ```
+ *
+ * ### Questions
+ *
+ * `ask` asks a question with any number of responses, e.g. "Save", "Don't save" and "Cancel", and resolves to the
+ * value of the one chosen, or `undefined` when the dialog closes otherwise, e.g. with Escape. Each response has a
+ * `role`: `confirm` carries out what the dialog asks, `destructive` does so by destroying something, `cancel` leaves
+ * things as they were, and `other` is any other choice. The roles place the buttons: with `confirm-first`, the
+ * confirming response (the first `confirm` one, or else the first `destructive` one), then the others as given, then
+ * Cancel; `cancel-first` is the reverse. They style them too, by the `provideNbConfirmDialog` options: the confirming
+ * button takes `confirmAppearance`, the others `cancelAppearance`; a `confirm` response takes `status`, a `destructive`
+ * one `destructiveStatus`, the others `cancelStatus`, unless a response gives its own. A response's `action` runs
+ * before it resolves, as `confirm`'s does. Each button has the `response-<role>` class, e.g. `response-cancel`.
+ * @stacked-example(Questions, dialog/dialog-ask.component)
  * @playground
  * ```html
  * <ng-template #dialog let-ref="dialogRef">
@@ -207,6 +236,10 @@ export class NbDialogService {
     protected readonly router = inject(Router, { optional: true })
     protected readonly positionHelper = inject(NbPositionHelper)
     protected readonly escapeStack = inject(NbEscapeStack)
+    protected readonly confirmTexts = injectNbTexts('confirmDialog', () => ({
+        confirm: $localize`:@@nb.confirmDialog.confirm:Confirm`,
+        cancel: $localize`:@@nb.confirmDialog.cancel:Cancel`
+    }))
     // Started with the service, so that a dialog knows whether a click, a tap or a key opened it.
     protected readonly inputModality = inject(InputModalityDetector)
 
@@ -220,7 +253,7 @@ export class NbDialogService {
      */
     open<T, R = unknown>(content: Type<T> | TemplateRef<T>,
         userConfig: Partial<NbDialogConfig<Partial<T> | string>> = {}): NbDialogRef<T, R> {
-        const config = new NbDialogConfig<Partial<T> | string>({ ...this.baseConfig?.(), ...this.globalConfig, ...userConfig })
+        const config = this.resolveConfig(userConfig)
         const overlayRef = this.createOverlay(config)
         const dialogRef = new NbDialogRef<T, R>(overlayRef, !!config.sheet)
         // The dialog takes Escape while it's on top, before its content adds what it opens, e.g. a popover, above it. One
@@ -252,7 +285,7 @@ export class NbDialogService {
      *   title: 'Delete the invoice?',
      *   message: "It can't be restored.",
      *   confirmText: 'Delete',
-     *   status: 'danger',
+     *   destructive: true,
      *   action: () => this.invoices.delete(id),
      * });
      * ```
@@ -261,18 +294,86 @@ export class NbDialogService {
      * @param userConfig the dialog's config, as `open()` takes it, e.g. `{ position: 'top', positionOffset: '6rem' }`
      */
     confirm(options: NbConfirmDialogOptions, userConfig: Partial<NbDialogConfig> = {}): Promise<boolean | undefined> {
+        const defaults = nbConfirmDialogDefaults(this.contentInjector(userConfig))
+        const texts = this.confirmTexts()
+        return this.ask<boolean>({
+            title: options.title,
+            message: options.message,
+            icon: options.icon,
+            buttonOrder: options.buttonOrder,
+            buttonLayout: options.buttonLayout,
+            focusedButton: options.focusedButton,
+            responses: [
+                {
+                    value: false,
+                    text: options.cancelText ?? defaults.cancelText ?? texts.cancel,
+                    role: 'cancel',
+                    status: options.cancelStatus,
+                    appearance: options.cancelAppearance
+                },
+                {
+                    value: true,
+                    text: options.confirmText ?? defaults.confirmText ?? texts.confirm,
+                    role: options.destructive ? 'destructive' : 'confirm',
+                    status: options.status,
+                    appearance: options.confirmAppearance,
+                    action: options.action
+                }
+            ]
+        }, userConfig)
+    }
+
+    /**
+     * Asks a question with any number of responses, e.g. "Save", "Don't save" and "Cancel"; resolves to the `value` of
+     * the one chosen, once its `action`, if it has one, completes, or to `undefined` when the dialog closes otherwise,
+     * e.g. with Escape, as `confirm` does. Each response's `role` places its button and styles it, following the
+     * `provideNbConfirmDialog` options, as `confirm`'s buttons do.
+     *
+     * ```ts
+     * const answer = await this.dialogService.ask({
+     *   title: 'Save the changes to the report?',
+     *   message: "Your changes will be lost if you don't save them.",
+     *   responses: [
+     *     { value: 'save', text: 'Save', role: 'confirm', action: () => this.reports.save() },
+     *     { value: 'discard', text: "Don't save", role: 'destructive' },
+     *     { value: 'cancel', text: 'Cancel', role: 'cancel' },
+     *   ],
+     * });
+     * ```
+     *
+     * @param options what it asks, and its responses: an `NbAskDialogOptions`
+     * @param userConfig the dialog's config, as `open()` takes it, e.g. `{ position: 'top' }`
+     */
+    ask<T>(options: NbAskDialogOptions<T>, userConfig: Partial<NbDialogConfig> = {}): Promise<T | undefined> {
         const ids = NbConfirmDialogComponent.nextIds()
-        const dialogRef = this.open(NbConfirmDialogComponent, {
-            // The dialog handles Escape itself, so it can ignore it while the action runs.
+        const focusedButton = options.focusedButton ?? nbConfirmDialogDefaults(this.contentInjector(userConfig)).focusedButton
+        const dialogRef = this.open<NbConfirmDialogComponent, NbDialogResponse<T>>(NbConfirmDialogComponent, {
+            // The dialog handles Escape and backdrop clicks itself, so it can ignore them while an action runs.
             closeOnEsc: false,
             closeOnBackdropClick: false,
             role: 'alertdialog',
             ariaLabelledBy: ids.titleId,
             ariaDescribedBy: options.message ? ids.messageId : undefined,
+            // With the focus on none of its buttons, the dialog takes it itself.
+            ...focusedButton === 'none' ? { autoFocus: false } : {},
             ...userConfig,
-            context: { options, ...ids }
+            context: {
+                options: options as NbAskDialogOptions<unknown>,
+                ...ids,
+                dismissOnBackdropClick: userConfig.closeOnBackdropClick ?? false
+            }
         })
-        return new Promise((resolve) => dialogRef.onClose.subscribe((answer) => resolve(typeof answer === 'boolean' ? answer : undefined)))
+        return new Promise((resolve) => dialogRef.onClose.subscribe((response) => resolve(response?.value)))
+    }
+
+    /** The config a dialog opens with: `userConfig` over the app's `provideNbDialog` options, over the base ones. */
+    protected resolveConfig<D>(userConfig: Partial<NbDialogConfig<D>>): NbDialogConfig<D> {
+        return new NbDialogConfig<D>({ ...this.baseConfig?.(), ...this.globalConfig, ...userConfig } as Partial<NbDialogConfig<D>>)
+    }
+
+    /** The injector a dialog's component gets its services from, as `createInjector` gives it. */
+    protected contentInjector(userConfig: Partial<NbDialogConfig>): Injector {
+        return userConfig.viewContainerRef?.injector ?? this.injector
     }
 
     protected createOverlay(config: NbDialogConfig): NbOverlayRef {

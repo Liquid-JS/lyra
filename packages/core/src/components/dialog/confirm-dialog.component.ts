@@ -6,12 +6,14 @@ import {
     ErrorHandler,
     inject,
     InjectionToken,
+    Injector,
     input,
     Provider,
     Signal,
     signal,
     TemplateRef
 } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { isObservable, lastValueFrom, Observable } from 'rxjs'
 
 import { NbButtonComponent } from '../button/button.component'
@@ -19,12 +21,8 @@ import { NbCardBodyComponent, NbCardComponent, NbCardFooterComponent, NbCardHead
 import { NbButtonAppearance } from '../component-appearance'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { NbIconComponent, NbIconConfig } from '../icon/icon.component'
-import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NbEscapeStack } from '../escape-stack'
 import { NbDialogRef } from './dialog-ref'
-
-/** @internal */
-declare const $localize: NbLocalize
 
 /** What `NbDialogService.confirm` asks, and its buttons. */
 export interface NbConfirmDialogOptions {
@@ -45,8 +43,14 @@ export interface NbConfirmDialogOptions {
      */
     cancelText?: string
     /**
+     * Whether confirming destroys something, e.g. deletes it: the confirm button takes the `destructive` role, so its
+     * status is the `provideNbConfirmDialog` option `destructiveStatus` (`danger` unless set) and `focusedButton: 'auto'`
+     * focuses Cancel.
+     */
+    destructive?: boolean
+    /**
      * The confirm button's status, e.g. `danger` for a destructive action. Defaults to the `provideNbConfirmDialog`
-     * option, `primary` unless set.
+     * option, `primary` unless set; with `destructive`, its `destructiveStatus`.
      */
     status?: NbComponentOrCustomStatus
     /**
@@ -79,10 +83,12 @@ export interface NbConfirmDialogOptions {
      */
     buttonLayout?: NbConfirmDialogButtonLayout
     /**
-     * The button that has the focus as the dialog opens, so Enter presses it: `cancel` (default) or `confirm`. The
-     * dialog's `autoFocus: false` leaves both without it. Defaults to the `provideNbConfirmDialog` option.
+     * The button that has the focus as the dialog opens, so Enter presses it: `cancel` (default), `confirm`, `auto`
+     * (Cancel when confirming is `destructive`, else the confirm button), or `none`, the dialog itself, so Enter presses
+     * neither, as the dialog's `autoFocus: false` does. Its button gets the `response-default` class, which a theme may
+     * tint as its platform's default button. Defaults to the `provideNbConfirmDialog` option.
      */
-    focusedButton?: NbConfirmDialogButton
+    focusedButton?: NbConfirmDialogFocus
     /**
      * Runs when the user confirms. The dialog stays open until it completes, with the confirm button loading and the
      * dialog not dismissable; if it fails, the dialog stays open so the user can retry or cancel, and the error goes to
@@ -94,13 +100,82 @@ export interface NbConfirmDialogOptions {
 /** A button of the confirm dialog. */
 export type NbConfirmDialogButton = 'cancel' | 'confirm'
 
+/**
+ * What has the focus as a confirm dialog or a question opens: the `cancel` or the `confirm` button, `auto` (Cancel when
+ * confirming is destructive, else the confirm button), or `none`, the dialog itself.
+ */
+export type NbConfirmDialogFocus = NbConfirmDialogButton | 'auto' | 'none'
+
+/**
+ * What a response does, which places its button and styles it: `confirm` carries out what the dialog asks, e.g.
+ * "Save"; `destructive` does so by destroying something, e.g. "Delete" or "Don't save"; `cancel` leaves things as
+ * they were; `other` is another choice, e.g. "Save as…".
+ */
+export type NbDialogResponseRole = 'confirm' | 'destructive' | 'cancel' | 'other'
+
+/** A response to `NbDialogService.ask`: a button, and the value the question resolves to when it's pressed. */
+export interface NbDialogResponse<T> {
+    /** What `ask` resolves to when this response is chosen. */
+    value: T
+    /** The button's text. */
+    text: string
+    /** What the response does, which places its button and styles it. */
+    role: NbDialogResponseRole
+    /**
+     * The button's status. Defaults by role to the `provideNbConfirmDialog` options: `status` for `confirm`,
+     * `destructiveStatus` for `destructive`, `cancelStatus` for the others.
+     */
+    status?: NbComponentOrCustomStatus
+    /**
+     * The button's appearance. Defaults to the `provideNbConfirmDialog` option `confirmAppearance` for the response
+     * that confirms (the first `confirm`, or else the first `destructive` one), `cancelAppearance` for the others.
+     */
+    appearance?: NbButtonAppearance
+    /**
+     * Runs when the response is chosen, as `confirm`'s `action` does: the dialog stays open until it completes, with
+     * the button loading and the dialog not dismissable; if it fails, the dialog stays open and the error goes to
+     * Angular's `ErrorHandler`.
+     */
+    action?: () => Promise<unknown> | Observable<unknown>
+}
+
+/** What `NbDialogService.ask` asks, and its responses. */
+export interface NbAskDialogOptions<T> {
+    /** The question, e.g. "Save the changes to the report?". */
+    title: string
+    /** More about the question: text, or a template for richer content. */
+    message?: string | TemplateRef<void>
+    /** An icon before the title, by name or config. Defaults to the `provideNbConfirmDialog` option. */
+    icon?: string | NbIconConfig
+    /** The responses, each a button. Their order here is the order of the ones between the confirming one and Cancel. */
+    responses: ReadonlyArray<NbDialogResponse<T>>
+    /**
+     * Which comes first: with `confirm-first`, the response that confirms, then the others as given, then Cancel;
+     * `cancel-first` (default) is the reverse. Defaults to the `provideNbConfirmDialog` option.
+     */
+    buttonOrder?: NbConfirmDialogButtonOrder
+    /** How the buttons are laid out, as for `confirm`. Defaults to the `provideNbConfirmDialog` option. */
+    buttonLayout?: NbConfirmDialogButtonLayout
+    /**
+     * What has the focus as the dialog opens, as for `confirm`: `confirm` is the response that confirms, `cancel` the
+     * first `cancel` one. Defaults to the `provideNbConfirmDialog` option.
+     */
+    focusedButton?: NbConfirmDialogFocus
+}
+
 /** Which of the confirm dialog's buttons comes first. */
 export type NbConfirmDialogButtonOrder = 'cancel-first' | 'confirm-first'
 
 /** How the confirm dialog's buttons are laid out. */
 export type NbConfirmDialogButtonLayout = 'end' | 'fill' | 'stack'
 
-export type NbConfirmDialogDefaults = Omit<NbConfirmDialogOptions, 'title' | 'message' | 'action'>
+/** The defaults `provideNbConfirmDialog` sets, for `confirm` and `ask`. */
+export interface NbConfirmDialogDefaults extends Omit<NbConfirmDialogOptions, 'title' | 'message' | 'action' | 'destructive'> {
+    /**
+     * The status of a `destructive` response's button, e.g. a `destructive` confirm button; `danger` unless set.
+     */
+    destructiveStatus?: NbComponentOrCustomStatus
+}
 
 export const NB_CONFIRM_DIALOG_DEFAULTS = new InjectionToken<NbConfirmDialogDefaults>('Lyra Confirm Dialog Defaults', {
     providedIn: 'root',
@@ -116,7 +191,8 @@ export const NB_BASE_CONFIRM_DIALOG_DEFAULTS = new InjectionToken<Signal<NbConfi
 
 /**
  * Sets the defaults of `NbDialogService.confirm`'s options other than its title, message and action, e.g. a platform's
- * button order; the texts are the `confirmDialog` texts of `NbTextsService` otherwise.
+ * button order, and the status of destructive responses; the texts are the `confirmDialog` texts of `NbTextsService`
+ * otherwise. `NbDialogService.ask` takes them too.
  */
 export function provideNbConfirmDialog(defaults: NbConfirmDialogDefaults): Provider {
     return {
@@ -128,7 +204,19 @@ export function provideNbConfirmDialog(defaults: NbConfirmDialogDefaults): Provi
 let lastConfirmDialogId = 0
 
 /**
- * The dialog `NbDialogService.confirm` opens.
+ * The confirm dialog defaults in effect where `injector` is: the app's `provideNbConfirmDialog` ones over the base
+ * ones, e.g. a platform look's.
+ *
+ * @internal
+ */
+export function nbConfirmDialogDefaults(injector: Injector): NbConfirmDialogDefaults {
+    return { ...injector.get(NB_BASE_CONFIRM_DIALOG_DEFAULTS, null)?.(), ...injector.get(NB_CONFIRM_DIALOG_DEFAULTS) }
+}
+
+/**
+ * The dialog `NbDialogService.confirm` and `NbDialogService.ask` open. Each response's button has the
+ * `response-<role>` class, e.g. `response-destructive`, and the one with the focus as it opens `response-default`,
+ * so a theme can draw them as its platform does.
  */
 @Component({
     selector: 'nb-confirm-dialog',
@@ -150,40 +238,23 @@ let lastConfirmDialogId = 0
         </nb-card-body>
       }
       <nb-card-footer class="actions" [class]="'layout-' + buttonLayout()">
-        @if (buttonOrder() === 'confirm-first') {
-          <ng-container *ngTemplateOutlet="confirmButton" />
-          <ng-container *ngTemplateOutlet="cancelButton" />
-        } @else {
-          <ng-container *ngTemplateOutlet="cancelButton" />
-          <ng-container *ngTemplateOutlet="confirmButton" />
+        @for (response of buttons(); track response) {
+          <button
+            nbButton
+            type="button"
+            [class]="'response-' + response.role"
+            [class.response-default]="response === focused()"
+            [appearance]="appearance(response)"
+            [status]="status(response)"
+            [loading]="busyResponse() === response"
+            [disabled]="busy() && busyResponse() !== response"
+            [attr.cdkFocusInitial]="response === focused() ? '' : null"
+            (click)="respond(response)">
+            {{ response.text }}
+          </button>
         }
       </nb-card-footer>
     </nb-card>
-
-    <ng-template #cancelButton>
-      <button
-        nbButton
-        type="button"
-        [appearance]="cancelAppearance()"
-        [status]="cancelStatus()"
-        [disabled]="busy()"
-        [attr.cdkFocusInitial]="focusedButton() === 'cancel' ? '' : null"
-        (click)="cancel()">
-        {{ cancelText() }}
-      </button>
-    </ng-template>
-    <ng-template #confirmButton>
-      <button
-        nbButton
-        type="button"
-        [appearance]="confirmAppearance()"
-        [status]="status()"
-        [loading]="busy()"
-        [attr.cdkFocusInitial]="focusedButton() === 'confirm' ? '' : null"
-        (click)="confirm()">
-        {{ confirmText() }}
-      </button>
-    </ng-template>
   `,
     styles: `
     /* In a layer of its own, so an app's max-width on nb-confirm-dialog is the one that counts. */
@@ -237,21 +308,23 @@ let lastConfirmDialogId = 0
     ]
 })
 export class NbConfirmDialogComponent {
-    protected readonly dialogRef = inject<NbDialogRef<NbConfirmDialogComponent>>(NbDialogRef)
+    protected readonly dialogRef = inject<NbDialogRef<NbConfirmDialogComponent, NbDialogResponse<unknown>>>(NbDialogRef)
     protected readonly appDefaults = inject(NB_CONFIRM_DIALOG_DEFAULTS)
     protected readonly baseDefaults = inject(NB_BASE_CONFIRM_DIALOG_DEFAULTS, { optional: true })
     // The app's defaults over the base ones, e.g. a platform look's.
     protected readonly defaults = computed<NbConfirmDialogDefaults>(() => ({ ...this.baseDefaults?.(), ...this.appDefaults }))
-    protected readonly texts = injectNbTexts('confirmDialog', () => ({
-        confirm: $localize`:@@nb.confirmDialog.confirm:Confirm`,
-        cancel: $localize`:@@nb.confirmDialog.cancel:Cancel`
-    }))
     protected readonly errorHandler = inject(ErrorHandler)
 
     constructor() {
-    // Escape dismisses it, unless the action is running; it's for this dialog only, not one it was opened from.
+    // Escape dismisses it, unless an action is running; it's for this dialog only, not one it was opened from.
         const escape = inject(NbEscapeStack).add(() => this.dismiss())
         inject(DestroyRef).onDestroy(() => escape.remove())
+        // As does a click beside it, where it closes on one, e.g. an anchored dialog.
+        this.dialogRef.onBackdropClick.pipe(takeUntilDestroyed()).subscribe(() => {
+            if (this.dismissOnBackdropClick) {
+                this.dismiss()
+            }
+        })
     }
 
     static nextIds() {
@@ -259,62 +332,119 @@ export class NbConfirmDialogComponent {
         return { titleId: `nb-confirm-dialog-title-${id}`, messageId: `nb-confirm-dialog-message-${id}` }
     }
 
-    readonly options = input.required<NbConfirmDialogOptions>()
+    /**
+     * What it asks, and its responses.
+     *
+     * @docs-private
+     */
+    readonly options = input.required<NbAskDialogOptions<unknown>>()
 
     titleId = ''
     messageId = ''
+    /** Whether a click on the backdrop dismisses it. */
+    dismissOnBackdropClick = false
+
+    /** The response whose action is running. */
+    protected readonly busyResponse = signal<NbDialogResponse<unknown> | undefined>(undefined)
 
     /**
-     * Whether the action is running.
+     * Whether a response's action is running.
      */
-    readonly busy = signal(false)
+    readonly busy = computed(() => !!this.busyResponse())
 
-    protected readonly confirmText = computed(
-        () => this.options().confirmText ?? this.defaults().confirmText ?? this.texts().confirm
-    )
-    protected readonly cancelText = computed(
-        () => this.options().cancelText ?? this.defaults().cancelText ?? this.texts().cancel
-    )
-    protected readonly status = computed(() => this.options().status ?? this.defaults().status ?? 'primary')
-    // Unset, the confirm button follows the app's default appearance for buttons, as any button does.
-    protected readonly confirmAppearance = computed(() => this.options().confirmAppearance ?? this.defaults().confirmAppearance)
-    protected readonly cancelStatus = computed(() => this.options().cancelStatus ?? this.defaults().cancelStatus ?? 'basic')
-    protected readonly cancelAppearance = computed(
-        () => this.options().cancelAppearance ?? this.defaults().cancelAppearance ?? 'outline'
-    )
     protected readonly icon = computed(() => this.options().icon ?? this.defaults().icon)
     protected readonly buttonOrder = computed(() => this.options().buttonOrder ?? this.defaults().buttonOrder ?? 'cancel-first')
     protected readonly buttonLayout = computed(() => this.options().buttonLayout ?? this.defaults().buttonLayout ?? 'end')
     protected readonly focusedButton = computed(() => this.options().focusedButton ?? this.defaults().focusedButton ?? 'cancel')
 
-    async confirm() {
-        const { action } = this.options()
-        if (!action) {
-            this.dialogRef.close(true)
-            return
+    /** The response that confirms: the first `confirm` one, or else the first `destructive` one. */
+    protected readonly confirming = computed(() => {
+        const { responses } = this.options()
+        return responses.find(({ role }) => role === 'confirm') ?? responses.find(({ role }) => role === 'destructive')
+    })
+    protected readonly cancelling = computed(() => this.options().responses.find(({ role }) => role === 'cancel'))
+
+    /** The responses in their buttons' order: the confirming one, the others as given, then Cancel, or the reverse. */
+    protected readonly buttons = computed(() => {
+        const confirming = this.confirming()
+        const responses = this.options().responses
+        const ordered = [
+            ...(confirming ? [confirming] : []),
+            ...responses.filter((response) => response !== confirming && response.role !== 'cancel'),
+            ...responses.filter(({ role }) => role === 'cancel')
+        ]
+        return this.buttonOrder() === 'confirm-first' ? ordered : ordered.reverse()
+    })
+
+    /** The response whose button has the focus as the dialog opens. */
+    protected readonly focused = computed(() => {
+        const confirming = this.confirming()
+        switch (this.focusedButton()) {
+            case 'none':
+                return undefined
+            case 'confirm':
+                return confirming
+            case 'cancel':
+                return this.cancelling()
+            case 'auto':
+                return confirming?.role === 'destructive' || !confirming ? this.cancelling() : confirming
         }
+    })
+
+    protected status(response: NbDialogResponse<unknown>): NbComponentOrCustomStatus {
+        const defaults = this.defaults()
+        switch (response.role) {
+            case 'confirm':
+                return response.status ?? defaults.status ?? 'primary'
+            case 'destructive':
+                return response.status ?? defaults.destructiveStatus ?? 'danger'
+            default:
+                return response.status ?? defaults.cancelStatus ?? 'basic'
+        }
+    }
+
+    // Unset, the confirming button follows the app's default appearance for buttons, as any button does.
+    protected appearance(response: NbDialogResponse<unknown>): NbButtonAppearance | undefined {
+        return response === this.confirming()
+            ? response.appearance ?? this.defaults().confirmAppearance
+            : response.appearance ?? this.defaults().cancelAppearance ?? 'outline'
+    }
+
+    /** Chooses the response: runs its action, if it has one, then closes with it. */
+    async respond(response: NbDialogResponse<unknown>) {
         if (this.busy()) {
             return
         }
-        this.busy.set(true)
+        const { action } = response
+        if (!action) {
+            this.dialogRef.close(response)
+            return
+        }
+        this.busyResponse.set(response)
         try {
             const result = action()
             await (isObservable(result) ? lastValueFrom(result, { defaultValue: undefined }) : result)
-            this.dialogRef.close(true)
+            this.dialogRef.close(response)
         } catch (error) {
             this.errorHandler.handleError(error)
         } finally {
-            this.busy.set(false)
+            this.busyResponse.set(undefined)
         }
     }
 
+    /** Chooses the response that confirms. */
+    confirm() {
+        const confirming = this.confirming()
+        return confirming && this.respond(confirming)
+    }
+
+    /** Chooses the first `cancel` response. */
     cancel() {
-        if (!this.busy()) {
-            this.dialogRef.close(false)
-        }
+        const cancelling = this.cancelling()
+        return cancelling && this.respond(cancelling)
     }
 
-    /** Closes it without an answer, as Escape does: neither button was pressed. */
+    /** Closes it without an answer, as Escape does: no response was chosen. */
     dismiss() {
         if (!this.busy()) {
             this.dialogRef.close()

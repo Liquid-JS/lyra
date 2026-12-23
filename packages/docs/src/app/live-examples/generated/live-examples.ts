@@ -122,6 +122,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'dialog/dialog-template.component',
     'dialog/dialog-confirm.component',
     'dialog/dialog-confirm-buttons.component',
+    'dialog/dialog-ask.component',
     'dialog/dialog-position.component',
     'divider/divider-showcase.component',
     'file-drop/file-drop-multiple.component',
