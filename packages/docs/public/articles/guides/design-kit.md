@@ -97,7 +97,8 @@ change it in its overrides:
 -   **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
     phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon
     placed on its own is drawn in `Text/Basic`: its `Path`'s colour is an override, any colour variable, e.g.
-    `Text/Primary/Default`, as an `<nb-icon>` takes the colour of the text around it.
+    `Text/Primary/Default`, as an `<nb-icon>` takes the colour of the text around it. An icon drawn in several layers,
+    e.g. `list`'s dots and bars, has a colour override for each: set them all, or the icon shows in two colours.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or

@@ -55,6 +55,32 @@ export function variableName(token: string): string | undefined {
     return undefined
 }
 
+/** A word as a variable has it: `Primary` → `primary`, `Primary Transparent` → `primary-transparent`. */
+const lower = (words: string) => words.toLowerCase().replace(/ /g, '-')
+
+/**
+ * A colour variable's theme variable, as `variableName` names one, e.g. `State/Primary/Default` →
+ * `color-primary-default`, or `Text/Hint` → `text-hint-color`.
+ */
+export function themeVariableOf(name: string): string | undefined {
+    const effect = Object.entries(EFFECTS).find(([, value]) => value === name)
+    if (effect) {
+        return effect[0]
+    }
+    const [group, ...rest] = name.split('/')
+    const [first = '', second = '', third = ''] = rest.map(lower)
+    const candidates = {
+        Palette: rest.length === 2 ? [`color-${first}-${second}`] : rest.length === 3 ? [`color-${first}-${second}-${third}`] : [],
+        State: rest.length === 2 ? [`color-${first}-${second}`] : [],
+        Background: rest.length === 2 ? [`background-${first}-color-${second}`] : [],
+        Border: rest.length === 2 ? [`border-${first}-color-${second}`] : [],
+        // A status's text in its default state is the status's, e.g. `text-primary-color`, as Lyra's themes name it.
+        Text: rest.length === 1 ? [`text-${first}-color`] : first === 'control' ? [`text-control-${second}-color`] : [...(second === 'default' ? [`text-${first}-color`] : []), `text-${first}-${second}-color`]
+    }[group ?? ''] ?? []
+    // Only a name `variableName` gives, e.g. not a design's own `Text/Brand`.
+    return candidates.find((token) => variableName(token) === name)
+}
+
 /** The theme's typography categories, by their variables' prefix, as the kits name their text styles. */
 export const TYPOGRAPHY: Record<string, string> = {
     'display': 'Display',

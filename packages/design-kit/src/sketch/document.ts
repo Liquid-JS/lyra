@@ -116,12 +116,14 @@ export interface NamedOverride {
 /**
  * An instance's overrides, each with the names of the layers on its way, through the symbols its overrides swap in:
  * read once, as reading `overrides` makes new objects each time, and each symbol's layers indexed once, rather than
- * searched for every override.
+ * searched for every override. With `locked`, its symbol's overrides that the symbol doesn't let change, which an
+ * instance's don't list.
  */
-export function namedOverrides(doc: sketch.Document, instance: sketch.SymbolInstance): NamedOverride[] {
-    const overrides = instance.overrides
+export function namedOverrides(doc: sketch.Document, instance: sketch.SymbolInstance, locked = false): NamedOverride[] {
+    const own = instance.overrides
+    const overrides = locked ? (instance.master?.overrides ?? []).filter((override) => !override.editable) : own
     const swaps = new Map<string, string>()
-    for (const override of overrides) {
+    for (const override of own) {
         if (override.property === 'symbolID' && !override.isDefault) {
             swaps.set(override.path, String(override.value))
         }

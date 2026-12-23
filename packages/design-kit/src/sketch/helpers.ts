@@ -1,5 +1,6 @@
 import sketch = require('sketch')
 
+import { themeVariableOf } from '../../../docs/src/design-kit-names.ts'
 import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PictureOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ProgressOptions, ResizeOptions, TextStyleSizeOptions, WeightOptions } from '../kit.ts'
 import { childrenOf, fileFormatOf, LOGO, namedOverrides, openDocument, overrideText, samePath, shownText, unmirrored } from './document.ts'
 import { weightOf, weightOfFace } from './theme/values.ts'
@@ -664,19 +665,33 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
     const unknown: Record<string, string> = {}
     // Keys that name the end of several overrides' paths, with those overrides.
     const ambiguous: Record<string, string[]> = {}
+    // Keys that set several layers of one name, with how many.
+    const duplicates: Record<string, number> = {}
+    // Keys whose override the kit's symbol doesn't let change, with what it shows and what to change instead.
+    const locked: Record<string, string> = {}
     for (const [key, value] of entries) {
         // `text` is the instance's one text, whatever its layer's name.
         const at = key === 'text' ? -1 : key.lastIndexOf(' ')
         const [path, property] = at < 0 ? ['', 'stringValue'] : [key.slice(0, at), key.slice(at + 1)]
         // The paths change as symbols are swapped, so each is found again. A path's end, e.g. `Label Text`, names the
         // one override whose path ends so, e.g. a starter's `Checkbox/Medium/Checked/Label Text`.
-        const candidates = named.filter((candidate) => candidate.override.property === property)
-        const exact = path ? candidates.find((candidate) => candidate.names.join('/') === path) : undefined
-        const ending = exact ? [exact] : path ? candidates.filter((candidate) => candidate.names.join('/').endsWith(`/${path}`)) : candidates
-        const override = ending.length === 1 ? ending[0].override : undefined
+        const matching = (pool: typeof named) => {
+            const candidates = pool.filter((candidate) => candidate.override.property === property)
+            const exact = path ? candidates.filter((candidate) => candidate.names.join('/') === path) : []
+            return exact.length ? exact : path ? candidates.filter((candidate) => candidate.names.join('/').endsWith(`/${path}`)) : candidates
+        }
+        const ending = matching(named)
+        // Layers of one name in one place, e.g. an icon's paths, each `Path`: all of them, as one alone would leave the
+        // icon in two colours.
+        const same = property !== 'symbolID' && ending.length > 1 && ending.every((candidate) => candidate.names.join('/') === ending[0].names.join('/'))
+        const targets = ending.length === 1 || same ? ending : []
+        const override = targets.length ? ending[0].override : undefined
         if (!override) {
+            const fixed = ending.length ? [] : matching(namedOverrides(doc, instance, true))
             if (ending.length > 1) {
                 ambiguous[key] = ending.map(nameOf)
+            } else if (fixed.length) {
+                locked[key] = lockedReason(doc, fixed[0].override)
             } else {
                 missing.push(key)
             }
@@ -701,12 +716,17 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
                 .filter((entry) => entry.names.join('/').startsWith(`${slot}/`))
                 .filter((entry) => own.get(`${entry.names.slice(slot.split('/').length).join('/')} ${entry.override.property}`) !== valueKeyOf(entry.override))
                 .map((entry) => ({ path: entry.names.join('/'), property: entry.override.property, value: entry.override.value as unknown, swatch: entry.override.swatchValue, shown: describeValue(doc, entry.override) }))
-        if (resolved.swatch) {
-            override.swatchValue = resolved.swatch
-        } else {
-            override.value = resolved.value as string
+        for (const { override: target } of targets) {
+            if (resolved.swatch) {
+                target.swatchValue = resolved.swatch
+            } else {
+                target.value = resolved.value as string
+            }
         }
         set.push(key)
+        if (same) {
+            duplicates[key] = targets.length
+        }
         if (property === 'symbolID') {
             named = namedOverrides(doc, instance).filter((entry) => entry.override.editable)
             // Nested swaps first, e.g. a button's icon, which bring the overrides inside them.
@@ -750,7 +770,13 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
             instance.frame = { ...instance.frame, ...kept }
         }
     }
-    const notFound = { ...(carried ? { kept: carried } : {}), ...(Object.keys(unknown).length ? { unknown } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}) }
+    const notFound = {
+        ...(carried ? { kept: carried } : {}),
+        ...(Object.keys(duplicates).length ? { duplicates } : {}),
+        ...(Object.keys(unknown).length ? { unknown } : {}),
+        ...(Object.keys(ambiguous).length ? { ambiguous } : {}),
+        ...(Object.keys(locked).length ? { locked } : {})
+    }
     // Its frame once laid out, to place what's beside it, e.g. a button's after a longer label.
     const { x, y, width, height } = instance.frame
     const frame = { x, y, width, height }
@@ -759,6 +785,17 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
         return { set, frame, missing, ...notFound, available: available.slice(0, 80) }
     }
     return { set, frame, ...notFound }
+}
+
+/**
+ * Why an override can't be set: the kit's symbol locks it, as Lyra's component draws that part so in every use. A
+ * colour of the theme's is changed in the theme, for every use.
+ */
+function lockedReason(doc: sketch.Document, override: sketch.Override): string {
+    const shown = describeValue(doc, override)
+    const variable = override.swatchValue ? themeVariableOf(override.swatchValue.name) : undefined
+    const instead = variable ? `, which follows the theme's \`${variable}\`: change that in the theme, for every use,` : ', as the component draws it in every use:'
+    return `The symbol doesn't let this change; it shows ${shown}${instead} or draw this part as the design's own.`
 }
 
 /** A symbol's own overrides' values, by their layers' names and properties, as an instance of it shows them. */

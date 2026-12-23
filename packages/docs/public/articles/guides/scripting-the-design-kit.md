@@ -18,8 +18,11 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](docs/guide
     didn't find, e.g. a style's or an icon's name, in `unknown`, an object of each override with its value, e.g. `{
     'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`, and the names
     that fit several overrides in `ambiguous`, with the overrides each could be, e.g. `text` on a stepper step with
-    an index and a label; each item `placeSymbols` couldn't place has its `error`, and the others have these as
-    `setOverrides` returns them.
+    an index and a label. Layers of one name in one place, e.g. an icon's paths, each `Path`, are all set, and listed
+    in `duplicates` with how many. An override the kit's symbol doesn't let change, a part its component draws the same
+    in every use, is in `locked`, with what it shows and, for a theme's colour, the theme variable to change instead.
+    Each item `placeSymbols` couldn't place has its `error`, and the others have these as `setOverrides`
+    returns them.
 -   Swap an instance for another symbol with `unwrap.js` and its `symbol`, which keeps its texts and looks, rather than
     by `symbolId`.
 -   An instance inside a kit symbol keeps its size when its text changes, e.g. a stepper's steps, whose longer labels
