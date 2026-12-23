@@ -114,6 +114,26 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             swatchColours.set(name, colour)
         }
     }
+    // A design no theme was applied to takes the rest from the libraries it uses, e.g. a themed copy of the kit's
+    // `Palette/Basic/700`, which it may not have used yet.
+    const libraries = new Map<string, sketch.Library>()
+    for (const item of [...doc.swatches, ...doc.sharedLayerStyles, ...doc.sharedTextStyles, ...doc.getSymbols()]) {
+        const library = item.getLibrary()
+        if (library) {
+            libraries.set(library.id, library)
+        }
+    }
+    for (const library of libraries.values()) {
+        try {
+            for (const swatch of library.getDocument().swatches) {
+                if (kit.swatches[swatch.name] && !swatchColours.has(swatch.name)) {
+                    swatchColours.set(swatch.name, String(swatch.color).toLowerCase())
+                }
+            }
+        } catch {
+            // A library Sketch can't read, e.g. one moved away, has nothing to add.
+        }
+    }
     const swatches = [...swatchColours].map(([name, color]) => ({ name, color }))
     const channels = (hex: string) => [1, 3, 5, 7].map((at) => parseInt(hex.slice(at, at + 2) || 'ff', 16))
     // The nearest colour variable, where one is close enough to be what was meant: a colour far from all of them, e.g.
