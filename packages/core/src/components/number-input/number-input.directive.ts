@@ -1,7 +1,22 @@
-import { Directive, effect, ElementRef, forwardRef, inject, input, numberAttribute, untracked } from '@angular/core'
+import {
+    computed,
+    DestroyRef,
+    Directive,
+    effect,
+    ElementRef,
+    forwardRef,
+    inject,
+    Injector,
+    input,
+    numberAttribute,
+    OnInit,
+    signal,
+    untracked
+} from '@angular/core'
 import { AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, ValidationErrors, Validator } from '@angular/forms'
 
 import { NbNumberInputRef } from '../number-input-ref'
+import { NbFormFieldControl } from '../form-field/form-field-control'
 import { injectNbValidationMessage } from '../validation/validation-messages'
 import { nbValidationError } from '../validation/validation-texts'
 
@@ -10,6 +25,16 @@ const round = (value: number) => Number(value.toPrecision(12))
 
 // Text the browser couldn't read as a number, e.g. `1e`. The server's DOM has no validity, and nothing is typed there.
 const isBadInput = (element: HTMLInputElement) => !!(element.validity as ValidityState | undefined)?.badInput
+// The number inputs by their elements, for spin buttons given an element.
+const numberInputs = new WeakMap<HTMLInputElement, NbNumberInputDirective>()
+
+/**
+ * The `nbNumberInput` of an input element, if it has one.
+ *
+ * @internal
+ */
+export const nbNumberInputOf = (element: HTMLInputElement) => numberInputs.get(element)
+
 const optionalNumber = (value: unknown) => (value == null || value === '' ? undefined : numberAttribute(value))
 
 /**
@@ -31,6 +56,12 @@ const optionalNumber = (value: unknown) => (value == null || value === '' ? unde
  *
  * @stacked-example(Number input, input/input-number.component)
  *
+ * The arrow keys step the value, as on any number input, and Page Up and Page Down by ten steps. `stepUp()` and
+ * `stepDown()` step it from code, and `canStepUp` and `canStepDown` say whether a step is possible: not at a limit,
+ * nor while the input is disabled or read-only.
+ *
+ * `nb-spin-buttons` adds buttons that step it, see `NbSpinButtonsComponent`.
+ *
  * It's in an entry point of its own, as it brings `@angular/forms` with it: import `NbNumberInputDirective` from `@liquid-js/lyr-core/number-input` beside `NbInputDirective`.
  *
  * It sets the input's type; leave the `type` attribute out, as Angular's own `min` and `max` validators apply to
@@ -38,6 +69,7 @@ const optionalNumber = (value: unknown) => (value == null || value === '' ? unde
  */
 @Directive({
     selector: 'input[nbNumberInput]',
+    exportAs: 'nbNumberInput',
     providers: [
         { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => NbNumberInputDirective), multi: true },
         { provide: NG_VALIDATORS, useExisting: forwardRef(() => NbNumberInputDirective), multi: true },
@@ -48,13 +80,35 @@ const optionalNumber = (value: unknown) => (value == null || value === '' ? unde
         '[attr.min]': 'min() ?? null',
         '[attr.max]': 'max() ?? null',
         '[attr.step]': 'step() ?? null',
+        // The spin buttons replace the browser's own.
+        '[class.with-spin-buttons]': 'spinButtons() > 0',
         '(input)': 'onInput()',
+        '(keydown)': 'onKeydown($event)',
         '(blur)': 'onTouched()'
     }
 })
-export class NbNumberInputDirective implements ControlValueAccessor, Validator {
+export class NbNumberInputDirective implements ControlValueAccessor, Validator, OnInit {
     protected readonly elementRef = inject<ElementRef<HTMLInputElement>>(ElementRef)
     protected readonly message = injectNbValidationMessage()
+
+    /**
+     * The input element.
+     *
+     * @docs-private
+     */
+    readonly element = this.elementRef.nativeElement
+
+    protected readonly injector = inject(Injector)
+
+    /**
+     * The field the input is, e.g. `nbInput`, whose size spin buttons take. Looked up when it's read, as `nbInput`
+     * injects this directive.
+     *
+     * @docs-private
+     */
+    get fieldControl(): NbFormFieldControl | null {
+        return this.injector.get(NbFormFieldControl, null, { self: true, optional: true })
+    }
 
     /**
      * How many of the units it shows make up one of the value's, e.g. 100 for a fraction shown as a percent.
@@ -72,7 +126,7 @@ export class NbNumberInputDirective implements ControlValueAccessor, Validator {
     readonly max = input<number | undefined, unknown>(undefined, { transform: optionalNumber })
 
     /**
-     * How far the arrow keys and the spin buttons move it, in the units it shows; `any` for no steps.
+     * How far the arrow keys and the spin buttons move it, in the units it shows; `any` for no steps, which steps by 1.
      * 1 by default, as on any number input.
      */
     readonly step = input<number | 'any' | undefined, unknown>(undefined, {
@@ -84,6 +138,20 @@ export class NbNumberInputDirective implements ControlValueAccessor, Validator {
     protected onChange: (value: number | null) => void = () => {}
     protected onTouched: () => void = () => {}
     protected onValidatorChange: () => void = () => {}
+
+    // The number it shows, which steps start from: the last one while the text isn't a number, null while it's empty.
+    protected readonly shown = signal<number | null>(null)
+    // The element's disabled and read-only states, which forms, bindings and attributes set.
+    protected readonly isDisabled = signal(false)
+    protected readonly isReadOnly = signal(false)
+    // How many spin buttons step it.
+    protected readonly spinButtons = signal(0)
+
+    /** Whether a step up is possible now: below `max`, and the input neither disabled nor read-only. */
+    readonly canStepUp = computed(() => this.stepsTo(1) !== undefined)
+
+    /** Whether a step down is possible now: above `min`, and the input neither disabled nor read-only. */
+    readonly canStepDown = computed(() => this.stepsTo(-1) !== undefined)
 
     constructor() {
     // Shows the value at a new scale.
@@ -97,6 +165,62 @@ export class NbNumberInputDirective implements ControlValueAccessor, Validator {
             this.scale()
             untracked(() => this.onValidatorChange())
         })
+
+        numberInputs.set(this.element, this)
+
+        // Bindings and the app set the states on the element, after the directive's checks have run.
+        if (typeof MutationObserver !== 'undefined') {
+            const observer = new MutationObserver(() => this.readStates())
+            observer.observe(this.elementRef.nativeElement, { attributes: true, attributeFilter: ['disabled', 'readonly'] })
+            inject(DestroyRef).onDestroy(() => observer.disconnect())
+        }
+    }
+
+    ngOnInit() {
+        this.readStates()
+    }
+
+    /**
+     * Steps the value up by `count` steps, as the arrow key does: onto the next step from `min`, at most to `max`. The
+     * form control updates and the input fires `input` and `change`, as when it's typed. Nothing changes at the limit, or
+     * while the input is disabled or read-only.
+     */
+    stepUp(count = 1) {
+        this.stepBy(count)
+    }
+
+    /**
+     * Steps the value down by `count` steps, as the arrow key does: onto the next step from `min`, at least to `min`.
+     * The form control updates and the input fires `input` and `change`, as when it's typed. Nothing changes at the
+     * limit, or while the input is disabled or read-only.
+     */
+    stepDown(count = 1) {
+        this.stepBy(-count)
+    }
+
+    /**
+     * Counts spin buttons that step the input, which then hides the browser's own, until the returned function is called.
+     *
+     * @docs-private
+     */
+    attachSpinButtons(): () => void {
+        this.spinButtons.update((count) => count + 1)
+        let attached = true
+        return () => {
+            if (attached) {
+                attached = false
+                this.spinButtons.update((count) => count - 1)
+            }
+        }
+    }
+
+    /**
+     * Marks the form control touched, as leaving the input does, for steps from spin buttons while it hasn't the focus.
+     *
+     * @docs-private
+     */
+    markAsTouched() {
+        this.onTouched()
     }
 
     // Untracked, as forms write values from wherever the app sets them, e.g. an effect that mustn't come to depend
@@ -122,6 +246,7 @@ export class NbNumberInputDirective implements ControlValueAccessor, Validator {
 
     setDisabledState(isDisabled: boolean) {
         this.elementRef.nativeElement.disabled = isDisabled
+        this.isDisabled.set(isDisabled)
     }
 
     validate(control: AbstractControl): ValidationErrors | null {
@@ -153,9 +278,19 @@ export class NbNumberInputDirective implements ControlValueAccessor, Validator {
         }
         const shown = element.valueAsNumber
         this.value = isNaN(shown) ? null : round(shown / this.scale())
+        this.shown.set(isNaN(shown) ? null : shown)
         this.onChange(this.value)
         // The parse check reads the text, which signal forms don't see change, e.g. from `50e` back to `50`.
         this.onValidatorChange()
+    }
+
+    // Page Up and Page Down step by ten, as in a slider; the browser steps by one with the arrow keys.
+    protected onKeydown(event: KeyboardEvent) {
+        if (event.key !== 'PageUp' && event.key !== 'PageDown') {
+            return
+        }
+        event.preventDefault()
+        this.stepBy(event.key === 'PageUp' ? 10 : -10)
     }
 
     protected render() {
@@ -166,5 +301,66 @@ export class NbNumberInputDirective implements ControlValueAccessor, Validator {
         if (current !== shown) {
             element.value = shown === null ? '' : String(shown)
         }
+        this.shown.set(shown)
+    }
+
+    protected readStates() {
+        const element = this.elementRef.nativeElement
+        this.isDisabled.set(element.disabled)
+        this.isReadOnly.set(element.readOnly)
+    }
+
+    protected stepBy(count: number) {
+        const next = untracked(() => this.stepsTo(count))
+        if (next === undefined) {
+            return
+        }
+        const element = this.elementRef.nativeElement
+        element.value = String(next)
+        this.shown.set(next)
+        // As the browser's own steps do: forms and the app's listeners see it as typed.
+        element.dispatchEvent(new Event('input', { bubbles: true }))
+        element.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+
+    /**
+     * The number `count` steps (down for a negative count) give, in the units it shows, as the HTML spec steps a number
+     * input: from 0 while it's empty, onto a step counted from `min`, within the limits; undefined when it can't move
+     * that way.
+     */
+    protected stepsTo(count: number): number | undefined {
+        if (this.isDisabled() || this.isReadOnly()) {
+            return undefined
+        }
+        const min = this.min()
+        const max = this.max()
+        if (min !== undefined && max !== undefined && min > max) {
+            return undefined
+        }
+        const given = this.step()
+        const step = typeof given === 'number' && given > 0 ? given : 1
+        const aligned = given !== 'any'
+        const shown = this.shown()
+        const before = shown ?? 0
+        const base = min ?? 0
+        const offset = round((before - base) / step)
+        let next: number
+        if (aligned && !Number.isInteger(offset)) {
+            // Off its steps, e.g. typed: onto the next one that way.
+            next = base + (count > 0 ? Math.ceil(offset) : Math.floor(offset)) * step
+        } else {
+            next = before + count * step
+        }
+        if (min !== undefined && next < min) {
+            next = min
+        }
+        if (max !== undefined && next > max) {
+            next = aligned ? base + Math.floor(round((max - base) / step)) * step : max
+        }
+        next = round(next)
+        if ((count > 0 && next < before) || (count < 0 && next > before) || (shown !== null && next === shown)) {
+            return undefined
+        }
+        return next
     }
 }

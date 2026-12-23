@@ -1,0 +1,29 @@
+<nb-card>
+    <nb-card-body class="example-items-col">
+        <label for="input-spin-guests">Guests</label>
+        <nb-form-field>
+            <input nbInput
+                nbNumberInput
+                id="input-spin-guests"
+                min="1"
+                max="8"
+                [formControl]="guests" />
+            <nb-spin-buttons nbSuffix />
+        </nb-form-field>
+
+        <label for="input-spin-price">Price per night (USD)</label>
+        <div class="price">
+            <input nbInput
+                nbNumberInput
+                #price="nbNumberInput"
+                id="input-spin-price"
+                min="50"
+                max="500"
+                step="10"
+                [formControl]="nightlyPrice" />
+            <nb-spin-buttons layout="inline"
+                [for]="price" />
+        </div>
+        <p class="caption">{{ guests.value }} guests, {{ nightlyPrice.value }} USD a night</p>
+    </nb-card-body>
+</nb-card>

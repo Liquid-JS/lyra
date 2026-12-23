@@ -9,6 +9,8 @@ import { InputTypesComponent } from '../../../../../playground/src/playground/wi
 import { InputFormComponent } from '../../../../../playground/src/playground/with-layout/input/input-form.component'
 import { InputGhostComponent } from '../../../../../playground/src/playground/with-layout/input/input-ghost.component'
 import { InputNumberComponent } from '../../../../../playground/src/playground/with-layout/input/input-number.component'
+import { InputSpinButtonsComponent } from '../../../../../playground/src/playground/with-layout/input/input-spin-buttons.component'
+import { InputSpinButtonsLayoutsComponent } from '../../../../../playground/src/playground/with-layout/input/input-spin-buttons-layouts.component'
 import { InputAutosizeComponent } from '../../../../../playground/src/playground/with-layout/input/input-autosize.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
@@ -46,6 +48,12 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('input/input-number.component') {
           <nb-input-number />
         }
+        @case ('input/input-spin-buttons.component') {
+          <nb-input-spin-buttons />
+        }
+        @case ('input/input-spin-buttons-layouts.component') {
+          <nb-input-spin-buttons-layouts />
+        }
         @case ('input/input-autosize.component') {
           <nb-input-autosize />
         }
@@ -63,6 +71,8 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         InputFormComponent,
         InputGhostComponent,
         InputNumberComponent,
+        InputSpinButtonsComponent,
+        InputSpinButtonsLayoutsComponent,
         InputAutosizeComponent
     ]
 })

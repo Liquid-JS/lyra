@@ -1,0 +1,30 @@
+<nb-card>
+    <nb-card-body class="example-items-col">
+        @for (size of sizes; track size) {
+            <div class="row">
+                <nb-form-field>
+                    <input nbInput
+                        nbNumberInput
+                        [fieldSize]="size"
+                        min="0"
+                        max="99"
+                        [attr.aria-label]="'Stacked, ' + size"
+                        [formControl]="quantity" />
+                    <nb-spin-buttons nbSuffix
+                        layout="stacked" />
+                </nb-form-field>
+                <nb-form-field>
+                    <input nbInput
+                        nbNumberInput
+                        [fieldSize]="size"
+                        min="0"
+                        max="99"
+                        [attr.aria-label]="'Inline, ' + size"
+                        [formControl]="quantity" />
+                    <nb-spin-buttons nbSuffix
+                        layout="inline" />
+                </nb-form-field>
+            </div>
+        }
+    </nb-card-body>
+</nb-card>

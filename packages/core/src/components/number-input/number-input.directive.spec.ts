@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core'
+import { Component, signal, viewChild } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField } from '@angular/forms/signals'
@@ -260,5 +260,188 @@ describe('NbNumberInputDirective messages', () => {
         expect(fixture.componentInstance.control.errors).toEqual({
             max: { kind: 'max', max: 100, actual: 120, message: 'No more than 100%' }
         })
+    })
+})
+
+@Component({
+    template: `
+    <input nbInput
+      nbNumberInput
+      #number="nbNumberInput"
+      [scale]="scale()"
+      [min]="min()"
+      [max]="max()"
+      [step]="step()"
+      [readOnly]="readOnly()"
+      [formControl]="control" />
+  `,
+    imports: [NbInputDirective, NbNumberInputDirective, ReactiveFormsModule]
+})
+class NumberStepHostComponent {
+    readonly number = viewChild.required('number', { read: NbNumberInputDirective })
+    readonly scale = signal(1)
+    readonly min = signal<number | undefined>(0)
+    readonly max = signal<number | undefined>(10)
+    readonly step = signal<number | 'any' | undefined>(undefined)
+    readonly readOnly = signal(false)
+    readonly control = new FormControl<number | null>(5)
+}
+
+describe('NbNumberInputDirective steps', () => {
+    let fixture: ComponentFixture<NumberStepHostComponent>
+    let host: NumberStepHostComponent
+    let input: HTMLInputElement
+
+    const render = async () => {
+        fixture.detectChanges()
+        await fixture.whenStable()
+    }
+    const number = () => host.number()
+    const key = (name: string) => {
+        const event = new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true })
+        input.dispatchEvent(event)
+        return event
+    }
+
+    beforeEach(async () => {
+        fixture = TestBed.createComponent(NumberStepHostComponent)
+        host = fixture.componentInstance
+        await render()
+        input = fixture.nativeElement.querySelector('input')
+    })
+
+    it('should step the value up and down by its step, as typing it would', () => {
+        const events = new Array<string>()
+        input.addEventListener('input', () => events.push('input'))
+        input.addEventListener('change', () => events.push('change'))
+
+        number().stepUp()
+        expect(input.value).toBe('6')
+        expect(host.control.value).toBe(6)
+        expect(events).toEqual(['input', 'change'])
+
+        number().stepDown(3)
+        expect(host.control.value).toBe(3)
+    })
+
+    it('should step in the units it shows, without floating point noise', async () => {
+        host.scale.set(100)
+        host.min.set(0)
+        host.max.set(100)
+        host.step.set(0.1)
+        host.control.setValue(0.003)
+        await render()
+        expect(input.value).toBe('0.3')
+
+        number().stepUp()
+        expect(input.value).toBe('0.4')
+        expect(host.control.value).toBe(0.004)
+    })
+
+    it('should step onto the next step from min, as the browser does, from a value between steps', async () => {
+        host.min.set(1)
+        host.step.set(5)
+        host.max.set(100)
+        host.control.setValue(8)
+        await render()
+
+        number().stepUp()
+        expect(host.control.value).toBe(11)
+
+        host.control.setValue(8)
+        number().stepDown()
+        expect(host.control.value).toBe(6)
+    })
+
+    it('should step by 1 with step any, from where it is', async () => {
+        host.step.set('any')
+        host.control.setValue(2.5)
+        await render()
+
+        number().stepUp()
+        expect(host.control.value).toBe(3.5)
+    })
+
+    it('should step from 0 while empty, within the limits', async () => {
+        host.control.setValue(null)
+        await render()
+        expect(number().canStepUp()).toBe(true)
+        expect(number().canStepDown()).toBe(true)
+
+        number().stepUp()
+        expect(host.control.value).toBe(1)
+
+        host.control.setValue(null)
+        number().stepDown()
+        // Below 0 is below min: min itself.
+        expect(host.control.value).toBe(0)
+    })
+
+    it('should stop at its limits, and say when it can step', async () => {
+        host.control.setValue(9)
+        await render()
+        expect(number().canStepUp()).toBe(true)
+
+        number().stepUp(5)
+        expect(host.control.value).toBe(10)
+        expect(number().canStepUp()).toBe(false)
+        expect(number().canStepDown()).toBe(true)
+
+        const events = new Array<string>()
+        input.addEventListener('input', () => events.push('input'))
+        number().stepUp()
+        expect(host.control.value).toBe(10)
+        expect(events).toEqual([])
+
+        number().stepDown(20)
+        expect(host.control.value).toBe(0)
+        expect(number().canStepDown()).toBe(false)
+    })
+
+    it('should not step while disabled or read-only', async () => {
+        host.control.disable()
+        await render()
+        expect(number().canStepUp()).toBe(false)
+        expect(number().canStepDown()).toBe(false)
+        number().stepUp()
+        expect(host.control.value).toBe(5)
+
+        host.control.enable()
+        host.readOnly.set(true)
+        await render()
+        expect(number().canStepUp()).toBe(false)
+        number().stepUp()
+        expect(host.control.value).toBe(5)
+
+        host.readOnly.set(false)
+        await render()
+        expect(number().canStepUp()).toBe(true)
+    })
+
+    it('should step from the last value while the text is not a number', () => {
+        input.focus()
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- only typing makes a number input's text bad input; setting its value drops text that isn't a number.
+        document.execCommand('insertText', false, 'e')
+        expect(input.validity.badInput).toBe(true)
+
+        number().stepUp()
+        expect(input.value).toBe('6')
+        expect(host.control.value).toBe(6)
+        expect(host.control.errors).toBeNull()
+    })
+
+    it('should step by ten steps with Page Up and Page Down', async () => {
+        host.max.set(100)
+        await render()
+
+        expect(key('PageUp').defaultPrevented).toBe(true)
+        expect(host.control.value).toBe(15)
+
+        key('PageDown')
+        key('PageDown')
+        expect(host.control.value).toBe(0)
+
+        // The browser steps with the arrow keys.
+        expect(key('ArrowUp').defaultPrevented).toBe(false)
     })
 })

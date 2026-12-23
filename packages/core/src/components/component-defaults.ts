@@ -26,6 +26,12 @@ export type NbContainerAppearance = 'outline' | 'floating'
 /** A card's appearance: a container's, or `filled`, tinted without a border, e.g. for cards in a card. */
 export type NbCardAppearance = NbContainerAppearance | 'filled'
 
+/**
+ * How `nb-spin-buttons` lays out its buttons: `stacked`, two small arrows one above the other at the field's end, or
+ * `inline`, a decrease and an increase button side by side.
+ */
+export type NbSpinButtonsLayout = 'stacked' | 'inline'
+
 /** The shape and size of a control. */
 export interface NbControlDefaults {
     shape?: NbComponentShape
@@ -67,6 +73,8 @@ export interface NbComponentDefaults extends NbControlDefaults {
     fileDrop?: NbControlDefaults
     /** Swatch groups; their swatches are round unless the app sets another shape. */
     swatch?: NbControlDefaults
+    /** A number input's spin buttons, `nb-spin-buttons`; they take the size of their field. */
+    spinButtons?: { layout?: NbSpinButtonsLayout }
     /** Alerts; their size is a height, so the controls' size doesn't apply. */
     alert?: { appearance?: NbAlertAppearance }
     /** Cards; their size is a height, so the controls' size doesn't apply. */

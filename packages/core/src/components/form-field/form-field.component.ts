@@ -14,6 +14,7 @@ import {
 } from '@angular/core'
 
 import { enableTransitionsAfterRender } from '../shared/transition'
+import { NbNumberInputRef } from '../number-input-ref'
 import { NbPrefixDirective } from './prefix.directive'
 import { NbSuffixDirective } from './suffix.directive'
 import { NbFormFieldControl, NbFormControlState, NbFormFieldControlConfig } from './form-field-control'
@@ -108,6 +109,13 @@ export class NbFormFieldComponent implements AfterContentChecked {
 
     readonly formControl = contentChild(NbFormFieldControl)
     readonly formControlConfig = contentChild(NbFormFieldControlConfig)
+
+    /**
+     * The control's `nbNumberInput`, if it has one, which spin buttons in an addon step.
+     *
+     * @docs-private
+     */
+    readonly numberInput = contentChild(NbFormFieldControl, { read: NbNumberInputRef })
 
     protected readonly formControlState = computed(() => this.formControl()?.controlState(), {
         equal: (oldState, state) => this.isStatesEqual(oldState, state)

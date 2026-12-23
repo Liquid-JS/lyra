@@ -38,6 +38,14 @@ export const INPUT_ROUTES: Routes = [
         loadComponent: () => import('./input-number.component').then((m) => m.InputNumberComponent)
     },
     {
+        path: 'input-spin-buttons.component',
+        loadComponent: () => import('./input-spin-buttons.component').then((m) => m.InputSpinButtonsComponent)
+    },
+    {
+        path: 'input-spin-buttons-layouts.component',
+        loadComponent: () => import('./input-spin-buttons-layouts.component').then((m) => m.InputSpinButtonsLayoutsComponent)
+    },
+    {
         path: 'input-autosize.component',
         loadComponent: () => import('./input-autosize.component').then((m) => m.InputAutosizeComponent)
     }

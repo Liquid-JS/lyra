@@ -132,6 +132,12 @@ export interface NbTexts {
     /** Label of the button that flips the card. */
         toggle: string
     }
+    numberInput: {
+    /** Label of the spin button that steps the value up. */
+        increase: string
+        /** Label of the spin button that steps the value down. */
+        decrease: string
+    }
     pagination: NbPaginationTexts
     progressBar: {
     /** Names a progress bar without an `aria-label` of its own. */

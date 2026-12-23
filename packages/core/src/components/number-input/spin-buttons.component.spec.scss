@@ -1,0 +1,16 @@
+// The default theme's field, icon and spin button styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "../icon/icon.component.theme" as icon;
+@use "../input/input.directive.theme" as input;
+@use "../form-field/form-field.component.theme" as form-field;
+@use "spin-buttons.component.theme" as spin-buttons;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include icon.nb-icon-theme;
+    @include input.nb-input-theme;
+    @include form-field.nb-form-field-theme;
+    @include spin-buttons.nb-spin-buttons-theme;
+}

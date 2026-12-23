@@ -929,6 +929,18 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Input Number'
             },
             {
+                path: 'input-spin-buttons.component',
+                link: '/input/input-spin-buttons.component',
+                component: 'InputSpinButtonsComponent',
+                name: 'Input Spin Buttons'
+            },
+            {
+                path: 'input-spin-buttons-layouts.component',
+                link: '/input/input-spin-buttons-layouts.component',
+                component: 'InputSpinButtonsLayoutsComponent',
+                name: 'Input Spin Buttons Layouts'
+            },
+            {
                 path: 'input-autosize.component',
                 link: '/input/input-autosize.component',
                 component: 'InputAutosizeComponent',

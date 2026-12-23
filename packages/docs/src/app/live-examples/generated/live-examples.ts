@@ -156,6 +156,8 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'input/input-form.component',
     'input/input-ghost.component',
     'input/input-number.component',
+    'input/input-spin-buttons.component',
+    'input/input-spin-buttons-layouts.component',
     'input/input-autosize.component',
     'input-group/input-group-showcase.component',
     'input-group/input-group-full-width.component',
