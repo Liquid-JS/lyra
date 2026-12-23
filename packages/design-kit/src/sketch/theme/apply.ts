@@ -7,7 +7,7 @@ import type { Binding, KitTheme, Layer, LayerBindings, StyleMeasure, ThemeOption
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, REBUILT, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
-import { colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
+import { colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
 
 /**
  * Applies a theme to a Sketch document made with the Lyra design kit, the way the app applies it: the theme's
@@ -686,6 +686,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const missingFaces = new Map<string, { styles: string[], variables: Set<string> }>()
     // The families the theme names that Sketch doesn't have, e.g. installed after it started, with the styles in them.
     const missingFamilies = new Map<string, string[]>()
+    // Styles in a later family of their stack, by the first one's name and the one they show.
+    const standInFamilies = new Map<string, string[]>()
     // The variables parts give values of their own, by the typography whose style stands for them, e.g. `Subtitle/S2`.
     const typographyApart = new Map<string, Set<string>>()
     // And the typography each stands for, e.g. `subtitle-2`.
@@ -747,12 +749,22 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const family = value('family')
         // The family first: a weight is one of its faces, e.g. Inter's Bold, which a weight set before would look for in
         // the family it replaces.
-        const wantedFamily = family ? firstFamily(String(family)) : undefined
-        if (wantedFamily) {
-            style.fontFamily = wantedFamily
+        // Of a stack, the first family Sketch has, as a browser shows it, e.g. Selawik where Segoe UI Variable isn't
+        // installed: Sketch keeps the font a text had for a family it doesn't have.
+        const stack = family ? namedFamilies(String(family)) : []
+        const wantedFamily = stack[0]
+        for (const candidate of stack) {
+            style.fontFamily = candidate
+            if (sameFamily(String(style.fontFamily)) === sameFamily(candidate)) {
+                if (candidate !== wantedFamily) {
+                    const key = JSON.stringify([wantedFamily, candidate])
+                    standInFamilies.set(key, [...(standInFamilies.get(key) ?? []), shared.name])
+                }
+                break
+            }
         }
         // A family Sketch doesn't have leaves the text in the font it had: its weights aren't looked for.
-        const familyMissing = !!wantedFamily && !isUnnamedFont(wantedFamily) && sameFamily(String(style.fontFamily)) !== sameFamily(wantedFamily)
+        const familyMissing = !!wantedFamily && !isUnnamedFont(wantedFamily) && !stack.some((candidate) => sameFamily(String(style.fontFamily)) === sameFamily(candidate))
         if (familyMissing) {
             const styles = missingFamilies.get(wantedFamily) ?? []
             styles.push(shared.name)
@@ -830,6 +842,11 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     for (const [family, names] of missingFamilies) {
         const groups = [...new Set(names.map((name) => name.split('/').slice(0, -1).join('/') || name))]
         warnings.push(`Font: Sketch doesn't have ${family}, so ${groups.slice(0, 6).join(', ')}${groups.length > 6 ? ` and ${groups.length - 6} more` : ''} (${names.length} styles) keep the font they had. Install it, then quit Sketch and open it again, as it reads the Mac's fonts when it starts, and apply the theme again with \`full: true\`.`)
+    }
+    for (const [key, names] of standInFamilies) {
+        const [first, shown] = JSON.parse(key) as [string, string]
+        const groups = [...new Set(names.map((name) => name.split('/').slice(0, -1).join('/') || name))]
+        warnings.push(`Font: Sketch doesn't have ${first}, so ${groups.slice(0, 6).join(', ')}${groups.length > 6 ? ` and ${groups.length - 6} more` : ''} (${names.length} styles) show ${shown}, the next font in their stack, as a browser without ${first} does. To draw them in ${first}, install it, then quit Sketch and open it again, and apply the theme again with \`full: true\`.`)
     }
     // One warning for each face, with the styles that want it by their typography, e.g. Heading/H1 in every colour.
     for (const [face, { styles: names, variables }] of missingFaces) {

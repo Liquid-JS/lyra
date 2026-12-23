@@ -355,9 +355,16 @@ export const isUnnamedFont = (family: string): boolean => UNNAMED_FONTS.has(fami
  * A font stack's first font a design tool can use, e.g. `Menlo` of `ui-monospace, SFMono-Regular, Menlo, monospace`;
  * else its first.
  */
-export const firstFamily = (value: string): string => {
+export const firstFamily = (value: string): string => namedFamilies(value)[0] ?? ''
+
+/**
+ * A font stack's fonts a design tool can use, in order, e.g. `Segoe UI Variable` and `Selawik` of `"Segoe UI Variable",
+ * Selawik, system-ui, sans-serif`; else its first, e.g. `system-ui` of `system-ui, sans-serif`.
+ */
+export const namedFamilies = (value: string): string[] => {
     const families = value.split(',').map((family) => family.replace(/["']/g, '').trim()).filter(Boolean)
-    return families.find((family) => !UNNAMED_FONTS.has(family.toLowerCase())) ?? families[0] ?? ''
+    const named = families.filter((family) => !UNNAMED_FONTS.has(family.toLowerCase()))
+    return named.length ? named : families.slice(0, 1)
 }
 
 /**
