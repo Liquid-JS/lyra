@@ -43,6 +43,31 @@ function hasVisibleItems(items?: NbMenuItem[]): boolean {
     return !!items?.some((item) => !item.hidden && !item.divider)
 }
 
+/**
+ * Tells an item apart from the others of its list by its place, title and link, so the list keeps the items it rendered
+ * as the app recomputes them, e.g. in a `computed()`, as new objects with the same content.
+ */
+function menuItemKey(index: number, item: NbMenuItem): string {
+    return item.divider ? `${index}:-` : `${index}:${item.title}:${item.link ?? item.url ?? ''}`
+}
+
+/**
+ * Gives recomputed items the open submenus of the items they replace, by their keys, unless they say whether theirs is
+ * open themselves.
+ */
+function keepExpanded(before: NbMenuItem[], after: NbMenuItem[]) {
+    after.forEach((item, index) => {
+        const old = before.at(index)
+        if (!old || old === item || menuItemKey(index, old) !== menuItemKey(index, item)) {
+            return
+        }
+        item.expanded ??= old.expanded
+        if (old.children && item.children && old.children !== item.children) {
+            keepExpanded(old.children, item.children)
+        }
+    })
+}
+
 /** Whether a choice is one of a set, which a click checks rather than turns on or off. */
 function isRadio(item: NbMenuItem): boolean {
     return item.checked !== undefined && (item.ariaRole === 'radio' || item.ariaRole === 'menuitemradio')
@@ -84,6 +109,8 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
 
     // The menu it's in, which says how a selection shows.
     private readonly menu = inject(NbMenuComponent, { optional: true })
+
+    protected readonly itemKey = menuItemKey
 
     toggleState = NbToggleStates.Collapsed
 
@@ -450,6 +477,7 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
 
     protected readonly destroyRef = inject(DestroyRef)
     protected readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef)
+    protected readonly itemKey = menuItemKey
 
     /**
      * Names the menu, so `NbMenuService` can address it and tell its events apart when there are several menus.
@@ -457,7 +485,9 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
     readonly tag = input<string>()
 
     /**
-     * The items. The menu changes them in place: it sets `parent`, `selected` and `expanded`.
+     * The items. The menu changes them in place: it sets `parent`, `selected` and `expanded`. A new array, e.g. from a
+     * `computed()`, keeps the rendered items and open submenus of those with the same place, title and link, unless an
+     * item sets `expanded` itself.
      *
      * @sample
      * [
@@ -554,6 +584,7 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
     ngOnChanges(changes: SimpleChanges) {
     // A new items array needs the same preparation and URL selection as the initial one.
         if (changes['items'] && !changes['items'].firstChange) {
+            keepExpanded(changes['items'].previousValue ?? [], this.items())
             this.menuInternalService.prepareItems(this.items())
             this.selectFromUrl()
         }

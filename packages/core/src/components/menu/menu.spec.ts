@@ -322,6 +322,39 @@ describe('NbMenuItem', () => {
         expect(childList.classList).toContain('expanded')
     })
 
+    it('should keep its items, and a submenu the user opened, as the app recomputes the same items', () => {
+        const warn = vi.spyOn(console, 'warn')
+        const recompute = () =>
+            [
+                { title: 'Projects', children: [{ title: 'Active', link: '/active' }, { title: 'Archived', link: '/archived' }] },
+                { title: '', divider: true },
+                { title: 'Settings', link: '/settings' }
+            ] as NbMenuItem[]
+        const { fixture } = createSingleMenuComponent(recompute())
+        const rows = () => Array.from(fixture.nativeElement.querySelectorAll('nb-menu > ul > li')) as HTMLElement[]
+        const childList = () => rows()[0].querySelector(':scope > ul.menu-items') as HTMLElement
+        const toggle = rows()[0].querySelector(':scope > a') as HTMLElement
+        toggle.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
+        fixture.detectChanges()
+        const before = rows()
+
+        fixture.componentInstance.items.set(recompute())
+        fixture.detectChanges()
+        expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('NG0956'))
+        expect(rows().every((row, index) => row === before[index])).toBe(true)
+        expect(childList().classList).toContain('expanded')
+
+        // An item the app changes renders anew; one the app closes closes.
+        const changed = recompute()
+        changed[0].expanded = false
+        changed[2].title = 'Preferences'
+        fixture.componentInstance.items.set(changed)
+        fixture.detectChanges()
+        expect(rows()[0]).toBe(before[0])
+        expect(childList().classList).not.toContain('expanded')
+        expect(rows()[2].textContent).toContain('Preferences')
+    })
+
     it('should make a parent without a page a button that opens its items, not a link', () => {
         const { fixture } = createSingleMenuComponent([{ title: 'Parent item', children: [{ title: 'Child item' }] }])
         const toggle = fixture.nativeElement.querySelector('.menu-item > a') as HTMLAnchorElement

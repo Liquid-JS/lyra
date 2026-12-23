@@ -162,7 +162,7 @@
     (animate.leave)="submenuLeave($event)"
     #submenu
     class="menu-items">
-    @for (item of menuItem().children; track item) {
+    @for (item of menuItem().children; track itemKey($index, item)) {
     @if (item.divider && !item.hidden) {
     <li class="menu-divider"><hr></li>
     } @else if (!item.hidden) {
