@@ -116,6 +116,18 @@ $nb-mapping: (
     layout-scrollbar-background-color: scrollbar-background-color,
     layout-scrollbar-color: scrollbar-color,
     layout-scrollbar-width: scrollbar-width,
+    // How pages give way to each other with withNbPageTransitions: the transition (none, fade, slide, rise or zoom),
+    // its pace, and each one's distances; `fade` and switches between sections take the fade's duration.
+    page-transition: slide,
+    page-transition-duration: 300ms,
+    page-transition-easing: cubic-bezier(0.2, 0, 0, 1),
+    page-transition-fade-duration: 150ms,
+    page-transition-slide-offset: 100%,
+    page-transition-slide-parallax: 30%,
+    page-transition-slide-shade: 4%,
+    page-transition-slide-opacity: 1,
+    page-transition-rise-offset: 50%,
+    page-transition-zoom-scale: 0.94,
     // A routed page's header: in the layout's header's outlet, or a bar at the top of the page, padded below.
     page-header-gap: 0.5rem,
     page-header-padding: 0 0 1rem,

@@ -123,6 +123,33 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * drawer`), `nb-actions collapse="menu"` folds the actions into a menu, and the sections are a tab bar along the bottom
  * (`appearance="bar"` in a fixed footer):
  * @stacked-example(Adaptive, layout/layout-adaptive.component)
+ *
+ * ### Page transitions
+ *
+ * With `withNbPageTransitions` in the router's features, the pages give way to each other as an app's do, with the
+ * browser's View Transitions:
+ * ```ts
+ * provideRouter(routes, withNbPageTransitions({ transition: 'slide' }))
+ * ```
+ * `transition`, or the theme's `page-transition` without one, is `slide`, the new page sliding in from the end over
+ * the one under it, which moves back by `page-transition-slide-parallax` (0 for none) and darkens by
+ * `page-transition-slide-shade`, as a phone's do; `rise`, the new page rising by `page-transition-rise-offset` as it
+ * fades in; `zoom`, the new page growing from `page-transition-zoom-scale` as the old one fades out, as a Windows app's
+ * do; `fade`; or `none`, as on a Mac. A page under the current one's path, e.g. `/projects/12` from `/projects`, comes
+ * forward, and going up plays the transition back; `direction` decides where the paths don't tell. Another top-level
+ * section, e.g. from a tab bar, switches at once, or cross-fades with `switch: 'fade'`, and never slides. The motion
+ * mirrors in a right-to-left page, and with reduced motion pages change at once, as they do where the browser has no
+ * View Transitions.
+ *
+ * The outermost layout's columns move, with the page, over the layout's background colour, which the columns have; its
+ * header and footer stay above them, what changes in them, e.g. the page's header in an `nb-page-header-outlet`,
+ * cross-fading in `page-transition-fade-duration`. While a transition plays, the browser draws the header and the
+ * footer from images of their own, so a translucent bar's backdrop blur doesn't blur the page moving under it until it
+ * ends; a `view-transition-name` an app gives a bar itself stops its blur at all times, as a named element is a
+ * backdrop root.
+ *
+ * A navigation that doesn't animate still waits a frame for the browser to capture the page; a transition takes the
+ * page's pointer events while it plays, for `page-transition-duration`.
  * @playground
  * ```html
  * <nb-layout>
@@ -152,6 +179,16 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * layout-scrollbar-background-color:
  * layout-scrollbar-color:
  * layout-scrollbar-width:
+ * page-transition:
+ * page-transition-duration:
+ * page-transition-easing:
+ * page-transition-fade-duration:
+ * page-transition-slide-offset:
+ * page-transition-slide-parallax:
+ * page-transition-slide-shade:
+ * page-transition-slide-opacity:
+ * page-transition-rise-offset:
+ * page-transition-zoom-scale:
  */
 @Component({
     selector: 'nb-layout',

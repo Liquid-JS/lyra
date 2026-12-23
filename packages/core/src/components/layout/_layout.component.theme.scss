@@ -58,12 +58,95 @@ $footer-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-safe-area-overlap
     }
 }
 
+/// While a page transition plays (`withNbPageTransitions`): the outermost layout's columns, with the page, move on their
+/// own, animated from script; its headers and footer stay above them, what changes in them cross-fading; the rest of
+/// the window changes at once. Written once by nb-theme-base(), outside any theme.
+@mixin nb-layout-base() {
+    // The parts the browser captures, named from the first transition on. They stay named: Safari doesn't repaint
+    // parts of a page whose name it takes away.
+    :root.nb-page-capture {
+        nb-layout:not(nb-layout nb-layout) > .scrollable-container > .layout {
+            > nb-layout-header {
+                view-transition-name: nb-header;
+            }
+
+            > .layout-container > .content {
+                > nb-layout-header {
+                    view-transition-name: nb-subheader;
+                }
+
+                > .columns {
+                    view-transition-name: nb-page;
+                }
+
+                > nb-layout-footer {
+                    view-transition-name: nb-footer;
+                }
+            }
+        }
+    }
+
+    :root.nb-page-transition {
+        &::view-transition-group(*) {
+            animation-duration: var(--nb-page-transition-fade-duration, 150ms);
+        }
+
+        &::view-transition-old(root),
+        &::view-transition-new(root),
+        &::view-transition-group(nb-page),
+        &::view-transition-old(nb-page),
+        &::view-transition-new(nb-page) {
+            animation: none;
+        }
+
+        // The page moves within its columns' box, not over a sidebar beside them.
+        &::view-transition-group(nb-page) {
+            overflow: clip;
+        }
+
+        &::view-transition-image-pair(nb-page) {
+            isolation: auto;
+        }
+
+        &::view-transition-old(nb-page),
+        &::view-transition-new(nb-page) {
+            mix-blend-mode: normal;
+        }
+
+        // Going back, the page that leaves is on top.
+        &.nb-page-transition-back::view-transition-old(nb-page) {
+            z-index: 1;
+        }
+    }
+
+    // A navigation that doesn't animate, e.g. with reduced motion: the new page at once.
+    :root.nb-page-transition-instant {
+        &::view-transition-group(*),
+        &::view-transition-old(*),
+        &::view-transition-new(*) {
+            animation: none;
+        }
+    }
+}
+
 @mixin nb-layout-theme() {
     // The column's sides alone at the window's width, as `--nb-layout-gutter`, on the layout, so a section that runs
     // edge to edge pads its content with it, and a site's header and footer line up with the page, e.g.
     // `nb-layout { --header-padding: 0 var(--nb-layout-gutter) }`.
     nb-layout {
         --nb-layout-gutter: #{nb-theme(layout-gutter)};
+
+        // The page transitions' values, which their script reads from the layout (see withNbPageTransitions).
+        --nb-page-transition-preset: #{nb-theme(page-transition)};
+        --nb-page-transition-duration: #{nb-theme(page-transition-duration)};
+        --nb-page-transition-easing: #{nb-theme(page-transition-easing)};
+        --nb-page-transition-fade-duration: #{nb-theme(page-transition-fade-duration)};
+        --nb-page-transition-slide-offset: #{nb-theme(page-transition-slide-offset)};
+        --nb-page-transition-slide-parallax: #{nb-theme(page-transition-slide-parallax)};
+        --nb-page-transition-slide-shade: #{nb-theme(page-transition-slide-shade)};
+        --nb-page-transition-slide-opacity: #{nb-theme(page-transition-slide-opacity)};
+        --nb-page-transition-rise-offset: #{nb-theme(page-transition-rise-offset)};
+        --nb-page-transition-zoom-scale: #{nb-theme(page-transition-zoom-scale)};
 
         @include media-breakpoint-down(md) {
             --nb-layout-gutter: #{nb-theme(layout-medium-gutter)};
@@ -160,6 +243,12 @@ $footer-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-safe-area-overlap
                 }
             }
         }
+    }
+
+    // A column is in the layout's colour, so a page that moves, e.g. in a page transition, isn't see-through; as weak as
+    // can be, so an app's colour for a column, e.g. by its class, wins.
+    :where(nb-layout-column) {
+        background-color: nb-theme(layout-background-color);
     }
 
     nb-layout > .scrollable-container > .layout {

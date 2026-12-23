@@ -1,0 +1,10 @@
+// The default theme's layout, and the page transitions' page-wide rules, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "layout.component.theme" as layout;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include layout.nb-layout-base;
+    @include layout.nb-layout-theme;
+}

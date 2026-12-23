@@ -5,12 +5,15 @@
 @use "global/components";
 @use "global/overrides";
 @use "../components/cdk/overlay/overlay.theme";
+@use "../components/layout/layout.component.theme" as layout;
 
-/// The page-wide rules every app needs once, outside any theme: normalize, helper classes and the overlays' structure.
+/// The page-wide rules every app needs once, outside any theme: normalize, helper classes, the overlays' structure and
+/// the page transitions'.
 /// Loading this module writes nothing, so a component's styles can use its mixins without copying these.
 @mixin nb-theme-base() {
     @include styles.nb-global-styles;
     @include overlay.nb-overlay-base;
+    @include layout.nb-layout-base;
     @include normalize.nb-normalize;
 }
 
