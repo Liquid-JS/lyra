@@ -1532,6 +1532,8 @@ $nb-mapping: (
     progress-bar-control-text-color: color-basic-800,
     progress-bar-ring-text-color: text-basic-color,
     progress-bar-control-ring-text-color: text-control-color,
+    // The ends of a ring's value: `butt`, square across the ring, or `round`.
+    progress-bar-ring-line-cap: butt,
     progress-bar-tiny-ring-size: 2rem,
     progress-bar-tiny-ring-thickness: 0.25rem,
     progress-bar-tiny-ring-text-font-size: text-caption-2-font-size,

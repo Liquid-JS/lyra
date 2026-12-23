@@ -50,6 +50,10 @@ declare const $localize: NbLocalize
  * middle:
  * @stacked-example(Progress ring, progress-bar/progress-bar-ring.component)
  *
+ * The ring's value ends square across it. A theme's `progress-bar-ring-line-cap: round` rounds both ends, as many
+ * platforms draw their rings; at 0 the ring shows no ends. In CSS, set it on the rings it's for, e.g.
+ * `nb-progress-bar { --progress-bar-ring-line-cap: round; }`.
+ *
  * The filled part animates as the value and the status change:
  * @stacked-example(Progress bar interactive, progress-bar/progress-bar-interactive.component)
  * @playground
@@ -104,6 +108,7 @@ declare const $localize: NbLocalize
  * progress-bar-control-filled-background-color:
  * progress-bar-control-text-color:
  * progress-bar-ring-text-color:
+ * progress-bar-ring-line-cap:
  * progress-bar-tiny-ring-size:
  * progress-bar-tiny-ring-thickness:
  * progress-bar-tiny-ring-text-font-size:

@@ -9,6 +9,15 @@
 @if (shape() === 'ring') {
 <div class="progress-ring"
     [style.--nb-progress]="shownValue()">
+    <!-- The value's ends, drawn by the line caps of two dots: nothing for butt ends. -->
+    <svg class="progress-ring-caps"
+        aria-hidden="true">
+        <line x1="50%"
+            x2="50%" />
+        <line class="progress-ring-cap-end"
+            x1="50%"
+            x2="50%" />
+    </svg>
     <div class="progress-ring-content">
         <ng-container [ngTemplateOutlet]="content" />
     </div>

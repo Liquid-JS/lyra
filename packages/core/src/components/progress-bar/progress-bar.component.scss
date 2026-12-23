@@ -33,6 +33,31 @@
         );
 }
 
+// The value's ends: a zero-length line at each, which a `round` line cap draws as a dot across the ring and a `butt`
+// one not at all, leaving the drawing's square ends. The end one turns with the value; neither shows at 0.
+.progress-ring-caps {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    opacity: min(1, var(--nb-progress) * 100);
+    stroke: var(--nb-progress-fill);
+    stroke-width: var(--nb-progress-thickness);
+    stroke-linecap: var(--nb-progress-line-cap);
+
+    line {
+        transform-box: view-box;
+        transform-origin: 50% 50%;
+        transform: translateY(calc(var(--nb-progress-thickness) / 2));
+    }
+
+    .progress-ring-cap-end {
+        transform: rotate(calc(var(--nb-progress) * 3.6deg)) translateY(calc(var(--nb-progress-thickness) / 2));
+    }
+}
+
 .progress-ring-content {
     position: absolute;
     inset: 0;

@@ -24,6 +24,8 @@
             color: nb-theme(progress-bar-ring-text-color);
             transition: --nb-progress nb-theme(progress-bar-animation-duration);
 
+            --nb-progress-line-cap: #{nb-theme(progress-bar-ring-line-cap)};
+
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
             }
