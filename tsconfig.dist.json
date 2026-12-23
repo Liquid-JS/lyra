@@ -81,6 +81,9 @@
             "@liquid-js/lyr-core/form-field": [
                 "./dist/core/form-field"
             ],
+            "@liquid-js/lyr-core/form-layout": [
+                "./dist/core/form-layout"
+            ],
             "@liquid-js/lyr-core/icon": [
                 "./dist/core/icon"
             ],

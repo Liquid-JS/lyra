@@ -85,6 +85,8 @@ import { NbFormFieldControl } from '../form-field/form-field-control'
  * ```
  *
  * A field without `nbValidation` takes a plain label by its id, in the same text style: `<label class="label" for="email">`.
+ * `nb-form-layout` lays out a form's labels, fields and errors in rows, see
+ * [Form Layout](components/forms/form-layout).
  *
  * `<nb-form-field>` adds content before (`nbPrefix`) or after (`nbSuffix`) the field, such as an icon or a button.
  * @stacked-example(Prefix and suffix, form-field/form-field-showcase.component)

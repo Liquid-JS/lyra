@@ -2054,6 +2054,29 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
         ]
     },
     {
+        path: 'form-layout',
+        children: [
+            {
+                path: 'form-layout-showcase.component',
+                link: '/form-layout/form-layout-showcase.component',
+                component: 'FormLayoutShowcaseComponent',
+                name: 'Form Layout Showcase'
+            },
+            {
+                path: 'form-layout-start.component',
+                link: '/form-layout/form-layout-start.component',
+                component: 'FormLayoutStartComponent',
+                name: 'Form Layout Start'
+            },
+            {
+                path: 'form-layout-list.component',
+                link: '/form-layout/form-layout-list.component',
+                component: 'FormLayoutListComponent',
+                name: 'Form Layout List'
+            }
+        ]
+    },
+    {
         path: 'validation',
         children: [
             {

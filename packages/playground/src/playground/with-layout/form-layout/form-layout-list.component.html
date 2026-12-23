@@ -1,0 +1,20 @@
+<nb-card>
+    <nb-card-header>Notifications</nb-card-header>
+    <nb-list>
+        <nb-list-item>
+            <nb-list-item-title id="reminders-label">Task reminders</nb-list-item-title>
+            <nb-toggle aria-labelledby="reminders-label"
+                [(checked)]="reminders" />
+        </nb-list-item>
+        <nb-list-item>
+            <nb-list-item-title id="digest-label">Daily digest</nb-list-item-title>
+            <nb-select aria-labelledby="digest-label"
+                [selected]="digest()"
+                (selectedChange)="digest.set($event ?? digest())">
+                <nb-option value="morning">Morning</nb-option>
+                <nb-option value="evening">Evening</nb-option>
+                <nb-option value="off">Off</nb-option>
+            </nb-select>
+        </nb-list-item>
+    </nb-list>
+</nb-card>

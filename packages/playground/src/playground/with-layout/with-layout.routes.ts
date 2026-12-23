@@ -175,6 +175,10 @@ export const WITH_LAYOUT_ROUTES: Routes = [
                 loadChildren: () => import('./input-group/input-group.routes').then((m) => m.INPUT_GROUP_ROUTES)
             },
             {
+                path: 'form-layout',
+                loadChildren: () => import('./form-layout/form-layout.routes').then((m) => m.FORM_LAYOUT_ROUTES)
+            },
+            {
                 path: 'validation',
                 loadChildren: () => import('./validation/validation.routes').then((m) => m.VALIDATION_ROUTES)
             },

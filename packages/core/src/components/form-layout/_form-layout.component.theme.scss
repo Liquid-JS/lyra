@@ -1,0 +1,143 @@
+@use "../../styles/theming" as *;
+
+// A row's label: `nbLabel`'s, or a plain label in the same style.
+$nb-form-layout-label: "label.label";
+
+// What a control's row ends with when it's there: its errors and helper text.
+$nb-form-layout-errors: "nb-validation-errors";
+
+// Elements that take the whole row, labels' column too.
+$nb-form-layout-full-row: "h1, h2, h3, h4, h5, h6, hr, nb-divider";
+
+// Elements that take no room, which a control's errors can come after, e.g. a datepicker after its input.
+$nb-form-layout-no-room: "nb-autocomplete, nb-datepicker, nb-rangepicker, nb-date-timepicker, nb-timepicker";
+
+// Elements that only group rows or their parts, e.g. a `div` around a label, its control and its errors, or a `form`
+// around rows: their children lay out as the layout's own.
+$nb-form-layout-group: ":is(div, form, section):has(> #{$nb-form-layout-label}, > #{$nb-form-layout-errors}, > * > #{$nb-form-layout-label}, > * > #{$nb-form-layout-errors})";
+
+// Controls that stretch across their column, as they fill the line outside a form layout; other controls keep
+// their width.
+$nb-form-layout-stretched: ":is(nb-validation-errors, .input-full-width, .full-width, nb-form-field:not(.nb-form-field-limited-width), nb-input-group:has(> .input-full-width, > .full-width), div, form, section, fieldset, p, ul, ol, table, nb-list, nb-card, nb-radio-group, nb-file-drop, nb-slider)";
+
+// The rows' elements matching `$selector`: the layout's children, and those of the groups in it, two deep.
+@function -in-rows($selector) {
+    $rows: ".form-layout-rows";
+    $group: $nb-form-layout-group;
+    @return "#{$rows} > :is(#{$selector}), #{$rows} > #{$group} > :is(#{$selector}), #{$rows} > #{$group} > #{$group} > :is(#{$selector})";
+}
+
+// The rows' elements matching `$selector` that end them: the last element, in the last group if it's one, or the one
+// before an element that takes no room and is last.
+@function -last-in-rows($selector) {
+    $rows: ".form-layout-rows";
+    $group: $nb-form-layout-group;
+    $last: ":is(:last-child, :has(+ :is(#{$nb-form-layout-no-room}):last-child))";
+    @return "#{$rows} > :is(#{$selector})#{$last}, #{$rows} > #{$group}:last-child > :is(#{$selector})#{$last}, #{$rows} > #{$group}:last-child > #{$group}:last-child > :is(#{$selector})#{$last}";
+}
+
+@mixin nb-form-layout-theme() {
+    // The layout's width, which its rows lay out by (see `.form-layout-fit`).
+    @property --nb-form-layout-width {
+        syntax: "<length>";
+        inherits: true;
+        initial-value: 0;
+    }
+
+    // Weak, so an app's own styles for the element win.
+    :where(nb-form-layout) {
+        display: block;
+
+        // As wide as the room it's given, as a block is, also where it's an item that would be as wide as its content,
+        // e.g. in a column that centres its items: measuring its rows by its own width, it has none of its own.
+        width: -moz-available;
+        width: -webkit-fill-available;
+        width: stretch;
+        max-width: nb-theme(form-layout-max-width);
+        margin-inline: nb-theme(form-layout-margin-inline);
+
+        // Its rows lay out by its width, and so does whether labels beside their controls fit.
+        container-type: inline-size;
+    }
+
+    nb-form-layout {
+        // A container query can't read a variable, so this element's width says whether the layout is as wide as
+        // `form-layout-stack-width`: 1px when it is, 0 when it's narrower, and queries read that. Its rows overflow it
+        // to the layout's width, which it gives them in pixels; a container's own size can't be its width.
+        .form-layout-fit {
+            container: nb-form-layout / inline-size;
+            display: flow-root;
+            width: clamp(0px, (100cqi - #{nb-theme(form-layout-stack-width)} + 1px) * 1000, 1px);
+
+            --nb-form-layout-width: 100cqi;
+        }
+
+        // Rows in two columns, labels' and controls'. A label ends at the line named by `form-layout-label-position`
+        // and a control starts at it: `top` is the whole row's lines, so each takes the row, the label above;
+        // `start` is the line between the columns.
+        .form-layout-rows {
+            display: grid;
+            grid-template-columns: [top-start] nb-theme(form-layout-label-width) [start-end start-start] minmax(0, 1fr) [top-end];
+            column-gap: nb-theme(form-layout-column-gap);
+            width: var(--nb-form-layout-width);
+        }
+
+        :where(#{-in-rows("*")}) {
+            grid-column: nb-theme(form-layout-label-position) / -1;
+            justify-self: start;
+
+            // A label beside its control lines up with the control's first line of text.
+            align-self: baseline;
+            min-width: 0;
+        }
+
+        :where(#{-in-rows($nb-form-layout-stretched)}) {
+            justify-self: stretch;
+        }
+
+        :where(#{-in-rows($nb-form-layout-label)}) {
+            grid-column: 1 / nb-theme(form-layout-label-position);
+            justify-self: stretch;
+            text-align: nb-theme(form-layout-label-text-align);
+        }
+
+        :where(#{-in-rows($nb-form-layout-full-row)}) {
+            grid-column: 1 / -1;
+            justify-self: stretch;
+        }
+
+        :where(#{-in-rows($nb-form-layout-group)}) {
+            display: contents;
+        }
+
+        // A row ends with its control's errors, or with the control when it has none.
+        :where(#{-in-rows("#{$nb-form-layout-errors}, :not(#{$nb-form-layout-label}, #{$nb-form-layout-full-row}, #{$nb-form-layout-group}):not(:has(+ #{$nb-form-layout-errors}, + :is(#{$nb-form-layout-no-room}) + #{$nb-form-layout-errors}))")}) {
+            margin-block-end: nb-theme(form-layout-row-gap);
+        }
+
+        // The last row has no gap after it. Taking the gap back with a negative margin would leave the rows' box past
+        // the layout's end, and a scrolling parent with less padding than the gap would scroll by the difference.
+        :where(#{-last-in-rows("*")}) {
+            margin-block-end: 0;
+        }
+
+        // A toggle's, checkbox's or radio's first line of text is its text's: their box, first and without text, would
+        // give the line its bottom edge, so a label beside them would sit low. An empty character centred as the text
+        // is gives the line its baseline.
+        :is(nb-toggle .toggle-label, nb-checkbox .checkbox-label, nb-radio > label):before {
+            content: "\200b" / "";
+            align-self: center;
+        }
+
+        // Narrower than `form-layout-stack-width`, labels are above their controls.
+        @container nb-form-layout (width < 1px) {
+            :where(#{-in-rows("*")}) {
+                grid-column: 1 / -1;
+            }
+
+            :where(#{-in-rows($nb-form-layout-label)}) {
+                text-align: start;
+            }
+        }
+    }
+}

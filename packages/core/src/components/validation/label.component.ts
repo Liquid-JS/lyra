@@ -29,9 +29,10 @@ const LABELABLE = 'input, select, textarea, button, meter, output, progress'
  * control, in any kind of form, gets a `*` after the label, which assistive technologies skip, as the field is
  * `aria-required`; `provideNbValidation({ requiredMarker: false })` leaves it out.
  *
- * It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it. A
- * label beside its control, e.g. in a horizontal form, is the form's own CSS, `display: inline` or a grid. Its text is
- * the theme's label style, `text-label-*`, in `text-label-color`.
+ * It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it.
+ * `nb-form-layout` can put labels beside their controls, in a column of their own; elsewhere, a label beside its
+ * control is the form's own CSS, `display: inline` or a grid. Its text is the theme's label style, `text-label-*`, in
+ * `text-label-color`.
  *
  * @styles
  *

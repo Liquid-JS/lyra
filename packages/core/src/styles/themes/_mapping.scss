@@ -3496,6 +3496,16 @@ $nb-mapping: (
     validation-helper-margin: 0.25rem 0 0,
     label-required-text-color: text-danger-color,
     label-margin: 0 0 0.25rem,
+    // A form layout's labels above their controls (`top`) or beside them (`start`), until it's narrower than its
+    // stack width.
+    form-layout-label-position: top,
+    form-layout-label-text-align: start,
+    form-layout-label-width: auto,
+    form-layout-max-width: none,
+    form-layout-margin-inline: 0,
+    form-layout-row-gap: 1rem,
+    form-layout-column-gap: 1rem,
+    form-layout-stack-width: 30rem,
     file-drop-border-style: dashed,
     file-drop-border-width: input-border-width,
     file-drop-max-border-radius: input-textarea-max-border-radius,

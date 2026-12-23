@@ -1,0 +1,58 @@
+<nb-card>
+    <nb-card-body>
+        <form [formGroup]="form"
+            (ngSubmit)="form.markAllAsTouched()">
+            <nb-form-layout>
+                <label nbLabel
+                    [for]="name">Full name</label>
+                <input nbInput
+                    fullWidth
+                    formControlName="name"
+                    autocomplete="name"
+                    nbValidation
+                    #name="nbValidation" />
+                <nb-validation-errors [for]="name" />
+
+                <label nbLabel
+                    [for]="email">Email</label>
+                <input nbInput
+                    fullWidth
+                    type="email"
+                    formControlName="email"
+                    autocomplete="email"
+                    nbValidation
+                    #email="nbValidation" />
+                <nb-validation-errors [for]="email">We'll send the receipt to this address.</nb-validation-errors>
+
+                <label nbLabel
+                    [for]="country">Country</label>
+                <nb-select formControlName="country"
+                    nbValidation
+                    #country="nbValidation">
+                    <nb-option value="us">United States</nb-option>
+                    <nb-option value="uk">United Kingdom</nb-option>
+                </nb-select>
+
+                <label nbLabel
+                    [for]="contact">Contact me by</label>
+                <nb-radio-group formControlName="contact"
+                    nbValidation
+                    #contact="nbValidation">
+                    <nb-radio value="email">Email</nb-radio>
+                    <nb-radio value="phone">Phone</nb-radio>
+                </nb-radio-group>
+
+                <nb-checkbox formControlName="terms"
+                    nbValidation
+                    #terms="nbValidation">I accept the terms</nb-checkbox>
+                <nb-validation-errors [for]="terms" />
+
+                <div class="buttons">
+                    <button nbButton
+                        status="primary"
+                        type="submit">Sign up</button>
+                </div>
+            </nb-form-layout>
+        </form>
+    </nb-card-body>
+</nb-card>

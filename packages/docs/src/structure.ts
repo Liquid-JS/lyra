@@ -372,6 +372,12 @@ export const structure: NgdAreaEntry[] = [
                     },
                     {
                         type: 'tabs',
+                        name: 'Form Layout',
+                        icon: 'form-layout.svg',
+                        source: ['NbFormLayoutComponent']
+                    },
+                    {
+                        type: 'tabs',
                         name: 'File Drop',
                         icon: 'file-drop.svg',
                         source: ['NbFileDropComponent', 'NbFileDropPreviewDirective']

@@ -1,0 +1,15 @@
+// Labels beside their controls, aligned to their end, in a form centred in the card; on a narrow card, labels go
+// back above their controls.
+nb-form-layout {
+    --form-layout-label-position: start;
+    --form-layout-label-text-align: end;
+    --form-layout-max-width: 32rem;
+    --form-layout-margin-inline: auto;
+    --form-layout-row-gap: 1.25rem;
+    --form-layout-stack-width: 26rem;
+}
+
+.buttons {
+    display: flex;
+    gap: 0.5rem;
+}

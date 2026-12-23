@@ -72,6 +72,7 @@
         "./divider": "./src/components/divider/public-api.ts",
         "./file-drop": "./src/components/file-drop/public-api.ts",
         "./form-field": "./src/components/form-field/public-api.ts",
+        "./form-layout": "./src/components/form-layout/public-api.ts",
         "./icon": "./src/components/icon/public-api.ts",
         "./input": "./src/components/input/public-api.ts",
         "./input-group": "./src/components/input-group/public-api.ts",

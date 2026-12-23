@@ -48,6 +48,7 @@
 @forward "../../components/validation/validation-errors.component.theme";
 @forward "../../components/file-drop/file-drop.component.theme";
 @forward "../../components/input-group/input-group.component.theme";
+@forward "../../components/form-layout/form-layout.component.theme";
 @forward "../../components/pagination/pagination.component.theme";
 @forward "../../components/breadcrumbs/breadcrumbs.component.theme";
 @forward "../../components/toc/toc.component.theme";
@@ -104,6 +105,7 @@
 @use "../../components/validation/validation-errors.component.theme" as validation-errors-theme;
 @use "../../components/file-drop/file-drop.component.theme" as file-drop-theme;
 @use "../../components/input-group/input-group.component.theme" as input-group-theme;
+@use "../../components/form-layout/form-layout.component.theme" as form-layout-theme;
 @use "../../components/pagination/pagination.component.theme" as pagination-theme;
 @use "../../components/breadcrumbs/breadcrumbs.component.theme" as breadcrumbs-theme;
 @use "../../components/toc/toc.component.theme" as toc-theme;
@@ -166,6 +168,7 @@ $-components: (
     toc,
     tag,
     input-group,
+    form-layout,
 );
 
 /// The components each one shows, e.g. a select its option list, whose styles it needs too.
@@ -403,5 +406,10 @@ $-parts: (
     // After the controls it joins, whose corners it overrides.
     @if -has($themes, input-group) {
         @include input-group-theme.nb-input-group-theme;
+    }
+
+    // After the labels, controls and errors it lays out, whose margins it overrides.
+    @if -has($themes, form-layout) {
+        @include form-layout-theme.nb-form-layout-theme;
     }
 }
