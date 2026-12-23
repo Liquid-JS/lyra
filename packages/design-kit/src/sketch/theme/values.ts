@@ -406,3 +406,9 @@ function editDistance(a: string, b: string): number {
     }
     return row[b.length] ?? Infinity
 }
+
+/** A colour as the Colors page captions it: `#3469D1`, with its alpha where it isn't opaque, e.g. `#3469D114`. */
+export function colourCaption(colour: string): string {
+    const alpha = colour.slice(7, 9)
+    return `${colour.slice(0, 7)}${alpha && alpha.toLowerCase() !== 'ff' ? alpha : ''}`.toUpperCase()
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseHex } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 
-import { colourIn, cssOf, cssValue, derive, display, firstFamily, following, isUnnamedFont, namedFamilies, numberOf, partsOf, pixels, shadowsOf, sketchColour, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
+import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, following, isUnnamedFont, namedFamilies, numberOf, partsOf, pixels, shadowsOf, sketchColour, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
 
 describe('the theme values', () => {
     it('works out variables as the browser does, with fallbacks', () => {
@@ -121,5 +121,13 @@ describe('the theme values', () => {
             { name: 'border-raduis', suggestion: 'border-radius' },
             { name: 'shape', suggestion: undefined }
         ])
+    })
+})
+
+describe('colourCaption', () => {
+    it('captions an opaque colour without its alpha, and a translucent one with it', () => {
+        expect(colourCaption('#3469d1ff')).toBe('#3469D1')
+        expect(colourCaption('#3469d114')).toBe('#3469D114')
+        expect(colourCaption('#3469d1')).toBe('#3469D1')
     })
 })

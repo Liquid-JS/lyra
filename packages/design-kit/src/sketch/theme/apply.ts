@@ -7,7 +7,7 @@ import type { Binding, KitTheme, Layer, LayerBindings, StyleMeasure, ThemeOption
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, REBUILT, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
-import { colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
+import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
 
 /**
  * Applies a theme to a Sketch document made with the Lyra design kit, the way the app applies it: the theme's
@@ -76,6 +76,50 @@ export async function applyTheme(kit: KitTheme, options: ThemeOptions): Promise<
         recordResult({ error: String(error), phase, finished: new Date().toISOString() })
         showProgress({ error: String(error), phase, finished: new Date().toISOString() })
         throw error
+    }
+}
+
+/**
+ * The kit's Colors page's captions, e.g. `#3469D1` under `Palette/Primary/500`, as its colour variables are now: each
+ * is under its colour's rectangle, named as the colour variable is, in the rectangle's column, below its step's and
+ * its CSS variable's. Captions under no such rectangle are named in a warning.
+ */
+function captionColours(doc: sketch.Document, swatches: sketch.Swatch[], counts: { layers: number }, warnings: string[]) {
+    const page = doc.pages.find((candidate) => candidate.name === 'Colors')
+    if (!page) {
+        return
+    }
+    const byName = new Map(swatches.map((swatch) => [swatch.name, swatch]))
+    const unmatched: string[] = []
+    for (const group of page.layers) {
+        const layers = childrenOf(group)
+        const colours = layers.flatMap((layer) => {
+            const swatch = layer.type === 'Text' ? undefined : byName.get(layer.name)
+            return swatch ? [{ swatch, frame: layer.frame }] : []
+        })
+        for (const layer of layers) {
+            const text = layer as sketch.Text
+            if (layer.type !== 'Text' || !/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(text.text)) {
+                continue
+            }
+            // The nearest rectangle above it in its column.
+            const above = colours
+                .filter(({ frame }) => Math.abs(frame.x - text.frame.x) < 1 && frame.y + frame.height <= text.frame.y)
+                .sort((a, b) => b.frame.y - a.frame.y)[0]
+            if (!above) {
+                unmatched.push(text.text)
+                continue
+            }
+            const caption = colourCaption(String(above.swatch.color))
+            if (text.text !== caption) {
+                text.text = caption
+                text.name = caption
+                counts.layers++
+            }
+        }
+    }
+    if (unmatched.length) {
+        warnings.push(`Colors page: ${unmatched.length} captions are under no colour variable's rectangle, so they keep their colours (${unmatched.slice(0, 4).join(', ')}${unmatched.length > 4 ? ', …' : ''})`)
     }
 }
 
@@ -448,6 +492,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             counts.colours++
         }
     }
+    captionColours(doc, localSwatches, counts, warnings)
 
     lap('colours')
 
