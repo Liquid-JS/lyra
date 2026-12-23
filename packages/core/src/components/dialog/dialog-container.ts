@@ -23,6 +23,12 @@ import { NbDialogConfig } from './dialog-config'
 const NB_DIALOG_TITLE = 'nb-card-header, h1, h2, h3, h4, h5, h6'
 let lastDialogTitleId = 0
 
+// What a phone's home bar adds below a sheet's content: what the sheet's offset and the content's own bottom padding,
+// as much of it as `--nb-sheet-safe-area-overlap` says, leave of it.
+const SHEET_PADDING_BOTTOM = `max(0px, calc(
+    var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px)) - var(--nb-sheet-offset, 0px) - var(--nb-sheet-safe-area-overlap, 0px)
+))`
+
 // A length of zero in any unit, e.g. `0` or `0px`.
 function isZeroLength(length: string) {
     return /^\s*[+-]?(0+\.?0*|\.0+)[a-z%]*\s*$/i.test(length)
@@ -78,15 +84,13 @@ function isZeroLength(length: string) {
             width: calc(100vw - 2 * var(--nb-sheet-offset));
             margin: 0 var(--nb-sheet-offset) var(--nb-sheet-offset);
         }
-        :host(.sheet) ::ng-deep > * { margin: 0; }
-        :host(.sheet) ::ng-deep > :not(:has(> nb-card:only-child)),
-        :host(.sheet) ::ng-deep > nb-card,
-        :host(.sheet) ::ng-deep > :not(nb-card) > nb-card:only-child {
-            margin: 0;
-            padding-bottom: max(0px, calc(
-                var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px)) - var(--nb-sheet-offset, 0px)
-                    - var(--nb-sheet-safe-area-overlap, 0px)
-            ));
+        :host(.sheet) ::ng-deep > *,
+        :host(.sheet) ::ng-deep > :not(nb-card) > nb-card:only-child { margin: 0; }
+        :host(.sheet) ::ng-deep > :not(:has(> nb-card:only-child)) { padding-bottom: ${SHEET_PADDING_BOTTOM}; }
+        /* A card's is weak, so an app's own styles on its card win. Each in a rule of its own, as Angular scopes them. */
+        :where(:host(.sheet)) ::ng-deep > :where(nb-card) { padding-bottom: ${SHEET_PADDING_BOTTOM}; }
+        :where(:host(.sheet)) ::ng-deep > :where(:not(nb-card)) > :where(nb-card:only-child) {
+            padding-bottom: ${SHEET_PADDING_BOTTOM};
         }
         :host(.sheet:not(.floating)) ::ng-deep > :not(:has(> nb-card:only-child)),
         :host(.sheet:not(.floating)) ::ng-deep > nb-card,

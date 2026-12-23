@@ -93,7 +93,9 @@ export class NbDialogConfig<D = unknown> {
      * as wide as the screen up to 36rem, its content's bottom corners square and its end clear of a phone's home bar.
      * The content is what the dialog shows, or the card that a component's template is. Its own bottom padding shares
      * the home bar's space: a card's by the theme's `card-safe-area-overlap`, and a component's host that draws the
-     * sheet itself by its `--nb-sheet-safe-area-overlap`, e.g. its bottom padding.
+     * sheet itself by its `--nb-sheet-safe-area-overlap`, e.g. its bottom padding. A component's own styles on its card
+     * win over the sheet's: one that changes the bottom padding of the card or of its last part sets the card's
+     * `--nb-sheet-safe-area-overlap` to as much of it as may lie over the home bar, e.g. `0px` for none.
      * With `closeOnBackdropClick`, it's swiped down to close too.
      */
     sheet = false

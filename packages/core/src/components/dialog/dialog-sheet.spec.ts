@@ -29,6 +29,24 @@ class ThemeHostComponent {}
 })
 class WrappedCardComponent {}
 
+// Sheets whose components style their cards: one without the body's bottom padding, so none of the card's padding
+// lies over the home bar, and one with a bottom padding of its own.
+@Component({
+    selector: 'nb-unpadded-card-test-dialog',
+    template: '<nb-card><nb-card-body><span class="details">Details</span></nb-card-body></nb-card>',
+    styles: 'nb-card { --nb-sheet-safe-area-overlap: 0px; } nb-card-body { padding: 0; }',
+    imports: [NbCardComponent, NbCardBodyComponent]
+})
+class UnpaddedCardComponent {}
+
+@Component({
+    selector: 'nb-own-padding-test-dialog',
+    template: '<nb-card><nb-card-body><span class="details">Details</span></nb-card-body></nb-card>',
+    styles: 'nb-card { padding-bottom: 5px; }',
+    imports: [NbCardComponent, NbCardBodyComponent]
+})
+class OwnPaddingCardComponent {}
+
 const HOME_BAR = 34
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -76,6 +94,23 @@ describe('A dialog whose component wraps a card', () => {
         expect(parseFloat(style.paddingBottom) + parseFloat(getComputedStyle(body).paddingBottom)).toBeCloseTo(HOME_BAR, 0)
         expect(getComputedStyle(host).paddingBottom).toBe('0px')
         ref.close()
+        await wait(600)
+    })
+
+    it('should let the component\'s own styles on its card set how it keeps clear of the home bar', async () => {
+        const unpadded = TestBed.inject(NbDialogService).open(UnpaddedCardComponent, { sheet: true })
+        await wait(600)
+        // The body ends at the home bar, inside the card's 1px border.
+        const body = document.querySelector('nb-unpadded-card-test-dialog nb-card-body') as HTMLElement
+        expect(body.getBoundingClientRect().bottom).toBeCloseTo(innerHeight - HOME_BAR - 1, 0)
+        unpadded.close()
+        await wait(600)
+
+        const own = TestBed.inject(NbDialogService).open(OwnPaddingCardComponent, { sheet: true })
+        await wait(600)
+        const card = document.querySelector('nb-own-padding-test-dialog nb-card') as HTMLElement
+        expect(getComputedStyle(card).paddingBottom).toBe('5px')
+        own.close()
         await wait(600)
     })
 
