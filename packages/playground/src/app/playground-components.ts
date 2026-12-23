@@ -817,6 +817,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Dialog Ask'
             },
             {
+                path: 'dialog-anchored.component',
+                link: '/dialog/dialog-anchored.component',
+                component: 'DialogAnchoredComponent',
+                name: 'Dialog Anchored'
+            },
+            {
                 path: 'dialog-position.component',
                 link: '/dialog/dialog-position.component',
                 component: 'DialogPositionComponent',

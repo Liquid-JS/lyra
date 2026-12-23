@@ -1,6 +1,7 @@
-import { InjectionToken, Signal, ViewContainerRef } from '@angular/core'
+import { ElementRef, InjectionToken, Signal, ViewContainerRef } from '@angular/core'
 
 import { NbComponentContext } from '../component-context'
+import { NbPositionValues } from '../cdk/overlay/overlay-position'
 import { NbGlobalPosition } from '../cdk/overlay/position-helper'
 
 /**
@@ -132,6 +133,28 @@ export class NbDialogConfig<D = unknown> {
     fullScreenSafeArea = false
 
     /**
+     * The element the dialog is about, usually the button that opened it: with `anchored`, the dialog shows by it as a
+     * popover, unless it's a `sheet` or `fullScreen`. Either way the focus returns to it as the dialog closes, and the
+     * dialog grows from it as it opens.
+     *
+     * @control none
+     */
+    anchor?: Element | ElementRef<Element>
+
+    /**
+     * Shows a dialog that has an `anchor` by it, as a modal popover, e.g. a small confirmation by its button; `true` by
+     * default. A `sheet` or a `fullScreen` dialog shows as such all the same, e.g. on a phone. A click beside it
+     * reaches its backdrop, which is see-through unless the theme's `dialog-anchored-backdrop-background-color` says.
+     */
+    anchored = true
+
+    /**
+     * Where an anchored dialog shows by its anchor: `bottom` (default), `top`, `start`, `end`, or a corner such as
+     * `bottom-start`; it moves to another side where it doesn't fit.
+     */
+    anchorPlacement: NbPositionValues = 'bottom'
+
+    /**
      * The dialog's ARIA role: `dialog`, or `alertdialog` for one that asks the user to confirm or acknowledge something.
      */
     role: 'dialog' | 'alertdialog' = 'dialog'
@@ -159,4 +182,23 @@ export class NbDialogConfig<D = unknown> {
     constructor(config: Partial<NbDialogConfig<D>>) {
         Object.assign(this, config)
     }
+}
+
+/**
+ * The element a dialog's `anchor` is.
+ *
+ * @internal
+ */
+export function nbDialogAnchor(config: Partial<NbDialogConfig<unknown>>): Element | undefined {
+    const anchor = config.anchor
+    return anchor instanceof ElementRef ? anchor.nativeElement : anchor
+}
+
+/**
+ * Whether a dialog shows by its anchor: it has one and is `anchored`, and isn't a sheet or full-screen.
+ *
+ * @internal
+ */
+export function nbDialogShowsAnchored(config: Partial<NbDialogConfig<unknown>>): boolean {
+    return !!config.anchor && !!config.anchored && !config.sheet && !config.fullScreen
 }

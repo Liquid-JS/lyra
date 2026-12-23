@@ -1,15 +1,22 @@
-import { Injector, TemplateRef, Type, inject, Service } from '@angular/core'
+import { afterNextRender, ElementRef, Injector, TemplateRef, Type, inject, Service } from '@angular/core'
 import { InputModalityDetector } from '@angular/cdk/a11y'
 import { NavigationStart, Router, UrlTree } from '@angular/router'
 import { filter, takeUntil } from 'rxjs/operators'
 
 import { NB_DOCUMENT } from '../../theme.options'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { NbLayoutDirectionService } from '../../services/direction.service'
 import { nbSwipeToDismiss } from '../shared/swipe-to-dismiss'
 import { setComponentContext } from '../component-context'
 import { NbEscapeStack } from '../escape-stack'
 import { NbComponentPortal, NbOverlayRef, NbScrollStrategy, NbTemplatePortal } from '../cdk/overlay/mapping'
-import { NbGlobalPositionStrategy, NbPositionBuilderService } from '../cdk/overlay/overlay-position'
+import {
+    NbAdjustableConnectedPositionStrategy,
+    NbAdjustment,
+    NbGlobalPositionStrategy,
+    NbPosition,
+    NbPositionBuilderService
+} from '../cdk/overlay/overlay-position'
 import { NbOverlayService } from '../cdk/overlay/overlay-service'
 import { NbGlobalPosition, NbPositionHelper } from '../cdk/overlay/position-helper'
 import { animateDialog } from './dialog-animation'
@@ -22,7 +29,7 @@ import {
 } from './confirm-dialog.component'
 import { NbDialogContainerComponent } from './dialog-container'
 import { NbDialogRef } from './dialog-ref'
-import { NB_BASE_DIALOG_CONFIG, NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
+import { NB_BASE_DIALOG_CONFIG, NB_DIALOG_CONFIG, NbDialogConfig, nbDialogAnchor, nbDialogShowsAnchored } from './dialog-config'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -190,6 +197,20 @@ declare const $localize: NbLocalize
  * one `destructiveStatus`, the others `cancelStatus`, unless a response gives its own. A response's `action` runs
  * before it resolves, as `confirm`'s does. Each button has the `response-<role>` class, e.g. `response-cancel`.
  * @stacked-example(Questions, dialog/dialog-ask.component)
+ *
+ * ### Anchored dialogs
+ *
+ * `anchor` is the element a dialog is about, usually the button that opened it. The dialog shows by it as a modal
+ * popover, at `anchorPlacement` (`bottom` unless set) or another side where that doesn't fit, e.g. a small confirmation
+ * by its button; a click beside it closes it, and `confirm` and `ask` resolve to `undefined` then. `anchored: false`,
+ * e.g. in `provideNbDialog`, shows it as any other dialog, and a `sheet` or `fullScreen` dialog shows as such all the
+ * same, e.g. on a phone. Either way the focus returns to the anchor as the dialog closes, and the dialog grows from it
+ * as it opens. The theme's `dialog-anchored-*` variables set the space between them, the arrow that points at the
+ * anchor (none unless set) and the backdrop (see-through unless set).
+ * ```ts
+ * this.dialogService.confirm({ title: 'Empty the cart?', confirmText: 'Empty cart', destructive: true }, { anchor: button })
+ * ```
+ * @stacked-example(Anchored, dialog/dialog-anchored.component)
  * @playground
  * ```html
  * <ng-template #dialog let-ref="dialogRef">
@@ -214,6 +235,9 @@ declare const $localize: NbLocalize
  * dialog-sheet-handle-height:
  * dialog-sheet-handle-border-radius:
  * dialog-sheet-handle-margin:
+ * dialog-anchored-backdrop-background-color:
+ * dialog-anchored-offset:
+ * dialog-anchored-arrow-size:
  * overlay-backdrop-transition-duration:
  * dialog-enter-animation-duration:
  * dialog-enter-animation-timing-function:
@@ -236,6 +260,7 @@ export class NbDialogService {
     protected readonly router = inject(Router, { optional: true })
     protected readonly positionHelper = inject(NbPositionHelper)
     protected readonly escapeStack = inject(NbEscapeStack)
+    protected readonly directionService = inject(NbLayoutDirectionService)
     protected readonly confirmTexts = injectNbTexts('confirmDialog', () => ({
         confirm: $localize`:@@nb.confirmDialog.confirm:Confirm`,
         cancel: $localize`:@@nb.confirmDialog.cancel:Cancel`
@@ -265,10 +290,20 @@ export class NbDialogService {
         })
         dialogRef.onClose.subscribe(() => escape.remove())
         const container = this.createContainer(config, overlayRef)
+        const strategy = overlayRef.getConfig().positionStrategy
+        const anchored = strategy instanceof NbAdjustableConnectedPositionStrategy
+        if (anchored) {
+            container.followAnchor(strategy.positionChange)
+        }
         this.createContent(config, content, container, dialogRef)
         // Rendered before the browser paints, rather than with the next change detection, which can come a frame later.
         container.detectChanges()
-        void animateDialog(overlayRef.overlayElement, true, !!config.sheet)
+        if (anchored) {
+            // Once it's placed by its anchor, hidden until then, so the overlay measures it at its size, not as it grows.
+            afterNextRender({ read: () => void animateDialog(overlayRef.overlayElement, true) }, { injector: this.injector })
+        } else {
+            void animateDialog(overlayRef.overlayElement, true, !!config.sheet)
+        }
 
         this.registerCloseListeners(config, overlayRef, dialogRef)
 
@@ -291,7 +326,8 @@ export class NbDialogService {
      * ```
      *
      * @param options what it asks, and its buttons: an `NbConfirmDialogOptions`
-     * @param userConfig the dialog's config, as `open()` takes it, e.g. `{ position: 'top', positionOffset: '6rem' }`
+     * @param userConfig the dialog's config, as `open()` takes it, e.g. `{ position: 'top', positionOffset: '6rem' }`,
+     * or `{ anchor: button }` to show it by the button that asks
      */
     confirm(options: NbConfirmDialogOptions, userConfig: Partial<NbDialogConfig> = {}): Promise<boolean | undefined> {
         const defaults = nbConfirmDialogDefaults(this.contentInjector(userConfig))
@@ -342,10 +378,12 @@ export class NbDialogService {
      * ```
      *
      * @param options what it asks, and its responses: an `NbAskDialogOptions`
-     * @param userConfig the dialog's config, as `open()` takes it, e.g. `{ position: 'top' }`
+     * @param userConfig the dialog's config, as `open()` takes it, e.g. `{ anchor: button }`
      */
     ask<T>(options: NbAskDialogOptions<T>, userConfig: Partial<NbDialogConfig> = {}): Promise<T | undefined> {
         const ids = NbConfirmDialogComponent.nextIds()
+        const config = this.resolveConfig(userConfig)
+        const anchored = nbDialogShowsAnchored(config)
         const focusedButton = options.focusedButton ?? nbConfirmDialogDefaults(this.contentInjector(userConfig)).focusedButton
         const dialogRef = this.open<NbConfirmDialogComponent, NbDialogResponse<T>>(NbConfirmDialogComponent, {
             // The dialog handles Escape and backdrop clicks itself, so it can ignore them while an action runs.
@@ -360,7 +398,8 @@ export class NbDialogService {
             context: {
                 options: options as NbAskDialogOptions<unknown>,
                 ...ids,
-                dismissOnBackdropClick: userConfig.closeOnBackdropClick ?? false
+                // A popover closes on a click beside it, as an anchored confirmation does on each platform.
+                dismissOnBackdropClick: userConfig.closeOnBackdropClick ?? anchored
             }
         })
         return new Promise((resolve) => dialogRef.onClose.subscribe((response) => resolve(response?.value)))
@@ -377,17 +416,35 @@ export class NbDialogService {
     }
 
     protected createOverlay(config: NbDialogConfig): NbOverlayRef {
-        const positionStrategy = this.createPositionStrategy(config)
+        const anchor = nbDialogShowsAnchored(config) ? nbDialogAnchor(config) : undefined
+        const positionStrategy = anchor ? this.createAnchoredPositionStrategy(config, anchor) : this.createPositionStrategy(config)
         const scrollStrategy = this.createScrollStrategy(config.hasScroll)
 
         return this.overlay.create({
             positionStrategy,
             scrollStrategy,
             hasBackdrop: config.hasBackdrop,
-            // A sheet's backdrop takes the sheet's colour, where it has the default backdrop's class.
-            backdropClass: config.sheet ? [config.backdropClass, 'nb-sheet-backdrop'] : config.backdropClass,
-            panelClass: config.dialogClass
+            // A sheet's backdrop takes the sheet's colour, where it has the default backdrop's class, and an anchored
+            // dialog's the anchored one's.
+            backdropClass: config.sheet
+                ? [config.backdropClass, 'nb-sheet-backdrop']
+                : anchor ? [config.backdropClass, 'nb-anchored-backdrop'] : config.backdropClass,
+            panelClass: anchor ? [config.dialogClass, 'nb-anchored-pane'].filter(Boolean) : config.dialogClass
         })
+    }
+
+    /**
+     * Places an anchored dialog by its anchor, at `anchorPlacement`, or another side where that doesn't fit. The space
+     * between them is the container's margin, the theme's `dialog-anchored-offset`.
+     */
+    protected createAnchoredPositionStrategy(config: NbDialogConfig, anchor: Element): NbAdjustableConnectedPositionStrategy {
+        return this.positionBuilder
+            .connectedTo(new ElementRef(anchor))
+            .position(config.anchorPlacement as NbPosition)
+            .adjustment(NbAdjustment.CLOCKWISE)
+            .offset(0)
+            .direction(this.directionService.getDirection())
+            .withPush(true)
     }
 
     protected createPositionStrategy(config?: NbDialogConfig): NbGlobalPositionStrategy {

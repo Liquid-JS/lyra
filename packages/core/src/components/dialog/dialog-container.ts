@@ -4,6 +4,7 @@ import {
     ChangeDetectorRef,
     Component,
     ComponentRef,
+    DestroyRef,
     ElementRef,
     EmbeddedViewRef,
     inject,
@@ -14,10 +15,14 @@ import {
     viewChild
 } from '@angular/core'
 import { InputModalityDetector } from '@angular/cdk/a11y'
+import { fromEvent, merge, Observable, Subscription } from 'rxjs'
 
 import { NbComponentPortal, NbPortalOutletDirective, NbTemplatePortal } from '../cdk/overlay/mapping'
 import { NbFocusTrap, NbFocusTrapFactoryService } from '../cdk/a11y/focus-trap'
-import { NbDialogConfig } from './dialog-config'
+import { NbDialogConfig, nbDialogAnchor, nbDialogShowsAnchored } from './dialog-config'
+
+/** The side of an anchored dialog that faces its anchor, where its arrow is. */
+type NbArrowSide = 'top' | 'bottom' | 'left' | 'right'
 
 // What names a dialog whose config doesn't say: its card's header, or else its first heading.
 const NB_DIALOG_TITLE = 'nb-card-header, h1, h2, h3, h4, h5, h6'
@@ -36,8 +41,10 @@ function isZeroLength(length: string) {
 
 /**
  * The element a dialog's content renders in: it carries the dialog's role and ARIA attributes, and traps the focus
- * while it's open, returning it when it closes. With `autoFocus` it gives the focus to its first focusable element;
- * without, a modal one takes it itself and one without a backdrop leaves it where it is.
+ * while it's open, returning it when it closes, to its `anchor` if it has one. With `autoFocus` it gives the focus to
+ * its first focusable element; without, a modal one takes it itself and one without a backdrop leaves it where it is.
+ * An anchored one has the `anchored` class, and `arrow-top`, `arrow-bottom`, `arrow-left` or `arrow-right` for its
+ * side that faces the anchor, with `--nb-dialog-arrow-offset` along it to the anchor's middle.
  */
 @Component({
     selector: 'nb-dialog-container',
@@ -106,6 +113,9 @@ function isZeroLength(length: string) {
         '[class.floating]': '!!sheetOffset',
         '[style.--nb-sheet-offset]': 'sheetOffset || null',
         '[class.sheet-handle]': 'config.sheet && config.sheetHandle',
+        '[class.anchored]': 'anchored',
+        '[class]': 'arrowSide() ? "arrow-" + arrowSide() : ""',
+        '[style.--nb-dialog-arrow-offset.px]': 'arrowOffset()',
         // Without a backdrop the page stays usable, so the dialog isn't modal.
         '[attr.aria-modal]': 'config.hasBackdrop',
         '[attr.role]': 'config.role',
@@ -133,10 +143,21 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
 
     protected focusTrap?: NbFocusTrap
 
+    /** The element the dialog is about, if it has one. */
+    protected readonly anchor = nbDialogAnchor(this.config)
+    /** Whether the dialog shows by its anchor. */
+    protected readonly anchored = nbDialogShowsAnchored(this.config)
+    protected readonly arrowSide = signal<NbArrowSide | undefined>(undefined)
+    protected readonly arrowOffset = signal<number | undefined>(undefined)
+    protected anchorSubscription?: Subscription
+
     /** The id of the dialog's own title, which names it when the config doesn't say what does. */
     protected readonly titleId = signal<string | undefined>(undefined)
 
     constructor() {
+        // Once placed, it grows from its anchor, and an anchored one points at it.
+        afterNextRender({ read: () => this.followAnchorPlacement() })
+        inject(DestroyRef).onDestroy(() => this.anchorSubscription?.unsubscribe())
         afterNextRender(() => {
             if (this.config.ariaLabelledBy) {
                 return
@@ -172,7 +193,61 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.focusTrap?.restoreFocus()
+        if (this.focusTrap && this.anchor instanceof HTMLElement && this.anchor.isConnected) {
+            this.anchor.focus()
+        } else {
+            this.focusTrap?.restoreFocus()
+        }
+    }
+
+    /**
+     * Keeps an anchored dialog's arrow and the origin of its animation at the anchor as the overlay moves it.
+     *
+     * @param positionChange where the overlay placed it, each time it moves to another side
+     */
+    followAnchor(positionChange: Observable<unknown>) {
+        this.anchorSubscription?.unsubscribe()
+        const view = this.elementRef.nativeElement.ownerDocument.defaultView as Window | null
+        this.anchorSubscription = merge(positionChange, view ? fromEvent(view, 'resize') : [])
+            .subscribe(() => this.followAnchorPlacement())
+    }
+
+    /** Points the arrow and the pane's transform origin at the anchor's middle. */
+    protected followAnchorPlacement() {
+        const anchor = this.anchor
+        const element = this.elementRef.nativeElement as HTMLElement
+        const pane = element.parentElement
+        if (!anchor?.isConnected || !pane) {
+            return
+        }
+        const anchorRect = anchor.getBoundingClientRect()
+        const x = anchorRect.left + anchorRect.width / 2
+        const y = anchorRect.top + anchorRect.height / 2
+        // Where the pane is laid out, whatever its animation's transform: from its offset parent, which isn't animated.
+        const parentRect = pane.offsetParent?.getBoundingClientRect()
+        const paneLeft = (parentRect?.left ?? 0) + pane.offsetLeft
+        const paneTop = (parentRect?.top ?? 0) + pane.offsetTop
+        pane.style.transformOrigin = `${x - paneLeft}px ${y - paneTop}px`
+        if (!this.anchored) {
+            return
+        }
+        const rect = {
+            left: paneLeft + element.offsetLeft,
+            top: paneTop + element.offsetTop,
+            width: element.offsetWidth,
+            height: element.offsetHeight
+        }
+        const right = rect.left + rect.width
+        const bottom = rect.top + rect.height
+        const side: NbArrowSide = rect.top >= anchorRect.bottom - 1
+            ? 'top'
+            : bottom <= anchorRect.top + 1
+                ? 'bottom'
+                : rect.left >= anchorRect.right - 1 ? 'left' : right <= anchorRect.left + 1 ? 'right' : 'top'
+        const vertical = side === 'top' || side === 'bottom'
+        const offset = vertical ? x - rect.left : y - rect.top
+        this.arrowSide.set(side)
+        this.arrowOffset.set(Math.round(Math.min(Math.max(offset, 0), vertical ? rect.width : rect.height)))
     }
 
     attachComponentPortal<T>(portal: NbComponentPortal<T>): ComponentRef<T> {

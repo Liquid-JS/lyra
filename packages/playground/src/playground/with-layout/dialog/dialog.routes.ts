@@ -53,6 +53,10 @@ export const DIALOG_ROUTES: Routes = [
                 loadComponent: () => import('./dialog-ask.component').then((m) => m.DialogAskComponent)
             },
             {
+                path: 'dialog-anchored.component',
+                loadComponent: () => import('./dialog-anchored.component').then((m) => m.DialogAnchoredComponent)
+            },
+            {
                 path: 'dialog-position.component',
                 loadComponent: () => import('./dialog-position.component').then((m) => m.DialogPositionComponent)
             }

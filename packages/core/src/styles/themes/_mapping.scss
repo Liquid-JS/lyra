@@ -1935,6 +1935,11 @@ $nb-mapping: (
     dialog-sheet-handle-border-radius: 0.125rem,
     // The space above the handle and below it, before the content.
     dialog-sheet-handle-margin: 0.75rem,
+    // An anchored dialog: what dims the page under it (nothing, as under a popover), the space between it and its
+    // anchor, and the size of the arrow that points at the anchor (none).
+    dialog-anchored-backdrop-background-color: transparent,
+    dialog-anchored-offset: 0.5rem,
+    dialog-anchored-arrow-size: 0,
     overlay-backdrop-transition-duration: 150ms,
     // How a list, a picker, a popover or a context menu opens and closes: it fades in from its hidden transform and out
     // to it, each over its time and curve; a duration of 0 shows or hides it at once.

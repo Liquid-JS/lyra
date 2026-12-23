@@ -1,5 +1,5 @@
 import { assert } from 'vitest'
-import { ErrorHandler } from '@angular/core'
+import { ElementRef, ErrorHandler } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { Subject } from 'rxjs'
 
@@ -11,14 +11,30 @@ import {
     provideNbTheme
 } from '@liquid-js/lyr-core'
 
+// The test page's theme, for the anchored dialog's offset and arrow.
+const THEME = `
+    .nb-theme-test { --dialog-anchored-offset: 8px; --dialog-anchored-arrow-size: 0px; }
+    .overlay-backdrop.nb-anchored-backdrop { background: transparent; }
+    nb-dialog-container.anchored { position: relative; margin: var(--dialog-anchored-offset); pointer-events: auto; }
+    .nb-anchored-pane { pointer-events: none; }
+`
+
 describe('NbDialogService.ask', () => {
     let dialog: NbDialogService
     let overlayContainer: HTMLElement
     let errorHandler: { handleError: ReturnType<typeof vi.fn> }
+    let style: HTMLStyleElement
 
     const render = async () => {
         TestBed.tick()
         await Promise.resolve()
+    }
+    const settle = async () => {
+        await render()
+        await new Promise((resolve) => setTimeout(resolve, 50))
+        TestBed.tick()
+        // Measured where it ends up, not as it grows.
+        document.getAnimations().forEach((animation) => animation.finish())
     }
     const container = () => {
         const element = overlayContainer.querySelector<HTMLElement>('nb-dialog-container')
@@ -58,13 +74,18 @@ describe('NbDialogService.ask', () => {
         })
         dialog = TestBed.inject(NbDialogService)
         overlayContainer = document.createElement('div')
+        overlayContainer.classList.add('nb-theme-test')
         document.body.appendChild(overlayContainer)
         TestBed.inject(NbOverlayContainerAdapter).setContainer(overlayContainer)
+        style = document.createElement('style')
+        style.textContent = THEME
+        document.head.appendChild(style)
     }
 
     afterEach(() => {
         TestBed.inject(NbOverlayContainerAdapter).clearContainer()
         overlayContainer.remove()
+        style.remove()
     })
 
     describe('with defaults', () => {
@@ -285,6 +306,116 @@ describe('NbDialogService.ask', () => {
             void dialog.confirm({ title: 'Delete?', confirmText: 'Erase', destructive: true, status: 'warning' })
             await render()
             expect(button('Erase').classList).toContain('status-warning')
+        })
+    })
+
+    describe('anchored', () => {
+        let anchor: HTMLButtonElement
+
+        beforeEach(() => {
+            anchor = document.createElement('button')
+            anchor.textContent = 'Empty cart'
+            anchor.style.cssText = 'box-sizing: border-box; position: fixed; top: 100px; left: 300px; width: 120px; height: 32px;'
+            document.body.appendChild(anchor)
+        })
+
+        afterEach(() => anchor.remove())
+
+        it('should not show by the anchor with provideNbDialog({ anchored: false })', async () => {
+            setup([provideNbDialog({ anchored: false })])
+            void dialog.confirm({ title: 'Empty the cart?' }, { anchor })
+            await settle()
+
+            expect(container().classList).not.toContain('anchored')
+        })
+
+        describe('by default', () => {
+            beforeEach(() => setup())
+
+            it('should show by its anchor, below it by default', async () => {
+                void dialog.confirm({ title: 'Empty the cart?' }, { anchor })
+                await settle()
+
+                const rect = container().getBoundingClientRect()
+                expect(container().classList).toContain('anchored')
+                expect(container().classList).toContain('arrow-top')
+                expect(rect.top).toBeCloseTo(132 + 8, 0)
+                // Centred on the anchor, with the arrow at its middle.
+                expect(rect.left + rect.width / 2).toBeCloseTo(360, 0)
+                expect(container().style.getPropertyValue('--nb-dialog-arrow-offset')).toBe(`${Math.round(360 - rect.left)}px`)
+                expect(overlayContainer.querySelector('.overlay-backdrop')?.classList).toContain('nb-anchored-backdrop')
+            })
+
+            it('should take an ElementRef and the placement', async () => {
+                void dialog.confirm({ title: 'Empty the cart?' }, { anchor: new ElementRef(anchor), anchorPlacement: 'end' })
+                await settle()
+
+                const rect = container().getBoundingClientRect()
+                expect(container().classList).toContain('arrow-left')
+                expect(rect.left).toBeCloseTo(420 + 8, 0)
+            })
+
+            it('should be dismissed by a click beside it, resolving to undefined, but not while an action runs', async () => {
+                const answer = dialog.confirm({ title: 'Empty the cart?' }, { anchor })
+                await settle();
+                (overlayContainer.querySelector('.overlay-backdrop') as HTMLElement).click()
+                await expect(answer).resolves.toBeUndefined()
+
+                const done = new Subject<void>()
+                const busy = dialog.confirm({ title: 'Empty the cart?', action: () => done }, { anchor })
+                await settle()
+                button('Confirm').click()
+                await render();
+                (overlayContainer.querySelector('.overlay-backdrop') as HTMLElement).click()
+                await render()
+                expect(overlayContainer.querySelector('nb-dialog-container')).not.toBeNull()
+                done.complete()
+                await expect(busy).resolves.toBe(true)
+            })
+
+            it('should keep Cancel', async () => {
+                void dialog.confirm({ title: 'Empty the cart?' }, { anchor })
+                await settle()
+
+                expect(button('Cancel')).toBeTruthy()
+            })
+
+            it('should return the focus to the anchor', async () => {
+                const other = document.createElement('input')
+                document.body.appendChild(other)
+                other.focus()
+                const answer = dialog.confirm({ title: 'Empty the cart?' }, { anchor, anchored: false })
+                await settle()
+                expect(container().classList).not.toContain('anchored')
+                button('Cancel').click()
+                await answer
+                await settle()
+
+                expect(document.activeElement).toBe(anchor)
+                other.remove()
+            })
+
+            it('should grow from the anchor, anchored or not', async () => {
+                void dialog.confirm({ title: 'Empty the cart?' }, { anchor, anchored: false })
+                await settle()
+
+                const pane = container().parentElement
+                assert(pane, 'no pane')
+                const rect = pane.getBoundingClientRect()
+                const [x, y] = pane.style.transformOrigin.split(' ').map(parseFloat)
+                expect(Math.abs(rect.left + x - 360)).toBeLessThan(1.5)
+                expect(Math.abs(rect.top + y - 116)).toBeLessThan(1.5)
+            })
+
+            it('should show a sheet as a sheet all the same', async () => {
+                void dialog.confirm({ title: 'Empty the cart?' }, { anchor, sheet: true })
+                await settle()
+
+                expect(container().classList).toContain('sheet')
+                expect(container().classList).not.toContain('anchored')
+                expect(overlayContainer.querySelector('.nb-anchored-pane')).toBeNull()
+            })
+
         })
     })
 })

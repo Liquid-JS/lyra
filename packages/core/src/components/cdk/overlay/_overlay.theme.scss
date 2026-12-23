@@ -11,6 +11,77 @@
         background: nb-theme(dialog-sheet-backdrop-background-color);
     }
 
+    // An anchored dialog's backdrop, see-through as a popover's unless the theme says.
+    .overlay-backdrop.nb-anchored-backdrop {
+        background: nb-theme(dialog-anchored-backdrop-background-color);
+    }
+
+    // An anchored dialog keeps its offset from its anchor and the window's edges; a click in that space reaches the
+    // backdrop. Its arrow, the theme's size, points at the anchor from the side that faces it, in the card's colours.
+    .nb-anchored-pane {
+        pointer-events: none;
+    }
+
+    nb-dialog-container.anchored {
+        $size: nb-theme(dialog-anchored-arrow-size);
+        $border: nb-theme(card-border-width);
+
+        position: relative;
+        margin: nb-theme(dialog-anchored-offset);
+        pointer-events: auto;
+
+        &[class*=arrow-]:before,
+        &[class*=arrow-]:after {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            border: $size solid transparent;
+            pointer-events: none;
+        }
+
+        &[class*=arrow-]:before {
+            --nb-arrow-color: #{nb-theme(card-border-color)};
+            --nb-arrow-shift: 0px;
+        }
+
+        &[class*=arrow-]:after {
+            --nb-arrow-color: #{nb-theme(card-background-color)};
+            --nb-arrow-shift: #{$border};
+        }
+
+        &.arrow-top:before,
+        &.arrow-top:after {
+            bottom: calc(100% - var(--nb-arrow-shift));
+            left: calc(var(--nb-dialog-arrow-offset) - #{$size});
+            border-top-width: 0;
+            border-bottom-color: var(--nb-arrow-color);
+        }
+
+        &.arrow-bottom:before,
+        &.arrow-bottom:after {
+            top: calc(100% - var(--nb-arrow-shift));
+            left: calc(var(--nb-dialog-arrow-offset) - #{$size});
+            border-bottom-width: 0;
+            border-top-color: var(--nb-arrow-color);
+        }
+
+        &.arrow-left:before,
+        &.arrow-left:after {
+            right: calc(100% - var(--nb-arrow-shift));
+            top: calc(var(--nb-dialog-arrow-offset) - #{$size});
+            border-left-width: 0;
+            border-right-color: var(--nb-arrow-color);
+        }
+
+        &.arrow-right:before,
+        &.arrow-right:after {
+            left: calc(100% - var(--nb-arrow-shift));
+            top: calc(var(--nb-dialog-arrow-offset) - #{$size});
+            border-right-width: 0;
+            border-left-color: var(--nb-arrow-color);
+        }
+    }
+
     // A sheet's drag handle, over room at the top of the content: the card a component's template is, if it is one.
     nb-dialog-container.sheet-handle {
         $height: nb-theme(dialog-sheet-handle-height);
