@@ -54,6 +54,12 @@ let lastToggleId = 0
  * The content is its label, placed with `labelPosition`: `left`, `right`, `start` or `end` (default).
  * @stacked-example(Toggles With Labels, toggle/toggle-label-position.component.ts)
  *
+ * A `fullWidth` toggle spans its row, and its text the room beside the switch; with the label at the start, the switch
+ * sits at the row's end, as in a list of settings, the whole row switching it:
+ * ```html
+ * <nb-toggle fullWidth labelPosition="start">Notifications</nb-toggle>
+ * ```
+ *
  * Bind `checked` and `checkedChange` without forms:
  *
  * ```html
@@ -355,6 +361,9 @@ export class NbToggleComponent implements ControlValueAccessor {
     /** Where the label goes: `left`, `right`, `start` or `end` (default). */
     readonly labelPosition = input<'left' | 'right' | 'start' | 'end'>('end')
 
+    /** Spans its row, its text the room beside the switch, e.g. with the switch at the row's end. */
+    readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     /** Emits when the user switches the toggle; not for `checked` or a form's writes. */
     readonly checkedChange = output<boolean>()
 
@@ -367,7 +376,8 @@ export class NbToggleComponent implements ControlValueAccessor {
     protected readonly hostClasses = computed(() => [
         this.statusService.getStatusClass(this.resolvedStatus()),
         `size-${this.size()}`,
-        `toggle-label-${this.labelPosition()}`
+        `toggle-label-${this.labelPosition()}`,
+        ...(this.fullWidth() ? ['full-width'] : [])
     ])
 
     // The side the knob is on: the end side when checked, so `right` in LTR and `left` in RTL.
