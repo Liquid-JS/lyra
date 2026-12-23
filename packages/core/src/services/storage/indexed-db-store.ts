@@ -33,14 +33,24 @@ export class NbIndexedDbStore implements NbStoreBackend {
     constructor(name: string, factory: IDBFactory = indexedDB) {
         this.db = new Promise((resolve, reject) => {
             const request = factory.open(nbStoreDatabaseName(name), 1)
-            request.onupgradeneeded = () => request.result.createObjectStore(OBJECT_STORE)
-            request.onsuccess = () => {
+            const opened = () => {
                 // Another tab's newer version of the database asks this one to let go.
                 request.result.onversionchange = () => request.result.close()
                 resolve(request.result)
             }
+            request.onupgradeneeded = () => request.result.createObjectStore(OBJECT_STORE)
+            request.onsuccess = opened
             request.onerror = () => reject(request.error)
             request.onblocked = () => reject(new Error(`The ${nbStoreDatabaseName(name)} database is open in an older version`))
+            // Where storage is denied, e.g. in a third-party frame, Chromium finishes the request at once with its error
+            // and fires no event.
+            if (request.readyState === 'done') {
+                if (request.error) {
+                    reject(request.error)
+                } else {
+                    opened()
+                }
+            }
         })
     }
 

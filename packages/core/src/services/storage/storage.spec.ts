@@ -186,4 +186,46 @@ describe('declareStorage', () => {
         expect(search()).toBe('shoes')
         expect(search.error()).toEqual(new Error('Quota exceeded'))
     })
+
+    describe('where IndexedDB is denied', () => {
+        const denied = new DOMException('The user denied permission to access the database.', 'UnknownError')
+
+        /** Fails a promise that hasn't settled within a second, rather than waiting for the test's timeout. */
+        const settles = <V>(promise: Promise<V>) =>
+            Promise.race([promise, new Promise<never>((_, reject) => setTimeout(() => reject(new Error('Never settled')), 1000))])
+
+        async function expectFailures(factory: IDBFactory, reason: unknown) {
+            const { storage } = open({ backend: (store) => new NbIndexedDbStore(store, factory) })
+            const sidebar = storage.signal('sidebarOpen')
+
+            expect(await settles(sidebar.loaded)).toBe(true)
+            expect(sidebar.loading()).toBe(false)
+            expect(sidebar.error()).toBe(reason)
+            await expect(settles(storage.get('drafts'))).rejects.toBe(reason)
+            await expect(settles(storage.keys())).rejects.toBe(reason)
+            await expect(settles(storage.clear())).rejects.toBe(reason)
+            await expect(settles(sidebar.set(false))).rejects.toBe(reason)
+        }
+
+        it('should fail where the request is done at once with no event, as Chromium does in a third-party frame', async () => {
+            const request = {
+                readyState: 'done',
+                error: denied,
+                get result(): never {
+                    throw new DOMException('The request has not finished.', 'InvalidStateError')
+                }
+            }
+            await expectFailures({ open: () => request } as unknown as IDBFactory, denied)
+        })
+
+        it('should fail where opening throws, e.g. in a sandboxed frame', async () => {
+            const insecure = new DOMException('Access to the IndexedDB API is denied in this context.', 'SecurityError')
+            const factory = {
+                open: () => {
+                    throw insecure
+                }
+            }
+            await expectFailures(factory as unknown as IDBFactory, insecure)
+        })
+    })
 })
