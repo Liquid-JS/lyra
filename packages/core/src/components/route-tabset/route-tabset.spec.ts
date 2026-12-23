@@ -354,3 +354,45 @@ describe('nb-route-tabset with a url', () => {
         ])
     })
 })
+
+@Component({
+    template: '<nb-route-tabset [tabs]="tabs" outlet="false" overflow="more" style="width: 14rem" />',
+    imports: [NbRouteTabsetComponent]
+})
+class RouteMoreTestComponent {
+    readonly tabs: NbRouteTab[] = [
+        { title: 'Orders', route: '/orders' },
+        { title: 'Customers', route: '/customers' },
+        { title: 'Products', route: '/products' },
+        { title: 'Archive', route: '/archive', disabled: true },
+        { title: 'Reports', route: '/reports' }
+    ]
+}
+
+describe('nb-route-tabset with a more menu', () => {
+    it('should keep a disabled tab that doesn\'t fit in the more menu, shown disabled', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbMenu(), provideRouter([])] })
+        TestBed.inject(NbIconLibraries).setDefaultPack('essentials')
+        const fixture = TestBed.createComponent(RouteMoreTestComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        fixture.detectChanges()
+        for (const block of await fixture.getDeferBlocks()) {
+            await block.render(DeferBlockState.Complete)
+        }
+        fixture.detectChanges()
+
+        const more = fixture.nativeElement.querySelector('.more-button') as HTMLButtonElement
+        expect(more).toBeTruthy()
+        more.click()
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const links = [...document.querySelectorAll<HTMLElement>('nb-context-menu .menu-item a')]
+        const archive = links.find((link) => link.textContent?.trim() === 'Archive')
+        expect(links.map((link) => link.textContent?.trim())).toContain('Reports')
+        expect(archive, 'the folded disabled tab').toBeTruthy()
+        expect(archive?.getAttribute('aria-disabled')).toBe('true')
+        expect(archive?.hasAttribute('href')).toBe(false)
+    })
+})

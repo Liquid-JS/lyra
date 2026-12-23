@@ -42,7 +42,7 @@ export interface NbRouteTab {
     title?: string
     /** An icon before the title, or over it in a `bar`: its name in the default pack, or an `NbIconConfig`. */
     icon?: string | NbIconConfig
-    /** Shows the tab without making it a link. */
+    /** Shows the tab without making it a link; one that doesn't fit shows in the `more` menu as a disabled item. */
     disabled?: boolean
     /** Hides the title on a screen up to 576 px wide, `$route-tabset-tab-text-hide-breakpoint`, e.g. to leave its icon. */
     responsive?: boolean
@@ -329,10 +329,12 @@ export class NbRouteTabsetComponent {
         () => this.activeIndex()
     )
 
-    /** The tabs that don't fit, as the menu's items. */
+    /** The tabs that don't fit, as the menu's items; a disabled one stays there, disabled. */
     protected readonly moreItems = computed<NbMenuItem[]>(() => {
         const hidden = this.hidden()
-        return this.tabs().filter((tab, index) => hidden.has(index) && this.usable(tab)).map((tab) => this.menuItem(tab))
+        return this.tabs()
+            .filter((tab, index) => hidden.has(index) && (tab.disabled || this.usable(tab)))
+            .map((tab) => this.menuItem(tab))
     })
 
     /** The menu the tabs fold into, once it has loaded. */
@@ -420,6 +422,7 @@ export class NbRouteTabsetComponent {
                     fragment: tab.fragment
                 }),
             data: tab,
+            disabled: tab.disabled,
             ...(tab.badgeText || tab.badgeDot ? { badge: { text: tab.badgeText, status: tab.badgeStatus ?? 'basic', dotMode: tab.badgeDot } } : {})
         }
     }
