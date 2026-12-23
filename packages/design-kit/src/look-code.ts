@@ -162,3 +162,15 @@ export function designOverLook(values: Record<string, string>, own: Record<strin
     }
     return { brand, overrides, dropped, notes }
 }
+
+/**
+ * Two themes' Sass as one file, e.g. a design's light theme and its dark copy's: their `@use` and `@forward` rules
+ * first, once, as Sass takes them only there, then each theme's registration, the light one's first.
+ */
+export function bothSchemes(light: string, dark: string): string {
+    const isRule = (line: string) => /^\s*@(use|forward)\b/.test(line)
+    const [lightLines, darkLines] = [light, dark].map((scss) => scss.trimEnd().split('\n'))
+    const rules = [...new Set([...(lightLines ?? []), ...(darkLines ?? [])].filter(isRule))]
+    const rest = (lines: string[] = []) => lines.filter((line) => !isRule(line))
+    return [...rules, '', ...rest(lightLines), '', ...rest(darkLines), ''].join('\n').replace(/\n{3,}/g, '\n\n')
+}

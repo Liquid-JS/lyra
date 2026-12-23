@@ -1,11 +1,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { inflateRawSync } from 'node:zlib'
 
 import { changedBoards, checkJson, checkMarkdown } from './check-report.ts'
-import { designOverLook, lookBaseName, lookOfBase, LOOKS, lookScss, LOOK_TITLES, type LookName } from './look-code.ts'
+import { bothSchemes, designOverLook, lookBaseName, lookOfBase, LOOKS, lookScss, LOOK_TITLES, type LookName } from './look-code.ts'
 import type { StoredCheck } from './kit.ts'
 import { cssNameOf, ownClassOf } from './names.ts'
+import { readZipEntries } from './zip.ts'
 import { weightOfFace } from './sketch/theme/values.ts'
 
 /** The kit's colour variables' CSS variables, by name, e.g. `Text/Hint` → `text-hint-color`, given when it's built. */
@@ -23,40 +23,6 @@ interface RecordedTheme {
     variables: Record<string, string>
     css: string
     scss: string
-}
-
-/** The files in a ZIP archive whose names pass `wanted`, e.g. a `.sketch` document's pages, read from its central directory. */
-function readZipEntries(archive: Buffer, wanted: (name: string) => boolean): Map<string, Buffer> {
-    // The end of the central directory: its signature, within the last 64 KiB and 22 bytes, its comment's room.
-    let end = -1
-    for (let candidate = archive.length - 22; candidate >= Math.max(0, archive.length - 65_557); candidate--) {
-        if (archive.readUInt32LE(candidate) === 0x06054b50) {
-            end = candidate
-            break
-        }
-    }
-    if (end < 0) {
-        throw new Error('Not a ZIP archive, as a .sketch file is.')
-    }
-    const entries = new Map<string, Buffer>()
-    const count = archive.readUInt16LE(end + 10)
-    let at = archive.readUInt32LE(end + 16)
-    for (let index = 0; index < count; index++) {
-        const method = archive.readUInt16LE(at + 10)
-        const compressed = archive.readUInt32LE(at + 20)
-        const nameLength = archive.readUInt16LE(at + 28)
-        const extraLength = archive.readUInt16LE(at + 30)
-        const commentLength = archive.readUInt16LE(at + 32)
-        const local = archive.readUInt32LE(at + 42)
-        const entryName = archive.toString('utf8', at + 46, at + 46 + nameLength)
-        if (wanted(entryName)) {
-            const dataAt = local + 30 + archive.readUInt16LE(local + 26) + archive.readUInt16LE(local + 28)
-            const data = archive.subarray(dataAt, dataAt + compressed)
-            entries.set(entryName, method === 8 ? inflateRawSync(data) : Buffer.from(data))
-        }
-        at += 46 + nameLength + extraLength + commentLength
-    }
-    return entries
 }
 
 interface FileColour {
@@ -394,9 +360,9 @@ function recordedTheme(file: string, document = readDocument(file)): RecordedThe
  * node theme-files.mjs "Design.sketch" src/theme
  * ```
  */
-function main(file: string | undefined, outDir = '.', options: { look?: LookName, keep?: true | string[] } = {}) {
+function main(file: string | undefined, outDir = '.', options: { look?: LookName, keep?: true | string[], dark?: string } = {}) {
     if (!file) {
-        console.error('Usage: node theme-files.mjs <design.sketch> [output folder] [--look android|gnome|ios|kde|macos|windows [--keep | --keep=name,…]]')
+        console.error('Usage: node theme-files.mjs <design.sketch> [output folder] [--dark <dark copy.sketch>] [--look android|gnome|ios|kde|macos|windows [--keep | --keep=name,…]]')
         process.exit(1)
     }
     const document = readDocument(file)
@@ -445,8 +411,18 @@ function main(file: string | undefined, outDir = '.', options: { look?: LookName
         console.log(`Load these fonts in the app, as Lyra ships none: ${line}\nFrom Google Fonts, if they're there: ${googleFonts}`)
     }
     typography?.notes.forEach((note) => console.log(note))
+    // A dark copy's theme, e.g. the kit copied with kit-copy.mjs and themed over Dark, beside this one's in one file.
+    const dark = options.dark ? recordedTheme(options.dark) : undefined
+    if (dark) {
+        if (schemeOf(dark) !== 'dark' || dark.id === theme.id) {
+            console.log(`${basename(options.dark ?? '')}'s theme, ${dark.name}, should be a dark one of its own name, over Dark or a look's dark theme: it's over ${dark.base}.`)
+        }
+        const both = join(outDir, `${theme.id}-themes.scss`)
+        writeFileSync(both, bothSchemes(theme.scss, dark.scss))
+        console.log(`${theme.name} and ${dark.name}, provideNbTheme({ name: '${theme.id}' }) and '${dark.id}' → ${both}`)
+    }
     if (options.look) {
-        writeLookTheme(outDir, theme, options.look, options.keep)
+        writeLookTheme(outDir, theme, options.look, options.keep, dark)
     }
     if (check) {
         writeCheck(file, outDir, theme.id, check, { name: theme.name, id: theme.id, base: theme.base })
@@ -471,14 +447,13 @@ function cssVariables(css: string): Record<string, string> {
     return Object.fromEntries([...css.matchAll(/^\s*--([\w-]+):\s*(.*);\s*$/gm)].map(([, key = '', value = '']) => [key, value]))
 }
 
-/**
- * Writes the theme over a look, `<id>-<look>-look.scss`, with the brand from the design and its values the look
- * doesn't set itself, registered by the theme's ID in place of `<id>-theme.scss`'s, and `<id>-<look>-look.json`, what
- * went where, the look's values the design gives otherwise among them; and says so.
- */
-function writeLookTheme(outDir: string, theme: RecordedTheme, look: LookName, keep?: true | string[]) {
+/** A theme's scheme, by its base: dark for Lyra's dark themes and a look's dark theme, e.g. `gnome-dark`. */
+const schemeOf = (theme: RecordedTheme) => lookOfBase(theme.base)?.scheme ?? (/dark|cosmic/.test(theme.base) ? 'dark' : 'light')
+
+/** A theme over a look: the Sass and what went where, and says what the look kept. */
+function overLook(theme: RecordedTheme, look: LookName, keep?: true | string[]) {
     const base = lookOfBase(theme.base)
-    const scheme = base?.scheme ?? (/dark/.test(theme.base) ? 'dark' : 'light')
+    const scheme = schemeOf(theme)
     if (base && base.look !== look) {
         console.log(`${theme.name} starts from the ${LOOK_TITLES[base.look]} look's theme, not ${LOOK_TITLES[look]}'s: its own values are those over ${LOOK_TITLES[base.look]}'s.`)
     }
@@ -487,25 +462,37 @@ function writeLookTheme(outDir: string, theme: RecordedTheme, look: LookName, ke
     const ownShades = Object.keys(theme.variables).filter((key) => /^color-primary-\d+$/.test(key))
     const sorted = designOverLook(cssVariables(theme.css), own, look, { keep, ownShades })
     // Registered by the theme's ID, as the theme alone is: the app has one or the other.
-    const { id } = theme
-    const scss = join(outDir, `${id}-${look}-look.scss`)
-    const json = join(outDir, `${id}-${look}-look.json`)
-    writeFileSync(scss, lookScss({ name: theme.name, id, look, scheme, brand: sorted.brand, overrides: sorted.overrides, notes: sorted.notes }))
-    writeFileSync(json, `${JSON.stringify({ name: theme.name, id, look, scheme, ...sorted }, null, 2)}\n`)
-    console.log(`Over the ${LOOK_TITLES[look]} look: ${Object.keys(sorted.overrides).length} of the design's values, ${Object.keys(sorted.dropped).length} left to the look → ${scss}, ${json}`)
+    const scss = lookScss({ name: theme.name, id: theme.id, look, scheme, brand: sorted.brand, overrides: sorted.overrides, notes: sorted.notes })
+    console.log(`${theme.name} over the ${LOOK_TITLES[look]} look: ${Object.keys(sorted.overrides).length} of the design's values, ${Object.keys(sorted.dropped).length} left to the look`)
     for (const [key, { design, look: value }] of Object.entries(sorted.dropped).slice(0, 12)) {
         console.log(`  ${key}: the look's ${value}, not the design's ${design}`)
     }
     if (Object.keys(sorted.dropped).length > 12) {
-        console.log(`  and ${Object.keys(sorted.dropped).length - 12} more, in ${json}`)
+        console.log(`  and ${Object.keys(sorted.dropped).length - 12} more, in the JSON`)
     }
     sorted.notes.forEach((note) => console.log(note))
+    return { scss, report: { name: theme.name, id: theme.id, look, scheme, ...sorted } }
 }
 
-/** The command's arguments: the design, the folder, and `--look` with the look and `--keep` with what it keeps. */
-function parseArguments(args: string[]): [string | undefined, string | undefined, { look?: LookName, keep?: true | string[] }] {
+/**
+ * Writes the theme over a look, `<id>-<look>-look.scss`, with the brand from the design and its values the look
+ * doesn't set itself, registered by the theme's ID in place of `<id>-theme.scss`'s, and `<id>-<look>-look.json`, what
+ * went where, the look's values the design gives otherwise among them; with a dark copy's theme, both, in one file.
+ */
+function writeLookTheme(outDir: string, theme: RecordedTheme, look: LookName, keep?: true | string[], dark?: RecordedTheme) {
+    const light = overLook(theme, look, keep)
+    const darkOne = dark && overLook(dark, look, keep)
+    const scss = join(outDir, `${theme.id}-${look}-look.scss`)
+    const json = join(outDir, `${theme.id}-${look}-look.json`)
+    writeFileSync(scss, darkOne ? bothSchemes(light.scss, darkOne.scss) : light.scss)
+    writeFileSync(json, `${JSON.stringify(darkOne ? { light: light.report, dark: darkOne.report } : light.report, null, 2)}\n`)
+    console.log(`→ ${scss}, ${json}`)
+}
+
+/** The command's arguments: the design, the folder, `--dark` with a dark copy, `--look` with the look and `--keep` with what it keeps. */
+function parseArguments(args: string[]): [string | undefined, string | undefined, { look?: LookName, keep?: true | string[], dark?: string }] {
     const positional: string[] = []
-    const options: { look?: LookName, keep?: true | string[] } = {}
+    const options: { look?: LookName, keep?: true | string[], dark?: string } = {}
     for (let index = 0; index < args.length; index++) {
         const arg = args[index] ?? ''
         if (arg === '--look') {
@@ -515,6 +502,13 @@ function parseArguments(args: string[]): [string | undefined, string | undefined
                 process.exit(1)
             }
             options.look = look
+            index++
+        } else if (arg === '--dark') {
+            options.dark = args[index + 1]
+            if (!options.dark) {
+                console.error('--dark takes the dark copy\'s .sketch file')
+                process.exit(1)
+            }
             index++
         } else if (arg === '--keep') {
             options.keep = true

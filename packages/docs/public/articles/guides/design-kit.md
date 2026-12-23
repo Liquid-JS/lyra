@@ -383,6 +383,13 @@ over them, with Sass for the app that registers the look's theme from your brand
 look's own drawing, e.g. GNOME's boxed lists or iOS's glass bars, is its structure CSS in the app, which the kit
 doesn't have, and the Android look's colours, which Material makes from the primary, are only near the app's.
 
+The kit holds one theme. For light and dark screens, keep a second copy of the kit themed dark beside it: Sketch tells
+libraries apart by their documents' IDs, so a copy made in Finder is the same library as the kit. Copy it with the
+plugin's `kit-copy.mjs`, which gives the copy an ID of its own, `node "…/Contents/Sketch/kit-copy.mjs" "Lyra design
+kit.sketch" "Lyra design kit Dark.sketch"`, apply your dark theme to the copy over Dark, or a look's dark theme, under a
+name of its own, e.g. Drumroll Dark, and add it as a library too. `theme-files.mjs --dark` writes both themes in one
+Sass file for the app, as [Design kit in code](docs/guides/design-kit-in-code) shows.
+
 The variables a brand changes most:
 
 | What          | Variables                                                                                                                                                                                                                                               |

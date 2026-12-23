@@ -123,18 +123,27 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             libraries.set(library.id, library)
         }
     }
+    // Each library's colour for a variable counts, e.g. a light and a dark copy of the kit's, so a board in either
+    // scheme matches its own.
+    const libraryColours = new Array<{ name: string, color: string }>()
     for (const library of libraries.values()) {
         try {
             for (const swatch of library.getDocument().swatches) {
-                if (kit.swatches[swatch.name] && !swatchColours.has(swatch.name)) {
-                    swatchColours.set(swatch.name, String(swatch.color).toLowerCase())
+                if (!kit.swatches[swatch.name]) {
+                    continue
+                }
+                const color = String(swatch.color).toLowerCase()
+                if (!swatchColours.has(swatch.name)) {
+                    swatchColours.set(swatch.name, color)
+                } else if (swatchColours.get(swatch.name) !== color) {
+                    libraryColours.push({ name: swatch.name, color })
                 }
             }
         } catch {
             // A library Sketch can't read, e.g. one moved away, has nothing to add.
         }
     }
-    const swatches = [...swatchColours].map(([name, color]) => ({ name, color }))
+    const swatches = [...[...swatchColours].map(([name, color]) => ({ name, color })), ...libraryColours]
     const channels = (hex: string) => [1, 3, 5, 7].map((at) => parseInt(hex.slice(at, at + 2) || 'ff', 16))
     // The nearest colour variable, where one is close enough to be what was meant: a colour far from all of them, e.g.
     // an ink of the design's own, is a colour of its own, not a variable's.

@@ -542,6 +542,9 @@ function writePlugin(themeScript: string, checkScript: string, mirrorScript: str
         logLevel: 'warning'
     })
     writeFileSync(join(scripts, 'theme-files.mjs'), themeFiles.outputFiles[0]?.text ?? '')
+    // Copies the kit as a document of its own, e.g. for a dark library beside it.
+    const kitCopy = buildSync({ entryPoints: [join(import.meta.dirname, 'kit-copy.ts')], bundle: true, write: false, format: 'esm', platform: 'node', target: 'node20', legalComments: 'none', logLevel: 'warning' })
+    writeFileSync(join(scripts, 'kit-copy.mjs'), kitCopy.outputFiles[0]?.text ?? '')
     writeFileSync(join(scripts, 'commands.js'), bundle('module.exports = require("./commands.ts")\n'))
     console.log(`Plugin: ${plugin}`)
 }
