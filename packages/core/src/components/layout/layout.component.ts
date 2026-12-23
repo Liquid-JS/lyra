@@ -80,7 +80,10 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * open drawer's by `sidebar-safe-area-overlap`, and a card's bottom padding in a sheet by `card-safe-area-overlap`,
  * each its padding by default, so the content sits just inside the insets. An app that pads one less sets its overlap
  * to that padding at most, e.g. `nb-layout { --footer-padding: 0.5rem 1rem; --footer-safe-area-overlap: 0.5rem; }`,
- * and the header's to the space above its bar's content, e.g. less for a shorter `header-height`.
+ * and the header's to the space above its bar's content, e.g. less for a shorter `header-height`. A footer holding a
+ * phone's tab bar (`nb-route-tabset` with `appearance="bar"`), which has no padding, keeps the whole inset below it;
+ * `footer-tab-bar-safe-area-overlap` is how much of the inset the bar and the space below it may lie over instead,
+ * `0px` by default, e.g. the whole home bar for a bar that floats over it, as iOS's does.
  *
  * ```html
  * <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -632,6 +635,7 @@ export class NbLayoutHeaderComponent {
  * footer-text-highlight-color:
  * footer-padding:
  * footer-safe-area-overlap:
+ * footer-tab-bar-safe-area-overlap:
  * footer-divider-color:
  * footer-divider-style:
  * footer-divider-width:

@@ -104,6 +104,23 @@ describe('A layout on a phone that draws under its notch and home bar', () => {
         fixture.destroy()
     })
 
+    it('should keep a phone\'s tab bar clear of the home bar, its margin sharing the space as far as the theme says', async () => {
+        setInsets(INSETS)
+        const { fixture, element, box } = await create()
+        // A footer holding a phone's tab bar, which has no padding of its own.
+        const tabBar = document.createElement('nb-route-tabset')
+        tabBar.className = 'appearance-bar'
+        element.querySelector('nb-layout-footer > nav')?.appendChild(tabBar)
+        expect(box('nb-layout-footer > nav').bottom).toBeCloseTo(innerHeight - INSETS.bottom, 0)
+
+        // A floating tab bar's margin below it may lie over the home bar.
+        const layout = element.querySelector('nb-layout') as HTMLElement
+        layout.style.setProperty('--footer-tab-bar-safe-area-overlap', `${PADDING}px`)
+        expect(box('nb-layout-footer > nav').bottom).toBeCloseTo(innerHeight - (INSETS.bottom - PADDING), 0)
+        expect(box('nb-layout-footer').bottom).toBeCloseTo(innerHeight, 0)
+        fixture.destroy()
+    })
+
     it('should keep a card in a sheet clear of the home bar, its bottom padding sharing the space', async () => {
         setInsets(INSETS)
         const { fixture } = await create()

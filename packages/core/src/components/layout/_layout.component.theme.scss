@@ -8,6 +8,7 @@ $header-safe-top: safe-beyond($safe-top, nb-theme(header-safe-area-overlap));
 $drawer-safe-top: safe-beyond($safe-top, nb-theme(sidebar-safe-area-overlap));
 $drawer-safe-bottom: safe-beyond($safe-bottom, nb-theme(sidebar-safe-area-overlap));
 $footer-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-safe-area-overlap));
+$footer-tab-bar-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-tab-bar-safe-area-overlap));
 
 @mixin window-mode($padding-top) {
     padding-top: $padding-top;
@@ -303,13 +304,14 @@ $footer-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-safe-area-overlap
                     box-shadow: nb-theme(footer-shadow);
 
                     // Clear of a phone's home bar, in the footer's colour, its bar's bottom padding sharing the space;
-                    // a phone's navigation, which has no padding, keeps all of it.
+                    // a phone's navigation, which has no padding, keeps all of it, unless the theme says how much of
+                    // the space around it may lie over the home bar, e.g. a floating tab bar's margin.
                     &.fixed {
                         padding-bottom: $footer-safe-bottom;
                         background-color: nb-theme(footer-background-color);
 
                         &:has(> nav nb-route-tabset.appearance-bar) {
-                            padding-bottom: $safe-bottom;
+                            padding-bottom: $footer-tab-bar-safe-bottom;
                         }
                     }
 

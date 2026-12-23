@@ -87,6 +87,9 @@ $nb-mapping: (
     footer-text-highlight-color: text-primary-color,
     footer-padding: 1.25rem,
     footer-safe-area-overlap: 1.25rem,
+    // How much of a phone's home bar a tab bar and the space below it may lie over, e.g. a floating bar's: none.
+    // stylelint-disable-next-line length-zero-no-unit -- a length, for the inset's calc()
+    footer-tab-bar-safe-area-overlap: 0px,
     footer-divider-color: divider-color,
     footer-divider-style: divider-style,
     footer-divider-width: divider-width,
