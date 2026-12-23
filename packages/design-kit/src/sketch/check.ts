@@ -1327,8 +1327,10 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
         const yearOf = (year: number, entry: (typeof dates)[number]) =>
             entry.year ?? (!early || !late ? year : lateDesign && entry.month <= 1 ? year + 1 : !lateDesign && entry.month >= 10 ? year - 1 : year)
         const fits = (year: number) => dates.filter((entry) => (entry.year ?? year) === year && weekdayIn(yearOf(year, entry), entry) === entry.weekday).length
-        // The year the design names, e.g. on its calendar, that the most dates fit; else the one around today they fit.
-        const designYear = (named.length ? named : candidates).sort((a, b) => fits(b) - fits(a))[0]
+        // The year the design names beside a month, e.g. on its calendar, that the most dates fit; else the year, of
+        // those it writes and those around today, the most fit, e.g. not the 2019 of `Member since 2019`, which none
+        // may fit. Of years as good, the design's own come first.
+        const designYear = (besideMonth.length ? named : candidates).sort((a, b) => fits(b) - fits(a))[0]
         const reported = new Set<string>()
         for (const entry of dates) {
             const inYear = yearOf(designYear, entry)
