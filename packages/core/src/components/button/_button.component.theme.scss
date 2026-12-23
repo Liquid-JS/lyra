@@ -69,18 +69,6 @@
                     margin-bottom: nb-theme(button-#{$size}-icon-vertical-margin);
                 }
 
-                $icon-offset: nb-theme(button-#{$size}-icon-offset);
-
-                &.icon-start:not(.icon-end) nb-icon {
-                    @include nb-ltr(margin-right, $icon-offset);
-                    @include nb-rtl(margin-left, $icon-offset);
-                }
-
-                &.icon-end:not(.icon-start) nb-icon {
-                    @include nb-ltr(margin-left, $icon-offset);
-                    @include nb-rtl(margin-right, $icon-offset);
-                }
-
                 @each $appearance in ("filled", "outline", "ghost", "hero") {
                     &.icon-start.icon-end.appearance-#{$appearance} {
                         padding: nb-theme(icon-button-#{$appearance}-#{$size}-padding);
@@ -117,6 +105,17 @@
                 &.icon-start.icon-end.btn-inline {
                     margin-block: $icon-edge;
                 }
+            }
+        }
+
+        // The icon's offset from the label, as weak as a rule on an icon in any button, so an app's own rule on it wins.
+        @each $size in nb-get-sizes() {
+            &:where(.size-#{$size}.icon-start:not(.icon-end)) nb-icon {
+                margin-inline-end: nb-theme(button-#{$size}-icon-offset);
+            }
+
+            &:where(.size-#{$size}.icon-end:not(.icon-start)) nb-icon {
+                margin-inline-start: nb-theme(button-#{$size}-icon-offset);
             }
         }
 
