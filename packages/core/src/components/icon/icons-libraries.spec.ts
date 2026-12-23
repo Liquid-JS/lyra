@@ -22,10 +22,21 @@ describe('icons-library', () => {
 
         assert(icon)
 
-        expect(icon.icon.getContent()).toEqual('<svg><rect></rect></svg>')
+        expect(icon.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"><rect></rect></svg>')
         expect(icon.name).toEqual('home')
         expect(icon.pack).toEqual('super-pack')
         expect(icon.type).toEqual('svg')
+    })
+
+    it('should fit an SVG file\'s root to the icon, keeping its other attributes and the SVGs inside it', () => {
+        const icon = (markup: string) => new NbSvgIcon('icon', markup).getContent()
+
+        expect(icon('<?xml version="1.0"?>\n<svg stroke-width=\'2\' fill-rule="evenodd" width=\'24\' height="24" viewBox="0 0 24 24"><svg width="8"/></svg>'))
+            .toBe('<?xml version="1.0"?>\n<svg stroke-width=\'2\' fill-rule="evenodd" width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor"><svg width="8"/></svg>')
+        expect(icon('<svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor"><path/></svg>'))
+            .toBe('<svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor"><path/></svg>')
+        expect(icon('<svg style="fill: red" width="16px" height="12"/>'))
+            .toBe('<svg style="fill: red" width="100%" height="100%" viewBox="0 0 16 12"/>')
     })
 
     it('should register NbSvgIcon svg icon', () => {
@@ -38,7 +49,7 @@ describe('icons-library', () => {
 
         assert(icon)
 
-        expect(icon.icon.getContent()).toEqual('<svg><rect></rect></svg>')
+        expect(icon.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"><rect></rect></svg>')
         expect(icon.icon.getClasses()).toEqual(['sp'])
         expect(icon.name).toEqual('home')
         expect(icon.pack).toEqual('super-pack')
@@ -147,7 +158,7 @@ describe('icons-library', () => {
         expect(icon.pack).toEqual('font-pack')
         expect(icon.type).toEqual('font')
 
-        expect(svgIcon.icon.getContent()).toEqual('<svg><rect></rect></svg>')
+        expect(svgIcon.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"><rect></rect></svg>')
         expect(svgIcon.name).toEqual('home')
         expect(svgIcon.pack).toEqual('super-pack')
         expect(svgIcon.type).toEqual('svg')
@@ -157,16 +168,16 @@ describe('icons-library', () => {
         iconsLibrary.registerSvgPack('super-pack', { home: '<svg><rect></rect></svg>' })
         iconsLibrary.registerSvgIcons('super-pack', { gear: '<svg><circle></circle></svg>', home: '<svg></svg>' })
 
-        expect(iconsLibrary.getSvgIcon('gear', 'super-pack')?.icon.getContent()).toEqual('<svg><circle></circle></svg>')
-        expect(iconsLibrary.getSvgIcon('home', 'super-pack')?.icon.getContent()).toEqual('<svg></svg>')
+        expect(iconsLibrary.getSvgIcon('gear', 'super-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"><circle></circle></svg>')
+        expect(iconsLibrary.getSvgIcon('home', 'super-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"></svg>')
     })
 
     it('should add default icons to an svg pack, keeping the ones it has', () => {
         iconsLibrary.registerSvgPack('super-pack', { home: '<svg>own</svg>' })
         iconsLibrary.registerSvgIconDefaults('super-pack', { gear: '<svg><circle></circle></svg>', home: '<svg>default</svg>' })
 
-        expect(iconsLibrary.getSvgIcon('gear', 'super-pack')?.icon.getContent()).toEqual('<svg><circle></circle></svg>')
-        expect(iconsLibrary.getSvgIcon('home', 'super-pack')?.icon.getContent()).toEqual('<svg>own</svg>')
+        expect(iconsLibrary.getSvgIcon('gear', 'super-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"><circle></circle></svg>')
+        expect(iconsLibrary.getSvgIcon('home', 'super-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor">own</svg>')
         expect(() => iconsLibrary.registerSvgIconDefaults('unknown-pack', {})).toThrow("Icon Pack 'unknown-pack' is not registered")
     })
 
@@ -174,8 +185,8 @@ describe('icons-library', () => {
         iconsLibrary.registerSvgIcons('essentials', { 'bold-outline': '<svg>app</svg>' })
         TestBed.runInInjectionContext(() => ɵaddNbEssentialIcons({ 'bold-outline': '<svg>library</svg>', 'italic-outline': '<svg>library</svg>' }))
 
-        expect(iconsLibrary.getSvgIcon('bold-outline', 'essentials')?.icon.getContent()).toEqual('<svg>app</svg>')
-        expect(iconsLibrary.getSvgIcon('italic-outline', 'essentials')?.icon.getContent()).toEqual('<svg>library</svg>')
+        expect(iconsLibrary.getSvgIcon('bold-outline', 'essentials')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor">app</svg>')
+        expect(iconsLibrary.getSvgIcon('italic-outline', 'essentials')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor">library</svg>')
     })
 
     it('should make icons of markup with the pack\'s own createIcon', () => {
@@ -183,8 +194,8 @@ describe('icons-library', () => {
         iconsLibrary.registerSvgPack('own-pack', { home: '<rect></rect>' }, { createIcon })
         iconsLibrary.registerSvgIcons('own-pack', { gear: '<circle></circle>' })
 
-        expect(iconsLibrary.getSvgIcon('home', 'own-pack')?.icon.getContent()).toEqual('<svg class="own"><rect></rect></svg>')
-        expect(iconsLibrary.getSvgIcon('gear', 'own-pack')?.icon.getContent()).toEqual('<svg class="own"><circle></circle></svg>')
+        expect(iconsLibrary.getSvgIcon('home', 'own-pack')?.icon.getContent()).toEqual('<svg class="own" width="100%" height="100%" fill="currentColor"><rect></rect></svg>')
+        expect(iconsLibrary.getSvgIcon('gear', 'own-pack')?.icon.getContent()).toEqual('<svg class="own" width="100%" height="100%" fill="currentColor"><circle></circle></svg>')
         expect(createIcon).toHaveBeenCalledWith('gear', '<circle></circle>', expect.objectContaining({ createIcon }))
     })
 
@@ -199,7 +210,7 @@ describe('icons-library', () => {
     it('should make an svg pack for icons added to a pack that is not registered', () => {
         iconsLibrary.registerSvgIcons('new-pack', { home: '<svg></svg>' })
 
-        expect(iconsLibrary.getSvgIcon('home', 'new-pack')?.icon.getContent()).toEqual('<svg></svg>')
+        expect(iconsLibrary.getSvgIcon('home', 'new-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"></svg>')
         expect(iconsLibrary.getPack('new-pack')?.type).toEqual('svg')
     })
 
@@ -208,8 +219,8 @@ describe('icons-library', () => {
         const createIcon = vi.fn((name: string, content: string) => new NbSvgIcon(name, `<svg class="own">${content}</svg>`))
         iconsLibrary.registerSvgPack('own-pack', { home: 'own', gear: 'gear' }, { createIcon })
 
-        expect(iconsLibrary.getSvgIcon('home', 'own-pack')?.icon.getContent()).toEqual('<svg class="own"><svg>added</svg></svg>')
-        expect(iconsLibrary.getSvgIcon('gear', 'own-pack')?.icon.getContent()).toEqual('<svg class="own">gear</svg>')
+        expect(iconsLibrary.getSvgIcon('home', 'own-pack')?.icon.getContent()).toEqual('<svg class="own" width="100%" height="100%" fill="currentColor"><svg>added</svg></svg>')
+        expect(iconsLibrary.getSvgIcon('gear', 'own-pack')?.icon.getContent()).toEqual('<svg class="own" width="100%" height="100%" fill="currentColor">gear</svg>')
 
         // Once registered, registering the pack again replaces it whole, as before.
         iconsLibrary.registerSvgPack('own-pack', { gear: '<svg></svg>' })
@@ -220,7 +231,7 @@ describe('icons-library', () => {
         TestBed.resetTestingModule()
         TestBed.configureTestingModule({ providers: [provideNbSvgIcons('app-pack', { home: '<svg></svg>' })] })
 
-        expect(TestBed.inject(NbIconLibraries).getSvgIcon('home', 'app-pack')?.icon.getContent()).toEqual('<svg></svg>')
+        expect(TestBed.inject(NbIconLibraries).getSvgIcon('home', 'app-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"></svg>')
     })
 
     it('should look icons up in the pack that replaced the default one', () => {
@@ -228,7 +239,7 @@ describe('icons-library', () => {
         iconsLibrary.setDefaultPack('super-pack')
         iconsLibrary.registerSvgPack('super-pack', { home: '<svg>new</svg>' })
 
-        expect(iconsLibrary.getSvgIcon('home')?.icon.getContent()).toEqual('<svg>new</svg>')
+        expect(iconsLibrary.getSvgIcon('home')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor">new</svg>')
     })
 
     describe('loaders', () => {
@@ -240,7 +251,7 @@ describe('icons-library', () => {
             expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')).toBeUndefined()
             await TestBed.inject(ApplicationRef).whenStable()
 
-            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg><rect></rect></svg>')
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"><rect></rect></svg>')
             expect(loader).toHaveBeenCalledTimes(1)
         })
 
@@ -253,8 +264,8 @@ describe('icons-library', () => {
             iconsLibrary.getSvgIcon('gear', 'lazy-pack')
             await TestBed.inject(ApplicationRef).whenStable()
 
-            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg></svg>')
-            expect(iconsLibrary.getSvgIcon('gear', 'lazy-pack')?.icon.getContent()).toEqual('<svg><circle></circle></svg>')
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"></svg>')
+            expect(iconsLibrary.getSvgIcon('gear', 'lazy-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"><circle></circle></svg>')
         })
 
         it('should report a loader that fails, and try again on the next look-up', async () => {
@@ -270,7 +281,7 @@ describe('icons-library', () => {
             expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')).toBeUndefined()
             await TestBed.inject(ApplicationRef).whenStable()
 
-            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg></svg>')
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"></svg>')
         })
 
         it('should keep an icon registered while its loader was loading', async () => {
@@ -279,7 +290,7 @@ describe('icons-library', () => {
             iconsLibrary.registerSvgIcons('lazy-pack', { home: '<svg>registered</svg>' })
             await TestBed.inject(ApplicationRef).whenStable()
 
-            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg>registered</svg>')
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor">registered</svg>')
         })
 
         it('should hand the icons a server loads to the browser with the page', async () => {
@@ -301,7 +312,7 @@ describe('icons-library', () => {
             const browser = TestBed.inject(NbIconLibraries)
             browser.registerSvgPack('lazy-pack', { home: loader })
 
-            expect(browser.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg></svg>')
+            expect(browser.getSvgIcon('home', 'lazy-pack')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor"></svg>')
             expect(loader).not.toHaveBeenCalled()
         })
     })

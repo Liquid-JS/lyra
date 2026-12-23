@@ -150,6 +150,9 @@ providers: [provideNbSvgIcons('social-networks', { facebook, twitter })];
 <nb-icon icon="facebook" pack="social-networks" />
 ```
 
+Files from any icon set work as they are: `nb-icon` fits an SVG to its box whatever the file's `width` and `height`,
+and an SVG that doesn't set a `fill` takes the text colour. An icon that has colours of its own keeps them.
+
 `NbIconLibraries.registerSvgPack` registers a pack with parameters, or replaces one whole. Icons that
 `provideNbSvgIcons` gave the name earlier stay in the pack, over its own of the same name, so the order of the two
 doesn't matter:
