@@ -1,4 +1,5 @@
 import {
+    afterNextRender,
     AfterViewChecked,
     AfterViewInit,
     AnimationCallbackEvent,
@@ -10,11 +11,13 @@ import {
     DoCheck,
     ElementRef,
     inject,
+    Injector,
     input,
     OnChanges,
     OnInit,
     output,
     PLATFORM_ID,
+    signal,
     SimpleChanges,
     viewChild
 } from '@angular/core'
@@ -23,6 +26,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { Router, NavigationEnd, NavigationExtras, NavigationSkipped, RouterLink } from '@angular/router'
 import { filter, map } from 'rxjs/operators'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { isComposing } from '../cdk/keycodes/keycodes'
 import { NB_WINDOW } from '../../theme.options'
 import { animateExpand } from '../shared/expand-animation'
 import { NbLayoutDirectionService } from '../../services/direction.service'
@@ -37,6 +41,51 @@ import { NbMenuInternalService, NbMenuItem, NbMenuBag, NbMenuService, NbMenuBadg
 declare const $localize: NbLocalize
 
 export type NbMenuOrientation = 'vertical' | 'horizontal'
+
+/**
+ * What a menu is to assistive tech and the keyboard: `navigation`, links to the app's pages, e.g. a sidebar's, or
+ * `menu`, a menu of actions and choices, e.g. a context menu's, with arrow keys to move through it.
+ */
+export type NbMenuMode = 'navigation' | 'menu'
+
+/** The items of a menu in `menu` mode, as their roles say. */
+const MENU_ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'
+
+/** How long typed letters add up to one search, in milliseconds, as a select's list waits. */
+const TYPEAHEAD_DELAY = 200
+
+/**
+ * A run of a menu's items: the items after a group heading, up to the next heading or divider, are its group.
+ *
+ * @docs-private
+ */
+export interface NbMenuSection {
+    heading?: NbMenuItem
+    items: NbMenuItem[]
+}
+
+/** Whether a menu's items have a group heading, which in `menu` mode labels a group of the items after it. */
+function hasGroups(items: NbMenuItem[]): boolean {
+    return items.some((item) => item.group && !item.hidden)
+}
+
+/** A menu's items in runs: each group heading starts a group, which a divider or the next heading ends. */
+function menuSections(items: NbMenuItem[]): NbMenuSection[] {
+    let last: NbMenuSection = { items: [] }
+    const sections = [last]
+    for (const item of items) {
+        if (item.group && !item.hidden) {
+            last = { heading: item, items: [item] }
+            sections.push(last)
+        } else if (item.divider && last.heading) {
+            last = { items: [item] }
+            sections.push(last)
+        } else {
+            last.items.push(item)
+        }
+    }
+    return sections.filter((section) => section.items.length)
+}
 
 /** Whether any of the items shows as an item: one that isn't hidden or a divider. */
 function hasVisibleItems(items?: NbMenuItem[]): boolean {
@@ -68,6 +117,11 @@ function keepExpanded(before: NbMenuItem[], after: NbMenuItem[]) {
     })
 }
 
+/** Whether an item is a choice, an action with `checked`, which shows a check mark while it's checked. */
+function isChoiceItem(item: NbMenuItem): boolean {
+    return item.checked !== undefined && !item.link && !item.url && !item.group && !hasVisibleItems(item.children)
+}
+
 /** Whether a choice is one of a set, which a click checks rather than turns on or off. */
 function isRadio(item: NbMenuItem): boolean {
     return item.checked !== undefined && (item.ariaRole === 'radio' || item.ariaRole === 'menuitemradio')
@@ -85,7 +139,9 @@ export enum NbToggleStates {
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NbIconComponent, RouterLink, NgTemplateOutlet, NbBadgeComponent],
     host: {
-        '[class]': 'statusClass()'
+        '[class]': 'statusClass()',
+        // In a menu, the list item is only a container: its link is the menu item.
+        '[attr.role]': 'menuMode() ? \'none\' : null'
     }
 })
 export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChecked {
@@ -111,6 +167,20 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     private readonly menu = inject(NbMenuComponent, { optional: true })
 
     protected readonly itemKey = menuItemKey
+    protected readonly hasGroups = hasGroups
+    protected readonly sections = menuSections
+
+    /** An entry of a list, which the template's context doesn't type. */
+    protected asItem(item: NbMenuItem): NbMenuItem {
+        return item
+    }
+
+    /** @internal */
+    readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef)
+
+    constructor() {
+        this.menu?.registerItem(this.elementRef.nativeElement, this)
+    }
 
     toggleState = NbToggleStates.Collapsed
 
@@ -163,9 +233,42 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
         }
     }
 
-    /** The item's place in the tab order: none while it's disabled. */
+    /**
+     * The item's place in the tab order: none while it's disabled; in a menu, only the item the keyboard is on has one,
+     * as the arrow keys move between them.
+     */
     protected tabIndex(): number {
-        return this.menuItem().disabled ? -1 : 0
+        const item = this.menuItem()
+        if (item.disabled) {
+            return -1
+        }
+        return !this.menu || !this.menuMode() || this.menu.isRoving(item) ? 0 : -1
+    }
+
+    /** Whether the item is in a menu in `menu` mode. */
+    protected menuMode(): boolean {
+        return this.menu?.mode() === 'menu'
+    }
+
+    /**
+     * The role of the item's link: in a menu, a `menuitem`, or a `menuitemcheckbox` or `menuitemradio` for a choice;
+     * else the item's `ariaRole`, which for an action is a `button`, or a `checkbox` for a choice, by default.
+     */
+    protected role(kind: 'link' | 'action'): string | null {
+        const item = this.menuItem()
+        if (this.menuMode()) {
+            if (item.ariaRole?.startsWith('menuitem')) {
+                return item.ariaRole
+            }
+            if (this.isChoice()) {
+                return isRadio(item) ? 'menuitemradio' : 'menuitemcheckbox'
+            }
+            return 'menuitem'
+        }
+        if (kind === 'link') {
+            return item.ariaRole ?? null
+        }
+        return item.ariaRole || (this.isChoice() ? 'checkbox' : 'button')
     }
 
     /** A submenu that appears open, as the item gets children, opens. */
@@ -220,8 +323,7 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
 
     /** Whether the item is a choice, which shows a check mark while it's checked. */
     isChoice(): boolean {
-        const item = this.menuItem()
-        return item.checked !== undefined && !item.link && !item.url && !item.group && !this.hasToggle()
+        return isChoiceItem(this.menuItem())
     }
 
     /** @internal The class of the item's status, which colours it. */
@@ -370,6 +472,11 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * A theme's variables that take another's value, such as `menu-submenu-item-padding` from `menu-item-padding`, get it
  * as the theme is built, so set them too.
  *
+ * A menu is navigation by default: links to the app's pages, e.g. in a sidebar, the selected one marked as the current
+ * page. With `mode="menu"` it's a menu of actions and choices, as a context menu's is: a `menu` of `menuitem`s,
+ * `menuitemcheckbox`es and `menuitemradio`s, with a group heading naming the `group` of the items after it, and the
+ * keyboard of a menu (see `mode`).
+ *
  * With `orientation="horizontal"` the top-level items are in a row, e.g. in the layout header, and their children
  * open in a dropdown below them. One dropdown is open at a time, and it closes when an item in it is picked, on
  * Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown. In the layout header,
@@ -483,14 +590,16 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     templateUrl: './menu.component.html',
     // Menu items are plain objects that apps and the menu service change in place.
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NbMenuItemComponent],
+    imports: [NbMenuItemComponent, NgTemplateOutlet],
     // Its own, which reads the address of the router the menu is under, e.g. a nested one's, rather than the app's.
     providers: [NbMenuInternalService],
     host: {
         '[class.horizontal]': 'horizontal()',
         '(document:click)': 'onDocumentClick($event)',
         '(focusout)': 'onFocusOut($event)',
-        '(keydown.escape)': 'onEscape($event)'
+        '(focusin)': 'onFocusIn($event)',
+        '(keydown.escape)': 'onEscape($event)',
+        '(keydown)': 'onKeydown($event)'
     }
 })
 export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
@@ -555,7 +664,48 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
      */
     readonly orientation = input<NbMenuOrientation>('vertical')
 
+    /**
+     * What the menu is to assistive tech and the keyboard: `navigation` (default), links to the app's pages, e.g. a
+     * sidebar's, the selected one the current page (`aria-current`); or `menu`, a menu of actions and choices, e.g. a
+     * context menu's, which takes this: a `menu` of `menuitem`s, `menuitemcheckbox`es and `menuitemradio`s, the
+     * arrow keys, Home, End and typed letters moving between them and passing over disabled ones, Enter and Space
+     * choosing one, the arrow towards the end opening a submenu and the one towards the start closing it, Escape
+     * closing one level and Tab closing the context menu.
+     */
+    readonly mode = input<NbMenuMode>('navigation')
+
     protected readonly horizontal = computed(() => this.orientation() === 'horizontal')
+    protected readonly menuMode = computed(() => this.mode() === 'menu')
+    protected readonly hasGroups = hasGroups
+    protected readonly sections = menuSections
+    protected readonly directionService = inject(NbLayoutDirectionService)
+    protected readonly injector = inject(Injector)
+
+    // The item components by their elements, for the keyboard, which moves between elements.
+    private readonly itemComponents = new WeakMap<Element, NbMenuItemComponent>()
+    // The item the keyboard is on in `menu` mode, which alone is in the tab order; the first one until it moves.
+    private readonly roving = signal<NbMenuItem | undefined>(undefined)
+    private typed = ''
+    private typedAt = 0
+
+    /** An entry of a list, which the template's context doesn't type. */
+    protected asItem(item: NbMenuItem): NbMenuItem {
+        return item
+    }
+
+    /** @internal Tells the menu an item's element, for the keyboard. */
+    registerItem(element: Element, item: NbMenuItemComponent) {
+        this.itemComponents.set(element, item)
+    }
+
+    /** @internal Whether an item is the one in the tab order, in `menu` mode. */
+    isRoving(item: NbMenuItem): boolean {
+        const roving = this.roving()
+        if (roving && !roving.hidden && !roving.disabled) {
+            return roving === item
+        }
+        return item === this.items().find((candidate) => !candidate.hidden && !candidate.divider && !candidate.group && !candidate.disabled)
+    }
 
     ngOnInit() {
         this.menuInternalService.prepareItems(this.items())
@@ -658,7 +808,7 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         if (item.disabled) {
             return
         }
-        if (item.checked !== undefined && !item.link && !item.url && !item.group && !hasVisibleItems(item.children)) {
+        if (isChoiceItem(item)) {
             this.check(item)
         }
         this.menuInternalService.itemClick(item, this.tag())
@@ -688,6 +838,81 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         if (open >= 0 && !this.topLevelElements()[open]?.contains(target)) {
             this.closeDropdowns()
         }
+    }
+
+    /** @internal The item the focus moves to is the one in the tab order, in `menu` mode. */
+    onFocusIn(event: FocusEvent) {
+        const item = this.menuMode() ? this.itemOf(event.target) : undefined
+        if (item) {
+            this.roving.set(item.menuItem())
+        }
+    }
+
+    /** @internal The keys of a menu in `menu` mode (see `mode`). */
+    onKeydown(event: KeyboardEvent) {
+        const element = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>(MENU_ITEMS) : null
+        const item = this.itemOf(element)
+        const handled = event.defaultPrevented && event.key !== 'Enter' && event.key !== ' '
+        if (!this.menuMode() || !element || !item || isComposing(event) || handled) {
+            return
+        }
+        const rtl = this.directionService.isRtl()
+        const forward = rtl ? 'ArrowLeft' : 'ArrowRight'
+        const backward = rtl ? 'ArrowRight' : 'ArrowLeft'
+        const items = this.keyboardItems()
+        const index = items.indexOf(element)
+        const menuItem = item.menuItem()
+        switch (event.key) {
+            case 'ArrowDown':
+            case 'ArrowUp': {
+                const step = event.key === 'ArrowDown' ? 1 : -1
+                this.focus(items.at(index < 0 ? Math.min(step, 0) : (index + step) % items.length))
+                break
+            }
+            case 'Home':
+                this.focus(items.at(0))
+                break
+            case 'End':
+                this.focus(items.at(-1))
+                break
+            case forward:
+                if (item.hasToggle() && !menuItem.disabled) {
+                    if (!menuItem.expanded) {
+                        this.onToggleSubMenu(menuItem)
+                    }
+                    this.focusFirstChild(item)
+                }
+                break
+            case backward:
+                if (item.hasToggle() && menuItem.expanded) {
+                    this.onToggleSubMenu(menuItem)
+                } else {
+                    this.closeParent(item)
+                }
+                break
+            case 'Escape':
+                if (!this.closeParent(item)) {
+                    return
+                }
+                break
+            case 'Enter':
+            case ' ':
+                // The item handled it, e.g. opening its submenu, which then takes the focus to its first item.
+                if (item.hasToggle() && menuItem.expanded && !menuItem.link && !menuItem.url) {
+                    this.focusFirstChild(item)
+                } else if (event.key === ' ' && !event.defaultPrevented) {
+                    element.click()
+                }
+                break
+            case 'Tab':
+                this.parent?.closeMenu?.()
+                return
+            default:
+                if (!this.typeahead(event, items, index)) {
+                    return
+                }
+        }
+        event.preventDefault()
     }
 
     /** @internal Closes the open dropdown and focuses its item; then Escape closes nothing else, e.g. a popover. */
@@ -767,6 +992,69 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         for (const sibling of run.filter(isRadio)) {
             sibling.checked = sibling === item
         }
+    }
+
+    /** The item component of an element in the menu: the item it's in. */
+    protected itemOf(target: EventTarget | null): NbMenuItemComponent | undefined {
+        const element = target instanceof Element ? target.closest('.menu-item') : null
+        return element && this.elementRef.nativeElement.contains(element) ? this.itemComponents.get(element) : undefined
+    }
+
+    /** The items the keyboard moves between: those that show, but not disabled ones, in the order they show. */
+    protected keyboardItems(): HTMLElement[] {
+        return [...this.elementRef.nativeElement.querySelectorAll<HTMLElement>(MENU_ITEMS)].filter(
+            (element) => element.getAttribute('aria-disabled') !== 'true' && !element.closest('[inert]') && element.getClientRects().length > 0
+        )
+    }
+
+    protected focus(element?: HTMLElement) {
+        element?.focus()
+    }
+
+    /** Focuses an item's first child, once its submenu shows. */
+    protected focusFirstChild(item: NbMenuItemComponent) {
+        const parent = item.elementRef.nativeElement
+        this.cd.markForCheck()
+        afterNextRender(() => {
+            const submenu = parent.querySelector(':scope > .menu-items')
+            this.focus(this.keyboardItems().find((element) => submenu?.contains(element)))
+        }, { injector: this.injector })
+    }
+
+    /** Closes the submenu an item is in, and focuses its parent; whether there was one. */
+    protected closeParent(item: NbMenuItemComponent): boolean {
+        const parent = this.itemOf(item.elementRef.nativeElement.parentElement)
+        if (!parent) {
+            return false
+        }
+        if (parent.menuItem().expanded && parent.collapsible()) {
+            this.onToggleSubMenu(parent.menuItem())
+        }
+        this.cd.markForCheck()
+        this.focus(parent.elementRef.nativeElement.querySelector<HTMLElement>(`:scope > :is(${MENU_ITEMS}), :scope > .menu-item-row > a`) ?? undefined)
+        return true
+    }
+
+    /**
+     * Moves to the next item whose title starts with the letters typed in a row, as a select's list does; whether the key
+     * was a letter.
+     */
+    protected typeahead(event: KeyboardEvent, items: HTMLElement[], index: number): boolean {
+        if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) {
+            return false
+        }
+        const now = Date.now()
+        this.typed = now - this.typedAt > TYPEAHEAD_DELAY ? event.key : this.typed + event.key
+        this.typedAt = now
+        // The same letter again goes on to the next item it starts, as native menus do.
+        const repeated = [...this.typed].every((letter) => letter === event.key)
+        const typed = (repeated ? event.key : this.typed).toLocaleLowerCase()
+        const title = (element: HTMLElement) => (this.itemOf(element)?.menuItem().title ?? '').toLocaleLowerCase()
+        // From the next item, or this one while the letters add up.
+        const start = typed.length > 1 ? index : index + 1
+        const ordered = [...items.slice(start), ...items.slice(0, start)]
+        this.focus(ordered.find((element) => title(element).startsWith(typed)))
+        return true
     }
 
     protected collapseAll() {

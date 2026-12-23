@@ -180,6 +180,17 @@ $-disabled-icon: (
             }
         }
 
+        // In a menu, a group heading and its items are a list of their own, which lines up as if they weren't.
+        .menu-section {
+            &:not(:last-child, :has(+ .menu-divider)) > .menu-items > .menu-item:last-child {
+                border-bottom: $divider;
+            }
+
+            > .menu-items > .menu-item:first-child {
+                border-top: none;
+            }
+        }
+
         .menu-divider {
             margin: nb-theme(menu-divider-margin);
 

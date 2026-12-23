@@ -29,9 +29,14 @@ export interface NbContextMenuContext {
     items: NbMenuItem[]
     tag?: string
     position: NbPosition
+    /** Closes the menu, for its keyboard: the focus goes back to the host. */
+    close?: () => void
 }
 
 let lastContextMenuId = 0
+
+/** The item the focus goes to as the keyboard opens the menu: the one in the tab order, its first that isn't disabled. */
+const FIRST_ITEM = ':is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])[tabindex="0"]'
 
 /**
  * Opens a menu of items from an element, e.g. a profile button, in an overlay beside it.
@@ -68,6 +73,11 @@ let lastContextMenuId = 0
  * and listen for clicks with that tag. The menu closes after a click on an item.
  * @stacked-example(Menu item click, context-menu/context-menu-click.component)
  *
+ * The menu is an `nb-menu` in `menu` mode: a `menu` of `menuitem`s to assistive tech, which the arrow keys, Home, End
+ * and typed letters move through, passing over disabled items. Enter and Space choose an item, which closes the menu
+ * with the focus back on the host; the arrow towards the end opens a submenu and the one towards the start closes it;
+ * Escape closes one level, and the menu at the top; Tab closes it, the focus going on from the host.
+ *
  * Items are `NbMenuItem`s, as in `nb-menu`: e.g. a `shortcut` shows an item's keyboard shortcut at its end, which the
  * app binds, with `keyShortcuts` for assistive tech:
  *
@@ -102,8 +112,8 @@ let lastContextMenuId = 0
  * `nbContextMenuTrigger` sets what opens and closes the menu:
  *
  * - `click` (default) opens it with a click on the host and closes it with a click elsewhere on the page. The host
- * is a disclosure then, with `aria-expanded` and `aria-controls`; a menu opened by keyboard takes the focus to its
- * first item, and Escape brings it back.
+ * says it opens a menu then, with `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`; a menu opened by
+ * keyboard takes the focus to its first item that isn't disabled, and Escape brings it back.
  * - `contextmenu` opens it where the pointer is, with a right click on the host or a touch held on it for half a
  * second (moving the finger cancels), instead of the browser's menu; the ContextMenu key and Shift+F10 open it at the
  * host, in its `nbContextMenuPlacement`, with the focus on its first item. It closes as `click`'s does, and with a
@@ -142,6 +152,7 @@ let lastContextMenuId = 0
         // A host whose menu opens at the pointer, e.g. a row, isn't a button.
         '[class.context-menu-at-pointer]': 'atPointer()',
         // A host the menu opens from on click says whether it's open, and what it opens, as a disclosure does.
+        '[attr.aria-haspopup]': 'discloses() ? \'menu\' : null',
         '[attr.aria-expanded]': 'discloses() ? expanded() : null',
         '[attr.aria-controls]': 'discloses() && expanded() ? containerId : null',
         // Whatever opened it, e.g. for a button that shows pressed while its menu is open.
@@ -231,7 +242,13 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     protected readonly overlayContext = computed<NbContextMenuContext>(() => ({
         items: this.items(),
         tag: this.tag(),
-        position: this.position()
+        position: this.position(),
+        close: () => {
+            // Only `show()` and `hide()` open and close a menu of `noop`.
+            if (this.trigger() !== NbTrigger.NOOP) {
+                this.closeFromMenu()
+            }
+        }
     }))
 
     private dynamicOverlay?: NbDynamicOverlay
@@ -275,7 +292,7 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
             )
             .subscribe(() =>
                 afterNextRender(
-                    () => overlay.containerElement?.querySelector<HTMLElement>('a[href], button, [tabindex="0"]')?.focus(),
+                    () => overlay.containerElement?.querySelector<HTMLElement>(FIRST_ITEM)?.focus(),
                     { injector: this.injector }
                 )
             )
@@ -356,6 +373,15 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
                 filter(({ tag }) => tag === this.tag() && this.trigger() !== NbTrigger.NOOP),
                 takeUntilDestroyed(this.destroyRef)
             )
-            .subscribe(() => this.hide())
+            .subscribe(() => this.closeFromMenu())
+    }
+
+    /** Closes the menu, and gives the focus in it back to the host, e.g. as an item is chosen by keyboard or Tab leaves. */
+    protected closeFromMenu() {
+        const host = this.hostRef.nativeElement as HTMLElement
+        if (this.dynamicOverlay?.containerElement?.contains(host.ownerDocument.activeElement)) {
+            host.focus()
+        }
+        this.hide()
     }
 }

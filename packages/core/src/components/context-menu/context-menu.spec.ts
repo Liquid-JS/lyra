@@ -382,7 +382,8 @@ describe('Directive: NbContextMenuDirective', () => {
                 expect(contextSpy).toHaveBeenCalledWith({
                     position: NbPosition.BOTTOM,
                     items: [{ title: 'User' }, { title: 'Log Out' }],
-                    tag: undefined
+                    tag: undefined,
+                    close: expect.any(Function)
                 })
                 expect(buildSpy).toHaveBeenCalledTimes(1)
                 expect(rebuildSpy).toHaveBeenCalledTimes(1)
@@ -476,7 +477,8 @@ describe('Directive: NbContextMenuDirective', () => {
                 expect(contextSpy).toHaveBeenCalledWith({
                     position: NbPosition.LEFT,
                     items: [{ title: 'New' }],
-                    tag: 'new'
+                    tag: 'new',
+                    close: expect.any(Function)
                 })
                 expect(buildSpy).toHaveBeenCalledTimes(1)
                 expect(rebuildSpy).toHaveBeenCalledTimes(2)
@@ -530,7 +532,8 @@ describe('Directive: NbContextMenuDirective', () => {
                 expect(contextSpy).toHaveBeenCalledWith({
                     position: NbPosition.LEFT,
                     items: [{ title: 'New' }],
-                    tag: 'new'
+                    tag: 'new',
+                    close: expect.any(Function)
                 })
                 expect(buildSpy).toHaveBeenCalledTimes(1)
                 expect(rebuildSpy).toHaveBeenCalledTimes(2)

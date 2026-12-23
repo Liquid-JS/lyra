@@ -1,18 +1,53 @@
-<ul class="menu-items">
+<ul class="menu-items"
+    [attr.role]="menuMode() ? 'menu' : null">
+    @if (menuMode() && hasGroups(items())) {
+    <!-- In a menu, a group heading and the items after it are a group it names. -->
+    @for (section of sections(items()); track $index) {
+    @if (section.heading; as heading) {
+    <li class="menu-section"
+        role="none">
+        <ul class="menu-items"
+            role="group"
+            [attr.aria-label]="heading.title">
+            @for (item of section.items; track itemKey($index, item)) {
+            <ng-container [ngTemplateOutlet]="entry"
+                [ngTemplateOutletContext]="{ $implicit: item }" />
+            }
+        </ul>
+    </li>
+    } @else {
+    @for (item of section.items; track itemKey($index, item)) {
+    <ng-container [ngTemplateOutlet]="entry"
+        [ngTemplateOutletContext]="{ $implicit: item }" />
+    }
+    }
+    }
+    } @else {
     @for (item of items(); track itemKey($index, item)) {
-    @if (item.divider && !item.hidden) {
-    <li class="menu-divider"><hr></li>
-    } @else if (!item.hidden) {
+    <ng-container [ngTemplateOutlet]="entry"
+        [ngTemplateOutletContext]="{ $implicit: item }" />
+    }
+    }
+</ul>
+
+<ng-template #entry
+    let-item>
+    @let menuItem = asItem(item);
+    @if (menuItem.divider && !menuItem.hidden) {
+    <li class="menu-divider"
+        [attr.role]="menuMode() ? 'separator' : null">
+        <hr>
+    </li>
+    } @else if (!menuItem.hidden) {
     <li nbMenuItem
-        [menuItem]="item"
-        [badge]="item.badge"
+        [menuItem]="menuItem"
+        [badge]="menuItem.badge"
         [dropdown]="horizontal()"
-        [class.menu-group]="item.group"
+        [class.menu-group]="menuItem.group"
         (hoverItem)="onHoverItem($event)"
         (toggleSubMenu)="onToggleSubMenu($event)"
         (selectItem)="onSelectItem($event)"
         (itemClick)="onItemClick($event)"
         class="menu-item"></li>
     }
-    }
-</ul>
+</ng-template>

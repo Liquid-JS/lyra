@@ -1,5 +1,6 @@
 @if (menuItem().group) {
-<span>
+<!-- In a menu, the group it heads says its title. -->
+<span [attr.aria-hidden]="menuMode() ? 'true' : null">
     @if (menuItem().icon) {
     <nb-icon class="menu-icon"
         [config]="menuItem().icon" />
@@ -19,7 +20,7 @@
     [attr.title]="menuItem().title"
     [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
     [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
-    [attr.role]="menuItem().ariaRole"
+    [attr.role]="role('link')"
     [class.selected]="isActive()"
     [class.active]="isActive()"
     [attr.aria-current]="menuItem().selected ? 'page' : null"
@@ -43,7 +44,7 @@
     [attr.title]="menuItem().title"
     [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
     [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
-    [attr.role]="menuItem().ariaRole"
+    [attr.role]="role('link')"
     [class.selected]="isActive()"
     [class.active]="isActive()"
     [attr.aria-current]="menuItem().selected ? 'page' : null"
@@ -67,7 +68,7 @@
     [attr.title]="menuItem().title"
     [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
     [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
-    [attr.role]="menuItem().ariaRole || (isChoice() ? 'checkbox' : 'button')"
+    [attr.role]="role('action')"
     [attr.aria-checked]="isChoice() ? !!menuItem().checked : null"
     [class.selected]="isActive()"
     [class.active]="isActive()"
@@ -108,7 +109,9 @@
         [attr.title]="menuItem().title"
         [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
         [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
-        [attr.role]="menuItem().ariaRole"
+        [attr.role]="role('link')"
+        [attr.aria-haspopup]="menuMode() ? 'menu' : null"
+        [attr.aria-expanded]="menuMode() ? (menuItem().expanded ?? false) : null"
         [class.selected]="isActive()"
         [class.active]="isActive()"
         [attr.aria-current]="menuItem().selected ? 'page' : null"
@@ -123,7 +126,9 @@
         [attr.title]="menuItem().title"
         [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
         [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
-        [attr.role]="menuItem().ariaRole"
+        [attr.role]="role('link')"
+        [attr.aria-haspopup]="menuMode() ? 'menu' : null"
+        [attr.aria-expanded]="menuMode() ? (menuItem().expanded ?? false) : null"
         [class.selected]="isActive()"
         [class.active]="isActive()"
         [attr.aria-current]="menuItem().selected ? 'page' : null"
@@ -134,10 +139,11 @@
     }
     <button type="button"
         class="menu-toggle"
-        [attr.tabindex]="tabIndex()"
+        [attr.tabindex]="menuMode() ? -1 : tabIndex()"
         [disabled]="!!menuItem().disabled"
-        [attr.aria-expanded]="menuItem().expanded ?? false"
-        [attr.aria-label]="texts().submenu(menuItem().title)"
+        [attr.aria-hidden]="menuMode() ? 'true' : null"
+        [attr.aria-expanded]="menuMode() ? null : (menuItem().expanded ?? false)"
+        [attr.aria-label]="menuMode() ? null : texts().submenu(menuItem().title)"
         (click)="onToggleSubMenu(menuItem())">
         <nb-icon class="expand-state"
             [class.expanded]="menuItem().expanded"
@@ -156,7 +162,8 @@
     [attr.title]="menuItem().title"
     [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
     [attr.aria-expanded]="menuItem().expanded ?? false"
-    [attr.role]="menuItem().ariaRole || 'button'"
+    [attr.aria-haspopup]="menuMode() ? 'menu' : null"
+    [attr.role]="role('action')"
     [class.selected]="isActive()"
     [class.active]="isActive()"
     (mouseenter)="onHoverItem(menuItem())">
@@ -176,30 +183,67 @@
 </a>
 }
 @if (hasVisibleChildren()) {
+@let children = menuItem().children ?? [];
 <ul [class.collapsed]="!isExpanded()"
     [class.expanded]="isExpanded()"
     [attr.inert]="isExpanded() ? null : ''"
+    [attr.role]="menuMode() ? 'menu' : null"
+    [attr.aria-label]="menuMode() ? menuItem().title : null"
     (animate.enter)="submenuEnter($event)"
     (animate.leave)="submenuLeave($event)"
     #submenu
     class="menu-items">
-    @for (item of menuItem().children; track itemKey($index, item)) {
-    @if (item.divider && !item.hidden) {
-    <li class="menu-divider"><hr></li>
-    } @else if (!item.hidden) {
+    @if (menuMode() && hasGroups(children)) {
+    <!-- In a menu, a group heading and the items after it are a group it names. -->
+    @for (section of sections(children); track $index) {
+    @if (section.heading; as heading) {
+    <li class="menu-section"
+        role="none">
+        <ul class="menu-items"
+            role="group"
+            [attr.aria-label]="heading.title">
+            @for (item of section.items; track itemKey($index, item)) {
+            <ng-container [ngTemplateOutlet]="entry"
+                [ngTemplateOutletContext]="{ $implicit: item }" />
+            }
+        </ul>
+    </li>
+    } @else {
+    @for (item of section.items; track itemKey($index, item)) {
+    <ng-container [ngTemplateOutlet]="entry"
+        [ngTemplateOutletContext]="{ $implicit: item }" />
+    }
+    }
+    }
+    } @else {
+    @for (item of children; track itemKey($index, item)) {
+    <ng-container [ngTemplateOutlet]="entry"
+        [ngTemplateOutletContext]="{ $implicit: item }" />
+    }
+    }
+</ul>
+}
+
+<ng-template #entry
+    let-item>
+    @let child = asItem(item);
+    @if (child.divider && !child.hidden) {
+    <li class="menu-divider"
+        [attr.role]="menuMode() ? 'separator' : null">
+        <hr>
+    </li>
+    } @else if (!child.hidden) {
     <li nbMenuItem
-        [menuItem]="item"
-        [badge]="item.badge"
-        [class.menu-group]="item.group"
+        [menuItem]="child"
+        [badge]="child.badge"
+        [class.menu-group]="child.group"
         (hoverItem)="onHoverItem($event)"
         (toggleSubMenu)="onToggleSubMenu($event)"
         (selectItem)="onSelectItem($event)"
         (itemClick)="onItemClick($event)"
         class="menu-item"></li>
     }
-    }
-</ul>
-}
+</ng-template>
 
 <ng-template #itemContent>
     @if (menuItem().icon) {

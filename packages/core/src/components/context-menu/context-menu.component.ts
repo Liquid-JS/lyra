@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core'
+import { ChangeDetectionStrategy, Component, forwardRef, input } from '@angular/core'
 
 import { NbMenuItem } from '../menu/menu.service'
 import { NbMenuComponent } from '../menu/menu.component'
 import { NbPositionedContainerComponent, NbRenderableContainer } from '../cdk/overlay/overlay-container'
 import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
+import { NB_MENU_PARENT, NbMenuParent } from '../menu-parent'
 
 /**
  * The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
@@ -28,12 +29,14 @@ import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
 @Component({
     selector: 'nb-context-menu',
     hostDirectives: [NbOverlayAnimationDirective],
-    template: '<nb-menu class="context-menu" [items]="context().items" [tag]="context().tag" />',
+    // A menu of actions and choices, which the keyboard moves through as a menu.
+    template: '<nb-menu class="context-menu" mode="menu" [items]="context().items" [tag]="context().tag" />',
     // The menu inside reads items that apps change in place.
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NbMenuComponent]
+    imports: [NbMenuComponent],
+    providers: [{ provide: NB_MENU_PARENT, useExisting: forwardRef(() => NbContextMenuComponent) }]
 })
-export class NbContextMenuComponent extends NbPositionedContainerComponent implements NbRenderableContainer {
+export class NbContextMenuComponent extends NbPositionedContainerComponent implements NbRenderableContainer, NbMenuParent {
     /**
      * Unused: the menu shows `context`'s items.
      *
@@ -52,10 +55,20 @@ export class NbContextMenuComponent extends NbPositionedContainerComponent imple
      *
      * @docs-private
      */
-    readonly context = input<{ items: NbMenuItem[], tag?: string }>({ items: [] })
+    readonly context = input<{ items: NbMenuItem[], tag?: string, close?: () => void }>({ items: [] })
 
     /**
      * Nothing to do: change detection renders the menu from `context`.
      */
     renderContent() {}
+
+    /** @docs-private Submenus open and close as the menu says. */
+    submenuToggle(): boolean {
+        return true
+    }
+
+    /** @docs-private Tab leaves the menu, which closes. */
+    closeMenu() {
+        this.context().close?.()
+    }
 }
