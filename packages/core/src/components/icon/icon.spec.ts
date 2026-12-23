@@ -20,7 +20,7 @@ describe('icon', () => {
             iconClassPrefix: 'cp'
         })
 
-        expect(fontIcon.getContent()).toEqual('custom')
+        expect(fontIcon.getContent()).toEqual('<span aria-hidden="true">custom</span>')
     })
 
     it('font icon getClasses return classes', () => {

@@ -1,6 +1,9 @@
+/// <reference types="@vitest/browser-playwright" />
+
 import { Component, ElementRef, input } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { By } from '@angular/platform-browser'
+import { cdp } from 'vitest/browser'
 
 import { NbIconLibraries, NbIconComponent, provideNbTheme } from '@liquid-js/lyr-core'
 
@@ -72,6 +75,56 @@ describe('Component: NbIcon', () => {
         await fixture.whenStable()
 
         expect(iconElement.nativeElement.innerHTML).toBe('<svg width="100%" height="100%" fill="currentColor"><circle></circle></svg>')
+    })
+
+    describe('for screen readers', () => {
+        @Component({
+            template: `
+                <button type="button" class="named"><nb-icon icon="edit" pack="symbols" />Edit</button>
+                <button type="button" class="by-icon"><nb-icon icon="visibility" pack="symbols" [attr.aria-label]="label" /></button>
+            `,
+            imports: [NbIconComponent]
+        })
+        class LabelledIconsComponent {
+            readonly label = 'Show password'
+        }
+
+        // The accessible names Chrome gives the buttons of the frames the tests run in, in order.
+        async function buttonNames() {
+            interface Frame { frame: { id: string }, childFrames?: Frame[] }
+            interface AXNode { role?: { value?: string }, name?: { value?: string } }
+            const { frameTree } = await cdp().send('Page.getFrameTree') as { frameTree: Frame }
+            const frames = (frame: Frame): string[] => [frame.frame.id, ...(frame.childFrames ?? []).flatMap(frames)]
+            const names = new Array<string | undefined>()
+            for (const frameId of frames(frameTree)) {
+                const { nodes } = await cdp().send('Accessibility.getFullAXTree', { frameId }) as { nodes: AXNode[] }
+                names.push(...nodes.filter((node) => node.role?.value === 'button').map((node) => node.name?.value))
+            }
+            return names
+        }
+
+        it('should keep a ligature font\'s icon name out of the name of the button it\'s in', async () => {
+            iconsLibrary.registerFontPack('symbols', { packClass: 'material-symbols', ligature: true })
+            const icons = TestBed.createComponent(LabelledIconsComponent)
+            icons.detectChanges()
+            await icons.whenStable()
+            const icon = (icons.nativeElement as HTMLElement).querySelector('.named nb-icon') as HTMLElement
+
+            expect(icon.textContent).toBe('edit')
+            expect(icon.hasAttribute('aria-hidden')).toBe(false)
+            const names = await buttonNames()
+            expect(names).toContain('Edit')
+            expect(names).not.toContain('edit Edit')
+        })
+
+        it('should keep the name an app gives an icon, bound or not', async () => {
+            iconsLibrary.registerFontPack('symbols', { packClass: 'material-symbols', ligature: true })
+            const icons = TestBed.createComponent(LabelledIconsComponent)
+            icons.detectChanges()
+            await icons.whenStable()
+
+            expect(await buttonNames()).toContain('Show password')
+        })
     })
 
     describe('with SVGs of other icon sets', () => {

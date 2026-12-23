@@ -78,6 +78,10 @@ export interface NbIconConfig {
  * ```html
  * <nb-icon icon="heart-outline" [options]="{ animation: { type: 'pulse', infinite: true, hover: false } }"></nb-icon>
  * ```
+ *
+ * A font icon's name or character, e.g. a ligature font's `edit`, is hidden from screen readers, so it doesn't join the
+ * name of the button or item the icon is in. An icon that means something on its own takes a label, e.g.
+ * `role="img" aria-label="Overdue"`.
  * @styles
  *
  * icon-font-size:

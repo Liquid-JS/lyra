@@ -133,7 +133,7 @@ describe('icons-library', () => {
 
         const icon = iconsLibrary.getFontIcon('home')
 
-        expect(icon.icon.getContent()).toEqual('home')
+        expect(icon.icon.getContent()).toEqual('<span aria-hidden="true">home</span>')
         expect(icon.icon.getClasses()).toEqual(['font', 'fp-home'])
         expect(icon.name).toEqual('home')
         expect(icon.pack).toEqual('font-pack')

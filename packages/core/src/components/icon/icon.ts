@@ -26,8 +26,10 @@ export class NbFontIcon implements NbIcon {
         return classes
     }
 
+    // A ligature font's name, e.g. "edit", or a character, hidden from screen readers so it doesn't join the name of the
+    // button or item the icon is in; the icon element itself keeps whatever role and label the app gives it.
     getContent(_options?: NbIconOptions): string {
-        return this.content
+        return this.content ? `<span aria-hidden="true">${this.content}</span>` : ''
     }
 }
 
