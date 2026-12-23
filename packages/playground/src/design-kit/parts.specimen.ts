@@ -80,9 +80,9 @@ const MENU_KINDS: Record<string, string> = {
                 [attr.data-tab]="json(tab)"
                 style="width: 24rem">
                 <nb-tab tabTitle="Overview"
-                    [active]="tab.state !== 'active'">Overview content</nb-tab>
+                    [selected]="tab.state !== 'active'">Overview content</nb-tab>
                 <nb-tab tabTitle="Activity"
-                    [active]="tab.state === 'active'"
+                    [selected]="tab.state === 'active'"
                     [disabled]="tab.state === 'disabled'"
                     [badgeText]="tab.content === 'badge' ? '3' : ''"
                     badgeStatus="danger"

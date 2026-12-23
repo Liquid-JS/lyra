@@ -11,6 +11,7 @@
             [attr.aria-selected]="tab.isActive()"
             [attr.aria-disabled]="tab.disabled() || null"
             [class.responsive]="tab.responsive()"
+            [class.selected]="tab.isActive()"
             [class.active]="tab.isActive()"
             [class.disabled]="tab.disabled()"
             [attr.tabindex]="isTabbable(tab) ? 0 : -1"

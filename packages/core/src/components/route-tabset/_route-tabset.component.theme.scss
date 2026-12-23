@@ -19,7 +19,7 @@
         }
     }
 
-    .route-tab.active .tab-link {
+    .route-tab.selected .tab-link {
         background-color: nb-theme(#{$prefix}-tab-selected-background-color);
         color: nb-theme(#{$prefix}-tab-selected-text-color);
 
@@ -113,7 +113,7 @@
 
         // A sliding underline shows on the tab of the page at once, as it slides there from the tab of the page before
         // (NbRouteTabsetComponent).
-        &.sliding-underline .route-tab.active .tab-link:before {
+        &.sliding-underline .route-tab.selected .tab-link:before {
             transition: none;
         }
 

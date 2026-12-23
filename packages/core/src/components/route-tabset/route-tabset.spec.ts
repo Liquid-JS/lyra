@@ -143,6 +143,20 @@ describe('nb-route-tabset', () => {
         expect(active()).toEqual(['Archive'])
     })
 
+    it('should mark the current route\'s tab with the selected class, and the deprecated active one', async () => {
+        TestBed.configureTestingModule({
+            providers: [provideRouter([{ path: 'orders', component: RouteNavigationTestComponent }])]
+        })
+        const fixture = TestBed.createComponent(RouteNavigationTestComponent)
+        fixture.detectChanges()
+        await TestBed.inject(Router).navigateByUrl('/orders')
+        fixture.detectChanges()
+        const titles = (selector: string) =>
+            [...fixture.nativeElement.querySelectorAll(`${selector} .tab-text`)].map((title: HTMLElement) => title.textContent)
+        expect(titles('.route-tab.selected')).toEqual(['Orders'])
+        expect(titles('.route-tab.active')).toEqual(['Orders'])
+    })
+
     it('should scroll only its tabs to the active one, not the page they are in', async () => {
         TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'day/:day', children: [] }])] })
         const fixture = TestBed.createComponent(RouteBelowTestComponent)

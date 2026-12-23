@@ -11,6 +11,7 @@
             <a [routerLink]="links().get(entry.id)"
                 scroll="manual"
                 tabindex="0"
+                [class.selected]="active() === entry.id"
                 [class.active]="active() === entry.id"
                 [attr.aria-current]="active() === entry.id ? 'location' : null"
                 (click)="onLinkClick($event, entry)">@for (part of entry.parts; track $index) {@if (!$first) {<wbr>}{{ part }}}</a>

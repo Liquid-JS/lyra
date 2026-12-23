@@ -9,15 +9,15 @@ import { NbRouteTab, NbRouteTabsetComponent, NbTabComponent, NbTabsetComponent, 
     template: `
         <div class="nb-theme-default" style="background: var(--color-primary-500)">
             <nb-tabset class="basic">
-                <nb-tab tabTitle="Users" active>Users.</nb-tab>
+                <nb-tab tabTitle="Users" selected>Users.</nb-tab>
                 <nb-tab tabTitle="Orders">Orders.</nb-tab>
             </nb-tabset>
             <nb-tabset class="control" status="control">
-                <nb-tab tabTitle="Users" active>Users.</nb-tab>
+                <nb-tab tabTitle="Users" selected>Users.</nb-tab>
                 <nb-tab tabTitle="Orders">Orders.</nb-tab>
             </nb-tabset>
             <nb-tabset class="sliding" status="control" slidingUnderline>
-                <nb-tab tabTitle="Users" active>Users.</nb-tab>
+                <nb-tab tabTitle="Users" selected>Users.</nb-tab>
                 <nb-tab tabTitle="Orders">Orders.</nb-tab>
             </nb-tabset>
             <nb-route-tabset class="control" [tabs]="tabs" outlet="false" status="control" />

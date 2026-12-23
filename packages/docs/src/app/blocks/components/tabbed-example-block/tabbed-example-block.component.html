@@ -12,7 +12,7 @@
 <nb-tabset class="tabs-container">
     @for (example of examples(); track example) {
     <nb-tab tabTitle="{{ example.extension }}"
-        [active]="example.active">
+        [selected]="example.active">
         <ngd-code-block [path]="example.path"
             [code]="example.code" />
     </nb-tab>

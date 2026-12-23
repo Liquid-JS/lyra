@@ -19,7 +19,7 @@
         }
     }
 
-    .tab.active .tab-link {
+    .tab.selected .tab-link {
         background-color: nb-theme(#{$prefix}-tab-selected-background-color);
         color: nb-theme(#{$prefix}-tab-selected-text-color);
 
@@ -120,7 +120,7 @@
 
         // A sliding underline shows on the selected tab at once, as it slides there from the tab selected before
         // (NbTabsetComponent).
-        &.sliding-underline .tab.active .tab-link:before {
+        &.sliding-underline .tab.selected .tab-link:before {
             transition: none;
         }
 

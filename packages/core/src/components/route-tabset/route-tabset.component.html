@@ -58,7 +58,7 @@
             </a>
         </li>
         } @else {
-        <li routerLinkActive="active"
+        <li routerLinkActive="selected active"
             [routerLinkActiveOptions]="activeLinkOptions() | nbActiveLinkOptions : tab.activeLinkOptions"
             (isActiveChange)="onActiveChange($index, $event)"
             [class.responsive]="tab.responsive"

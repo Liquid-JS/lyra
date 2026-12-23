@@ -65,6 +65,10 @@ The elements inside each component, and the classes it sets, that a rule can tar
 `status-basic`, `status-primary` and the others; `size-<size>` for `size-tiny` to `size-giant`. Components get
 `nb-transition` once they've shown, which turns their transitions on.
 
+The current or chosen item has the class `selected`: a menu's selected item, the selected tab and route tab, a table
+of contents' current entry and a page indicator's current dot. Before, it was `active`, which they still have as well;
+it's deprecated and goes in the next major version, so select `.selected` in new rules.
+
 ### Button
 
 `[nbButton]` on a `button`, `a` or `input`, with no parts of its own: its content is yours.
@@ -90,7 +94,7 @@ until pressed, then its status, `status-primary` for `basic`.
 ```text
 ul.menu-items
   li.menu-item (.menu-group)
-    a (.active)
+    a (.selected)
       nb-icon.menu-icon
       span.menu-title
       nb-icon.expand-state (.expanded)        a parent's chevron
@@ -99,7 +103,7 @@ ul.menu-items
     ul.menu-items (.collapsed | .expanded)    its submenu
 ```
 
--   Theme: `nb-menu .menu-item a.active` (0,2,2). Its own styles are `[_nghost-…] .menu-items` and the like, (0,2,0)
+-   Theme: `nb-menu .menu-item a.selected` (0,2,2). Its own styles are `[_nghost-…] .menu-items` and the like, (0,2,0)
     and up.
 -   `nb-context-menu` holds an `nb-menu.context-menu`, in the overlay (`.cdk-overlay-pane`, with your
     `nbContextMenuClass`); its position is a class, `nb-overlay-bottom` and the like, and it has `nb-overlay-enter` /
@@ -125,20 +129,20 @@ alone, so style your own. `confirm()` shows `nb-confirm-dialog`:
 
 ```text
 div.scroll-row > ul.tabset
-  li.tab (.active .disabled .responsive .overflowed)
+  li.tab (.selected .disabled .responsive .overflowed)
     a.tab-link > nb-icon, span.tab-text, nb-badge.tab-count
 div.more > button.tab-link.more-button        tabs that don't fit
 button[nbButton].scroll-button (.start | .end)
 nb-tab (.content-active .disabled)            the panels
 ```
 
--   Theme: `nb-tabset .tab.active .tab-link` (0,3,1).
+-   Theme: `nb-tabset .tab.selected .tab-link` (0,3,1).
 
 `nb-route-tabset`, classes `full-width`, `appearance-bar`, `collapsed` (a `button.menu-button` instead of the tabs),
 `nowrap`, `overflow-more`, `clip-start`, `clip-end`: as the tabset's, with `ul.route-tabset > li.route-tab` and the
 icon in `span.tab-icon`.
 
--   Theme: `nb-route-tabset .route-tab.active .tab-link` (0,3,1),
+-   Theme: `nb-route-tabset .route-tab.selected .tab-link` (0,3,1),
     `nb-route-tabset.appearance-bar .tab-link .tab-icon nb-icon` (0,3,2).
 
 ### List

@@ -71,7 +71,7 @@
 
         .menu-items .menu-item .menu-item a {
             &:hover,
-            &.active,
+            &.selected,
             &:focus {
                 outline: none !important;
             }

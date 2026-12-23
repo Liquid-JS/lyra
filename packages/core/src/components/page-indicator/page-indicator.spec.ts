@@ -55,6 +55,9 @@ describe('nb-page-indicator', () => {
             'Page 4 of 4'
         ])
         expect(dots().map((dot) => dot.getAttribute('aria-current'))).toEqual([null, 'true', null, null])
+        // The current dot's class, and the deprecated one.
+        expect(dots().map((dot) => dot.classList.contains('selected'))).toEqual([false, true, false, false])
+        expect(dots().map((dot) => dot.classList.contains('active'))).toEqual([false, true, false, false])
         // One dot in the tab order.
         expect(dots().map((dot) => dot.tabIndex)).toEqual([-1, 0, -1, -1])
         const width = (dot: HTMLElement) => parseFloat(getComputedStyle(dot, '::before').width)

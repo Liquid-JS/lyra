@@ -35,7 +35,7 @@
                 @include nb-outline(nb-theme(toc-outline-width), nb-theme(toc-outline-color));
             }
 
-            &.active {
+            &.selected {
                 color: nb-theme(toc-selected-text-color);
                 border-inline-start-color: nb-theme(toc-selected-border-color);
             }

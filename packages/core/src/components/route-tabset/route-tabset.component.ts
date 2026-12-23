@@ -346,7 +346,7 @@ export class NbRouteTabsetComponent {
             const list = this.list()?.nativeElement
             if (this.slidingUnderline() && list) {
                 onCleanup(slideIndicator(list, {
-                    selected: ':scope > .route-tab.active',
+                    selected: ':scope > .route-tab.selected',
                     indicator: '.tab-link',
                     pseudoElement: '::before',
                     name: 'route-tabset-tab-underline',
@@ -377,7 +377,7 @@ export class NbRouteTabsetComponent {
             if (this.overflowing() === 'scroll') {
                 afterNextRender(() => {
                     const list = this.list()?.nativeElement
-                    const active = this.hostElement.nativeElement.querySelector('.route-tab.active')
+                    const active = this.hostElement.nativeElement.querySelector('.route-tab.selected')
                     if (list && active) {
                         scrollIntoRow(list, active)
                     }

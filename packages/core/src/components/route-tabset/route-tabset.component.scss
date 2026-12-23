@@ -15,7 +15,7 @@
         text-align: center;
         padding: 0;
 
-        &.active a:before {
+        &.selected a:before {
             display: block;
         }
 

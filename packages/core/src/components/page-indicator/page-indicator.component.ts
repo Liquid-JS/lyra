@@ -56,6 +56,7 @@ function injectNbPageIndicatorTexts() {
         #dot
         type="button"
         class="page-dot"
+        [class.selected]="$index === current()"
         [class.active]="$index === current()"
         [attr.tabindex]="$index === current() ? 0 : -1"
         [attr.aria-current]="$index === current() ? 'true' : null"

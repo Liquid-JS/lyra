@@ -15,7 +15,7 @@ import { combinations, kit } from './specimen'
                 [fullWidth]="tabset.fullWidth"
                 style="width: 36rem">
                 <nb-tab tabTitle="Overview"
-                    [active]="true">Overview content</nb-tab>
+                    [selected]="true">Overview content</nb-tab>
                 <nb-tab tabTitle="Activity"
                     badgeText="3"
                     badgeStatus="danger">Activity content</nb-tab>

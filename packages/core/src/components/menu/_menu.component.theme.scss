@@ -66,7 +66,7 @@ $-status-colored: (
                 }
             }
 
-            a.active {
+            a.selected {
                 color: nb-theme(menu-item-selected-text-color);
 
                 .menu-icon {
@@ -87,7 +87,7 @@ $-status-colored: (
 
             // The backgrounds mark the items that lead somewhere; a parent, which opens its submenu, keeps the menu's.
             a:where(:not(.menu-item-row > a, :has(> .expand-state))) {
-                &.active {
+                &.selected {
                     background-color: nb-theme(menu-item-selected-background-color);
                 }
 
@@ -115,8 +115,8 @@ $-status-colored: (
             }
 
             // The chevron of the selected item's parent takes the selected colour, as the design kit draws it.
-            a.active > .expand-state,
-            .menu-item-row:has(> a.active) > .menu-toggle > .expand-state {
+            a.selected > .expand-state,
+            .menu-item-row:has(> a.selected) > .menu-toggle > .expand-state {
                 color: nb-theme(menu-item-icon-selected-color);
             }
 
@@ -211,7 +211,7 @@ $-status-colored: (
                 padding: nb-theme(menu-submenu-item-padding);
             }
 
-            a.active {
+            a.selected {
                 border-color: nb-theme(menu-submenu-item-selected-border-color);
                 color: nb-theme(menu-submenu-item-selected-text-color);
 
@@ -232,7 +232,7 @@ $-status-colored: (
             }
 
             a:where(:not(.menu-item-row > a, :has(> .expand-state))) {
-                &.active {
+                &.selected {
                     background-color: nb-theme(menu-submenu-item-selected-background-color);
                 }
 
@@ -247,14 +247,14 @@ $-status-colored: (
                 }
 
                 @include nb-hover {
-                    &.active:hover {
+                    &.selected:hover {
                         background-color: nb-theme(menu-submenu-item-selected-hover-background-color);
                     }
                 }
             }
 
             @include nb-hover {
-                a.active:hover {
+                a.selected:hover {
                     border-color: nb-theme(menu-submenu-item-selected-hover-border-color);
                     color: nb-theme(menu-submenu-item-selected-hover-text-color);
 
@@ -289,9 +289,9 @@ $-status-colored: (
 
     // A bar beside the selected item, or beside its parent while a collapsed submenu hides it. A horizontal menu marks
     // its selected items by colour alone, in the row and in its dropdowns.
-    nb-menu:not(.horizontal) .menu-item:where(:not(:has(> .menu-items.expanded .active))) {
-        > a.active,
-        > .menu-item-row:has(> a.active) {
+    nb-menu:not(.horizontal) .menu-item:where(:not(:has(> .menu-items.expanded .selected))) {
+        > a.selected,
+        > .menu-item-row:has(> a.selected) {
             position: relative;
 
             &:before {

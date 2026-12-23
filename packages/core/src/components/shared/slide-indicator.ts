@@ -3,7 +3,7 @@ import { cssTime, prefersReducedMotion, themeMotion } from './theme-motion'
 
 /** Where the selection indicator is, among a container's items, and how it moves. */
 export interface NbSlidingIndicator {
-    /** The selected item, e.g. `.tab.active`; one at a time slides, none when more are. */
+    /** The selected item, e.g. `.tab.selected`; one at a time slides, none when more are. */
     selected: string
     /** The element of a selected item that draws the indicator, e.g. its link; the item itself if not given. */
     indicator?: string

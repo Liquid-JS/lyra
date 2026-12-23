@@ -432,6 +432,13 @@ describe('NbMenuItem', () => {
         expect(activeItem.querySelector('span').textContent).toEqual(selectedItem.title)
     })
 
+    it('should mark the selected item\'s link with the selected class, and the deprecated active one', () => {
+        const { fixture } = createSingleMenuComponent([{ title: 'Home' }, { title: 'Orders', selected: true }])
+        const links = Array.from(fixture.nativeElement.querySelectorAll('a')) as HTMLAnchorElement[]
+        expect(links.map((link) => link.classList.contains('selected'))).toEqual([false, true])
+        expect(links.map((link) => link.classList.contains('active'))).toEqual([false, true])
+    })
+
     it('should turn the arrow towards the end of the item, following the document direction', () => {
         const menuItems = [{ title: '', children: [{ title: '' }] }]
         const { fixture } = createSingleMenuComponent(menuItems)

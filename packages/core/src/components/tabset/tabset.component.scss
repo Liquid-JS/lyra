@@ -57,7 +57,7 @@
             text-align: center;
             position: relative;
 
-            &.active a:before {
+            &.selected a:before {
                 display: block;
             }
 

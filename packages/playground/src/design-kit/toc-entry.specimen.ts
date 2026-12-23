@@ -47,7 +47,7 @@ export class TocEntrySpecimenComponent {
             scroller.scrollTo({ top: scroller.scrollHeight })
             // The lists mark their current entries a frame or so after they scroll.
             const tag = (tries: number) => {
-                const marked = host.querySelectorAll('nb-toc a.active').length === 2 && host.querySelector('li li > a.active')
+                const marked = host.querySelectorAll('nb-toc a.selected').length === 2 && host.querySelector('li li > a.selected')
                 if (!marked && tries > 0) {
                     setTimeout(() => tag(tries - 1), 50)
                     return

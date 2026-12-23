@@ -84,6 +84,13 @@ describe('NbTocComponent', () => {
         ])
     })
 
+    it('should mark the current section\'s link with the selected class, and the deprecated active one', () => {
+        const marked = (name: string) => links().filter((link) => link.classList.contains(name)).map((link) => link.textContent?.trim())
+        expect(active()).toHaveLength(1)
+        expect(marked('selected')).toEqual(active())
+        expect(marked('active')).toEqual(active())
+    })
+
     it('should set its links in its own font, not a list\'s of the page\'s typography', () => {
         const toc = fixture.nativeElement.querySelector('nb-toc') as HTMLElement
         const link = toc.querySelector('a') as HTMLElement

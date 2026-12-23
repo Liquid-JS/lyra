@@ -109,7 +109,14 @@ export class NbTabComponent {
      */
     readonly route = input<string>()
 
-    /** Selected at the start. Without an active tab, or a `routeParam`, the tabset selects its first tab. */
+    /** Selected at the start. Without a selected tab, or a `routeParam`, the tabset selects its first tab. */
+    readonly selected = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    /**
+     * The same as `selected`, which it sets as well; deprecated, it goes in the next major version.
+     *
+     * @deprecated Use `selected`.
+     */
     readonly active = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /** Renders an `nbTabContent` from the start, rather than when the tab is first selected. */
@@ -128,12 +135,13 @@ export class NbTabComponent {
     readonly badgePosition = input<NbBadgePosition>()
 
     /**
-     * Whether the tab is active: the `active` input, until the tabset selects another tab.
+     * Whether the tab is selected: the `selected` input (or `active`), until the tabset selects another tab.
      */
-    readonly isActive = linkedSignal(() => this.active())
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- the deprecated alias sets the same state until it goes.
+    readonly isActive = linkedSignal(() => this.selected() || this.active())
 
     /**
-     * Whether the tab's `nbTabContent` is rendered: since the tab was first active, or from the start with
+     * Whether the tab's `nbTabContent` is rendered: since the tab was first selected, or from the start with
      * `lazyLoad`.
      */
     readonly init = linkedSignal<boolean, boolean>({
@@ -411,7 +419,7 @@ export class NbTabsetComponent implements AfterContentInit {
         afterRenderEffect((onCleanup) => {
             if (this.slidingUnderline()) {
                 onCleanup(slideIndicator(this.list().nativeElement, {
-                    selected: ':scope > .tab.active',
+                    selected: ':scope > .tab.selected',
                     indicator: '.tab-link',
                     pseudoElement: '::before',
                     name: 'tabset-tab-underline',
