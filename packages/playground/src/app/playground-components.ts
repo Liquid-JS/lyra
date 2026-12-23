@@ -3086,6 +3086,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Context Menu Test'
             },
             {
+                path: 'context-menu-items.component',
+                link: '/context-menu/context-menu-items.component',
+                component: 'ContextMenuItemsComponent',
+                name: 'Context Menu Items'
+            },
+            {
                 path: 'context-menu-modes.component',
                 link: '/context-menu/context-menu-modes.component',
                 component: 'ContextMenuModesComponent',

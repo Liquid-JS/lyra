@@ -3,6 +3,7 @@ import { Component, input } from '@angular/core'
 import { CONTEXT_MENU_ROUTES } from '../../../../../playground/src/playground/without-layout/context-menu/context-menu.routes'
 import { ContextMenuClickComponent } from '../../../../../playground/src/playground/without-layout/context-menu/context-menu-click.component'
 import { ContextMenuShowcaseComponent } from '../../../../../playground/src/playground/without-layout/context-menu/context-menu-showcase.component'
+import { ContextMenuItemsComponent } from '../../../../../playground/src/playground/without-layout/context-menu/context-menu-items.component'
 import { ContextMenuModesComponent } from '../../../../../playground/src/playground/without-layout/context-menu/context-menu-modes.component'
 import { ContextMenuNoopComponent } from '../../../../../playground/src/playground/without-layout/context-menu/context-menu-noop.component'
 import { ContextMenuRightClickComponent } from '../../../../../playground/src/playground/without-layout/context-menu/context-menu-right-click.component'
@@ -22,6 +23,9 @@ import { provideExampleLayout } from '../example-layout'
         @case ('context-menu/context-menu-showcase.component') {
           <nb-context-menu-showcase />
         }
+        @case ('context-menu/context-menu-items.component') {
+          <nb-context-menu-items />
+        }
         @case ('context-menu/context-menu-modes.component') {
           <nb-context-menu-modes />
         }
@@ -38,6 +42,7 @@ import { provideExampleLayout } from '../example-layout'
         NgdExampleEnvironmentDirective,
         ContextMenuClickComponent,
         ContextMenuShowcaseComponent,
+        ContextMenuItemsComponent,
         ContextMenuModesComponent,
         ContextMenuNoopComponent,
         ContextMenuRightClickComponent

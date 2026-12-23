@@ -98,6 +98,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'color-picker/color-picker-validation.component',
     'context-menu/context-menu-click.component',
     'context-menu/context-menu-showcase.component',
+    'context-menu/context-menu-items.component',
     'context-menu/context-menu-modes.component',
     'context-menu/context-menu-noop.component',
     'context-menu/context-menu-right-click.component',

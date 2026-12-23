@@ -82,6 +82,9 @@ const FIRST_ITEM = ':is([role="menuitem"], [role="menuitemcheckbox"], [role="men
  * into context menus' submenus, in place of the menu's items, with a row at the top to go back, so the menu needn't
  * grow on a phone.
  *
+ * Disabled items, checkable ones, radios in a group and submenus:
+ * @stacked-example(Kinds of items, context-menu/context-menu-items.component)
+ *
  * Items are `NbMenuItem`s, as in `nb-menu`: e.g. a `shortcut` shows an item's keyboard shortcut at its end, which the
  * app binds, with `keyShortcuts` for assistive tech:
  *
