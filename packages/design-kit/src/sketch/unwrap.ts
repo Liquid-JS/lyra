@@ -52,6 +52,37 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         return { ...instance.frame, width: resized ? instance.frame.width : symbol.frame.width, height: symbol.frame.height }
     }
 
+    /**
+     * A style override for the symbol swapped in, where the two are of different sizes: the style of the same name at the
+     * new size, e.g. `Input/Small/…` for `Input/Medium/…`, else none, so the new symbol keeps its own, rather than the
+     * old size's type in the new size's box.
+     */
+    const SIZES = ['Tiny', 'Small', 'Medium', 'Large', 'Giant']
+    const sizeOf = (name: string | undefined) => name?.split('/').map((part) => part.trim()).find((part) => SIZES.includes(part))
+    const forSize = (saved: SavedOverride[], from: string | undefined, to: sketch.SymbolMaster): SavedOverride[] => {
+        const [was, now] = [sizeOf(from), sizeOf(to.name)]
+        if (!was || !now || was === now) {
+            return saved
+        }
+        return saved.flatMap((override) => {
+            if (override.property !== 'textStyle' && override.property !== 'layerStyle') {
+                return [override]
+            }
+            const text = override.property === 'textStyle'
+            const styles: sketch.SharedStyle[] = text ? doc.sharedTextStyles : doc.sharedLayerStyles
+            const style = styles.find((candidate) => candidate.id === String(override.value))
+            const parts = style?.name.split('/').map((part) => part.trim())
+            if (!style || !parts?.includes(was)) {
+                return [override]
+            }
+            const name = parts.map((part) => (part === was ? now : part)).join('/')
+            const library = style.getLibrary() ?? to.getLibrary()
+            const references = library ? (text ? library.getImportableTextStyleReferencesForDocument(doc) : library.getImportableLayerStyleReferencesForDocument(doc)) : []
+            const resized = styles.find((candidate) => candidate.name.split('/').map((part) => part.trim()).join('/') === name) ?? references.find((reference) => reference.name.split('/').map((part) => part.trim()).join('/') === name)?.import()
+            return resized ? [{ ...override, value: resized.id }] : []
+        })
+    }
+
     // Each instance is swapped for a new one: `id` is the new one's, `was` the one it replaced.
     const unwrapped = new Array<{ from: string, to: string, id: string, was: string }>()
     const unwrap = (instance: sketch.SymbolInstance) => {
@@ -73,7 +104,7 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
             swapped.index = instance.index
             swapped.name = instance.name
             swapped.frame = frameFor(instance, swapTo)
-            restoreOverrides(doc, swapped, savedOverrides(doc, instance))
+            restoreOverrides(doc, swapped, forSize(savedOverrides(doc, instance), instance.master?.name, swapTo))
             swapped.resizeWithSmartLayout()
             unwrapped.push({ from: instance.master?.name ?? '', to: swapTo.name, id: swapped.id, was: instance.id })
             instance.remove()
@@ -104,8 +135,8 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
                 .map(keyOf)
         )
         const looks = savedOverrides(doc, held).filter((saved) => saved.property !== 'symbolID' || !ownSymbols.has(saved.key))
-        restoreOverrides(doc, made, looks)
-        restoreOverrides(doc, made, outer)
+        restoreOverrides(doc, made, forSize(looks, held.master.name, symbol))
+        restoreOverrides(doc, made, forSize(outer, held.master.name, symbol))
         // A starter without an icon swapped for a symbol with one, e.g. a button's `Icon Start`: its icons take the
         // label's colour, as code colours them alike, rather than the symbol's own, e.g. white on a filled button.
         const label = [...looks, ...outer].reverse().find((saved) => saved.property === 'textColor' && saved.depth === 1)
