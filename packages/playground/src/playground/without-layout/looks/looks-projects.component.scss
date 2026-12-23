@@ -1,0 +1,19 @@
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+nb-list-item-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.disclosure {
+    color: var(--text-hint-color);
+}

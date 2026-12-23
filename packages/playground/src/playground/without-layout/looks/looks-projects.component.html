@@ -1,0 +1,48 @@
+<div class="toolbar">
+    <a nbButton
+        status="primary"
+        routerLink="new">
+        <nb-icon nbLookIcon="add" />
+        New project
+    </a>
+</div>
+
+@for (section of sections; track section.title) {
+<section class="section"
+    [attr.aria-labelledby]="'looks-section-' + $index">
+    <h2 class="subtitle"
+        [id]="'looks-section-' + $index">{{ section.title }}</h2>
+    <nb-list>
+        @for (project of section.projects; track project.id) {
+        <nb-list-item>
+            <nb-user [name]="project.owner"
+                onlyPicture />
+            <nb-list-item-title>
+                <a nbListItemLink
+                    [routerLink]="project.id">{{ project.name }}</a>
+                <span class="caption">{{ project.client }} · due {{ project.due }}</span>
+            </nb-list-item-title>
+            <nb-list-item-actions>
+                <nb-tag size="tiny"
+                    appearance="outline"
+                    [status]="statuses[project.status]"
+                    [text]="project.status" />
+                <button nbButton
+                    ghost
+                    size="small"
+                    type="button"
+                    nbContextMenuTag="looks-project-row"
+                    [attr.aria-label]="'More for ' + project.name"
+                    [nbContextMenu]="menu()"
+                    (click)="menuProject.set(project)">
+                    <nb-icon nbLookIcon="more" />
+                </button>
+                <nb-icon nbLookIcon="disclosure"
+                    class="disclosure"
+                    aria-hidden="true" />
+            </nb-list-item-actions>
+        </nb-list-item>
+        }
+    </nb-list>
+</section>
+}

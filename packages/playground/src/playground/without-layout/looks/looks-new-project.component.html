@@ -1,0 +1,78 @@
+<nb-card>
+    <nb-card-body>
+        <nb-form-layout>
+            <label class="label"
+                for="looks-new-name">Name</label>
+            <input nbInput
+                fullWidth
+                id="looks-new-name"
+                placeholder="e.g. Spring campaign"
+                [ngModel]="name()"
+                (ngModelChange)="name.set($event)" />
+            <label class="label"
+                for="looks-new-budget">Budget (USD)</label>
+            <nb-form-field>
+                <input nbInput
+                    nbNumberInput
+                    fullWidth
+                    id="looks-new-budget"
+                    min="0"
+                    step="500"
+                    [ngModel]="budget()"
+                    (ngModelChange)="budget.set($event)" />
+                <nb-spin-buttons nbSuffix />
+            </nb-form-field>
+            <label class="label"
+                id="looks-new-owner">Owner</label>
+            <nb-select fullWidth
+                aria-labelledby="looks-new-owner"
+                [selected]="owner()"
+                (selectedChange)="owner.set($event ?? owner())">
+                @for (person of people; track person) {
+                <nb-option [value]="person">{{ person }}</nb-option>
+                }
+            </nb-select>
+            <label class="label"
+                for="looks-new-due">Due</label>
+            <input nbInput
+                fullWidth
+                id="looks-new-due"
+                [nbDatepicker]="duePicker"
+                [ngModel]="due()"
+                (ngModelChange)="due.set($event)" />
+            <nb-datepicker #duePicker />
+            <nb-toggle [checked]="notify()"
+                (checkedChange)="notify.set($event)">Notify the team</nb-toggle>
+            <label class="label"
+                id="looks-new-visibility">Visibility</label>
+            <nb-radio-group aria-labelledby="looks-new-visibility"
+                [ngModel]="visibility()"
+                (ngModelChange)="visibility.set($event)">
+                <nb-radio value="private">Only me</nb-radio>
+                <nb-radio value="team">My team</nb-radio>
+                <nb-radio value="company">Everyone at the company</nb-radio>
+            </nb-radio-group>
+            <label class="label"
+                for="looks-new-notes">Notes</label>
+            <textarea nbInput
+                fullWidth
+                id="looks-new-notes"
+                rows="4"
+                [ngModel]="notes()"
+                (ngModelChange)="notes.set($event)"></textarea>
+        </nb-form-layout>
+    </nb-card-body>
+    <nb-card-footer class="buttons">
+        <button nbButton
+            outline
+            type="button"
+            (click)="cancel()">Cancel</button>
+        <nb-split-button status="primary"
+            tag="looks-new-project"
+            [items]="createItems">
+            <button nbButton
+                type="button"
+                (click)="save()">Create project</button>
+        </nb-split-button>
+    </nb-card-footer>
+</nb-card>

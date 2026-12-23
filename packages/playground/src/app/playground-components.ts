@@ -3531,5 +3531,46 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 ]
             }
         ]
+    },
+    {
+        path: 'looks',
+        children: [
+            {
+                path: 'projects',
+                link: '/looks/projects',
+                component: 'LooksProjectsComponent',
+                name: 'Looks Projects'
+            },
+            {
+                path: 'projects/new',
+                link: '/looks/projects/new',
+                component: 'LooksNewProjectComponent',
+                name: 'Looks New Project'
+            },
+            {
+                path: 'projects/:id',
+                link: '/looks/projects/:id',
+                component: 'LooksProjectComponent',
+                name: 'Looks Project'
+            },
+            {
+                path: 'tasks',
+                link: '/looks/tasks',
+                component: 'LooksTasksComponent',
+                name: 'Looks Tasks'
+            },
+            {
+                path: 'archive',
+                link: '/looks/archive',
+                component: 'LooksArchiveComponent',
+                name: 'Looks Archive'
+            },
+            {
+                path: 'settings',
+                link: '/looks/settings',
+                component: 'LooksSettingsComponent',
+                name: 'Looks Settings'
+            }
+        ]
     }
 ]

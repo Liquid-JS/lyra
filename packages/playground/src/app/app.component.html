@@ -1,3 +1,4 @@
+@if (!inLooksLab()) {
 <div class="toolbar"
     [class.tools-visible]="showToolbar()"
     dir="ltr">
@@ -29,4 +30,5 @@
     }
     }
 </div>
+}
 <router-outlet />

@@ -1,0 +1,40 @@
+// The platform looks' themes, light and dark, and their structure CSS, for the looks lab (`/looks`): a bundle of its
+// own (`looks-theme`, see angular.json), loaded over the playground's theme only where the lab shows, so the docs'
+// examples don't load it. The brand is neutral: Lyra's primary, the platforms' own fonts.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/themes";
+@use "@liquid-js/lyr-native/styles/ios";
+@use "@liquid-js/lyr-native/styles/android";
+@use "@liquid-js/lyr-native/styles/macos";
+@use "@liquid-js/lyr-native/styles/windows";
+@use "@liquid-js/lyr-native/styles/gnome";
+@use "@liquid-js/lyr-native/styles/kde";
+
+$brand: (
+    primary: #3469d1,
+);
+
+$nb-themes: nb-register-theme(ios.nb-ios-theme($brand), ios, default);
+$nb-themes: nb-register-theme(ios.nb-ios-theme($brand, dark), ios-dark, dark);
+$nb-themes: nb-register-theme(android.nb-android-theme($brand), android, default);
+$nb-themes: nb-register-theme(android.nb-android-theme($brand, dark), android-dark, dark);
+$nb-themes: nb-register-theme(macos.nb-macos-theme($brand), macos, default);
+$nb-themes: nb-register-theme(macos.nb-macos-theme($brand, dark), macos-dark, dark);
+$nb-themes: nb-register-theme(windows.nb-windows-theme($brand), windows, default);
+$nb-themes: nb-register-theme(windows.nb-windows-theme($brand, dark), windows-dark, dark);
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme($brand), gnome, default);
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme($brand, dark), gnome-dark, dark);
+$nb-themes: nb-register-theme(kde.nb-kde-theme($brand), kde, default);
+$nb-themes: nb-register-theme(kde.nb-kde-theme($brand, dark), kde-dark, dark);
+
+// Only the looks' themes: the playground's theme has Lyra's, and the global styles, which read the theme's variables.
+$nb-enabled-themes: (ios, ios-dark, android, android-dark, macos, macos-dark, windows, windows-dark, gnome, gnome-dark, kde, kde-dark);
+
+@include nb-install;
+
+@include ios.nb-ios-look;
+@include android.nb-android-look;
+@include macos.nb-macos-look;
+@include windows.nb-windows-look;
+@include gnome.nb-gnome-look;
+@include kde.nb-kde-look;

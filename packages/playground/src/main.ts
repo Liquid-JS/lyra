@@ -1,12 +1,21 @@
 import { provideCheckNoChangesConfig, provideZonelessChangeDetection } from '@angular/core'
 import { bootstrapApplication, REMOVE_STYLES_ON_COMPONENT_DESTROY } from '@angular/platform-browser'
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
-import { provideRouter } from '@angular/router'
-import { provideNbTheme } from '@liquid-js/lyr-core'
+import { ActivatedRouteSnapshot, provideRouter } from '@angular/router'
+import { provideNbTheme, withNbPageTransitions } from '@liquid-js/lyr-core'
 import { provideNbIcons } from '@liquid-js/lyr-icons/all'
 import { provideHighlightOptions } from 'nxt-highlightjs'
 
 import { AppComponent } from './app/app.component'
+
+/** Whether a page is the looks lab's, under `/looks`. */
+function inLooksLab(route: ActivatedRouteSnapshot): boolean {
+    let leaf = route
+    while (leaf.firstChild) {
+        leaf = leaf.firstChild
+    }
+    return leaf.pathFromRoot.flatMap((part) => part.url.map((segment) => segment.path))[0] === 'looks'
+}
 
 bootstrapApplication(AppComponent, {
     providers: [
@@ -24,7 +33,9 @@ bootstrapApplication(AppComponent, {
                 path: '',
                 loadChildren: () => import('./playground/playground.routes').then((m) => m.PLAYGROUND_ROUTES)
             }
-        ]),
+        ],
+        // Pages give way to each other only in the looks lab, as its look's theme says; elsewhere they change at once.
+        withNbPageTransitions({ direction: (from, to) => (inLooksLab(from) && inLooksLab(to) ? undefined : 'none') })),
         // The built-in themes: with none chosen, the one that fits the system's colour scheme.
         provideNbTheme({
             name: 'default',

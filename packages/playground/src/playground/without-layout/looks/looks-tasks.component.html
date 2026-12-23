@@ -1,0 +1,51 @@
+<nb-button-group fullWidth
+    aria-label="Show"
+    [value]="filter()"
+    (valueChange)="pick($event)">
+    @for (item of filters; track item) {
+    <button nbButtonToggle
+        [value]="item">{{ item }}</button>
+    }
+</nb-button-group>
+
+<nb-tabset (tabChange)="who.set($event.tabId() === 'mine' ? 'mine' : 'everyone')">
+    <nb-tab tabTitle="Everyone"
+        tabId="everyone">
+        <nb-list>
+            @for (task of shown(); track task.id) {
+            <nb-list-item>
+                <nb-checkbox [checked]="done().has(task.id)"
+                    (checkedChange)="toggle(task.id, $event)">
+                    <span class="task">
+                        {{ task.title }}
+                        <span class="caption">{{ task.project }} · {{ task.due }}</span>
+                    </span>
+                </nb-checkbox>
+                <nb-user size="small"
+                    onlyPicture
+                    [name]="task.assignee" />
+            </nb-list-item>
+            } @empty {
+            <nb-list-item>Nothing here.</nb-list-item>
+            }
+        </nb-list>
+    </nb-tab>
+    <nb-tab tabTitle="Mine"
+        tabId="mine">
+        <nb-list>
+            @for (task of shown(); track task.id) {
+            <nb-list-item>
+                <nb-checkbox [checked]="done().has(task.id)"
+                    (checkedChange)="toggle(task.id, $event)">
+                    <span class="task">
+                        {{ task.title }}
+                        <span class="caption">{{ task.project }} · {{ task.due }}</span>
+                    </span>
+                </nb-checkbox>
+            </nb-list-item>
+            } @empty {
+            <nb-list-item>Nothing here.</nb-list-item>
+            }
+        </nb-list>
+    </nb-tab>
+</nb-tabset>

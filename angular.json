@@ -601,6 +601,11 @@
                                 "input": "packages/playground/src/playground/styles/styles.scss",
                                 "bundleName": "playground-theme",
                                 "inject": false
+                            },
+                            {
+                                "input": "packages/playground/src/playground/styles/looks.scss",
+                                "bundleName": "looks-theme",
+                                "inject": false
                             }
                         ],
                         "stylePreprocessorOptions": {

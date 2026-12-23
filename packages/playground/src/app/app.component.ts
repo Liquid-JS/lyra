@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop'
-import { NavigationStart, Router, RouterOutlet } from '@angular/router'
+import { NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/router'
 import { NB_DOCUMENT } from '@liquid-js/lyr-core'
 import { fromEvent } from 'rxjs'
-import { filter, take } from 'rxjs/operators'
+import { filter, map, take } from 'rxjs/operators'
 import { ComponentsListService } from './components-list.service'
 import { LayoutDirectionToggleComponent } from './layout-direction-toggle/layout-direction-toggle.component'
 import { LayoutThemeToggleComponent } from './layout-theme-toggle/layout-theme-toggle.component'
@@ -32,6 +32,15 @@ export class AppComponent implements AfterViewInit {
     readonly components = toSignal(this.componentsListService.components$, { requireSync: true })
 
     readonly componentSearch = viewChild<ElementRef>('componentSearch')
+
+    /** Whether the looks lab is open: it is a whole app window of its own, without the toolbar. */
+    readonly inLooksLab = toSignal(
+        this.router.events.pipe(
+            filter((event) => event instanceof NavigationEnd),
+            map((event) => event.urlAfterRedirects.startsWith('/looks'))
+        ),
+        { initialValue: false }
+    )
 
     constructor() {
         const document = inject(NB_DOCUMENT)

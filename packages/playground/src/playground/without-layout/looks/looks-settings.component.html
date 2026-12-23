@@ -1,0 +1,59 @@
+<nb-card>
+    <nb-card-header>Look</nb-card-header>
+    <nb-list>
+        <nb-list-item>
+            <nb-list-item-title id="looks-settings-look">Platform</nb-list-item-title>
+            <nb-select aria-labelledby="looks-settings-look"
+                [selected]="state.look()"
+                (selectedChange)="setLook($event)">
+                @for (look of looks; track look.value) {
+                <nb-option [value]="look.value">{{ look.label }}</nb-option>
+                }
+            </nb-select>
+        </nb-list-item>
+        <nb-list-item>
+            <nb-list-item-title id="looks-settings-scheme">Appearance</nb-list-item-title>
+            <nb-button-group aria-labelledby="looks-settings-scheme"
+                [value]="state.scheme()"
+                (valueChange)="setScheme($event)">
+                @for (scheme of schemes; track scheme) {
+                <button nbButtonToggle
+                    [value]="scheme">{{ scheme === 'light' ? 'Light' : 'Dark' }}</button>
+                }
+            </nb-button-group>
+        </nb-list-item>
+    </nb-list>
+</nb-card>
+
+<nb-card>
+    <nb-card-header>Notifications</nb-card-header>
+    <nb-list>
+        <nb-list-item>
+            <nb-toggle fullWidth
+                labelPosition="start"
+                [checked]="notifications()"
+                (checkedChange)="notifications.set($event)">Task reminders</nb-toggle>
+        </nb-list-item>
+        <nb-list-item>
+            <nb-toggle fullWidth
+                labelPosition="start"
+                [checked]="digest()"
+                (checkedChange)="digest.set($event)">Weekly summary by email</nb-toggle>
+        </nb-list-item>
+    </nb-list>
+</nb-card>
+
+<nb-card>
+    <nb-card-header>General</nb-card-header>
+    <nb-list>
+        <nb-list-item>
+            <nb-list-item-title id="looks-settings-start">Start page</nb-list-item-title>
+            <nb-select aria-labelledby="looks-settings-start"
+                [selected]="startPage()"
+                (selectedChange)="startPage.set($event ?? startPage())">
+                <nb-option value="projects">Projects</nb-option>
+                <nb-option value="tasks">Tasks</nb-option>
+            </nb-select>
+        </nb-list-item>
+    </nb-list>
+</nb-card>
