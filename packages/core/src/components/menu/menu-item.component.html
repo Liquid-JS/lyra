@@ -2,9 +2,10 @@
 <!-- In a menu, the group it heads says its title. -->
 <span [attr.aria-hidden]="menuMode() ? 'true' : null">
     <ng-container [ngTemplateOutlet]="checkSpace" />
-    @if (menuItem().icon) {
+    @if (shownIcon(); as icon) {
     <nb-icon class="menu-icon"
-        [config]="menuItem().icon" />
+        [config]="icon"
+        [iconStyle]="shownIconStyle()" />
     }
     <span dir="auto">{{ menuItem().title }}</span>
 </span>
@@ -28,9 +29,10 @@
     (mouseenter)="onHoverItem(menuItem())"
     (click)="onItemClick(menuItem())">
     <ng-container [ngTemplateOutlet]="checkSpace" />
-    @if (menuItem().icon) {
+    @if (shownIcon(); as icon) {
     <nb-icon class="menu-icon"
-        [config]="menuItem().icon" />
+        [config]="icon"
+        [iconStyle]="shownIconStyle()" />
     }
     <span class="menu-title"><span dir="auto">{{ menuItem().title }}</span></span>
     @if (badge()) {
@@ -53,9 +55,10 @@
     (mouseenter)="onHoverItem(menuItem())"
     (click)="onItemClick(menuItem()); opensInPlace(menuItem()) && onSelectItem(menuItem())">
     <ng-container [ngTemplateOutlet]="checkSpace" />
-    @if (menuItem().icon) {
+    @if (shownIcon(); as icon) {
     <nb-icon class="menu-icon"
-        [config]="menuItem().icon" />
+        [config]="icon"
+        [iconStyle]="shownIconStyle()" />
     }
     <span class="menu-title"><span dir="auto">{{ menuItem().title }}</span></span>
     @if (badge()) {
@@ -89,9 +92,10 @@
     } @else {
     <ng-container [ngTemplateOutlet]="checkSpace" />
     }
-    @if (menuItem().icon) {
+    @if (shownIcon(); as icon) {
     <nb-icon class="menu-icon"
-        [config]="menuItem().icon" />
+        [config]="icon"
+        [iconStyle]="shownIconStyle()" />
     }
     <span class="menu-title"><span dir="auto">{{ menuItem().title }}</span></span>
     @if (badge()) {
@@ -175,9 +179,10 @@
     [class.active]="isActive()"
     (mouseenter)="onHoverItem(menuItem())">
     <ng-container [ngTemplateOutlet]="checkSpace" />
-    @if (menuItem().icon) {
+    @if (shownIcon(); as icon) {
     <nb-icon class="menu-icon"
-        [config]="menuItem().icon" />
+        [config]="icon"
+        [iconStyle]="shownIconStyle()" />
     }
     <span class="menu-title"><span dir="auto">{{ menuItem().title }}</span></span>
     @if (badge()) {
@@ -256,9 +261,10 @@
 
 <ng-template #itemContent>
     <ng-container [ngTemplateOutlet]="checkSpace" />
-    @if (menuItem().icon) {
+    @if (shownIcon(); as icon) {
     <nb-icon class="menu-icon"
-        [config]="menuItem().icon" />
+        [config]="icon"
+        [iconStyle]="shownIconStyle()" />
     }
     <span class="menu-title"><span dir="auto">{{ menuItem().title }}</span></span>
     @if (badge()) {

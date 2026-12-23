@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core'
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser'
 
-import { injectNbIconStyle } from '../component-defaults'
+import { injectNbIconStyle, NbIconStyle } from '../component-defaults'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { NbIconLibraries } from './icon-libraries'
 import { NbIconOptions } from './icon'
@@ -66,6 +66,12 @@ export interface NbIconConfig {
  * ```html
  * <nb-icon icon="star" pack="font-awesome"></nb-icon>
  * ```
+ * `iconStyle` draws the icon in another style where its pack has it, e.g. filled for a selected item; `null` draws it
+ * as named, whatever the app's `iconStyle` default:
+ * ```html
+ * <nb-icon icon="star-outline" iconStyle="filled"></nb-icon>
+ * ```
+ *
  * `options` passes settings the icon pack supports, if any:
  *
  * ```html
@@ -159,13 +165,23 @@ export class NbIconComponent {
         return config
     })
 
+    /**
+     * Draws the icon in a style, `outline` or `filled`, where its pack has the icon in both, e.g. `star-outline` as
+     * `star` with `filled`. A pack names its styles as Lyra's does, or by its own `styledName` (see `NbIconPackParams`).
+     * Unset, the icon takes the app's `iconStyle` (`NbComponentDefaults`); `null` draws it as named whatever that is.
+     * Menus and tabs draw a selected item's icon in the `selectedIconStyle` default this way, and its own
+     * `selectedIcon` with `null`.
+     */
+    readonly iconStyle = input<NbIconStyle | null>()
+
     // The app's icon style, if it has one: icons in the other style use this one where their pack has both.
-    protected readonly iconStyle = injectNbIconStyle()
+    protected readonly defaultIconStyle = injectNbIconStyle()
 
     protected readonly iconDefinition = computed(() => {
         const { icon, pack } = this.resolved()
+        const style = this.iconStyle()
         // An unset icon is still looked up (as an empty name), so a missing pack fails as it does for a set one.
-        return this.iconLibrary.getIcon(icon ?? '', pack, this.iconStyle())
+        return this.iconLibrary.getIcon(icon ?? '', pack, style === null ? undefined : style ?? this.defaultIconStyle())
     })
 
     protected readonly html = computed<SafeHtml>(() => {

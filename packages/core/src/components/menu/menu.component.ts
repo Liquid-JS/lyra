@@ -33,7 +33,8 @@ import { animateExpand } from '../shared/expand-animation'
 import { NbLayoutDirectionService } from '../../services/direction.service'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NB_MENU_PARENT } from '../menu-parent'
-import { NbIconComponent } from '../icon/icon.component'
+import { NbIconComponent, NbIconConfig } from '../icon/icon.component'
+import { injectNbSelectedIconStyle, NbIconStyle } from '../component-defaults'
 import { NbBadgeComponent } from '../badge/badge.component'
 import { NbStatusService } from '../../services/status.service'
 import { prefersReducedMotion } from '../shared/theme-motion'
@@ -160,6 +161,7 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     protected readonly directionService = inject(NbLayoutDirectionService)
     protected readonly destroyRef = inject(DestroyRef)
     protected readonly statusService = inject(NbStatusService)
+    protected readonly selectedIconStyle = injectNbSelectedIconStyle()
     protected readonly texts = injectNbTexts('menu', () => ({
         submenu: (title: string) => $localize`:@@nb.menu.submenu:${title}:title: submenu`,
         back: (title: string) => $localize`:@@nb.menu.back:Back to ${title}:title:`
@@ -401,6 +403,23 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
         return this.menu?.highlightParents() !== false
             || !this.isExpanded()
             || !item.children?.some((child) => child.selected && !child.hidden)
+    }
+
+    /** The icon the item shows: its `selectedIcon` while it shows as selected, if it has one. */
+    protected shownIcon(): string | NbIconConfig | undefined {
+        const item = this.menuItem()
+        return (this.isActive() && item.selectedIcon) || item.icon
+    }
+
+    /**
+     * The style of the icon the item shows: its `selectedIcon` as named, its `icon` while it shows as selected in the
+     * `selectedIconStyle` default, if there's one, and otherwise as the app's icons are drawn.
+     */
+    protected shownIconStyle(): NbIconStyle | null | undefined {
+        if (!this.isActive()) {
+            return undefined
+        }
+        return this.menuItem().selectedIcon ? null : this.selectedIconStyle()
     }
 
     /**

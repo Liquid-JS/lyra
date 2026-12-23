@@ -187,6 +187,20 @@ registerSvgPack('social-networks', {
 A pack's `createIcon` parameter makes icons of its markup some other way, e.g. wrapping it in an `<svg>` of the pack's
 own, as Lyra's pack does; `registerSvgIcons` then adds markup the same way.
 
+`iconStyle` and `selectedIconStyle` (see [Component Defaults](theme/customization/component-defaults)), and an
+`nb-icon`'s own `iconStyle` input for one icon, find an icon's other style by Lyra's names, `star` and `star-outline`.
+A pack that names its styles otherwise gives its own `styledName`, to `provideNbSvgIcons` or `registerSvgPack`,
+`registerFontPack` too; an SVG pack's icon changes style where the pack has the name, a font pack's always:
+
+```ts
+providers: [
+  provideNbSvgIcons('fluent', { home_20_regular: home, home_20_filled: homeFilled }, {
+    styledName: (name, style) =>
+      style === 'filled' ? name.replace(/_regular$/, '_filled') : name.replace(/_filled$/, '_regular'),
+  }),
+];
+```
+
 ## 3rd-party/Custom CSS Pack
 
 An icon font is registered as a font pack. Load its CSS (usually in `angular.json`), then register it:

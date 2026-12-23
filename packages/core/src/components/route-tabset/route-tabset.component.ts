@@ -16,6 +16,7 @@ import { NbComponentOrCustomStatus } from '../component-status'
 import { NbButtonComponent } from '../button/button.component'
 import { NbContextMenuDirective } from '../context-menu/context-menu.directive'
 import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
+import { injectNbSelectedIconStyle } from '../component-defaults'
 import { NbMenuItem, NbMenuService } from '../menu/menu.service'
 import { activeLinkOptionsOf, NbActiveLinkOptionsPipe } from './active-link-options.pipe'
 
@@ -42,6 +43,11 @@ export interface NbRouteTab {
     title?: string
     /** An icon before the title, or over it in a `bar`: its name in the default pack, or an `NbIconConfig`. */
     icon?: string | NbIconConfig
+    /**
+     * The icon while the tab is selected, e.g. a filled one for `home-outline`, drawn as named. Unset, the tab's `icon`
+     * shows, in `NbComponentDefaults.selectedIconStyle` if the app or its look sets one.
+     */
+    selectedIcon?: string | NbIconConfig
     /** Shows the tab without making it a link; one that doesn't fit shows in the `more` menu as a disabled item. */
     disabled?: boolean
     /** Hides the title on a screen up to 576 px wide, `$route-tabset-tab-text-hide-breakpoint`, e.g. to leave its icon. */
@@ -318,6 +324,7 @@ export class NbRouteTabsetComponent {
 
     /** The tab whose route is the page's, by index, as its link says. */
     protected readonly activeIndex = signal(-1)
+    protected readonly selectedIconStyle = injectNbSelectedIconStyle()
 
     /** Where the tabs on one line are cut off, for the buttons that scroll them on. */
     protected readonly edges = scrollEdges(() => (this.overflowing() === 'scroll' ? this.list()?.nativeElement : undefined))
@@ -410,6 +417,7 @@ export class NbRouteTabsetComponent {
         return {
             title: tab.title ?? '',
             icon: this.showIcons() ? tab.icon : undefined,
+            selectedIcon: this.showIcons() ? tab.selectedIcon : undefined,
             // A `url` tab is a plain link in the menu too.
             ...(tab.url
                 ? { url: tab.url, target: tab.target }

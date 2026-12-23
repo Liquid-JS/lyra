@@ -90,6 +90,11 @@ export class NbMenuItem<D = unknown> {
      */
     icon?: string | NbIconConfig
     /**
+     * The icon while the item shows as selected, e.g. a filled one for `home-outline`, drawn as named. Unset, the item's
+     * `icon` shows, in `NbComponentDefaults.selectedIconStyle` if the app or its look sets one.
+     */
+    selectedIcon?: string | NbIconConfig
+    /**
      * Whether the submenu is open; the menu updates it as the user opens and closes submenus.
      */
     expanded?: boolean

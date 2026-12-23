@@ -1,3 +1,4 @@
+import type { NbIconStyle } from '../component-defaults'
 import { NbIcon } from './icon'
 
 /**
@@ -23,6 +24,12 @@ export interface NbIconPackParams {
      * `<svg>`. Without it, an SVG pack's markup is a whole SVG.
      */
     createIcon?(name: string, content: string, params: NbIconPackParams): NbIcon
+    /**
+     * The name of an icon in a style, for `NbComponentDefaults.iconStyle` and `selectedIconStyle`, where the pack names
+     * its styles otherwise than Lyra's `star` and `star-outline`, e.g. Fluent's `star_20_regular` and `star_20_filled`.
+     * An SVG pack's icon is drawn in the style where the pack has the name; a font pack's always, as a font can't tell.
+     */
+    styledName?(name: string, style: NbIconStyle): string
     [name: string]: unknown
 }
 

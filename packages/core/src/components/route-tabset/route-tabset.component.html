@@ -40,7 +40,7 @@
             <a tabindex="-1"
                 class="tab-link">
                 <ng-container [ngTemplateOutlet]="content"
-                    [ngTemplateOutletContext]="{ $implicit: tab }" />
+                    [ngTemplateOutletContext]="{ $implicit: tab, index: $index }" />
             </a>
         </li>
         } @else if (tab.url) {
@@ -54,7 +54,7 @@
                 [attr.target]="tab.target"
                 class="tab-link">
                 <ng-container [ngTemplateOutlet]="content"
-                    [ngTemplateOutletContext]="{ $implicit: tab }" />
+                    [ngTemplateOutletContext]="{ $implicit: tab, index: $index }" />
             </a>
         </li>
         } @else {
@@ -79,7 +79,7 @@
                 [state]="tab.state"
                 class="tab-link">
                 <ng-container [ngTemplateOutlet]="content"
-                    [ngTemplateOutletContext]="{ $implicit: tab }" />
+                    [ngTemplateOutletContext]="{ $implicit: tab, index: $index }" />
             </a>
         </li>
         }
@@ -147,11 +147,15 @@
 }
 
 <ng-template #content
-    let-tab>
-    @let icon = showIcons() ? tab.icon : undefined;
+    let-tab
+    let-index="index">
+    <!-- The selected tab shows its selectedIcon as named, or its icon in the selected icon style. -->
+    @let selected = activeIndex() === index;
+    @let icon = showIcons() ? (selected && tab.selectedIcon) || tab.icon : undefined;
     @if (icon) {
     <span class="tab-icon">
-        <nb-icon [config]="icon" />
+        <nb-icon [config]="icon"
+            [iconStyle]="!selected ? undefined : tab.selectedIcon ? null : selectedIconStyle()" />
         @if (appearance() === 'bar' && (tab.badgeDot || tab.badgeText)) {
         <nb-badge [text]="tab.badgeText"
             [dotMode]="!!tab.badgeDot"

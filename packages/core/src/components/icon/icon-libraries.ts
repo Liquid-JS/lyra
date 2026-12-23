@@ -88,17 +88,21 @@ export class NbIconLibraries {
      * SVG files, unless the pack says otherwise with `createIcon`). An SVG file can be imported as text with
      * `import vegan from './vegan.svg' with { loader: 'text' };`.
      *
-     * A pack that isn't registered yet is made, with no parameters; when `registerSvgPack` registers it later, it keeps
-     * these icons.
+     * A pack that isn't registered yet is made, with `params` or none; when `registerSvgPack` registers it later, it
+     * keeps these icons. `params` go over the pack's own, e.g. a `styledName` for a pack that names its styles otherwise.
      *
      * ```ts
      * iconLibraries.registerSvgIcons('icons', { vegan, 'gluten-free': glutenFree });
      * ```
      */
-    registerSvgIcons(name: string, icons: NbIcons) {
+    registerSvgIcons(name: string, icons: NbIcons, params?: NbIconPackParams) {
         const pack = this.packs.get(name) ?? this.addPack(name)
         if (pack.type !== NbIconPackType.SVG) {
             throwWrongPackTypeError(pack.name, pack.type, 'SVG')
+        }
+        if (params) {
+            pack.params = { ...pack.params, ...params }
+            this.changed(name)
         }
         for (const [iconName, icon] of Object.entries(icons)) {
             pack.icons.set(iconName, icon)
@@ -201,8 +205,11 @@ export class NbIconLibraries {
      */
     getIcon(name: string, pack?: string, style?: NbIconStyle): NbIconDefinition | undefined {
         const iconsPack = pack ? this.getPackOrThrow(pack) : this.getDefaultPackOrThrow()
-        const styled = style && this.styledName(name, style)
-        const resolvedName = styled && iconsPack.icons.has(styled) ? styled : name
+        const { params } = iconsPack
+        const styled = style && (params.styledName ? params.styledName(name, style) : this.styledName(name, style))
+        // A font pack has whatever its own styledName names.
+        const has = styled && (iconsPack.icons.has(styled) || (!!params.styledName && iconsPack.type === NbIconPackType.FONT))
+        const resolvedName = styled && has ? styled : name
 
         if (iconsPack.type === NbIconPackType.SVG) {
             return this.getSvgIcon(resolvedName, pack)
@@ -213,7 +220,7 @@ export class NbIconLibraries {
 
     /**
      * The name of an icon in the other style: `star-outline` for `star` in the outline style, `star` for `star-outline`
-     * in the filled one. `getIcon` uses it where the pack has it.
+     * in the filled one. `getIcon` uses it where the pack has it, unless the pack's params give their own `styledName`.
      */
     protected styledName(name: string, style: NbIconStyle): string {
         const outline = name.endsWith('-outline')

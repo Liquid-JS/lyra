@@ -57,6 +57,12 @@ export interface NbComponentDefaults extends NbControlDefaults {
      * named.
      */
     iconStyle?: NbIconStyle
+    /**
+     * Draws a selected item's icon in this style where its pack has it, e.g. `filled` for the selected tab or menu item,
+     * as Android and iOS draw them, over `iconStyle`. An item's own `selectedIcon` is drawn as named. Unset, a selected
+     * item's icon is drawn as the others are.
+     */
+    selectedIconStyle?: NbIconStyle
     /** `nbButton`, and `nbButtonToggle` outside a group (which has no `hero` appearance). */
     button?: NbControlDefaults & { appearance?: NbButtonAppearance }
     buttonGroup?: NbControlDefaults & { appearance?: NbButtonToggleAppearance }
@@ -98,7 +104,7 @@ export interface NbComponentDefaults extends NbControlDefaults {
 /** The types `NbComponentDefaults` has defaults for. */
 export type NbComponentDefaultsType = Exclude<
     keyof NbComponentDefaults,
-    keyof NbControlDefaults | 'appearance' | 'iconStyle'
+    keyof NbControlDefaults | 'appearance' | 'iconStyle' | 'selectedIconStyle'
 >
 
 // The types the controls' shape and size apply to.
@@ -208,6 +214,12 @@ export function injectNbDefaults<K extends NbComponentDefaultsType>(
 export function injectNbIconStyle(): Signal<NbIconStyle | undefined> {
     const defaults = injectDefaults()
     return computed(() => defaults().iconStyle)
+}
+
+/** The style a selected item's icon is drawn in, if the app or its look sets one, as a signal. */
+export function injectNbSelectedIconStyle(): Signal<NbIconStyle | undefined> {
+    const defaults = injectDefaults()
+    return computed(() => defaults().selectedIconStyle)
 }
 
 function mergeDefaults(parent: NbComponentDefaults, child: NbComponentDefaults): NbComponentDefaults {

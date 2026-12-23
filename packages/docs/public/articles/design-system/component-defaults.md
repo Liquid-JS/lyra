@@ -105,6 +105,13 @@ export const appConfig: ApplicationConfig = {
 pack has both. With `filled`, `<nb-icon icon="star-outline">` draws `star`, and the components' own icons follow too.
 Icons with one drawing, like the chevrons, stay as they are. Without an `iconStyle`, icons are drawn as named.
 
+`selectedIconStyle` draws a selected item's icon in its style, over `iconStyle`: with `filled`, the selected tab of an
+`nb-route-tabset` and the selected item of an `nb-menu` show `home` for `home-outline`, as Android, iOS and Fluent
+draw the item that's selected. An item's own `selectedIcon` shows as named instead.
+
+A pack that names its styles otherwise, e.g. Fluent's `home_20_regular` and `home_20_filled`, gives a `styledName`
+with its parameters, so both styles find its icons (see [Register Icon Packs](icons/register-icon-packs)).
+
 * * *
 
 ## Part of an app

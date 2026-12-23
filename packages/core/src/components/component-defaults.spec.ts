@@ -13,7 +13,9 @@ import {
     NbInputDirective,
     NbPaginationComponent,
     NbSelectComponent,
+    NbIconStyle,
     provideNbComponentDefaults,
+    provideNbSvgIcons,
     provideNbTheme
 } from '@liquid-js/lyr-core'
 
@@ -199,5 +201,54 @@ describe('NbComponentDefaults.iconStyle', () => {
 
     it('should draw icons outlined where the pack has them', () => {
         expect(icons('outline')).toEqual(['outline', 'outline', 'search'])
+    })
+})
+
+@Component({
+    template: `
+    <nb-icon icon="star_20_regular" pack="fluent" />
+    <nb-icon icon="star_20_regular" pack="fluent" iconStyle="filled" />
+    <nb-icon icon="star_20_regular" pack="fluent" [iconStyle]="null" />
+    <nb-icon icon="star" pack="font" />
+  `,
+    imports: [NbIconComponent]
+})
+class PackStyleTestComponent {}
+
+describe('An icon pack\'s styledName', () => {
+    function icons(iconStyle?: NbIconStyle) {
+        TestBed.configureTestingModule({
+            imports: [PackStyleTestComponent],
+            providers: [
+                provideNbTheme(),
+                ...iconStyle ? [provideNbComponentDefaults({ iconStyle })] : [],
+                provideNbSvgIcons('fluent', {
+                    star_20_regular: '<svg><path d="regular"/></svg>',
+                    star_20_filled: '<svg><path d="filled"/></svg>'
+                }, {
+                    styledName: (name: string, style: NbIconStyle) =>
+                        style === 'filled' ? name.replace(/_regular$/, '_filled') : name.replace(/_filled$/, '_regular')
+                })
+            ]
+        })
+        TestBed.inject(NbIconLibraries).registerFontPack('font', {
+            ligature: true,
+            styledName: (name: string, style: NbIconStyle) => style === 'filled' ? `${name}_fill` : name
+        })
+        const fixture = TestBed.createComponent(PackStyleTestComponent)
+        fixture.detectChanges()
+        const element = fixture.nativeElement as HTMLElement
+        return [
+            ...[...element.querySelectorAll('nb-icon path')].map((path) => path.getAttribute('d')),
+            element.querySelectorAll('nb-icon')[3].textContent?.trim()
+        ]
+    }
+
+    it('should draw a pack\'s icon as named without a style, and in an icon\'s own style by the pack\'s naming', () => {
+        expect(icons()).toEqual(['regular', 'filled', 'regular', 'star'])
+    })
+
+    it('should find a pack\'s icon in the app\'s style by the pack\'s naming, a font\'s too', () => {
+        expect(icons('filled')).toEqual(['filled', 'filled', 'regular', 'star_fill'])
     })
 })
