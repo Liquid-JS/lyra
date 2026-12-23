@@ -999,6 +999,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Menu Badge'
             },
             {
+                path: 'menu-shortcuts.component',
+                link: '/menu/menu-shortcuts.component',
+                component: 'MenuShortcutsComponent',
+                name: 'Menu Shortcuts'
+            },
+            {
                 path: 'menu-service.component',
                 link: '/menu/menu-service.component',
                 component: 'MenuServiceComponent',

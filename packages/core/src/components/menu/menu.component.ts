@@ -339,6 +339,12 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * ]
  * ```
  *
+ * An item's `shortcut` shows its keyboard shortcut at its end, muted, e.g. `⌘N` or `Ctrl+N`, in a menu and in a
+ * context menu alike. The menu doesn't bind the keys: the app does. `keyShortcuts` gives them to assistive tech in
+ * `aria-keyshortcuts` syntax, e.g. `Control+N`, which then reads them rather than the shown text, so they aren't
+ * read twice:
+ * @stacked-example(Shortcuts, menu/menu-shortcuts.component)
+ *
  * The `menu-*` theme variables apply to every menu: in the sidebar, in the header and in context menus. A sidebar's
  * menu takes its colours from the `sidebar-menu-*` ones (see the sidebar). To size one kind of menu apart, set a
  * variable on it in CSS, e.g. smaller items in context menus:
@@ -409,6 +415,11 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * menu-item-divider-style:
  * menu-item-divider-width:
  * menu-item-checkmark-color:
+ * menu-item-shortcut-text-color:
+ * menu-item-shortcut-text-font-size:
+ * menu-item-shortcut-text-font-weight:
+ * menu-item-shortcut-text-font-style:
+ * menu-item-shortcut-start-margin:
  * menu-item-basic-text-color:
  * menu-item-primary-text-color:
  * menu-item-success-text-color:

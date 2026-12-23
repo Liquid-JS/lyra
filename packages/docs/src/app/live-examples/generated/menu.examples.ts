@@ -8,6 +8,7 @@ import { MenuShowcaseComponent } from '../../../../../playground/src/playground/
 import { MenuAutoCollapseComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-autocollapse.component'
 import { MenuLinkParamsComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-link-params.component'
 import { MenuBadgeComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-badge.component'
+import { MenuShortcutsComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-shortcuts.component'
 import { MenuServiceComponent } from '../../../../../playground/src/playground/with-layout/menu/menu-service.component'
 import { MenuServiceItem2Component, MenuServiceItem3Component, MenuServiceItem31Component, MenuServiceItem32Component, MenuServiceItem33Component, MenuServiceItem331Component, MenuServiceItem332Component, MenuServiceItem1Component } from '../../../../../playground/src/playground/with-layout/menu/menu-service-children'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
@@ -38,6 +39,9 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         @case ('menu/menu-badge.component') {
           <nb-menu-badge />
         }
+        @case ('menu/menu-shortcuts.component') {
+          <nb-menu-shortcuts />
+        }
         @case ('menu/menu-service.component') {
           <ng-container *ngdExampleRouter="routes; url: '/menu/menu-service.component'"><router-outlet /></ng-container>
         }
@@ -53,7 +57,8 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         MenuShowcaseComponent,
         MenuAutoCollapseComponent,
         MenuLinkParamsComponent,
-        MenuBadgeComponent
+        MenuBadgeComponent,
+        MenuShortcutsComponent
     ]
 })
 export class NgdMenuExamplesComponent {

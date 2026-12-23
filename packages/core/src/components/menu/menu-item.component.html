@@ -17,6 +17,7 @@
     [skipLocationChange]="menuItem().skipLocationChange"
     [attr.target]="menuItem().target"
     [attr.title]="menuItem().title"
+    [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
     [attr.role]="menuItem().ariaRole"
     [class.active]="isActive()"
     [attr.aria-current]="menuItem().selected ? 'page' : null"
@@ -30,6 +31,7 @@
     @if (badge()) {
     <ng-container [ngTemplateOutlet]="badgeTemplate" />
     }
+    <ng-container [ngTemplateOutlet]="shortcutTemplate" />
 </a>
 }
 @if (menuItem().url && !hasToggle() && !menuItem().link && !menuItem().group) {
@@ -37,6 +39,7 @@
     tabindex="0"
     [attr.target]="menuItem().target"
     [attr.title]="menuItem().title"
+    [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
     [attr.role]="menuItem().ariaRole"
     [class.active]="isActive()"
     [attr.aria-current]="menuItem().selected ? 'page' : null"
@@ -50,6 +53,7 @@
     @if (badge()) {
     <ng-container [ngTemplateOutlet]="badgeTemplate" />
     }
+    <ng-container [ngTemplateOutlet]="shortcutTemplate" />
 </a>
 }
 @if (!hasToggle() && !menuItem().link && !menuItem().url && !menuItem().group) {
@@ -57,6 +61,7 @@
 <a [attr.target]="menuItem().target"
     tabindex="0"
     [attr.title]="menuItem().title"
+    [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
     [attr.role]="menuItem().ariaRole || (isChoice() ? 'checkbox' : 'button')"
     [attr.aria-checked]="isChoice() ? !!menuItem().checked : null"
     [class.active]="isActive()"
@@ -72,6 +77,7 @@
     @if (badge()) {
     <ng-container [ngTemplateOutlet]="badgeTemplate" />
     }
+    <ng-container [ngTemplateOutlet]="shortcutTemplate" />
     @if (isChoice()) {
     <!-- Shown while it's checked; the space stays, so the menu keeps its width as the check moves. -->
     <nb-icon class="menu-checkmark"
@@ -94,6 +100,7 @@
         [skipLocationChange]="menuItem().skipLocationChange"
         [attr.target]="menuItem().target"
         [attr.title]="menuItem().title"
+        [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
         [attr.role]="menuItem().ariaRole"
         [class.active]="isActive()"
         [attr.aria-current]="menuItem().selected ? 'page' : null"
@@ -106,6 +113,7 @@
         tabindex="0"
         [attr.target]="menuItem().target"
         [attr.title]="menuItem().title"
+        [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
         [attr.role]="menuItem().ariaRole"
         [class.active]="isActive()"
         [attr.aria-current]="menuItem().selected ? 'page' : null"
@@ -188,6 +196,15 @@
     <span class="menu-title"><span dir="auto">{{ menuItem().title }}</span></span>
     @if (badge()) {
     <ng-container [ngTemplateOutlet]="badgeTemplate" />
+    }
+    <ng-container [ngTemplateOutlet]="shortcutTemplate" />
+</ng-template>
+
+<!-- Display text: assistive tech reads keyShortcuts as aria-keyshortcuts instead, where the item has them. -->
+<ng-template #shortcutTemplate>
+    @if (menuItem().shortcut) {
+    <span class="menu-shortcut"
+        [attr.aria-hidden]="menuItem().keyShortcuts ? 'true' : null"><span dir="auto">{{ menuItem().shortcut }}</span></span>
     }
 </ng-template>
 

@@ -199,6 +199,12 @@ $nb-mapping: (
     menu-item-divider-style: divider-style,
     menu-item-divider-width: divider-width,
     menu-item-checkmark-color: menu-item-active-text-color,
+    // An item's keyboard shortcut, at its end: muted, and kept from the title by its start margin.
+    menu-item-shortcut-text-color: text-hint-color,
+    menu-item-shortcut-text-font-size: text-paragraph-2-font-size,
+    menu-item-shortcut-text-font-weight: text-paragraph-2-font-weight,
+    menu-item-shortcut-text-font-style: normal,
+    menu-item-shortcut-start-margin: 1.5rem,
     menu-item-basic-text-color: text-basic-color,
     menu-item-primary-text-color: text-primary-color,
     menu-item-success-text-color: text-success-color,

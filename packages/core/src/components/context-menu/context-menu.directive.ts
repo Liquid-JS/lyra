@@ -68,6 +68,13 @@ let lastContextMenuId = 0
  * and listen for clicks with that tag. The menu closes after a click on an item.
  * @stacked-example(Menu item click, context-menu/context-menu-click.component)
  *
+ * Items are `NbMenuItem`s, as in `nb-menu`: e.g. a `shortcut` shows an item's keyboard shortcut at its end, which the
+ * app binds, with `keyShortcuts` for assistive tech:
+ *
+ * ```ts
+ * items = [{ title: 'Copy', shortcut: 'Ctrl+C', keyShortcuts: 'Control+C' }, { title: 'Paste', shortcut: 'Ctrl+V' }];
+ * ```
+ *
  * `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
  * or at a corner, which names the side and then the edge the menu lines up with: `bottom-start` lines the menu up
  * with the host's start, and `bottom-end` with its end, e.g. for a button at the end of a row:

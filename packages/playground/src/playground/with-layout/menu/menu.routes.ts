@@ -33,6 +33,10 @@ export const MENU_ROUTES: Routes = [
                 loadComponent: () => import('./menu-badge.component').then((m) => m.MenuBadgeComponent)
             },
             {
+                path: 'menu-shortcuts.component',
+                loadComponent: () => import('./menu-shortcuts.component').then((m) => m.MenuShortcutsComponent)
+            },
+            {
                 path: 'menu-service.component',
                 loadComponent: () => import('./menu-service.component').then((m) => m.MenuServiceComponent),
                 children: [

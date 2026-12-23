@@ -186,6 +186,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'menu/menu-autocollapse.component',
     'menu/menu-link-params.component',
     'menu/menu-badge.component',
+    'menu/menu-shortcuts.component',
     'menu/menu-service.component',
     'overlay/overlay-showcase.component',
     'overlay/overlay-host.component',

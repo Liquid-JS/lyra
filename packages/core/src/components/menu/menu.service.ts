@@ -158,6 +158,16 @@ export class NbMenuItem<D = unknown> {
      * to a divider or a group heading, e.g. a sort order. The menu changes `checked` in place, before the click event.
      */
     checked?: boolean
+    /**
+     * The keyboard shortcut shown at the item's end, as display text, e.g. `⌘N` or `Ctrl+N`. The menu doesn't bind the
+     * keys: the app does. Without `keyShortcuts`, assistive tech reads it with the title.
+     */
+    shortcut?: string
+    /**
+     * The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`. The
+     * menu doesn't bind them. With them, `shortcut` is only shown, so it isn't read twice.
+     */
+    keyShortcuts?: string
 
     /**
      * The item's parents, from the top down.

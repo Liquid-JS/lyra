@@ -167,6 +167,15 @@ $-status-colored: (
             }
         }
 
+        // A keyboard shortcut, muted, at the item's end.
+        .menu-shortcut {
+            color: nb-theme(menu-item-shortcut-text-color);
+            font-size: nb-theme(menu-item-shortcut-text-font-size);
+            font-weight: nb-theme(menu-item-shortcut-text-font-weight);
+            font-style: nb-theme(menu-item-shortcut-text-font-style);
+            margin-inline-start: nb-theme(menu-item-shortcut-start-margin);
+        }
+
         // A choice's check mark, at the end, in the space it keeps while it's unchecked.
         .menu-checkmark {
             flex: none;
@@ -176,7 +185,7 @@ $-status-colored: (
             margin-inline-start: nb-theme(menu-item-icon-end-margin);
         }
 
-        [aria-checked="false"] > .menu-checkmark {
+        [aria-checked=false] > .menu-checkmark {
             visibility: hidden;
         }
 

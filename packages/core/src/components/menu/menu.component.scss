@@ -55,6 +55,13 @@
         position: static;
     }
 
+    // A shortcut at the item's end, on one line, whatever the title's length.
+    .menu-shortcut {
+        flex: none;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
     // The chevron turns as the submenu opens and closes: down while it's open, else towards the item's end (up in a
     // dropdown, which opens downwards). The theme gives it the transition.
     .expand-state {
