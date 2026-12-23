@@ -554,7 +554,9 @@ export class NbBasePickerComponent<D, T, P> extends NbBasePicker<D, T, P> implem
  */
 @Component({
     selector: 'nb-datepicker',
-    template: ''
+    template: '',
+    // Its calendar is an overlay, so its element takes no room in the page.
+    styles: ':host { display: none; }'
 })
 export class NbDatepickerComponent<D> extends NbBasePickerComponent<D, D, NbCalendarComponent<D>> {
     override readonly adapter = new NbDateAdapterService<D>()
@@ -648,7 +650,9 @@ export class NbDatepickerComponent<D> extends NbBasePickerComponent<D, D, NbCale
  */
 @Component({
     selector: 'nb-rangepicker',
-    template: ''
+    template: '',
+    // Its calendar is an overlay, so its element takes no room in the page.
+    styles: ':host { display: none; }'
 })
 export class NbRangepickerComponent<D> extends NbBasePickerComponent<
     D,

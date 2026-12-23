@@ -40,7 +40,9 @@ export class NbDateTimeAdapterService<D> extends NbDatepickerAdapter<D> {
  */
 @Component({
     selector: 'nb-date-timepicker',
-    template: ''
+    template: '',
+    // Its calendar is an overlay, so its element takes no room in the page.
+    styles: ':host { display: none; }'
 })
 export class NbDateTimePickerComponent<D>
     extends NbBasePickerComponent<D, D, NbCalendarWithTimeComponent<D>> {

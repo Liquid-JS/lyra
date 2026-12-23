@@ -1,3 +1,8 @@
+// Its list is an overlay, so its element takes no room in the page.
+:host {
+    display: none;
+}
+
 .nb-timepicker-container {
     overflow: hidden;
     margin-bottom: 0;
