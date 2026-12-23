@@ -1,5 +1,6 @@
-:host(:hover) {
-    cursor: pointer;
+// The options open in an overlay; the element itself takes no room where it's placed, e.g. a grid's cell.
+:host {
+    display: none;
 }
 
 nb-option-list.empty {

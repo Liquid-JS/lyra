@@ -72,3 +72,31 @@ describe('nb-autocomplete size', () => {
         expect(list()?.classList).toContain('size-small')
     })
 })
+
+@Component({
+    template: `
+    <form style="display: grid; grid-template-columns: 100px 100px; gap: 0">
+      <input class="person" [nbAutocomplete]="people" />
+      <nb-autocomplete #people>
+        <nb-option value="ann">Ann</nb-option>
+      </nb-autocomplete>
+      <input class="amount" />
+    </form>
+  `,
+    imports: [NbAutocompleteComponent, NbAutocompleteDirective, NbOptionComponent]
+})
+class AutocompleteInGridComponent {}
+
+describe('nb-autocomplete in a layout', () => {
+    it('should take no room where it is placed, e.g. no cell of a grid', () => {
+        const fixture = TestBed.configureTestingModule({ imports: [AutocompleteInGridComponent], providers: [provideNbTheme()] })
+            .createComponent(AutocompleteInGridComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+        const element: HTMLElement = fixture.nativeElement
+        const left = (selector: string) => (element.querySelector(selector) as HTMLElement).getBoundingClientRect().left
+
+        expect(left('.amount') - left('.person')).toBe(100)
+        fixture.destroy()
+    })
+})
