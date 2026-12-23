@@ -210,13 +210,18 @@ $-disabled-icon: (
             margin-inline-start: nb-theme(menu-item-shortcut-start-margin);
         }
 
-        // A choice's check mark, at the end, in the space it keeps while it's unchecked.
-        .menu-checkmark {
+        // A choice's check mark, at the start, in the space it keeps while it's unchecked; the other items of its level
+        // keep the space too, so the titles line up.
+        .menu-checkmark,
+        .menu-check-space {
             flex: none;
-            color: nb-theme(menu-item-checkmark-color);
             font-size: nb-theme(menu-item-icon-width);
             width: 1em;
-            margin-inline-start: nb-theme(menu-item-icon-end-margin);
+            margin-inline-end: nb-theme(menu-item-icon-end-margin);
+        }
+
+        .menu-checkmark {
+            color: nb-theme(menu-item-checkmark-color);
         }
 
         [aria-checked=false] > .menu-checkmark {

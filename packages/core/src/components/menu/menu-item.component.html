@@ -1,6 +1,7 @@
 @if (menuItem().group) {
 <!-- In a menu, the group it heads says its title. -->
 <span [attr.aria-hidden]="menuMode() ? 'true' : null">
+    <ng-container [ngTemplateOutlet]="checkSpace" />
     @if (menuItem().icon) {
     <nb-icon class="menu-icon"
         [config]="menuItem().icon" />
@@ -26,6 +27,7 @@
     [attr.aria-current]="menuItem().selected ? 'page' : null"
     (mouseenter)="onHoverItem(menuItem())"
     (click)="onItemClick(menuItem())">
+    <ng-container [ngTemplateOutlet]="checkSpace" />
     @if (menuItem().icon) {
     <nb-icon class="menu-icon"
         [config]="menuItem().icon" />
@@ -50,6 +52,7 @@
     [attr.aria-current]="menuItem().selected ? 'page' : null"
     (mouseenter)="onHoverItem(menuItem())"
     (click)="onItemClick(menuItem()); opensInPlace(menuItem()) && onSelectItem(menuItem())">
+    <ng-container [ngTemplateOutlet]="checkSpace" />
     @if (menuItem().icon) {
     <nb-icon class="menu-icon"
         [config]="menuItem().icon" />
@@ -76,6 +79,16 @@
     (click)="$event.preventDefault(); onItemClick(menuItem())"
     (keydown.enter)="$event.preventDefault(); onItemClick(menuItem())"
     (keydown.space)="$event.preventDefault(); onItemClick(menuItem())">
+    @if (isChoice()) {
+    <!-- At the start, shown while it's checked; the space stays, so the titles line up as the check moves. -->
+    <nb-icon class="menu-checkmark"
+        [class.radio]="isRadioChoice()"
+        aria-hidden="true"
+        icon="checkmark-outline"
+        pack="essentials" />
+    } @else {
+    <ng-container [ngTemplateOutlet]="checkSpace" />
+    }
     @if (menuItem().icon) {
     <nb-icon class="menu-icon"
         [config]="menuItem().icon" />
@@ -85,13 +98,6 @@
     <ng-container [ngTemplateOutlet]="badgeTemplate" />
     }
     <ng-container [ngTemplateOutlet]="shortcutTemplate" />
-    @if (isChoice()) {
-    <!-- Shown while it's checked; the space stays, so the menu keeps its width as the check moves. -->
-    <nb-icon class="menu-checkmark"
-        aria-hidden="true"
-        icon="checkmark-outline"
-        pack="essentials" />
-    }
 </a>
 }
 @if (hasToggle() && (menuItem().link || menuItem().url)) {
@@ -167,6 +173,7 @@
     [class.selected]="isActive()"
     [class.active]="isActive()"
     (mouseenter)="onHoverItem(menuItem())">
+    <ng-container [ngTemplateOutlet]="checkSpace" />
     @if (menuItem().icon) {
     <nb-icon class="menu-icon"
         [config]="menuItem().icon" />
@@ -246,6 +253,7 @@
 </ng-template>
 
 <ng-template #itemContent>
+    <ng-container [ngTemplateOutlet]="checkSpace" />
     @if (menuItem().icon) {
     <nb-icon class="menu-icon"
         [config]="menuItem().icon" />
@@ -262,6 +270,14 @@
     @if (menuItem().shortcut) {
     <span class="menu-shortcut"
         [attr.aria-hidden]="menuItem().keyShortcuts ? 'true' : null"><span dir="auto">{{ menuItem().shortcut }}</span></span>
+    }
+</ng-template>
+
+<!-- The check mark's column, which the items of a level with a choice keep, so their titles line up. -->
+<ng-template #checkSpace>
+    @if (keepsCheckColumn()) {
+    <span class="menu-check-space"
+        aria-hidden="true"></span>
     }
 </ng-template>
 

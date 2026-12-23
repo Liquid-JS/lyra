@@ -122,6 +122,11 @@ function isChoiceItem(item: NbMenuItem): boolean {
     return item.checked !== undefined && !item.link && !item.url && !item.group && !hasVisibleItems(item.children)
 }
 
+/** Whether a level of a menu has a choice, whose check mark's column its other items keep, so their titles line up. */
+function hasChoices(items?: NbMenuItem[]): boolean {
+    return !!items?.some((item) => !item.hidden && isChoiceItem(item))
+}
+
 /** Whether a choice is one of a set, which a click checks rather than turns on or off. */
 function isRadio(item: NbMenuItem): boolean {
     return item.checked !== undefined && (item.ariaRole === 'radio' || item.ariaRole === 'menuitemradio')
@@ -173,6 +178,32 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     /** An entry of a list, which the template's context doesn't type. */
     protected asItem(item: NbMenuItem): NbMenuItem {
         return item
+    }
+
+    /**
+     * Whether the item isn't a choice but one is beside it, whose check mark's column it keeps; in a submenu open under
+     * its item, one beside an item it's under too, so its titles stay indented from theirs.
+     */
+    protected keepsCheckColumn(): boolean {
+        if (this.isChoice()) {
+            return false
+        }
+        let parent = this.menuItem().parent
+        if (hasChoices(parent?.children ?? this.menu?.items())) {
+            return true
+        }
+        while (parent && !this.drills()) {
+            parent = parent.parent
+            if (hasChoices(parent?.children ?? this.menu?.items())) {
+                return true
+            }
+        }
+        return false
+    }
+
+    /** Whether the item is a radio, one of a set of choices, which a look may mark with a dot. */
+    protected isRadioChoice(): boolean {
+        return this.isChoice() && isRadio(this.menuItem())
     }
 
     /** @internal */

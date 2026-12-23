@@ -158,9 +158,11 @@ export class NbMenuItem<D = unknown> {
      */
     status?: NbComponentOrCustomStatus
     /**
-     * Makes an item without `link`, `url` or children a choice, which shows a check mark while it's `true`. A click
-     * turns a `checkbox` on or off; with `ariaRole: 'radio'` it checks the item and unchecks the radios beside it, up
-     * to a divider or a group heading, e.g. a sort order. The menu changes `checked` in place, before the click event.
+     * Makes an item without `link`, `url` or children a choice, which shows a check mark at its start while it's `true`;
+     * the other items of its level keep the mark's space, so the titles line up. A click turns a `checkbox` on or off;
+     * with `ariaRole: 'radio'` it checks the item and unchecks the radios beside it, up to a divider or a group
+     * heading, e.g. a sort order; its mark has the `radio` class, for a look that draws a dot. The menu changes
+     * `checked` in place, before the click event.
      */
     checked?: boolean
     /**
