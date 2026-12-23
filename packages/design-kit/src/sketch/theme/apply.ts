@@ -2,6 +2,7 @@ import sketch = require('sketch')
 
 import { withLayoutGutters } from '../../../../docs/src/app/blocks/components/theme-editor-block/layout-gutters.ts'
 import { contrast, MINIMUM_CONTRAST } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
+import { designOverLook, lookOfBase, lookScss, sassEntry } from '../../look-code.ts'
 import { cssNameOf } from '../../names.ts'
 import type { Binding, KitTheme, Layer, LayerBindings, StyleMeasure, ThemeOptions, ThemeOutcome } from '../../kit.ts'
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, REBUILT, settingOf } from '../document.ts'
@@ -1581,17 +1582,6 @@ function relayout(starters: sketch.Artboard) {
 }
 
 /** Whether a value is a list, e.g. `"IBM Plex Mono", monospace`: a comma outside parentheses. */
-function hasTopLevelComma(value: string): boolean {
-    let depth = 0
-    for (const char of value) {
-        depth += char === '(' ? 1 : char === ')' ? -1 : 0
-        if (char === ',' && depth === 0) {
-            return true
-        }
-    }
-    return false
-}
-
 /**
  * The name the Sass registers a theme by, which the app provides: its name in lower case without accents, words joined
  * by hyphens, e.g. `Blåne` → `blane`.
@@ -1602,13 +1592,21 @@ export const themeId = (themeName: string): string => cssNameOf(themeName) || 'c
 function themeCode(themeName: string, baseTheme: string, own: Variables): { css: string, scss: string } {
     const entries = Object.entries(own).sort(([a], [b]) => (a < b ? -1 : 1))
     const id = themeId(themeName)
+    // Over a look, e.g. `gnome`: its theme from the brand, with the design's other values merged over it.
+    const look = lookOfBase(baseTheme)
     const css = [
-        `/* ${themeName} as CSS variables over Lyra's ${baseTheme} theme: after its prebuilt CSS, with provideNbTheme({ name: '${baseTheme}' }). */`,
+        look
+            ? `/* ${themeName} as CSS variables over the ${baseTheme} look's theme, as the app's Sass registers it by that name, with provideNbTheme({ name: '${baseTheme}' }). */`
+            : `/* ${themeName} as CSS variables over Lyra's ${baseTheme} theme: after its prebuilt CSS, with provideNbTheme({ name: '${baseTheme}' }). */`,
         `.nb-theme-${baseTheme} {`,
         ...entries.map(([key, value]) => `  --${key}: ${cssValue(key, value)};`),
         '}',
         ''
     ].join('\n')
+    if (look) {
+        const { brand, overrides } = designOverLook(own, {}, look.look)
+        return { css, scss: lookScss({ name: themeName, id, ...look, brand, overrides }) }
+    }
     const scss = [
         `// ${themeName} as a theme of its own: the app's themes.scss, with provideNbTheme({ name: '${id}' }).`,
         '@use \'sass:string\';',
@@ -1618,9 +1616,7 @@ function themeCode(themeName: string, baseTheme: string, own: Variables): { css:
         '',
         '$nb-themes: nb-register-theme(',
         '  (',
-        // A font's name, or a list, e.g. a font stack or several shadows, which a Sass map would read as its own
-        // entries, as a string the CSS gets as it is.
-        ...entries.map(([key, value]) => (key.includes('font-family') || hasTopLevelComma(value) ? `    ${key}: string.unquote('${value.replace(/'/g, '\\\'')}'),` : `    ${key}: ${value},`)),
+        ...entries.map(([key, value]) => `    ${sassEntry(key, value)},`),
         '  ),',
         `  ${id},`,
         `  ${baseTheme}`,

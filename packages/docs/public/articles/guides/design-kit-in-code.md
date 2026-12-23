@@ -183,6 +183,14 @@ Check page's rows by kind, each with what to use in the app and its layers' IDs,
 Both name the boards that gained or lost layers since the check, which it may be out of date for; a design without a
 theme gets these two alone, named after its file.
 
+For an app on one of Lyra's [platform looks](docs/native/platform-looks), add `--look` and the look, e.g. `node
+"…/theme-files.mjs" Design.sketch src/theme --look gnome`: it writes `<id>-gnome-look.scss`, the look's theme from the
+design's brand, its primary and fonts, with the design's other values merged over it, registered by the theme's ID in
+place of `<id>-theme.scss`, and `<id>-gnome-look.json`, what went where. A value the look sets itself, e.g. its
+surfaces, paddings or corners, stays the look's, as the look's structure CSS is drawn with it: the console and the JSON's
+`dropped` list each with both values. `--keep` keeps them all, and `--keep=card-border-radius,…` those named, e.g. a
+corner that's part of the brand. A design that starts from the look's theme, as its `base`, keeps all its values.
+
 ## One screen, step by step
 
 A site's home page, `Home · Laptop`, from the design to its template:

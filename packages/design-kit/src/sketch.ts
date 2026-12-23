@@ -7,6 +7,8 @@ import { buildSync } from 'esbuild'
 import { TYPOGRAPHY, TYPOGRAPHY_COLOURS, variableName } from '../../docs/src/design-kit-names.ts'
 import { componentData, fingerprintOf } from './component-data.ts'
 import { COMPONENTS } from './components.ts'
+import { lookOfBase } from './look-code.ts'
+import { lookThemes } from './look-themes.ts'
 import { KIT_DIR, KIT_FILE, ROOT } from './paths.ts'
 import { builtThemes, themeFormulas } from './theme-formulas.ts'
 import type { Binding, Kit, KitCheck, KitTheme, Layer, Starter, ThemedSymbol, ThemeKnob, TypographyData } from './kit.ts'
@@ -305,13 +307,21 @@ function themedSymbols(): Record<string, ThemedSymbol> {
 // from Lyra's other themes, e.g. dark, as in the editor: their formulas where they differ from the kit's.
 if (!only.length || only.includes('theme')) {
     const { theme, formulas } = JSON.parse(readFileSync(join(kitDir, 'theme.json'), 'utf8')) as { theme: string, formulas: Record<string, string> }
+    // Lyra's platform looks too, e.g. `gnome` and `gnome-dark`, as lyr-native's Sass gives their themes without a brand.
+    const looks = lookThemes()
     const bases = Object.fromEntries(
-        builtThemes()
-            .filter((base) => base !== theme)
-            .map((base) => {
-                const own = themeFormulas(base)
-                return [base, Object.fromEntries(Object.entries(own).filter(([variable, formula]) => formulas[variable] !== formula))]
-            })
+        [...builtThemes().map((base) => [base, themeFormulas(base)] as const), ...Object.entries(looks)]
+            .filter(([base]) => base !== theme)
+            .map(([base, own]) => [base, Object.fromEntries(Object.entries(own).filter(([variable, formula]) => formulas[variable] !== formula))])
+    )
+    // What each look sets otherwise than Lyra's theme of its scheme, for theme-files.mjs to tell the look's own from a
+    // design's.
+    const lyraThemes = { light: themeFormulas('default'), dark: themeFormulas('dark') }
+    const lookOwn = Object.fromEntries(
+        Object.entries(looks).map(([base, own]) => {
+            const lyra = lyraThemes[lookOfBase(base)?.scheme ?? 'light']
+            return [base, Object.fromEntries(Object.entries(own).filter(([variable, formula]) => lyra[variable] !== formula))]
+        })
     )
     const swatches = Object.fromEntries(
         Object.keys(formulas).flatMap((key) => {
@@ -377,7 +387,7 @@ if (!only.length || only.includes('theme')) {
     const helpersScript = bundle('module.exports = require(\'./helpers.ts\')\n')
     const helpersFile = writeModule('helpers', helpersScript)
     console.log(`Helpers (${Math.round(helpersScript.length / 1024)} kB): require(${JSON.stringify(helpersFile)}).resizeLayer({ document: '<path>', layer: '<ID>', height: 1800 })`)
-    writePlugin(script, checkScript, mirrorScript, unwrapScript, updateScript, inspectScript, helpersScript)
+    writePlugin(script, checkScript, mirrorScript, unwrapScript, updateScript, inspectScript, helpersScript, lookOwn)
     // What `yarn design-kit:build` runs in Sketch: the components' builds, then the theme over them, with its plugin.
     writeFileSync(join(kitDir, 'builds.json'), `${JSON.stringify({ document: documentId, builds, theme: file }, null, 4)}\n`)
     writeBuildPlugin()
@@ -447,7 +457,7 @@ function checkData(swatches: Record<string, string>): KitCheck {
  * design, `inspect.js` reads a design's screens as JSON, for whoever builds them, and
  * `theme-files.mjs`, run with Node, writes the theme a saved design records to CSS, Sass and JSON files.
  */
-function writePlugin(themeScript: string, checkScript: string, mirrorScript: string, unwrapScript: string, updateScript: string, inspectScript: string, helpersScript: string) {
+function writePlugin(themeScript: string, checkScript: string, mirrorScript: string, unwrapScript: string, updateScript: string, inspectScript: string, helpersScript: string, lookOwn: Record<string, Record<string, string>>) {
     const plugin = join(kitDir, 'Lyra design kit.sketchplugin')
     const scripts = join(plugin, 'Contents', 'Sketch')
     rmSync(plugin, { recursive: true, force: true })
@@ -518,7 +528,11 @@ function writePlugin(themeScript: string, checkScript: string, mirrorScript: str
     }))
     const themeFiles = buildSync({
         entryPoints: [join(import.meta.dirname, 'theme-files.ts')],
-        define: { KIT_SWATCHES: JSON.stringify(kitSwatches), KIT_FONTS: JSON.stringify(Object.fromEntries(Object.entries(kitFormulas).filter(([key]) => key.startsWith('font-family-')))) },
+        define: {
+            KIT_SWATCHES: JSON.stringify(kitSwatches),
+            KIT_FONTS: JSON.stringify(Object.fromEntries(Object.entries(kitFormulas).filter(([key]) => key.startsWith('font-family-')))),
+            LOOK_OWN: JSON.stringify(lookOwn)
+        },
         bundle: true,
         write: false,
         format: 'esm',

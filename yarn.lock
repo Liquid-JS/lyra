@@ -5830,6 +5830,7 @@ __metadata:
   dependencies:
     esbuild: "npm:0.28.2"
     playwright: "npm:^1.66.0"
+    sass: "npm:^1.109.0"
   languageName: unknown
   linkType: soft
 

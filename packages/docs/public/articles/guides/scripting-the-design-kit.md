@@ -36,7 +36,8 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](docs/guide
 
 To apply a theme to the kit, run the plugin's theme script, `Contents/Sketch/theme.js` in the plugin, with the document,
 the base theme, the theme's name and its variables: `require('…/theme.js')({ document: '<path>', base: 'dark', name:
-'Drumroll', theme: { 'border-radius': '0.75rem' } })`. Without a `base`, the theme goes over Default; the `name` gives
+'Drumroll', theme: { 'border-radius': '0.75rem' } })`. Without a `base`, the theme goes over Default; a look's
+theme, e.g. `base: 'gnome'` or `'gnome-dark'`, is a base too, for a design for that platform; the `name` gives
 the theme its `id`, e.g. `drumroll`, which `provideNbTheme` takes. A variable's name starts with its group, as
 `tokens.json` has it, e.g. `text-heading-1-font-size` or `button-filled-primary-background-color`; `jq -r
 'paths(objects and has("$value")) | join("-")' tokens.json` lists them all, and `jq -r '.components.alert.follows[]'

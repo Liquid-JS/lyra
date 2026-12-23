@@ -376,6 +376,13 @@ Material Dark. The base theme sets everything your theme doesn't, e.g. Dark's ba
 shadows, so a dark design starts from Dark and changes only what makes it yours. Pick the base in the Theme Editor:
 its script applies your theme over it, and the Theme page names it. The starters boards take the theme's background.
 
+A design for one of Lyra's [platform looks](docs/native/platform-looks) can start from the look's theme instead:
+`android`, `gnome`, `ios`, `kde`, `macos` or `windows`, or its dark theme, e.g. `gnome-dark`, as the theme script's
+`base`. The kit then takes the look's colours, sizes, corners and type, and the theme records only what you change
+over them, with Sass for the app that registers the look's theme from your brand. The kit's symbols stay Lyra's: the
+look's own drawing, e.g. GNOME's boxed lists or iOS's glass bars, is its structure CSS in the app, which the kit
+doesn't have, and the Android look's colours, which Material makes from the primary, are only near the app's.
+
 The variables a brand changes most:
 
 | What          | Variables                                                                                                                                                                                                                                               |

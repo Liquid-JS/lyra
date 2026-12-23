@@ -3,6 +3,7 @@ import { basename, join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 
 import { changedBoards, checkJson, checkMarkdown } from './check-report.ts'
+import { designOverLook, lookBaseName, lookOfBase, LOOKS, lookScss, LOOK_TITLES, type LookName } from './look-code.ts'
 import type { StoredCheck } from './kit.ts'
 import { cssNameOf, ownClassOf } from './names.ts'
 import { weightOfFace } from './sketch/theme/values.ts'
@@ -11,6 +12,8 @@ import { weightOfFace } from './sketch/theme/values.ts'
 declare const KIT_SWATCHES: Record<string, string>
 /** The kit's theme's font variables, e.g. `font-family-primary`, given when it's built. */
 declare const KIT_FONTS: Record<string, string>
+/** Each look's theme's variables that differ from Lyra's theme of its scheme, by its base, e.g. `gnome-dark`, given when it's built. */
+declare const LOOK_OWN: Record<string, Record<string, string>>
 
 /** The theme as the theme script records it in the document, `lyra-theme`. */
 interface RecordedTheme {
@@ -391,9 +394,9 @@ function recordedTheme(file: string, document = readDocument(file)): RecordedThe
  * node theme-files.mjs "Design.sketch" src/theme
  * ```
  */
-function main(file: string | undefined, outDir = '.') {
+function main(file: string | undefined, outDir = '.', options: { look?: LookName, keep?: true | string[] } = {}) {
     if (!file) {
-        console.error('Usage: node theme-files.mjs <design.sketch> [output folder]')
+        console.error('Usage: node theme-files.mjs <design.sketch> [output folder] [--look android|gnome|ios|kde|macos|windows [--keep | --keep=name,…]]')
         process.exit(1)
     }
     const document = readDocument(file)
@@ -442,6 +445,9 @@ function main(file: string | undefined, outDir = '.') {
         console.log(`Load these fonts in the app, as Lyra ships none: ${line}\nFrom Google Fonts, if they're there: ${googleFonts}`)
     }
     typography?.notes.forEach((note) => console.log(note))
+    if (options.look) {
+        writeLookTheme(outDir, theme, options.look, options.keep)
+    }
     if (check) {
         writeCheck(file, outDir, theme.id, check, { name: theme.name, id: theme.id, base: theme.base })
     } else {
@@ -460,4 +466,65 @@ function writeCheck(file: string, outDir: string, id: string, check: StoredCheck
     console.log(`Check of ${check.checked.slice(0, 10)}: ${check.total} findings → ${markdown}, ${json}${changed.length ? `\nThese boards gained or lost layers since: ${changed.join(', ')}; check the design again and save it.` : ''}`)
 }
 
-main(process.argv[2], process.argv[3])
+/** A theme's CSS variables, as its CSS sets them over its base. */
+function cssVariables(css: string): Record<string, string> {
+    return Object.fromEntries([...css.matchAll(/^\s*--([\w-]+):\s*(.*);\s*$/gm)].map(([, key = '', value = '']) => [key, value]))
+}
+
+/**
+ * Writes the theme over a look, `<id>-<look>-look.scss`, with the brand from the design and its values the look
+ * doesn't set itself, registered by the theme's ID in place of `<id>-theme.scss`'s, and `<id>-<look>-look.json`, what
+ * went where, the look's values the design gives otherwise among them; and says so.
+ */
+function writeLookTheme(outDir: string, theme: RecordedTheme, look: LookName, keep?: true | string[]) {
+    const base = lookOfBase(theme.base)
+    const scheme = base?.scheme ?? (/dark/.test(theme.base) ? 'dark' : 'light')
+    if (base && base.look !== look) {
+        console.log(`${theme.name} starts from the ${LOOK_TITLES[base.look]} look's theme, not ${LOOK_TITLES[look]}'s: its own values are those over ${LOOK_TITLES[base.look]}'s.`)
+    }
+    // A design that starts from the look sets its values over the look's on purpose: they're all its own.
+    const own = base?.look === look ? {} : (LOOK_OWN[lookBaseName(look, scheme)] ?? {})
+    const ownShades = Object.keys(theme.variables).filter((key) => /^color-primary-\d+$/.test(key))
+    const sorted = designOverLook(cssVariables(theme.css), own, look, { keep, ownShades })
+    // Registered by the theme's ID, as the theme alone is: the app has one or the other.
+    const { id } = theme
+    const scss = join(outDir, `${id}-${look}-look.scss`)
+    const json = join(outDir, `${id}-${look}-look.json`)
+    writeFileSync(scss, lookScss({ name: theme.name, id, look, scheme, brand: sorted.brand, overrides: sorted.overrides, notes: sorted.notes }))
+    writeFileSync(json, `${JSON.stringify({ name: theme.name, id, look, scheme, ...sorted }, null, 2)}\n`)
+    console.log(`Over the ${LOOK_TITLES[look]} look: ${Object.keys(sorted.overrides).length} of the design's values, ${Object.keys(sorted.dropped).length} left to the look → ${scss}, ${json}`)
+    for (const [key, { design, look: value }] of Object.entries(sorted.dropped).slice(0, 12)) {
+        console.log(`  ${key}: the look's ${value}, not the design's ${design}`)
+    }
+    if (Object.keys(sorted.dropped).length > 12) {
+        console.log(`  and ${Object.keys(sorted.dropped).length - 12} more, in ${json}`)
+    }
+    sorted.notes.forEach((note) => console.log(note))
+}
+
+/** The command's arguments: the design, the folder, and `--look` with the look and `--keep` with what it keeps. */
+function parseArguments(args: string[]): [string | undefined, string | undefined, { look?: LookName, keep?: true | string[] }] {
+    const positional: string[] = []
+    const options: { look?: LookName, keep?: true | string[] } = {}
+    for (let index = 0; index < args.length; index++) {
+        const arg = args[index] ?? ''
+        if (arg === '--look') {
+            const look = LOOKS.find((candidate) => candidate === args[index + 1])
+            if (!look) {
+                console.error(`--look takes one of ${LOOKS.join(', ')}`)
+                process.exit(1)
+            }
+            options.look = look
+            index++
+        } else if (arg === '--keep') {
+            options.keep = true
+        } else if (arg.startsWith('--keep=')) {
+            options.keep = arg.slice('--keep='.length).split(',')
+        } else {
+            positional.push(arg)
+        }
+    }
+    return [positional[0], positional[1], options]
+}
+
+main(...parseArguments(process.argv.slice(2)))
