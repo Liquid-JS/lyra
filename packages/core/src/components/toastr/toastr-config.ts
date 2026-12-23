@@ -25,7 +25,8 @@ export type NbDuplicateToastBehaviour = 'previous' | 'all'
  */
 export class NbToastrConfig {
     /**
-     * Where on the screen the toast appears.
+     * Where on the screen the toast appears: at a corner, or centred at the top or the bottom (`top-center`,
+     * `bottom-center`). Toasts in one place stack, the newest nearest the screen's edge.
      */
     position: NbGlobalPosition = NbGlobalLogicalPosition.TOP_END
     /**

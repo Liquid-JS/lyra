@@ -103,6 +103,44 @@ describe('toastr-component', () => {
         expect(pane.top + pane.height / 2).toBeGreaterThan(document.documentElement.clientHeight / 2)
     })
 
+    it('should centre top-center and bottom-center toasts in either direction', () => {
+        const centre = document.documentElement.clientWidth / 2
+        for (const direction of [NbLayoutDirection.LTR, NbLayoutDirection.RTL]) {
+            TestBed.inject(NbLayoutDirectionService).setDirection(direction)
+            fixture.componentInstance.showToastWithConfig({ position: NbGlobalLogicalPosition.TOP_CENTER, toastClass: `top-${direction}` })
+            fixture.componentInstance.showToastWithConfig({ position: NbGlobalPhysicalPosition.BOTTOM_CENTER, toastClass: `bottom-${direction}` })
+            fixture.detectChanges()
+
+            const topBox = query(`nb-toast.top-${direction}`).getBoundingClientRect()
+            const bottomBox = query(`nb-toast.bottom-${direction}`).getBoundingClientRect()
+            expect(topBox.left + topBox.width / 2, direction).toBeCloseTo(centre, 0)
+            expect(bottomBox.left + bottomBox.width / 2, direction).toBeCloseTo(centre, 0)
+            expect(topBox.top + topBox.height / 2, direction).toBeLessThan(document.documentElement.clientHeight / 2)
+            expect(bottomBox.top + bottomBox.height / 2, direction).toBeGreaterThan(document.documentElement.clientHeight / 2)
+        }
+    })
+
+    it('should show a centred position\'s logical and physical values in one stack, the newest nearest the edge', async () => {
+        const show = (position: NbGlobalLogicalPosition | NbGlobalPhysicalPosition, toastClass: string) =>
+            fixture.componentInstance.showToastWithConfig({ position, toastClass, limit: 2 })
+        show(NbGlobalLogicalPosition.TOP_CENTER, 'top-1')
+        show(NbGlobalPhysicalPosition.TOP_CENTER, 'top-2')
+        show(NbGlobalLogicalPosition.TOP_CENTER, 'top-3')
+        show(NbGlobalLogicalPosition.BOTTOM_CENTER, 'bottom-1')
+        show(NbGlobalPhysicalPosition.BOTTOM_CENTER, 'bottom-2')
+        show(NbGlobalLogicalPosition.BOTTOM_CENTER, 'bottom-3')
+        fixture.detectChanges()
+        await fixture.whenStable()
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const classes = (container: Element) => [...container.querySelectorAll('nb-toast')].map((toast) => toast.classList[0])
+        const containers = [...document.querySelectorAll('nb-toastr-container')]
+        expect(containers.length).toBe(2)
+        // At the top, the newest is first; at the bottom, last; the limit drops the oldest.
+        expect(containers.map(classes)).toEqual([['top-3', 'top-2'], ['bottom-2', 'bottom-3']])
+    })
+
     it('should announce danger toasts as alerts and others as status messages', () => {
         fixture.componentInstance.showToastWithConfig({ status: 'danger', toastClass: 'danger-toast' })
         fixture.componentInstance.showToastWithConfig({ status: 'success', toastClass: 'success-toast' })
@@ -242,6 +280,34 @@ describe('toastr motion', () => {
         const [animation] = await show()
         expect(animation?.effect?.getTiming().duration).toBe(250)
         expect(animation?.effect?.getTiming().easing).toBe('ease-out')
+    })
+
+    it('should slide a centred toast in from the top or the bottom edge, and a corner\'s from its side', async () => {
+        TestBed.configureTestingModule({
+            imports: [RouterModule.forRoot([]), NbToastrTestComponent],
+            providers: [provideNbTheme(), provideNbToastr()],
+            animationsEnabled: true
+        })
+        const fixture = TestBed.createComponent(NbToastrTestComponent)
+        fixture.detectChanges()
+        const start = (position: NbGlobalLogicalPosition, toastClass: string) => {
+            fixture.componentInstance.showToastWithConfig({ position, toastClass })
+            fixture.detectChanges()
+        }
+        start(NbGlobalLogicalPosition.TOP_CENTER, 'top-toast')
+        start(NbGlobalLogicalPosition.BOTTOM_CENTER, 'bottom-toast')
+        start(NbGlobalLogicalPosition.TOP_END, 'end-toast')
+        await fixture.whenStable()
+
+        const from = (toastClass: string) => {
+            const [animation] = query<HTMLElement>(`nb-toast.${toastClass}`).getAnimations()
+            const [first] = (animation?.effect as KeyframeEffect | undefined)?.getKeyframes() ?? []
+            return first?.['transform']
+        }
+        // By its height, as its box opens from none.
+        expect(from('top-toast')).toMatch(/^translateY\(calc\(-[1-9][\d.]*px\)\)$/)
+        expect(from('bottom-toast')).toMatch(/^translateY\(calc\([1-9][\d.]*px\)\)$/)
+        expect(from('end-toast')).toBe('translateX(110%)')
     })
 
     it('should show a toast at once with a duration of 0', async () => {
@@ -544,6 +610,23 @@ describe('toastr-service', () => {
         expect(toastrSpy).toHaveBeenCalled()
         const [, , { status } = {}] = toastrSpy.mock.calls[0]
         expect(status).toBe('basic')
+    })
+})
+
+describe('NbPositionHelper', () => {
+    it('should keep a centred position in either direction', () => {
+        TestBed.configureTestingModule({})
+        const helper = TestBed.inject(NbPositionHelper)
+        for (const direction of [NbLayoutDirection.LTR, NbLayoutDirection.RTL]) {
+            TestBed.inject(NbLayoutDirectionService).setDirection(direction)
+            expect(helper.toLogicalPosition(NbGlobalPhysicalPosition.TOP_CENTER)).toBe(NbGlobalLogicalPosition.TOP_CENTER)
+            expect(helper.toPhysicalPosition(NbGlobalLogicalPosition.BOTTOM_CENTER)).toBe(NbGlobalPhysicalPosition.BOTTOM_CENTER)
+            expect(helper.isTopPosition('top-center')).toBe(true)
+            expect(helper.isTopPosition('bottom-center')).toBe(false)
+            expect(helper.isCenterPosition('bottom-center')).toBe(true)
+            expect(helper.isCenterPosition('bottom-end')).toBe(false)
+            expect(helper.isRightPosition('top-center')).toBe(false)
+        }
     })
 })
 

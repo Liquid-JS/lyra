@@ -1,4 +1,4 @@
-import { AnimationCallbackEvent, Component, computed, inject, input, viewChildren } from '@angular/core'
+import { AnimationCallbackEvent, Component, inject, input, viewChildren } from '@angular/core'
 
 import { NbLayoutDirectionService } from '../../services/direction.service'
 import { NbGlobalPosition, NbPositionHelper } from '../cdk/overlay/position-helper'
@@ -25,11 +25,15 @@ export class NbToastrContainerComponent {
 
     readonly toasts = viewChildren(NbToastComponent)
 
-    // Toasts slide in from the side of the screen they're on, which depends on the layout direction.
-    readonly slideDirection = computed(() => {
-        this.layoutDirection.direction()
-        return this.positionHelper.isRightPosition(this.position()) ? '' : '-'
-    })
+    // Toasts slide in from the edge of the screen they're at: a corner's side, which depends on the layout direction, or
+    // a centred position's top or bottom, by the toast's height, as its box opens from none.
+    protected slideTransform(height: string) {
+        const position = this.position()
+        if (this.positionHelper.isCenterPosition(position)) {
+            return `translateY(calc(${this.positionHelper.isTopPosition(position) ? '-' : ''}1.1 * ${height}))`
+        }
+        return `translateX(${this.positionHelper.isRightPosition(position) ? '' : '-'}110%)`
+    }
 
     // A toast slides in while its height and margins open, and out while they close, so the others move smoothly.
     protected slideIn(event: AnimationCallbackEvent) {
@@ -63,7 +67,7 @@ export class NbToastrContainerComponent {
             marginLeft: style.marginLeft
         }
         const hidden: Keyframe = {
-            transform: `translateX(${this.slideDirection()}110%)`,
+            transform: this.slideTransform(style.height),
             height: '0',
             marginTop: '0',
             marginRight: '0',

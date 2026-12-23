@@ -326,6 +326,12 @@ export class NbGlobalPositionStrategy extends GlobalPositionStrategy {
 
             case NbGlobalLogicalPosition.BOTTOM_END:
                 return this.bottom().end()
+
+            case NbGlobalLogicalPosition.TOP_CENTER:
+                return this.top().centerHorizontally()
+
+            case NbGlobalLogicalPosition.BOTTOM_CENTER:
+                return this.bottom().centerHorizontally()
         }
     }
 }
