@@ -1,0 +1,14 @@
+// The default theme's toasts and buttons, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "toast.component.theme" as toast;
+@use "../button/button.component.theme" as button;
+@use "../icon/icon.component.theme" as icon;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include button.nb-buttons-theme;
+    @include icon.nb-icon-theme;
+    @include toast.nb-toast-theme;
+}

@@ -82,6 +82,23 @@
         }
     }
 
+    // A toast's ghost buttons in the control status, its close button and actions on a status's colour, are in the
+    // toast's own text colour, and so is its close button on a basic toast: they read on whatever the theme draws the
+    // toast with, e.g. one light surface for every status. Weak, so a look's own colours for them win.
+    @each $status in nb-get-statuses() {
+        :where(nb-toast.status-#{$status}) {
+            @each $state in ("", "focus-", "hover-", "active-") {
+                --button-ghost-control-#{$state}text-color: #{nb-theme(toastr-#{$status}-text-color)};
+            }
+        }
+
+        :where(nb-toast.status-#{$status} .close-button) {
+            @each $state in ("", "focus-", "hover-", "active-") {
+                --button-ghost-basic-#{$state}text-color: #{nb-theme(toastr-#{$status}-text-color)};
+            }
+        }
+    }
+
     .toastr-overlay-container {
         z-index: 1041;
     }
