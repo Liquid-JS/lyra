@@ -221,6 +221,8 @@ export const structure: NgdAreaEntry[] = [
                             'NbLayoutHeaderComponent',
                             'NbLayoutColumnComponent',
                             'NbLayoutFooterComponent',
+                            'NbPageHeaderComponent',
+                            'NbPageHeaderOutletComponent',
                             'NbShownAboveDirective',
                             'NbShownBelowDirective',
                             'NbLtrDirective',

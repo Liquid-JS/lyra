@@ -1,0 +1,23 @@
+<nb-layout>
+    <nb-layout-header>
+        <nb-page-header-outlet />
+    </nb-layout-header>
+
+    <nb-layout-column class="colored-column-basic">
+        <!-- The routed page's header, which shows in the layout's header. -->
+        <nb-page-header>
+            <button nbButton
+                ghost
+                type="button"
+                aria-label="Back"
+                *nbPageHeaderStart><nb-icon icon="arrow-back-outline" /></button>
+            <h1 *nbPageHeaderTitle>Edit project</h1>
+            <button nbButton
+                status="primary"
+                type="button"
+                *nbPageHeaderEnd
+                (click)="saved.set(true)">{{ saved() ? 'Saved' : 'Save' }}</button>
+        </nb-page-header>
+        The project's details.
+    </nb-layout-column>
+</nb-layout>

@@ -33,6 +33,10 @@ export const LAYOUT_ROUTES: Routes = [
                 loadComponent: () => import('./layout-showcase.component').then((m) => m.LayoutShowcaseComponent)
             },
             {
+                path: 'layout-page-header.component',
+                loadComponent: () => import('./layout-page-header.component').then((m) => m.LayoutPageHeaderComponent)
+            },
+            {
                 path: 'layout-sidebar-subheader.component',
                 loadComponent: () => import('./layout-sidebar-subheader.component').then((m) => m.LayoutSidebarSubheaderComponent)
             },

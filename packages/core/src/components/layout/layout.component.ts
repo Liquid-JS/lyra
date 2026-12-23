@@ -505,6 +505,9 @@ export class NbLayoutColumnComponent {
  * A layout can have both, a fixed header and a subheader:
  * @stacked-example(Header and subheader, layout/layout-subheader.component)
  *
+ * A routed page puts its title and actions into the header with an `nb-page-header`, where the header has an
+ * `nb-page-header-outlet`, e.g. a desktop app's toolbar in a subheader, or a phone's navigation bar in a fixed header.
+ *
  * In a desktop app that draws its page over its title bar, e.g. Electron's `titleBarOverlay` or an installed web app's
  * window controls overlay, a top header's bar starts beside the window controls, and moves the window as a title bar
  * does, its links, buttons and fields still working. A subheader, beside a sidebar that runs to the top as a Mac app's

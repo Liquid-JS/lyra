@@ -160,6 +160,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'layout/layout-column-left.component',
     'layout/layout-fixed-header.component',
     'layout/layout-showcase.component',
+    'layout/layout-page-header.component',
     'layout/layout-sidebar-subheader.component',
     'layout/layout-subheader.component',
     'layout/layout-w-footer.component',

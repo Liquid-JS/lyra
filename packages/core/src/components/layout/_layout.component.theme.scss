@@ -355,6 +355,71 @@ $footer-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-safe-area-overlap
         }
     }
 
+    // A routed page's header, a bar: its start, its title, which takes the room between, and its end. In the layout's
+    // header's outlet, it takes the room the header leaves it; in the page, it's at the top, padded below.
+    :is(nb-page-header, nb-page-header-outlet) {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+
+        > :is(.page-header-start, .page-header-end) {
+            display: flex;
+            align-items: center;
+            gap: nb-theme(page-header-gap);
+        }
+
+        // The gap is beside a part with something in it, so the title starts at the edge on a page with no start.
+        > .page-header-start:not(:empty) {
+            margin-inline-end: nb-theme(page-header-gap);
+        }
+
+        > .page-header-end:not(:empty) {
+            margin-inline-start: nb-theme(page-header-gap);
+        }
+
+        // A centred title is centred on the bar, as a phone's navigation bar has it: the start and the end take as much
+        // room either side of it, e.g. beside a back button and no end, unless the title leaves them too little.
+        @container style(--page-header-title-text-align: center) {
+            grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+
+            > .page-header-end {
+                justify-content: flex-end;
+            }
+        }
+
+        > .page-header-title {
+            min-width: 0;
+            text-align: nb-theme(page-header-title-text-align);
+            font-family: nb-theme(page-header-title-text-font-family);
+            font-size: nb-theme(page-header-title-text-font-size);
+            font-weight: nb-theme(page-header-title-text-font-weight);
+            line-height: nb-theme(page-header-title-text-line-height);
+
+            // A heading in it, e.g. the page's h1, is the bar's title, in its type.
+            > :is(h1, h2, h3, h4, h5, h6, p) {
+                font: inherit;
+                margin: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+    }
+
+    nb-page-header {
+        padding: nb-theme(page-header-padding);
+
+        // Shown in the layout's header instead.
+        &.in-outlet {
+            display: none;
+        }
+    }
+
+    nb-page-header-outlet {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
     nb-layout.with-subheader {
         nb-sidebar .main-container {
             box-shadow: none; // so that we don't have a shadow over the header in this mode

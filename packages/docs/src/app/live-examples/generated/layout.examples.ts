@@ -5,6 +5,7 @@ import { LAYOUT_ROUTES } from '../../../../../playground/src/playground/without-
 import { LayoutColumnLeftComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-column-left.component'
 import { LayoutFixedHeaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-fixed-header.component'
 import { LayoutShowcaseComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-showcase.component'
+import { LayoutPageHeaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-page-header.component'
 import { LayoutSidebarSubheaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-sidebar-subheader.component'
 import { LayoutSubheaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-subheader.component'
 import { LayoutWFooterComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-w-footer.component'
@@ -32,6 +33,9 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         @case ('layout/layout-showcase.component') {
           <nb-layout-showcase />
         }
+        @case ('layout/layout-page-header.component') {
+          <nb-layout-page-header />
+        }
         @case ('layout/layout-sidebar-subheader.component') {
           <nb-layout-sidebar-subheader />
         }
@@ -51,6 +55,7 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         LayoutColumnLeftComponent,
         LayoutFixedHeaderComponent,
         LayoutShowcaseComponent,
+        LayoutPageHeaderComponent,
         LayoutSidebarSubheaderComponent,
         LayoutSubheaderComponent,
         LayoutWFooterComponent

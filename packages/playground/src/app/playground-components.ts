@@ -3075,6 +3075,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Layout Showcase'
             },
             {
+                path: 'layout-page-header.component',
+                link: '/layout/layout-page-header.component',
+                component: 'LayoutPageHeaderComponent',
+                name: 'Layout Page Header'
+            },
+            {
                 path: 'layout-sidebar-subheader.component',
                 link: '/layout/layout-sidebar-subheader.component',
                 component: 'LayoutSidebarSubheaderComponent',
