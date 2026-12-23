@@ -136,6 +136,17 @@ export const structure: NgdAreaEntry[] = [
                                 source: 'guides/server-deployment.md'
                             }
                         ]
+                    },
+                    {
+                        type: 'page',
+                        name: 'Native apps',
+                        children: [
+                            {
+                                type: 'block',
+                                block: 'markdown',
+                                source: 'guides/native-apps.md'
+                            }
+                        ]
                     }
                 ]
             },
