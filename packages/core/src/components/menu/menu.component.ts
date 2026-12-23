@@ -158,7 +158,14 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     }
 
     onToggleSubMenu(item: NbMenuItem) {
-        this.toggleSubMenu.emit(item)
+        if (!item.disabled) {
+            this.toggleSubMenu.emit(item)
+        }
+    }
+
+    /** The item's place in the tab order: none while it's disabled. */
+    protected tabIndex(): number {
+        return this.menuItem().disabled ? -1 : 0
     }
 
     /** A submenu that appears open, as the item gets children, opens. */
@@ -185,7 +192,7 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
 
     /** Going to a parent's own page opens its submenu, so its pages show. */
     openSubMenu(item: NbMenuItem) {
-        if (!item.expanded) {
+        if (!item.expanded && !item.disabled) {
             this.toggleSubMenu.emit(item)
         }
     }
@@ -195,11 +202,15 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     }
 
     onSelectItem(item: NbMenuItem) {
-        this.selectItem.emit(item)
+        if (!item.disabled) {
+            this.selectItem.emit(item)
+        }
     }
 
     onItemClick(item: NbMenuItem) {
-        this.itemClick.emit(item)
+        if (!item.disabled) {
+            this.itemClick.emit(item)
+        }
     }
 
     /** An item whose children are all hidden renders as a plain item, without an expand toggle. */
@@ -327,8 +338,10 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * @stacked-example(Menu item badge, menu/menu-badge.component)
  *
  * An item with `divider` is a line between groups of items. An item's `status` colours it, e.g. `danger` for one
- * that deletes. An action item with `checked` is a choice with a check mark: a `checkbox`, or with `ariaRole: 'radio'`
- * one of the radios up to the next divider or group heading, e.g. a sort order. The menu checks it as it's clicked:
+ * that deletes. A `disabled` item shows in `menu-item-disabled-text-color`, as one that can't be used now: it has
+ * `aria-disabled`, isn't followed, checked or opened, sends no click or select events, and the keyboard passes over
+ * it. An action item with `checked` is a choice with a check mark: a `checkbox`, or with `ariaRole: 'radio'` one of
+ * the radios up to the next divider or group heading, e.g. a sort order. The menu checks it as it's clicked:
  * ```ts
  * items: NbMenuItem[] = [
  *   { title: 'Name', ariaRole: 'radio', checked: true },
@@ -409,6 +422,8 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * menu-item-selected-indicator-width:
  * menu-item-selected-indicator-color:
  * menu-item-icon-color:
+ * menu-item-disabled-text-color:
+ * menu-item-icon-disabled-color:
  * menu-item-icon-end-margin:
  * menu-item-icon-width:
  * menu-item-divider-color:
@@ -618,7 +633,7 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
     }
 
     onToggleSubMenu(item: NbMenuItem) {
-        if (this.parent?.submenuToggle(item) === false) {
+        if (item.disabled || this.parent?.submenuToggle(item) === false) {
             return
         }
         if (this.horizontal() && this.items().includes(item)) {
@@ -632,11 +647,17 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
     }
 
     onSelectItem(item: NbMenuItem) {
+        if (item.disabled) {
+            return
+        }
         this.menuInternalService.selectItem(item, this.items(), this.autoCollapse(), this.tag())
         this.closeDropdowns()
     }
 
     onItemClick(item: NbMenuItem) {
+        if (item.disabled) {
+            return
+        }
         if (item.checked !== undefined && !item.link && !item.url && !item.group && !hasVisibleItems(item.children)) {
             this.check(item)
         }

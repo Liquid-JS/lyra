@@ -115,6 +115,11 @@ export class NbMenuItem<D = unknown> {
      */
     hidden?: boolean
     /**
+     * Shows the item dimmed, as one that can't be used now: it isn't followed, checked or opened, sends no click or
+     * select events, and the keyboard passes over it.
+     */
+    disabled?: boolean
+    /**
      * How the URL must match `link` for the item to be selected: wholly (`full`, the default), or as a prefix ending
      * at a path segment (`prefix`). `queryParams` and `fragment` are matched the same way.
      */

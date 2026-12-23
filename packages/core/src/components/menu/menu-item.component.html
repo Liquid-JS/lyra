@@ -8,8 +8,8 @@
 </span>
 }
 @if (menuItem().link && !menuItem().url && !hasToggle() && !menuItem().group) {
-<a [routerLink]="menuItem().link"
-    tabindex="0"
+<a [routerLink]="menuItem().disabled ? null : menuItem().link"
+    [attr.tabindex]="tabIndex()"
     [queryParams]="menuItem().queryParams"
     [fragment]="menuItem().fragment"
     [queryParamsHandling]="menuItem().queryParamsHandling"
@@ -17,6 +17,7 @@
     [skipLocationChange]="menuItem().skipLocationChange"
     [attr.target]="menuItem().target"
     [attr.title]="menuItem().title"
+    [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
     [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
     [attr.role]="menuItem().ariaRole"
     [class.selected]="isActive()"
@@ -36,10 +37,11 @@
 </a>
 }
 @if (menuItem().url && !hasToggle() && !menuItem().link && !menuItem().group) {
-<a [attr.href]="menuItem().url"
-    tabindex="0"
+<a [attr.href]="menuItem().disabled ? null : menuItem().url"
+    [attr.tabindex]="tabIndex()"
     [attr.target]="menuItem().target"
     [attr.title]="menuItem().title"
+    [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
     [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
     [attr.role]="menuItem().ariaRole"
     [class.selected]="isActive()"
@@ -61,8 +63,9 @@
 @if (!hasToggle() && !menuItem().link && !menuItem().url && !menuItem().group) {
 <!-- An action rather than a link: Enter and Space choose it, as they would a button. -->
 <a [attr.target]="menuItem().target"
-    tabindex="0"
+    [attr.tabindex]="tabIndex()"
     [attr.title]="menuItem().title"
+    [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
     [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
     [attr.role]="menuItem().ariaRole || (isChoice() ? 'checkbox' : 'button')"
     [attr.aria-checked]="isChoice() ? !!menuItem().checked : null"
@@ -94,8 +97,8 @@
 <!-- A parent with its own page: the title goes there, and the chevron opens and closes the submenu. -->
 <div class="menu-item-row">
     @if (menuItem().link) {
-    <a [routerLink]="menuItem().link"
-        tabindex="0"
+    <a [routerLink]="menuItem().disabled ? null : menuItem().link"
+        [attr.tabindex]="tabIndex()"
         [queryParams]="menuItem().queryParams"
         [fragment]="menuItem().fragment"
         [queryParamsHandling]="menuItem().queryParamsHandling"
@@ -103,6 +106,7 @@
         [skipLocationChange]="menuItem().skipLocationChange"
         [attr.target]="menuItem().target"
         [attr.title]="menuItem().title"
+        [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
         [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
         [attr.role]="menuItem().ariaRole"
         [class.selected]="isActive()"
@@ -113,10 +117,11 @@
         <ng-container [ngTemplateOutlet]="itemContent" />
     </a>
     } @else {
-    <a [attr.href]="menuItem().url"
-        tabindex="0"
+    <a [attr.href]="menuItem().disabled ? null : menuItem().url"
+        [attr.tabindex]="tabIndex()"
         [attr.target]="menuItem().target"
         [attr.title]="menuItem().title"
+        [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
         [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
         [attr.role]="menuItem().ariaRole"
         [class.selected]="isActive()"
@@ -129,7 +134,8 @@
     }
     <button type="button"
         class="menu-toggle"
-        tabindex="0"
+        [attr.tabindex]="tabIndex()"
+        [disabled]="!!menuItem().disabled"
         [attr.aria-expanded]="menuItem().expanded ?? false"
         [attr.aria-label]="texts().submenu(menuItem().title)"
         (click)="onToggleSubMenu(menuItem())">
@@ -146,8 +152,9 @@
 <a (click)="onToggleSubMenu(menuItem())"
     (keydown.enter)="$event.preventDefault(); onToggleSubMenu(menuItem())"
     (keydown.space)="$event.preventDefault(); onToggleSubMenu(menuItem())"
-    tabindex="0"
+    [attr.tabindex]="tabIndex()"
     [attr.title]="menuItem().title"
+    [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
     [attr.aria-expanded]="menuItem().expanded ?? false"
     [attr.role]="menuItem().ariaRole || 'button'"
     [class.selected]="isActive()"

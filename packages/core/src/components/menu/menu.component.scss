@@ -49,6 +49,10 @@
         background: none;
         font: inherit;
         cursor: pointer;
+
+        &:disabled {
+            cursor: default;
+        }
     }
 
     .menu-item nb-badge {

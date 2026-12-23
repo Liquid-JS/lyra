@@ -17,6 +17,29 @@ $-status-colored: (
     menu-submenu-item-icon-selected-hover-color
 );
 
+// The colours a disabled item's title and its other text take, in every state.
+$-disabled-text: (
+    menu-text-color,
+    menu-item-hover-text-color,
+    menu-item-selected-text-color,
+    menu-item-checkmark-color,
+    menu-item-shortcut-text-color,
+    menu-submenu-text-color,
+    menu-submenu-item-hover-text-color,
+    menu-submenu-item-selected-text-color,
+    menu-submenu-item-selected-hover-text-color
+);
+
+// The colours a disabled item's icons take, its chevron's too, in every state.
+$-disabled-icon: (
+    menu-item-icon-color,
+    menu-item-icon-hover-color,
+    menu-item-icon-selected-color,
+    menu-submenu-item-icon-hover-color,
+    menu-submenu-item-icon-selected-color,
+    menu-submenu-item-icon-selected-hover-color
+);
+
 @mixin nb-menu-theme() {
     nb-menu {
         background-color: nb-theme(menu-background-color);
@@ -284,6 +307,28 @@ $-status-colored: (
                     --#{$variable}: #{$color};
                 }
             }
+        }
+    }
+
+    // A disabled item is dimmed in every state, a status's too, and has no hover fill; a disabled parent's toggle too.
+    nb-menu .menu-item {
+        > a[aria-disabled=true],
+        > .menu-item-row:has(> a[aria-disabled=true]) {
+            $text: nb-theme(menu-item-disabled-text-color);
+            $icon: nb-theme(menu-item-icon-disabled-color);
+
+            @each $variable in $-disabled-text {
+                --#{$variable}: #{$text};
+            }
+
+            @each $variable in $-disabled-icon {
+                --#{$variable}: #{$icon};
+            }
+
+            --menu-item-hover-background-color: transparent;
+            --menu-submenu-item-hover-background-color: transparent;
+            --menu-submenu-item-hover-border-color: #{nb-theme(menu-submenu-item-border-color)};
+            --menu-item-hover-cursor: default;
         }
     }
 
