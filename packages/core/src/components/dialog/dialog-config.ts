@@ -92,6 +92,21 @@ export class NbDialogConfig<D = unknown> {
     sheet = false
 
     /**
+     * Space between a sheet and the screen's sides and bottom, e.g. `0.5rem`, as iOS's floating sheets have; with it,
+     * the sheet's bottom corners keep their radius. A phone's home bar may lie over the space: the content's bottom
+     * padding is what's left of it. A zero, e.g. `0px`, keeps the sheet flush, as without one, e.g. over an app's default.
+     */
+    sheetOffset = ''
+
+    /**
+     * Shows a drag handle at the top of a sheet, as Android's handle and iOS's grabber, over room that the content's top
+     * padding makes for it, a card's above its own; it pairs with `closeOnBackdropClick`, which lets the sheet be swiped
+     * down. The theme's `dialog-sheet-handle-*` variables draw it. The iOS look's sheets have none unless set, as iOS
+     * shows a grabber only on a sheet that resizes.
+     */
+    sheetHandle = false
+
+    /**
      * Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content (as for
      * `sheet`) filling it with square corners; `position` and `positionOffset` don't apply. The content keeps clear of
      * a phone's notch and home bar itself, e.g. with `env(safe-area-inset-top)`, unless `fullScreenSafeArea` does it.

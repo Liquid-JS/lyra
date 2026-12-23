@@ -11,6 +11,32 @@
         background: nb-theme(dialog-sheet-backdrop-background-color);
     }
 
+    // A sheet's drag handle, over room at the top of the content: the card a component's template is, if it is one.
+    nb-dialog-container.sheet-handle {
+        $height: nb-theme(dialog-sheet-handle-height);
+        $margin: nb-theme(dialog-sheet-handle-margin);
+
+        &::before {
+            content: "";
+            display: block;
+            position: sticky;
+            top: $margin;
+            z-index: 1;
+            width: nb-theme(dialog-sheet-handle-width);
+            height: $height;
+            margin: $margin auto calc(-1 * (#{$margin} + #{$height}));
+            border-radius: nb-theme(dialog-sheet-handle-border-radius);
+            background: nb-theme(dialog-sheet-handle-color);
+            pointer-events: none;
+        }
+
+        > :not(:has(> nb-card:only-child)),
+        > nb-card,
+        > :not(nb-card) > nb-card:only-child {
+            padding-top: calc(2 * #{$margin} + #{$height});
+        }
+    }
+
     // Above the fixed layout header (1040), so overlays opened from it aren't covered by it.
     .cdk-overlay-container {
         z-index: 1045;

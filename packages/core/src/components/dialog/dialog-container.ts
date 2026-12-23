@@ -22,6 +22,11 @@ import { NbDialogConfig } from './dialog-config'
 const NB_DIALOG_TITLE = 'nb-card-header, h1, h2, h3, h4, h5, h6'
 let lastDialogTitleId = 0
 
+// A length of zero in any unit, e.g. `0` or `0px`.
+function isZeroLength(length: string) {
+    return /^\s*[+-]?(0+\.?0*|\.0+)[a-z%]*\s*$/i.test(length)
+}
+
 /**
  * The element a dialog's content renders in: it carries the dialog's role and ARIA attributes, and traps the focus
  * while it's open, returning it when it closes. With `autoFocus` it gives the focus to its first focusable element;
@@ -34,6 +39,8 @@ let lastDialogTitleId = 0
     // or wider than that scroll instead of overflowing it.
     // A sheet spans the screen up to 36rem, its content flush with the bottom and clear of a phone's home bar, sharing
     // its space with as much of the content's own bottom padding as `--nb-sheet-safe-area-overlap` says, e.g. a card's.
+    // With `sheetOffset` it floats that far from the screen's sides and bottom, its corners round, the offset sharing
+    // the home bar's space too. Its handle is the theme's, as `::before`.
     // A full-screen dialog fills the window, its content stretched as a flex item, whatever its own display; with
     // `fullScreenSafeArea`, the content is padded clear of a phone's notch, home bar and rounded corners, its own top
     // and bottom padding sharing their space as a sheet's does.
@@ -66,22 +73,34 @@ let lastDialogTitleId = 0
         :host(:not(.full-screen)) ::ng-deep > nb-card:only-child,
         :host(:not(.full-screen)) ::ng-deep > :not(nb-card) > nb-card:only-child { min-height: 0; }
         :host(.sheet) { width: 100vw; max-width: 36rem; }
+        :host(.sheet.floating) {
+            width: calc(100vw - 2 * var(--nb-sheet-offset));
+            margin: 0 var(--nb-sheet-offset) var(--nb-sheet-offset);
+        }
         :host(.sheet) ::ng-deep > * { margin: 0; }
         :host(.sheet) ::ng-deep > :not(:has(> nb-card:only-child)),
         :host(.sheet) ::ng-deep > nb-card,
         :host(.sheet) ::ng-deep > :not(nb-card) > nb-card:only-child {
             margin: 0;
+            padding-bottom: max(0px, calc(
+                var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px)) - var(--nb-sheet-offset, 0px)
+                    - var(--nb-sheet-safe-area-overlap, 0px)
+            ));
+        }
+        :host(.sheet:not(.floating)) ::ng-deep > :not(:has(> nb-card:only-child)),
+        :host(.sheet:not(.floating)) ::ng-deep > nb-card,
+        :host(.sheet:not(.floating)) ::ng-deep > :not(nb-card) > nb-card:only-child {
             border-end-start-radius: 0;
             border-end-end-radius: 0;
-            padding-bottom: max(0px, calc(
-                var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px)) - var(--nb-sheet-safe-area-overlap, 0px)
-            ));
         }
     `,
     host: {
         '[class.sheet]': 'config.sheet',
         '[class.full-screen]': 'config.fullScreen && !config.sheet',
         '[class.safe-area]': 'config.fullScreenSafeArea',
+        '[class.floating]': '!!sheetOffset',
+        '[style.--nb-sheet-offset]': 'sheetOffset || null',
+        '[class.sheet-handle]': 'config.sheet && config.sheetHandle',
         // Without a backdrop the page stays usable, so the dialog isn't modal.
         '[attr.aria-modal]': 'config.hasBackdrop',
         '[attr.role]': 'config.role',
@@ -101,6 +120,10 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
     protected readonly changeDetectorRef = inject(ChangeDetectorRef)
 
     readonly portalOutlet = viewChild.required(NbPortalOutletDirective)
+
+    /** A sheet's offset from the screen's edges, if it floats: none for a zero length, e.g. `0px`, which is flush. */
+    protected readonly sheetOffset =
+        this.config.sheet && this.config.sheetOffset && !isZeroLength(this.config.sheetOffset) ? this.config.sheetOffset : ''
 
     protected focusTrap?: NbFocusTrap
 

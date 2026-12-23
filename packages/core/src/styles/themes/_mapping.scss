@@ -1830,6 +1830,12 @@ $nb-mapping: (
     calendar-year-cell-large-height: calendar-month-cell-large-height,
     overlay-backdrop-background-color: rgb(0, 0, 0, 0.35),
     dialog-sheet-backdrop-background-color: overlay-backdrop-background-color,
+    dialog-sheet-handle-color: text-hint-color,
+    dialog-sheet-handle-width: 2rem,
+    dialog-sheet-handle-height: 0.25rem,
+    dialog-sheet-handle-border-radius: 0.125rem,
+    // The space above the handle and below it, before the content.
+    dialog-sheet-handle-margin: 0.75rem,
     tooltip-background-color: background-alternative-color-3,
     tooltip-border-color: transparent,
     tooltip-border-style: solid,

@@ -226,3 +226,84 @@ describe('A full-screen dialog on a phone that draws under its notch and home ba
         await wait(300)
     })
 })
+
+describe('A sheet\'s options', () => {
+    beforeEach(async () => {
+        await page.viewport(390, 844)
+        document.documentElement.style.setProperty('--nb-safe-area-bottom', `${HOME_BAR}px`)
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbDialog()] })
+        const fixture = TestBed.createComponent(ThemeHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+    })
+
+    afterEach(async () => {
+        document.documentElement.style.removeProperty('--nb-safe-area-bottom')
+        await page.viewport(1280, 800)
+    })
+
+    const open = async (config: Partial<NbDialogConfig>) => {
+        const ref = TestBed.inject(NbDialogService).open(FullScreenCardComponent, { sheet: true, ...config })
+        await wait(600)
+        const container = document.querySelector('nb-dialog-container') as HTMLElement
+        const card = container.querySelector('nb-card') as HTMLElement
+        const box = (selector: string) => (container.querySelector(selector) as HTMLElement).getBoundingClientRect()
+        return { ref, container, card, box }
+    }
+
+    it('should span the screen, flush with the bottom, without a handle by default', async () => {
+        const { ref, container, card } = await open({})
+        expect(card.getBoundingClientRect().left).toBe(0)
+        expect(card.getBoundingClientRect().bottom).toBeCloseTo(innerHeight, 0)
+        expect(getComputedStyle(card).borderBottomLeftRadius).toBe('0px')
+        expect(getComputedStyle(container, '::before').content).toBe('none')
+        ref.close()
+        await wait(600)
+    })
+
+    it('should float sheetOffset from the screen\'s sides and bottom, all its corners round', async () => {
+        const { ref, card, box } = await open({ sheetOffset: '0.5rem' })
+        const style = getComputedStyle(card)
+        expect(card.getBoundingClientRect().left).toBe(8)
+        expect(card.getBoundingClientRect().right).toBeCloseTo(innerWidth - 8, 0)
+        expect(card.getBoundingClientRect().bottom).toBeCloseTo(innerHeight - 8, 0)
+        expect(style.borderBottomLeftRadius).toBe(style.borderTopLeftRadius)
+        expect(style.borderBottomLeftRadius).not.toBe('0px')
+        // The offset and the card's own 1rem of padding share the home bar's space.
+        expect(box('.details').bottom).toBeLessThanOrEqual(innerHeight - HOME_BAR)
+        expect(parseFloat(style.paddingBottom)).toBeCloseTo(HOME_BAR - 8 - 16, 0)
+        ref.close()
+        await wait(600)
+    })
+
+    it('should be flush with the screen\'s sides and bottom with a sheetOffset of zero', async () => {
+        for (const sheetOffset of ['0', '0px', '0rem']) {
+            const { ref, container, card } = await open({ sheetOffset })
+            expect(container.classList, sheetOffset).not.toContain('floating')
+            expect(card.getBoundingClientRect().left, sheetOffset).toBe(0)
+            expect(card.getBoundingClientRect().bottom, sheetOffset).toBeCloseTo(innerHeight, 0)
+            expect(getComputedStyle(card).borderBottomLeftRadius, sheetOffset).toBe('0px')
+            ref.close()
+            await wait(600)
+        }
+    })
+
+    it('should show a handle at the top with sheetHandle, the content below it', async () => {
+        const { ref, container, box } = await open({ sheetHandle: true })
+        const handle = getComputedStyle(container, '::before')
+        expect(handle.content).toBe('""')
+        expect([handle.width, handle.height]).toEqual(['32px', '4px'])
+        // The handle's 0.75rem above and below it, then the header's own padding.
+        expect(box('nb-card-header').top - box('nb-card').top).toBeCloseTo(1 + 12 + 4 + 12, 0)
+        ref.close()
+        await wait(600)
+    })
+
+    it('should not show a handle on a dialog that isn\'t a sheet', async () => {
+        const { ref, container } = await open({ sheet: false, sheetHandle: true, sheetOffset: '0.5rem' })
+        expect(getComputedStyle(container, '::before').content).toBe('none')
+        expect(container.classList).not.toContain('floating')
+        ref.close()
+        await wait(300)
+    })
+})

@@ -121,6 +121,8 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  * screen up to 36rem, flush with the bottom. It slides up as it opens and back down as it closes, rather than fading.
  * One that `closeOnBackdropClick` closes is swiped down to close too, once its content is scrolled to the top. The
  * page dims under it by the theme's `dialog-sheet-backdrop-background-color`, the dialogs' backdrop colour unless set.
+ * `sheetOffset` floats it that far from the screen's sides and bottom with all its corners round, as iOS's sheets, and
+ * `sheetHandle` shows a drag handle at its top, as Android's handle and iOS's grabber.
  * ```ts
  * this.dialogService.open(DetailsComponent, { sheet: true, closeOnBackdropClick: true })
  * ```
@@ -159,6 +161,11 @@ import { NB_DIALOG_CONFIG, NbDialogConfig } from './dialog-config'
  *
  * overlay-backdrop-background-color:
  * dialog-sheet-backdrop-background-color:
+ * dialog-sheet-handle-color:
+ * dialog-sheet-handle-width:
+ * dialog-sheet-handle-height:
+ * dialog-sheet-handle-border-radius:
+ * dialog-sheet-handle-margin:
  */
 @Service({ autoProvided: false })
 export class NbDialogService {
