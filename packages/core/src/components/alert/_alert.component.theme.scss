@@ -1,5 +1,12 @@
 @use "../../styles/theming" as *;
 
+// The close button's colour, as the ghost button of `$status` it is, in each of its states but disabled.
+@mixin -close-color($status, $color) {
+    @each $state in ("", "focus-", "hover-", "active-") {
+        --button-ghost-#{$status}-#{$state}text-color: #{$color};
+    }
+}
+
 @mixin nb-alert-theme() {
     nb-alert {
         border-radius: nb-theme(alert-border-radius);
@@ -39,6 +46,13 @@
                 a:hover {
                     color: nb-theme(alert-#{$status}-text-color);
                 }
+
+                // Its close button, a light ghost one, is in the alert's text colour, which a theme may make dark.
+                @if $status != basic and $status != control {
+                    .close {
+                        @include -close-color(control, nb-theme(alert-#{$status}-text-color));
+                    }
+                }
             }
 
             // Tinted, with the alert's own text colour, so it reads as a message rather than an outline button.
@@ -51,6 +65,11 @@
                 a:hover {
                     color: nb-theme(alert-outline-#{$status}-text-color);
                 }
+
+                // Its close button, a basic ghost one, is in the alert's text colour too, e.g. light on a control one.
+                .close {
+                    @include -close-color(basic, nb-theme(alert-outline-#{$status}-text-color));
+                }
             }
 
             &.appearance-accent {
@@ -61,6 +80,10 @@
                 a,
                 a:hover {
                     color: nb-theme(alert-basic-text-color);
+                }
+
+                .close {
+                    @include -close-color(basic, nb-theme(alert-basic-text-color));
                 }
             }
         }

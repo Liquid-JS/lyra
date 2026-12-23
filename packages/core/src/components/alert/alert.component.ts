@@ -139,10 +139,10 @@ export class NbAlertComponent {
         close: $localize`:@@nb.alert.close:Close`
     }))
 
-    // The close button shows on the alert: light on a filled colour, as text on it is, and basic otherwise.
+    // The close button is in the alert's text colour, which the theme sets: control on a filled alert, basic otherwise.
     protected readonly closeStatus = computed<NbComponentOrCustomStatus>(() => {
         const status = this.status()
-        return this.appearance() === 'filled' && status !== 'basic' && status !== 'control' ? 'control' : 'basic'
+        return this.resolvedAppearance() === 'filled' && status !== 'basic' && status !== 'control' ? 'control' : 'basic'
     })
 
     /**

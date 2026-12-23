@@ -1,0 +1,11 @@
+// The default theme's alerts and buttons, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "alert.component.theme" as alert;
+@use "../button/button.component.theme" as button;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include alert.nb-alert-theme;
+    @include button.nb-buttons-theme;
+}
