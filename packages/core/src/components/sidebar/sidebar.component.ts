@@ -33,11 +33,14 @@ export type NbSidebarState = 'expanded' | 'collapsed' | 'compacted'
 export type NbSidebarResponsiveState = 'mobile' | 'tablet' | 'pc'
 
 /**
- * The top of a sidebar, outside its scrolling content.
+ * The top of a sidebar, outside its scrolling content. It's a block, which an app's CSS can make a row, e.g.
+ * `nb-sidebar-header { display: flex; }`.
  */
 @Component({
     selector: 'nb-sidebar-header',
-    template: ' <ng-content /> '
+    template: ' <ng-content /> ',
+    // Without specificity, so any rule of the app's wins.
+    styles: ':where(:host) { display: block; }'
 })
 export class NbSidebarHeaderComponent {}
 

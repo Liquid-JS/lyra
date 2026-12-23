@@ -1,0 +1,15 @@
+// The default theme's sidebar, and an app's own rule for its header, as plain as an app writes it.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "sidebar.component.theme" as sidebar;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include sidebar.nb-sidebar-theme;
+}
+
+:where(.app-row-header) nb-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
