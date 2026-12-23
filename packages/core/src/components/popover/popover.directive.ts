@@ -180,7 +180,10 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
         transform: convertToBoolProperty
     })
 
-    /** A class for the overlay pane, e.g. to size the popover. */
+    /**
+     * Classes, space-separated, for the overlay pane (`.cdk-overlay-pane`) that holds the `nb-popover`, not for the
+     * popover itself: style it as `.my-class nb-popover`, or size the pane.
+     */
     readonly popoverClass = input('', { alias: 'nbPopoverClass' })
 
     /**

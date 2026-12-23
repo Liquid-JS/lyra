@@ -194,7 +194,8 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     })
 
     /**
-     * Class added to the overlay pane, for styling the menu.
+     * Classes, space-separated, for the overlay pane (`.cdk-overlay-pane`) that holds the `nb-context-menu`, not for the
+     * menu itself: style it as `.my-class nb-context-menu`, or its `nb-menu` inside.
      */
     readonly contextMenuClass = input('', { alias: 'nbContextMenuClass' })
 
