@@ -51,9 +51,11 @@
     align-items: center;
 }
 
+// The switch keeps its size beside a label that wraps.
 .toggle {
     position: relative;
     display: inline-flex;
+    flex-shrink: 0;
     box-sizing: content-box;
 }
 
