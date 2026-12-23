@@ -10,3 +10,4 @@
 @forward "core/theming/palette" show nb-status-palette, nb-status-palettes;
 @forward "core/theming/scale" show nb-scale, nb-sum;
 @forward "core/theming/get-value" show nb-deep-find-value, nb-process-theme, nb-theme;
+@forward "core/theming/renamed" show $nb-renamed-variables;

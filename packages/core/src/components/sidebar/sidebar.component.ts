@@ -122,7 +122,7 @@ export class NbSidebarFooterComponent {}
  * A menu in the sidebar takes its colours from the `sidebar-menu-*` variables, e.g. for a dark sidebar beside a light
  * page, while menus elsewhere, such as context menus, keep the `menu-*` ones. Each is the matching `menu-*` colour
  * unless a theme sets it. In the sidebar, `sidebar-menu-item-hover-text-color` is also the hover colour of icons and
- * of submenu items, `sidebar-menu-item-active-text-color` the selected item's icon and submenu item colour,
+ * of submenu items, `sidebar-menu-item-selected-text-color` the selected item's icon and submenu item colour,
  * `sidebar-menu-item-focus-background-color` the submenu items' focus background, `sidebar-menu-item-highlight-color`
  * the selected item's bar and `sidebar-menu-item-divider-color` the dividers' colour. In CSS, set them as the
  * sidebar's, e.g. `--sidebar-menu-text-color`, as the sidebar gives its menu's `--menu-*` colours from them. The other
@@ -165,8 +165,8 @@ export class NbSidebarFooterComponent {}
  * sidebar-menu-item-hover-background-color:
  * sidebar-menu-item-hover-text-color:
  * sidebar-menu-item-focus-background-color:
- * sidebar-menu-item-active-background-color:
- * sidebar-menu-item-active-text-color:
+ * sidebar-menu-item-selected-background-color:
+ * sidebar-menu-item-selected-text-color:
  * sidebar-menu-item-divider-color:
  * sidebar-menu-submenu-text-color:
  * sidebar-scrollbar-background-color:

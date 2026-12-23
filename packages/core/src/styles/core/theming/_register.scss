@@ -5,6 +5,7 @@
 @use "../../themes/mapping";
 @use "../../theming-variables";
 @use "../functions";
+@use "renamed";
 
 @function nb-get-enabled-themes() {
     @if list.length(theming-variables.$nb-enabled-themes) == 0 {
@@ -80,10 +81,10 @@
     $problems: ();
     @each $var, $value in $theme {
         @if not map.has-key($known, $var) and -looks-like-variable($var, $known) {
+            $problem: "`#{$var}` isn't a theme variable, though others start like it. Misspelt? ";
             $problems: list.append(
                 $problems,
-                "`#{$var}` isn't a theme variable, though others start like it. Misspelt? " +
-                    "Name variables of your own apart from Lyra's, e.g. `app-#{$var}`.",
+                $problem + "Name variables of your own apart from Lyra's, e.g. `app-#{$var}`.",
                 $separator: comma
             );
         }
@@ -114,8 +115,9 @@
 }
 
 // Entry point
-// Registers a new theme
+// Registers a new theme. A variable given under its old name (`renamed.$nb-renamed-variables`) moves to its new one.
 @function nb-register-theme($theme, $name, $parent-name: null) {
+    $theme: renamed.nb-rename-theme-variables($theme);
     @if theming-variables.$nb-theme-export-mode == true {
         theming-variables.$nb-themes-export: nb-set-for-export($theme, $name, $parent-name);
     }

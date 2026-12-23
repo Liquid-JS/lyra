@@ -24,7 +24,7 @@
         }
 
         .page-dot.active:before {
-            width: nb-theme(page-indicator-active-dot-width);
+            width: nb-theme(page-indicator-selected-dot-width);
         }
 
         .page-dot:focus-visible:before {
@@ -33,7 +33,7 @@
 
         @each $status in nb-get-statuses() {
             &.status-#{$status} .page-dot.active::before {
-                background-color: nb-theme(page-indicator-#{$status}-active-color);
+                background-color: nb-theme(page-indicator-#{$status}-selected-color);
             }
         }
     }

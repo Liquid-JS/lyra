@@ -168,9 +168,9 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * route-tabset-tab-underline-color:
  * route-tabset-tab-underline-animation-duration:
  * route-tabset-tab-underline-animation-timing-function:
- * route-tabset-tab-active-background-color:
- * route-tabset-tab-active-text-color:
- * route-tabset-tab-active-underline-color:
+ * route-tabset-tab-selected-background-color:
+ * route-tabset-tab-selected-text-color:
+ * route-tabset-tab-selected-underline-color:
  * route-tabset-tab-focus-background-color:
  * route-tabset-tab-focus-text-color:
  * route-tabset-tab-focus-underline-color:
@@ -188,9 +188,9 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * route-tabset-control-tab-background-color:
  * route-tabset-control-tab-text-color:
  * route-tabset-control-tab-underline-color:
- * route-tabset-control-tab-active-background-color:
- * route-tabset-control-tab-active-text-color:
- * route-tabset-control-tab-active-underline-color:
+ * route-tabset-control-tab-selected-background-color:
+ * route-tabset-control-tab-selected-text-color:
+ * route-tabset-control-tab-selected-underline-color:
  * route-tabset-control-tab-focus-background-color:
  * route-tabset-control-tab-focus-text-color:
  * route-tabset-control-tab-focus-underline-color:

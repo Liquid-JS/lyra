@@ -126,7 +126,7 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
     `border-primary-color-*` are primary shades instead of grey ones.
 -   `nb-divider` draws a themed line, optionally `vertical` or with content such as "or" in the middle, and a plain `<hr>`
     in themed content gets the same line.
--   The selected menu item has a bar on its start edge (`menu-item-active-indicator-*`), not only a different colour; a
+-   The selected menu item has a bar on its start edge (`menu-item-selected-indicator-*`), not only a different colour; a
     collapsed parent of the selected item shows it. A horizontal menu marks it by colour alone, as before.
 -   A list item can be laid out with `nb-list-item-title`, `nb-list-item-description` and `nb-list-item-actions`, and an
     `nbListItemLink` covers the item like `nbCardLink` covers a card.

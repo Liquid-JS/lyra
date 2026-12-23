@@ -155,8 +155,8 @@ let nextDialogId = 0
  * timepicker-cell-hover-text-color:
  * timepicker-cell-focus-background-color:
  * timepicker-cell-focus-text-color:
- * timepicker-cell-active-background-color:
- * timepicker-cell-active-text-color:
+ * timepicker-cell-selected-background-color:
+ * timepicker-cell-selected-text-color:
  * timepicker-cell-disabled-text-color:
  * timepicker-cell-text-font-size:
  * timepicker-cell-text-font-family:

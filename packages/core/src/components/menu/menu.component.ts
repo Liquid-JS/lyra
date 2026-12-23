@@ -403,11 +403,11 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * menu-item-outline-color:
  * menu-item-hover-text-color:
  * menu-item-icon-hover-color:
- * menu-item-active-background-color:
- * menu-item-active-text-color:
- * menu-item-icon-active-color:
- * menu-item-active-indicator-width:
- * menu-item-active-indicator-color:
+ * menu-item-selected-background-color:
+ * menu-item-selected-text-color:
+ * menu-item-icon-selected-color:
+ * menu-item-selected-indicator-width:
+ * menu-item-selected-indicator-color:
  * menu-item-icon-color:
  * menu-item-icon-end-margin:
  * menu-item-icon-width:
@@ -445,14 +445,14 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * menu-submenu-item-hover-border-color:
  * menu-submenu-item-hover-text-color:
  * menu-submenu-item-icon-hover-color:
- * menu-submenu-item-active-background-color:
- * menu-submenu-item-active-border-color:
- * menu-submenu-item-active-text-color:
- * menu-submenu-item-icon-active-color:
- * menu-submenu-item-active-hover-background-color:
- * menu-submenu-item-active-hover-border-color:
- * menu-submenu-item-active-hover-text-color:
- * menu-submenu-item-icon-active-hover-color:
+ * menu-submenu-item-selected-background-color:
+ * menu-submenu-item-selected-border-color:
+ * menu-submenu-item-selected-text-color:
+ * menu-submenu-item-icon-selected-color:
+ * menu-submenu-item-selected-hover-background-color:
+ * menu-submenu-item-selected-hover-border-color:
+ * menu-submenu-item-selected-hover-text-color:
+ * menu-submenu-item-icon-selected-hover-color:
  * menu-dropdown-background-color:
  * menu-dropdown-border-style:
  * menu-dropdown-border-width:

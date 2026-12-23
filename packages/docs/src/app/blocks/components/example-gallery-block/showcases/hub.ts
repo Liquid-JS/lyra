@@ -48,11 +48,11 @@ export const HUB_APP: NgdExampleApp = {
             'sidebar-shadow': 'inset -1px 0 0 var(--color-basic-400)',
             'sidebar-padding': '0.75rem',
             'sidebar-safe-area-overlap': '0.75rem',
-            'sidebar-menu-item-active-background-color': 'var(--color-primary-transparent-100)',
+            'sidebar-menu-item-selected-background-color': 'var(--color-primary-transparent-100)',
             'sidebar-menu-item-hover-background-color': 'var(--color-basic-300)',
             'menu-item-border-radius': 'var(--border-radius)',
             'menu-item-padding': '0.5rem 0.75rem',
-            'menu-item-active-indicator-width': '0',
+            'menu-item-selected-indicator-width': '0',
             'menu-text-font-size': '0.9375rem',
             'menu-text-font-weight': '500',
             // Hairline cards.

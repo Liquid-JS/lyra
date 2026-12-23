@@ -35,8 +35,8 @@
             }
 
             &.selected {
-                background-color: nb-theme(timepicker-cell-active-background-color);
-                color: nb-theme(timepicker-cell-active-text-color);
+                background-color: nb-theme(timepicker-cell-selected-background-color);
+                color: nb-theme(timepicker-cell-selected-text-color);
             }
 
             // Out of the timepicker's range.

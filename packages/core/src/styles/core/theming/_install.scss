@@ -5,6 +5,7 @@
 @use "sass:string";
 @use "../../theming-variables";
 @use "register";
+@use "renamed";
 @use "scale";
 
 /// Styles for one theme: inside `.nb-theme-<name>`, if the theme is enabled.
@@ -138,5 +139,33 @@
         @each $theme-name in $themes {
             @include nb-install-css-properties($theme-name, register.nb-get-registered-theme($theme-name), $shared);
         }
+
+        // The old names of renamed variables, as CSS variables that follow the new ones, once for all the themes: after
+        // the themes' own, as tools read a theme's variables from the first rule on its class.
+        $selector: ();
+        @each $theme-name in $themes {
+            $selector: list.append($selector, ".nb-theme-#{$theme-name}", comma);
+        }
+        $aliases: -renamed-aliases($themes);
+        @if list.length($aliases) > 0 {
+            #{$selector} {
+                @each $old, $new in $aliases {
+                    --#{$old}: var(--#{$new});
+                }
+            }
+        }
     }
+}
+
+/// The renamed variables whose new name a theme has, old name → new name.
+@function -renamed-aliases($themes) {
+    $aliases: ();
+    @each $old, $new in renamed.nb-renamed-variables() {
+        @each $theme-name in $themes {
+            @if map.has-key(register.nb-get-registered-theme($theme-name), $new) {
+                $aliases: map.set($aliases, $old, $new);
+            }
+        }
+    }
+    @return $aliases;
 }

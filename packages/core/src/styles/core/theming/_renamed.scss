@@ -1,0 +1,121 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "../../theming-variables";
+
+/// Theme variables that have a new name, old name → new name. A current or chosen item is `selected`, as
+/// `NbMenuItem.selected` and `aria-selected` say, and `active` is pressed, as CSS `:active`; these said `active` for the
+/// current item. The old names work until the next major version: `nb-register-theme` moves a value given under one
+/// to its new name, `nb-theme()` reads one as its new name, and `nb-install` writes each as a CSS variable that follows
+/// its new one, `--<old>: var(--<new>)`. Each warns, once per name, with the new name.
+$nb-renamed-variables: (
+    menu-item-active-background-color: menu-item-selected-background-color,
+    menu-item-active-text-color: menu-item-selected-text-color,
+    menu-item-icon-active-color: menu-item-icon-selected-color,
+    menu-item-active-indicator-width: menu-item-selected-indicator-width,
+    menu-item-active-indicator-color: menu-item-selected-indicator-color,
+    menu-submenu-item-active-background-color: menu-submenu-item-selected-background-color,
+    menu-submenu-item-active-border-color: menu-submenu-item-selected-border-color,
+    menu-submenu-item-active-text-color: menu-submenu-item-selected-text-color,
+    menu-submenu-item-icon-active-color: menu-submenu-item-icon-selected-color,
+    menu-submenu-item-active-hover-background-color: menu-submenu-item-selected-hover-background-color,
+    menu-submenu-item-active-hover-border-color: menu-submenu-item-selected-hover-border-color,
+    menu-submenu-item-active-hover-text-color: menu-submenu-item-selected-hover-text-color,
+    menu-submenu-item-icon-active-hover-color: menu-submenu-item-icon-selected-hover-color,
+    sidebar-menu-item-active-background-color: sidebar-menu-item-selected-background-color,
+    sidebar-menu-item-active-text-color: sidebar-menu-item-selected-text-color,
+    tabset-tab-active-background-color: tabset-tab-selected-background-color,
+    tabset-tab-active-text-color: tabset-tab-selected-text-color,
+    tabset-tab-active-underline-color: tabset-tab-selected-underline-color,
+    tabset-control-tab-active-background-color: tabset-control-tab-selected-background-color,
+    tabset-control-tab-active-text-color: tabset-control-tab-selected-text-color,
+    tabset-control-tab-active-underline-color: tabset-control-tab-selected-underline-color,
+    route-tabset-tab-active-background-color: route-tabset-tab-selected-background-color,
+    route-tabset-tab-active-text-color: route-tabset-tab-selected-text-color,
+    route-tabset-tab-active-underline-color: route-tabset-tab-selected-underline-color,
+    route-tabset-control-tab-active-background-color: route-tabset-control-tab-selected-background-color,
+    route-tabset-control-tab-active-text-color: route-tabset-control-tab-selected-text-color,
+    route-tabset-control-tab-active-underline-color: route-tabset-control-tab-selected-underline-color,
+    toc-active-text-color: toc-selected-text-color,
+    toc-active-border-color: toc-selected-border-color,
+    timepicker-cell-active-background-color: timepicker-cell-selected-background-color,
+    timepicker-cell-active-text-color: timepicker-cell-selected-text-color,
+    stepper-step-active-text-color: stepper-step-selected-text-color,
+    stepper-step-index-active-border-color: stepper-step-index-selected-border-color,
+    page-indicator-active-dot-width: page-indicator-selected-dot-width,
+    page-indicator-basic-active-color: page-indicator-basic-selected-color,
+    page-indicator-primary-active-color: page-indicator-primary-selected-color,
+    page-indicator-success-active-color: page-indicator-success-selected-color,
+    page-indicator-info-active-color: page-indicator-info-selected-color,
+    page-indicator-warning-active-color: page-indicator-warning-selected-color,
+    page-indicator-danger-active-color: page-indicator-danger-selected-color,
+    page-indicator-control-active-color: page-indicator-control-selected-color,
+);
+
+// The old names warned of so far, to warn once per name.
+$-warned: ();
+
+/// The renamed variables, with those of an app's own statuses (`$nb-custom-statuses`) that follow a pattern, e.g.
+/// `page-indicator-<status>-active-color`.
+@function nb-renamed-variables() {
+    $renamed: $nb-renamed-variables;
+    @each $status in theming-variables.$nb-custom-statuses {
+        $renamed: map.set(
+            $renamed,
+            page-indicator-#{$status}-active-color,
+            page-indicator-#{$status}-selected-color
+        );
+    }
+    @return $renamed;
+}
+
+/// The new name of a renamed variable, or null.
+@function nb-renamed-to($name) {
+    @if meta.type-of($name) != "string" {
+        @return null;
+    }
+    @return map.get(nb-renamed-variables(), $name);
+}
+
+/// The warning for an old name, which names the new one; `$use` says how it was used.
+@function nb-renamed-message($old, $use) {
+    $renamed: "Lyra Theme: `#{$old}` is renamed `#{nb-renamed-to($old)}` (#{$use}); ";
+    @return $renamed + "the old name works until the next major version.";
+}
+
+/// The old names warned of so far in this build.
+@function nb-renamed-warned() {
+    @return $-warned;
+}
+
+/// Warns of an old name, once in a build.
+@function nb-warn-renamed($old, $use) {
+    @if not list.index($-warned, $old) {
+        $-warned: list.append($-warned, $old, $separator: comma) !global;
+        @warn nb-renamed-message($old, $use);
+    }
+    @return null;
+}
+
+/// A theme map with its old names in their new ones: a value given under an old name moves to the new name, unless
+/// the theme gives the new one too, and a value that names an old variable names the new one.
+@function nb-rename-theme-variables($theme) {
+    $renamed: ();
+    @each $var, $value in $theme {
+        $new-value: nb-renamed-to($value);
+        @if $new-value {
+            $_: nb-warn-renamed($value, "a value naming it");
+            $value: $new-value;
+        }
+        $new: nb-renamed-to($var);
+        @if $new {
+            $_: nb-warn-renamed($var, "a theme variable");
+            @if not map.has-key($theme, $new) {
+                $renamed: map.set($renamed, $new, $value);
+            }
+        } @else {
+            $renamed: map.set($renamed, $var, $value);
+        }
+    }
+    @return $renamed;
+}

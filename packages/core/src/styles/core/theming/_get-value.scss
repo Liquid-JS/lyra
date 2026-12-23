@@ -3,6 +3,7 @@
 @use "sass:math";
 @use "sass:meta";
 @use "../functions";
+@use "renamed";
 @use "scale";
 
 @function nb-deep-find-value($theme, $key, $value) {
@@ -77,7 +78,13 @@
 }
 
 /// A theme variable, as the CSS custom property every installed theme sets: `nb-theme(border-radius)` is
-/// `var(--border-radius)`, so it follows the theme an element is in, and changes to the variable at run time.
+/// `var(--border-radius)`, so it follows the theme an element is in, and changes to the variable at run time. An old
+/// name (`renamed.$nb-renamed-variables`) reads its new one, with a warning.
 @function nb-theme($key) {
+    $new: renamed.nb-renamed-to($key);
+    @if $new {
+        $_: renamed.nb-warn-renamed($key, "read with nb-theme()");
+        @return var(--#{$new});
+    }
     @return var(--#{$key});
 }

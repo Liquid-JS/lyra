@@ -57,10 +57,10 @@
                 }
 
                 &.selected {
-                    color: nb-theme(stepper-step-active-text-color);
+                    color: nb-theme(stepper-step-selected-text-color);
 
                     .label-index {
-                        border-color: nb-theme(stepper-step-index-active-border-color);
+                        border-color: nb-theme(stepper-step-index-selected-border-color);
                     }
                 }
 

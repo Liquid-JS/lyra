@@ -1,0 +1,43 @@
+// A theme over the default one that gives renamed variables by their old names, and styles that read old names, in
+// Sass and in CSS.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "@liquid-js/lyr-core/styles/core/theming/renamed";
+
+$nb-themes: nb-register-theme(
+    (
+        // An old name alone: its value moves to the new name.
+        tabset-tab-active-text-color: rgb(1, 2, 3),
+        // An old name and its new one: the new one's value stays.
+        menu-item-active-text-color: rgb(4, 5, 6),
+        menu-item-selected-text-color: rgb(7, 8, 9),
+        // A value naming an old variable: it names the new one.
+        toc-selected-text-color: rgb(10, 11, 12),
+        card-text-color: toc-active-text-color,
+    ),
+    renamed-old,
+    default
+);
+
+$nb-enabled-themes: (default, renamed-old);
+
+@include nb-install;
+
+.sass-reads-old {
+    color: nb-theme(tabset-tab-active-text-color);
+
+    // What it reads, as text.
+    --reads: "#{nb-theme(tabset-tab-active-text-color)}";
+}
+
+.css-reads-old {
+    color: var(--tabset-tab-active-text-color);
+}
+
+.css-reads-old-menu {
+    color: var(--menu-item-active-text-color);
+}
+
+.warnings {
+    --warned: "#{renamed.nb-renamed-warned()}";
+    --message: "#{renamed.nb-renamed-message(tabset-tab-active-text-color, "a theme variable")}";
+}

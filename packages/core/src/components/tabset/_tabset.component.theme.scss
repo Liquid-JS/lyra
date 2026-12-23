@@ -20,11 +20,11 @@
     }
 
     .tab.active .tab-link {
-        background-color: nb-theme(#{$prefix}-tab-active-background-color);
-        color: nb-theme(#{$prefix}-tab-active-text-color);
+        background-color: nb-theme(#{$prefix}-tab-selected-background-color);
+        color: nb-theme(#{$prefix}-tab-selected-text-color);
 
         &:before {
-            background-color: nb-theme(#{$prefix}-tab-active-underline-color);
+            background-color: nb-theme(#{$prefix}-tab-selected-underline-color);
         }
     }
 

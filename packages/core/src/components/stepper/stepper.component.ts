@@ -142,14 +142,14 @@ export interface NbStepChangeEvent {
  * stepper-step-text-font-size:
  * stepper-step-text-font-weight:
  * stepper-step-text-line-height:
- * stepper-step-active-text-color:
+ * stepper-step-selected-text-color:
  * stepper-step-completed-text-color:
  * stepper-step-index-border-color:
  * stepper-step-index-border-style:
  * stepper-step-index-border-width:
  * stepper-step-index-border-radius:
  * stepper-step-index-width:
- * stepper-step-index-active-border-color:
+ * stepper-step-index-selected-border-color:
  * stepper-step-index-completed-background-color:
  * stepper-step-index-completed-border-color:
  * stepper-step-index-completed-text-color:

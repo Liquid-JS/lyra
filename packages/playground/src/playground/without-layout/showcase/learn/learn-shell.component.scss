@@ -55,7 +55,7 @@ nb-route-tabset {
     --route-tabset-tab-text-line-height: #{nb-theme(header-text-line-height)};
     --route-tabset-tab-text-transform: none;
     --route-tabset-tab-underline-width: 0;
-    --route-tabset-tab-active-text-color: #{nb-theme(text-basic-color)};
+    --route-tabset-tab-selected-text-color: #{nb-theme(text-basic-color)};
     --route-tabset-tab-hover-background-color: transparent;
     --route-tabset-tab-hover-text-color: #{nb-theme(text-basic-color)};
     --route-tabset-tab-focus-text-color: #{nb-theme(text-basic-color)};

@@ -34,16 +34,16 @@ function injectNbPageIndicatorTexts() {
  * page-indicator-gap:
  * page-indicator-dot-size:
  * page-indicator-dot-padding:
- * page-indicator-active-dot-width:
+ * page-indicator-selected-dot-width:
  * page-indicator-dot-color:
  * page-indicator-dot-hover-color:
- * page-indicator-basic-active-color:
- * page-indicator-primary-active-color:
- * page-indicator-success-active-color:
- * page-indicator-info-active-color:
- * page-indicator-warning-active-color:
- * page-indicator-danger-active-color:
- * page-indicator-control-active-color:
+ * page-indicator-basic-selected-color:
+ * page-indicator-primary-selected-color:
+ * page-indicator-success-selected-color:
+ * page-indicator-info-selected-color:
+ * page-indicator-warning-selected-color:
+ * page-indicator-danger-selected-color:
+ * page-indicator-control-selected-color:
  * page-indicator-outline-width:
  * page-indicator-outline-color:
  * page-indicator-animation-duration:

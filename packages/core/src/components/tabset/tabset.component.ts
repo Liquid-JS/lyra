@@ -255,9 +255,9 @@ export class NbTabComponent {
  * tabset-tab-underline-color:
  * tabset-tab-underline-animation-duration:
  * tabset-tab-underline-animation-timing-function:
- * tabset-tab-active-background-color:
- * tabset-tab-active-text-color:
- * tabset-tab-active-underline-color:
+ * tabset-tab-selected-background-color:
+ * tabset-tab-selected-text-color:
+ * tabset-tab-selected-underline-color:
  * tabset-tab-focus-background-color:
  * tabset-tab-focus-text-color:
  * tabset-tab-focus-underline-color:
@@ -276,9 +276,9 @@ export class NbTabComponent {
  * tabset-control-tab-background-color:
  * tabset-control-tab-text-color:
  * tabset-control-tab-underline-color:
- * tabset-control-tab-active-background-color:
- * tabset-control-tab-active-text-color:
- * tabset-control-tab-active-underline-color:
+ * tabset-control-tab-selected-background-color:
+ * tabset-control-tab-selected-text-color:
+ * tabset-control-tab-selected-underline-color:
  * tabset-control-tab-focus-background-color:
  * tabset-control-tab-focus-text-color:
  * tabset-control-tab-focus-underline-color:

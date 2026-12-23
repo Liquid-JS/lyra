@@ -241,6 +241,66 @@ without the others. Fields show focus with their border instead.
 
 * * *
 
+## Renamed Theme Variables
+
+In Lyra, `active` is the pressed state, as CSS `:active` (e.g. `button-filled-primary-active-background-color`), and
+`selected` is the current or chosen item, as `aria-selected` and a menu item's `selected` say. The variables below said
+`active` for the current item, and are now `selected`:
+
+| Old name                                           | New name                                             |
+| -------------------------------------------------- | ---------------------------------------------------- |
+| `menu-item-active-background-color`                | `menu-item-selected-background-color`                |
+| `menu-item-active-text-color`                      | `menu-item-selected-text-color`                      |
+| `menu-item-icon-active-color`                      | `menu-item-icon-selected-color`                      |
+| `menu-item-active-indicator-width`                 | `menu-item-selected-indicator-width`                 |
+| `menu-item-active-indicator-color`                 | `menu-item-selected-indicator-color`                 |
+| `menu-submenu-item-active-background-color`        | `menu-submenu-item-selected-background-color`        |
+| `menu-submenu-item-active-border-color`            | `menu-submenu-item-selected-border-color`            |
+| `menu-submenu-item-active-text-color`              | `menu-submenu-item-selected-text-color`              |
+| `menu-submenu-item-icon-active-color`              | `menu-submenu-item-icon-selected-color`              |
+| `menu-submenu-item-active-hover-background-color`  | `menu-submenu-item-selected-hover-background-color`  |
+| `menu-submenu-item-active-hover-border-color`      | `menu-submenu-item-selected-hover-border-color`      |
+| `menu-submenu-item-active-hover-text-color`        | `menu-submenu-item-selected-hover-text-color`        |
+| `menu-submenu-item-icon-active-hover-color`        | `menu-submenu-item-icon-selected-hover-color`        |
+| `sidebar-menu-item-active-background-color`        | `sidebar-menu-item-selected-background-color`        |
+| `sidebar-menu-item-active-text-color`              | `sidebar-menu-item-selected-text-color`              |
+| `tabset-tab-active-background-color`               | `tabset-tab-selected-background-color`               |
+| `tabset-tab-active-text-color`                     | `tabset-tab-selected-text-color`                     |
+| `tabset-tab-active-underline-color`                | `tabset-tab-selected-underline-color`                |
+| `tabset-control-tab-active-background-color`       | `tabset-control-tab-selected-background-color`       |
+| `tabset-control-tab-active-text-color`             | `tabset-control-tab-selected-text-color`             |
+| `tabset-control-tab-active-underline-color`        | `tabset-control-tab-selected-underline-color`        |
+| `route-tabset-tab-active-background-color`         | `route-tabset-tab-selected-background-color`         |
+| `route-tabset-tab-active-text-color`               | `route-tabset-tab-selected-text-color`               |
+| `route-tabset-tab-active-underline-color`          | `route-tabset-tab-selected-underline-color`          |
+| `route-tabset-control-tab-active-background-color` | `route-tabset-control-tab-selected-background-color` |
+| `route-tabset-control-tab-active-text-color`       | `route-tabset-control-tab-selected-text-color`       |
+| `route-tabset-control-tab-active-underline-color`  | `route-tabset-control-tab-selected-underline-color`  |
+| `toc-active-text-color`                            | `toc-selected-text-color`                            |
+| `toc-active-border-color`                          | `toc-selected-border-color`                          |
+| `timepicker-cell-active-background-color`          | `timepicker-cell-selected-background-color`          |
+| `timepicker-cell-active-text-color`                | `timepicker-cell-selected-text-color`                |
+| `stepper-step-active-text-color`                   | `stepper-step-selected-text-color`                   |
+| `stepper-step-index-active-border-color`           | `stepper-step-index-selected-border-color`           |
+| `page-indicator-active-dot-width`                  | `page-indicator-selected-dot-width`                  |
+| `page-indicator-<status>-active-color`             | `page-indicator-<status>-selected-color`             |
+
+The old names keep working until the next major version, with a warning that names the new one:
+
+-   In a theme's map, a value under an old name moves to the new one, unless the map gives the new one too; a value
+    that names an old variable names the new one.
+-   `nb-theme(<old name>)` in your styles reads the new variable.
+-   `var(--<old name>)` in CSS reads the new variable's value: every theme has the old names, following the new ones.
+
+Set the new names: an old name set as a CSS variable in a part of the page, e.g.
+`nb-sidebar { --menu-item-active-text-color: red }`, changes nothing, as the components read the new one. The map is
+`$nb-renamed-variables` in `@liquid-js/lyr-core/styles/theming`.
+
+The current items' `active` class and `nb-tab`'s `active` input are `selected` too, the old ones deprecated alike; see
+[Override Component Styles](theme/customization/override-component-styles).
+
+* * *
+
 ## Related Articles
 
 -   [Enable Theme Customization](theme/customization/enable-customizable-theme)

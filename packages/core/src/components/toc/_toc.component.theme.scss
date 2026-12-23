@@ -36,8 +36,8 @@
             }
 
             &.active {
-                color: nb-theme(toc-active-text-color);
-                border-inline-start-color: nb-theme(toc-active-border-color);
+                color: nb-theme(toc-selected-text-color);
+                border-inline-start-color: nb-theme(toc-selected-border-color);
             }
         }
 

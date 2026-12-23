@@ -79,8 +79,8 @@ export interface NbTocEntry {
  * toc-border-color:
  * toc-hover-text-color:
  * toc-focus-text-color:
- * toc-active-text-color:
- * toc-active-border-color:
+ * toc-selected-text-color:
+ * toc-selected-border-color:
  * toc-outline-width:
  * toc-outline-color:
  * toc-border-radius:

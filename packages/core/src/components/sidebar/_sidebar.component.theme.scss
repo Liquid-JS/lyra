@@ -265,18 +265,18 @@
         --menu-item-icon-hover-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
         --menu-item-focus-background-color: #{nb-theme(sidebar-menu-item-focus-background-color)};
         --menu-submenu-item-focus-background-color: #{nb-theme(sidebar-menu-item-focus-background-color)};
-        --menu-item-active-background-color: #{nb-theme(sidebar-menu-item-active-background-color)};
-        --menu-item-active-text-color: #{nb-theme(sidebar-menu-item-active-text-color)};
-        --menu-item-active-indicator-color: #{nb-theme(sidebar-menu-item-highlight-color)};
-        --menu-item-icon-active-color: #{nb-theme(sidebar-menu-item-active-text-color)};
+        --menu-item-selected-background-color: #{nb-theme(sidebar-menu-item-selected-background-color)};
+        --menu-item-selected-text-color: #{nb-theme(sidebar-menu-item-selected-text-color)};
+        --menu-item-selected-indicator-color: #{nb-theme(sidebar-menu-item-highlight-color)};
+        --menu-item-icon-selected-color: #{nb-theme(sidebar-menu-item-selected-text-color)};
         --menu-item-divider-color: #{nb-theme(sidebar-menu-item-divider-color)};
         --menu-divider-color: #{nb-theme(sidebar-menu-item-divider-color)};
         --menu-submenu-text-color: #{nb-theme(sidebar-menu-submenu-text-color)};
         --menu-submenu-item-hover-text-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
         --menu-submenu-item-icon-hover-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
-        --menu-submenu-item-active-text-color: #{nb-theme(sidebar-menu-item-active-text-color)};
-        --menu-submenu-item-icon-active-color: #{nb-theme(sidebar-menu-item-active-text-color)};
-        --menu-submenu-item-active-hover-text-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
-        --menu-submenu-item-icon-active-hover-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
+        --menu-submenu-item-selected-text-color: #{nb-theme(sidebar-menu-item-selected-text-color)};
+        --menu-submenu-item-icon-selected-color: #{nb-theme(sidebar-menu-item-selected-text-color)};
+        --menu-submenu-item-selected-hover-text-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
+        --menu-submenu-item-icon-selected-hover-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
     }
 }
