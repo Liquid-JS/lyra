@@ -80,9 +80,7 @@ export class NbToastrConfig {
      */
     toastClass = ''
     /**
-     * Has no effect at present: the toast shows its `icon` whenever there is one, and `icon: ''` leaves it out.
-     *
-     * @control none
+     * Shows the toast's icon; `false` leaves it out, as `icon: ''` does, and lays the toast out without it.
      */
     hasIcon = true
     /**

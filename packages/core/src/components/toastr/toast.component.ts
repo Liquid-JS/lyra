@@ -218,13 +218,10 @@ export class NbToastComponent implements OnInit, OnDestroy {
 
     readonly icon = computed<string | NbIconConfig>(() => this.toast().config.icon)
 
+    /** Whether the toast shows an icon: unless `hasIcon` is off, or its icon is `''` or a config without a name. */
     readonly hasIcon = computed(() => {
         const icon = this.icon()
-        if (typeof icon === 'string') {
-            return true
-        }
-
-        return !!(icon && (icon as NbIconConfig).icon)
+        return this.toast().config.hasIcon !== false && !!(typeof icon === 'string' ? icon : icon?.icon)
     })
 
     readonly customIcon = computed(() => !!this.icon())

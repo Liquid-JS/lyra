@@ -300,7 +300,8 @@ export class NbToastrContainerRegistry {
  * default.
  * @stacked-example(Prevent duplicates behaviour , toastr/toastr-limit.component)
  *
- * `icon` - a custom icon, by name or config; the status's icon by default, and `''` for none.
+ * `icon` - a custom icon, by name or config; the status's icon by default. `hasIcon: false`, or `icon: ''`, leaves
+ * it out.
  * @stacked-example(Has icon, toastr/toastr-icon.component)
  *
  * `actions` - buttons under the message, e.g. to undo what the toast tells about. The toast closes after an action

@@ -10,6 +10,7 @@ import {
     NbGlobalLogicalPosition,
     NbGlobalPhysicalPosition,
     NbToast,
+    NbToastRef,
     NbToastrConfig,
     NB_TOASTR_CONFIG,
     NbOverlayService,
@@ -128,6 +129,28 @@ describe('toastr-component', () => {
         const message = toast.querySelector('.message')
         expect(message?.hasAttribute('dir')).toBe(false)
         expect(message?.querySelector('[dir="auto"]')?.textContent).toBe('Your changes were saved.')
+    })
+
+    it('should lay a toast out without an icon where it has none or hasIcon is off', () => {
+        const refs = new Array<NbToastRef | undefined>()
+        const show = (toastClass: string, config: Partial<NbToastrConfig>) =>
+            refs.push(fixture.componentInstance.showToastWithConfig({ toastClass, status: 'success', ...config }))
+        show('with-icon', {})
+        show('empty-icon', { icon: '' })
+        show('empty-config', { icon: { icon: '' } })
+        show('icon-off', { hasIcon: false })
+        show('custom-off', { hasIcon: false, icon: { icon: 'checkmark-outline', pack: 'essentials' } })
+        fixture.detectChanges()
+
+        const toast = query('nb-toast.with-icon')
+        expect(toast.classList).toContain('has-icon')
+        expect(toast.querySelector('.icon-container nb-icon')).not.toBeNull()
+        for (const name of ['empty-icon', 'empty-config', 'icon-off', 'custom-off']) {
+            const without = query(`nb-toast.${name}`)
+            expect(without.classList, name).not.toContain('has-icon')
+            expect(without.querySelector('.icon-container'), name).toBeNull()
+        }
+        refs.forEach((ref) => ref?.close())
     })
 
     it('should not render a close button by default', () => {
