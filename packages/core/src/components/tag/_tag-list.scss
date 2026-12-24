@@ -69,10 +69,10 @@
 
         @each $size in nb-get-sizes() {
             &.size-#{$size} {
-                padding: nb-theme(tag-list-with-input-#{$size}-padding);
-
-                // Its text and tags start where a field's text does.
-                padding-inline: nb-theme(input-#{$size}-padding);
+                // Its text and tags start where a field's text does: the field's padding, whether one value or a block
+                // and an inline one, with the tag list's own above and below.
+                padding: nb-theme(input-#{$size}-padding);
+                padding-block: nb-theme(tag-list-with-input-#{$size}-padding);
 
                 // At least as tall as the fields of its size; rows of tags make it taller.
                 min-height: nb-theme(control-#{$size}-height);
