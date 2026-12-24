@@ -1,0 +1,25 @@
+// The KDE look's light theme with the layout's and the sidebar's styles and the look's structure CSS, and an app's own
+// values for the parts it restyles, set on them with plain rules.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-native/styles/kde";
+
+$nb-themes: nb-register-theme(kde.nb-kde-theme(), kde, default);
+
+@include nb-install {
+    @include globals.nb-theme-global((layout, sidebar));
+}
+
+@include kde.nb-kde-look;
+
+nb-sidebar.own {
+    --sidebar-header-padding: 0;
+    --sidebar-header-divider-width: 0;
+    --sidebar-header-height: auto;
+}
+
+nb-page-header-outlet.own {
+    --page-header-title-text-font-size: 0.833125rem;
+    --page-header-title-text-font-weight: 700;
+}

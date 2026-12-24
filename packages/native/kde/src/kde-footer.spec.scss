@@ -1,0 +1,15 @@
+// The KDE look's themes, light and dark, with the layout's styles and the look's structure CSS.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-native/styles/kde";
+
+$nb-themes: nb-register-theme(kde.nb-kde-theme(), kde, default);
+$nb-themes: nb-register-theme(kde.nb-kde-theme((), dark), kde-dark, dark);
+
+@include nb-install {
+    @include globals.nb-theme-global((layout));
+}
+
+@include kde.nb-kde-look;

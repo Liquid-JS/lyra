@@ -1,0 +1,13 @@
+// The KDE look's light theme with the menu's and the badge's styles and the look's structure CSS.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-native/styles/kde";
+
+$nb-themes: nb-register-theme(kde.nb-kde-theme(), kde, default);
+
+@include nb-install {
+    @include globals.nb-theme-global((menu, badge));
+}
+
+@include kde.nb-kde-look;

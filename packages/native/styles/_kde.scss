@@ -1,0 +1,838 @@
+// The KDE look: Plasma's Breeze style as Kirigami apps show it, its themes, light and dark, and the structure CSS no
+// theme variable covers.
+@use "sass:color";
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+@use "looks";
+@use "kde/structure";
+
+/// Plasma's default font, Noto Sans, then the browser's system font, which on Plasma is the font the user picked.
+$system-font: ("Noto Sans", system-ui, sans-serif);
+
+/// The surfaces a brand can put its colour on: `header`, the toolbar's band (and a phone's tab bar), and `sidebar`.
+$brand-surfaces: (header, sidebar);
+
+// Breeze's colour sets, light (Breeze) and dark (Breeze Dark): the window's background, a view's (lists, fields,
+// cards), a button's, the header's (toolbars), the text's, normal and inactive, and the complementary set's (tooltips).
+$-schemes: (
+    light: (
+        window: #eff0f1,
+        view: #ffffff,
+        view-alternate: #f7f7f7,
+        button: #fcfcfc,
+        header: #dee0e2,
+        text: #232629,
+        inactive: #707d8a,
+        complementary: #2a2e32,
+        complementary-text: #fcfcfc,
+        scrim: rgb(0, 0, 0, 0.3),
+        shadow: rgb(0, 0, 0, 0.22),
+    ),
+    dark: (
+        window: #202326,
+        view: #141618,
+        view-alternate: #1d1f22,
+        button: #292c30,
+        header: #2a2e32,
+        text: #fcfcfc,
+        inactive: #a1a9b1,
+        complementary: #31363b,
+        complementary-text: #fcfcfc,
+        scrim: rgb(0, 0, 0, 0.45),
+        shadow: rgb(0, 0, 0, 0.5),
+    ),
+);
+
+// Breeze's status colours, the same in both schemes: positive, information, neutral and negative.
+$-statuses: (
+    success: #27ae60,
+    info: #3daee9,
+    warning: #f67400,
+    danger: #da4453,
+);
+
+// Breeze measures in pixels at 96 dpi; the theme in rem.
+@function -rem($px) {
+    @return math.div($px, 16) * 1rem;
+}
+
+// Breeze's derived colours: frames and separators are the text mixed into the surface they're on, highlights the
+// accent mixed into it.
+@function -roles($scheme, $highlight) {
+    $c: map.get($-schemes, $scheme);
+    $text: map.get($c, text);
+    @return map.merge(
+        $c,
+        (
+            highlight: $highlight,
+            // A button's and a field's frame.
+            frame: color.mix($text, map.get($c, button), 20%),
+            field-frame: color.mix($text, map.get($c, view), 20%),
+            // A separator, and the stronger one under a toolbar.
+            separator: color.mix($text, map.get($c, window), 18%),
+            header-separator: color.mix($text, map.get($c, header), 22%),
+            // A tool button pressed, or with its menu open.
+            pressed: color.mix($text, map.get($c, window), 20%),
+            // The switch's track, off and on.
+            track: color.mix($text, map.get($c, button), 12%),
+            track-on: color.mix($highlight, map.get($c, button), 55%),
+            // Highlights: the accent at 30 % over the surface, outlined in it.
+            hover: color.mix($highlight, map.get($c, view), 30%),
+            hover-line: color.mix($highlight, map.get($c, view), 80%),
+            menu-hover: color.mix($highlight, map.get($c, window), 30%),
+            // The default button: the accent at 20 % over a button, outlined at 60 %.
+            default: color.mix($highlight, map.get($c, button), 20%),
+            default-line: color.mix($highlight, map.get($c, button), 60%),
+            // A checked box or radio, or a pressed button.
+            checked: color.mix($highlight, map.get($c, button), 30%),
+        )
+    );
+}
+
+// A button appearance's colours in a status, in each state: at rest, with the focus (the accent's line), under the
+// pointer, pressed and disabled.
+@function -button($appearance, $status, $colors) {
+    $prefix: button-#{$appearance}-#{$status};
+    $rest: map.get($colors, rest);
+    $text: map.get($colors, text);
+    @return (
+        #{$prefix}-background-color: $rest,
+        #{$prefix}-border-color: map.get($colors, border),
+        #{$prefix}-text-color: $text,
+        #{$prefix}-focus-background-color: $rest,
+        #{$prefix}-focus-border-color: color-primary-default,
+        #{$prefix}-focus-text-color: $text,
+        #{$prefix}-hover-background-color: $rest,
+        #{$prefix}-hover-border-color: color-primary-default,
+        #{$prefix}-hover-text-color: $text,
+        #{$prefix}-active-background-color: map.get($colors, active),
+        #{$prefix}-active-border-color: color-primary-default,
+        #{$prefix}-active-text-color: $text,
+        #{$prefix}-disabled-background-color: map.get($colors, disabled),
+        #{$prefix}-disabled-border-color: map.get($colors, disabled-border),
+        #{$prefix}-disabled-text-color: text-disabled-color,
+    );
+}
+
+// The buttons: `filled` and `outline` are Breeze's push button, `filled` primary its default button, `ghost` its tool
+// button. Breeze has no destructive button: danger keeps its kind's frame, with the negative colour's text. A ghost
+// `control` button is for a coloured surface, so its text is the control colour and it's pressed in a light tint.
+@function -buttons($r) {
+    $push: (
+        rest: map.get($r, button),
+        border: map.get($r, frame),
+        active: map.get($r, checked),
+        disabled: map.get($r, window),
+        disabled-border: map.get($r, separator),
+    );
+    $tool: (
+        rest: transparent,
+        border: transparent,
+        active: map.get($r, pressed),
+        disabled: transparent,
+        disabled-border: transparent,
+    );
+    $texts: (
+        basic: text-basic-color,
+        primary: text-primary-color,
+        danger: text-danger-color,
+        control: text-basic-color,
+    );
+    $buttons: ();
+    @each $status, $text in $texts {
+        @each $appearance in (filled, outline) {
+            $buttons: map.merge($buttons, -button($appearance, $status, map.set($push, text, $text)));
+        }
+        @if $status != control {
+            $buttons: map.merge($buttons, -button(ghost, $status, map.set($tool, text, $text)));
+        }
+    }
+    $buttons: map.merge(
+        $buttons,
+        -button(ghost, control, map.merge($tool, (active: color-control-transparent-active, text: text-control-color)))
+    );
+    $default: map.merge(
+        $push,
+        (
+            rest: map.get($r, default),
+            border: map.get($r, default-line),
+            text: text-basic-color,
+        )
+    );
+    @return map.merge($buttons, -button(filled, primary, $default));
+}
+
+// Check boxes', radios' and switches' colours in a status: Breeze's frame at rest, the accent's line under the pointer
+// and with the focus, the accent's tint and line when checked.
+@function -checks($r, $status) {
+    $button: map.get($r, button);
+    $checked: map.get($r, checked);
+    $track: map.get($r, track);
+    $track-on: map.get($r, track-on);
+    $c: checkbox-#{$status};
+    $o: radio-#{$status};
+    $t: toggle-#{$status};
+    $theme: (
+        #{$c}-checked-checkmark-color: text-basic-color,
+        #{$c}-indeterminate-checkmark-color: text-basic-color,
+        #{$c}-disabled-checkmark-color: text-disabled-color,
+        #{$c}-disabled-checked-background-color: transparent,
+        #{$c}-disabled-checked-border-color: border-basic-color-4,
+        #{$o}-inner-circle-color: text-basic-color,
+        #{$o}-focus-inner-circle-color: text-basic-color,
+        #{$o}-hover-inner-circle-color: text-basic-color,
+        #{$o}-active-inner-circle-color: text-basic-color,
+        #{$t}-background-color: $track,
+        #{$t}-border-color: map.get($r, frame),
+        #{$t}-checked-background-color: $track-on,
+        #{$t}-checked-border-color: color-primary-default,
+        #{$t}-switcher-background-color: $button,
+        #{$t}-checked-switcher-background-color: $button,
+    );
+    @each $state in (focus, hover, active) {
+        $theme: map.merge(
+            $theme,
+            (
+                #{$t}-#{$state}-background-color: $track,
+                #{$t}-#{$state}-border-color: color-primary-default,
+                #{$t}-#{$state}-checked-background-color: $track-on,
+                #{$t}-#{$state}-checked-border-color: color-primary-default,
+            )
+        );
+    }
+    @each $control in ($c, $o) {
+        $theme: map.merge(
+            $theme,
+            (
+                #{$control}-background-color: $button,
+                #{$control}-border-color: map.get($r, frame),
+                #{$control}-checked-background-color: $checked,
+                #{$control}-checked-border-color: color-primary-default,
+                #{$control}-active-background-color: $checked,
+            )
+        );
+        @each $state in (focus, hover, active) {
+            $theme: map.merge(
+                $theme,
+                (
+                    #{$control}-#{$state}-border-color: color-primary-default,
+                    #{$control}-#{$state}-checked-background-color: $checked,
+                    #{$control}-#{$state}-checked-border-color: color-primary-default,
+                )
+            );
+            @if $state != active {
+                $theme: map.set($theme, #{$control}-#{$state}-background-color, $button);
+            }
+        }
+    }
+    @return map.merge(
+        $theme,
+        (
+            #{$c}-indeterminate-background-color: $checked,
+            #{$c}-indeterminate-border-color: color-primary-default,
+        )
+    );
+}
+
+// Type: Noto Sans 10 pt (13.33 px) on an 18 px line, small text 8 pt; Kirigami's headings at 1.35, 1.2, 1.15 and 1.1
+// times the text, regular for a page's title and demibold below it.
+$-type: (
+    text-display-font-size: -rem(32),
+    text-display-font-weight: 400,
+    text-display-line-height: -rem(40),
+    text-heading-1-font-size: -rem(18),
+    text-heading-1-font-weight: 400,
+    text-heading-1-line-height: -rem(25),
+    text-heading-2-font-size: -rem(16),
+    text-heading-2-font-weight: 600,
+    text-heading-2-line-height: -rem(22),
+    text-heading-3-font-size: -rem(15.33),
+    text-heading-3-font-weight: 600,
+    text-heading-3-line-height: -rem(21),
+    text-heading-4-font-size: -rem(14.67),
+    text-heading-4-font-weight: 600,
+    text-heading-4-line-height: -rem(20),
+    text-heading-5-font-size: -rem(13.33),
+    text-heading-5-font-weight: 600,
+    text-heading-5-line-height: -rem(18),
+    text-heading-6-font-size: -rem(18),
+    text-heading-6-font-weight: 400,
+    text-heading-6-line-height: -rem(25),
+    text-subtitle-font-size: -rem(13.33),
+    text-subtitle-font-weight: 700,
+    text-subtitle-line-height: -rem(18),
+    text-subtitle-2-font-size: -rem(13.33),
+    text-subtitle-2-font-weight: 400,
+    text-subtitle-2-line-height: -rem(18),
+    text-paragraph-font-size: -rem(13.33),
+    text-paragraph-line-height: -rem(18),
+    text-paragraph-2-font-size: -rem(13.33),
+    text-paragraph-2-line-height: -rem(18),
+    text-label-font-size: -rem(13.33),
+    text-label-font-weight: 400,
+    text-label-line-height: -rem(18),
+    text-caption-font-size: -rem(10.67),
+    text-caption-line-height: -rem(14),
+    text-caption-2-font-size: -rem(10.67),
+    text-caption-2-font-weight: 400,
+    text-caption-2-line-height: -rem(14),
+    text-button-font-weight: 400,
+    // Dialog titles, the look's own: Kirigami's level 1 heading, 18 px and regular, in the display font, apart from
+    // the app's headings.
+    kde-dialog-title-font-family: font-family-secondary,
+    kde-dialog-title-font-size: -rem(18),
+    kde-dialog-title-font-weight: 400,
+    kde-dialog-title-line-height: -rem(25),
+    badge-text-font-size: -rem(10.67),
+    badge-text-line-height: -rem(14),
+    input-medium-text-font-weight: 400,
+    select-text-font-family: text-paragraph-font-family,
+    select-medium-text-font-weight: 400,
+    option-text-font-family: text-paragraph-font-family,
+    option-medium-text-font-weight: 400,
+    menu-text-font-size: -rem(13.33),
+    menu-text-font-weight: 400,
+    menu-text-line-height: -rem(18),
+    list-item-title-font-family: text-paragraph-font-family,
+    list-item-title-font-size: -rem(13.33),
+    list-item-title-font-weight: 400,
+    list-item-title-line-height: -rem(18),
+    list-item-description-font-size: -rem(10.67),
+    list-item-description-line-height: -rem(14),
+    checkbox-text-font-family: text-paragraph-font-family,
+    checkbox-medium-text-font-weight: 400,
+    radio-text-font-family: text-paragraph-font-family,
+    radio-medium-text-font-weight: 400,
+    toggle-text-font-family: text-paragraph-font-family,
+    toggle-medium-text-font-weight: 400,
+    tabset-tab-text-font-family: text-paragraph-font-family,
+    tabset-tab-text-font-weight: 400,
+    tabset-tab-text-transform: none,
+    route-tabset-tab-text-font-family: text-paragraph-font-family,
+    route-tabset-tab-text-font-weight: 400,
+    route-tabset-tab-text-transform: none,
+    route-tabset-bar-tab-text-font-weight: 400,
+    button-text-transform: none,
+    card-header-text-font-size: -rem(13.33),
+    card-header-text-font-weight: 700,
+    card-header-text-line-height: -rem(18),
+    page-header-title-text-font-family: font-family-primary,
+    page-header-title-text-font-size: -rem(18),
+    page-header-title-text-font-weight: 400,
+    page-header-title-text-line-height: -rem(25),
+    alert-text-font-size: -rem(13.33),
+    alert-text-font-weight: 400,
+    alert-text-line-height: -rem(18),
+    // An inline message's title bold, as KDE's titles are in the text's size; its type's icon smallMedium, 22 px.
+    alert-title-text-font-weight: 700,
+    alert-icon-size: -rem(22),
+    calendar-text-font-size: -rem(13.33),
+    calendar-text-font-weight: 400,
+    calendar-text-line-height: -rem(18),
+    calendar-navigation-title-text-font-weight: 700,
+    calendar-weekday-text-font-size: -rem(13.33),
+    calendar-weekday-text-font-weight: 400,
+    calendar-weekday-text-line-height: -rem(18),
+    toastr-text-font-size: -rem(13.33),
+    toastr-text-line-height: -rem(18),
+    toastr-title-text-font-size: -rem(13.33),
+    toastr-title-text-font-weight: 700,
+    toastr-title-text-line-height: -rem(18),
+);
+
+// Sizes: Breeze's 5 px corners and 32 px controls with the text 8 px in, Kirigami's spacing (4, 6, 8 px and its 18 px
+// grid unit), 16 px check boxes and an 18 px switch knob over a 12 px track.
+$-sizes: (
+    border-radius: -rem(5),
+    outline-width: 1px,
+    scrollbar-width: -rem(8),
+    button-filled-border-width: 1px,
+    button-outline-border-width: 1px,
+    button-ghost-border-width: 1px,
+    button-outline-focus-inset-shadow-length: 0,
+    button-ghost-focus-inset-shadow-length: 0,
+    button-filled-small-padding: 0 -rem(9),
+    button-outline-small-padding: 0 -rem(9),
+    button-ghost-small-padding: 0 -rem(7),
+    button-ghost-tiny-padding: 0 -rem(5),
+    // 16 px icons; icon-only buttons are square, as Breeze's icon-only tool buttons.
+    button-tiny-icon-offset: -rem(4),
+    button-small-icon-offset: -rem(4),
+    button-medium-icon-offset: -rem(6),
+    button-large-icon-offset: -rem(8),
+    button-giant-icon-offset: -rem(8),
+    button-group-segmented-padding: 0,
+    // A field as wide at small, Breeze's regular size, as Lyra's is at medium.
+    input-small-width: 13rem,
+    input-tiny-max-width: none,
+    input-small-max-width: none,
+    input-medium-max-width: none,
+    input-large-max-width: none,
+    input-giant-max-width: none,
+    select-tiny-max-width: none,
+    select-small-max-width: none,
+    select-medium-max-width: none,
+    select-large-max-width: none,
+    select-giant-max-width: none,
+    context-menu-border-width: 1px,
+    context-menu-min-width: -rem(152),
+    context-menu-max-width: -rem(320),
+    menu-dropdown-padding: -rem(4),
+    menu-item-border-radius: -rem(3),
+    menu-item-padding: -rem(6) -rem(10),
+    menu-item-icon-width: 1rem,
+    menu-item-icon-end-margin: -rem(8),
+    menu-item-selected-indicator-width: 0,
+    menu-item-divider-width: 0,
+    menu-divider-margin: -rem(4) -rem(4),
+    menu-submenu-start-padding: -rem(28),
+    sidebar-width: -rem(220),
+    sidebar-padding: -rem(4),
+    // Kirigami's drawer: items 4 px in with 5 px corners and 8 px between them.
+    sidebar-menu-item-padding: -rem(5) -rem(9),
+    sidebar-menu-item-border-radius: -rem(5),
+    sidebar-menu-items-padding: -rem(7) -rem(4),
+    sidebar-menu-items-gap: -rem(8),
+    sidebar-shadow: none,
+    sidebar-header-height: -rem(46),
+    sidebar-footer-height: -rem(46),
+    layout-padding: -rem(18),
+    layout-medium-padding: -rem(18),
+    layout-small-padding: -rem(12),
+    header-height: -rem(46),
+    header-padding: 0 -rem(18),
+    header-safe-area-overlap: -rem(18),
+    footer-padding: 0,
+    page-header-padding: 0 0 -rem(12),
+    card-padding: -rem(12) -rem(16),
+    card-actions-gap: -rem(6),
+    list-item-divider-width: 0,
+    list-item-padding: -rem(7) -rem(10),
+    list-item-gap: -rem(8),
+    list-item-actions-gap: -rem(4),
+    list-item-padding-inline: -rem(8),
+    user-picture-box-border-width: 0,
+    user-medium-height: -rem(32),
+    user-medium-width: -rem(32),
+    user-medium-initials-text-font-size: -rem(13.33),
+    user-small-height: -rem(22),
+    user-small-width: -rem(22),
+    user-small-initials-text-font-size: -rem(10.67),
+    checkbox-border-radius: -rem(3),
+    checkbox-text-space: -rem(6),
+    radio-text-padding: -rem(6),
+    radio-label-padding: -rem(4) 0,
+    toggle-medium-switcher-icon-size: 0,
+    tabset-tab-padding: -rem(7) -rem(12),
+    tabset-tab-underline-width: -rem(2),
+    tabset-content-padding: -rem(8) 0,
+    calendar-day-cell-width: -rem(32),
+    calendar-day-cell-height: -rem(32),
+    calendar-month-cell-width: -rem(64),
+    route-tabset-bar-tab-icon-size: -rem(22),
+    alert-padding: -rem(8) -rem(12),
+    tooltip-padding: -rem(4) -rem(8),
+    // Progress: Breeze rounds a bar's ends, so a ring's arc has round ends too.
+    progress-bar-ring-line-cap: round,
+    // Breeze's ProgressBar_Thickness, 6px, at small, the look's control size; Lyra's 2px steps from there.
+    progress-bar-tiny-line-thickness: -rem(4),
+    progress-bar-small-line-thickness: -rem(6),
+    progress-bar-medium-line-thickness: -rem(8),
+    progress-bar-large-line-thickness: -rem(10),
+    progress-bar-giant-line-thickness: -rem(12),
+    // Forms: Kirigami's FormLayout, labels beside the fields and aligned to their end, the form centred; 4 px between
+    // rows, 8 px between a label and its field; labels above the fields when the two columns don't fit.
+    form-layout-label-position: start,
+    form-layout-label-text-align: end,
+    form-layout-label-width: auto,
+    form-layout-max-width: 30rem,
+    form-layout-margin-inline: auto,
+    form-layout-row-gap: -rem(4),
+    form-layout-column-gap: -rem(8),
+    form-layout-stack-width: 20rem,
+    // Empty states: Kirigami's PlaceholderMessage, a 96 px icon, a primary heading (135 % of the text, demibold) and
+    // the explanation 8 px apart, the action 18 px further down; 16 px around, as its examples leave.
+    empty-state-padding: -rem(16),
+    empty-state-icon-size: -rem(96),
+    empty-state-icon-gap: -rem(8),
+    empty-state-title-font-family: font-family-primary,
+    empty-state-title-font-size: -rem(18),
+    empty-state-title-font-weight: 600,
+    empty-state-title-line-height: -rem(24),
+    empty-state-text-gap: -rem(8),
+    empty-state-actions-margin: -rem(26),
+    // Menus: a shortcut at the end of its item, 16 px after its text at least, in the item's own type.
+    menu-item-shortcut-text-font-size: -rem(13.33),
+    menu-item-shortcut-text-font-weight: 400,
+    menu-item-shortcut-start-margin: -rem(16),
+    // Toasts: Kirigami's passive notification, as wide as its text up to 450 px or two thirds of the window, 4 px
+    // apart; its text wraps beside its action, and it rises as it fades in.
+    toastr-padding: -rem(8),
+    toastr-border-width: 0,
+    toastr-width: fit-content,
+    toastr-max-width: min(28.125rem, 66.6667vw),
+    toastr-margin: -rem(2),
+    toastr-actions-position: end,
+    toastr-animation: rise,
+);
+
+// Breeze's regular controls, 32 px tall with the normal font, at small, and the other sizes a step smaller or larger
+// as Lyra's are, so medium is as tall as Lyra's; check boxes and radios 16 px and switches 34 × 10 at small.
+$-sizes: map.merge(
+    $-sizes,
+    looks.nb-look-sizes(
+        $heights: (24, 32, 40, 48, 56),
+        $insets: (6, 8, 10, 10, 12),
+        $text: (12, 13.33, 15, 15, 18),
+        $lines: (16, 18, 20, 20, 24),
+        $icons: (14, 16, 20, 22, 24),
+        $regular: small
+    )
+);
+$-sizes: map.merge($-sizes, looks.nb-sized-controls($checkbox: 20, $radio: 20, $toggle: (42, 14, 25)));
+$-sizes: map.merge($-sizes, looks.nb-compact-tags());
+
+// Motion: Kirigami's durations, 100 ms for states and menus (a fade, no slide), 200 ms for dialogs (a fade as they rise
+// 36 px) and pages (a Kirigami layer: rising half its height as it fades in, sinking as it leaves); sections switch at
+// once.
+$-motion: (
+    state-transition-duration: 100ms,
+    state-transition-timing-function: ease-out,
+    overlay-enter-animation-duration: 100ms,
+    overlay-enter-animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1),
+    overlay-leave-animation-duration: 100ms,
+    overlay-leave-animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1),
+    overlay-hidden-transform: none,
+    overlay-backdrop-transition-duration: 200ms,
+    dialog-enter-animation-duration: 200ms,
+    dialog-enter-animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1),
+    dialog-leave-animation-duration: 200ms,
+    dialog-leave-animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1),
+    dialog-hidden-transform: translateY(-rem(36)),
+    toastr-enter-animation-duration: 200ms,
+    toastr-enter-animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1),
+    toastr-leave-animation-duration: 200ms,
+    toastr-leave-animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0),
+    tooltip-enter-animation-duration: 100ms,
+    tooltip-leave-animation-duration: 100ms,
+    page-transition: rise,
+    page-transition-duration: 200ms,
+    page-transition-easing: cubic-bezier(0.33, 1, 0.68, 1),
+    page-transition-fade-duration: 200ms,
+    page-transition-rise-offset: 50%,
+);
+
+// The colours, from Breeze's roles.
+@function -colors($r) {
+    $text: map.get($r, text);
+    $view: map.get($r, view);
+    $window: map.get($r, window);
+    $button: map.get($r, button);
+    $frame: map.get($r, frame);
+    $separator: map.get($r, separator);
+    $menu-hover: map.get($r, menu-hover);
+    $hover: map.get($r, hover);
+    $shadow: 0 -rem(2) -rem(8) map.get($r, shadow);
+    @return (
+        // Neutrals: surfaces from the view's to the header's, frames, and the text's tints.
+        color-basic-transparent-100: rgb($text, 0.04),
+        color-basic-transparent-200: rgb($text, 0.08),
+        color-basic-transparent-300: rgb($text, 0.12),
+        color-basic-transparent-400: rgb($text, 0.18),
+        color-basic-transparent-500: rgb($text, 0.24),
+        color-basic-transparent-600: rgb($text, 0.36),
+        background-basic-color-1: $view,
+        background-basic-color-2: map.get($r, view-alternate),
+        background-basic-color-3: $window,
+        background-basic-color-4: map.get($r, header),
+        border-basic-color-1: $view,
+        border-basic-color-2: map.get($r, view-alternate),
+        border-basic-color-3: $separator,
+        border-basic-color-4: map.get($r, field-frame),
+        border-basic-color-5: $frame,
+        background-alternative-color-1: map.get($r, complementary),
+        background-alternative-color-2: map.get($r, complementary),
+        background-alternative-color-3: map.get($r, complementary),
+        background-alternative-color-4: map.get($r, complementary),
+        text-basic-color: $text,
+        text-heading-color: text-basic-color,
+        text-alternate-color: map.get($r, complementary-text),
+        text-hint-color: map.get($r, inactive),
+        // A placeholder message's icon and text: the text's colour at 75 %, whole with an action (see the structure).
+        empty-state-icon-color: rgb($text, 0.75),
+        empty-state-title-text-color: rgb($text, 0.75),
+        empty-state-description-text-color: rgb($text, 0.75),
+        text-label-color: text-basic-color,
+        text-disabled-color: rgb($text, 0.45),
+        // The accent: Breeze's highlight doesn't change its colour; it tints at 30 % and outlines.
+        color-primary-hover: color-primary-default,
+        color-primary-focus: color-primary-default,
+        color-primary-active: color-primary-600,
+        color-primary-hover-border: color-primary-default,
+        color-primary-focus-border: color-primary-default,
+        color-primary-transparent-hover: rgb(map.get($r, highlight), 0.3),
+        color-primary-transparent-focus: rgb(map.get($r, highlight), 0.3),
+        color-primary-transparent-active: rgb(map.get($r, highlight), 0.45),
+        color-primary-transparent-default-border: color-primary-default,
+        color-primary-transparent-hover-border: color-primary-default,
+        color-primary-transparent-focus-border: color-primary-default,
+        color-primary-transparent-active-border: color-primary-default,
+        // Focus, shadows, separators, scroll bars and scrims.
+        outline-color: color-primary-default,
+        shadow: $shadow,
+        divider-color: border-basic-color-3,
+        scrollbar-color: rgb($text, 0.35),
+        scrollbar-background-color: transparent,
+        overlay-backdrop-background-color: map.get($r, scrim),
+        // The window: the toolbar's band on the header's colour over a line, the footer's under one, its divider
+        // none, pages on the window's colour, the sidebar on the view's, as Kirigami's drawer beside a page.
+        layout-background-color: $window,
+        layout-window-mode-background-color: $window,
+        header-background-color: map.get($r, header),
+        header-shadow: 0 1px 0 map.get($r, header-separator),
+        footer-background-color: map.get($r, header),
+        footer-shadow: 0 -1px 0 map.get($r, header-separator),
+        footer-divider-width: 0,
+        sidebar-background-color: $view,
+        sidebar-menu-item-hover-background-color: $hover,
+        sidebar-menu-item-focus-background-color: $hover,
+        sidebar-menu-item-selected-background-color: color-primary-default,
+        sidebar-menu-item-selected-text-color: text-control-primary-color,
+        sidebar-menu-item-icon-color: text-basic-color,
+        // Cards and windows: the view's colour in a 1 px frame.
+        card-background-color: $view,
+        card-border-color: $separator,
+        card-header-basic-background-color: $view,
+        card-divider-color: $separator,
+        window-border-color: $frame,
+        // Fields: the view's colour in a 1 px frame; the accent's line under the pointer and with the focus.
+        input-basic-background-color: $view,
+        input-basic-border-color: map.get($r, field-frame),
+        input-basic-hover-background-color: $view,
+        input-basic-hover-border-color: map.get($r, hover-line),
+        input-basic-focus-background-color: $view,
+        input-basic-focus-border-color: color-primary-default,
+        input-basic-focus-and-hover-background-color: $view,
+        input-basic-focus-and-hover-border-color: color-primary-default,
+        input-basic-disabled-background-color: $window,
+        input-basic-disabled-border-color: $separator,
+        input-basic-placeholder-text-color: text-hint-color,
+        // Combo boxes: a push button with a chevron.
+        select-outline-basic-background-color: $button,
+        select-outline-basic-border-color: $frame,
+        select-outline-basic-icon-color: text-basic-color,
+        select-outline-basic-hover-background-color: $button,
+        select-outline-basic-hover-border-color: color-primary-default,
+        select-outline-basic-focus-background-color: $button,
+        select-outline-basic-focus-border-color: color-primary-default,
+        select-outline-basic-focus-and-hover-background-color: $button,
+        select-outline-basic-focus-and-hover-border-color: color-primary-default,
+        select-outline-basic-open-border-color: color-primary-default,
+        select-outline-basic-disabled-background-color: $window,
+        select-outline-basic-disabled-border-color: $separator,
+        // Button groups: push buttons side by side, the pressed one with the accent's tint.
+        button-group-filled-button-basic-text-color: text-basic-color,
+        button-group-filled-basic-divider-color: $frame,
+        button-group-ghost-divider-color: transparent,
+        button-group-segmented-background-color: $button,
+        button-group-segmented-thumb-background-color: map.get($r, checked),
+        button-group-segmented-thumb-shadow: inset 0 0 0 1px color-primary-default,
+        // Popups: menus and combo lists on the window's colour in a 1 px frame with a soft shadow below; the item
+        // under the pointer tinted (and outlined by the structure CSS).
+        option-list-background-color: $window,
+        option-list-border-color: $frame,
+        option-list-shadow: $shadow,
+        option-list-adjacent-border-color: $frame,
+        option-background-color: transparent,
+        option-hover-background-color: $menu-hover,
+        option-focus-background-color: $menu-hover,
+        option-active-background-color: $menu-hover,
+        option-selected-background-color: $menu-hover,
+        option-selected-text-color: text-basic-color,
+        option-selected-hover-background-color: $menu-hover,
+        option-selected-hover-text-color: text-basic-color,
+        option-selected-focus-background-color: $menu-hover,
+        option-selected-focus-text-color: text-basic-color,
+        option-selected-active-background-color: $menu-hover,
+        option-selected-active-text-color: text-basic-color,
+        option-disabled-background-color: transparent,
+        context-menu-background-color: $window,
+        context-menu-border-color: $frame,
+        context-menu-shadow: $shadow,
+        popover-background-color: $window,
+        popover-border-color: $frame,
+        popover-shadow: $shadow,
+        // Menus: monochrome icons, the item under the pointer tinted, the current page solid in the accent.
+        menu-group-text-color: text-basic-color,
+        menu-item-hover-background-color: $menu-hover,
+        menu-item-hover-text-color: text-basic-color,
+        menu-item-icon-hover-color: text-basic-color,
+        menu-item-focus-background-color: $menu-hover,
+        menu-item-icon-color: text-basic-color,
+        menu-item-selected-background-color: color-primary-default,
+        menu-item-selected-text-color: text-control-primary-color,
+        menu-item-icon-selected-color: text-control-primary-color,
+        menu-item-checkmark-color: text-basic-color,
+        // A shortcut in the item's text colour at 70 %, as Breeze draws it.
+        menu-item-shortcut-text-color: rgb($text, 0.7),
+        menu-divider-color: $separator,
+        // Lists: no lines between rows; the row under the pointer tinted (and outlined by the structure CSS).
+        list-item-hover-background-color: $hover,
+        list-item-active-background-color: $hover,
+        // The selected row, solid in the accent as the current page in the sidebar: its description in the
+        // highlighted text's colour too, as a pressed row's.
+        list-item-selected-description-text-color: text-control-primary-color,
+        user-initials-basic-background-color: map.get($r, default),
+        user-initials-basic-text-color: text-basic-color,
+        // Tabs: the current tab marked by the accent's line.
+        tabset-tab-text-color: text-basic-color,
+        tabset-tab-selected-text-color: text-basic-color,
+        tabset-tab-selected-underline-color: color-primary-default,
+        tabset-tab-hover-background-color: transparent,
+        tabset-tab-hover-text-color: text-basic-color,
+        tabset-tab-hover-underline-color: map.get($r, hover-line),
+        tabset-tab-focus-background-color: transparent,
+        tabset-tab-focus-text-color: text-basic-color,
+        tabset-tab-focus-underline-color: color-primary-default,
+        tabset-divider-color: $separator,
+        route-tabset-tab-text-color: text-basic-color,
+        route-tabset-tab-selected-text-color: text-primary-color,
+        route-tabset-tab-selected-underline-color: color-primary-default,
+        route-tabset-tab-hover-background-color: $hover,
+        route-tabset-tab-hover-text-color: text-basic-color,
+        route-tabset-tab-focus-background-color: $hover,
+        route-tabset-tab-focus-text-color: text-basic-color,
+        route-tabset-bar-background-color: map.get($r, header),
+        // Progress: the groove in the switch's track colour.
+        progress-bar-primary-background-color: map.get($r, track),
+        progress-bar-basic-background-color: map.get($r, track),
+        // Tooltips: the complementary colours.
+        tooltip-background-color: map.get($r, complementary),
+        tooltip-text-color: map.get($r, complementary-text),
+        // Calendars: the day under the pointer tinted, the day picked tinted and outlined.
+        calendar-background-color: $view,
+        calendar-cell-hover-background-color: $hover,
+        calendar-cell-hover-border-color: map.get($r, hover-line),
+        calendar-cell-active-background-color: $hover,
+        calendar-cell-active-border-color: color-primary-default,
+        calendar-cell-selected-background-color: map.get($r, checked),
+        calendar-cell-selected-border-color: color-primary-default,
+        calendar-cell-selected-text-color: text-basic-color,
+        calendar-cell-selected-hover-background-color: map.get($r, checked),
+        calendar-cell-selected-hover-border-color: color-primary-default,
+        calendar-cell-selected-active-background-color: map.get($r, checked),
+        calendar-cell-selected-active-border-color: color-primary-default,
+        // Toasts: Kirigami's passive notification, in the complementary colours at 90 %, whatever its status; a status
+        // shows by its icon.
+        toastr-shadow: 0 -rem(2) -rem(8) rgb(0, 0, 0, 0.4),
+    );
+}
+
+// Toasts: Kirigami's passive notification, the complementary set's colours at 90 % for every status, the status's
+// icon in its colour, its action a button in the same set.
+@function -toasts($r) {
+    $background: rgb(map.get($r, complementary), 0.9);
+    $text: map.get($r, complementary-text);
+    $theme: ();
+    @each $status in (basic, primary, success, info, warning, danger) {
+        $theme: map.merge(
+            $theme,
+            (
+                toastr-#{$status}-background-color: $background,
+                toastr-#{$status}-border-color: transparent,
+                toastr-#{$status}-text-color: $text,
+                toastr-icon-#{$status}-background-color: transparent,
+                toastr-destroyable-#{$status}-hover-background-color: $background,
+                toastr-destroyable-#{$status}-hover-border-color: transparent,
+            )
+        );
+    }
+    @each $status, $color in $-statuses {
+        $theme: map.set($theme, toastr-icon-#{$status}-color, $color);
+    }
+    @return map.merge($theme, (toastr-icon-basic-color: $text, toastr-icon-primary-color: $text));
+}
+
+// A surface in the brand's colour, as a Plasma colour scheme can tint the header or the window, with white text on it.
+@function -brand-surface($surface) {
+    @if $surface == header {
+        @return (
+            header-background-color: color-primary-default,
+            header-text-color: text-control-primary-color,
+            header-shadow: none,
+            route-tabset-bar-background-color: color-primary-default,
+            route-tabset-tab-text-color: text-control-primary-color,
+            route-tabset-tab-selected-text-color: text-control-primary-color,
+            route-tabset-tab-selected-underline-color: text-control-primary-color,
+            route-tabset-tab-hover-background-color: color-basic-control-transparent-200,
+            route-tabset-tab-hover-text-color: text-control-primary-color,
+            route-tabset-tab-focus-background-color: color-basic-control-transparent-200,
+            route-tabset-tab-focus-text-color: text-control-primary-color,
+        );
+    }
+    @return (
+        sidebar-background-color: color-primary-default,
+        sidebar-text-color: text-control-primary-color,
+        sidebar-menu-text-color: text-control-primary-color,
+        sidebar-menu-item-icon-color: text-control-primary-color,
+        sidebar-menu-item-hover-text-color: text-control-primary-color,
+        sidebar-menu-item-hover-background-color: color-basic-control-transparent-200,
+        sidebar-menu-item-focus-background-color: color-basic-control-transparent-200,
+        sidebar-menu-item-selected-background-color: color-basic-control-transparent-400,
+        sidebar-menu-item-selected-text-color: text-control-primary-color,
+    );
+}
+
+/// The KDE look's theme, to register over Lyra's `default` theme for `$scheme: light` or its `dark` theme for
+/// `$scheme: dark`: Plasma's Breeze, with the brand's colour as its accent (selection, focus, highlights and the default
+/// button) and the brand's fonts, from `$brand` (see `looks.$brand-keys`). Its `brand-surfaces` are `header`, the
+/// toolbar's band and a phone's tab bar, and `sidebar`, in the brand's colour with white text.
+///
+/// ```scss
+/// $nb-themes: nb-register-theme(kde.nb-kde-theme($brand), kde, default);
+/// $nb-themes: nb-register-theme(kde.nb-kde-theme($brand, dark), kde-dark, dark);
+/// ```
+@function nb-kde-theme($brand: (), $scheme: light) {
+    @if not list.index((light, dark), $scheme) {
+        @error "nb-kde-theme: `$scheme` is `light` or `dark`; got `#{$scheme}`.";
+    }
+    $brand: looks.nb-brand($brand);
+    @each $surface in map.get($brand, brand-surfaces) {
+        @if not list.index($brand-surfaces, $surface) {
+            @error "nb-kde-theme: the KDE look's `brand-surfaces` are `header` and `sidebar`; got `#{$surface}`.";
+        }
+    }
+    $r: -roles($scheme, map.get($brand, primary));
+    $theme: map.merge(map.merge(map.merge($-type, $-sizes), $-motion), -colors($r));
+    $theme: map.merge($theme, map.merge(-buttons($r), map.merge(-checks($r, basic), -checks($r, primary))));
+    $theme: map.merge($theme, -toasts($r));
+    @each $status, $base in $-statuses {
+        $theme: map.merge($theme, theming.nb-status-palette($status, $base));
+    }
+    @if $scheme == dark {
+        // Links and the accent's text read lighter on dark surfaces.
+        $theme: map.merge(
+            $theme,
+            (
+                text-primary-color: color-primary-300,
+                text-primary-hover-color: color-primary-200,
+            )
+        );
+    }
+    @each $surface in map.get($brand, brand-surfaces) {
+        $theme: map.merge($theme, -brand-surface($surface));
+    }
+    @return looks.nb-look-theme(kde, $brand, $system-font, $theme);
+}
+
+/// The KDE look's structure CSS, for the enabled themes whose `look` is `kde`; include it after `nb-install`. It draws
+/// what Breeze does that no theme variable says: the accent's outline around highlighted items, list section headers
+/// with a line after them, the switch's knob over its track, push buttons' bottom shadow, and dialog buttons at least
+/// 80 px wide.
+@mixin nb-kde-look() {
+    @include looks.nb-for-look(kde) {
+        @include structure.nb-kde-structure;
+    }
+}

@@ -1,0 +1,43 @@
+// The KDE look's themes, with and without a brand, light and dark, one with both brand surfaces, and its structure
+// CSS, over Lyra's own themes, which have no look, with the layout's theme, which draws the page header's title.
+@use "sass:map";
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-native/styles/kde";
+
+$brand: (
+    primary: #0f8b8d,
+    display-font: ("Fraunces", serif),
+);
+
+$nb-themes: nb-register-theme(kde.nb-kde-theme(), kde, default);
+$nb-themes: nb-register-theme(kde.nb-kde-theme((), dark), kde-dark, dark);
+$nb-themes: nb-register-theme(kde.nb-kde-theme($brand), kde-brand, default);
+$nb-themes: nb-register-theme(kde.nb-kde-theme($brand, dark), kde-brand-dark, dark);
+$nb-themes: nb-register-theme(
+    kde.nb-kde-theme((primary: #0f8b8d, brand-surfaces: (header, sidebar))),
+    kde-surfaces,
+    default
+);
+
+// An app's own, larger headings over the look's.
+$nb-themes: nb-register-theme(
+    map.merge(
+        kde.nb-kde-theme(),
+        (
+            text-heading-1-font-size: 2rem,
+            text-heading-1-font-weight: 700,
+            text-heading-1-line-height: 2.5rem,
+        )
+    ),
+    kde-headings,
+    default
+);
+
+@include nb-install {
+    @include globals.nb-theme-global((layout));
+}
+
+@include kde.nb-kde-look;

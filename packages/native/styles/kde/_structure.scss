@@ -1,0 +1,292 @@
+// What Breeze draws that no theme variable says, for `nb-kde-look`, inside the KDE themes' classes. It reads the
+// theme's own variables, so it fits light and dark and any brand.
+
+// The accent's 1 px line inside a highlighted item, as Breeze outlines its tinted highlights: solid in menus, at 80 %
+// over the view in lists and the sidebar.
+@mixin -outlined($color: var(--color-primary-default)) {
+    box-shadow: inset 0 0 0 1px $color;
+}
+
+$-view-hover-line: color-mix(in srgb, var(--color-primary-default) 80%, var(--background-basic-color-1));
+
+@mixin nb-kde-structure() {
+    // Menus and combo lists: 4 px in from the frame, each item with rounded corners, the one under the pointer or the
+    // keyboard tinted and outlined.
+    nb-context-menu nb-menu .menu-items,
+    nb-option-list .option-list {
+        padding: 0.25rem;
+    }
+
+    nb-context-menu nb-menu .menu-item a:hover,
+    nb-context-menu nb-menu .menu-item a:focus-visible,
+    nb-option-list nb-option:hover,
+    nb-option-list nb-option.active {
+        @include -outlined;
+    }
+
+    nb-option-list nb-option {
+        border-radius: 0.1875rem;
+    }
+
+    // Check and radio menu items show Breeze's check box and radio, unchecked ones too, as its menus do.
+    nb-menu .menu-checkmark {
+        box-sizing: border-box;
+        height: 1em;
+        border: var(--checkbox-border-width) solid var(--checkbox-basic-border-color);
+        border-radius: var(--checkbox-border-radius);
+        background-color: var(--checkbox-basic-background-color);
+
+        &.radio {
+            border-color: var(--radio-basic-border-color);
+            border-radius: 50%;
+            background-color: var(--radio-basic-background-color);
+
+            svg {
+                display: none;
+            }
+        }
+    }
+
+    nb-menu [aria-checked=false] > .menu-checkmark {
+        visibility: visible;
+
+        svg {
+            visibility: hidden;
+        }
+    }
+
+    nb-menu [aria-checked=true] > .menu-checkmark {
+        border-color: var(--checkbox-basic-checked-border-color);
+        background-color: var(--checkbox-basic-checked-background-color);
+        color: var(--checkbox-basic-checked-checkmark-color);
+
+        &.radio {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-color: var(--radio-basic-checked-border-color);
+            background-color: var(--radio-basic-checked-background-color);
+
+            &:before {
+                content: "";
+                width: 50%;
+                height: 50%;
+                border-radius: 50%;
+                background-color: var(--radio-basic-inner-circle-color);
+            }
+        }
+    }
+
+    // A disabled menu item isn't highlighted under the pointer, in a menu or the sidebar.
+    nb-menu .menu-item a[aria-disabled][aria-disabled=true]:hover {
+        box-shadow: none;
+    }
+
+    // A destructive menu item keeps its text's colour; only its icon is red, as Breeze's edit-delete.
+    nb-menu .menu-item.status-danger > :is(a, .menu-item-row) {
+        --menu-text-color: var(--text-basic-color);
+        --menu-item-hover-text-color: var(--text-basic-color);
+        --menu-item-selected-text-color: var(--text-basic-color);
+    }
+
+    // A primary badge on the current item, which the accent fills: in the item's text colour, its text in the accent, so
+    // it doesn't vanish into the highlight.
+    nb-menu .menu-item a.selected nb-badge.status-primary {
+        --badge-primary-background-color: var(--menu-item-selected-text-color);
+        --badge-primary-text-color: var(--menu-item-selected-background-color);
+    }
+
+    // The sidebar: Kirigami's drawer, 1 px line at its end, the item under the pointer tinted and outlined, the current
+    // page solid in the accent. The theme insets and spaces its items.
+    nb-sidebar .main-container {
+        border-inline-end: 1px solid var(--divider-color);
+    }
+
+    nb-sidebar nb-menu {
+        --menu-item-icon-end-margin: 0.75rem;
+
+        .menu-item a:not(.selected):hover {
+            @include -outlined($-view-hover-line);
+        }
+    }
+
+    // List rows: the row under the pointer tinted with the accent's line, the row pressed solid in the accent with white
+    // text, as Kirigami's delegates.
+    nb-list-item:has(.list-item-link) {
+        border-radius: 0.3125rem;
+
+        &:has(.list-item-link:hover) {
+            @include -outlined($-view-hover-line);
+        }
+
+        &:has(.list-item-link:active) {
+            --list-item-description-text-color: var(--text-control-primary-color);
+            --text-hint-color: var(--text-control-primary-color);
+
+            background-color: var(--color-primary-default);
+            color: var(--text-control-primary-color);
+
+            nb-list-item-title {
+                color: inherit;
+            }
+        }
+    }
+
+    // Desktop lists have no disclosure chevrons: a row opens what it stands for by itself.
+    nb-icon[nbLookIcon=disclosure] {
+        display: none;
+    }
+
+    // A heading right before a list or a card, or one marked `nbSectionHeader`, is a section header: bold, a little
+    // lighter, with a line to the end, as Kirigami's ListSectionHeader.
+    :is(h2, h3, h4, h5, h6):has(+ :is(nb-list, nb-card)),
+    [nbSectionHeader] {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        padding-block-start: 0.75rem;
+        color: color-mix(in srgb, var(--text-basic-color) 75%, transparent);
+        font-family: var(--text-subtitle-font-family);
+        font-size: var(--text-subtitle-font-size);
+        font-weight: 700;
+        line-height: var(--text-subtitle-line-height);
+
+        &:after {
+            content: "";
+            flex: 1;
+            border-block-start: 1px solid var(--divider-color);
+        }
+    }
+
+    // The switch: an 18 px knob with a frame, over a 12 px track, as Breeze's; the knob reaches the track's ends, and its
+    // middle is the track's, by the inset the toggle gives it, a negative one here. The track's label in the selectors
+    // outranks the toggle's own start for each state.
+    nb-toggle {
+        .toggle {
+            overflow: visible;
+        }
+
+        .toggle-switcher {
+            inset-block: var(--nb-toggle-switcher-inset) auto;
+            margin: 0;
+            box-sizing: border-box;
+            border: 1px solid var(--border-basic-color-5);
+            box-shadow: 0 1px 1px var(--color-basic-transparent-300);
+        }
+
+        .toggle-label .toggle .toggle-switcher {
+            inset-inline-start: -1px;
+        }
+
+        .toggle-label .toggle.checked .toggle-switcher {
+            inset-inline-start: calc(100% - var(--nb-toggle-switcher-size) + 1px);
+            border-color: var(--color-primary-default);
+        }
+    }
+
+    // Push buttons and combo boxes sit on a 1 px shadow, which goes when they're pressed or disabled.
+    :is([nbButton].appearance-filled, [nbButton].appearance-outline):not(:active, :focus-visible, [aria-disabled=true]),
+    nb-select .select-button:not(:active, :focus-visible, :disabled) {
+        box-shadow: 0 1px 0 var(--color-basic-transparent-300);
+    }
+
+    // Breeze marks a destructive button by its icon alone: the button with an icon keeps its text's colour.
+    [nbButton].status-danger:has(> nb-icon):not([aria-disabled=true]) {
+        color: var(--text-basic-color);
+
+        > nb-icon {
+            color: var(--text-danger-color);
+        }
+    }
+
+    // A dialog's buttons are at least 80 px wide, as Qt's.
+    :is(nb-card-footer, nb-confirm-dialog .actions) > [nbButton]:not(.size-tiny) {
+        min-width: 5rem;
+    }
+
+    // Kirigami's dialogs: the title as a page's, in the look's own dialog title type, no lines between their parts,
+    // the buttons 8 px from the corner.
+    nb-dialog-container nb-card {
+        > nb-card-header {
+            border-block-end: none;
+            font-family: var(--kde-dialog-title-font-family);
+            font-size: var(--kde-dialog-title-font-size);
+            font-weight: var(--kde-dialog-title-font-weight);
+            line-height: var(--kde-dialog-title-line-height);
+            padding-block-end: 0.25rem;
+        }
+
+        > nb-card-footer {
+            border-block-start: none;
+            padding: 0.5rem;
+        }
+    }
+
+    // The response with the focus, which Enter presses, tinted as Breeze's default button (the theme's filled primary).
+    nb-confirm-dialog [nbButton].response-default.appearance-filled.status-basic {
+        --button-filled-basic-background-color: var(--button-filled-primary-background-color);
+        --button-filled-basic-border-color: var(--button-filled-primary-border-color);
+        --button-filled-basic-text-color: var(--button-filled-primary-text-color);
+        --button-filled-basic-focus-background-color: var(--button-filled-primary-focus-background-color);
+        --button-filled-basic-focus-border-color: var(--button-filled-primary-focus-border-color);
+        --button-filled-basic-hover-background-color: var(--button-filled-primary-hover-background-color);
+        --button-filled-basic-hover-border-color: var(--button-filled-primary-hover-border-color);
+        --button-filled-basic-active-background-color: var(--button-filled-primary-active-background-color);
+        --button-filled-basic-active-border-color: var(--button-filled-primary-active-border-color);
+    }
+
+    nb-confirm-dialog nb-card nb-card-body {
+        padding-block: 0.25rem 0.75rem;
+    }
+
+    // A page's title is Kirigami's level 1 heading in the text font; a section's root page, with nothing before its
+    // title (no back button), takes the brand's display font.
+    :is(nb-page-header, nb-page-header-outlet):has(> .page-header-start:empty) > .page-header-title {
+        --page-header-title-text-font-family: var(--font-family-secondary);
+    }
+
+    // Kirigami's passive notification, which the theme lays out: 8 px above the window's bottom, or a phone's tab bar,
+    // a fixed footer's height on the layout. As a margin, so `toastr-offset` stays the padding it is, of one value or
+    // several.
+    .toastr-overlay-container nb-toastr-container.align-center {
+        margin-bottom: calc(var(--nb-layout-footer-height, 0px) + 0.375rem);
+    }
+
+    // Its action is a framed button in the notification's own colours, inside its padding. (Under the overlay
+    // container, to outweigh the toast's own scoped rules for its actions.)
+    .toastr-overlay-container nb-toast .actions [nbButton] {
+        margin-inline: 0;
+        border-color: color-mix(in srgb, currentcolor 35%, transparent);
+        color: inherit;
+    }
+
+    // KMessageWidget's close button: in the middle of the first line, rather than in the corner, where it ran past a
+    // one-line message's bottom. The attribute outranks the alert's own rule.
+    nb-alert .close[nbButton] {
+        top: calc(0.5rem + var(--alert-text-line-height) / 2);
+        translate: 0 -50%;
+    }
+
+    @include -spin-and-split-buttons;
+
+    // A placeholder message with an action, which Kirigami calls actionable, shows its icon and text whole.
+    nb-empty-state:has(> nb-empty-state-actions) {
+        --empty-state-icon-color: var(--text-basic-color);
+        --empty-state-title-text-color: var(--text-basic-color);
+        --empty-state-description-text-color: var(--text-basic-color);
+    }
+}
+
+// Spin buttons and split buttons, as Breeze draws them.
+@mixin -spin-and-split-buttons() {
+    // QSpinBox: two small arrows, up over down, inside the field's end, in the text's colour and the accent's under the
+    // pointer, with no fill; an arrow at its limit is dimmed.
+    nb-spin-buttons.layout-stacked {
+        --spin-buttons-text-color: var(--text-basic-color);
+        --spin-buttons-hover-background-color: transparent;
+        --spin-buttons-active-background-color: transparent;
+        --spin-buttons-hover-text-color: var(--color-primary-default);
+        --spin-buttons-active-text-color: var(--color-primary-default);
+    }
+}
