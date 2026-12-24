@@ -79,10 +79,12 @@
     box-sizing: content-box;
 }
 
+// In the middle of the track's height, whatever its size.
 .toggle-switcher {
     position: absolute;
+    inset-block: 0;
+    margin-block: auto;
     border-radius: 50%;
-    margin: 1px;
 
     nb-icon {
         position: absolute;

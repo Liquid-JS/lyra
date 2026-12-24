@@ -8,24 +8,25 @@
             border-radius: nb-theme(toggle-border-radius);
             cursor: nb-theme(toggle-cursor);
 
-            // The switcher moves along one edge in both states, so the position transitions between two lengths.
+            // The switcher moves along one edge in both states, so the position transitions between two lengths: as far
+            // from the track's ends, inside its border, as from its top and bottom.
             @include nb-ltr {
                 .toggle-switcher {
-                    left: 0;
+                    left: var(--nb-toggle-switcher-inset);
                 }
 
                 &.checked .toggle-switcher {
-                    left: calc(100% - var(--nb-toggle-switcher-size) - #{nb-theme(toggle-border-width)} * 2);
+                    left: calc(100% - var(--nb-toggle-switcher-size) - var(--nb-toggle-switcher-inset));
                 }
             }
 
             @include nb-rtl {
                 .toggle-switcher {
-                    right: 0;
+                    right: var(--nb-toggle-switcher-inset);
                 }
 
                 &.checked .toggle-switcher {
-                    right: calc(100% - var(--nb-toggle-switcher-size) - #{nb-theme(toggle-border-width)} * 2);
+                    right: calc(100% - var(--nb-toggle-switcher-size) - var(--nb-toggle-switcher-inset));
                 }
             }
         }
@@ -50,8 +51,10 @@
 
     @each $size in nb-get-sizes() {
         nb-toggle.size-#{$size} {
-            // The switcher's position follows its size too.
+            // The switcher's position follows its size too, and the track's: its gap to the track's ends is its gap to the
+            // top and bottom, so it sits in the middle of a track of any height.
             --nb-toggle-switcher-size: #{nb-theme(toggle-#{$size}-switcher-size)};
+            --nb-toggle-switcher-inset: calc((#{nb-theme(toggle-#{$size}-height)} - var(--nb-toggle-switcher-size)) / 2);
 
             .toggle {
                 height: nb-theme(toggle-#{$size}-height);
