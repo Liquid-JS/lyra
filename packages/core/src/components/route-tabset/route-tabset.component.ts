@@ -48,7 +48,9 @@ export interface NbRouteTab {
      * shows, in `NbComponentDefaults.selectedIconStyle` if the app or its look sets one.
      */
     selectedIcon?: string | NbIconConfig
-    /** Shows the tab without making it a link; one that doesn't fit shows in the `more` menu as a disabled item. */
+    /**
+     * Shows the tab without making it a link; in the `more` menu, or the menu the tabs fold into, it's a disabled item.
+     */
     disabled?: boolean
     /** Hides the title on a screen up to 576 px wide, `$route-tabset-tab-text-hide-breakpoint`, e.g. to leave its icon. */
     responsive?: boolean
@@ -404,8 +406,10 @@ export class NbRouteTabsetComponent {
     /** Whether the tabs are folded into a menu button now. */
     readonly collapsed = computed(() => this.collapse() === 'menu' && this.narrow())
 
-    /** The tabs as the menu's items, where they're folded into one. */
-    protected readonly menuItems = computed<NbMenuItem[]>(() => this.tabs().filter((tab) => this.usable(tab)).map((tab) => this.menuItem(tab)))
+    /** The tabs as the menu's items, where they're folded into one; a disabled one stays there, disabled. */
+    protected readonly menuItems = computed<NbMenuItem[]>(() =>
+        this.tabs().filter((tab) => tab.disabled || this.usable(tab)).map((tab) => this.menuItem(tab))
+    )
 
     /** Whether a tab can be a menu item: a link that isn't disabled. */
     private usable(tab: NbRouteTab): boolean {

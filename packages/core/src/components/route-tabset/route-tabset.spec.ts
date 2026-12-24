@@ -396,3 +396,43 @@ describe('nb-route-tabset with a more menu', () => {
         expect(archive?.hasAttribute('href')).toBe(false)
     })
 })
+
+@Component({
+    template: '<nb-route-tabset [tabs]="tabs" outlet="false" collapse="menu" below="md" (tabChange)="picked.set($event.title)" />',
+    imports: [NbRouteTabsetComponent]
+})
+class RouteCollapsedDisabledTestComponent {
+    readonly picked = signal<string | undefined>(undefined)
+    readonly tabs: NbRouteTab[] = [
+        { title: 'Orders', route: '/orders' },
+        { title: 'Archive', route: '/archive', disabled: true },
+        { title: 'Reports', route: '/reports' }
+    ]
+}
+
+describe('nb-route-tabset folded into a menu', () => {
+    it('should keep a disabled tab in the menu, shown disabled and not to be picked', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbMenu(), provideRouter([])] })
+        TestBed.inject(NbThemeService).changeWindowWidth(390)
+        const fixture = TestBed.createComponent(RouteCollapsedDisabledTestComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        fixture.detectChanges()
+
+        const button = await loadedMenuButton(fixture)
+        button.click()
+        await fixture.whenStable()
+        fixture.detectChanges()
+
+        const links = [...document.querySelectorAll<HTMLElement>('nb-context-menu .menu-item a')]
+        expect(links.map((link) => link.textContent?.trim())).toEqual(['Orders', 'Archive', 'Reports'])
+        const archive = links[1]
+        expect(archive.getAttribute('aria-disabled')).toBe('true')
+        expect(archive.hasAttribute('href')).toBe(false)
+        archive.click()
+        await fixture.whenStable()
+        fixture.detectChanges()
+        expect(TestBed.inject(Router).url).toBe('/')
+        expect(fixture.componentInstance.picked()).toBeUndefined()
+    })
+})
