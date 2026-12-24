@@ -69,5 +69,10 @@
         &:focus-visible {
             box-shadow: 0 0 0 nb-theme(outline-width) nb-theme(outline-color);
         }
+
+        // As tall as the tag's line, as in a tag list, so a tag that can be removed is as tall as one that can't.
+        nb-icon {
+            font-size: inherit;
+        }
     }
 }
