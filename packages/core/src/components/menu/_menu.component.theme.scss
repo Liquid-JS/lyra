@@ -133,8 +133,10 @@ $-disabled-icon: (
                 text-align: center;
             }
 
+            // As large as the items' icons, so a parent is as tall as the items beside it.
             .expand-state {
                 color: nb-theme(menu-item-icon-color);
+                font-size: nb-theme(menu-item-icon-width);
             }
 
             // The chevron of the selected item's parent takes the selected colour, as the design kit draws it.

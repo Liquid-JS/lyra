@@ -60,15 +60,27 @@
         }
     }
 
+    // Beside the title without making the item taller than its neighbours, as a tab's icon is.
     .menu-item nb-badge {
         position: static;
+        margin-block: -0.5rem;
     }
 
-    // A shortcut at the item's end, on one line, whatever the title's length.
+    // A shortcut at the item's end, on one line, whatever the title's length, on the title's baseline though its text
+    // is smaller.
     .menu-shortcut {
         flex: none;
         white-space: nowrap;
         pointer-events: none;
+    }
+
+    .menu-item a:has(> .menu-shortcut) > :is(.menu-title, .menu-shortcut) {
+        align-self: baseline;
+    }
+
+    // No more of a line than its text, so it reaches no lower than the title's line and the item is no taller.
+    .menu-item a:has(> .menu-shortcut) > .menu-shortcut {
+        line-height: 1;
     }
 
     // The chevron turns as the submenu opens and closes: down while it's open, else towards the item's end (up in a
