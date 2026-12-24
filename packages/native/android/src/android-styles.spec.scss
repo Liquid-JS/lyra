@@ -1,0 +1,56 @@
+// The Android look's themes, with a brand and without one, light and dark, its structure CSS, and Lyra's own themes,
+// which the structure CSS mustn't reach.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-core/styles/globals";
+@use "@liquid-js/lyr-native/styles/android";
+
+$brand: (
+    primary: #0f8b8d,
+    display-font: ("Fraunces", serif),
+    brand-surfaces: (header),
+);
+
+$nb-themes: nb-register-theme(android.nb-android-theme(), android, default);
+$nb-themes: nb-register-theme(android.nb-android-theme((), dark), android-dark, dark);
+$nb-themes: nb-register-theme(android.nb-android-theme($brand), brand, default);
+$nb-themes: nb-register-theme(android.nb-android-theme($brand, dark), brand-dark, dark);
+
+// A seed whose tonal-spot scheme material-color-utilities gives, and an app's own roles over it: a scheme of another
+// hue for every surface.
+$seed: (primary: #0e7c6b);
+$roles: (
+    primary: #8c4a60,
+    on-primary: #ffffff,
+    secondary-container: #ffd9e2,
+    surface-container-lowest: #ffffff,
+    surface-container-low: #fff0f3,
+    surface-container: #faeaed,
+    surface-container-high: #f4e4e7,
+    surface-container-highest: #eee0e2,
+    on-surface: #22191b,
+    on-surface-variant: #524345,
+    outline: #847375,
+    outline-variant: #d6c2c4,
+    error: #ba1a1a,
+);
+
+$nb-themes: nb-register-theme(android.nb-android-theme($seed), seed, default);
+$nb-themes: nb-register-theme(android.nb-android-theme($seed, dark), seed-dark, dark);
+$nb-themes: nb-register-theme(android.nb-android-theme($seed, $roles: $roles), roles, default);
+
+$nb-enabled-themes: (default, dark, android, android-dark, brand, brand-dark, seed, seed-dark, roles);
+
+// Toasts' own styles, which specs don't load otherwise, for snackbars laid out by the look's variables, and lists', which
+// pad their rows.
+@include nb-install {
+    @include globals.nb-theme-components((toast, list));
+}
+
+@include android.nb-android-look;
+
+// An app's own styles on its dialog's card, which come after Lyra's.
+nb-card-footer.own-padding {
+    padding: 3px;
+}

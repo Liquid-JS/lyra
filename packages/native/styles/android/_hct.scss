@@ -1,0 +1,239 @@
+// HCT, Material's colour space: CAM16's hue and chroma with CIELAB's lightness (L*) as the tone, under the viewing
+// conditions Material uses (an sRGB screen, a mid-grey surround at L* 50). Android derives an app's colour scheme from
+// a seed colour in it: tonal palettes keep the seed's hue and a fixed chroma, and each colour role is one tone of one
+// palette. Written from CAM16 (Li et al., 2017) and CIE's L*.
+@use "sass:color";
+@use "sass:list";
+@use "sass:math";
+
+// sRGB's matrices to and from CIE XYZ (D65, Y 0 to 100), and D65's white.
+$-to-xyz: ((0.41233895, 0.35762064, 0.18051042), (0.2126, 0.7152, 0.0722), (0.01932141, 0.11916382, 0.95034478));
+$-from-xyz: (
+    (3.2413774792388685, -1.5376652402851851, -0.49885366846268053),
+    (-0.9691452513005321, 1.8758853451067872, 0.04156585116191628),
+    (0.05562093689691305, -0.20395524564742123, 1.0571799111220335)
+);
+$-white: (95.047, 100, 108.883);
+
+// CAM16's cone responses from XYZ (CAT16) and back.
+$-to-cone: ((0.401288, 0.650173, -0.051461), (-0.250268, 1.204414, 0.045854), (-0.002079, 0.048952, 0.953127));
+$-from-cone: ((1.8620678, -1.0112547, 0.14918678), (0.38752654, 0.62144744, -0.00897398), (-0.0158415, -0.03412294, 1.0499644));
+
+/// `$matrix` × `$vector`, both lists.
+@function -multiply($matrix, $vector) {
+    $result: ();
+    @each $row in $matrix {
+        $sum: 0;
+        @for $i from 1 through 3 {
+            $sum: $sum + list.nth($row, $i) * list.nth($vector, $i);
+        }
+        $result: list.append($result, $sum);
+    }
+    @return $result;
+}
+
+@function -sign($value) {
+    @if $value < 0 {
+        @return -1;
+    }
+    @if $value > 0 {
+        @return 1;
+    }
+    @return 0;
+}
+
+/// CIE Y (0 to 100) from L* (0 to 100).
+@function y-from-lstar($lstar) {
+    $ft: math.div($lstar + 16, 116);
+    $ft3: $ft * $ft * $ft;
+    @if $ft3 > math.div(216, 24389) {
+        @return 100 * $ft3;
+    }
+    @return 100 * math.div(116 * $ft - 16, math.div(24389, 27));
+}
+
+/// L* (0 to 100) from CIE Y (0 to 100).
+@function lstar-from-y($y) {
+    $t: math.div($y, 100);
+    @if $t > math.div(216, 24389) {
+        @return 116 * math.pow($t, math.div(1, 3)) - 16;
+    }
+    @return math.div(24389, 27) * $t;
+}
+
+// The viewing conditions: D65 white, an adapting luminance of 200/π × the mid-grey's Y, a mid-grey (L* 50) background,
+// an average surround, and incomplete adaptation.
+$-adapting-luminance: math.div(200, math.$pi) * math.div(y-from-lstar(50), 100);
+$-f: 1;
+$-c: 0.69;
+$-nc: 1;
+$-d: math.max(0, math.min(1, $-f * (1 - math.div(1, 3.6) * math.pow(math.$e, math.div(-$-adapting-luminance - 42, 92)))));
+$-cone-white: -multiply($-to-cone, $-white);
+$-rgb-d: ();
+@each $w in $-cone-white {
+    $-rgb-d: list.append($-rgb-d, $-d * math.div(100, $w) + 1 - $-d);
+}
+$-k: math.div(1, 5 * $-adapting-luminance + 1);
+$-k4: math.pow($-k, 4);
+$-fl: $-k4 * $-adapting-luminance + 0.1 * math.pow(1 - $-k4, 2) * math.pow(5 * $-adapting-luminance, math.div(1, 3));
+$-n: math.div(y-from-lstar(50), 100);
+$-z: 1.48 + math.sqrt($-n);
+$-nbb: math.div(0.725, math.pow($-n, 0.2));
+$-aw: 0;
+@for $i from 1 through 3 {
+    $af: math.pow(math.div($-fl * list.nth($-rgb-d, $i) * list.nth($-cone-white, $i), 100), 0.42);
+    $a: math.div(400 * $af, $af + 27.13);
+    $-aw: $-aw + list.nth((2, 1, 0.05), $i) * $a;
+}
+$-aw: $-aw * $-nbb;
+$-chroma-factor: math.pow(1.64 - math.pow(0.29, $-n), 0.73);
+
+/// A colour's linear sRGB channels, 0 to 100.
+@function -linear($color) {
+    $color: color.to-space($color, rgb);
+    $channels: ();
+    @each $name in ("red", "green", "blue") {
+        $value: math.div(color.channel($color, $name, $space: rgb), 255);
+        @if $value <= 0.040449936 {
+            $value: math.div($value, 12.92);
+        } @else {
+            $value: math.pow(math.div($value + 0.055, 1.055), 2.4);
+        }
+        $channels: list.append($channels, $value * 100);
+    }
+    @return $channels;
+}
+
+/// An 8-bit sRGB channel from a linear one, 0 to 100.
+@function -delinear($value) {
+    $value: math.div($value, 100);
+    @if $value <= 0.0031308 {
+        $value: $value * 12.92;
+    } @else {
+        $value: 1.055 * math.pow($value, math.div(1, 2.4)) - 0.055;
+    }
+    @return math.max(0, math.min(255, math.round($value * 255)));
+}
+
+/// A colour's hue (degrees, unitless), chroma and tone: `(hue, chroma, tone)`.
+@function hct-of($color) {
+    $xyz: -multiply($-to-xyz, -linear($color));
+    $cone: -multiply($-to-cone, $xyz);
+    $adapted: ();
+    @for $i from 1 through 3 {
+        $value: list.nth($-rgb-d, $i) * list.nth($cone, $i);
+        $af: math.pow(math.div($-fl * math.abs($value), 100), 0.42);
+        $adapted: list.append($adapted, -sign($value) * math.div(400 * $af, $af + 27.13));
+    }
+    $r: list.nth($adapted, 1);
+    $g: list.nth($adapted, 2);
+    $b: list.nth($adapted, 3);
+    $a: math.div(11 * $r - 12 * $g + $b, 11);
+    $bb: math.div($r + $g - 2 * $b, 9);
+    $u: math.div(20 * $r + 20 * $g + 21 * $b, 20);
+    $p2: math.div(40 * $r + 20 * $g + $b, 20);
+    $hue: math.div(math.atan2($bb, $a), 1deg);
+    @if $hue < 0 {
+        $hue: $hue + 360;
+    }
+    $j: 100 * math.pow(math.div($p2 * $-nbb, $-aw), $-c * $-z);
+    $hue-prime: $hue;
+    @if $hue < 20.14 {
+        $hue-prime: $hue + 360;
+    }
+    $e-hue: 0.25 * (math.cos($hue-prime * 1deg + 2rad) + 3.8);
+    $p1: math.div(50000, 13) * $e-hue * $-nc * $-nbb;
+    $t: math.div($p1 * math.sqrt($a * $a + $bb * $bb), $u + 0.305);
+    $alpha: math.pow($t, 0.9) * $-chroma-factor;
+    $chroma: $alpha * math.sqrt(math.div($j, 100));
+    @return ($hue, $chroma, lstar-from-y(list.nth($xyz, 2)));
+}
+
+/// The linear sRGB channels (0 to 100) of CAM16's lightness `$j`, `$chroma` and `$hue`.
+@function -linear-from-cam($j, $chroma, $hue) {
+    $alpha: 0;
+    @if $chroma != 0 and $j != 0 {
+        $alpha: math.div($chroma, math.sqrt(math.div($j, 100)));
+    }
+    $t: math.pow(math.div($alpha, $-chroma-factor), math.div(1, 0.9));
+    $e-hue: 0.25 * (math.cos($hue * 1deg + 2rad) + 3.8);
+    $ac: $-aw * math.pow(math.div($j, 100), math.div(1, $-c * $-z));
+    $p1: $e-hue * math.div(50000, 13) * $-nc * $-nbb;
+    $p2: math.div($ac, $-nbb);
+    $sin: math.sin($hue * 1deg);
+    $cos: math.cos($hue * 1deg);
+    $gamma: math.div(23 * ($p2 + 0.305) * $t, 23 * $p1 + 11 * $t * $cos + 108 * $t * $sin);
+    $a: $gamma * $cos;
+    $b: $gamma * $sin;
+    $adapted: (
+        math.div(460 * $p2 + 451 * $a + 288 * $b, 1403),
+        math.div(460 * $p2 - 891 * $a - 261 * $b, 1403),
+        math.div(460 * $p2 - 220 * $a - 6300 * $b, 1403)
+    );
+    $cone: ();
+    @for $i from 1 through 3 {
+        $value: list.nth($adapted, $i);
+        $base: math.max(0, math.div(27.13 * math.abs($value), 400 - math.abs($value)));
+        $cone: list.append($cone, math.div(-sign($value) * math.div(100, $-fl) * math.pow($base, math.div(1, 0.42)), list.nth($-rgb-d, $i)));
+    }
+    @return -multiply($-from-xyz, -multiply($-from-cone, $cone));
+}
+
+/// The linear sRGB channels with `$hue` and `$chroma` whose Y is `$y`, by bisecting CAM16's lightness; `null` where
+/// the colour is outside sRGB.
+@function -linear-at-y($hue, $chroma, $y) {
+    $low: 0;
+    $high: 100;
+    $linear: null;
+    @for $i from 1 through 22 {
+        $j: math.div($low + $high, 2);
+        $linear: -linear-from-cam($j, $chroma, $hue);
+        $found: list.nth(-multiply($-to-xyz, $linear), 2);
+        @if $found < $y {
+            $low: $j;
+        } @else {
+            $high: $j;
+        }
+    }
+    @each $value in $linear {
+        @if $value < -0.01 or $value > 100.01 {
+            @return null;
+        }
+    }
+    @return $linear;
+}
+
+/// The sRGB colour with `$hue`, `$chroma` and `$tone`; where sRGB can't show that chroma at that hue and tone, the
+/// most it can, as Material's palettes do.
+@function hct($hue, $chroma, $tone) {
+    @if $tone <= 0.0001 {
+        @return rgb(0, 0, 0);
+    }
+    @if $tone >= 99.9999 {
+        @return rgb(255, 255, 255);
+    }
+    $y: y-from-lstar($tone);
+    $linear: null;
+    @if $chroma > 0.0001 {
+        $linear: -linear-at-y($hue, $chroma, $y);
+        @if not $linear {
+            // Out of sRGB: the highest chroma inside it, by bisection.
+            $low: 0;
+            $high: $chroma;
+            @for $i from 1 through 16 {
+                $mid: math.div($low + $high, 2);
+                $candidate: -linear-at-y($hue, $mid, $y);
+                @if $candidate {
+                    $low: $mid;
+                    $linear: $candidate;
+                } @else {
+                    $high: $mid;
+                }
+            }
+        }
+    }
+    @if not $linear {
+        $linear: ($y, $y, $y);
+    }
+    @return rgb(-delinear(list.nth($linear, 1)), -delinear(list.nth($linear, 2)), -delinear(list.nth($linear, 3)));
+}

@@ -1,0 +1,58 @@
+// The Android look: its themes, light and dark, and the structure CSS no theme variable covers.
+@use "sass:list";
+@use "sass:map";
+@use "looks";
+@use "android/scheme";
+@use "android/theme";
+@use "android/structure";
+
+/// The surfaces that can carry the brand's colour, for `$brand`'s `brand-surfaces`: `header`, the top app bar, and
+/// `tab-bar`, the navigation bar, each in the brand's container tone.
+$brand-surfaces: theme.$brand-surfaces;
+
+/// Android's system font list, the text font without the brand's `text-font`.
+$system-font: theme.$system-font;
+
+/// The type roles in the brand's `display-font` unless its `display-font-on` names others: the display, headline and
+/// title large styles, on which Material puts a brand typeface.
+$display-font-on: theme.$display-font-on;
+
+/// The colour roles `nb-android-theme`'s `$roles` takes: Material's, e.g. `primary`, `secondary-container`,
+/// `surface-container-low`, `on-surface-variant`, `outline-variant`, `inverse-surface` and `scrim`.
+$role-names: scheme.$role-names;
+
+/// The Android look's theme, to register over Lyra's `default` theme for `$scheme: light` or its `dark` theme for
+/// `$scheme: dark`: Material 3's colour scheme from the brand's `primary`, as Android derives one from a seed colour
+/// (the tonal-spot variant, in HCT; in light, `primary` is the brand's colour itself); Material's type scale in the
+/// system font (the brand's `text-font` instead, its `display-font` on `$display-font-on`); pill buttons, 56dp
+/// outlined fields, segmented lists, 28dp dialogs and sheets, snackbars; and Android's motion: `look: android` over all
+/// of it. `$brand`'s `brand-surfaces` take `header` and `tab-bar`.
+///
+/// `$roles` takes Material's colour roles by name, e.g. a whole scheme from Material Theme Builder, over the derived
+/// ones; every surface, text colour and control follows them. See `$role-names` for the names.
+///
+/// ```scss
+/// $nb-themes: nb-register-theme(android.nb-android-theme($brand), android, default);
+/// $nb-themes: nb-register-theme(android.nb-android-theme($brand, dark), android-dark, dark);
+/// ```
+@function nb-android-theme($brand: (), $scheme: light, $roles: ()) {
+    @if not list.index((light, dark), $scheme) {
+        @error "nb-android-theme: `$scheme` is `light` or `dark`; got `#{$scheme}`.";
+    }
+    @each $surface in map.get(looks.nb-brand($brand), brand-surfaces) {
+        @if not list.index($brand-surfaces, $surface) {
+            @error "nb-android-theme: the Android look's `brand-surfaces` are #{list.join($brand-surfaces, (), $separator: comma)}; got `#{$surface}`.";
+        }
+    }
+    @return theme.variables($brand, $scheme, $roles);
+}
+
+/// The Android look's structure CSS, for the enabled themes whose `look` is `android`; include it after `nb-install`.
+/// It draws lists as segmented groups, a heading right before a list as its section's title, a card that holds a list
+/// as a titled group, the navigation bar's pill, and dialogs and sheets as Material's; and hides rows' disclosure
+/// icons, which Android doesn't show.
+@mixin nb-android-look() {
+    @include looks.nb-for-look(android) {
+        @include structure.structure;
+    }
+}

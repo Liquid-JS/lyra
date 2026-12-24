@@ -1,0 +1,39 @@
+// The Android look's light theme with its structure CSS, over Lyra's default theme, for the parts an app restyles
+// through variables.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals";
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-native/styles/android";
+
+$nb-themes: nb-register-theme(android.nb-android-theme(), android, default);
+
+@include nb-install {
+    @include globals.nb-theme-global((tag, list, card, button, button-group));
+}
+
+@include android.nb-android-look;
+
+// An app's own values, set on the parts with plain rules.
+.own-chip {
+    --tag-outline-basic-background-color: rgb(1, 2, 3);
+}
+
+.own-section {
+    --android-section-title-text-color: rgb(4, 5, 6);
+    --android-section-title-padding: 20px 0 8px;
+    --list-item-padding-inline: 6px;
+}
+
+nb-button-group.own-thumb {
+    --button-group-segmented-thumb-background-color: transparent;
+    --button-group-segmented-thumb-shadow: none;
+}
+
+nb-list-item.own-row {
+    padding-inline: 3px;
+}
+
+// States show at once, so a style read right after a change is the state's.
+* {
+    transition: none !important;
+}

@@ -1,0 +1,498 @@
+// The Android look's structure: what Material 3 Expressive draws that no theme variable says, on the markup an app
+// writes with Lyra's components anyway.
+
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+
+/// The structure CSS, inside the look's theme classes (`&` is the element with the class, e.g. the body).
+@mixin structure() {
+    // No grey flash on a tap: Android's controls answer with their own state layers.
+    -webkit-tap-highlight-color: transparent;
+
+    // The check mark and the dash larger in their box than Lyra's, nearer Material's, which fill most of it.
+    nb-checkbox .custom-checkbox-icon {
+        width: 75%;
+    }
+
+    // The switch's thumb is small while off, two thirds of its size on, and grows as it turns on; it keeps to whole
+    // pixels on each side, so it sits in the middle of the track exactly.
+    nb-toggle .toggle:not(.checked) .toggle-switcher {
+        $shrink: round(calc(var(--nb-toggle-switcher-size) / 6), 1px);
+
+        width: calc(var(--nb-toggle-switcher-size) - 2 * #{$shrink});
+        height: calc(var(--nb-toggle-switcher-size) - 2 * #{$shrink});
+        inset-inline-start: calc(var(--nb-toggle-switcher-inset) + #{$shrink});
+    }
+
+    // The check mark half the thumb, as Material's 16dp icon draws it in a 24dp thumb, at every size, in its middle.
+    nb-toggle .toggle-switcher {
+        --nb-toggle-check-size: calc(var(--nb-toggle-switcher-size) / 2);
+    }
+
+    // The radio's dot is 10dp in its 20dp circle, as Material's.
+    nb-radio {
+        --nb-radio-dot-scale: 0.5;
+    }
+
+    nb-toggle.nb-transition .toggle-switcher {
+        transition:
+            inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1),
+            width 150ms cubic-bezier(0.2, 0, 0, 1),
+            height 150ms cubic-bezier(0.2, 0, 0, 1);
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    // Lists as Material's segmented lists: each row a tile a step above the page, the group's outer corners large and
+    // the inner ones small, with a 2dp gap between rows, as Android's settings and Google's apps draw them. An app sets
+    // the outer corners with `--nb-android-list-radius`, e.g. 1rem for its content's groups.
+    nb-list {
+        gap: 2px;
+        background: none;
+    }
+
+    nb-list-item {
+        border-radius: 0.25rem;
+        background-color: var(--card-background-color);
+
+        &:first-child {
+            border-start-start-radius: var(--nb-android-list-radius, 1.25rem);
+            border-start-end-radius: var(--nb-android-list-radius, 1.25rem);
+        }
+
+        &:last-child {
+            border-end-start-radius: var(--nb-android-list-radius, 1.25rem);
+            border-end-end-radius: var(--nb-android-list-radius, 1.25rem);
+        }
+    }
+
+    // A heading right before a list or a card, or one marked `nbSectionHeader`, is its section's title, as Android's
+    // settings draw a category: small, in the brand's colour, 8dp in from the group's edge, 24dp below what's above it
+    // and 8dp above the group; 8dp from the top when it starts its container. Its colour and padding are the theme's
+    // `android-section-title-*`, which an app sets on the title or around it.
+    :is(h1, h2, h3, h4, h5, h6, .subtitle, .subtitle-2, .label):has(+ :is(nb-list, nb-card)),
+    [nbSectionHeader] {
+        margin: 0;
+        padding: var(--android-section-title-padding);
+        color: var(--android-section-title-text-color);
+        font-family: var(--text-subtitle-2-font-family);
+        font-size: var(--text-subtitle-2-font-size);
+        font-weight: var(--text-subtitle-2-font-weight);
+        line-height: var(--text-subtitle-2-line-height);
+        letter-spacing: var(--text-subtitle-2-letter-spacing);
+
+        &:first-child {
+            padding-top: 0.5rem;
+        }
+    }
+
+    // A card that holds a list is a titled group: no container of its own, its header the section's title.
+    nb-card:has(> nb-list) {
+        border: 0;
+        background: none;
+        box-shadow: none;
+
+        > nb-card-header {
+            border: 0;
+            padding: var(--android-section-title-padding);
+            background: none;
+            color: var(--android-section-title-text-color);
+            font-family: var(--text-subtitle-2-font-family);
+            font-size: var(--text-subtitle-2-font-size);
+            font-weight: var(--text-subtitle-2-font-weight);
+            line-height: var(--text-subtitle-2-line-height);
+            letter-spacing: var(--text-subtitle-2-letter-spacing);
+        }
+    }
+
+    // Its rows are a list's tiles, padded as a list's rather than a card's; as specific as a row, as Lyra's rule for a
+    // list in a card is, so an app's own rule for a row wins.
+    :where(nb-card:has(> nb-list) > nb-list) > nb-list-item {
+        padding-inline: var(--list-item-padding-inline);
+    }
+
+    // Cards: no dividers between their header, body and footer, as Material's cards and dialogs have none.
+    nb-card-header,
+    nb-card-footer {
+        border: 0;
+    }
+
+    // Rows don't show a chevron on Android: a row that opens something says so by its ripple.
+    nb-icon[nblookicon=disclosure] {
+        display: none;
+    }
+
+    // The navigation bar: the active tab's icon on a pill that grows from its middle, the label under it.
+    nb-route-tabset.appearance-bar {
+        .tab-link,
+        .route-tab.selected .tab-link,
+        .tab-link:hover,
+        .tab-link:focus-visible {
+            background-color: transparent;
+            box-shadow: none;
+        }
+
+        .tab-icon {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 3.5rem;
+            height: 2rem;
+            isolation: isolate;
+
+            &:before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                border-radius: 1rem;
+                background-color: var(--route-tabset-tab-selected-background-color);
+                opacity: 0;
+                transform: scaleX(0.4);
+            }
+        }
+
+        .route-tab.selected .tab-icon {
+            color: var(--route-tabset-tab-selected-text-color);
+
+            &:before {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .tab-link:hover .tab-icon:before,
+        .tab-link:focus-visible .tab-icon:before {
+            opacity: 1;
+            transform: none;
+        }
+
+        .route-tab:not(.selected) .tab-link:hover .tab-icon:before {
+            background-color: var(--color-basic-transparent-100);
+        }
+
+        .route-tab:not(.selected) .tab-link:focus-visible .tab-icon:before {
+            background-color: var(--color-basic-transparent-200);
+            box-shadow: 0 0 0 var(--outline-width) var(--outline-color);
+        }
+
+        .route-tab.selected .tab-text {
+            color: var(--route-tabset-tab-selected-text-color);
+        }
+    }
+
+    // A badge's count at least as wide as it's high, as Material 3's (the theme gives it its size and type). Weak, so a
+    // rule of the app's wins.
+    :where(nb-badge:not(.dot-mode)) {
+        box-sizing: border-box;
+        min-width: 1rem;
+        text-align: center;
+    }
+
+    // A count in a menu's row as Material 3's navigation drawer and menus show one: plain text at the row's end in the
+    // row's colour, label large. A dot stays the small badge.
+    nb-menu :where(.menu-item) nb-badge:not(.dot-mode) {
+        min-width: 0;
+        padding: 0;
+        border-radius: 0;
+        background-color: transparent;
+        color: inherit;
+        font-size: var(--text-subtitle-2-font-size);
+        font-weight: var(--text-subtitle-2-font-weight);
+        line-height: var(--text-subtitle-2-line-height);
+    }
+
+    &.nb-transition nb-route-tabset.appearance-bar .tab-icon:before {
+        transition:
+            transform 200ms cubic-bezier(0.2, 0, 0, 1),
+            opacity 100ms linear;
+    }
+
+    // A sidebar's menu as a navigation drawer's: its items pills inset from the edges, the active one on the secondary
+    // container.
+    nb-sidebar nb-menu {
+        padding-inline: 0.75rem;
+
+        .menu-item a {
+            border-radius: 100rem;
+        }
+    }
+
+    // Dialogs: Material's 28dp container, padded 24dp, its title in the headline style. The corners go through the
+    // card's radius, so what fills its first or last part keeps to them; the selectors are weak, so a dialog
+    // component's own styles on its card win.
+    :where(nb-dialog-container > nb-card, nb-dialog-container > :not(nb-card) > nb-card:only-child) {
+        --card-border-radius: 1.75rem;
+        --card-background-color: var(--datepicker-background-color);
+        --card-shadow: none;
+
+        > nb-card-header {
+            padding: 1.5rem 1.5rem 0.5rem;
+            background: none;
+            font-family: var(--text-heading-4-font-family);
+            font-size: var(--text-heading-4-font-size);
+            font-weight: var(--text-heading-4-font-weight);
+            line-height: var(--text-heading-4-line-height);
+        }
+
+        > nb-card-body {
+            padding: 0.5rem 1.5rem;
+        }
+
+        > nb-card-footer {
+            padding: 1rem 1.5rem 1.5rem;
+        }
+    }
+
+    // Sheets: the sheet container, its top corners 28dp and its bottom ones square, also on its last part.
+    :where(nb-dialog-container.sheet > nb-card, nb-dialog-container.sheet > :not(nb-card) > nb-card:only-child) {
+        --card-background-color: var(--background-basic-color-2);
+    }
+
+    // A sheet without a backdrop is Material's standard bottom sheet: it shares the screen with the page, so it's on
+    // the low surface container, raised a level (the theme's `shadow`) to stand off the page. So is one with
+    // `sheetBackdropFrom` below that detent, the page usable beside it.
+    :where(nb-dialog-container.sheet[aria-modal=false] > nb-card, nb-dialog-container.sheet[aria-modal=false] > :not(nb-card) > nb-card:only-child) {
+        --card-background-color: var(--android-standard-sheet-background-color);
+
+        box-shadow: var(--shadow);
+    }
+
+    // At full height a sheet's top corners square off against the screen's edges, as Android's do.
+    nb-dialog-container.sheet.detents > nb-card,
+    nb-dialog-container.sheet.detents > :not(nb-card) > nb-card:only-child {
+        transition: border-radius 150ms ease-out;
+    }
+
+    nb-dialog-container.sheet.full-height > nb-card,
+    nb-dialog-container.sheet.full-height > :not(nb-card) > nb-card:only-child {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+    }
+
+    // A search field, `input[nbInput][type="search"]`, is Material's search bar: a pill on the high surface container,
+    // without an outline. Its height is the field's size, e.g. `large` for the bar's 56dp.
+    nb-form-field:has(input[nbInput][type=search]),
+    input[nbInput][type=search] {
+        --input-basic-background-color: var(--android-search-bar-background-color);
+        --input-basic-hover-background-color: var(--android-search-bar-background-color);
+        --input-basic-focus-background-color: var(--android-search-bar-background-color);
+        --input-basic-focus-and-hover-background-color: var(--android-search-bar-background-color);
+        --input-basic-border-color: transparent;
+        --input-basic-hover-border-color: transparent;
+        --input-basic-focus-border-color: transparent;
+        --input-basic-focus-and-hover-border-color: transparent;
+    }
+
+    input[nbInput][type=search] {
+        border-radius: 100rem;
+    }
+
+    // A `field` search in use with what it shows under it, e.g. suggestions, is Material's search view: on a phone it
+    // covers the screen, its field a 72dp header with the back button, the results below a divider, 16dp in from the
+    // screen's edges and the divider, so a list of them is a group of tiles as on the page.
+    @media (width < 48rem) {
+        nb-search.type-field.active:has(.search-results > *) {
+            position: fixed;
+            inset: 0;
+            z-index: 1041;
+            height: 100dvh;
+            padding-top: var(--nb-safe-area-top, env(safe-area-inset-top, 0));
+            background: var(--android-search-bar-background-color);
+
+            > .search-field {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+            input[nbInput][type=search] {
+                height: 4.5rem;
+                border-radius: 0;
+            }
+
+            .leave-search {
+                top: 2.25rem;
+            }
+
+            .search-results {
+                position: static;
+                flex: 1 1 auto;
+                max-height: none;
+                padding: 1rem 1rem calc(1rem + var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px)));
+                border-top: 1px solid var(--android-search-view-divider-color);
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    }
+
+    // A list on a sheet keeps its tiles a step off the sheet, as on the page, rather than taking the sheet's colour.
+    :where(nb-dialog-container.sheet nb-list) {
+        --card-background-color: var(--background-basic-color-1);
+    }
+
+    // Its rows are tiles there, so their text keeps a list's padding from the tile's edge rather than starting where the
+    // sheet's body text does; as specific as a row, so an app's own rule for a row wins.
+    :where(nb-dialog-container.sheet nb-list) > nb-list-item {
+        padding-inline: var(--list-item-padding-inline);
+    }
+
+    nb-dialog-container.sheet > nb-card,
+    nb-dialog-container.sheet > :not(nb-card) > nb-card:only-child {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+
+        > :last-child {
+            border-end-start-radius: 0;
+            border-end-end-radius: 0;
+        }
+    }
+
+    // Under a sheet's drag handle, whose strip spaces it from the top already, the title starts at once, as in
+    // Material's sheets.
+    :where(nb-dialog-container.sheet-handle > nb-card, nb-dialog-container.sheet-handle > :not(nb-card) > nb-card:only-child) > nb-card-header:where(:first-child) {
+        padding-top: 0;
+    }
+
+    // A sheet is as wide as the screen, or its widest, and the card in it fills it, whatever width it has as a dialog.
+    nb-dialog-container.sheet > :not(nb-card) > nb-card:only-child {
+        width: auto;
+        max-width: none;
+    }
+
+    // The confirm dialog's question in a sheet: centred over the message, the buttons full width below.
+    nb-dialog-container.sheet nb-confirm-dialog {
+        max-width: none;
+
+        nb-card-header {
+            justify-content: center;
+            text-align: center;
+        }
+
+        nb-card-body {
+            color: var(--text-hint-color);
+            text-align: center;
+        }
+    }
+
+    nb-confirm-dialog nb-card-body {
+        color: var(--text-hint-color);
+        font-size: var(--text-paragraph-2-font-size);
+        line-height: var(--text-paragraph-2-line-height);
+    }
+
+    // A basic dialog is at least 280dp wide, however short its text, and 24dp clear of a phone's edges.
+    nb-dialog-container:not(.sheet) nb-confirm-dialog {
+        min-width: min(17.5rem, 100vw - 3rem);
+    }
+
+    // With an icon, the dialog's hero icon, 24dp, stands centred over a centred headline, 16dp above it.
+    nb-confirm-dialog nb-card-header:has(> nb-icon) {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+
+        > nb-icon {
+            font-size: 1.5rem;
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    }
+
+    // Icon buttons: Material's icon buttons' icons, 20dp in the 32dp button and 24dp in the 40dp one, larger than a
+    // labelled button's. Through the size's variables, so the button stays square and its icon lines up at an edge.
+    @each $size, $icon in (small: 1.25rem, medium: 1.5rem) {
+        [nbButton].size-#{$size}.icon-start.icon-end {
+            --button-#{$size}-icon-size: #{$icon};
+
+            @each $appearance in (filled, outline, ghost, hero) {
+                $border: var(--button-#{$appearance}-border-width);
+                $padding: calc(var(--control-#{$size}-height) * 0.5 - #{$icon} * 0.5 - #{$border});
+
+                --icon-button-#{$appearance}-#{$size}-padding: #{$padding};
+            }
+        }
+    }
+
+    // Snackbars' action in the inverse primary colour. (They show above a phone's navigation bar, a fixed footer, as
+    // every theme's toasts at the bottom do.)
+    nb-toast .actions [nbButton] {
+        color: var(--toastr-icon-basic-color);
+    }
+
+    // Connected button groups, as Material 3 Expressive's: 2dp apart, the inner corners small. The pressed button
+    // keeps its shape, only its colour marks it. The repeated attribute outranks the joined group's corners, which are
+    // written for each direction.
+    nb-button-group:not(.separate, .segmented) {
+        gap: 2px;
+
+        > [nbButtonToggle]:is([nbButtonToggle][nbButtonToggle][nbButtonToggle]) {
+            margin-inline-start: 0;
+            border-radius: 0.5rem;
+
+            &:first-child {
+                @include -pill(start-start, end-start);
+            }
+
+            &:last-child {
+                @include -pill(start-end, end-end);
+            }
+        }
+    }
+
+    @include -spin-and-split-buttons;
+}
+
+// A pill's round ends beside small corners: half the button's height rather than a pill's 100rem, since a box's corners
+// that don't fit it are all scaled down together, which would square the small ones.
+@mixin -pill($corners...) {
+    @each $size in theming.nb-get-sizes() {
+        &.size-#{$size} {
+            @each $corner in $corners {
+                border-#{$corner}-radius: calc(var(--control-#{$size}-height) / 2);
+            }
+        }
+    }
+}
+
+// Spin buttons and split buttons, as Material 3 draws them.
+@mixin -spin-and-split-buttons() {
+    // Material has no spin box: − and + standard icon buttons, round, at the field's end.
+    nb-spin-buttons.layout-inline {
+        --spin-buttons-border-radius: 50%;
+        --spin-buttons-text-color: var(--text-hint-color);
+    }
+
+    // The Expressive split button: its two buttons 2dp apart, their inner corners small, the trailing one round while
+    // its menu is open, its chevron turned over.
+    nb-split-button {
+        gap: 0.125rem;
+
+        > [nbButton][nbButton] {
+            margin-inline-start: 0;
+            border-color: transparent;
+        }
+
+        > [nbButton][nbButton]:first-child:not(:last-child) {
+            border-start-end-radius: 0.25rem;
+            border-end-end-radius: 0.25rem;
+
+            @include -pill(start-start, end-start);
+        }
+
+        > [nbButton][nbButton]:last-child:not(:first-child) {
+            border-start-start-radius: 0.25rem;
+            border-end-start-radius: 0.25rem;
+
+            @include -pill(start-end, end-end);
+        }
+
+        > [nbButton][nbButton].split-button-menu.overlay-open {
+            @include -pill(start-start, start-end, end-start, end-end);
+        }
+    }
+}

@@ -1,0 +1,130 @@
+// The Android look's colour scheme: Material 3's colour roles from the brand's colour, as Android derives an app's
+// scheme from a seed colour with its tonal-spot variant: tonal palettes in HCT, each role one tone of one palette.
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "hct";
+
+/// The tonal-spot palettes: each one's hue, as an offset from the seed's or a fixed hue, and its chroma. Tertiary is
+/// the seed's hue turned by 60°; error is a fixed red.
+$palettes: (
+    primary: (offset: 0, chroma: 36),
+    secondary: (offset: 0, chroma: 16),
+    tertiary: (offset: 60, chroma: 24),
+    neutral: (offset: 0, chroma: 6),
+    neutral-variant: (offset: 0, chroma: 8),
+    error: (hue: 25, chroma: 84),
+);
+
+/// Each role's palette and tone, in the light scheme and the dark one, as Material's 2021 colour spec has them.
+$roles: (
+    primary: (primary, 40, 80),
+    on-primary: (primary, 100, 20),
+    primary-container: (primary, 90, 30),
+    on-primary-container: (primary, 30, 90),
+    secondary: (secondary, 40, 80),
+    on-secondary: (secondary, 100, 20),
+    secondary-container: (secondary, 90, 30),
+    on-secondary-container: (secondary, 30, 90),
+    tertiary: (tertiary, 40, 80),
+    on-tertiary: (tertiary, 100, 20),
+    tertiary-container: (tertiary, 90, 30),
+    on-tertiary-container: (tertiary, 30, 90),
+    error: (error, 40, 80),
+    on-error: (error, 100, 20),
+    error-container: (error, 90, 30),
+    on-error-container: (error, 30, 90),
+    surface: (neutral, 98, 6),
+    surface-container-lowest: (neutral, 100, 4),
+    surface-container-low: (neutral, 96, 10),
+    surface-container: (neutral, 94, 12),
+    surface-container-high: (neutral, 92, 17),
+    surface-container-highest: (neutral, 90, 22),
+    on-surface: (neutral, 10, 90),
+    on-surface-variant: (neutral-variant, 30, 80),
+    outline: (neutral-variant, 50, 60),
+    outline-variant: (neutral-variant, 80, 30),
+    inverse-surface: (neutral, 20, 90),
+    inverse-on-surface: (neutral, 95, 20),
+    inverse-primary: (primary, 80, 40),
+);
+
+/// The roles an app can pass to `nb-android-theme`'s `$roles`: every role above and `scrim`.
+$role-names: list.append(map.keys($roles), scrim, $separator: comma);
+
+/// A colour's tone, its L* from 0 to 100.
+@function tone-of($color) {
+    @return list.nth(hct.hct-of($color), 3);
+}
+
+/// The hue of `$palette` for a seed of hue `$seed-hue`.
+@function -hue($palette, $seed-hue) {
+    $spec: map.get($palettes, $palette);
+    @if map.has-key($spec, hue) {
+        @return map.get($spec, hue);
+    }
+    $hue: $seed-hue + map.get($spec, offset);
+    @if $hue >= 360 {
+        $hue: $hue - 360;
+    }
+    @return $hue;
+}
+
+/// The colour of `$tone` (0 black to 100 white) in `$palette`, a key of `$palettes`, of a seed whose hue is
+/// `$seed-hue`.
+@function tone($seed-hue, $palette, $tone) {
+    @return hct.hct(-hue($palette, $seed-hue), map.get($palettes, $palette, chroma), $tone);
+}
+
+/// A palette as `(hue, chroma)`, for `palette-tone`, from a colour on it: its own hue and chroma.
+@function palette-of($color) {
+    $hct: hct.hct-of($color);
+    @return (list.nth($hct, 1), list.nth($hct, 2));
+}
+
+/// The colour of `$tone` in `$palette`, a `(hue, chroma)` pair.
+@function palette-tone($palette, $tone) {
+    @return hct.hct(list.nth($palette, 1), list.nth($palette, 2), $tone);
+}
+
+/// `$overrides` checked: fails the build on a key that isn't one of `$role-names`, or a value that isn't a colour.
+@function -checked($overrides) {
+    @if meta.type-of($overrides) != "map" {
+        @if list.length($overrides) == 0 {
+            @return ();
+        }
+        @error "nb-android-theme: `$roles` is a map of Material's colour roles, e.g. `(primary: #056b5c)`; got `#{meta.inspect($overrides)}`.";
+    }
+    @each $key, $value in $overrides {
+        @if not list.index($role-names, $key) {
+            @error "nb-android-theme: `#{$key}` isn't a Material colour role; they are #{list.join($role-names, (), $separator: comma)}.";
+        }
+        @if meta.type-of($value) != "color" {
+            @error "nb-android-theme: the role `#{$key}` is a colour; got `#{meta.inspect($value)}`.";
+        }
+    }
+    @return $overrides;
+}
+
+/// Material 3's colour roles for `$scheme` (`light` or `dark`) from the brand's `$primary`, with `$overrides`, an app's
+/// own roles, over them. In light, `primary` is the brand's colour itself, and the text on it white, or its palette's
+/// tone 10 on a light one; in dark, it's its palette's tone 80, as Android's dark schemes lighten it.
+@function roles($primary, $scheme, $overrides: ()) {
+    $overrides: -checked($overrides);
+    $seed-hue: list.nth(hct.hct-of($primary), 1);
+    $index: 2;
+    @if $scheme == dark {
+        $index: 3;
+    }
+    $result: (scrim: rgb(0, 0, 0, 0.32));
+    @each $role, $spec in $roles {
+        $result: map.set($result, $role, tone($seed-hue, list.nth($spec, 1), list.nth($spec, $index)));
+    }
+    @if $scheme == light {
+        $result: map.set($result, primary, $primary);
+        @if tone-of($primary) > 62 {
+            $result: map.set($result, on-primary, tone($seed-hue, primary, 10));
+        }
+    }
+    @return map.merge($result, $overrides);
+}

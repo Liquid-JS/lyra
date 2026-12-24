@@ -1,0 +1,668 @@
+// The Android look's theme variables: Material 3 Expressive's colour roles, type scale, shapes, sizes and motion on
+// Lyra's variables.
+@use "sass:list";
+@use "sass:map";
+@use "sass:string";
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+@use "../looks";
+@use "scheme";
+
+/// Android's system font: Roboto on Pixel phones and in Android's web views; the system's own elsewhere.
+$system-font: ("Roboto", system-ui, sans-serif);
+
+/// Material's emphasized easing, which Android's page and sheet transitions use, and its decelerating and accelerating
+/// halves, for what enters and what leaves.
+$emphasized: cubic-bezier(0.2, 0, 0, 1);
+$emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+$emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+/// The surfaces that can carry the brand's colour: the top app bar (`header`) and the navigation bar (`tab-bar`), in
+/// the brand's primary container tone, as Material's tonal bars.
+$brand-surfaces: (header, tab-bar);
+
+/// The type roles that take the brand's `display-font`, unless the brand names its own: Material's brand typeface is on
+/// its display, headline and title large styles, so on Lyra's display and headings 1 to 5 (display small, the three
+/// headlines and title large), and with them on the top app bar's title and dialogs' headlines; title medium
+/// (heading 6) and smaller are in the text face.
+$display-font-on: (display, heading-1, heading-2, heading-3, heading-4, heading-5);
+
+// The statuses Android has no colour role for, at Material's tones: tone 40 in light, 80 in dark, as its error is.
+// Danger is the scheme's `error`.
+$-statuses: (
+    light: (
+        success: #2e6c2f,
+        info: #00629c,
+        warning: #8a5100,
+    ),
+    dark: (
+        success: #8fd88a,
+        info: #96ccff,
+        warning: #ffb869,
+    ),
+);
+
+/// Material's type scale: body, title and label styles over Lyra's paragraph, subtitle, caption, label and button text,
+/// and headings from headline to title sizes, all regular as Material's are, but the smallest.
+@function -type() {
+    $type: (
+        text-paragraph-font-size: 1rem,
+        text-paragraph-line-height: 1.5rem,
+        text-paragraph-letter-spacing: 0.03125rem,
+        text-paragraph-2-font-size: 0.875rem,
+        text-paragraph-2-line-height: 1.25rem,
+        text-paragraph-2-letter-spacing: 0.015625rem,
+        text-subtitle-font-size: 1rem,
+        text-subtitle-font-weight: 500,
+        text-subtitle-line-height: 1.5rem,
+        text-subtitle-letter-spacing: 0.009375rem,
+        text-subtitle-2-font-size: 0.875rem,
+        text-subtitle-2-font-weight: 500,
+        text-subtitle-2-line-height: 1.25rem,
+        text-subtitle-2-letter-spacing: 0.00625rem,
+        text-caption-font-size: 0.75rem,
+        text-caption-line-height: 1rem,
+        text-caption-letter-spacing: 0.025rem,
+        text-caption-2-font-size: 0.75rem,
+        text-caption-2-font-weight: 500,
+        text-caption-2-line-height: 1rem,
+        text-caption-2-letter-spacing: 0.03125rem,
+        text-label-font-size: 0.75rem,
+        text-label-font-weight: 500,
+        text-label-line-height: 1rem,
+        text-label-letter-spacing: 0.03125rem,
+        text-button-font-weight: 500,
+        text-button-small-font-size: 0.875rem,
+        text-button-small-line-height: 1.25rem,
+        text-button-medium-font-size: 0.875rem,
+        text-button-medium-line-height: 1.25rem,
+        text-button-large-font-size: 1rem,
+        text-button-large-line-height: 1.5rem,
+    );
+
+    // Display small, headline large to small, title large and medium.
+    $headings: (
+        1: (2.25rem, 2.75rem, 400),
+        2: (2rem, 2.5rem, 400),
+        3: (1.75rem, 2.25rem, 400),
+        4: (1.5rem, 2rem, 400),
+        5: (1.375rem, 1.75rem, 400),
+        6: (1rem, 1.5rem, 500),
+    );
+    @each $level, $style in $headings {
+        $type: map.merge(
+            $type,
+            (
+                text-heading-#{$level}-font-size: list.nth($style, 1),
+                text-heading-#{$level}-line-height: list.nth($style, 2),
+                text-heading-#{$level}-font-weight: list.nth($style, 3),
+            )
+        );
+    }
+    @return $type;
+}
+
+/// Sizes and shapes: 40dp buttons (`medium`) and 56dp fields and large buttons (`large`), pill buttons, 4dp fields,
+/// 28dp dialogs and sheets, 16dp menus and the large and small corners of segmented lists.
+@function -shapes() {
+    @return (
+        border-radius: 0.25rem,
+        control-small-height: 2rem,
+        control-medium-height: 2.5rem,
+        control-large-height: 3.5rem,
+        control-giant-height: 4rem,
+        control-medium-inset: 1rem,
+        control-large-inset: 1rem,
+        button-filled-medium-padding: 0 1.5rem,
+        button-outline-medium-padding: 0 1.5rem,
+        button-ghost-medium-padding: 0 0.75rem,
+        button-filled-large-padding: 0 1.5rem,
+        button-outline-large-padding: 0 1.5rem,
+        button-ghost-large-padding: 0 1rem,
+        button-medium-icon-size: 1.125rem,
+        button-medium-icon-offset: 0.5rem,
+        button-text-transform: none,
+        button-outline-border-width: 1px,
+        input-large-text-font-size: 1rem,
+        input-large-text-font-weight: 400,
+        input-large-text-line-height: 1.5rem,
+        input-large-placeholder-text-font-weight: 400,
+        select-large-text-font-size: 1rem,
+        select-large-text-font-weight: 400,
+        select-large-text-line-height: 1.5rem,
+        select-large-placeholder-text-font-weight: 400,
+        card-border-radius: 1.5rem,
+        card-border-width: 0,
+        card-shadow: none,
+        card-padding: 1rem,
+        // In a sheet, the content's last 8dp of padding may lie over the gesture bar, the body's bottom padding.
+        card-safe-area-overlap: 0.5rem,
+        card-header-text-font-size: 1.375rem,
+        card-header-text-font-weight: 400,
+        card-header-text-line-height: 1.75rem,
+        list-item-padding: 0.75rem 1rem,
+        list-item-padding-inline: 1rem,
+        list-card-edge-padding: 1rem,
+        list-item-divider-width: 0,
+        list-item-title-font-family: text-paragraph-font-family,
+        list-item-title-font-size: text-paragraph-font-size,
+        list-item-title-font-weight: text-paragraph-font-weight,
+        list-item-title-line-height: text-paragraph-line-height,
+        // A section's title, a heading right before a list or a titled group's header: 8dp in from the group's edge,
+        // 24dp below what's above it and 8dp above the group.
+        android-section-title-padding: 1.5rem 0.5rem 0.5rem,
+        tag-border-radius: 0.5rem,
+        tag-text-transform: none,
+        checkbox-border-radius: 0.125rem,
+        checkbox-border-width: 2px,
+        checkbox-medium-width: 1.125rem,
+        checkbox-medium-height: 1.125rem,
+        radio-border-width: 2px,
+        // The switch: a 52 × 32dp track with a 2dp border, a 24dp thumb with a 16dp check.
+        toggle-medium-width: 3rem,
+        toggle-medium-height: 1.75rem,
+        toggle-medium-switcher-size: 1.5rem,
+        toggle-medium-switcher-icon-size: 1rem,
+        toggle-border-width: 2px,
+        toggle-medium-text-font-size: text-paragraph-font-size,
+        toggle-medium-text-font-weight: text-paragraph-font-weight,
+        toggle-medium-text-line-height: text-paragraph-line-height,
+        radio-medium-text-font-size: text-paragraph-font-size,
+        radio-medium-text-font-weight: text-paragraph-font-weight,
+        radio-medium-text-line-height: text-paragraph-line-height,
+        checkbox-medium-text-font-size: text-paragraph-font-size,
+        checkbox-medium-text-font-weight: text-paragraph-font-weight,
+        checkbox-medium-text-line-height: text-paragraph-line-height,
+        tabset-tab-text-transform: none,
+        tabset-tab-text-font-size: text-subtitle-2-font-size,
+        tabset-tab-text-font-weight: text-subtitle-2-font-weight,
+        tabset-tab-text-line-height: text-subtitle-2-line-height,
+        tabset-tab-padding: 0.875rem 1rem,
+        tabset-tab-underline-width: 0.1875rem,
+        tabset-content-padding: 0.75rem 0 0,
+        route-tabset-tab-text-transform: none,
+        route-tabset-tab-underline-width: 0,
+        route-tabset-divider-width: 0,
+        // The navigation bar 64dp high, as Material 3 Expressive's: 6dp, the 32dp pill, 4dp and the 16dp label, 6dp.
+        route-tabset-bar-tab-padding: 0.375rem 0,
+        route-tabset-bar-tab-gap: 0.25rem,
+        route-tabset-bar-tab-icon-size: 1.5rem,
+        route-tabset-bar-tab-text-font-family: text-caption-2-font-family,
+        route-tabset-bar-tab-text-font-size: text-caption-2-font-size,
+        route-tabset-bar-tab-text-font-weight: text-caption-2-font-weight,
+        route-tabset-bar-tab-text-line-height: text-caption-2-line-height,
+        // Badges on the icon as Material 3's: a count's start 12dp before the icon's end, its top 2dp above the icon's;
+        // a dot in the icon's top end corner. From the end and top of the 56 × 32dp pill the icon is in the middle of,
+        // as `translate` takes them.
+        route-tabset-bar-badge-horizontal-offset: calc(100% - 1.75rem),
+        route-tabset-bar-badge-vertical-offset: 0.125rem,
+        route-tabset-bar-badge-dot-mode-horizontal-offset: calc(100% - 1.375rem),
+        route-tabset-bar-badge-dot-mode-vertical-offset: 0.25rem,
+        // Badges as Material 3's, on tabs, icons and buttons alike: a count 16dp high and at least as wide (see the
+        // structure), in label small, round; a dot 6dp across. In a menu, a count is plain text instead.
+        badge-padding: 0 0.25rem,
+        badge-border-radius: 0.5rem,
+        badge-text-font-size: 0.6875rem,
+        badge-text-font-weight: 500,
+        badge-text-line-height: 1rem,
+        badge-dot-mode-padding: 0.1875rem,
+        badge-dot-mode-border-radius: 0.1875rem,
+        // The top app bar: 64dp below the status bar, none of its padding under it, its title in title large.
+        header-height: 4rem,
+        header-padding: 0.5rem 1rem,
+        // A length, as the layout subtracts it from the status bar's height.
+        header-safe-area-overlap: 0px, // stylelint-disable-line length-zero-no-unit
+        header-shadow: none,
+        header-text-font-size: 1.375rem,
+        header-text-line-height: 1.75rem,
+        page-header-title-text-font-family: text-heading-5-font-family,
+        page-header-title-text-font-size: text-heading-5-font-size,
+        page-header-title-text-font-weight: text-heading-5-font-weight,
+        page-header-title-text-line-height: text-heading-5-line-height,
+        // Its subtitle: Label Medium, as Material 3 Expressive's top app bar has it under a Title Large title.
+        page-header-subtitle-text-font-family: text-label-font-family,
+        page-header-subtitle-text-font-size: text-label-font-size,
+        page-header-subtitle-text-font-weight: text-label-font-weight,
+        page-header-subtitle-text-line-height: text-label-line-height,
+        footer-padding: 0,
+        footer-shadow: none,
+        footer-divider-width: 0,
+        // The navigation bar's accessory, e.g. a mini player: a 64dp row on the bar's surface right above it, as
+        // Google's own players have it; Material 3 has no part for it.
+        tab-bar-accessory-background-color: route-tabset-bar-background-color,
+        tab-bar-accessory-min-height: 4rem,
+        tab-bar-accessory-padding: 0 1rem,
+        tab-bar-accessory-divider-width: 0,
+        context-menu-border-radius: 1rem,
+        context-menu-min-width: 7rem,
+        context-menu-max-width: 17.5rem,
+        menu-text-font-family: text-paragraph-font-family,
+        menu-text-font-size: text-paragraph-font-size,
+        menu-text-font-weight: text-paragraph-font-weight,
+        menu-text-line-height: text-paragraph-line-height,
+        menu-item-padding: 0.75rem,
+        // A submenu's header as Material's navigation heads a page: the back arrow, its title in title small, a
+        // divider under it.
+        menu-back-text-font-size: text-subtitle-2-font-size,
+        menu-back-text-font-weight: text-subtitle-2-font-weight,
+        menu-back-text-line-height: text-subtitle-2-line-height,
+        menu-back-divider-width: 1px,
+        menu-item-border-radius: 0,
+        menu-item-divider-width: 0,
+        // A menu item's keyboard shortcut, shown with a hardware keyboard: Material's trailing supporting text, label
+        // large, 12dp after the label.
+        menu-item-shortcut-text-font-size: text-subtitle-2-font-size,
+        menu-item-shortcut-text-font-weight: text-subtitle-2-font-weight,
+        menu-item-shortcut-start-margin: 0.75rem,
+        toastr-title-text-font-size: text-subtitle-2-font-size,
+        toastr-title-text-line-height: text-subtitle-2-line-height,
+        // Snackbars: one block of text, the title over the message, with the action at its end; on a tablet or desktop
+        // as wide as their text between 320 and 576dp, as Material's are from 600dp up, 24dp from the window's edges;
+        // on a phone as wide as the screen less an 8dp margin, whatever their text.
+        toastr-width: fit-content,
+        toastr-min-width: 20rem,
+        toastr-max-width: 36rem,
+        toastr-margin: 1.5rem,
+        toastr-small-min-width: 100vw,
+        toastr-small-margin: 0.5rem,
+        toastr-message-position: below,
+        toastr-actions-position: end,
+        option-list-border-radius: 0.25rem,
+        option-large-padding: 0.75rem,
+        option-large-text-font-size: 1rem,
+        option-large-text-font-weight: 400,
+        option-large-text-line-height: 1.5rem,
+        calendar-cell-border-radius: 100rem,
+        calendar-border-radius: 1.75rem,
+        datepicker-border-radius: 1.75rem,
+        popover-border-radius: 0.75rem,
+        tooltip-border-radius: 0.25rem,
+        toastr-border-radius: 0.25rem,
+        toastr-border-width: 0,
+        toastr-padding: 0.875rem 1rem,
+        progress-bar-large-ring-size: 4.5rem,
+        progress-bar-large-ring-thickness: 0.375rem,
+        // Material 3's linear progress indicator: 4dp at medium, its thick one, 8dp, at large.
+        progress-bar-small-line-thickness: 0.1875rem,
+        progress-bar-medium-line-thickness: 0.25rem,
+        progress-bar-large-line-thickness: 0.5rem,
+        // Material 3's circular progress indicator has round ends.
+        progress-bar-ring-line-cap: round,
+        // Forms: fields under each other, their labels above them, 16dp apart.
+        form-layout-label-position: top,
+        form-layout-row-gap: 1rem,
+        dialog-sheet-handle-width: 2rem,
+        dialog-sheet-handle-height: 0.25rem,
+        dialog-sheet-handle-margin: 1.375rem,
+        outline-width: 0.1875rem,
+    );
+}
+
+/// Android's motion: its page transition, a 96dp slide with a fade over 450ms on the emphasized curve; menus scale in
+/// from their anchor, dialogs fade in with a small scale-up and sheets slide up, each on Material's curves.
+@function -motion() {
+    @return (
+        page-transition: slide,
+        page-transition-duration: 450ms,
+        page-transition-easing: $emphasized,
+        page-transition-fade-duration: 150ms,
+        page-transition-slide-offset: 96px,
+        page-transition-slide-parallax: 96px,
+        page-transition-slide-opacity: 0,
+        page-transition-slide-shade: 0%,
+        state-transition-duration: 150ms,
+        state-transition-timing-function: cubic-bezier(0.2, 0, 0, 1),
+        overlay-enter-animation-duration: 150ms,
+        overlay-enter-animation-timing-function: $emphasized-decelerate,
+        overlay-leave-animation-duration: 100ms,
+        overlay-leave-animation-timing-function: $emphasized-accelerate,
+        overlay-hidden-transform: scale(0.8),
+        overlay-backdrop-transition-duration: 150ms,
+        dialog-enter-animation-duration: 150ms,
+        dialog-enter-animation-timing-function: $emphasized-decelerate,
+        dialog-leave-animation-duration: 100ms,
+        dialog-leave-animation-timing-function: $emphasized-accelerate,
+        dialog-hidden-transform: scale(0.9),
+        dialog-sheet-enter-animation-duration: 300ms,
+        dialog-sheet-enter-animation-timing-function: $emphasized-decelerate,
+        dialog-sheet-leave-animation-duration: 200ms,
+        dialog-sheet-leave-animation-timing-function: $emphasized-accelerate,
+        // Snackbars rise a little from the bottom as they fade in, and fade out.
+        toastr-animation: rise,
+        toastr-enter-animation-duration: 150ms,
+        toastr-enter-animation-timing-function: $emphasized-decelerate,
+        toastr-leave-animation-duration: 100ms,
+        toastr-leave-animation-timing-function: $emphasized-accelerate,
+    );
+}
+
+/// Lyra's basic palette from the scheme's neutral palettes, light to dark in both schemes as Lyra's own, so what is
+/// drawn in its light shades, e.g. the `control` status on a colour, stays light: white, the low and highest
+/// containers' tones, the variant tones of the outlines and the darkest neutrals. The palettes are the ones the roles'
+/// `surface-container` and `outline` are on, so an app's own roles carry over.
+@function -neutrals($r) {
+    $neutral: scheme.palette-of(map.get($r, surface-container));
+    $variant: scheme.palette-of(map.get($r, outline));
+    $tones: (100: (100, $neutral), 200: (96, $neutral), 300: (94, $neutral), 400: (90, $neutral), 500: (80, $variant),
+    600: (60, $variant), 700: (50, $variant), 800: (30, $variant), 900: (20, $neutral), 1000: (10, $neutral),
+    1100: (6, $neutral));
+    $palette: ();
+    @each $shade, $tone in $tones {
+        $palette: map.set($palette, color-basic-#{$shade}, scheme.palette-tone(list.nth($tone, 2), list.nth($tone, 1)));
+    }
+    @return $palette;
+}
+
+// `$light-value` in the light scheme, `$dark-value` in the dark one.
+@function -pick($light, $light-value, $dark-value) {
+    @if $light {
+        @return $light-value;
+    }
+    @return $dark-value;
+}
+
+/// The colours: the roles on Lyra's palettes, surfaces, borders and text, and each component's role.
+@function -colors($r, $scheme, $brand) {
+    $light: $scheme == light;
+    $statuses: map.merge(map.get($-statuses, $scheme), (primary: map.get($r, primary), danger: map.get($r, error)));
+    $palettes: theming.nb-status-palettes($statuses, material);
+
+    // The page, the rows and cards on it, and the bars: Android's settings and lists put rows a step above the page,
+    // white on the low container in light, the high container on the surface in dark; the navigation bar is the
+    // container.
+    $page: -pick($light, map.get($r, surface-container-low), map.get($r, surface));
+    $row: -pick($light, map.get($r, surface-container-lowest), map.get($r, surface-container-high));
+    $bar: map.get($r, surface-container);
+    $dialog: map.get($r, surface-container-high);
+    $menu: -pick($light, map.get($r, surface-container-low), map.get($r, surface-container-highest));
+    $on-surface: map.get($r, on-surface);
+    $variant: map.get($r, on-surface-variant);
+    $state-hover: rgba($on-surface, 0.08);
+    $state-press: rgba($on-surface, 0.1);
+    $header: $page;
+    $header-text: $on-surface;
+    $footer: $bar;
+    @if looks.nb-brand-has-surface($brand, header) {
+        $header: map.get($r, primary-container);
+        $header-text: map.get($r, on-primary-container);
+    }
+    @if looks.nb-brand-has-surface($brand, tab-bar) {
+        $footer: map.get($r, primary-container);
+    }
+
+    $colors: map.merge(
+        map.merge($palettes, -neutrals($r)),
+        (
+            color-basic-transparent-100: rgba($on-surface, 0.08),
+            color-basic-transparent-200: rgba($on-surface, 0.1),
+            color-basic-transparent-300: rgba($on-surface, 0.16),
+            color-basic-transparent-400: rgba($on-surface, 0.24),
+            color-basic-transparent-500: rgba($on-surface, 0.32),
+            color-basic-transparent-600: rgba($on-surface, 0.38),
+            background-basic-color-1: $row,
+            background-basic-color-2: -pick($light, map.get($r, surface-container-low), map.get($r, surface-container)),
+            background-basic-color-3: $page,
+            background-basic-color-4: -pick($light, map.get($r, surface-container-highest), map.get($r, surface-container-lowest)),
+            border-basic-color-1: $row,
+            border-basic-color-2: map.get($r, surface-container-highest),
+            border-basic-color-3: map.get($r, outline-variant),
+            border-basic-color-4: map.get($r, outline),
+            border-basic-color-5: $variant,
+            background-alternative-color-1: map.get($r, inverse-surface),
+            background-alternative-color-2: map.get($r, inverse-surface),
+            background-alternative-color-3: map.get($r, inverse-surface),
+            background-alternative-color-4: map.get($r, inverse-surface),
+            text-alternate-color: map.get($r, inverse-on-surface),
+            text-basic-color: $on-surface,
+            text-hint-color: $variant,
+            text-disabled-color: rgba($on-surface, 0.38),
+            text-control-color: map.get($r, on-primary),
+            text-control-primary-color: map.get($r, on-primary),
+            text-control-danger-color: map.get($r, on-error),
+            text-primary-color: color-primary-default,
+            text-primary-focus-color: color-primary-default,
+            text-primary-hover-color: color-primary-default,
+            text-primary-active-color: color-primary-default,
+            text-danger-color: color-danger-default,
+            text-danger-focus-color: color-danger-default,
+            text-danger-hover-color: color-danger-default,
+            text-danger-active-color: color-danger-default,
+            divider-color: map.get($r, outline-variant),
+            shadow: (0 1px 2px 0 rgb(0, 0, 0, 0.3), 0 2px 6px 2px rgb(0, 0, 0, 0.15)),
+            outline-color: map.get($r, secondary),
+            overlay-backdrop-background-color: map.get($r, scrim),
+            layout-background-color: $page,
+            header-background-color: $header,
+            header-text-color: $header-text,
+            footer-background-color: $footer,
+            // Buttons: filled in the brand's colour, outlined in the outline variant, text and icon buttons
+            // transparent, each with Material's state layers rather than other shades.
+            button-outline-basic-border-color: map.get($r, outline-variant),
+            button-outline-basic-text-color: $variant,
+            button-outline-basic-hover-border-color: map.get($r, outline-variant),
+            button-outline-basic-hover-background-color: $state-hover,
+            button-outline-basic-hover-text-color: $variant,
+            button-outline-basic-focus-border-color: map.get($r, outline-variant),
+            button-outline-basic-focus-background-color: $state-press,
+            button-outline-basic-focus-text-color: $variant,
+            button-outline-basic-active-border-color: map.get($r, outline-variant),
+            button-outline-basic-active-background-color: $state-press,
+            button-outline-basic-active-text-color: $variant,
+            button-ghost-basic-text-color: $variant,
+            button-ghost-basic-hover-text-color: $variant,
+            button-ghost-basic-focus-text-color: $variant,
+            button-ghost-basic-active-text-color: $variant,
+            button-filled-basic-background-color: map.get($r, secondary-container),
+            button-filled-basic-border-color: map.get($r, secondary-container),
+            button-filled-basic-text-color: map.get($r, on-secondary-container),
+            // A connected button group's buttons are 2dp apart, the gap their divider: no line on their joined sides.
+            button-group-filled-basic-divider-color: transparent,
+            button-group-filled-primary-divider-color: transparent,
+            button-group-filled-success-divider-color: transparent,
+            button-group-filled-info-divider-color: transparent,
+            button-group-filled-warning-divider-color: transparent,
+            button-group-filled-danger-divider-color: transparent,
+            button-group-filled-control-divider-color: transparent,
+            button-group-ghost-divider-color: transparent,
+            // Fields: outlined, without a fill, the outline darker under the pointer and in the brand's colour with focus.
+            input-basic-background-color: transparent,
+            input-basic-hover-background-color: transparent,
+            input-basic-focus-background-color: transparent,
+            input-basic-focus-and-hover-background-color: transparent,
+            input-basic-disabled-background-color: transparent,
+            input-basic-border-color: map.get($r, outline),
+            input-basic-hover-border-color: $on-surface,
+            input-basic-focus-border-color: color-primary-default,
+            input-basic-focus-and-hover-border-color: color-primary-default,
+            input-basic-text-color: $on-surface,
+            input-basic-placeholder-text-color: $variant,
+            select-outline-basic-background-color: transparent,
+            select-outline-basic-hover-background-color: transparent,
+            select-outline-basic-focus-background-color: transparent,
+            select-outline-basic-focus-and-hover-background-color: transparent,
+            select-outline-basic-disabled-background-color: transparent,
+            select-outline-basic-border-color: map.get($r, outline),
+            select-outline-basic-hover-border-color: $on-surface,
+            select-outline-basic-focus-border-color: color-primary-default,
+            select-outline-basic-focus-and-hover-border-color: color-primary-default,
+            select-outline-basic-open-border-color: color-primary-default,
+            select-outline-basic-icon-color: $variant,
+            select-outline-basic-text-color: $on-surface,
+            // Lists: rows on their own tone, Material's state layers under the pointer and pressed.
+            list-item-hover-background-color: color-mix(in srgb, #{$row}, #{$on-surface} 8%),
+            list-item-active-background-color: color-mix(in srgb, #{$row}, #{$on-surface} 10%),
+            list-item-description-text-color: $variant,
+            // The selected row, the sidebar's secondary container, with its own state layers.
+            list-item-selected-hover-background-color:
+            color-mix(in srgb, #{map.get($r, secondary-container)}, #{map.get($r, on-secondary-container)} 8%),
+            list-item-selected-active-background-color:
+            color-mix(in srgb, #{map.get($r, secondary-container)}, #{map.get($r, on-secondary-container)} 10%),
+            // A section's title in the brand's colour.
+            android-section-title-text-color: text-primary-color,
+            // Material's standard bottom sheet: the low surface container.
+            android-standard-sheet-background-color: map.get($r, surface-container-low),
+            // Material's search bar on the high surface container, and its search view's divider.
+            android-search-bar-background-color: $dialog,
+            android-search-view-divider-color: map.get($r, outline-variant),
+            card-background-color: $row,
+            card-header-text-color: $on-surface,
+            // The navigation bar: the active tab's pill in the secondary container, its label the strongest text.
+            route-tabset-bar-background-color: $footer,
+            route-tabset-tab-text-color: $variant,
+            route-tabset-tab-hover-text-color: $on-surface,
+            route-tabset-tab-focus-text-color: $on-surface,
+            route-tabset-tab-selected-text-color: $on-surface,
+            route-tabset-tab-hover-background-color: transparent,
+            route-tabset-tab-focus-background-color: transparent,
+            route-tabset-tab-selected-background-color: map.get($r, secondary-container),
+            route-tabset-tab-selected-underline-color: transparent,
+            route-tabset-tab-hover-underline-color: transparent,
+            route-tabset-tab-focus-underline-color: transparent,
+            // Tabs: the brand's colour on the active one, the others in on-surface-variant.
+            tabset-tab-text-color: $variant,
+            tabset-tab-hover-text-color: $on-surface,
+            tabset-tab-hover-background-color: $state-hover,
+            tabset-tab-focus-background-color: $state-press,
+            tabset-tab-selected-text-color: color-primary-default,
+            tabset-tab-selected-underline-color: color-primary-default,
+            tabset-divider-color: map.get($r, surface-container-highest),
+            // Menus and option lists: a raised container, the selected item in the secondary container.
+            context-menu-background-color: $menu,
+            menu-item-icon-color: $variant,
+            menu-item-shortcut-text-color: $variant,
+            menu-item-hover-background-color: $state-hover,
+            menu-item-hover-text-color: $on-surface,
+            menu-item-icon-hover-color: $variant,
+            menu-item-focus-background-color: $state-press,
+            menu-item-selected-background-color: map.get($r, secondary-container),
+            menu-item-selected-text-color: map.get($r, on-secondary-container),
+            menu-item-icon-selected-color: map.get($r, on-secondary-container),
+            menu-item-selected-indicator-width: 0,
+            sidebar-background-color: $page,
+            sidebar-menu-item-selected-background-color: map.get($r, secondary-container),
+            sidebar-menu-item-selected-text-color: map.get($r, on-secondary-container),
+            sidebar-menu-item-hover-background-color: $state-hover,
+            option-list-background-color: $menu,
+            option-list-border-color: transparent,
+            option-list-shadow: shadow,
+            option-hover-background-color: $state-hover,
+            option-focus-background-color: $state-press,
+            option-active-background-color: $state-press,
+            option-selected-background-color: map.get($r, secondary-container),
+            option-selected-text-color: map.get($r, on-secondary-container),
+            option-selected-hover-background-color: map.get($r, secondary-container),
+            option-selected-hover-text-color: map.get($r, on-secondary-container),
+            option-selected-focus-background-color: map.get($r, secondary-container),
+            option-selected-focus-text-color: map.get($r, on-secondary-container),
+            option-selected-active-background-color: map.get($r, secondary-container),
+            option-selected-active-text-color: map.get($r, on-secondary-container),
+            // Tags as Material's chips: the outline variant around on-surface-variant text, with no fill but the state
+            // layers; a selected one on the secondary container, as a selected filter chip.
+            tag-outline-basic-background-color: transparent,
+            tag-outline-basic-border-color: map.get($r, outline-variant),
+            tag-outline-basic-text-color: $variant,
+            tag-outline-basic-hover-background-color: $state-hover,
+            tag-outline-basic-hover-border-color: map.get($r, outline-variant),
+            tag-outline-basic-active-background-color: $state-press,
+            tag-outline-basic-active-border-color: map.get($r, outline-variant),
+            tag-outline-basic-selected-background-color: map.get($r, secondary-container),
+            tag-outline-basic-selected-border-color: map.get($r, secondary-container),
+            tag-outline-basic-selected-text-color: map.get($r, on-secondary-container),
+            // Avatars in the brand's container tone.
+            user-picture-box-background-color: map.get($r, primary-container),
+            user-picture-box-border-color: transparent,
+            user-initials-text-color: map.get($r, on-primary-container),
+            // Progress: the brand's colour on the secondary container.
+            progress-bar-primary-background-color: map.get($r, secondary-container),
+            progress-bar-primary-filled-background-color: color-primary-default,
+            // The default, `basic`, bar and ring as Material's progress indicator, its only colours: the brand's colour
+            // on the secondary container; the other statuses keep theirs.
+            progress-bar-basic-background-color: map.get($r, secondary-container),
+            progress-bar-basic-filled-background-color: color-primary-default,
+            progress-bar-basic-text-color: progress-bar-primary-text-color,
+            // Dialogs, sheets and the date picker on Material's dialog and sheet containers.
+            datepicker-background-color: $dialog,
+            datepicker-border-color: transparent,
+            datepicker-shadow: shadow,
+            calendar-background-color: $dialog,
+            dialog-sheet-handle-color: $variant,
+            popover-background-color: $menu,
+            popover-border-color: transparent,
+            // Snackbars: the inverse surface, whatever the status, as Android's don't take colours.
+            toastr-shadow: shadow,
+        )
+    );
+    @each $status in (basic, primary) {
+        $colors: map.merge($colors, -selection-controls($r, $status));
+    }
+    @each $status in (basic, primary, success, info, warning, danger, control) {
+        $colors: map.merge(
+            $colors,
+            (
+                toastr-#{$status}-background-color: map.get($r, inverse-surface),
+                toastr-#{$status}-border-color: map.get($r, inverse-surface),
+                toastr-#{$status}-text-color: map.get($r, inverse-on-surface),
+                toastr-icon-#{$status}-background-color: transparent,
+                toastr-icon-#{$status}-color: map.get($r, inverse-primary),
+                toastr-destroyable-#{$status}-hover-background-color: map.get($r, inverse-surface),
+                toastr-destroyable-#{$status}-hover-border-color: map.get($r, inverse-surface),
+            )
+        );
+    }
+    @return $colors;
+}
+
+/// The switch, radio and checkbox in `$status`: an outlined track with a small thumb off, the brand's track with a
+/// large thumb and a check on; radios and checkboxes outlined in on-surface-variant, in the brand's colour when on.
+@function -selection-controls($r, $status) {
+    $variant: map.get($r, on-surface-variant);
+    $on-surface: map.get($r, on-surface);
+    $controls: (
+        toggle-#{$status}-switcher-background-color: map.get($r, outline),
+        toggle-#{$status}-checked-switcher-background-color: map.get($r, on-primary),
+        toggle-#{$status}-checked-switcher-checkmark-color: map.get($r, on-primary-container),
+        radio-#{$status}-inner-circle-color: color-primary-default,
+        checkbox-#{$status}-checked-checkmark-color: map.get($r, on-primary),
+    );
+    @each $state in ("", "hover-", "focus-", "active-") {
+        $controls: map.merge(
+            $controls,
+            (
+                toggle-#{$status}-#{$state}background-color: map.get($r, surface-container-highest),
+                toggle-#{$status}-#{$state}border-color: map.get($r, outline),
+                toggle-#{$status}-#{$state}checked-background-color: color-primary-default,
+                toggle-#{$status}-#{$state}checked-border-color: color-primary-default,
+                radio-#{$status}-#{$state}background-color: transparent,
+                radio-#{$status}-#{$state}border-color: $variant,
+                radio-#{$status}-#{$state}checked-background-color: transparent,
+                radio-#{$status}-#{$state}checked-border-color: color-primary-default,
+                radio-#{$status}-#{$state}inner-circle-color: color-primary-default,
+                checkbox-#{$status}-#{$state}background-color: transparent,
+                checkbox-#{$status}-#{$state}border-color: $variant,
+                checkbox-#{$status}-#{$state}checked-background-color: color-primary-default,
+                checkbox-#{$status}-#{$state}checked-border-color: color-primary-default,
+            )
+        );
+    }
+    @return $controls;
+}
+
+/// The Android look's theme variables for `$scheme` from `$brand`, with `$roles`, an app's own colour roles, over the
+/// derived ones.
+@function variables($brand, $scheme, $roles: ()) {
+    $brand: looks.nb-brand($brand);
+    $roles: scheme.roles(map.get($brand, primary), $scheme, $roles);
+    $theme: map.merge(-type(), -shapes());
+
+    // Checkboxes, radios and switches in every size, a step smaller or larger as Lyra's are, with the fields' text:
+    // Body Small, Body Medium and Body Large.
+    $theme: map.merge($theme, looks.nb-sized-controls($checkbox: 18, $radio: 20, $toggle: (48, 28, 24)));
+    $theme: map.merge($theme, -motion());
+    $theme: map.merge($theme, -colors($roles, $scheme, $brand));
+    @return looks.nb-look-theme(
+        android,
+        map.merge($brand, (primary: map.get($roles, primary))),
+        $system-font,
+        $theme,
+        $display-font-on: $display-font-on
+    );
+}
