@@ -541,10 +541,11 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  *
  * Submenus open under their items by default. With `submenus="drill"` a submenu shows in place of the menu's items,
  * sliding in from the end, with a row at the top, named by its item's title, to go back, as on phones; a narrow menu,
- * e.g. a context menu on a phone, then needn't grow to show it. `provideNbMenu({ submenus: 'drill' })` makes it every
- * menu's default. A platform look of `@liquid-js/lyr-native` may make it context menus' default, as its platform's
- * popup menus drill in, and may give the row its back icon; a sidebar's or a page's menu opens submenus under their
- * items unless the app says otherwise.
+ * e.g. a context menu on a phone, then needn't grow to show it. With `submenus="stack"` a submenu shows on a card that
+ * grows over the menu from its item's row, headed by the item, the menu dimmed behind it, as iOS's menus open theirs.
+ * `provideNbMenu({ submenus: 'drill' })` makes it every menu's default. A platform look of `@liquid-js/lyr-native` may
+ * make one context menus' default, as its platform's popup menus open theirs, and may give the row its back icon; a
+ * sidebar's or a page's menu opens submenus under their items unless the app says otherwise.
  * ```html
  * <nb-menu [items]="items" submenus="drill" />
  * ```
@@ -670,6 +671,8 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     host: {
         '[class.horizontal]': 'horizontal()',
         '[class.drill]': 'drills()',
+        '[class.stack]': '!!behind()',
+        '(click)': 'onStackClick($event)',
         '(document:click)': 'onDocumentClick($event)',
         '(focusout)': 'onFocusOut($event)',
         '(focusin)': 'onFocusIn($event)',
@@ -751,9 +754,11 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
 
     /**
      * How submenus show: `inline` (default), their items opening under their item; `drill`, their items in place of
-     * the menu's, sliding in, with a row at the top, named by their item's title, to go back; or `flyout`, beside the
-     * menu, which is coming and shows as `drill` for now. Unset, it's `provideNbMenu`'s `submenus`, or in a context menu
-     * a platform look's.
+     * the menu's, sliding in, with a row at the top, named by their item's title, to go back; `stack`, their items on a
+     * card that grows over the menu from their item's row, headed by the item with its chevron turned down, the menu
+     * dimmed behind it, where a click goes back, as iOS's menus open theirs; or `flyout`, beside the menu, which is
+     * coming and shows as `drill` for now. Unset, it's `provideNbMenu`'s `submenus`, or in a context menu a platform
+     * look's.
      * A horizontal menu's dropdowns open under their items whatever it is.
      *
      * Drilling in moves the focus to the submenu's first item, and going back to its item. As a submenu that opens
@@ -781,6 +786,12 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
 
     /** The items the menu shows at its top: the drilled-into submenu's, or its own. */
     protected readonly level = computed(() => this.drilled()?.children ?? this.items())
+
+    /** With `stack`, the items of the level the submenu shows over, dimmed behind its card. */
+    protected readonly behind = computed(() => {
+        const drilled = this.drilled()
+        return drilled && this.submenus() === 'stack' ? (drilled.parent?.children ?? this.items()) : undefined
+    })
 
     protected readonly texts = injectNbTexts('menu', () => ({
         submenu: (title: string) => $localize`:@@nb.menu.submenu:${title}:title: submenu`,
@@ -829,6 +840,18 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         this.menuInternalService.submenuToggle(item, this.tag())
         this.drilledInto.set(item)
         this.slideLevel(true, () => this.focus(this.levelLinks()[0]))
+    }
+
+    /**
+     * @internal With `stack`, a click on the menu behind a submenu's card goes back: it's inert, so the click lands on
+     * the menu itself.
+     */
+    onStackClick(event: MouseEvent) {
+        const target = event.target instanceof Element ? event.target : null
+        if (this.behind() && (target === this.elementRef.nativeElement || target?.closest('.menu-behind'))) {
+            event.preventDefault()
+            this.drillBack()
+        }
     }
 
     /** Goes back from the submenu the menu is drilled into, its item no longer `expanded`, and focuses its item. */
@@ -1234,7 +1257,12 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
     protected slideLevel(forward: boolean, done: () => void) {
         this.cd.markForCheck()
         afterNextRender(() => {
-            const list = this.elementRef.nativeElement.querySelector<HTMLElement>(':scope > .menu-items')
+            const list = this.elementRef.nativeElement.querySelector<HTMLElement>(':scope > .menu-items:not(.menu-behind)')
+            if (this.submenus() === 'stack') {
+                this.stackLevel(forward, list)
+                done()
+                return
+            }
             if (list && typeof list.animate === 'function' && !prefersReducedMotion()) {
                 const end = this.directionService.isRtl() ? -1 : 1
                 const from = `translateX(${(forward ? end : -end) * 33}%)`
@@ -1247,10 +1275,46 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         }, { injector: this.injector })
     }
 
-    /** The links of the items the menu shows, but not disabled ones or the row that goes back. */
+    /**
+     * With `stack`, places a submenu's card at its item's row, as far down as it fits beside the menu behind it, and
+     * grows it from there, the menu dimming; going back, the menu comes up again.
+     */
+    protected stackLevel(forward: boolean, list: HTMLElement | null) {
+        const host = this.elementRef.nativeElement
+        const behind = host.querySelector<HTMLElement>(':scope > .menu-behind')
+        const animate = !!list && typeof list.animate === 'function' && !prefersReducedMotion()
+        if (forward && list && behind) {
+            // The list behind is positioned, so its rows' offsets are from its top, and transforms don't change them. A
+            // card with a padding, e.g. a look's, starts that much higher, so its header is on the row.
+            const row = behind.querySelector<HTMLElement>('.menu-item:has(.expand-state.expanded)')
+            const padding = parseFloat(getComputedStyle(list).paddingTop) || 0
+            const lowest = Math.max(-padding, behind.offsetHeight - list.offsetHeight + padding)
+            const offset = Math.max(-padding, Math.min((row?.offsetTop ?? 0) - padding, lowest))
+            host.style.setProperty('--nb-menu-stack-offset', `${offset}px`)
+            if (animate) {
+                const dimmed = getComputedStyle(behind)
+                behind.animate([{ opacity: 1, transform: 'none' }, { opacity: dimmed.opacity, transform: dimmed.transform }], {
+                    duration: DRILL_DURATION,
+                    easing: 'cubic-bezier(0.2, 0, 0, 1)'
+                })
+                list.animate([{ opacity: 0, transform: 'scaleY(0.6)' }, { opacity: 1, transform: 'none' }], {
+                    duration: DRILL_DURATION,
+                    easing: 'cubic-bezier(0.2, 0, 0, 1)'
+                })
+            }
+        } else if (!forward && list && animate) {
+            list.animate([{ opacity: 0.5, transform: 'scale(0.97)' }, { opacity: 1, transform: 'none' }], {
+                duration: DRILL_DURATION,
+                easing: 'cubic-bezier(0.2, 0, 0, 1)'
+            })
+        }
+    }
+
+    /** The links of the items the menu shows, but not disabled ones, the row that goes back or the menu behind a card. */
     protected levelLinks(): HTMLElement[] {
         return [...this.elementRef.nativeElement.querySelectorAll<HTMLElement>('.menu-item a')].filter(
             (element) => !element.classList.contains('menu-back-link') && element.getAttribute('aria-disabled') !== 'true'
+                && !element.closest('.menu-behind')
         )
     }
 

@@ -244,6 +244,27 @@ $-disabled-icon: (
             font-weight: nb-theme(menu-back-text-font-weight);
         }
 
+        // The row's text may be set apart from the items', e.g. a heading's, as may a divider under it.
+        .menu-item a.menu-back-link {
+            font-size: nb-theme(menu-back-text-font-size);
+            line-height: nb-theme(menu-back-text-line-height);
+        }
+
+        .menu-item.menu-back {
+            border-bottom: nb-theme(menu-back-divider-width) nb-theme(menu-back-divider-style) nb-theme(menu-back-divider-color);
+        }
+
+        // A stacked submenu's card, over the menu it opened from, which is dimmed behind it.
+        > .menu-stack {
+            background-color: nb-theme(menu-stack-background-color);
+            border-radius: nb-theme(menu-stack-border-radius);
+            box-shadow: nb-theme(menu-stack-shadow);
+        }
+
+        > .menu-behind {
+            opacity: nb-theme(menu-stack-behind-opacity);
+        }
+
         .menu-item > .menu-items {
             background-color: nb-theme(menu-submenu-background-color);
             margin: nb-theme(menu-submenu-margin);

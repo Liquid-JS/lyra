@@ -4,9 +4,11 @@ import type { NbIconConfig } from '../icon/icon.component'
 
 /**
  * How a menu shows a submenu: `inline`, its items opening under its item; `drill`, its items in place of the menu's,
- * with a row at the top to go back; or `flyout`, beside the menu, which isn't there yet and shows as `drill` for now.
+ * with a row at the top to go back; `stack`, its items on a card over the menu, from its item's row, the menu dimmed
+ * behind it, as iOS's menus open theirs; or `flyout`, beside the menu, which isn't there yet and shows as `drill` for
+ * now.
  */
-export type NbMenuSubmenus = 'inline' | 'drill' | 'flyout'
+export type NbMenuSubmenus = 'inline' | 'drill' | 'stack' | 'flyout'
 
 /** The menus' defaults, given to `provideNbMenu`, which a menu's own inputs override. */
 export interface NbMenuConfig {

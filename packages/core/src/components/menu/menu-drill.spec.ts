@@ -213,6 +213,85 @@ describe('nb-menu submenus', () => {
         })
     }
 
+    describe('stacked', () => {
+        const card = () => element().querySelector<HTMLElement>('nb-menu > ul.menu-stack')
+        const behind = () => element().querySelector<HTMLElement>('nb-menu > ul.menu-behind')
+        const titles = (list: HTMLElement | null) => [...list?.querySelectorAll<HTMLElement>(':scope > li') ?? []]
+            .map((li) => li.querySelector('a')?.textContent?.trim())
+
+        it('should show a submenu on a card over the menu, from its item\'s row, the menu dimmed and inert behind it', async () => {
+            create([provideNbMenu()])
+            host.submenus.set('stack')
+            await render()
+            const row = link('Move to')?.closest('li')?.offsetTop ?? -1
+            link('Move to')?.click()
+            await render()
+            expect(titles(card())).toEqual(['Move to', 'Trash', 'Archive', 'Projects'])
+            expect(titles(behind())).toEqual(['Rename', 'Move to', 'Delete'])
+            expect(behind()?.hasAttribute('inert')).toBe(true)
+            expect(behind()?.getAttribute('aria-hidden')).toBe('true')
+            // Once it has dimmed.
+            behind()?.getAnimations().forEach((animation) => animation.finish())
+            expect(Number(getComputedStyle(behind() as HTMLElement).opacity)).toBeCloseTo(0.45)
+            // Its header on the item's row, as far down as the card fits beside the menu.
+            const room = (behind()?.offsetHeight ?? 0) - (card()?.offsetHeight ?? 0)
+            expect(card()?.offsetTop).toBe(Math.max(0, Math.min(row, room)))
+            // The header is the item: no back icon, its chevron at the end, turned down.
+            const header = back() as HTMLElement
+            expect(header.querySelector('.menu-back-icon')).toBeNull()
+            expect(header.lastElementChild?.classList).toContain('expand-state')
+            expect(header.lastElementChild?.classList).toContain('expanded')
+            expect(back()?.getAttribute('aria-label')).toBe('Back to Move to')
+            expect(focused()).toBe('Archive')
+        })
+
+        it('should go back on a click on the header or on the dimmed menu, not on the card\'s items', async () => {
+            create([provideNbMenu()])
+            host.submenus.set('stack')
+            await render()
+            link('Move to')?.click()
+            await render()
+            // The click that opened it didn't close it, nor does one on an item of the card.
+            expect(card()).toBeTruthy()
+            link('Trash')?.click()
+            await render()
+            expect(card()).toBeTruthy()
+
+            // An inert list lets a click through to the menu itself.
+            element().querySelector('nb-menu')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+            await render()
+            expect(card()).toBeNull()
+            expect(behind()).toBeNull()
+            expect(shown()).toEqual(['Rename', 'Move to', 'Delete'])
+            expect(focused()).toBe('Move to')
+            expect(host.items[1].expanded).toBe(false)
+
+            link('Move to')?.click()
+            await render()
+            back()?.click()
+            await render()
+            expect(card()).toBeNull()
+        })
+
+        it('should keep the keys to the card and go back with Escape in a menu', async () => {
+            create([provideNbMenu()])
+            host.submenus.set('stack')
+            host.mode.set('menu')
+            await render()
+            link('Move to')?.focus()
+            await press('ArrowRight')
+            expect(focused()).toBe('Archive')
+            await press('ArrowDown')
+            await press('ArrowDown')
+            // Round the card, past its header, never to the dimmed menu.
+            expect(focused()).toBe('Move to')
+            expect(document.activeElement?.closest('.menu-stack')).toBeTruthy()
+            await press('Escape')
+            expect(card()).toBeNull()
+            expect(focused()).toBe('Move to')
+        })
+    })
+
     it('should show flyout submenus as drill, until flyouts are there', async () => {
         create([provideNbMenu()])
         host.submenus.set('flyout')

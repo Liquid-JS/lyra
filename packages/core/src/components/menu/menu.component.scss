@@ -126,3 +126,28 @@
 :host(.drill) {
     overflow-x: clip;
 }
+
+// A stacked submenu's card lies over the menu it opened from, at its item's row, as far down as it fits; the menu is
+// dimmed and drawn back behind it.
+:host(.stack) {
+    display: grid;
+    overflow: visible;
+
+    ::ng-deep {
+        > .menu-items {
+            grid-area: 1 / 1;
+        }
+
+        > .menu-stack {
+            z-index: 1;
+            align-self: start;
+            margin-top: var(--nb-menu-stack-offset, 0);
+        }
+
+        > .menu-behind {
+            position: relative;
+            transform: scale(0.97);
+            transform-origin: top center;
+        }
+    }
+}
