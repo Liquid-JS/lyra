@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 import { chromium, type Page } from 'playwright'
 
 import { variableName } from '../../docs/src/design-kit-names.ts'
-import { COMPONENTS, type ComponentSpec, isSized } from './components.ts'
+import { COMPONENTS, type ComponentSpec, heldTall, isSized } from './components.ts'
 import type { Binding } from './kit.ts'
 import { themeFormulas } from './theme-formulas.ts'
 
@@ -95,6 +95,7 @@ export const STYLES = [
     'paddingRight',
     'paddingBottom',
     'paddingLeft',
+    'minHeight',
     'backgroundColor',
     'backgroundImage',
     'backgroundSize',
@@ -235,7 +236,8 @@ function read({ properties, selectors, refs }: { properties: ReadonlyArray<Style
         const style: Partial<Record<StyleProperty, string>> = {}
         for (const property of properties) {
             const value = computed[property]
-            if (value !== DEFAULTS[property] && value !== '') {
+            // A box without a minimum height reads as `auto` or `0px`, as a flex item or not.
+            if (value !== DEFAULTS[property] && value !== '' && !(property === 'minHeight' && /^(auto|0px)$/.test(value))) {
                 style[property] = value
             }
         }
@@ -916,7 +918,8 @@ function nudgesOf(name: string, value: string): Nudge[] {
     if (/color|shadow|cursor|background/.test(name) || !value) {
         return []
     }
-    if (name.endsWith('font-family')) {
+    // A text's family, a part's or one the theme names, e.g. `font-family-primary`, which a part may use directly.
+    if (name.endsWith('font-family') || name.startsWith('font-family-')) {
         return [{ variable: name, part: 0, value: '"Lyra Probe"' }]
     }
     // A bare 0 is a length, e.g. a menu item's radius; numbers are weights and the like.
@@ -967,6 +970,7 @@ function measuresOf(node: CapturedNode, parent: CapturedNode | undefined, sized:
         textTransform: text.textTransform ?? 'none',
         fontFamily: text.fontFamily,
         boxShadow: style.boxShadow ?? 'none',
+        ...(heldTall(node) ? { height: String(node.height) } : {}),
         // A size the styles set rather than the layout, e.g. a selected menu item's indicator, an alert's accent or a
         // progress bar's track.
         ...(node.tag[0] === ':' || style.position === 'absolute' || isSized(node, sized, parent) ? { width: String(node.width), height: String(node.height) } : {})

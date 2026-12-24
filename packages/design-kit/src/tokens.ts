@@ -49,6 +49,8 @@ const COMPOUND_COMPONENTS = [
     'file-drop',
     'input-group',
     'form-field',
+    'spin-buttons',
+    'form-layout',
     'theme-select',
     'color-picker',
     'phone-input',

@@ -217,7 +217,7 @@ function themedSymbols(): Record<string, ThemedSymbol> {
             const layout = new Set<string>()
             const corners = new Set<string>()
             // The components it holds whose colours are overrides, e.g. a tabset's active tab's title, which follow
-            // their component's variables, e.g. `route-tabset-tab-active-text-color`.
+            // their component's variables, e.g. `route-tabset-tab-selected-text-color`.
             const tints: NonNullable<ThemedSymbol['tints']> = {}
             const texts: NonNullable<ThemedSymbol['texts']> = {}
             const choose = (choices: Starter['overrides'], instance: string) => {
@@ -453,7 +453,7 @@ function checkData(swatches: Record<string, string>): KitCheck {
  * theme, Lyra › Mirror for right to left makes right-to-left copies of the selected screens, and Lyra › Unwrap
  * starters turns the selected starters into their symbols with their looks, to swap for another size, and Lyra ›
  * Update from kit brings a design's symbols and styles up to date with the kit; double-click the
- * bundle to install it. Beside them, `helpers.js` has `placeSymbol`, `placeSymbols`, `resizeLayer`, `setCalendarMonth`, `setActiveTab`, `setPressed`, `setProgress`, `setOverrides`, `makeLogo` and `setFontWeight` for scripts that make a
+ * bundle to install it. Beside them, `helpers.js` has `placeSymbol`, `placeSymbols`, `resizeLayer`, `setCalendarMonth`, `setSelectedTab`, `setPressed`, `setProgress`, `setOverrides`, `makeLogo` and `setFontWeight` for scripts that make a
  * design, `inspect.js` reads a design's screens as JSON, for whoever builds them, and
  * `theme-files.mjs`, run with Node, writes the theme a saved design records to CSS, Sass and JSON files.
  */

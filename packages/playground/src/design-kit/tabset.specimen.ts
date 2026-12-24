@@ -4,7 +4,7 @@ import { NbTabComponent, NbTabsetComponent } from '@liquid-js/lyr-core'
 import { combinations, kit } from './specimen'
 
 /**
- * Tabs: the active one, one with a badge, one with an icon and plain ones, two to five, as wide as their titles or the
+ * Tabs: the selected one, one with a badge, one with an icon and plain ones, two to five, as wide as their titles or the
  * set; a disabled one is the Tab symbol's look.
  */
 @Component({

@@ -51,7 +51,8 @@ export function componentData(kit: Kit, component: Kit['components'][number]): C
         textStyles: Object.fromEntries([...textStyles].map((name) => [name, kit.textStyles[name]])),
         allStyles: [...Object.keys(kit.layerStyles), ...Object.keys(kit.textStyles)],
         images: Object.fromEntries([...imagesOf(component)].map((key) => [key, kit.images[key]])),
-        recolour: [...new Set(Object.values(COMPONENTS).flatMap((other) => other.recolour ?? []))]
+        recolour: [...new Set(Object.values(COMPONENTS).flatMap((other) => other.recolour ?? []))],
+        ...(spec.renamed ? { renamed: spec.renamed } : {})
     }
 }
 

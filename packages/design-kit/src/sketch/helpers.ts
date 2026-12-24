@@ -172,10 +172,10 @@ export function setCalendarMonth(options: CalendarMonthOptions): string {
     return JSON.stringify({ calendar: instance.name, symbol: instance.master.name, month: `${MONTHS[month - 1]} ${year}`, cells: days.length, warnings })
 }
 
-/** The instance's setting with the active look of each row of tabs that `setActiveTab` left with none. */
+/** The instance's setting with the selected look of each row of tabs that `setSelectedTab` left with none. */
 const ACTIVE_LOOK = 'lyra-active-tab-look'
 
-/** An active tab's look as it's kept: each override by its layer's name and property, its colour variable by ID. */
+/** A selected tab's look as it's kept: each override by its layer's name and property, its colour variable by ID. */
 interface KeptLook {
     layer: string
     property: string
@@ -183,18 +183,18 @@ interface KeptLook {
     swatch?: string
 }
 
-/** The layers whose looks make a tab the active one: its link's styles and its title's and icon's colours. */
+/** The layers whose looks make a tab the selected one: its link's styles and its title's and icon's colours. */
 const TAB_LOOK_LAYERS = ['Link', 'Link Before', 'Title Text', 'Icon', 'Icon Glyph']
 const LOOK_PROPERTIES = ['layerStyle', 'textStyle', 'textColor', 'fillColor']
 
 /**
- * Makes one of an instance's tabs the active one, e.g. in a header or a phone's tab bar: the active tab's look, its
- * link's `…/Active` styles and its title's and icon's colours, swaps with the tab named, by its title or its number
+ * Makes one of an instance's tabs the selected one, e.g. in a header or a phone's tab bar: the selected tab's look, its
+ * link's `…/Selected` styles and its title's and icon's colours, swaps with the tab named, by its title or its number
  * from the start. Each keeps its own title, icon and badge; tabs in another row, e.g. a drawer's, stay as they are.
- * With no tab, `null`, each row's active tab takes the look of another tab beside it, as code shows a page that isn't
+ * With no tab, `null`, each row's selected tab takes the look of another tab beside it, as code shows a page that isn't
  * one of the sections.
  */
-export function setActiveTab(options: ActiveTabOptions): string {
+export function setSelectedTab(options: ActiveTabOptions): string {
     const doc = openDocument(options.document)
     const instance = doc.getLayerWithID(options.layer) as sketch.SymbolInstance | undefined
     if (instance?.type !== 'SymbolInstance') {
@@ -216,7 +216,7 @@ export function setActiveTab(options: ActiveTabOptions): string {
             return []
         }
         const title = overrides.find((override) => override.property === 'stringValue' && override.affectedLayer.name === 'Title Text')
-        return [{ path, row: path.slice(0, Math.max(0, path.lastIndexOf('/'))), overrides, title: String(title?.value ?? ''), active: styleOf(link).endsWith('/Active') }]
+        return [{ path, row: path.slice(0, Math.max(0, path.lastIndexOf('/'))), overrides, title: String(title?.value ?? ''), active: /\/(Selected|Active)$/.test(styleOf(link)) }]
     })
     const lookOf = (tab: (typeof tabs)[number]) => tab.overrides.filter((override) => LOOK_PROPERTIES.includes(override.property) && TAB_LOOK_LAYERS.includes(override.affectedLayer.name))
     const set = (override: sketch.Override, value: unknown, swatch: sketch.Swatch | undefined) => {
@@ -286,6 +286,9 @@ export function setActiveTab(options: ActiveTabOptions): string {
     }
     return JSON.stringify({ from: current.title, active: target.title, changed })
 }
+
+/** `setSelectedTab`'s name before the kit named a tab's look Selected, kept for scripts that call it. */
+export const setActiveTab = setSelectedTab
 
 /** A progress bar's or ring's symbol by its name: its shape and size, its value, and whether it shows it. */
 const PROGRESS = /^(Progress Bar\/(?:Bar|Ring)\/[^/]+\/)(\d+)%(\/Value)?$/

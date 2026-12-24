@@ -237,6 +237,8 @@ export interface ComponentData {
     images: Record<string, string>
     /** The parts whose fill a design colours, of every component, e.g. a user's `Picture`, also where another holds it. */
     recolour: string[]
+    /** Names the kit had before, of its symbols, styles and parts, by their names now: renamed in place. */
+    renamed?: Record<string, string>
 }
 
 /** A variable the Theme board shows, in its group. */
@@ -287,7 +289,7 @@ export interface ThemedSymbol {
     /**
      * Its texts' and icons' colours that are overrides, by layer: the component's colour variable each comes from, and
      * the colour variable it's linked to in the kit. A starter's are by the layer's name in its base symbol; a symbol's
-     * by the instance's name and the layer's, e.g. a tabset's active tab's title, `Active Tab/Title Text`.
+     * by the instance's name and the layer's, e.g. a tabset's selected tab's title, `Selected Tab/Title Text`.
      */
     tints?: Record<string, { variable: string, swatch?: string }>
     /** Its own texts' colours a component's colour variable sets, by layer name, as `tints`, e.g. a chat message's text. */

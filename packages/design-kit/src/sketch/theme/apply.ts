@@ -605,7 +605,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
 
     // A starter's texts and icons take the colour of the component's variable they come from, e.g. a success toast's
     // text `toastr-success-text-color`, as do those of the components a symbol holds, e.g. a header's tabs'
-    // `route-tabset-tab-active-text-color`: its colour variable, where the variable follows one with that colour, else
+    // `route-tabset-tab-selected-text-color`: its colour variable, where the variable follows one with that colour, else
     // the colour itself. Only those the theme gives another colour than the kit's change, and those a theme changed before,
     // which the document records, so they go back with the theme.
     // A symbol's own texts a component's colour sets, e.g. a chat message's, are coloured in the symbol itself.
@@ -914,6 +914,40 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     // Each bound frame's corners, padding and gap; its stack lays it out again, and its symbol's instances follow. A
     // symbol's frames are found in its file format, and only the way to them is read through the API.
     const laidOut = new Set<string>()
+    /** A part's frame, and its own parts' where it's a group, to keep them where a frame without a stack grows. */
+    interface PartAt {
+        child: sketch.Layer
+        was: { x: number, y: number, width: number, height: number }
+        parts: PartAt[]
+    }
+    const partsAt = (child: sketch.Layer): PartAt => ({ child, was: { ...child.frame }, parts: child.type === 'Group' ? childrenOf(child).map(partsAt) : [] })
+    /**
+     * Parts of a frame that grew from one size to another, as they were: one that filled it along a side, e.g. a
+     * checkbox's mark as tall as its box, fills it still; one centred in it stays centred; one at its end stays there;
+     * else each keeps its size and its distance from the start. A group's own parts are kept so in it, e.g. the mark's
+     * glyph, where Sketch would scale them.
+     */
+    const keepParts = (parts: PartAt[], from: { width: number, height: number }, to: { width: number, height: number }) => {
+        const grown = { width: to.width - from.width, height: to.height - from.height }
+        for (const { child, was, parts: inner } of parts) {
+            const fillsAcross = was.x < 0.5 && Math.abs(was.width - from.width) < 0.5
+            const fillsDown = was.y < 0.5 && Math.abs(was.height - from.height) < 0.5
+            const acrossCentred = Math.abs(was.x - (from.width - was.x - was.width)) <= 1
+            const downCentred = Math.abs(was.y - (from.height - was.y - was.height)) <= 1
+            const atEnd = !acrossCentred && was.x > from.width - was.x - was.width
+            const width = fillsAcross ? to.width : was.width
+            const height = fillsDown ? to.height : was.height
+            child.frame = {
+                x: fillsAcross ? 0 : acrossCentred ? was.x + grown.width / 2 : atEnd ? was.x + grown.width : was.x,
+                y: fillsDown ? 0 : downCentred ? was.y + grown.height / 2 : was.y,
+                width,
+                height
+            }
+            if (inner.length) {
+                keepParts(inner, { width: was.width, height: was.height }, { width, height })
+            }
+        }
+    }
     const visit = (layer: sketch.Layer, data: FileLayer, master: sketch.SymbolMaster) => {
         const binding = settingOf<FrameBindings>(data, 'lyra-bindings')
         if (binding) {
@@ -1003,7 +1037,46 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                         if (fits.height) {
                             master.verticalSizing = sketch.FlexSizing.Fixed
                         }
-                        sized.frame = { x: right ? frame.x + frame.width - w : frame.x, y: bottom ? frame.y + frame.height - h : frame.y, width: w, height: h }
+                        // Parts of a frame without a stack, e.g. a select's text and chevron, are kept as they were as
+                        // it grows, where Sketch would stretch them. Shapes, e.g. a background, still stretch, unless a
+                        // size of their own is bound, e.g. a toggle's knob, which its own binding sizes next.
+                        const sizedApart = (child: FileLayer) => {
+                            const bound = settingOf<FrameBindings>(child, 'lyra-bindings')
+                            return !!bound && !!(bound.width || bound.height)
+                        }
+                        const loose = stack
+                            ? []
+                            : childrenOf(layer)
+                                .filter((child, index) => {
+                                    const childData = data.layers?.[index]
+                                    return (!!childData && sizedApart(childData)) || ['Text', 'SymbolInstance', 'Group'].includes(child.type)
+                                })
+                                .map(partsAt)
+                        const before = { width: layer.frame.width, height: layer.frame.height }
+                        // One centred in a parent without a stack, e.g. a radio's dot in its circle, stays centred.
+                        const around = sized === layer && !floats && parent && !(layer.parent as sketch.Layer | undefined)?.stackLayout ? parent : undefined
+                        const centredX = !!around && Math.abs(frame.x - (around.width - frame.x - frame.width)) <= 1
+                        const centredY = !!around && Math.abs(frame.y - (around.height - frame.y - frame.height)) <= 1
+                        const y = centredY ? frame.y + (frame.height - h) / 2 : bottom ? frame.y + frame.height - h : frame.y
+                        // As far from its start or end as from its top and bottom, e.g. a toggle's knob, it stays so.
+                        const insetStart = !!around && centredY && !centredX && Math.abs(frame.x - frame.y) <= 1
+                        const insetEnd = !!around && centredY && !centredX && !insetStart && Math.abs(around.width - frame.x - frame.width - frame.y) <= 1
+                        const x = centredX
+                            ? frame.x + (frame.width - w) / 2
+                            : insetStart
+                                ? y
+                                : insetEnd && around
+                                    ? around.width - w - y
+                                    : right
+                                        ? frame.x + frame.width - w
+                                        : frame.x
+                        sized.frame = { x, y, width: w, height: h }
+                        // A root that keeps its own size in its symbol, e.g. a button's body, takes it too, or the
+                        // symbol would fit back to it.
+                        if (rooted && held && (keeps.width || keeps.height)) {
+                            layer.frame = { x: layer.frame.x, y: layer.frame.y, width: keeps.width ? w : layer.frame.width, height: keeps.height ? h : layer.frame.height }
+                            stack?.apply()
+                        }
                         // The root takes it before its parts are sized, which it'd otherwise resize again; a stack lays its
                         // parts out again in its new size, e.g. centred in a taller header.
                         if (sized === master) {
@@ -1017,6 +1090,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                         } else if (resizesHeld) {
                             layOutFromTop(sized)
                         }
+                        keepParts(loose, before, { width: layer.frame.width, height: layer.frame.height })
                         changed = true
                         laidOut.add(master.name)
                     }

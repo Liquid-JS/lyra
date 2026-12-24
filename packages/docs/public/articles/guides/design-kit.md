@@ -225,16 +225,16 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     `Selected`, the last one `…/Last`, without a divider below it.
 -   **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
     code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
--   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Active` look; a `Tabset`'s tabs
+-   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Selected` look; a `Tabset`'s tabs
     are these too, `Tabset/2 Tabs` to `/5 Tabs`, with the content under them. Each tab of a tabset or a bar is its own symbol: swap any of them, e.g.
     to `…/Badge` for a badge on that tab, then give it its title and its title's colour again, e.g. `Title Text
-    textColor` in a header, and the `Active` look below if it's the page's. Tabs that link to pages, e.g. a header's navigation, are `Route Tab/…`, or `Route Tabset/2 Tabs` to `/5 Tabs`, an
+    textColor` in a header, and the `Selected` look below if it's the page's. Tabs that link to pages, e.g. a header's navigation, are `Route Tab/…`, or `Route Tabset/2 Tabs` to `/5 Tabs`, an
     `nb-route-tabset` with `outlet="false"` in code, and a phone's along the bottom are `Route Tabset/Bar/3 Tabs` to `/5 Tabs`,
     `appearance="bar"` in a fixed footer, whose tabs are `Route Tab/Bar/…`; one list of tabs serves both, with
-    `showIcons="false"` on the header's where its tabs are text. Give the page's tab the `Active` look and
-    the others `Default`: its `Link` and `Link Before` take `Route Tab Link/Active` and `Route Tab Link Before/Active`,
-    its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Active` starter shows. In a script,
-    `helpers.js`'s `setActiveTab` moves that look to another tab in one call, or takes it off, for a page that isn't
+    `showIcons="false"` on the header's where its tabs are text. Give the page's tab the `Selected` look and
+    the others `Default`: its `Link` and `Link Before` take `Route Tab Link/Selected` and `Route Tab Link Before/Selected`,
+    its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Selected` starter shows. In a script,
+    `helpers.js`'s `setSelectedTab` moves that look to another tab in one call, or takes it off, for a page that isn't
     one of the tabs, e.g. a home page. A tab's badge is drawn `danger`: give its
     `Badge` a `Badge/<Status>` style for another, e.g. `Badge/Primary`, its `badgeStatus` in code.
 -   **Tables**: a row of `Table Header Cell/…`, `Unsorted` or sorted by its column, above rows of `Table Cell/…`, or

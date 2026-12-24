@@ -4,10 +4,10 @@ import { NbTocComponent } from '@liquid-js/lyr-core'
 import { kit } from './specimen'
 
 /**
- * A table of contents' entry, a section's heading or one under it, current or not: a list whose article is at its top,
- * whose first entry is current, and one whose article is scrolled to its end, whose last, nested entry is. Each article
- * scrolls in its own box, so the page's size doesn't change which is current. Each kind of entry is tagged once, after
- * the lists mark their current entries.
+ * A table of contents' entry, a section's heading or one under it, selected or not: a list whose article is at its
+ * top, whose first entry is selected, and one whose article is scrolled to its end, whose last, nested entry is. Each
+ * article scrolls in its own box, so the page's size doesn't change which is selected. Each kind of entry is tagged
+ * once, after the lists mark their selected entries.
  */
 @Component({
     template: `
@@ -45,7 +45,7 @@ export class TocEntrySpecimenComponent {
         afterNextRender(() => {
             const scroller = this.scroller().nativeElement
             scroller.scrollTo({ top: scroller.scrollHeight })
-            // The lists mark their current entries a frame or so after they scroll.
+            // The lists mark their selected entries a frame or so after they scroll.
             const tag = (tries: number) => {
                 const marked = host.querySelectorAll('nb-toc a.selected').length === 2 && host.querySelector('li li > a.selected')
                 if (!marked && tries > 0) {
@@ -56,7 +56,7 @@ export class TocEntrySpecimenComponent {
                 for (const entry of Array.from(host.querySelectorAll<HTMLElement>('nb-toc a'))) {
                     const inputs = {
                         level: entry.matches('li li > a') ? 'nested' : 'top',
-                        current: entry.classList.contains('active') ? 'true' : 'false'
+                        selected: entry.classList.contains('selected') ? 'true' : 'false'
                     }
                     const key = JSON.stringify(inputs)
                     if (!tagged.has(key)) {

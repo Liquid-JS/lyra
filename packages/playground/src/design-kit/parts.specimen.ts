@@ -80,9 +80,9 @@ const MENU_KINDS: Record<string, string> = {
                 [attr.data-tab]="json(tab)"
                 style="width: 24rem">
                 <nb-tab tabTitle="Overview"
-                    [selected]="tab.state !== 'active'">Overview content</nb-tab>
+                    [selected]="tab.state !== 'selected'">Overview content</nb-tab>
                 <nb-tab tabTitle="Activity"
-                    [selected]="tab.state === 'active'"
+                    [selected]="tab.state === 'selected'"
                     [disabled]="tab.state === 'disabled'"
                     [badgeText]="tab.content === 'badge' ? '3' : ''"
                     badgeStatus="danger"
@@ -416,7 +416,7 @@ export class PartsSpecimenComponent {
     readonly kit = kit
     readonly json = JSON.stringify
     readonly menuStates = MENU_STATES
-    readonly tabs = combinations({ content: ['text', 'icon', 'badge'] as const, state: ['default', 'hover', 'active', 'disabled'] as const })
+    readonly tabs = combinations({ content: ['text', 'icon', 'badge'] as const, state: ['default', 'hover', 'selected', 'disabled'] as const })
     readonly cellColumns = ['name', 'role', 'status'] as const
     readonly cellTitles = { name: 'Name', role: 'Role', status: 'Status' }
     // One table unsorted, and one sorted by each column, ascending and descending: each with its own rows to sort.

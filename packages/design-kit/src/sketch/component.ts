@@ -83,6 +83,7 @@ class ComponentBuilder {
     }
 
     build(): void {
+        this.renameOld()
         this.buildStyles()
         this.adoptRenamed()
         const built: sketch.SymbolMaster[] = []
@@ -732,6 +733,50 @@ class ComponentBuilder {
             const kept = sketch.fromSketchJSON(json)
             kept.parent = made
             kept.index = index
+        }
+    }
+
+    /**
+     * Gives what the kit named otherwise before its name now, e.g. `Tab/Active` `Tab/Selected`: a symbol, a shared
+     * style, or a part in this component's symbols, which keeps its ID, so designs stay linked and keep their overrides.
+     */
+    private renameOld() {
+        const renamed = Object.entries(this.kit.renamed ?? {})
+        if (!renamed.length) {
+            return
+        }
+        for (const [now, before] of renamed) {
+            const master = this.masters.get(before)
+            if (master && !this.masters.has(now) && isLocal(master)) {
+                master.name = now
+                this.masters.delete(before)
+                this.masters.set(now, master)
+            }
+            for (const styles of [this.layerStyles, this.textStyles] as Array<Map<string, sketch.SharedStyle>>) {
+                const style = styles.get(before)
+                if (style && !styles.has(now)) {
+                    style.name = now
+                    styles.delete(before)
+                    styles.set(now, style)
+                }
+            }
+        }
+        // Parts, e.g. a tabset's `Active Tab`, in the component's symbols, whose paths keep their layers' IDs.
+        const parts = new Map(renamed.map(([now, before]) => [before, now]))
+        const renameParts = (layer: sketch.Layer) => {
+            const now = parts.get(layer.name)
+            if (now) {
+                layer.name = now
+            }
+            for (const child of (layer as sketch.Group).layers ?? []) {
+                renameParts(child)
+            }
+        }
+        const prefix = `${this.kit.component}/`
+        for (const [name, master] of this.masters) {
+            if ((name.startsWith(prefix) || name === this.kit.component) && isLocal(master)) {
+                master.layers.forEach(renameParts)
+            }
         }
     }
 

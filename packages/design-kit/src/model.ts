@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 
 import { TYPOGRAPHY, TYPOGRAPHY_COLOURS, iconSymbol, title, typographyTransform, variableName } from '../../docs/src/design-kit-names.ts'
 import type { BoundMeasure, Captured, CapturedNode } from './capture.ts'
-import { COMPONENTS, type ComponentSpec, isSized } from './components.ts'
+import { COMPONENTS, type ComponentSpec, heldTall, isSized } from './components.ts'
 import type { Binding, Gradient, Kit, KitComponent, KitSymbol, Layer, LayerBindings, LayerStyle, Paint, Shadow, Starter, StyleBinding, StyleBindings, StyleMeasure, TextStyle } from './kit.ts'
 
 /**
@@ -80,7 +80,7 @@ function paintOf(value: string | undefined): Paint | undefined {
 const transparent = (paint: Paint | undefined) => !paint || (paint.color.length === 9 && paint.color.endsWith('00'))
 
 /** The colour variables of a tab's background in each state, which a theme colours though they're transparent by default. */
-const TAB_BACKGROUNDS = /^(route-)?tabset-tab(-active|-disabled)?-background-color$/
+const TAB_BACKGROUNDS = /^(route-)?tabset-tab(-selected|-disabled)?-background-color$/
 
 function shadowsOf(value: string | undefined): Shadow[] {
     if (!value || value === 'none') {
@@ -1454,6 +1454,9 @@ function measuresOfStyle(look: LayerStyle | TextStyle): StyleBinding['at'] {
     return look.border ? { borderWidth: look.border.width } : {}
 }
 
+/** Texts whose font follows no variable, by component, which a theme's font then wouldn't change. */
+const familyless = new Set<string>()
+
 /** How a text's font follows theme variables, as its text style's. */
 function textBindingsOf(node: CapturedNode): StyleBindings | undefined {
     const bindings: StyleBindings = {}
@@ -1522,6 +1525,17 @@ function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<
         }
         if (bound.height && !(grows && along === 'column')) {
             bindings.height = bound.height
+        }
+    } else if (bound.height && heldTall(node)) {
+        // As tall as its minimum height, e.g. a button: its height, its parts centred in it by its layout. That's a
+        // height or a size variable, e.g. control-medium-height, whose value a theme gives with what it's made of; a
+        // nudge of another, e.g. a border width a control height adds, would count it twice, or show a nudge that
+        // broke the minimum height.
+        const terms = bound.height.terms?.filter((term) => /-(height|size)$/.test(term.variable) && !term.variable.endsWith('font-size'))
+        if (!bound.height.terms) {
+            bindings.height = bound.height
+        } else if (terms?.length) {
+            bindings.height = { ...bound.height, terms }
         }
     }
     if (layer.layout) {
@@ -1596,6 +1610,9 @@ function draftOf(
         if (current.tag === '#text') {
             const textStyle = textStyleOf(current)
             looks.set(name, { kind: 'text', look: textStyle, part, bindings: textBindingsOf(current) })
+            if (!textStyle.typography && !current.bindings?.fontFamily) {
+                familyless.add(`${spec.name} › ${part}`)
+            }
             // The component's colour variable it's in, which its element's parent records.
             const follows = (current.colourVariables ?? parent?.colourVariables)?.text
             tints.set(name, { part, paint: textStyle.paint, ...(follows ? { follows } : {}) })
@@ -2587,4 +2604,7 @@ for (const component of buildOrder) {
     console.log(`${spec.name}: ${built.symbols.length} symbols, ${built.starters.length} starters`)
 }
 writeFileSync(kitFile, JSON.stringify(result, null, 1))
+if (familyless.size) {
+    console.warn(`Texts whose font follows no theme variable, which a theme's font won't change:\n  ${[...familyless].join('\n  ')}`)
+}
 console.log(`${Object.keys(result.layerStyles).length} layer styles, ${Object.keys(result.textStyles).length} text styles → ${kitFile}`)

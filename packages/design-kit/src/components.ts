@@ -22,6 +22,13 @@ export const isSized = (element: Named, sized: ReadonlyArray<string> = [], paren
         return named(element, inner) && (outer === undefined || (!!parent && named(parent, outer)))
     })
 
+/**
+ * Whether a box is as tall as its minimum height, e.g. a button or a field, `control-<size>-height` tall whatever its
+ * text: its height follows what sets that, as a size the styles set does.
+ */
+export const heldTall = (box: { tag: string, height: number, style: { minHeight?: string } }) =>
+    box.tag[0] !== '#' && !!box.style.minHeight && Math.abs((parseFloat(box.style.minHeight) || 0) - box.height) < 0.5
+
 export interface ComponentSpec {
     /** The component's name in the kits, e.g. `Alert`. */
     name: string
@@ -115,6 +122,11 @@ export interface ComponentSpec {
      * follow the theme as those placed on their own do.
      */
     sized?: string[]
+    /**
+     * Names the kit had before, of its symbols, styles and parts, by their names now, e.g. `Tab/Selected` for
+     * `Tab/Active`: the build renames them in place, so designs that use them stay linked and keep their overrides.
+     */
+    renamed?: Record<string, string>
     /** Parts that keep their place at a share of their parent's width as it scales, e.g. a slider's thumb. */
     floats?: string[]
     /** Rows whose parts share their width alike, as it's drawn narrower or wider, e.g. a calendar's weeks. */
@@ -209,6 +221,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['status', 'state', 'value'],
         starter: { size: 'medium', status: 'basic', state: 'default', value: 'unchecked' },
         main: 'Box',
+        // The box and its mark, `checkbox-<size>-width` and -height and a share of them.
+        sized: ['.custom-checkbox', '.custom-checkbox-icon'],
         parts: { 'root': 'Checkbox', '.checkbox-label': 'Row', '.custom-checkbox': 'Box', '.custom-checkbox-icon': 'Mark', '.text': 'Label' }
     },
     'radio': {
@@ -224,6 +238,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['status', 'state', 'value'],
         starter: { size: 'medium', status: 'basic', state: 'default', value: 'unchecked' },
         main: 'Circle',
+        // The circle and its dot, `radio-<size>-width` and -height and `radio-<size>-inner-circle-*`.
+        sized: ['.outer-circle', '.inner-circle'],
         parts: { 'root': 'Radio', 'label': 'Row', '.outer-circle': 'Circle', '.inner-circle': 'Dot', '.text': 'Label' }
     },
     'toggle': {
@@ -237,6 +253,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['status', 'state', 'value'],
         starter: { size: 'medium', status: 'basic', state: 'default', value: 'off' },
         main: 'Track',
+        // The track and its knob, `toggle-<size>-width` and -height and the knob's size.
+        sized: ['.toggle', '.toggle-switcher'],
         parts: { 'root': 'Toggle', '.toggle-label': 'Row', '.toggle': 'Track', '.toggle-switcher': 'Knob', 'nb-icon': 'Check', '.text': 'Label' }
     },
     // A day of a calendar, in each state, for designs to show the days they need: today, selected, a range.
@@ -737,10 +755,11 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: { fullWidth: (value) => (value ? 'Full Width' : ''), tabs: (value) => (value ? `${String(value)} Tabs` : '') },
         style: [],
         starter: { fullWidth: false, tabs: 4 },
+        renamed: { 'Selected Tab': 'Active Tab', 'Selected Tab Link': 'Active Tab Link', 'Selected Tab Label': 'Active Tab Label' },
         parts: {
             'root': 'Tabset',
             '.tabset': 'Tabs',
-            '.active': 'Active Tab',
+            '.selected': 'Selected Tab',
             '.disabled': 'Disabled Tab',
             '.tab': 'Tab',
             '.tab-link': '{parent} Link',
@@ -752,14 +771,14 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Tab',
         code: {
             class: 'NbTabComponent',
-            inputs: { content: 'A `tabTitle`, with a `tabIcon` (`icon`) or a `badgeText` (`badge`), whose colour is `badgeStatus`, or `badgeDot` for a dot alone.', state: '`active` is the tab\'s `active`, `disabled` its `disabled`; `hover` comes with interaction.' },
+            inputs: { content: 'A `tabTitle`, with a `tabIcon` (`icon`) or a `badgeText` (`badge`), whose colour is `badgeStatus`, or `badgeDot` for a dot alone.', state: '`selected` is the tab\'s `selected`, `disabled` its `disabled`; `hover` comes with interaction.' },
             notes: ['Tabs that switch content in the page are an `<nb-tabset>`\'s; tabs that link to pages, e.g. a header\'s navigation, are an `<nb-route-tabset [tabs]>` with `outlet="false"`, which looks the same by its own `route-tabset-*` variables.', 'A tab\'s badge is drawn `danger`: another colour is a `Badge/<Status>` style on its `Badge`, e.g. `Badge/Primary`, its `badgeStatus` in code.', 'On screens up to 576 px wide, code pads a tab by `tabset-tab-small-padding`, 12 × 16 px, or `route-tabset-tab-small-padding`, where the kit draws 16 × 24 px: a phone\'s tabs are narrower than drawn, and more fit across it.']
         },
-        // A tabset's tabs are these, so a design shows which is active by their looks.
+        // A tabset's tabs are these, so a design shows which is selected by their looks.
         selector: 'nb-tabset li.tab',
         refInputs: {
             content: { has: { 'nb-badge': 'badge', 'nb-icon': 'icon' }, otherwise: 'text' },
-            state: { classes: { active: 'active', disabled: 'disabled' }, otherwise: 'default' }
+            state: { classes: { selected: 'selected', disabled: 'disabled' }, otherwise: 'default' }
         },
         refTexts: true,
         page: 'Navigation',
@@ -769,6 +788,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         starter: { content: 'text', state: 'default' },
         // A badge's colour is its status, which a design chooses.
         restyle: ['Badge'],
+        renamed: { 'Tab/Selected': 'Tab/Active', 'Tab Link/Selected': 'Tab Link/Active', 'Tab Link Before/Selected': 'Tab Link Before/Active' },
         parts: { 'root': 'Tab', '.tab-link': 'Link', '.tab-text': 'Title', 'nb-icon': 'Icon', 'nb-badge': 'Badge' }
     },
     'actions': {
@@ -1036,10 +1056,11 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['appearance'],
         labels: { appearance: { tabs: 'Tabs', bar: 'Bar' } },
         starter: { appearance: 'tabs', fullWidth: false, tabs: 4 },
-        parts: { 'root': 'Route Tabset', '.active': 'Active Tab', '.disabled': 'Disabled Tab', '.route-tab': 'Tab', '.tab-link': '{parent} Link', '.tab-icon': '{parent} Icon', '.tab-text': '{parent} Label' }
+        renamed: { 'Selected Tab': 'Active Tab', 'Selected Tab Link': 'Active Tab Link', 'Selected Tab Icon': 'Active Tab Icon', 'Selected Tab Label': 'Active Tab Label' },
+        parts: { 'root': 'Route Tabset', '.selected': 'Selected Tab', '.disabled': 'Disabled Tab', '.route-tab': 'Tab', '.tab-link': '{parent} Link', '.tab-icon': '{parent} Icon', '.tab-text': '{parent} Label' }
     },
     // A route tabset's tab, in a header or a phone's bar: a route tabset's tabs are these, so a design shows which is
-    // active by their looks.
+    // selected by their looks.
     'route-tab': {
         name: 'Route Tab',
         code: {
@@ -1048,14 +1069,14 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             inputs: {
                 appearance: 'The route tabset\'s `appearance`.',
                 content: 'The tab\'s `title`, with an `icon` (`icon`) or a `badgeText` (`badge`), whose colour is `badgeStatus`, or `badgeDot` for a dot alone; a `bar`\'s tabs have an icon over their title.',
-                state: 'The tab whose `route` is the page\'s is `active`, one with `disabled` is `disabled`; `hover` comes with interaction. A section\'s tab active on its sub-pages too, e.g. a piece\'s page under Pieces, takes `activeLinkOptions: { paths: \'subset\' }`; tabs ignore the page\'s query and fragment by default, e.g. `/days?day=16` keeps Days active.'
+                state: 'The tab whose `route` is the page\'s is `selected`, one with `disabled` is `disabled`; `hover` comes with interaction. A section\'s tab selected on its sub-pages too, e.g. a piece\'s page under Pieces, takes `activeLinkOptions: { paths: \'subset\' }`; tabs ignore the page\'s query and fragment by default, e.g. `/days?day=16` keeps Days selected.'
             }
         },
         selector: 'nb-route-tabset .route-tab',
         refInputs: {
             appearance: { from: 'nb-route-tabset', classes: { 'appearance-bar': 'bar' }, otherwise: 'tabs' },
             content: { has: { 'nb-badge': 'badge', 'nb-icon': 'icon' }, otherwise: 'text' },
-            state: { classes: { active: 'active', disabled: 'disabled' }, otherwise: 'default' }
+            state: { classes: { selected: 'selected', disabled: 'disabled' }, otherwise: 'default' }
         },
         refTexts: true,
         page: 'Navigation',
@@ -1067,6 +1088,12 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         starter: { appearance: 'tabs', content: 'text', state: 'default' },
         // A badge's colour is its status, which a design chooses.
         restyle: ['Badge'],
+        renamed: {
+            'Route Tab/Tabs/Selected': 'Route Tab/Tabs/Active',
+            'Route Tab/Bar/Selected': 'Route Tab/Bar/Active',
+            'Route Tab Link/Selected': 'Route Tab Link/Active',
+            'Route Tab Link Before/Selected': 'Route Tab Link Before/Active'
+        },
         parts: { 'root': 'Tab', '.tab-link': 'Link', '.tab-icon': 'Icon Box', '.tab-text': 'Title', 'nb-badge': 'Badge' }
     },
     // An app's screen that adapts to the device: on a laptop or a tablet, a header with its tabs, actions and user; on
@@ -1211,20 +1238,25 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             notes: ['An entry of an `<nb-toc>`, which lists the headings of its `container` and links to each: entries stacked are one `<nb-toc>` over the content whose headings they name, in their order. It marks the current one itself as the page scrolls.'],
             inputs: {
                 level: 'A section\'s heading, an `h2` (`Top`), or one under it, an `h3` (`Nested`), which the list indents under the `h2` before it.',
-                current: 'The section in view (`Current`), which the list marks as the page scrolls; at the top of the page, the first.'
+                selected: 'The section in view (`Selected`), which the list marks as the page scrolls; at the top of the page, the first.'
             }
         },
         selector: 'nb-toc a',
         refInputs: {
             level: { matches: { 'li li > a': 'nested' }, otherwise: 'top' },
-            current: { classes: { active: 'true' }, otherwise: 'false' }
+            selected: { classes: { selected: 'true' }, otherwise: 'false' }
         },
         refTexts: true,
         page: 'Navigation',
         board: 'Table of contents entries',
-        symbol: { level: size, current: (value) => (value === true || value === 'true' ? 'Current' : '') },
+        symbol: { level: size, selected: (value) => (value === true || value === 'true' ? 'Selected' : '') },
         style: [],
-        starter: { level: 'top', current: 'false' },
+        starter: { level: 'top', selected: 'false' },
+        renamed: {
+            'Table of Contents Entry/Top/Selected': 'Table of Contents Entry/Top/Current',
+            'Table of Contents Entry/Nested/Selected': 'Table of Contents Entry/Nested/Current',
+            'Table of Contents Entry Left/Selected': 'Table of Contents Entry Left/Current'
+        },
         parts: { root: 'Entry' }
     },
     'toc': {
@@ -1234,7 +1266,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         symbol: {},
         style: [],
         starter: {},
-        parts: { 'root': 'Table of Contents', '.active': 'Current Entry', 'a': 'Entry' }
+        renamed: { 'Selected Entry': 'Current Entry' },
+        parts: { 'root': 'Table of Contents', '.selected': 'Selected Entry', 'a': 'Entry' }
     },
     'progress-bar': {
         name: 'Progress Bar',
@@ -1409,7 +1442,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             class: 'NbToastrService',
             inputs: { status: 'The `status` option of `NbToastrService.show()`.' },
             notes: [
-                'Toasts open at a corner of the window, the config\'s `position`, by default `top-end`. `toastr-offset` (`--toastr-offset`) keeps them from the window\'s edges, e.g. `calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem of its own besides.'
+                'Toasts open at a corner of the window or centred at its top or bottom, the config\'s `position`, by default `top-end`. `toastr-offset` (`--toastr-offset`) keeps them from the window\'s edges, e.g. `calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of its own besides, `toastr-margin` (0.5rem).'
             ]
         },
         page: 'Feedback',

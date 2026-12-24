@@ -4,7 +4,7 @@ import { NbRouteTabsetComponent, type NbRouteTab } from '@liquid-js/lyr-core'
 import { combinations, kit } from './specimen'
 
 const ROUTE = '/design-kit/route-tab'
-const STATES = ['default', 'hover', 'active', 'disabled'] as const
+const STATES = ['default', 'hover', 'selected', 'disabled'] as const
 // A bar's tabs have an icon over their title.
 const TABS = [
     ...combinations({ appearance: ['tabs'] as const, content: ['text', 'icon', 'badge'] as const, state: STATES }),
@@ -13,7 +13,7 @@ const TABS = [
 
 /**
  * Route tabs in each look, in a header's tabs and a phone's bar: the second tab of each set, with its title alone, an
- * icon or a badge, at rest, hovered, active (the page's route) or disabled, tagged once it's shown.
+ * icon or a badge, at rest, hovered, selected (the page's route) or disabled, tagged once it's shown.
  */
 @Component({
     template: `
@@ -31,7 +31,7 @@ const TABS = [
     imports: [NbRouteTabsetComponent]
 })
 export class RouteTabSpecimenComponent {
-    // The capture adds query parameters, which don't make another tab active.
+    // The capture adds query parameters, which don't make another tab selected.
     readonly activeLinkOptions = { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' } as const
 
     readonly tabsets = TABS.map((inputs) => ({ inputs, tabs: tabsOf(inputs) }))
@@ -54,19 +54,19 @@ export class RouteTabSpecimenComponent {
     }
 }
 
-/** A set whose second tab shows the inputs: the page's route makes it active, else the first tab is. */
+/** A set whose second tab shows the inputs: the page's route makes it selected, else the first tab is. */
 function tabsOf({ appearance, content, state }: (typeof TABS)[number]): NbRouteTab[] {
     const bar = appearance === 'bar'
-    const active = state === 'active'
+    const selected = state === 'selected'
     const tabs: NbRouteTab[] = [
-        { title: 'Today', icon: bar ? 'home-outline' : undefined, route: active ? `${ROUTE}/today` : ROUTE },
+        { title: 'Today', icon: bar ? 'home-outline' : undefined, route: selected ? `${ROUTE}/today` : ROUTE },
         {
             title: 'Inbox',
             icon: bar || content === 'icon' ? 'email-outline' : undefined,
             badgeText: content === 'badge' ? '3' : undefined,
             badgeStatus: 'danger',
             disabled: state === 'disabled',
-            route: active ? ROUTE : `${ROUTE}/inbox`
+            route: selected ? ROUTE : `${ROUTE}/inbox`
         }
     ]
     // A bar has three tabs or more, across its width.

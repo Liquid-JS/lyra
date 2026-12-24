@@ -4,7 +4,7 @@ import { NbRouteTabsetComponent, type NbRouteTab } from '@liquid-js/lyr-core'
 import { combinations, kit } from './specimen'
 
 /**
- * Route tabs: the page's own active, one with an icon and plain ones, two to five as wide as their titles, or four
+ * Route tabs: the page's own selected, one with an icon and plain ones, two to five as wide as their titles, or four
  * as wide as the set; and a phone's bar along the bottom with three to five tabs, icons over titles, one with a badge.
  */
 @Component({
