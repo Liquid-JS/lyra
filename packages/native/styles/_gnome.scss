@@ -1,0 +1,48 @@
+// The GNOME look: its themes, light and dark, and the structure CSS no theme variable covers.
+@use "sass:list";
+@use "looks";
+@use "gnome/theme";
+@use "gnome/structure";
+
+/// GNOME's interface font: Adwaita Sans, then Cantarell, then Inter, which Adwaita Sans is based on.
+$system-font: theme.$system-font;
+
+/// The brand surfaces the GNOME look supports: `header`, the header bar, and `sidebar`, the sidebar, in a tint of the
+/// brand; `selection`, the sidebar's selected row in the accent; and `tab-bar`, a phone's selected section in the
+/// accent.
+$brand-surfaces: theme.$brand-surfaces;
+
+/// The GNOME look's theme, libadwaita's, to register over Lyra's `default` theme for `$scheme: light` or its `dark`
+/// theme for `$scheme: dark`: `look: gnome` and the brand (see `looks.$brand-keys`): its colour is the accent, on
+/// suggested buttons, switches, checks, sliders, links and the focus ring; GNOME's own greys, type, sizes, corners,
+/// status colours and motion around it.
+///
+/// ```scss
+/// $nb-themes: nb-register-theme(gnome.nb-gnome-theme($brand), gnome, default);
+/// $nb-themes: nb-register-theme(gnome.nb-gnome-theme($brand, dark), gnome-dark, dark);
+/// ```
+@function nb-gnome-theme($brand: (), $scheme: light) {
+    @if not list.index((light, dark), $scheme) {
+        @error "nb-gnome-theme: `$scheme` is `light` or `dark`; got `#{$scheme}`.";
+    }
+    @return theme.theme($brand, $scheme);
+}
+
+/// The GNOME look's structure CSS, for the enabled themes whose `look` is `gnome`; include it after `nb-install`:
+/// boxed lists, header bars, the sidebar, toggle groups, the alert, menus, toasts and the view switchers.
+///
+/// `$split-header`: with a sidebar beside the page, the header over it takes the sidebar's colour, as
+/// AdwNavigationSplitView's two header bars do. `false` keeps one header bar across the window, over the sidebar, as
+/// an app with a utility pane under its header bar has it.
+///
+/// ```scss
+/// @include gnome.nb-gnome-look($split-header: false);
+/// ```
+@mixin nb-gnome-look($split-header: true) {
+    @if looks.nb-look-selector(gnome) {
+        @include structure.shared;
+    }
+    @include looks.nb-for-look(gnome) {
+        @include structure.structure($split-header);
+    }
+}

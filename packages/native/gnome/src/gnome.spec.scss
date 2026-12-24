@@ -1,0 +1,35 @@
+// The GNOME look's themes, light and dark, without a brand and with one, and its structure CSS over Lyra's own themes.
+@use "sass:map";
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-native/styles/gnome";
+
+$brand: (
+    primary: #0f8b8d,
+    display-font: ("Fraunces", serif),
+    brand-surfaces: (header, selection),
+);
+
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme(), gnome, default);
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme((), dark), gnome-dark, dark);
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme($brand), gnome-brand, default);
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme($brand, dark), gnome-brand-dark, dark);
+
+// An app's own, larger headings over the look's.
+$nb-themes: nb-register-theme(
+    map.merge(
+        gnome.nb-gnome-theme(),
+        (
+            text-heading-2-font-size: 2rem,
+            text-heading-2-font-weight: 400,
+            text-heading-2-line-height: 2.5rem,
+        )
+    ),
+    gnome-headings,
+    default
+);
+
+@include nb-install;
+
+@include gnome.nb-gnome-look;

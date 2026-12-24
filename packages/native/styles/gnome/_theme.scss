@@ -1,0 +1,843 @@
+// The GNOME look's themes: libadwaita's colours, type, sizes and motion as Lyra's theme variables.
+@use "sass:color";
+@use "sass:list";
+@use "sass:map";
+@use "sass:string";
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+@use "../looks";
+
+/// GNOME's interface font, Adwaita Sans since GNOME 48, then Cantarell, its font before that, then Inter, which Adwaita
+/// Sans is based on, for a browser that has neither.
+$system-font: ("Adwaita Sans", "Cantarell", "Inter", system-ui, sans-serif);
+
+/// libadwaita's status colours: the fills, and the text colours that read on the window, light and dark.
+$-status: (
+    light: (
+        success: #2ec27e,
+        warning: #e5a50a,
+        danger: #e01b24,
+        info: #3584e4,
+        success-text: #007c3d,
+        warning-text: #9c6e03,
+        danger-text: #c30000,
+        info-text: #0461be,
+    ),
+    dark: (
+        success: #26a269,
+        warning: #cd9309,
+        danger: #c01c28,
+        info: #3584e4,
+        success-text: #78e9ab,
+        warning-text: #ffc252,
+        danger-text: #ff938c,
+        info-text: #81d0ff,
+    ),
+);
+
+/// The surfaces and the neutral greys of each scheme: libadwaita's window, view (cards, popovers), sidebar, header bar
+/// and dialog colours, and `$ink`, the colour the translucent fills and lines are drawn in, as libadwaita draws them in
+/// `currentColor`.
+$-neutral: (
+    light: (
+        ink: rgb(0, 0, 6),
+        text: rgb(0, 0, 6, 0.8),
+        window: #fafafb,
+        view: #ffffff,
+        sidebar: #ebebed,
+        dialog: #fafafb,
+        popover: #ffffff,
+        card: #ffffff,
+        toast: #3d3d42,
+        ramp: (#ffffff, #fafafb, #ebebed, #dedee1, #c0c0c4, #8f8f91, #5e5e62, #333338, #2e2e32, #222226, #1d1d20),
+    ),
+    dark: (
+        ink: rgb(255, 255, 255),
+        text: #ffffff,
+        window: #222226,
+        view: #1d1d20,
+        sidebar: #2e2e32,
+        dialog: #36363a,
+        popover: #36363a,
+        card: #343438,
+        toast: #4a4a4f,
+        ramp: (#ffffff, #fafafb, #ebebed, #dedee1, #c0c0c4, #9a9a9e, #77777b, #343438, #2e2e32, #222226, #1d1d20),
+    ),
+);
+
+/// `$ink` at `$alpha`, as libadwaita's `alpha(currentColor, …)` fills.
+@function -ink($scheme, $alpha) {
+    @return rgba(map.get($-neutral, $scheme, ink), $alpha);
+}
+
+/// What both schemes share: type, sizes, corners and motion.
+@function -common() {
+    $theme: (
+        // Type: Adwaita's 11pt body, bold headings and labels, and its title sizes.
+        text-display-font-size: 2.75rem,
+        text-display-font-weight: 800,
+        text-display-line-height: 3.25rem,
+        text-heading-1-font-size: 1.6575rem,
+        text-heading-1-font-weight: 800,
+        text-heading-1-line-height: 2rem,
+        text-heading-2-font-size: 1.25rem,
+        text-heading-2-font-weight: 800,
+        text-heading-2-line-height: 1.5625rem,
+        text-heading-3-font-size: 1.25rem,
+        text-heading-3-font-weight: 700,
+        text-heading-3-line-height: 1.5625rem,
+        text-heading-4-font-size: 1.0833rem,
+        text-heading-4-font-weight: 700,
+        text-heading-4-line-height: 1.375rem,
+        text-heading-5-font-size: 0.9167rem,
+        text-heading-5-font-weight: 700,
+        text-heading-5-line-height: 1.125rem,
+        text-heading-6-font-size: 0.9167rem,
+        text-heading-6-font-weight: 700,
+        text-heading-6-line-height: 1.125rem,
+        text-subtitle-font-size: 0.9167rem,
+        text-subtitle-font-weight: 700,
+        text-subtitle-line-height: 1.125rem,
+        text-subtitle-2-font-size: 0.9167rem,
+        text-subtitle-2-font-weight: 700,
+        text-subtitle-2-line-height: 1.125rem,
+        text-paragraph-font-size: 0.9167rem,
+        text-paragraph-font-weight: 400,
+        // A label's natural line, as GTK lays it out: 18px; an alert's body is the structure CSS's.
+        text-paragraph-line-height: 1.125rem,
+        text-paragraph-2-font-size: 0.7639rem,
+        text-paragraph-2-font-weight: 400,
+        text-paragraph-2-line-height: 0.9375rem,
+        text-label-font-size: 0.7639rem,
+        text-label-font-weight: 400,
+        text-label-line-height: 0.9375rem,
+        text-caption-font-size: 0.7639rem,
+        text-caption-font-weight: 400,
+        text-caption-line-height: 0.9375rem,
+        text-caption-2-font-size: 0.7639rem,
+        text-caption-2-font-weight: 700,
+        text-caption-2-line-height: 0.9375rem,
+        text-button-font-weight: 700,
+        // A small avatar's initials a step under the caption, so wide ones, e.g. "WW", fit its 24px in Adwaita Sans.
+        user-small-initials-text-font-size: 0.6875rem,
+        // The alert's title, the look's own: AdwAlertDialog's heading, title-2 (136 % of the text, 800), apart from
+        // the app's headings.
+        gnome-alert-title-font-size: 1.25rem,
+        gnome-alert-title-font-weight: 800,
+        gnome-alert-title-line-height: 1.5625rem,
+        // Corners: 9px controls, 12px cards and boxed lists, 15px popovers, 18px dialogs.
+        border-radius: 0.5625rem,
+        card-border-radius: 0.75rem,
+        popover-border-radius: 0.9375rem,
+        context-menu-border-radius: 0.9375rem,
+        option-list-border-radius: 0.9375rem,
+        // Focus: a 2px ring in the accent at half strength.
+        outline-width: 2px,
+        outline-color: color-primary-transparent-600,
+        link-outline-width: 2px,
+        divider-width: 1px,
+        scrollbar-width: 0.5rem,
+        input-border-width: 0px,
+        select-outline-border-width: 0px,
+        select-filled-border-width: 0px,
+        input-textarea-max-border-radius: 0.5625rem,
+        button-text-transform: none,
+        button-filled-border-width: 0px,
+        button-outline-border-width: 0px,
+        button-ghost-border-width: 0px,
+        button-tiny-icon-offset: 0.3125rem,
+        button-small-icon-offset: 0.375rem,
+        button-medium-icon-offset: 0.5rem,
+        button-large-icon-offset: 0.5rem,
+        button-giant-icon-offset: 0.625rem,
+        // Header bars: 46px, flat, the window's colour.
+        header-height: 2.875rem,
+        header-padding: 0.375rem 1rem,
+        header-shadow: none,
+        header-text-font-size: text-paragraph-font-size,
+        footer-padding: 0,
+        // The header bar's title: centred, the text font in bold, as a brand's display font is for the page's headings.
+        page-header-title-text-align: center,
+        page-header-title-text-font-family: font-family-primary,
+        page-header-title-text-font-size: text-heading-6-font-size,
+        page-header-title-text-font-weight: 700,
+        page-header-title-text-line-height: text-heading-6-line-height,
+        // Forms: labels above their controls, the form 600px wide at most and centred, as AdwClamp holds a page's content.
+        form-layout-label-position: top,
+        form-layout-max-width: 37.5rem,
+        form-layout-margin-inline: auto,
+        form-layout-row-gap: 1.125rem,
+        // Empty states: AdwStatusPage, 36px by 12px around, a 128px icon 36px over the text, a title-1 title (181 % of
+        // the text, 800) in the text's font 12px over the description, in the text's colour, and the actions 36px under
+        // them; the text as wide as its AdwClamp, 600px at most.
+        empty-state-padding: 2.25rem 0.75rem,
+        empty-state-text-max-width: 37.5rem,
+        empty-state-icon-size: 8rem,
+        empty-state-icon-gap: 2.25rem,
+        empty-state-title-font-family: font-family-primary,
+        empty-state-title-font-size: 1.6597rem,
+        empty-state-title-font-weight: 800,
+        empty-state-title-line-height: 2.0746rem,
+        empty-state-text-gap: 0.75rem,
+        empty-state-description-text-color: text-basic-color,
+        empty-state-actions-margin: 2.25rem,
+        // The content column: 24px around boxed lists, 12px on phones.
+        layout-padding: 1.5rem,
+        layout-medium-padding: 1.5rem 0.75rem,
+        layout-small-padding: 1.5rem 0.75rem,
+        layout-gutter: 1.5rem,
+        layout-medium-gutter: 0.75rem,
+        layout-small-gutter: 0.75rem,
+        layout-content-width: 37.5rem,
+        // Sidebars: libadwaita's split view, 25% of the window between 180px and 280px; rows of 42px with 9px corners and
+        // a grey selection.
+        sidebar-width: 17rem,
+        sidebar-padding: 0.375rem,
+        sidebar-header-height: 2.875rem,
+        sidebar-header-divider-width: 0px,
+        sidebar-footer-height: 2.875rem,
+        sidebar-shadow: none,
+        menu-text-font-size: text-paragraph-font-size,
+        menu-text-font-weight: 400,
+        menu-text-line-height: 1.125rem,
+        menu-item-border-radius: 0.5625rem,
+        menu-item-padding: 0.75rem 0.875rem,
+        menu-header-item-padding: 0.375rem 0.75rem,
+        menu-item-icon-end-margin: 0.75rem,
+        menu-item-icon-width: 1rem,
+        menu-item-selected-indicator-width: 0px,
+        menu-item-divider-width: 0px,
+        menu-divider-margin: 0.375rem 0,
+        menu-submenu-start-padding: 1.75rem,
+        menu-dropdown-padding: 0.375rem,
+        // Popovers and menus: 6px around 32px items; a shortcut 12px after its item's text, dimmed, as GTK's accelerators.
+        menu-item-shortcut-text-font-size: text-paragraph-font-size,
+        menu-item-shortcut-text-font-weight: 400,
+        menu-item-shortcut-start-margin: 0.75rem,
+        // A submenu's header as GtkPopoverMenu's: its title centred, in bold, so it reads as the header it is.
+        menu-back-text-align: center,
+        menu-back-text-font-weight: 700,
+        context-menu-border-width: 0px,
+        context-menu-min-width: 7.5rem,
+        context-menu-max-width: 17.5rem,
+        popover-border-width: 0px,
+        popover-padding: 0.375rem,
+        popover-arrow-size: 0.75rem,
+        option-list-border-width: 0px,
+        option-list-adjacent-border-width: 0px,
+        datepicker-border-radius: 0.9375rem,
+        // GtkCalendar: 36px days in regular weight, the weekdays small and dim.
+        calendar-border-width: 0px,
+        calendar-width: 17.125rem,
+        calendar-day-cell-width: 2.25rem,
+        calendar-day-cell-height: 2.25rem,
+        calendar-text-font-size: text-paragraph-font-size,
+        calendar-text-font-weight: 400,
+        calendar-text-line-height: 1.125rem,
+        calendar-weekday-divider-width: 0px,
+        calendar-weekday-text-font-size: text-caption-2-font-size,
+        calendar-weekday-text-font-weight: text-caption-2-font-weight,
+        calendar-weekday-text-line-height: text-caption-2-line-height,
+        calendar-weekday-height: 1.75rem,
+        tooltip-border-radius: 0.5625rem,
+        tooltip-padding: 0.375rem 0.625rem,
+        tooltip-text-font-size: text-paragraph-font-size,
+        tooltip-text-line-height: 1.125rem,
+        // Cards: boxed lists, no border, the card shadow; rows of 50px with full-width separators.
+        card-border-width: 0px,
+        card-padding: 0.75rem 0.875rem,
+        card-header-text-font-size: text-subtitle-font-size,
+        card-header-text-font-weight: 700,
+        card-header-text-line-height: text-subtitle-line-height,
+        card-header-basic-background-color: transparent,
+        // Tabs: a view switcher's flat buttons, the selected one on a grey pill (see the structure CSS).
+        tabset-tab-text-color: text-basic-color,
+        tabset-tab-selected-text-color: text-basic-color,
+        tabset-tab-hover-text-color: text-basic-color,
+        tabset-tab-focus-text-color: text-basic-color,
+        tabset-tab-text-font-size: text-button-small-font-size,
+        tabset-tab-text-transform: none,
+        tabset-tab-hover-background-color: transparent,
+        tabset-tab-focus-background-color: transparent,
+        tabset-tab-underline-width: 0px,
+        tabset-divider-width: 0px,
+        tabset-content-padding: 0.75rem 0 0,
+        tabset-content-small-padding: 0.75rem 0 0,
+        route-tabset-tab-text-color: text-basic-color,
+        route-tabset-tab-selected-text-color: text-basic-color,
+        route-tabset-tab-hover-text-color: text-basic-color,
+        route-tabset-tab-focus-text-color: text-basic-color,
+        route-tabset-tab-text-font-size: text-button-small-font-size,
+        route-tabset-tab-text-transform: none,
+        route-tabset-tab-hover-background-color: transparent,
+        route-tabset-tab-focus-background-color: transparent,
+        route-tabset-tab-underline-width: 0px,
+        route-tabset-divider-width: 0px,
+        route-tabset-bar-tab-icon-size: 1rem,
+        route-tabset-bar-tab-gap: 0.125rem,
+        list-item-padding: 0.5rem,
+        list-item-padding-inline: 0.875rem,
+        list-card-edge-padding: 0.875rem,
+        list-item-gap: 0.75rem,
+        list-item-actions-gap: 0.375rem,
+        list-item-font-size: text-paragraph-font-size,
+        list-item-line-height: 1.125rem,
+        list-item-title-font-size: text-paragraph-font-size,
+        list-item-title-font-weight: 400,
+        list-item-title-line-height: 1.125rem,
+        list-item-description-font-size: text-paragraph-2-font-size,
+        list-item-description-line-height: text-paragraph-2-line-height,
+        // Switches 46×26 with a 20px knob and no mark, its 3px border the trough's padding, which the width and height
+        // don't count; checks and radios 18px.
+        toggle-border-width: 3px,
+        toggle-medium-switcher-icon-size: 0px,
+        checkbox-border-width: 2px,
+        checkbox-border-radius: 0.375rem,
+        checkbox-text-space: 0.5rem,
+        radio-border-width: 2px,
+        radio-text-padding: 0.5rem,
+        // Toggle groups: a 3px track around 28px segments; the pressed one white and raised, and it doesn't slide.
+        button-group-segmented-padding: 0.1875rem,
+        button-group-segmented-thumb-animation-duration: 0ms,
+        // Sliders: a 4px trough, a 20px white thumb.
+        slider-track-height: 0.25rem,
+        slider-track-border-radius: 99px,
+        slider-thumb-size: 1.25rem,
+        slider-thumb-border-width: 0px,
+        // Progress: thin bars, as libadwaita's; a ring's arc has round ends, as AdwSpinner's.
+        progress-bar-border-radius: 99px,
+        // libadwaita's progressbar trough and progress, 8px, at small, the look's control size; Lyra's 2px steps from
+        // there.
+        progress-bar-tiny-line-thickness: 0.375rem,
+        progress-bar-small-line-thickness: 0.5rem,
+        progress-bar-medium-line-thickness: 0.625rem,
+        progress-bar-large-line-thickness: 0.75rem,
+        progress-bar-giant-line-thickness: 0.875rem,
+        progress-bar-ring-line-cap: round,
+        // A medium ring's "100%" a step under the controls' text, so it fits inside the ring, clear of its line.
+        progress-bar-medium-ring-text-font-size: 0.875rem,
+        // Tags: GNOME's pill labels, small and calm.
+        tag-border-width: 0px,
+        // Toasts: libadwaita's dark pill, as wide as its text, 12px from the window's edges; its title and message on one
+        // line, cut short with an ellipsis, its button at the end of the line.
+        toastr-border-width: 0px,
+        toastr-border-radius: 1.125rem,
+        toastr-padding: 0.375rem 0.375rem 0.375rem 1.125rem,
+        toastr-shadow: none,
+        toastr-width: fit-content,
+        toastr-margin: 0.75rem,
+        toastr-message-position: inline,
+        toastr-actions-position: end,
+        toastr-text-font-size: text-paragraph-font-size,
+        toastr-text-line-height: 1.125rem,
+        toastr-title-text-font-size: text-paragraph-font-size,
+        toastr-title-text-font-weight: 700,
+        toastr-title-text-line-height: 1.125rem,
+        // Motion: libadwaita's 200ms state changes; popovers and menus appear at once; the alert scales in from 80%
+        // with a slight overshoot; pages push from the end over the page before, which stays and dims.
+        state-transition-duration: 200ms,
+        state-transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        overlay-enter-animation-duration: 0ms,
+        overlay-leave-animation-duration: 0ms,
+        overlay-hidden-transform: none,
+        overlay-backdrop-transition-duration: 200ms,
+        dialog-enter-animation-duration: 330ms,
+        dialog-enter-animation-timing-function: cubic-bezier(0.34, 1.3, 0.64, 1),
+        dialog-leave-animation-duration: 150ms,
+        dialog-leave-animation-timing-function: cubic-bezier(0.4, 0, 1, 1),
+        dialog-hidden-transform: scale(0.8),
+        dialog-sheet-enter-animation-duration: 250ms,
+        dialog-sheet-enter-animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1),
+        dialog-sheet-leave-animation-duration: 200ms,
+        dialog-sheet-handle-width: 2.5rem,
+        dialog-sheet-handle-margin: 0.375rem,
+        // A sheet at full height leaves 30px of the window above it, as AdwBottomSheet does on a phone.
+        dialog-sheet-top-margin: 1.875rem,
+        // GtkSearchBar's strip: 6px round its entry, which is no wider than 400px, as in an AdwClamp.
+        search-bar-padding: 0.375rem,
+        search-bar-max-width: 25rem,
+        // A toast slides up from the bottom over 300ms, as AdwToastOverlay shows it.
+        toastr-animation: slide,
+        toastr-enter-animation-duration: 300ms,
+        toastr-enter-animation-timing-function: ease,
+        toastr-leave-animation-duration: 300ms,
+        toastr-leave-animation-timing-function: ease,
+        tooltip-enter-animation-duration: 0ms,
+        tooltip-leave-animation-duration: 0ms,
+        page-transition: slide,
+        page-transition-duration: 220ms,
+        page-transition-easing: cubic-bezier(0.25, 1, 0.5, 1),
+        page-transition-fade-duration: 200ms,
+        page-transition-slide-offset: 100%,
+        page-transition-slide-parallax: 0%,
+        page-transition-slide-shade: 7%,
+        page-transition-slide-opacity: 1,
+    );
+
+    // Sizes: libadwaita's 34px buttons and entries with its body text, 9px in from a field's edge and 17px from a
+    // button's, at small, and the other sizes a step smaller or larger as Lyra's are, 2px taller as libadwaita's are;
+    // checks and radios 18px and switches 40×20 at small, borders aside.
+    $theme: map.merge(
+        $theme,
+        looks.nb-look-sizes(
+            $heights: (26, 34, 42, 50, 58),
+            $insets: (7, 9, 11, 11, 14),
+            $text: (13, 14.67, 17, 17, 20),
+            $lines: (16, 18, 22, 22, 26),
+            $icons: (14, 16, 20, 20, 24),
+            $regular: small
+        )
+    );
+
+    // Their text in regular weight: libadwaita bolds buttons, headings and tags, not what's typed or chosen.
+    $theme: map.merge(
+        $theme,
+        (
+            badge-text-font-size: 0.7639rem,
+            badge-text-line-height: 0.9375rem,
+            // An entry as wide at small, libadwaita's size, as Lyra's field is at medium.
+            input-small-width: 13rem,
+            input-medium-text-font-weight: 400,
+            select-medium-text-font-weight: 400,
+            option-medium-text-font-weight: 400,
+            checkbox-medium-text-font-weight: 400,
+            radio-medium-text-font-weight: 400,
+            toggle-medium-text-font-weight: 400,
+        )
+    );
+    @each $size in (tiny, small, medium, large, giant) {
+        $theme: map.set($theme, tag-#{$size}-text-font-weight, 700);
+    }
+
+    // Buttons: 17px to the label; icon buttons square.
+    @each $appearance in (filled, outline, ghost, hero) {
+        $theme: map.merge(
+            $theme,
+            (
+                button-#{$appearance}-tiny-padding: 0 0.8125rem,
+                button-#{$appearance}-small-padding: 0 1.0625rem,
+                button-#{$appearance}-medium-padding: 0 1.3125rem,
+                button-#{$appearance}-large-padding: 0 1.5rem,
+                button-#{$appearance}-giant-padding: 0 1.75rem,
+            )
+        );
+    }
+    $theme: map.merge($theme, looks.nb-sized-controls($checkbox: 22, $radio: 22, $toggle: (50, 27, 27)));
+    $theme: map.merge($theme, looks.nb-compact-tags());
+    @return $theme;
+}
+
+/// What differs between light and dark: libadwaita's surfaces, greys, text and status colours, and the fills it draws
+/// in `currentColor` at an alpha, here in the scheme's ink.
+@function -scheme($scheme, $brand) {
+    $neutral: map.get($-neutral, $scheme);
+    $status: map.get($-status, $scheme);
+    $ramp: map.get($neutral, ramp);
+    $dark: $scheme == dark;
+    $primary: map.get(looks.nb-brand($brand), primary);
+
+    $theme: map.merge(
+        theming.nb-status-palettes(
+            (
+                success: map.get($status, success),
+                info: map.get($status, info),
+                warning: map.get($status, warning),
+                danger: map.get($status, danger),
+            )
+        ),
+        (
+            // The surfaces: the window, its cards and popovers, the sidebar.
+            background-basic-color-1: map.get($neutral, view),
+            background-basic-color-2: map.get($neutral, window),
+            background-basic-color-3: map.get($neutral, sidebar),
+            background-basic-color-4: -ink($scheme, 0.1),
+            border-basic-color-1: map.get($neutral, view),
+            border-basic-color-2: map.get($neutral, window),
+            border-basic-color-3: -ink($scheme, 0.07),
+            border-basic-color-4: -ink($scheme, 0.1),
+            border-basic-color-5: -ink($scheme, 0.15),
+            layout-background-color: map.get($neutral, window),
+            sidebar-background-color: map.get($neutral, sidebar),
+            header-background-color: map.get($neutral, window),
+            footer-background-color: map.get($neutral, window),
+            card-background-color: map.get($neutral, card),
+            popover-background-color: map.get($neutral, popover),
+            context-menu-background-color: map.get($neutral, popover),
+            option-list-background-color: map.get($neutral, popover),
+            option-background-color: transparent,
+            datepicker-background-color: map.get($neutral, popover),
+            datepicker-border-width: 0px,
+            window-background-color: map.get($neutral, dialog),
+            // Text: 80% ink, dim at 55% of it; links and the accent's text from the brand.
+            text-basic-color: map.get($neutral, text),
+            text-heading-color: text-basic-color,
+            text-hint-color: list.nth($ramp, 6),
+            text-label-color: text-basic-color,
+            text-disabled-color: -ink($scheme, if(sass($dark): 0.5; else: 0.4)),
+            text-primary-color: if(sass($dark): color-primary-300; else: color-primary-600),
+            text-primary-hover-color: if(sass($dark): color-primary-200; else: color-primary-500),
+            text-primary-focus-color: if(sass($dark): color-primary-200; else: color-primary-700),
+            text-primary-active-color: if(sass($dark): color-primary-300; else: color-primary-700),
+            text-success-color: map.get($status, success-text),
+            text-warning-color: map.get($status, warning-text),
+            text-danger-color: map.get($status, danger-text),
+            text-info-color: map.get($status, info-text),
+            // The basic greys, for the variables that build on them.
+            color-basic-100: list.nth($ramp, 1),
+            color-basic-200: list.nth($ramp, 2),
+            color-basic-300: list.nth($ramp, 3),
+            color-basic-400: list.nth($ramp, 4),
+            color-basic-500: list.nth($ramp, 5),
+            color-basic-600: list.nth($ramp, 6),
+            color-basic-700: list.nth($ramp, 7),
+            color-basic-800: list.nth($ramp, 8),
+            color-basic-900: list.nth($ramp, 9),
+            color-basic-1000: list.nth($ramp, 10),
+            color-basic-1100: list.nth($ramp, 11),
+            color-basic-transparent-100: -ink($scheme, 0.04),
+            color-basic-transparent-200: -ink($scheme, 0.07),
+            color-basic-transparent-300: -ink($scheme, 0.1),
+            color-basic-transparent-400: -ink($scheme, 0.15),
+            color-basic-transparent-500: -ink($scheme, 0.2),
+            color-basic-transparent-600: -ink($scheme, 0.3),
+            // libadwaita's buttons: 10% of the ink, 15% hovered, 30% pressed.
+            color-basic-default: -ink($scheme, 0.1),
+            color-basic-hover: -ink($scheme, 0.15),
+            color-basic-focus: -ink($scheme, 0.1),
+            color-basic-active: -ink($scheme, 0.3),
+            color-basic-disabled: -ink($scheme, 0.05),
+            color-basic-default-border: transparent,
+            color-basic-hover-border: transparent,
+            color-basic-focus-border: transparent,
+            color-basic-active-border: transparent,
+            color-basic-disabled-border: transparent,
+            color-basic-transparent-default: -ink($scheme, 0.1),
+            color-basic-transparent-hover: -ink($scheme, 0.15),
+            color-basic-transparent-focus: -ink($scheme, 0.1),
+            color-basic-transparent-active: -ink($scheme, 0.3),
+            color-basic-transparent-disabled: -ink($scheme, 0.05),
+            color-basic-transparent-default-border: transparent,
+            color-basic-transparent-hover-border: transparent,
+            color-basic-transparent-focus-border: transparent,
+            color-basic-transparent-active-border: transparent,
+            color-basic-transparent-disabled-border: transparent,
+            // The accent: a suggested button's fill lightens a little as it's hovered and darkens as it's pressed.
+            color-primary-hover: color.mix(#ffffff, $primary, 10%),
+            color-primary-focus: color-primary-500,
+            color-primary-active: color.mix(#000000, $primary, 20%),
+            // A disabled suggested button fades to half, as libadwaita fades every disabled control: a pale accent.
+            color-primary-disabled: rgba($primary, 0.5),
+            color-primary-default-border: transparent,
+            color-primary-hover-border: transparent,
+            color-primary-focus-border: transparent,
+            color-primary-active-border: transparent,
+            color-primary-disabled-border: transparent,
+            color-danger-default-border: transparent,
+            color-danger-hover-border: transparent,
+            color-danger-focus-border: transparent,
+            color-danger-active-border: transparent,
+            text-control-warning-color: rgb(0, 0, 0, 0.8),
+            button-filled-primary-disabled-text-color: if(sass(not $dark): #ffffff; else: rgb(255, 255, 255, 0.5)),
+            button-hero-primary-disabled-text-color: if(sass(not $dark): #ffffff; else: rgb(255, 255, 255, 0.5)),
+            // Lines: separators at 7% of the ink, as boxed lists' and menus'.
+            divider-color: -ink($scheme, if(sass($dark): 0.1; else: 0.07)),
+            card-divider-color: -ink($scheme, if(sass($dark): 0.1; else: 0.07)),
+            list-item-divider-color: -ink($scheme, if(sass($dark): 0.1; else: 0.07)),
+            menu-item-divider-color: -ink($scheme, 0.1),
+            menu-divider-color: -ink($scheme, 0.15),
+            scrollbar-color: -ink($scheme, 0.3),
+            scrollbar-background-color: transparent,
+            // Shadows: libadwaita's card shadow on boxed lists, its popover and dialog shadows on overlays.
+            shadow: (0 0 0 1px rgb(0, 0, 0, if(sass($dark): 0.2; else: 0.05)), 0 1px 5px 1px rgb(0, 0, 0, if(sass($dark): 0.3; else: 0.09)), 0 2px 14px 3px rgb(0, 0, 0, if(sass($dark): 0.15; else: 0.05))),
+            card-shadow: (0 0 0 1px rgb(0, 0, 6, if(sass($dark): 0.09; else: 0.03)), 0 1px 3px 1px rgb(0, 0, 6, if(sass($dark): 0.21; else: 0.07)), 0 2px 6px 2px rgb(0, 0, 6, if(sass($dark): 0.09; else: 0.03))),
+            card-floating-shadow: shadow,
+            window-shadow: (0 0 14px 2px rgb(0, 0, 6, if(sass($dark): 0.15; else: 0.03)), 0 0 5px 2px rgb(0, 0, 6, if(sass($dark): 0.3; else: 0.1)), 0 0 0 1px rgb(0, 0, 0, if(sass($dark): 0.4; else: 0.05))),
+            // The dim layer behind an alert or a dialog: the shade, twice.
+            overlay-backdrop-background-color: rgb(0, 0, 6, if(sass($dark): 0.36; else: 0.12)),
+            sidebar-drawer-backdrop-color: rgb(0, 0, 6, if(sass($dark): 0.36; else: 0.12)),
+            // Fields: filled grey, no border; focus keeps the fill and draws the ring.
+            input-basic-background-color: -ink($scheme, 0.1),
+            input-basic-border-color: transparent,
+            input-basic-hover-background-color: -ink($scheme, 0.12),
+            input-basic-hover-border-color: transparent,
+            input-basic-focus-background-color: -ink($scheme, 0.1),
+            input-basic-focus-border-color: transparent,
+            input-basic-focus-and-hover-background-color: -ink($scheme, 0.12),
+            input-basic-focus-and-hover-border-color: transparent,
+            input-basic-disabled-background-color: -ink($scheme, 0.05),
+            input-basic-disabled-border-color: transparent,
+            input-basic-placeholder-text-color: -ink($scheme, if(sass($dark): 0.5; else: 0.44)),
+            select-outline-basic-background-color: -ink($scheme, 0.1),
+            select-outline-basic-border-color: transparent,
+            select-outline-basic-hover-background-color: -ink($scheme, 0.15),
+            select-outline-basic-hover-border-color: transparent,
+            select-outline-basic-focus-background-color: -ink($scheme, 0.1),
+            select-outline-basic-focus-border-color: transparent,
+            select-outline-basic-focus-and-hover-background-color: -ink($scheme, 0.15),
+            select-outline-basic-focus-and-hover-border-color: transparent,
+            select-outline-basic-open-border-color: transparent,
+            select-outline-basic-adjacent-border-color: transparent,
+            select-outline-basic-disabled-background-color: -ink($scheme, 0.05),
+            select-outline-basic-disabled-border-color: transparent,
+            select-outline-basic-icon-color: text-basic-color,
+            select-filled-basic-icon-color: text-basic-color,
+            select-filled-basic-text-color: text-basic-color,
+            // Buttons: the regular button is grey, its text the text's; an outline button is drawn as one too, GNOME
+            // has no outlined buttons. Flat buttons tint 7% hovered, 16% pressed.
+            button-filled-basic-text-color: text-basic-color,
+            button-outline-basic-background-color: -ink($scheme, 0.1),
+            button-outline-basic-hover-background-color: -ink($scheme, 0.15),
+            button-outline-basic-focus-background-color: -ink($scheme, 0.1),
+            button-outline-basic-active-background-color: -ink($scheme, 0.3),
+            button-outline-basic-disabled-background-color: -ink($scheme, 0.05),
+            button-ghost-basic-hover-background-color: -ink($scheme, 0.07),
+            button-ghost-basic-focus-background-color: transparent,
+            button-ghost-basic-active-background-color: -ink($scheme, 0.16),
+            // Sidebar rows: 7% hovered, 10% selected, the text's colour, no accent.
+            menu-item-hover-background-color: -ink($scheme, 0.07),
+            menu-item-hover-text-color: text-basic-color,
+            menu-item-icon-hover-color: text-basic-color,
+            menu-item-focus-background-color: -ink($scheme, 0.07),
+            menu-item-selected-background-color: -ink($scheme, 0.1),
+            menu-item-selected-text-color: text-basic-color,
+            menu-item-icon-selected-color: text-basic-color,
+            menu-item-icon-color: text-basic-color,
+            menu-group-text-color: text-hint-color,
+            // A menu item's shortcut: its text dimmed to 55%.
+            menu-item-shortcut-text-color: -ink($scheme, if(sass($dark): 0.55; else: 0.44)),
+            // A status page's icon: the text's colour dimmed to 55%.
+            empty-state-icon-color: -ink($scheme, if(sass($dark): 0.55; else: 0.44)),
+            // Boxed-list rows: 4% hovered, 8% pressed.
+            list-item-hover-background-color: -ink($scheme, 0.04),
+            list-item-active-background-color: -ink($scheme, 0.08),
+            option-hover-background-color: -ink($scheme, 0.1),
+            option-focus-background-color: -ink($scheme, 0.1),
+            option-active-background-color: -ink($scheme, 0.19),
+            option-selected-background-color: transparent,
+            option-selected-text-color: text-basic-color,
+            option-selected-hover-background-color: -ink($scheme, 0.1),
+            option-selected-hover-text-color: text-basic-color,
+            option-selected-focus-background-color: -ink($scheme, 0.1),
+            option-selected-focus-text-color: text-basic-color,
+            option-selected-active-background-color: -ink($scheme, 0.19),
+            option-selected-active-text-color: text-basic-color,
+            option-list-shadow: shadow,
+            datepicker-shadow: shadow,
+            // Switches: off 15% of the ink, the knob white.
+            toggle-basic-background-color: -ink($scheme, 0.15),
+            toggle-basic-border-color: transparent,
+            toggle-basic-hover-background-color: -ink($scheme, 0.2),
+            toggle-basic-hover-border-color: transparent,
+            toggle-basic-focus-background-color: -ink($scheme, 0.15),
+            toggle-basic-focus-border-color: transparent,
+            toggle-basic-active-background-color: -ink($scheme, 0.2),
+            toggle-basic-active-border-color: transparent,
+            toggle-basic-checked-border-color: transparent,
+            toggle-basic-focus-checked-border-color: transparent,
+            toggle-basic-hover-checked-border-color: transparent,
+            toggle-basic-active-checked-border-color: transparent,
+            toggle-basic-switcher-background-color: #ffffff,
+            toggle-basic-checked-switcher-background-color: #ffffff,
+            toggle-basic-checked-switcher-checkmark-color: transparent,
+            toggle-primary-switcher-background-color: #ffffff,
+            toggle-primary-checked-switcher-background-color: #ffffff,
+            toggle-primary-checked-switcher-checkmark-color: transparent,
+            // Checks and radios: a 2px ring at 15% off; the accent filled on, with a white mark or dot.
+            checkbox-basic-background-color: transparent,
+            checkbox-basic-border-color: -ink($scheme, 0.15),
+            checkbox-basic-hover-background-color: -ink($scheme, 0.05),
+            checkbox-basic-hover-border-color: -ink($scheme, 0.2),
+            checkbox-basic-focus-background-color: transparent,
+            checkbox-basic-focus-border-color: -ink($scheme, 0.15),
+            checkbox-basic-active-background-color: -ink($scheme, 0.1),
+            checkbox-basic-active-border-color: -ink($scheme, 0.2),
+            radio-basic-background-color: transparent,
+            radio-basic-border-color: -ink($scheme, 0.15),
+            radio-basic-hover-background-color: -ink($scheme, 0.05),
+            radio-basic-hover-border-color: -ink($scheme, 0.2),
+            radio-basic-focus-background-color: transparent,
+            radio-basic-focus-border-color: -ink($scheme, 0.15),
+            radio-basic-active-background-color: -ink($scheme, 0.1),
+            radio-basic-active-border-color: -ink($scheme, 0.2),
+            radio-basic-checked-background-color: color-primary-default,
+            radio-basic-checked-border-color: color-primary-default,
+            radio-basic-inner-circle-color: #ffffff,
+            radio-basic-focus-checked-background-color: color-primary-default,
+            radio-basic-focus-checked-border-color: color-primary-default,
+            radio-basic-focus-inner-circle-color: #ffffff,
+            radio-basic-hover-checked-background-color: color-primary-hover,
+            radio-basic-hover-checked-border-color: color-primary-hover,
+            radio-basic-hover-inner-circle-color: #ffffff,
+            radio-basic-active-checked-background-color: color-primary-active,
+            radio-basic-active-checked-border-color: color-primary-active,
+            radio-basic-active-inner-circle-color: #ffffff,
+            // Toggle groups: the track 10% of the ink, the pressed segment raised: white in light, lighter in dark.
+            button-group-segmented-background-color: -ink($scheme, 0.1),
+            button-group-segmented-thumb-background-color: if(sass(not $dark): #ffffff; else: rgb(255, 255, 255, 0.2)),
+            button-group-segmented-thumb-shadow: (0 1px 3px 1px rgb(0, 0, 6, 0.07), 0 2px 6px 2px rgb(0, 0, 6, 0.03)),
+            button-group-filled-basic-divider-color: transparent,
+            button-group-filled-button-basic-text-color: text-basic-color,
+            // Sliders: 15% trough, white thumb with libadwaita's shadow.
+            slider-track-background-color: -ink($scheme, 0.15),
+            slider-thumb-shadow: (0 0 0 1px rgb(0, 0, 6, 0.1), 0 2px 4px rgb(0, 0, 6, 0.2)),
+            progress-bar-primary-background-color: -ink($scheme, 0.15),
+            progress-bar-basic-background-color: -ink($scheme, 0.15),
+            // Tags: a soft tint of their status, its text in the status's text colour.
+            tag-outline-basic-background-color: -ink($scheme, 0.1),
+            tag-outline-basic-text-color: text-basic-color,
+            tag-filled-basic-text-color: text-basic-color,
+            // Tooltips: the ink at 80%, light text.
+            tooltip-background-color: rgb(0, 0, 6, 0.8),
+            tooltip-text-color: #ffffff,
+            // Toasts: the dark pill.
+            toastr-basic-background-color: map.get($neutral, toast),
+            toastr-basic-text-color: #ffffff,
+            toastr-icon-basic-color: #ffffff,
+            toastr-icon-basic-background-color: transparent,
+            toastr-destroyable-basic-hover-background-color: map.get($neutral, toast),
+            // Sheets: the handle at 25% of the ink.
+            dialog-sheet-handle-color: -ink($scheme, 0.25),
+        )
+    );
+
+    // Status tags and toasts: a tint of the status, its text colour.
+    @each $name in (success, info, warning, danger) {
+        $theme: map.merge(
+            $theme,
+            (
+                tag-outline-#{$name}-background-color: color-#{$name}-transparent-200,
+                tag-outline-#{$name}-border-color: transparent,
+                tag-outline-#{$name}-text-color: text-#{$name}-color,
+                toastr-#{$name}-background-color: map.get($neutral, toast),
+                toastr-#{$name}-border-color: transparent,
+                toastr-#{$name}-text-color: #ffffff,
+                toastr-icon-#{$name}-background-color: transparent,
+                toastr-destroyable-#{$name}-hover-background-color: map.get($neutral, toast),
+                toastr-destroyable-#{$name}-hover-border-color: transparent,
+            )
+        );
+
+        // A radio of a status, e.g. in a group with an error: GNOME's radio, its ring in the status's colour, and filled
+        // with it when on, with a dot in the status's text colour for controls.
+        $theme: map.merge(
+            $theme,
+            (
+                radio-#{$name}-background-color: transparent,
+                radio-#{$name}-border-color: color-#{$name}-default,
+                radio-#{$name}-hover-background-color: color-#{$name}-transparent-100,
+                radio-#{$name}-hover-border-color: color-#{$name}-hover,
+                radio-#{$name}-focus-background-color: transparent,
+                radio-#{$name}-focus-border-color: color-#{$name}-default,
+                radio-#{$name}-active-background-color: color-#{$name}-transparent-200,
+                radio-#{$name}-active-border-color: color-#{$name}-active,
+                radio-#{$name}-checked-background-color: color-#{$name}-default,
+                radio-#{$name}-checked-border-color: color-#{$name}-default,
+                radio-#{$name}-inner-circle-color: text-control-#{$name}-color,
+                radio-#{$name}-focus-checked-background-color: color-#{$name}-default,
+                radio-#{$name}-focus-checked-border-color: color-#{$name}-default,
+                radio-#{$name}-focus-inner-circle-color: text-control-#{$name}-color,
+                radio-#{$name}-hover-checked-background-color: color-#{$name}-hover,
+                radio-#{$name}-hover-checked-border-color: color-#{$name}-hover,
+                radio-#{$name}-hover-inner-circle-color: text-control-#{$name}-color,
+                radio-#{$name}-active-checked-background-color: color-#{$name}-active,
+                radio-#{$name}-active-checked-border-color: color-#{$name}-active,
+                radio-#{$name}-active-inner-circle-color: text-control-#{$name}-color,
+            )
+        );
+
+        // A field of a status, e.g. one with an error: its text in the status's colour on a tint of it, as libadwaita's
+        // `.error` entry, as the look's fields have no border to colour.
+        @each $control in (input, select-outline) {
+            $theme: map.merge(
+                $theme,
+                (
+                    #{$control}-#{$name}-background-color: color-#{$name}-transparent-100,
+                    #{$control}-#{$name}-hover-background-color: color-#{$name}-transparent-200,
+                    #{$control}-#{$name}-focus-background-color: color-#{$name}-transparent-100,
+                    #{$control}-#{$name}-focus-and-hover-background-color: color-#{$name}-transparent-200,
+                    #{$control}-#{$name}-disabled-background-color: -ink($scheme, 0.05),
+                    #{$control}-#{$name}-text-color: text-#{$name}-color,
+                    #{$control}-#{$name}-border-color: transparent,
+                    #{$control}-#{$name}-hover-border-color: transparent,
+                    #{$control}-#{$name}-focus-border-color: transparent,
+                    #{$control}-#{$name}-focus-and-hover-border-color: transparent,
+                    #{$control}-#{$name}-disabled-border-color: transparent,
+                )
+            );
+        }
+    }
+
+    // A primary radio is a basic one: GNOME's radios take the accent when on.
+    $radio-parts: (
+        background-color, border-color, hover-background-color, hover-border-color, focus-background-color,
+        focus-border-color, active-background-color, active-border-color, checked-background-color, checked-border-color,
+        inner-circle-color, focus-checked-background-color, focus-checked-border-color, focus-inner-circle-color,
+        hover-checked-background-color, hover-checked-border-color, hover-inner-circle-color,
+        active-checked-background-color, active-checked-border-color, active-inner-circle-color
+    );
+    @each $part in $radio-parts {
+        $theme: map.set($theme, radio-primary-#{$part}, map.get($theme, radio-basic-#{$part}));
+    }
+    $theme: map.merge(
+        $theme,
+        (
+            tag-outline-primary-background-color: color-primary-transparent-200,
+            tag-outline-primary-border-color: transparent,
+            tag-outline-primary-text-color: text-primary-color,
+            tag-outline-basic-border-color: transparent,
+            toastr-primary-background-color: map.get($neutral, toast),
+            toastr-primary-border-color: transparent,
+            toastr-primary-text-color: #ffffff,
+            toastr-icon-primary-background-color: transparent,
+            toastr-basic-border-color: transparent,
+        )
+    );
+    @return map.merge($theme, -surfaces($scheme, $brand, $neutral));
+}
+
+/// The brand surfaces GNOME has room for: `header` and `sidebar` take a tint of the brand; `selection` shows the
+/// sidebar's selected row in the accent; `tab-bar` shows a phone's selected section in the accent.
+@function -surfaces($scheme, $brand, $neutral) {
+    $primary: map.get(looks.nb-brand($brand), primary);
+    $dark: $scheme == dark;
+    $theme: ();
+    @if looks.nb-brand-has-surface($brand, header) {
+        $tint: color.mix($primary, map.get($neutral, window), if(sass($dark): 16%; else: 10%));
+        $theme: map.merge($theme, (header-background-color: $tint));
+    }
+    @if looks.nb-brand-has-surface($brand, sidebar) {
+        $tint: color.mix($primary, map.get($neutral, sidebar), if(sass($dark): 18%; else: 12%));
+        $theme: map.merge($theme, (sidebar-background-color: $tint));
+    }
+    @if looks.nb-brand-has-surface($brand, selection) {
+        $theme: map.merge(
+            $theme,
+            (
+                menu-item-selected-background-color: color-primary-transparent-200,
+                menu-item-selected-text-color: text-primary-color,
+                menu-item-icon-selected-color: text-primary-color,
+            )
+        );
+    }
+    @if looks.nb-brand-has-surface($brand, tab-bar) {
+        $theme: map.merge(
+            $theme,
+            (
+                route-tabset-tab-selected-text-color: text-primary-color,
+            )
+        );
+    }
+    @return $theme;
+}
+
+/// The brand surfaces this look supports.
+$brand-surfaces: (header, sidebar, selection, tab-bar);
+
+/// The theme: see `nb-gnome-theme` in `_gnome.scss`.
+@function theme($brand, $scheme) {
+    @each $surface in map.get(looks.nb-brand($brand), brand-surfaces) {
+        @if not list.index($brand-surfaces, $surface) {
+            @error "nb-gnome-theme: the GNOME look has no `#{$surface}` brand surface; it has #{list.join($brand-surfaces, (), $separator: comma)}.";
+        }
+    }
+    @return looks.nb-look-theme(gnome, $brand, $system-font, map.merge(-common(), -scheme($scheme, $brand)));
+}

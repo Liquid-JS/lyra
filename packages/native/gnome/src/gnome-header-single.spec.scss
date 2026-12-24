@@ -1,0 +1,10 @@
+// The GNOME look with one header bar across the window.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-native/styles/gnome";
+
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme(), gnome, default);
+
+@include nb-install;
+
+@include gnome.nb-gnome-look($split-header: false);

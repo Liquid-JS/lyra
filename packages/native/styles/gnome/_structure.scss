@@ -1,0 +1,533 @@
+// The GNOME look's structure CSS: what no theme variable covers, under the look's themes (see `nb-gnome-look`). Each
+// part follows a libadwaita widget, named in its comment.
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+
+// The phone's width, below which a layout shows no sidebar and dialogs come up from the bottom.
+$-phone: 767.98px;
+
+/// What the structure CSS shares outside the look's theme selector: its keyframes.
+@mixin shared() {
+    @keyframes nb-gnome-undershoot {
+        from {
+            box-shadow: 0 1px 0 transparent;
+        }
+
+        to {
+            box-shadow: 0 1px 0 #{theming.nb-theme(divider-color)};
+        }
+    }
+}
+
+/// The structure CSS, inside the look's theme selector; `$split-header` as `nb-gnome-look`'s.
+@mixin structure($split-header: true) {
+    @include -header-bars($split-header);
+    @include -sidebar;
+    @include -boxed-lists;
+    @include -controls;
+    @include -toggle-groups;
+    @include -overlays;
+    @include -dialogs;
+    @include -alert;
+    @include -toasts;
+    @include -view-switcher-bar;
+    @include -spin-and-split-buttons;
+    @include -submenu-header;
+}
+
+/// AdwHeaderBar: a flat bar the window's colour, its buttons 34px and 6px apart (its title is centred on the bar by the
+/// theme's `page-header-title-text-align`). With `$split-header` and a sidebar beside the page, the header over it
+/// takes the sidebar's colour, so the header reads as the page's own and the sidebar runs the window's height, as in
+/// AdwNavigationSplitView. A subheader beside the sidebar stays as the page scrolls, as each pane's header bar does.
+/// Route tabs in the header are AdwViewSwitcher.
+@mixin -header-bars($split-header) {
+    nb-layout-header nav {
+        gap: 0.375rem;
+    }
+
+    nb-layout-header.subheader {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+    }
+
+    nb-layout:has(> .scrollable-container > .layout > nb-layout-header.fixed:not(.subheader)) nb-layout-header.subheader {
+        inset-block-start: theming.nb-theme(header-height);
+    }
+
+    // The undershoot: a line under a fixed header or a subheader once the page scrolls under it, where the browser ties
+    // animations to scrolling.
+    @supports (animation-timeline: scroll()) {
+        nb-layout-header:is(.fixed, .subheader) nav {
+            animation: nb-gnome-undershoot linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0 0.5rem;
+        }
+
+        // A subheader scrolls with the page's own scroller, the window's or the layout's.
+        nb-layout-header.subheader nav {
+            animation-timeline: scroll(nearest block);
+        }
+    }
+
+    @include -header-view-switcher;
+
+    @if $split-header {
+        @include -split-header;
+    }
+}
+
+/// The header bar over a sidebar beside the page in the sidebar's colour, as AdwNavigationSplitView's.
+@mixin -split-header() {
+    @media (min-width: #{$-phone + 0.02px}) {
+        nb-layout:has(nb-sidebar.start.expanded) > .scrollable-container > .layout > nb-layout-header:not(.subheader) nav {
+            position: relative;
+            isolation: isolate;
+            padding-inline-start: calc(#{theming.nb-theme(sidebar-width)} + 1rem);
+
+            &:before {
+                content: "";
+                position: absolute;
+                inset-block: 0;
+                inset-inline-start: 0;
+                z-index: -1;
+                width: theming.nb-theme(sidebar-width);
+                background-color: theming.nb-theme(sidebar-background-color);
+                box-shadow: inset calc(-1 * #{theming.nb-theme(divider-width)}) 0 theming.nb-theme(divider-color);
+            }
+        }
+
+        [dir=rtl] nb-layout:has(nb-sidebar.start.expanded) > .scrollable-container > .layout > nb-layout-header:not(.subheader) nav:before {
+            box-shadow: inset theming.nb-theme(divider-width) 0 theming.nb-theme(divider-color);
+        }
+    }
+}
+
+/// AdwViewSwitcher in a header bar: the sections as flat buttons as tall as the bar's, each an icon beside its title in
+/// bold, the selected one on a grey pill, as `nb-tabset`'s view switcher.
+@mixin -header-view-switcher() {
+    nb-layout-header nb-route-tabset:not(.appearance-bar) {
+        .route-tabset {
+            gap: 0.375rem;
+        }
+
+        .route-tab .tab-link {
+            align-items: center;
+            min-height: theming.nb-theme(control-small-height);
+            padding: 0 0.75rem;
+            border-radius: theming.nb-theme(border-radius);
+            font-weight: 700;
+
+            &:before {
+                display: none;
+            }
+        }
+
+        .route-tab:hover .tab-link {
+            background-color: theming.nb-theme(color-basic-transparent-200);
+        }
+
+        .route-tab.selected .tab-link {
+            background-color: theming.nb-theme(color-basic-transparent-300);
+        }
+
+        .tab-icon nb-icon {
+            font-size: 1rem;
+        }
+    }
+}
+
+/// AdwNavigationSplitView's sidebar: rows 6px in from its sides, 2px apart, and a line along the page.
+@mixin -sidebar() {
+    nb-sidebar.start .main-container {
+        border-inline-end: theming.nb-theme(divider-width) solid theming.nb-theme(divider-color);
+    }
+
+    nb-sidebar.end .main-container {
+        border-inline-start: theming.nb-theme(divider-width) solid theming.nb-theme(divider-color);
+    }
+
+    nb-sidebar nb-menu .menu-items {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        padding: 0.375rem;
+    }
+}
+
+/// AdwPreferencesGroup and the boxed list: a page's lists, and a dialog's, are cards of rows, 12px corners and the card
+/// shadow; a card of a header and a list is a group, its title over its list.
+@mixin -boxed-lists() {
+    nb-layout-column nb-list:not(nb-card nb-list),
+    nb-dialog-container nb-card-body nb-list:not(nb-card-body nb-card nb-list) {
+        overflow: hidden;
+        border-radius: theming.nb-theme(card-border-radius);
+        background-color: theming.nb-theme(card-background-color);
+        box-shadow: theming.nb-theme(card-shadow);
+    }
+
+    // In a dialog's body, which pads its content, the rows keep their own sides, and the card its edges.
+    nb-dialog-container nb-card-body nb-list:not(nb-card-body nb-card nb-list) > nb-list-item {
+        padding-inline: theming.nb-theme(list-card-edge-padding);
+
+        &:first-child {
+            border-top: 0;
+        }
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    nb-list-item {
+        min-height: 3.125rem;
+    }
+
+    // A switch row: a toggle with its label at the start, or a full-width one, spans its row, its switch at the end.
+    nb-list-item > nb-toggle:is(.full-width, .toggle-label-start) {
+        flex: 1 1 auto;
+        min-width: 0;
+
+        .toggle-label {
+            flex: 1 1 auto;
+            justify-content: space-between;
+        }
+    }
+
+    nb-card:has(> nb-card-header + nb-list) {
+        overflow: visible;
+        background-color: transparent;
+        box-shadow: none;
+
+        > nb-card-header {
+            padding: 0 0 0.375rem;
+            border-bottom: 0;
+            background-color: transparent;
+        }
+
+        > nb-list {
+            overflow: hidden;
+            border-radius: theming.nb-theme(card-border-radius);
+            background-color: theming.nb-theme(card-background-color);
+            box-shadow: theming.nb-theme(card-shadow);
+        }
+    }
+
+    // A select in a row is a combo row: its value at the end, by its chevron, no fill. (`:not(.full-width)` outweighs
+    // the select's own alignment, which its direction qualifies.)
+    nb-list-item nb-select:is(.appearance-outline, .appearance-filled):not(.full-width) .select-button {
+        text-align: end;
+
+        &,
+        &:hover,
+        &:focus {
+            background-color: transparent;
+        }
+    }
+}
+
+/// libadwaita's controls where a variable doesn't reach: the switch's knob shadow, the radio's dot.
+@mixin -controls() {
+    nb-toggle .toggle-switcher {
+        box-shadow: 0 2px 4px rgb(0, 0, 6, 0.2);
+    }
+}
+
+/// AdwToggleGroup: a button group of toggles is a grey track with its pressed toggle white and raised, which doesn't
+/// slide; and AdwViewSwitcher: tabs are flat, the selected one on a grey pill.
+@mixin -toggle-groups() {
+    nb-button-group:not(.separate, .segmented):has(> [nbButtonToggle]) {
+        gap: 0;
+        padding: 0.1875rem;
+        border-radius: calc(#{theming.nb-theme(border-radius)} + 0.1875rem);
+        background-color: theming.nb-theme(button-group-segmented-background-color);
+
+        > [nbButtonToggle] {
+            margin: 0;
+            border-radius: 0.375rem;
+            background-color: transparent;
+            color: theming.nb-theme(text-basic-color);
+
+            &:hover {
+                background-color: theming.nb-theme(color-basic-transparent-200);
+            }
+
+            &[aria-pressed=true],
+            &[aria-current=page] {
+                background-color: theming.nb-theme(button-group-segmented-thumb-background-color);
+                box-shadow: theming.nb-theme(button-group-segmented-thumb-shadow);
+                color: theming.nb-theme(text-basic-color);
+            }
+
+            // As tall as a button of its size with the track around it, so the group lines up with buttons beside it.
+            @each $size in theming.nb-get-sizes() {
+                &.size-#{$size} {
+                    min-height: calc(#{theming.nb-theme(control-#{$size}-height)} - 0.375rem);
+                }
+            }
+        }
+    }
+
+    nb-tabset .tabset {
+        gap: 0.375rem;
+        justify-content: center;
+        border-bottom: 0;
+    }
+
+    // The More button that holds the tabs that don't fit is one of them, level with them.
+    nb-tabset :is(.tab .tab-link, .more-button) {
+        border-radius: theming.nb-theme(border-radius);
+        padding: 0.5rem 1rem;
+        color: theming.nb-theme(text-basic-color);
+        text-transform: none;
+
+        &:before {
+            display: none;
+        }
+    }
+
+    nb-tabset :is(.tab:hover .tab-link, .more-button:hover) {
+        background-color: theming.nb-theme(color-basic-transparent-200);
+    }
+
+    nb-tabset .tab.selected .tab-link {
+        background-color: theming.nb-theme(color-basic-transparent-300);
+        color: theming.nb-theme(text-basic-color);
+    }
+}
+
+/// GtkPopoverMenu's submenu header: the arrow at the start, balanced by a space as wide at the end, so the title is
+/// centred across the row, as GtkModelButton centres a title.
+@mixin -submenu-header() {
+    nb-menu .menu-item a.menu-back-link:after {
+        content: "";
+        flex: none;
+        width: calc(theming.nb-theme(menu-item-icon-width) + theming.nb-theme(menu-item-icon-end-margin));
+    }
+}
+
+/// GtkPopoverMenu and GtkPopover: 6px around 32px items with 9px corners, plain text, no icons.
+@mixin -overlays() {
+    nb-context-menu {
+        --menu-item-padding: 0.4375rem 0.75rem;
+
+        nb-menu .menu-items {
+            padding: 0.375rem;
+        }
+
+        .menu-icon {
+            display: none;
+        }
+    }
+
+    nb-option-list .option-list {
+        padding: 0.375rem;
+    }
+
+    nb-option {
+        border-radius: theming.nb-theme(border-radius);
+    }
+}
+
+/// AdwDialog: a card on the dim window with 18px corners, its header bar flat.
+@mixin -dialogs() {
+    nb-dialog-container > * > nb-card,
+    nb-dialog-container > nb-card {
+        border-radius: 1.125rem;
+        background-color: theming.nb-theme(window-background-color);
+        box-shadow: theming.nb-theme(window-shadow);
+
+        > nb-card-header,
+        > nb-card-footer {
+            border: 0;
+            background-color: transparent;
+        }
+    }
+}
+
+/// AdwAlertDialog: the confirm dialog is a centred card with 18px corners, its heading and message centred, and its
+/// responses equal-width 44px buttons with 12px corners, a destructive one in red on a red tint.
+@mixin -alert() {
+    nb-confirm-dialog {
+        width: 23.25rem;
+        max-width: calc(100vw - 2rem);
+
+        nb-card {
+            border-radius: 1.125rem;
+            background-color: theming.nb-theme(window-background-color);
+            box-shadow: theming.nb-theme(window-shadow);
+        }
+
+        nb-card-header {
+            justify-content: center;
+            padding: 2rem 1.5rem 0;
+            border-bottom: 0;
+            background-color: transparent;
+            font-size: theming.nb-theme(gnome-alert-title-font-size);
+            font-weight: theming.nb-theme(gnome-alert-title-font-weight);
+            line-height: theming.nb-theme(gnome-alert-title-line-height);
+            text-align: center;
+        }
+
+        // AdwAlertDialog's body is `.body` text, on 140% lines.
+        nb-card-body {
+            padding: 0.625rem 1.5rem 0;
+            line-height: 1.3125rem;
+            text-align: center;
+        }
+
+        nb-card-footer.actions {
+            gap: 0.75rem;
+            padding: 1.5rem;
+            border-top: 0;
+            background-color: transparent;
+
+            [nbButton] {
+                min-height: 2.75rem;
+                border-radius: 0.75rem;
+            }
+
+            [nbButton].appearance-filled.status-danger {
+                background-color: theming.nb-theme(color-danger-transparent-200);
+                color: theming.nb-theme(text-danger-color);
+
+                &:hover {
+                    background-color: theming.nb-theme(color-danger-transparent-300);
+                }
+            }
+        }
+    }
+}
+
+/// AdwToast: the theme lays it out as a dark pill centred at the bottom, its title and message on a line with its button;
+/// this keeps it 24px above the window's bottom (and a phone's tab bar), at least 450px wide with a button, its button
+/// flat in its own text colour, and its close button centred at its end, after the button.
+@mixin -toasts() {
+    // The bottom's 12px besides the toast's margin and `toastr-offset`, and a fixed footer's height on the layout: as a
+    // margin, so the offset stays the padding it is, of one value or several.
+    .toastr-overlay-container nb-toastr-container.align-center {
+        margin-bottom: calc(var(--nb-layout-footer-height, 0px) + 0.75rem);
+    }
+
+    // Under the overlay container, to outweigh the toast's own scoped rules for its actions.
+    .toastr-overlay-container nb-toast {
+        min-height: 2.25rem;
+
+        &.has-actions {
+            --toastr-min-width: 28.125rem;
+            --toastr-small-min-width: 28.125rem;
+        }
+
+        .actions [nbButton].appearance-ghost {
+            color: inherit;
+        }
+
+        // The close button: circular, 12px in from the end, 18px after the text or the button.
+        &.has-close-button {
+            padding-inline-end: 3.625rem;
+
+            .content-container {
+                padding-right: 0;
+                padding-left: 0;
+            }
+        }
+
+        .close-button {
+            top: 50%;
+            inset-inline-end: 0.75rem;
+            translate: 0 -50%;
+            border-radius: 50%;
+            color: inherit;
+        }
+    }
+}
+
+/// AdwViewSwitcherBar: on a phone, the sections along the bottom, each an icon over its title, the selected one on a
+/// grey pill, with a line above them.
+@mixin -view-switcher-bar() {
+    nb-layout-footer:has(nb-route-tabset.appearance-bar) nav {
+        border-top: theming.nb-theme(divider-width) solid theming.nb-theme(divider-color);
+    }
+
+    nb-route-tabset.appearance-bar {
+        .route-tabset {
+            gap: 0.375rem;
+            padding: 0.375rem;
+        }
+
+        .route-tab .tab-link {
+            border-radius: theming.nb-theme(border-radius);
+            padding: 0.375rem 0.25rem;
+
+            &:before {
+                display: none;
+            }
+        }
+
+        .route-tab:not(.selected) .tab-link {
+            color: theming.nb-theme(text-basic-color);
+        }
+
+        .route-tab.selected .tab-link {
+            background-color: theming.nb-theme(color-basic-transparent-300);
+        }
+
+        .tab-icon nb-icon {
+            font-size: 1rem;
+        }
+    }
+}
+
+// Spin buttons and split buttons, as libadwaita draws them.
+@mixin -spin-and-split-buttons() {
+    // GtkSpinButton: flat − and + buttons as tall as the entry at its end, each past a separator, the last with the
+    // entry's end corners.
+    nb-spin-buttons.layout-inline {
+        --spin-buttons-padding: 0;
+        --spin-buttons-border-radius: 0;
+        --spin-buttons-text-color: var(--text-basic-color);
+        --spin-buttons-hover-text-color: var(--text-basic-color);
+        --spin-buttons-active-text-color: var(--text-basic-color);
+        --spin-buttons-inline-tiny-width: var(--control-tiny-height);
+        --spin-buttons-inline-small-width: var(--control-small-height);
+        --spin-buttons-inline-medium-width: var(--control-medium-height);
+        --spin-buttons-inline-large-width: var(--control-large-height);
+        --spin-buttons-inline-giant-width: var(--control-giant-height);
+        --spin-buttons-inline-medium-icon-size: 1rem;
+
+        .spin-button {
+            border-inline-start: 1px solid var(--divider-color);
+        }
+
+        .spin-button:last-child {
+            border-start-end-radius: var(--border-radius);
+            border-end-end-radius: var(--border-radius);
+        }
+    }
+
+    // AdwSplitButton: the arrow past a separator, which stays still while the menu is open.
+    nb-split-button > .split-button-menu:before {
+        content: "";
+        position: absolute;
+        inset-block: 0.375rem;
+        inset-inline-start: 0;
+        border-inline-start: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+    }
+
+    nb-split-button > .split-button-menu.overlay-open nb-icon {
+        transform: none;
+    }
+
+    // A heading marked `nbSectionHeader` heads its section as AdwPreferencesGroup's title does: the `.heading` style, bold
+    // at the body's size, 6px above the group.
+    [nbSectionHeader] {
+        margin-block-end: 0.375rem;
+        font-size: var(--text-paragraph-font-size);
+        font-weight: 700;
+        line-height: var(--text-paragraph-line-height);
+    }
+
+    // The search toggle of a `bar` search stays pressed while its strip is open, as a GtkToggleButton does.
+    nb-search.type-bar > .start-search[aria-expanded=true] {
+        background-color: theming.nb-theme(button-ghost-basic-active-background-color);
+    }
+}

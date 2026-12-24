@@ -1,0 +1,13 @@
+// The GNOME look's theme and structure CSS, with the menus' own styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/globals";
+@use "@liquid-js/lyr-native/styles/gnome";
+
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme(), gnome, default);
+
+@include nb-install {
+    @include globals.nb-theme-components((context-menu));
+}
+
+@include gnome.nb-gnome-look;
