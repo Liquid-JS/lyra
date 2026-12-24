@@ -55,7 +55,7 @@ import { NbButton } from './base-button'
  * @stacked-example(Full Width Button, button/button-full-width.component.html)
  *
  * An icon at the start or the end of the content gets its spacing from the text, and a button with an icon alone is
- * padded for it:
+ * square, as wide as the size's controls are tall, with the icon in the middle:
  * @stacked-example(Icon Button, button/button-icon.component.html)
  *
  * A ghost button shows its box only when hovered or pressed, so at the edge of a card, a header or a list item its
