@@ -446,14 +446,14 @@ describe('NbMenuItem', () => {
         const icon = iconComponent.nativeElement as HTMLElement
 
         expect(iconComponent.componentInstance.icon()).toEqual('chevron-down-outline')
-        // A quarter turn clockwise points the chevron left, the end of an item read left to right.
-        expect(getComputedStyle(icon).transform).toEqual('matrix(0, 1, -1, 0, 0, 0)')
+        // A quarter turn anticlockwise points the chevron right, the end of an item read left to right.
+        expect(getComputedStyle(icon).transform).toEqual('matrix(0, -1, 1, 0, 0, 0)')
 
         // The turn is a transition, which a computed style would catch at its start.
         icon.style.transition = 'none'
         fixture.nativeElement.setAttribute('dir', 'rtl')
 
-        expect(getComputedStyle(icon).transform).toEqual('matrix(0, -1, 1, 0, 0, 0)')
+        expect(getComputedStyle(icon).transform).toEqual('matrix(0, 1, -1, 0, 0, 0)')
     })
 })
 

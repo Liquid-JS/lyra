@@ -83,22 +83,17 @@
         line-height: 1;
     }
 
-    // The chevron turns as the submenu opens and closes: down while it's open, else towards the item's end (up in a
-    // dropdown, which opens downwards). The theme gives it the transition.
+    // The chevron turns as the submenu opens and closes: down while it's open, else towards the item's end, as
+    // platforms' menus and a submenu that drills in point it (up in a dropdown, which opens downwards). The theme gives
+    // it the transition.
     .expand-state {
         &:not(.expanded, .dropdown) {
-            transform: rotate(90deg);
-            @include nb-rtl(transform, rotate(-90deg));
+            transform: rotate(-90deg);
+            @include nb-rtl(transform, rotate(90deg));
         }
 
         &.dropdown.expanded {
             transform: rotate(180deg);
-        }
-
-        // A submenu that drills in is ahead of its item: the chevron points to the end.
-        &.drill {
-            transform: rotate(-90deg);
-            @include nb-rtl(transform, rotate(90deg));
         }
     }
 
