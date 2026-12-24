@@ -1,0 +1,701 @@
+// The iOS look's structure CSS: what no theme variable says. Each rule styles markup an app writes with Lyra's
+// components anyway, or a pattern the look's guide page describes. Everything is inside the look's themes' classes, so it
+// applies only while one of them is shown.
+@use "@liquid-js/lyr-core/styles/global/breakpoints" as *;
+@use "@liquid-js/lyr-core/styles/global/safe-area" as *;
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+
+// Liquid Glass, as far as a web view draws it: a translucent fill that blurs what's behind it, a bright inner edge and a
+// soft shadow; `$fill` is the glass' colour.
+@mixin -glass($fill) {
+    background: $fill;
+    backdrop-filter: blur(1rem) saturate(1.8);
+    box-shadow:
+        inset 0 0.5px 0 rgb(255, 255, 255, 0.5),
+        inset 0 0 0 0.5px rgb(255, 255, 255, 0.18),
+        0 0 0 0.5px rgb(0, 0, 0, 0.06),
+        0 0.5rem 1.5rem rgb(0, 0, 0, 0.12);
+}
+
+// The glass of single controls, e.g. a header's buttons.
+$-control-glass: var(--ios-control-glass-color);
+
+// A segmented control's segments a step below a button of their size, as a 32pt segmented control sits beside a 44pt
+// button: as tall as a button a size smaller with the track around them, and as narrow at the sides, so four fit across
+// a phone; a tiny one as a tiny button.
+@mixin -segment-sizes() {
+    @each $size, $control in (tiny: tiny, small: tiny, medium: small, large: medium, giant: large) {
+        &.size-#{$size} {
+            min-height: calc(var(--control-#{$control}-height) - 2 * var(--button-group-segmented-padding));
+            padding-inline: var(--button-ghost-#{$control}-padding);
+        }
+    }
+}
+
+@mixin structure() {
+    // A touch shows no grey flash, and the text is drawn as on iOS.
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    // ---- The header: no bar, its controls float over the content, which fades out under them. ----
+
+    nb-layout-header {
+        > nav {
+            position: relative;
+            z-index: 1;
+            gap: 0.75rem;
+        }
+
+        // iOS 26's scroll edge, soft by default: its colour, blurred, fading out below the bar.
+        &:before {
+            content: "";
+            position: absolute;
+            inset: 0 0 -1.25rem;
+            pointer-events: none;
+            background:
+                linear-gradient(
+                    var(--ios-scroll-edge-color) 0%,
+                    color-mix(in srgb, var(--ios-scroll-edge-color) 85%, transparent) 55%,
+                    transparent 100%
+                );
+            backdrop-filter: blur(0.375rem);
+            mask-image: linear-gradient(#000 60%, transparent);
+        }
+
+        // A header without a bar, on a page without a page header: the edge under the notch alone, as iOS's under its
+        // status bar, and none without one.
+        &:has(> nav > nb-page-header-outlet:empty:only-child):before {
+            bottom: calc(-1 * min(1.25rem, #{$safe-top}));
+        }
+
+        // The hard edge: the bar's own, nearly opaque, ending on a separator line, as iOS 18's bars and a hard
+        // `scrollEdgeEffectStyle` are.
+        @container style(--ios-scroll-edge-style: hard) {
+            &:before,
+            &:has(> nav > nb-page-header-outlet:empty:only-child):before {
+                inset: 0;
+                background: color-mix(in srgb, var(--ios-scroll-edge-color) 92%, transparent);
+                backdrop-filter: blur(1rem) saturate(1.8);
+                mask-image: none;
+                box-shadow: 0 0.5px 0 var(--divider-color);
+            }
+        }
+
+        // No edge, as `scrollEdgeEffectHidden`: for a page where nothing scrolls under the bar, e.g. a picture filling
+        // its top.
+        @container style(--ios-scroll-edge-style: hidden) {
+            &:before {
+                display: none;
+            }
+        }
+
+        // The header's buttons are glass: a circle for an icon, a capsule for a label.
+        [nbButton].appearance-ghost,
+        [nbButton].appearance-outline {
+            @include -glass($-control-glass);
+
+            color: var(--text-basic-color);
+            border-radius: 100rem;
+            min-width: var(--control-medium-height);
+            min-height: var(--control-medium-height);
+            margin-inline: 0;
+        }
+
+        [nbButton].icon-start.icon-end {
+            padding-inline: 0;
+            justify-content: center;
+        }
+
+        // Clear of the screen's edge by the header's padding, not lined up with the content as Lyra's edge buttons are.
+        [nbButton][class*=size-].icon-start.icon-end:is(.edge-start, .edge-end) {
+            margin-inline: 0;
+        }
+
+        // Buttons in a group share one glass capsule, as iOS's grouped bar buttons do, with no line between them.
+        nb-button-group:not(.segmented, .separate, :has(> [nbButtonToggle])) {
+            @include -glass($-control-glass);
+
+            border-radius: 100rem;
+
+            --button-group-ghost-divider-color: transparent;
+
+            > [nbButton]:is(.appearance-ghost, .appearance-outline) {
+                background: none;
+                backdrop-filter: none;
+                box-shadow: none;
+                border-color: transparent;
+            }
+        }
+    }
+
+    // The page header's title, which the theme centres on the bar as a pushed page's is on iOS, in the Headline style's
+    // tracking.
+    :is(nb-page-header, nb-page-header-outlet) > .page-header-title {
+        letter-spacing: var(--text-subtitle-letter-spacing);
+
+        // Its subtitle in the Footnote's, which `heading-6`, 13 pt too, has.
+        > .page-header-subtitle {
+            letter-spacing: var(--text-heading-6-letter-spacing);
+        }
+    }
+
+    // ---- The tab bar: a floating glass capsule, the selected tab on a lighter pill in the tint. ----
+
+    nb-layout-footer {
+        // The content fades out above the bar, as under the header.
+        &.fixed:before {
+            content: "";
+            position: absolute;
+            inset: -2rem 0 0;
+            pointer-events: none;
+            background:
+                linear-gradient(
+                    transparent,
+                    color-mix(in srgb, var(--ios-scroll-edge-color) 80%, transparent) 55%,
+                    var(--ios-scroll-edge-color)
+                );
+        }
+
+        @container style(--ios-scroll-edge-style: hard) {
+            &.fixed:before {
+                inset: 0;
+                background: color-mix(in srgb, var(--ios-scroll-edge-color) 92%, transparent);
+                backdrop-filter: blur(1rem) saturate(1.8);
+                box-shadow: 0 -0.5px 0 var(--divider-color);
+            }
+        }
+
+        @container style(--ios-scroll-edge-style: hidden) {
+            &.fixed:before {
+                display: none;
+            }
+        }
+
+        > nav {
+            position: relative;
+            background: transparent;
+        }
+
+        // The tab bar's accessory, e.g. a mini player: the bar's glass, as iOS 26's bottom accessory has it.
+        > nav > [nbTabBarAccessory] {
+            @include -glass(var(--tab-bar-accessory-background-color));
+        }
+
+        nb-route-tabset.appearance-bar {
+            @include -glass(var(--route-tabset-bar-background-color));
+
+            // As wide as its tabs, each as wide as iOS's, up to the width between the screen's margins: three tabs sit in
+            // the middle, four or more span it, as iOS 26+'s tab bar does.
+            box-sizing: border-box;
+            width: fit-content;
+            max-width: calc(100% - 2.75rem);
+            margin: 0 auto 1.25rem;
+            padding: 0.25rem;
+            border-radius: 100rem;
+
+            .route-tabset .route-tab {
+                flex: 0 1 auto;
+                width: 5.5rem;
+            }
+
+            .route-tab .tab-link {
+                justify-content: center;
+                min-height: 3.375rem;
+                border-radius: 100rem;
+                transition: background-color var(--state-transition-duration) var(--state-transition-timing-function);
+
+                &:before {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    // ---- Grouped lists: rows in an inset card with large corners, separators from the text to the end. ----
+
+    nb-list {
+        background-color: var(--card-background-color);
+        border-radius: var(--card-border-radius);
+        overflow: hidden;
+    }
+
+    // A list in a card is the card's: no corners of its own.
+    nb-card nb-list {
+        border-radius: 0;
+        background-color: transparent;
+    }
+
+    // In a dialog, e.g. a sheet, a list is a group of its own again, as in a sheet's form: an inset card, its rows
+    // padded, on the grouped background, which the dialog takes.
+    nb-dialog-container nb-card:has(> nb-card-body nb-list) {
+        background-color: var(--ios-sheet-grouped-background-color);
+    }
+
+    nb-dialog-container nb-card nb-list {
+        border-radius: var(--card-border-radius);
+        background-color: var(--popover-background-color);
+
+        > nb-list-item {
+            padding-inline: var(--list-item-padding-inline);
+        }
+    }
+
+    nb-list-item {
+        position: relative;
+        min-height: var(--control-medium-height);
+        border: 0;
+
+        // Where the separator above a row starts: at its text, past a leading avatar, icon or checkbox.
+        --nb-ios-separator-inset: var(--list-item-padding-inline);
+
+        &:has(> nb-user:first-child) {
+            --nb-ios-separator-inset: calc(var(--list-item-padding-inline) + var(--user-medium-height) + var(--list-item-gap));
+        }
+
+        &:has(> nb-icon:first-child) {
+            --nb-ios-separator-inset: calc(var(--list-item-padding-inline) + 1.5rem + var(--list-item-gap));
+        }
+
+        &:has(> nb-checkbox:first-child) {
+            --nb-ios-separator-inset:
+                calc(
+                    var(--list-item-padding-inline) + var(--checkbox-medium-width) + var(--checkbox-text-space, 0.75rem)
+                );
+        }
+
+        & + nb-list-item:before {
+            content: "";
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline: var(--nb-ios-separator-inset) 0;
+            border-top: var(--list-item-divider-width) solid var(--list-item-divider-color);
+            pointer-events: none;
+        }
+    }
+
+    // The separators above and under the selected row give way to its fill, as a selected cell's do.
+    nb-list-item {
+        @include theming.nb-list-item-selected {
+            &:before,
+            & + nb-list-item:before {
+                border-top-color: transparent;
+            }
+        }
+    }
+
+    // A row's chevron: small and pale, as iOS's disclosure indicator.
+    nb-icon[nbLookIcon=disclosure] {
+        color: var(--text-disabled-color);
+        font-size: 1.0625rem;
+        width: 0.875rem;
+        stroke-width: 2;
+    }
+
+    // A section's header: a heading just before a list or a card, or one marked `nbSectionHeader`, lines up with the text
+    // in it, bold, as Reminders' and Calendar's section headers are.
+    :is(h1, h2, h3, h4, h5, h6, .subtitle, .label):has(+ :is(nb-list, nb-card)),
+    [nbSectionHeader] {
+        padding-inline: var(--list-item-padding-inline);
+    }
+
+    :is(h2, h3, h4, h5, h6, .subtitle):has(+ :is(nb-list, nb-card)),
+    [nbSectionHeader] {
+        font-size: var(--ios-section-header-text-font-size);
+        line-height: var(--ios-section-header-text-line-height);
+        letter-spacing: var(--ios-section-header-text-letter-spacing);
+        font-weight: var(--ios-section-header-text-font-weight);
+    }
+
+    // A card whose header comes before its list is a grouped section: the header stands above the card, grey, as iOS's
+    // section headers do, and the list is the card.
+    nb-card:has(> nb-card-header + nb-list) {
+        background-color: transparent;
+        overflow: visible;
+
+        > nb-card-header {
+            padding: 0 var(--list-item-padding-inline) 0.375rem;
+            color: var(--text-hint-color);
+            font-size: var(--text-paragraph-2-font-size);
+            line-height: var(--text-paragraph-2-line-height);
+            font-weight: 400;
+            letter-spacing: var(--text-paragraph-2-letter-spacing);
+        }
+
+        > nb-list {
+            background-color: var(--card-background-color);
+            border-radius: var(--card-border-radius);
+        }
+    }
+
+    // A form layout's labels above their fields line up with the fields' text, as a form's section headers do with the
+    // text in its cards.
+    @container style(--form-layout-label-position: top) {
+        nb-form-layout label.label {
+            padding-inline: var(--list-item-padding-inline);
+        }
+    }
+
+    // ---- Controls. ----
+
+    // A toggle that fills its row fills a list's row too, its switch at the row's end.
+    nb-list-item > nb-toggle.full-width {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    // The switch's knob is a pill, iOS 26+'s, without a checkmark; whole pixels wide, so its ends are drawn alike.
+    nb-toggle {
+        --nb-toggle-switcher-width: round(calc(var(--nb-toggle-switcher-size) * 1.58), 1px);
+
+        .toggle-switcher {
+            border-radius: 100rem;
+            box-shadow:
+                0 0.1875rem 0.5rem rgb(0, 0, 0, 0.15),
+                0 0.0625rem 0.0625rem rgb(0, 0, 0, 0.06);
+
+            nb-icon {
+                display: none;
+            }
+        }
+    }
+
+    // A group of toggles that isn't segmented already is drawn as iOS's segmented control: its toggles on a fill, the
+    // pressed one on a raised thumb. A group of plain buttons stays a group of buttons.
+    nb-button-group:not(.segmented, .separate):has(> [nbButtonToggle]) {
+        background-color: var(--button-group-segmented-background-color);
+        border-radius: 100rem;
+        padding: var(--button-group-segmented-padding);
+        gap: 0;
+
+        > [nbButtonToggle] {
+            min-height: calc(var(--control-small-height) - 2 * var(--button-group-segmented-padding));
+            background-color: transparent;
+            color: var(--text-basic-color);
+            font-weight: 500;
+            box-shadow: none;
+
+            @include -segment-sizes;
+
+            // Each segment, and so the thumb, is a capsule, round at the group's inner side too: the repeated attribute
+            // outranks the joined group's square inner corners.
+            &[nbButtonToggle][nbButtonToggle] {
+                border-radius: 100rem;
+            }
+
+            &[aria-pressed=true],
+            &[aria-current=page] {
+                background-color: var(--button-group-segmented-thumb-background-color);
+                box-shadow: var(--button-group-segmented-thumb-shadow);
+                color: var(--text-basic-color);
+                font-weight: 600;
+            }
+        }
+    }
+
+    // A `segmented` group is the same control with a sliding thumb, so it's as tall as the one drawn from a group of
+    // toggles, with its labels: the pressed one semibold, none in the toggle's status colour. The repeated class
+    // outranks the segmented group's own heights and the toggles' status colours.
+    nb-button-group.segmented.segmented > [nbButtonToggle] {
+        color: var(--text-basic-color);
+        font-weight: 500;
+
+        @include -segment-sizes;
+
+        &:is([aria-pressed=true], [aria-current=page]) {
+            color: var(--text-basic-color);
+            font-weight: 600;
+        }
+    }
+
+    // Tabs in a page are a segmented control too: iOS has no tabs inside a page.
+    nb-tabset > .scroll-row {
+        display: flex;
+        justify-content: center;
+
+        > .tabset {
+            display: inline-flex;
+            padding: var(--button-group-segmented-padding);
+            border-radius: 100rem;
+            background-color: var(--button-group-segmented-background-color);
+
+            > .tab {
+                flex: 1 1 0;
+
+                > .tab-link {
+                    justify-content: center;
+                    border-radius: 100rem;
+                    min-width: 6rem;
+                }
+
+                &.selected > .tab-link {
+                    box-shadow: var(--button-group-segmented-thumb-shadow);
+                    font-weight: 600;
+                }
+            }
+        }
+
+        // The More button beside it as tall as it, with no room below for an underline, so its title is level.
+        > .more {
+            padding-bottom: 0;
+        }
+    }
+
+    // With `overflow="more"`, a segment keeps its least width rather than shrinking under its title, so the tabset finds
+    // the ones that don't fit and moves them to its menu. The repeated class outranks the tabset's rule that lets its
+    // tabs shrink.
+    nb-tabset.overflow-more > .scroll-row > .tabset > .tab.tab:not(.overflowed) {
+        min-width: 6rem;
+    }
+
+    // A select's options are a menu, as wide as one at least, e.g. those of a menu picker as wide as its value.
+    nb-option-list {
+        min-width: var(--context-menu-min-width);
+    }
+
+    // A select in a row is a menu picker: its value and chevron at the row's end, with no field around it. It's as
+    // wide as its value, and its tap area reaches over the row's padding, so the row is as tall as one without it.
+    nb-list-item nb-select.status-basic:is(.appearance-filled, .appearance-outline) {
+        margin-block: calc(-1 * var(--list-item-padding));
+
+        .select-button:is(*, :hover, :focus) {
+            min-width: 0;
+            background-color: transparent;
+            color: var(--text-hint-color);
+            padding-inline-end: 1.5rem;
+            justify-content: flex-end;
+        }
+    }
+
+    // Avatars: the Contacts monogram's grey gradient.
+    nb-user .user-picture.initials {
+        background-image: linear-gradient(rgb(255, 255, 255, 0.12), rgb(0, 0, 0, 0.12));
+        letter-spacing: 0;
+    }
+
+    // ---- Floating surfaces: glass menus, popovers and toasts with large corners. ----
+
+    nb-context-menu {
+        backdrop-filter: blur(1.5rem) saturate(1.8);
+        padding-block: 0.5rem;
+
+        // A group's heading too, so its title lines up with its items'.
+        nb-menu :is(.menu-item a, .menu-group) {
+            margin-inline: 0.5rem;
+            padding-inline: 0.75rem;
+        }
+
+        // A submenu's card is glass as the menu is, with its padding.
+        nb-menu > .menu-stack {
+            backdrop-filter: blur(1.5rem) saturate(1.8);
+            padding-block: 0.5rem;
+        }
+    }
+
+    nb-toast {
+        backdrop-filter: blur(1.5rem) saturate(1.8);
+    }
+
+    // A menu's keyboard shortcuts show on an iPad with a keyboard, at the end of the row as iPadOS's menus show them; an
+    // iPhone's menus never show them. `aria-keyshortcuts` still tells assistive tech.
+    @include media-breakpoint-down(sm) {
+        nb-menu .menu-shortcut {
+            display: none;
+        }
+    }
+
+    // With Reduce Transparency, glass is opaque, as iOS makes it.
+    @media (prefers-reduced-transparency: reduce) {
+        nb-layout-header [nbButton]:is(.appearance-ghost, .appearance-outline),
+        nb-layout-footer nb-route-tabset.appearance-bar,
+        nb-layout-footer > nav > [nbTabBarAccessory],
+        nb-context-menu,
+        nb-toast {
+            backdrop-filter: none;
+            background-color: var(--popover-background-color);
+        }
+
+        // The accessory takes its fill from its variable, which the layout reads.
+        nb-layout-footer > nav > [nbTabBarAccessory] {
+            --tab-bar-accessory-background-color: var(--popover-background-color);
+        }
+    }
+
+    // A `field` search in the fixed footer is iOS 26+'s search at the bottom: a glass capsule 48pt high, 28pt from the
+    // screen's sides and bottom, where a tab bar would be (6pt into a home bar's 34pt). As the tab bar's accessory, the
+    // accessory is the capsule.
+    nb-layout-footer.fixed nb-search.type-field:not([nbTabBarAccessory]) {
+        margin-inline: 1.75rem;
+        margin-block-end: calc(1.75rem - #{$safe-bottom});
+
+        input[nbInput][type=search] {
+            --input-basic-background-color: #{$-control-glass};
+            --input-basic-focus-background-color: #{$-control-glass};
+            --input-basic-hover-background-color: #{$-control-glass};
+            --input-basic-focus-and-hover-background-color: #{$-control-glass};
+
+            min-height: 3rem;
+            backdrop-filter: blur(1rem) saturate(1.8);
+            box-shadow:
+                inset 0 0.5px 0 rgb(255, 255, 255, 0.5),
+                0 0 0 0.5px rgb(0, 0, 0, 0.06),
+                0 0.5rem 1.5rem rgb(0, 0, 0, 0.12);
+        }
+    }
+
+    nb-layout-footer.fixed nb-search.type-field[nbTabBarAccessory] {
+        padding: 0;
+
+        input[nbInput][type=search] {
+            --input-basic-background-color: transparent;
+            --input-basic-focus-background-color: transparent;
+            --input-basic-hover-background-color: transparent;
+            --input-basic-focus-and-hover-background-color: transparent;
+
+            min-height: 3rem;
+        }
+    }
+
+    // ---- Sheets with detents: a partial sheet floats off the edges; at full height it meets them, as iOS 26+'s do. ----
+
+    // Its side and bottom space closes as it reaches full height, and its bottom corners square off against the screen's.
+    .cdk-overlay-pane > nb-dialog-container.sheet.floating {
+        transition: margin 300ms ease-out, width 300ms ease-out;
+    }
+
+    .cdk-overlay-pane > nb-dialog-container.sheet.floating.full-height {
+        width: 100vw;
+        margin: 0;
+
+        > nb-card,
+        > :not(nb-card) > nb-card:only-child {
+            // The home bar's space is the content's own again, with no offset to share it.
+            --nb-sheet-offset: 0px;
+
+            border-end-start-radius: 0;
+            border-end-end-radius: 0;
+        }
+    }
+
+    // ---- The alert: left-aligned title and message, capsule buttons; on a phone a sheet, the destructive action on top. ----
+
+    nb-confirm-dialog {
+        max-width: 20rem;
+
+        nb-card {
+            border-radius: 2rem;
+        }
+
+        nb-card-header {
+            padding: 1.375rem 1.375rem 0.25rem;
+            border: 0;
+            font-weight: 600;
+        }
+
+        nb-card-body {
+            padding: 0 1.375rem;
+            color: var(--text-basic-color);
+            font-size: var(--text-paragraph-2-font-size);
+            line-height: var(--text-paragraph-2-line-height);
+        }
+
+        nb-card-footer {
+            padding: 1.25rem 1rem 1rem;
+            border: 0;
+        }
+
+        // A destructive action's button: red text on a grey capsule, as iOS 26+'s, whichever response it is.
+        nb-card-footer [nbButton]:is(.appearance-filled, .response-destructive).status-danger {
+            background-color: var(--button-outline-basic-background-color);
+            color: var(--text-danger-color);
+        }
+    }
+
+    // An anchored confirmation is a popover: a tap beside it cancels, so its Cancel button is out of sight, still there
+    // for screen readers, and for keyboards, shown while it has the keyboard's focus.
+    nb-dialog-container.anchored nb-confirm-dialog [nbButton].response-cancel:not(:focus-visible) {
+        position: absolute;
+        width: 1px;
+        min-width: 0;
+        height: 1px;
+        min-height: 0;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    // As a sheet, the alert is an action sheet: its texts centred, small and grey, its buttons stacked.
+    nb-dialog-container.sheet nb-confirm-dialog {
+        max-width: none;
+
+        nb-card-header,
+        nb-card-body {
+            justify-content: center;
+            text-align: center;
+            color: var(--text-hint-color);
+            font-size: var(--text-caption-2-font-size);
+            line-height: var(--text-caption-2-line-height);
+        }
+
+        nb-card-header {
+            padding-top: 1rem;
+        }
+
+        nb-card-body {
+            font-weight: 400;
+        }
+
+        nb-card-footer {
+            padding-top: 1rem;
+        }
+    }
+
+    @include -spin-and-split-buttons;
+}
+
+// Spin buttons and split buttons, as UIKit draws them.
+@mixin -spin-and-split-buttons() {
+    // UIStepper: − and + halves of a grey capsule, a short divider between them.
+    nb-spin-buttons.layout-inline {
+        --spin-buttons-padding: 0.375rem;
+        --spin-buttons-border-radius: 0;
+        --spin-buttons-background-color: var(--button-group-segmented-background-color);
+        --spin-buttons-text-color: var(--text-basic-color);
+        --spin-buttons-hover-background-color: var(--button-group-segmented-background-color);
+        --spin-buttons-hover-text-color: var(--text-basic-color);
+        --spin-buttons-active-background-color: color-mix(in srgb, var(--button-group-segmented-background-color), var(--text-basic-color) 12%);
+        --spin-buttons-active-text-color: var(--text-basic-color);
+        --spin-buttons-disabled-background-color: var(--button-group-segmented-background-color);
+        --spin-buttons-inline-tiny-width: 1.75rem;
+        --spin-buttons-inline-small-width: 2.25rem;
+        --spin-buttons-inline-medium-width: 2.9375rem;
+        --spin-buttons-inline-large-width: 3.25rem;
+        --spin-buttons-inline-giant-width: 3.5rem;
+        --spin-buttons-inline-medium-icon-size: 1.125rem;
+
+        .spin-button {
+            position: relative;
+        }
+
+        .spin-button:first-child {
+            border-start-start-radius: 0.5rem;
+            border-end-start-radius: 0.5rem;
+        }
+
+        .spin-button:last-child {
+            border-start-end-radius: 0.5rem;
+            border-end-end-radius: 0.5rem;
+
+            &:before {
+                content: "";
+                position: absolute;
+                inset-block: 25%;
+                inset-inline-start: 0;
+                border-inline-start: 1px solid var(--divider-color);
+            }
+        }
+    }
+}

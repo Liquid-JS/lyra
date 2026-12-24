@@ -1,0 +1,757 @@
+// The iOS look's theme variables: what both schemes share (type, shapes, sizes, motion), and each scheme's colours, iOS's
+// semantic colours (grouped backgrounds, labels, fills, separators and the system status colours).
+@use "sass:color";
+@use "sass:list";
+@use "sass:map";
+@use "sass:string";
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+@use "../looks";
+
+/// The font list of iOS's system font, SF Pro, as a web app gets it; other systems' sans serif where it's missing.
+$system-font: string.unquote('-apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial, sans-serif');
+
+/// The surfaces that can carry the brand's colour, `$brand`'s `brand-surfaces`:
+/// - `title`: the header's title, as Reminders shows a list's title in its colour;
+/// - `tab-bar`: the tab bar's glass, tinted with it, as iOS's tinted glass is.
+$brand-surfaces: (title, tab-bar);
+
+// A spring's progress as CSS `linear()` easing: critically damped with a response of 0.27 s, iOS's push and pop, measured
+// on iOS 27 (half way at 65 ms, settled at about 350 ms), over 450 ms.
+$-push-easing: linear(
+    0,
+    0.155,
+    0.407,
+    0.619,
+    0.768,
+    0.863,
+    0.921,
+    0.956,
+    0.975,
+    0.986,
+    0.993,
+    0.996,
+    0.998,
+    0.999,
+    0.999,
+    1
+);
+
+// A spring with a little bounce (response 0.3 s, damping 0.8), as iOS's menus and popovers grow from what opened them.
+$-menu-easing: linear(
+    0,
+    0.115,
+    0.34,
+    0.565,
+    0.744,
+    0.869,
+    0.947,
+    0.989,
+    1.008,
+    1.015,
+    1.014,
+    1.011,
+    1.008,
+    1.005,
+    1.003,
+    1.001
+);
+
+// A sheet's rise, a spring with a response of 0.4 s and damping 0.9.
+$-sheet-easing: linear(0, 0.1, 0.296, 0.494, 0.659, 0.783, 0.868, 0.925, 0.96, 0.98, 0.992, 0.998, 1);
+
+$-statuses: (primary, success, info, warning, danger);
+
+// The fills of buttons and tags that show their status as a tint: a little stronger than Lyra's, as iOS's bordered
+// buttons are.
+@function -tinted-fills() {
+    $theme: ();
+    @each $status in $-statuses {
+        $theme: map.merge(
+            $theme,
+            (
+                button-outline-#{$status}-background-color: color-#{$status}-transparent-200,
+                button-outline-#{$status}-focus-background-color: color-#{$status}-transparent-300,
+                button-outline-#{$status}-hover-background-color: color-#{$status}-transparent-300,
+                button-outline-#{$status}-active-background-color: color-#{$status}-transparent-400,
+                tag-outline-#{$status}-background-color: color-#{$status}-transparent-200,
+            )
+        );
+    }
+    @return $theme;
+}
+
+// Switches as iOS's: off on a grey fill, on in their status's colour (the primary one without a status, the system green
+// with `success`), with a white knob in both schemes and no change on hover or focus.
+@function -switches($c, $scheme) {
+    $theme: ();
+    @each $status in list.join(basic, $-statuses) {
+        $on: color-#{$status}-default;
+        @if $status == basic {
+            $on: color-primary-default;
+        }
+        $theme: map.merge(
+            $theme,
+            (
+                toggle-#{$status}-background-color: map.get($c, fill-2),
+                toggle-#{$status}-hover-background-color: map.get($c, fill-2),
+                toggle-#{$status}-focus-background-color: map.get($c, fill-2),
+                toggle-#{$status}-active-background-color: map.get($c, fill-1),
+                toggle-#{$status}-checked-background-color: $on,
+                toggle-#{$status}-hover-checked-background-color: $on,
+                toggle-#{$status}-focus-checked-background-color: $on,
+                toggle-#{$status}-active-checked-background-color: $on,
+                toggle-#{$status}-checked-border-color: transparent,
+                toggle-#{$status}-switcher-background-color: #ffffff,
+                toggle-#{$status}-checked-switcher-background-color: #ffffff,
+            )
+        );
+        @if $scheme == dark {
+            $theme: map.set($theme, toggle-#{$status}-disabled-switcher-background-color, color-basic-600);
+        }
+    }
+    @return $theme;
+}
+
+// What both schemes share. Sizes are iOS's points at the default text size ("Large"), 1 pt = 1 px.
+$-common: map.merge(
+    -tinted-fills(),
+    (
+        // Type: iOS's text styles. Body 17/22, Subheadline 15/20, Footnote 13/18; headings Large Title 34/41, Title 2
+        // 22/28, Title 3 20/25, Headline 17/22, then Subheadline and Footnote, semibold; subtitles Headline and
+        // Subheadline, semibold. SF's tracking at each size.
+        text-heading-1-font-size: 2.125rem,
+        text-heading-1-line-height: 2.5625rem,
+        text-heading-1-letter-spacing: 0.01em,
+        text-heading-2-font-size: 1.375rem,
+        text-heading-2-line-height: 1.75rem,
+        text-heading-2-letter-spacing: -0.012em,
+        text-heading-3-font-size: 1.25rem,
+        text-heading-3-line-height: 1.5625rem,
+        text-heading-3-letter-spacing: -0.02em,
+        text-heading-4-font-size: 1.0625rem,
+        text-heading-4-font-weight: 600,
+        text-heading-4-line-height: 1.375rem,
+        text-heading-4-letter-spacing: -0.025em,
+        text-heading-5-font-size: 0.9375rem,
+        text-heading-5-font-weight: 600,
+        text-heading-5-line-height: 1.25rem,
+        text-heading-5-letter-spacing: -0.015em,
+        text-heading-6-font-size: 0.8125rem,
+        text-heading-6-font-weight: 600,
+        text-heading-6-line-height: 1.125rem,
+        text-heading-6-letter-spacing: -0.006em,
+        text-subtitle-font-size: 1.0625rem,
+        text-subtitle-font-weight: 600,
+        text-subtitle-line-height: 1.375rem,
+        text-subtitle-letter-spacing: -0.025em,
+        text-subtitle-2-font-size: 0.9375rem,
+        text-subtitle-2-font-weight: 600,
+        text-subtitle-2-line-height: 1.25rem,
+        text-subtitle-2-letter-spacing: -0.015em,
+        text-paragraph-font-size: 1.0625rem,
+        text-paragraph-line-height: 1.375rem,
+        text-paragraph-letter-spacing: -0.025em,
+        text-paragraph-2-font-size: 0.9375rem,
+        text-paragraph-2-line-height: 1.25rem,
+        text-paragraph-2-letter-spacing: -0.015em,
+        // A field's label: grey and semibold, as the group headers of Calendar's forms.
+        text-label-font-size: 0.9375rem,
+        text-label-font-weight: 600,
+        text-label-line-height: 1.25rem,
+        text-label-letter-spacing: -0.015em,
+        // A label above its field as a form's section header above its card, half a line clear of it.
+        label-margin: 0 0 0.5rem,
+        text-caption-font-size: 0.9375rem,
+        text-caption-line-height: 1.25rem,
+        text-caption-letter-spacing: -0.015em,
+        text-caption-2-font-size: 0.8125rem,
+        text-caption-2-font-weight: 600,
+        text-caption-2-line-height: 1.125rem,
+        text-button-font-weight: 600,
+        text-button-tiny-font-size: 0.8125rem,
+        text-button-tiny-line-height: 1.125rem,
+        text-button-small-font-size: 0.9375rem,
+        text-button-small-line-height: 1.25rem,
+        text-button-medium-font-size: 1.0625rem,
+        text-button-medium-line-height: 1.375rem,
+        text-button-large-font-size: 1.0625rem,
+        text-button-large-line-height: 1.375rem,
+        text-button-giant-font-size: 1.25rem,
+        text-button-giant-line-height: 1.5625rem,
+
+        // Shapes: grouped cards, menus and sheets have large corners; controls are capsules (the look's defaults).
+        border-radius: 0.625rem,
+        outline-width: 0.1875rem,
+        divider-width: 0.5px,
+
+        // Controls: 44 pt touch targets at medium, 34 pt small (iOS's bordered buttons), 52 pt large.
+        control-tiny-height: 1.75rem,
+        control-small-height: 2.125rem,
+        control-medium-height: 2.75rem,
+        control-large-height: 3.25rem,
+        control-giant-height: 3.5rem,
+        control-tiny-inset: 0.625rem,
+        control-small-inset: 0.875rem,
+        control-medium-inset: 1.125rem,
+        control-large-inset: 1.375rem,
+        control-giant-inset: 1.625rem,
+        button-text-transform: none,
+        button-filled-border-width: 0,
+        button-outline-border-width: 0,
+        button-ghost-border-width: 0,
+        button-hero-border-width: 0,
+        button-medium-icon-size: 1.375rem,
+
+        // Fields: filled capsules with no border, 17 pt text; a field with the focus shows it in the tint. A giant one has
+        // Title 3, as a giant button does, rather than the Footnote its heading style would give it.
+        input-border-width: 0.0625rem,
+        input-giant-text-font-size: text-button-giant-font-size,
+        input-giant-text-line-height: text-button-giant-line-height,
+        input-medium-padding: 0.625rem 1rem,
+        input-medium-text-font-size: 1.0625rem,
+        input-medium-text-font-weight: 400,
+        input-medium-text-line-height: 1.375rem,
+        input-medium-placeholder-text-font-size: 1.0625rem,
+        input-medium-placeholder-text-font-weight: 400,
+        input-medium-placeholder-text-line-height: 1.375rem,
+        input-textarea-max-border-radius: 1.375rem,
+        select-filled-border-width: 0.0625rem,
+        select-outline-border-width: 0.0625rem,
+        select-medium-text-font-size: 1.0625rem,
+        select-medium-text-font-weight: 400,
+        select-medium-text-line-height: 1.375rem,
+        select-medium-placeholder-text-font-size: 1.0625rem,
+        select-medium-placeholder-text-font-weight: 400,
+
+        // Switches: iOS 26+'s wide track (64 × 28); the look's structure CSS makes the knob a pill.
+        toggle-border-width: 0,
+        toggle-medium-width: 4rem,
+        toggle-medium-height: 1.75rem,
+        toggle-medium-switcher-size: 1.5rem,
+        toggle-medium-switcher-icon-size: 0,
+        toggle-medium-text-font-size: 1.0625rem,
+        toggle-medium-text-font-weight: 400,
+        toggle-medium-text-line-height: 1.375rem,
+        // Checkboxes are round, as Reminders' are; radios match them in size.
+        checkbox-medium-width: 1.375rem,
+        checkbox-medium-height: 1.375rem,
+        checkbox-border-radius: 50%,
+        checkbox-border-width: 0.09375rem,
+        checkbox-medium-text-font-size: 1.0625rem,
+        checkbox-medium-text-font-weight: 400,
+        checkbox-medium-text-line-height: 1.375rem,
+        radio-medium-width: 1.375rem,
+        radio-medium-height: 1.375rem,
+        radio-border-width: 0.09375rem,
+        radio-medium-text-font-size: 1.0625rem,
+        radio-medium-text-font-weight: 400,
+        radio-medium-text-line-height: 1.375rem,
+
+        // A form layout: labels above their fields, as section headers over a form's cards, a header's height and a half
+        // between one field and the next label (58 pt from card to card in a SwiftUI form).
+        form-layout-row-gap: 1.75rem,
+
+        // Empty states: ContentUnavailableView, a 48 pt icon in the secondary colour 19 pt over a bold Title 2 in the
+        // text's font, the description in Subheadline, secondary, 3 pt under it, and the actions 20 pt under that.
+        empty-state-icon-size: 3rem,
+        empty-state-icon-gap: 1.1875rem,
+        empty-state-title-font-family: font-family-primary,
+        empty-state-title-font-size: text-heading-2-font-size,
+        empty-state-title-font-weight: 700,
+        empty-state-title-line-height: text-heading-2-line-height,
+        empty-state-text-gap: 0.1875rem,
+        empty-state-description-font-family: text-paragraph-2-font-family,
+        empty-state-description-font-size: text-paragraph-2-font-size,
+        empty-state-description-font-weight: text-paragraph-2-font-weight,
+        empty-state-description-line-height: text-paragraph-2-line-height,
+        empty-state-actions-margin: 1.25rem,
+
+        // Segmented controls: a capsule track and a raised thumb.
+        button-group-segmented-padding: 0.125rem,
+
+        // Grouped content: inset cards with large corners and no border; rows 44 pt and up, separators inset to the text.
+        card-border-width: 0,
+        card-border-radius: 1.625rem,
+        card-padding: 0.75rem 1rem,
+        card-divider-width: 0,
+        card-header-text-font-size: 1.0625rem,
+        card-header-text-font-weight: 600,
+        card-header-text-line-height: 1.375rem,
+        list-item-padding: 0.6875rem,
+        list-item-padding-inline: 1rem,
+        list-card-edge-padding: 1rem,
+        list-item-gap: 0.75rem,
+        list-item-font-size: 1.0625rem,
+        list-item-line-height: 1.375rem,
+        list-item-title-font-size: 1.0625rem,
+        list-item-title-font-weight: 400,
+        list-item-title-line-height: 1.375rem,
+        list-item-description-font-size: 0.9375rem,
+        list-item-description-line-height: 1.25rem,
+        list-item-divider-width: 0.5px,
+        list-item-hover-background-color: transparent,
+
+        // Tags: capsule chips with a tinted fill and no border.
+        tag-border-width: 0,
+        tag-medium-text-font-size: 0.8125rem,
+        tag-medium-text-font-weight: 600,
+        tag-medium-text-line-height: 1.125rem,
+
+        // Avatars: the Contacts monogram, white initials on grey.
+        user-initials-text-font-weight: 600,
+        user-initials-text-color: #ffffff,
+        user-initials-basic-text-color: #ffffff,
+        user-picture-box-border-width: 0,
+        // Initials about 0.45 of the avatar, as Contacts' monograms: iOS's 15 pt caption, which the small sizes take
+        // otherwise, runs past a 20 or 24 pt avatar.
+        user-tiny-initials-text-font-size: 0.5625rem,
+        user-small-initials-text-font-size: 0.625rem,
+
+        // Menus: rows of 17 pt text with the glyph before it, 250 pt wide, large corners.
+        menu-text-font-size: 1.0625rem,
+        menu-text-font-weight: 400,
+        menu-text-line-height: 1.375rem,
+        menu-item-padding: 0.6875rem 1rem,
+        menu-item-icon-width: 1.375rem,
+        menu-item-icon-end-margin: 0.75rem,
+        // A submenu's header in a context menu: its title semibold, as iOS shows the item a submenu opened from.
+        menu-back-text-font-weight: 600,
+        // A submenu's card, stacked over its menu: glass as the menu is, a separator under its header.
+        menu-back-divider-width: menu-divider-width,
+        menu-stack-background-color: context-menu-background-color,
+        menu-stack-border-radius: context-menu-border-radius,
+        menu-stack-shadow: context-menu-shadow,
+        menu-item-border-radius: 0.75rem,
+        menu-item-divider-width: 0,
+        menu-divider-width: 0.5px,
+        menu-item-selected-indicator-width: 0,
+        context-menu-border-width: 0,
+        context-menu-border-radius: 1.625rem,
+        context-menu-min-width: 15.625rem,
+        popover-border-width: 0,
+        popover-border-radius: 1.625rem,
+
+        // An anchored confirmation: a popover with an arrow at its anchor, as iPadOS 26's.
+        dialog-anchored-arrow-size: 0.75rem,
+        dialog-anchored-offset: 1rem,
+
+        // Pickers: options as a menu's rows, the calendar's days in regular weight.
+        option-medium-text-font-size: 1.0625rem,
+        option-medium-text-font-weight: 400,
+        option-list-border-width: 0,
+        option-list-border-radius: 1rem,
+        option-selected-background-color: color-basic-transparent-200,
+        option-selected-hover-background-color: color-basic-transparent-300,
+        option-selected-focus-background-color: color-basic-transparent-300,
+        option-selected-active-background-color: color-basic-transparent-400,
+        option-selected-text-color: text-primary-color,
+        option-selected-hover-text-color: text-primary-color,
+        option-selected-focus-text-color: text-primary-color,
+        option-selected-active-text-color: text-primary-color,
+        calendar-border-width: 0,
+        calendar-border-radius: 1.625rem,
+        calendar-text-font-weight: 400,
+        calendar-weekday-text-font-weight: 600,
+        calendar-cell-today-text-color: text-primary-color,
+        calendar-cell-today-text-font-weight: 600,
+
+        // Progress: thicker rings with round ends, as Fitness's and a circular progress view's.
+        progress-bar-large-ring-thickness: 0.625rem,
+        progress-bar-medium-ring-thickness: 0.5rem,
+        progress-bar-ring-line-cap: round,
+        // Their "100%" in Caption 1 and Callout, so it fits inside the thicker rings, clear of their line.
+        progress-bar-medium-ring-text-font-size: 0.75rem,
+        progress-bar-large-ring-text-font-size: 1rem,
+        // A progress view's thin line: 4pt, the common value, as Apple gives none.
+        progress-bar-small-line-thickness: 0.1875rem,
+        progress-bar-medium-line-thickness: 0.25rem,
+
+        // Toasts: a glass capsule as wide as its text, as the status pills apps show at the top of the screen (Music's
+        // "Added to Library"): the title over the message, an action at the end, a rounded card once it wraps further.
+        toastr-width: fit-content,
+        toastr-max-width: 30rem,
+        toastr-message-position: below,
+        toastr-actions-position: end,
+        toastr-border-width: 0,
+        toastr-border-radius: 2rem,
+        toastr-padding: 0.75rem 1.25rem,
+        toastr-text-font-size: 0.9375rem,
+        toastr-text-line-height: 1.25rem,
+        toastr-title-text-font-size: 0.9375rem,
+        toastr-title-text-font-weight: 600,
+        toastr-title-text-line-height: 1.25rem,
+
+        // Bars: the header and the tab bar float over the content, with no bar of their own.
+        header-background-color: transparent,
+        header-shadow: none,
+        header-height: 3.25rem,
+        header-padding: 0 1rem,
+        header-safe-area-overlap: 0px,
+        header-text-font-size: 1.0625rem,
+        header-text-line-height: 1.375rem,
+        footer-background-color: transparent,
+        footer-shadow: none,
+        footer-divider-width: 0,
+        footer-padding: 0,
+        footer-safe-area-overlap: 0px,
+        // The tab bar floats over the home bar, only its margin from the screen's bottom, as iOS's does: it may lie over
+        // all of a phone's home bar, 34pt.
+        footer-tab-bar-safe-area-overlap: 2.125rem,
+        // The scroll edge under the header and over the tab bar: its colour, the page's; and its style, `soft` (a
+        // blurred fade), `hard` (the bar's own, nearly opaque, on a separator) or `hidden`, as iOS 26's
+        // `scrollEdgeEffectStyle` and `scrollEdgeEffectHidden`.
+        ios-scroll-edge-color: layout-background-color,
+        ios-scroll-edge-style: soft,
+        // The glass of the header's buttons: the popover's colour, a little clear.
+        ios-control-glass-color: color-mix(in srgb, var(--popover-background-color) 72%, transparent),
+        // A section's header, a heading right before a list or a card or one marked `nbSectionHeader`: Title 3, bold.
+        ios-section-header-text-font-size: text-heading-3-font-size,
+        ios-section-header-text-font-weight: 700,
+        ios-section-header-text-line-height: text-heading-3-line-height,
+        ios-section-header-text-letter-spacing: text-heading-3-letter-spacing,
+        // The selected tab's pill in the tab bar, a grey a little darker than the glass.
+        route-tabset-bar-tab-selected-background-color: color-basic-transparent-200,
+        // The tab bar's accessory: a glass capsule as wide as a four-tab bar, 48pt high, 8pt above the bar, as iOS 26's
+        // bottom accessory (Music's mini player).
+        tab-bar-accessory-background-color: route-tabset-bar-background-color,
+        tab-bar-accessory-min-height: 3rem,
+        tab-bar-accessory-padding: 0 1rem 0 0.375rem,
+        tab-bar-accessory-margin: 0 1.375rem 0.5rem,
+        tab-bar-accessory-border-radius: 100rem,
+        tab-bar-accessory-divider-width: 0,
+        // A resizable sheet's grabber, as iOS 27 draws it: 57 by 4pt, 6pt from the sheet's top, as much below it.
+        dialog-sheet-handle-width: 3.5625rem,
+        dialog-sheet-handle-height: 0.25rem,
+        dialog-sheet-handle-border-radius: 0.125rem,
+        dialog-sheet-handle-margin: 0.375rem,
+        layout-padding: 1.5rem 1.25rem,
+        layout-medium-padding: 1.25rem 1rem,
+        layout-small-padding: 0.5rem 1rem 1.5rem,
+        layout-gutter: 1.25rem,
+        layout-medium-gutter: 1rem,
+        layout-small-gutter: 1rem,
+        // A page header's title: centred, in the Headline style and the text font, as a pushed page's inline title.
+        page-header-title-text-align: center,
+        page-header-title-text-font-family: font-family-primary,
+        page-header-title-text-font-size: text-subtitle-font-size,
+        page-header-title-text-font-weight: text-subtitle-font-weight,
+        page-header-title-text-line-height: text-subtitle-line-height,
+        // Its subtitle: Footnote, 13/18, as iOS 26's navigation subtitle.
+        page-header-subtitle-text-font-size: 0.8125rem,
+        page-header-subtitle-text-line-height: 1.125rem,
+        route-tabset-tab-text-transform: none,
+        route-tabset-tab-underline-width: 0,
+        route-tabset-bar-tab-padding: 0.375rem 0.25rem,
+        route-tabset-bar-tab-gap: 0.125rem,
+        route-tabset-bar-tab-icon-size: 1.5rem,
+        route-tabset-bar-tab-text-font-size: 0.625rem,
+        route-tabset-bar-tab-text-font-weight: 600,
+        route-tabset-bar-tab-text-line-height: 0.75rem,
+        route-tabset-tab-selected-background-color: transparent,
+        route-tabset-tab-hover-background-color: transparent,
+        route-tabset-tab-focus-background-color: transparent,
+        tabset-tab-text-transform: none,
+        tabset-tab-underline-width: 0,
+        tabset-tab-padding: 0.375rem 1rem,
+        tabset-tab-text-font-size: 0.875rem,
+        tabset-tab-text-font-weight: 500,
+        tabset-tab-text-line-height: 1.25rem,
+        tabset-divider-width: 0,
+        tabset-content-padding: 1rem 0,
+
+        // Motion, as measured on iOS 27: pushes slide in on a critically damped spring while the page under them moves a
+        // third of the way and dims a little; menus and popovers grow from what opened them with a little bounce; alerts
+        // settle from a larger scale; sheets rise on a spring. State colours change at once, as a row's press does.
+        page-transition: slide,
+        page-transition-duration: 450ms,
+        page-transition-easing: $-push-easing,
+        page-transition-fade-duration: 200ms,
+        page-transition-slide-parallax: 30%,
+        page-transition-slide-shade: 3%,
+        state-transition-duration: 100ms,
+        state-transition-timing-function: ease-out,
+        overlay-enter-animation-duration: 300ms,
+        overlay-enter-animation-timing-function: $-menu-easing,
+        overlay-leave-animation-duration: 180ms,
+        overlay-leave-animation-timing-function: ease-in,
+        overlay-hidden-transform: scale(0.88),
+        overlay-backdrop-transition-duration: 250ms,
+        dialog-enter-animation-duration: 300ms,
+        dialog-enter-animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1),
+        dialog-leave-animation-duration: 200ms,
+        dialog-leave-animation-timing-function: ease-in,
+        dialog-hidden-transform: scale(1.1),
+        dialog-sheet-enter-animation-duration: 500ms,
+        dialog-sheet-enter-animation-timing-function: $-sheet-easing,
+        dialog-sheet-leave-animation-duration: 320ms,
+        dialog-sheet-leave-animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1),
+        toastr-enter-animation-duration: 300ms,
+        toastr-enter-animation-timing-function: $-menu-easing,
+        toastr-leave-animation-duration: 200ms,
+        toastr-leave-animation-timing-function: ease-in,
+    )
+);
+
+// Checkboxes, radios and switches in every size, a step smaller or larger as Lyra's are, with the fields' text:
+// Footnote, Subheadline, Body and Title 3.
+$-common: map.merge($-common, looks.nb-sized-controls($checkbox: 22, $radio: 22, $toggle: (64, 28, 24)));
+$-common: map.merge($-common, looks.nb-compact-tags());
+
+// A giant tag input's row, its Title 3 text 41pt tall, with a little less room above and below, so it stays 56pt.
+$-common: map.merge($-common, (tag-list-with-input-giant-padding: 0.375rem));
+
+// iOS's semantic colours in each scheme: `label`s, `fill`s, grouped backgrounds, separators, greys and system colours.
+$-colors: (
+    light: (
+        page: #f2f2f7,
+        card: #ffffff,
+        sheet-grouped: #f2f2f7,
+        elevated: #ffffff,
+        thumb: #ffffff,
+        label: #000000,
+        label-2: rgb(60, 60, 67, 0.6),
+        label-3: rgb(60, 60, 67, 0.3),
+        separator: rgb(60, 60, 67, 0.29),
+        fill-1: rgb(120, 120, 128, 0.2),
+        fill-2: rgb(120, 120, 128, 0.16),
+        fill-3: rgb(118, 118, 128, 0.12),
+        fill-4: rgb(116, 116, 128, 0.08),
+        grays: (#ffffff, #f2f2f7, #e5e5ea, #d1d1d6, #c7c7cc, #8e8e93, #636366, #48484a, #3a3a3c, #2c2c2e, #1c1c1e),
+        pressed: #d1d1d6,
+        glass: rgb(255, 255, 255, 0.74),
+        menu: rgb(250, 250, 252, 0.96),
+        backdrop: rgb(0, 0, 0, 0.2),
+        monogram: #9a9fa9,
+        shadow: (0 0.5rem 1.5rem rgb(0, 0, 0, 0.1), 0 0.0625rem 0.1875rem rgb(0, 0, 0, 0.06)),
+        float-shadow: 0 1rem 3rem rgb(0, 0, 0, 0.2),
+        statuses: (
+            info: #0088ff,
+            success: #34c759,
+            warning: #ff8d28,
+            danger: #ff383c,
+        ),
+    ),
+    dark: (
+        page: #000000,
+        card: #1c1c1e,
+        sheet-grouped: #1c1c1e,
+        elevated: #2c2c2e,
+        thumb: #636366,
+        label: #ffffff,
+        label-2: rgb(235, 235, 245, 0.6),
+        label-3: rgb(235, 235, 245, 0.3),
+        separator: rgb(84, 84, 88, 0.6),
+        fill-1: rgb(120, 120, 128, 0.36),
+        fill-2: rgb(120, 120, 128, 0.32),
+        fill-3: rgb(118, 118, 128, 0.24),
+        fill-4: rgb(118, 118, 128, 0.18),
+        grays: (#ffffff, #f2f2f7, #e5e5ea, #d1d1d6, #c7c7cc, #8e8e93, #636366, #48484a, #3a3a3c, #2c2c2e, #1c1c1e),
+        pressed: #3a3a3c,
+        glass: rgb(44, 44, 48, 0.66),
+        menu: rgb(37, 37, 40, 0.95),
+        backdrop: rgb(0, 0, 0, 0.48),
+        monogram: #6e717a,
+        shadow: 0 0.5rem 1.5rem rgb(0, 0, 0, 0.45),
+        float-shadow: 0 1rem 3rem rgb(0, 0, 0, 0.55),
+        statuses: (
+            info: #0091ff,
+            success: #30d158,
+            warning: #ff9230,
+            danger: #ff4245,
+        ),
+    ),
+);
+
+// The grey palette as Lyra's basic colours, 100 (white) to 1100.
+@function -basic-palette($grays) {
+    $palette: ();
+    @for $i from 1 through 11 {
+        $palette: map.set($palette, color-basic-#{$i * 100}, list.nth($grays, $i));
+    }
+    @return $palette;
+}
+
+// iOS's fills as Lyra's transparent basic colours, which its controls are drawn with.
+@function -fills($c) {
+    @return (
+        color-basic-transparent-100: map.get($c, fill-4),
+        color-basic-transparent-200: map.get($c, fill-3),
+        color-basic-transparent-300: map.get($c, fill-2),
+        color-basic-transparent-400: map.get($c, fill-1),
+        color-basic-transparent-500: map.get($c, fill-1),
+        color-basic-transparent-600: map.get($c, label-3),
+        color-basic-transparent-default-border: transparent,
+        color-basic-transparent-hover-border: transparent,
+        color-basic-transparent-focus-border: transparent,
+        color-basic-transparent-active-border: transparent,
+        color-basic-default: map.get($c, fill-3),
+        color-basic-hover: map.get($c, fill-2),
+        color-basic-focus: map.get($c, fill-2),
+        color-basic-active: map.get($c, fill-1),
+        color-basic-default-border: transparent,
+        color-basic-hover-border: transparent,
+        color-basic-focus-border: transparent,
+        color-basic-active-border: transparent,
+    );
+}
+
+// A scheme's colours as theme variables.
+@function -scheme($scheme, $brand) {
+    $c: map.get($-colors, $scheme);
+    $statuses: map.get($c, statuses);
+    $theme: map.merge(-basic-palette(map.get($c, grays)), -fills($c));
+    @each $status, $base in $statuses {
+        $theme: map.merge($theme, theming.nb-status-palette($status, $base));
+    }
+    $theme: map.merge(
+        $theme,
+        (
+            background-basic-color-1: map.get($c, card),
+            background-basic-color-2: map.get($c, page),
+            background-basic-color-3: map.get($c, page),
+            background-basic-color-4: map.get($c, pressed),
+            border-basic-color-1: map.get($c, card),
+            border-basic-color-2: map.get($c, page),
+            border-basic-color-3: map.get($c, separator),
+            border-basic-color-4: map.get($c, separator),
+            border-basic-color-5: map.get($c, label-3),
+            layout-background-color: map.get($c, page),
+            text-basic-color: map.get($c, label),
+            text-hint-color: map.get($c, label-2),
+            text-disabled-color: map.get($c, label-3),
+            text-label-color: map.get($c, label-2),
+            divider-color: map.get($c, separator),
+            outline-color: color-primary-transparent-500,
+            shadow: map.get($c, shadow),
+
+            // Controls drawn with fills, borderless.
+            button-filled-basic-text-color: text-basic-color,
+            button-outline-basic-background-color: map.get($c, fill-2),
+            button-outline-basic-hover-background-color: map.get($c, fill-1),
+            button-outline-basic-focus-background-color: map.get($c, fill-1),
+            button-outline-basic-active-background-color: map.get($c, fill-1),
+            input-basic-background-color: map.get($c, fill-3),
+            input-basic-border-color: transparent,
+            input-basic-hover-background-color: map.get($c, fill-3),
+            input-basic-hover-border-color: transparent,
+            input-basic-focus-background-color: map.get($c, fill-3),
+            input-basic-focus-and-hover-background-color: map.get($c, fill-3),
+            input-basic-disabled-background-color: map.get($c, fill-4),
+            input-basic-disabled-border-color: transparent,
+            input-basic-placeholder-text-color: map.get($c, label-3),
+            select-filled-basic-background-color: map.get($c, fill-3),
+            select-filled-basic-border-color: transparent,
+            select-filled-basic-hover-background-color: map.get($c, fill-3),
+            select-filled-basic-hover-border-color: transparent,
+            select-filled-basic-icon-color: map.get($c, label-2),
+            select-filled-basic-placeholder-text-color: map.get($c, label-3),
+            select-outline-basic-background-color: map.get($c, fill-3),
+            select-outline-basic-border-color: transparent,
+            select-outline-basic-hover-background-color: map.get($c, fill-3),
+            select-outline-basic-hover-border-color: transparent,
+            select-outline-basic-icon-color: map.get($c, label-2),
+            button-group-segmented-background-color: map.get($c, fill-3),
+            button-group-segmented-thumb-background-color: map.get($c, thumb),
+            select-filled-basic-text-color: text-basic-color,
+            select-outline-basic-text-color: text-basic-color,
+            button-group-segmented-thumb-shadow: (0 0.1875rem 0.5rem rgb(0, 0, 0, 0.12), 0 0.0625rem 0.0625rem rgb(0, 0, 0, 0.04)),
+
+            // Grey tags' text in the label colour, which reads on their fill in both schemes.
+            tag-filled-basic-text-color: text-basic-color,
+            checkbox-basic-background-color: transparent,
+            checkbox-basic-border-color: map.get($c, label-3),
+            checkbox-basic-hover-border-color: map.get($c, label-2),
+            checkbox-basic-focus-border-color: color-primary-default,
+            radio-basic-background-color: transparent,
+            radio-basic-border-color: map.get($c, label-3),
+            radio-basic-hover-border-color: map.get($c, label-2),
+
+            // Rows: a grey press, no hover.
+            list-item-active-background-color: map.get($c, pressed),
+            list-item-divider-color: map.get($c, separator),
+
+            // Floating surfaces: glass menus, popovers and toasts.
+            menu-item-icon-color: text-basic-color,
+            menu-item-hover-background-color: map.get($c, fill-3),
+            menu-item-focus-background-color: map.get($c, fill-3),
+            menu-item-selected-background-color: map.get($c, fill-3),
+            menu-item-selected-text-color: text-basic-color,
+            menu-item-icon-selected-color: color-primary-default,
+            menu-item-hover-text-color: text-basic-color,
+            menu-item-icon-hover-color: text-basic-color,
+            menu-divider-color: map.get($c, separator),
+            context-menu-background-color: map.get($c, menu),
+            context-menu-shadow: map.get($c, float-shadow),
+            popover-background-color: map.get($c, elevated),
+            popover-shadow: map.get($c, float-shadow),
+            toastr-basic-background-color: map.get($c, menu),
+            toastr-basic-border-color: transparent,
+            option-list-shadow: map.get($c, float-shadow),
+            option-list-background-color: map.get($c, elevated),
+            calendar-background-color: map.get($c, elevated),
+            toastr-shadow: map.get($c, float-shadow),
+            overlay-backdrop-background-color: map.get($c, backdrop),
+            dialog-sheet-backdrop-background-color: map.get($c, backdrop),
+
+            user-initials-basic-background-color: map.get($c, monogram),
+            user-picture-box-background-color: map.get($c, monogram),
+
+            route-tabset-bar-background-color: map.get($c, glass),
+            route-tabset-tab-text-color: text-basic-color,
+            route-tabset-tab-selected-text-color: text-primary-color,
+            route-tabset-tab-hover-text-color: text-basic-color,
+            route-tabset-tab-focus-text-color: text-primary-color,
+            tabset-tab-text-color: text-basic-color,
+            tabset-tab-selected-text-color: text-basic-color,
+            tabset-tab-hover-text-color: text-basic-color,
+            tabset-tab-focus-text-color: text-basic-color,
+            tabset-tab-selected-background-color: map.get($c, thumb),
+            tabset-tab-hover-background-color: transparent,
+            tabset-tab-focus-background-color: transparent,
+            sidebar-background-color: map.get($c, card),
+            // The look's own: a dialog's background when it holds a list, the grouped one under its inset card, as a
+            // sheet's form is on iOS (grey under white rows, or the card's grey under the elevated one in dark).
+            ios-sheet-grouped-background-color: map.get($c, sheet-grouped),
+            card-header-basic-background-color: transparent,
+        )
+    );
+    $theme: map.merge($theme, -switches($c, $scheme));
+    @if $scheme == dark {
+        // Tinted text and glyphs a step lighter, to read on the dark backgrounds.
+        $theme: map.merge(
+            $theme,
+            (
+                text-primary-color: color-primary-400,
+                text-primary-focus-color: color-primary-300,
+                text-primary-hover-color: color-primary-300,
+                text-danger-color: color-danger-500,
+            )
+        );
+    }
+    @return map.merge($theme, -brand-surfaces($brand, $c));
+}
+
+// The variables a brand's surfaces change, `brand-surfaces`.
+@function -brand-surfaces($brand, $c) {
+    $theme: ();
+    @each $surface in map.get(looks.nb-brand($brand), brand-surfaces) {
+        @if not list.index($brand-surfaces, $surface) {
+            @error "nb-ios-theme: `#{$surface}` isn't a surface the iOS look puts the brand on; they are #{list.join($brand-surfaces, (), $separator: comma)}.";
+        }
+    }
+    @if looks.nb-brand-has-surface($brand, title) {
+        $theme: map.set($theme, header-text-color, text-primary-color);
+    }
+    @if looks.nb-brand-has-surface($brand, tab-bar) {
+        $primary: map.get(looks.nb-brand($brand), primary);
+        $glass: map.get($c, glass);
+        $tinted: color.mix($primary, color.change($glass, $alpha: 1), 14%);
+        $theme: map.set($theme, route-tabset-bar-background-color, color.change($tinted, $alpha: color.alpha($glass)));
+    }
+    @return $theme;
+}
+
+/// The theme of the iOS look in `$scheme`, `light` or `dark`, from `$brand`.
+@function theme($brand, $scheme) {
+    @return looks.nb-look-theme(ios, $brand, $system-font, map.merge($-common, -scheme($scheme, $brand)));
+}

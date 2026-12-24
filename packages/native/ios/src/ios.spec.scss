@@ -1,0 +1,25 @@
+// The iOS look's themes, without a brand and with one that has every key, light and dark, with the look's structure
+// CSS, over Lyra's own themes, which have no look.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-native/styles/ios";
+
+$brand: (
+    primary: #0f8b8d,
+    display-font: ("Fraunces", serif),
+    text-font: ("Inter", sans-serif),
+    brand-surfaces: (title, tab-bar),
+);
+
+$nb-themes: nb-register-theme(ios.nb-ios-theme(), ios, default);
+$nb-themes: nb-register-theme(ios.nb-ios-theme((), dark), ios-dark, dark);
+$nb-themes: nb-register-theme(ios.nb-ios-theme($brand), ios-brand, default);
+$nb-themes: nb-register-theme(ios.nb-ios-theme($brand, dark), ios-brand-dark, dark);
+
+@include nb-install {
+    @include globals.nb-theme-global((layout, toggle, overlay));
+}
+
+@include ios.nb-ios-look;

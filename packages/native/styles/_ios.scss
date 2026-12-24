@@ -1,0 +1,36 @@
+// The iOS look: its themes, light and dark, and the structure CSS no theme variable covers.
+@use "sass:list";
+@use "looks";
+@use "ios/theme";
+@use "shared-structure";
+@use "ios/structure";
+
+/// The surfaces of an iOS look's theme that can carry the brand's colour, as `$brand`'s `brand-surfaces` names them:
+/// `title` (the header's title) and `tab-bar` (the tab bar's glass, tinted).
+$brand-surfaces: theme.$brand-surfaces;
+
+/// The iOS look's theme, to register over Lyra's `default` theme for `$scheme: light` or its `dark` theme for
+/// `$scheme: dark`: iOS's grouped backgrounds, labels, fills, separators and system colours, its text styles in the
+/// system font (SF Pro on Apple devices), 44 pt controls, inset cards with large corners, floating bars and its motion,
+/// over the brand's palette and fonts from `$brand` (see `looks.$brand-keys` and `$brand-surfaces`).
+///
+/// ```scss
+/// $nb-themes: nb-register-theme(ios.nb-ios-theme($brand), ios, default);
+/// $nb-themes: nb-register-theme(ios.nb-ios-theme($brand, dark), ios-dark, dark);
+/// ```
+@function nb-ios-theme($brand: (), $scheme: light) {
+    @if not list.index((light, dark), $scheme) {
+        @error "nb-ios-theme: `$scheme` is `light` or `dark`; got `#{$scheme}`.";
+    }
+    @return theme.theme($brand, $scheme);
+}
+
+/// The iOS look's structure CSS, for the enabled themes whose `look` is `ios`; include it after `nb-install`: glass
+/// header buttons and tab bar with scroll-edge fades, grouped lists with inset separators, pill switch knobs, segmented
+/// button groups and tabs, menu pickers in rows, glass menus and toasts, and iOS's alert.
+@mixin nb-ios-look() {
+    @include looks.nb-for-look(ios) {
+        @include structure.structure;
+        @include shared-structure.up-down-chevrons;
+    }
+}
