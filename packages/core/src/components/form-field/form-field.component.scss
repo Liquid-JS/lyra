@@ -7,6 +7,11 @@
     }
 }
 
+// Its control alone gives it its height: in a line, a control shorter than the line's text, e.g. a theme's smallest,
+// would leave the field taller than the control, and the prefix and suffix off its middle.
 .nb-form-control-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     width: 100%;
 }

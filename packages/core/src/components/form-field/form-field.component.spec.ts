@@ -31,6 +31,10 @@ import {
       <span nbPrefix class="icon-box"></span>
       <input nbInput />
     </nb-form-field>
+    <nb-form-field class="textarea">
+      <textarea nbInput aria-label="Note"></textarea>
+      <span nbSuffix class="icon-box"></span>
+    </nb-form-field>
     </div>
   `,
     styleUrl: './form-field.component.spec.scss',
@@ -99,6 +103,16 @@ describe('NbFormFieldComponent', () => {
 
         expect(width(addon('block'))).toBe(40)
         expect(width(field('block'))).toBe(width(field('icon')))
+    })
+
+    // A textarea sits on its line's baseline, which left the line's descender under it in the field.
+    it('should be as tall as its control, with the addon in its middle', () => {
+        const textarea = field('textarea').querySelector('textarea') as HTMLElement
+        const box = textarea.getBoundingClientRect()
+        const icon = addon('textarea').getBoundingClientRect()
+
+        expect(field('textarea').getBoundingClientRect().height).toBeCloseTo(box.height, 1)
+        expect((icon.top + icon.bottom) / 2).toBeCloseTo((box.top + box.bottom) / 2, 1)
     })
 
     it('should drop the padding with the addon', async () => {
