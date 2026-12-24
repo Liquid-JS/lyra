@@ -1,0 +1,568 @@
+// The macOS look's structure CSS: what no theme variable says. Written inside the look's themes' selector (`&` is the
+// element with the theme's class), with the theme's variables as custom properties.
+@use "@liquid-js/lyr-core/styles/global/breakpoints" as *;
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+
+// The window on a desktop: a sidebar that runs to the top, flush with the window's edges, and the toolbar beside it.
+@mixin -window() {
+    @include media-breakpoint-up(md) {
+        // A fixed top header with a sidebar at the start becomes the toolbar of the content column; the sidebar takes
+        // the full height, where a Mac app's traffic lights sit at its top.
+        nb-layout > .scrollable-container > .layout:has(> .layout-container > nb-sidebar:is(.start, .left):not(.drawer)) {
+            > nb-layout-header.fixed {
+                inset-inline-start: var(--sidebar-width);
+            }
+
+            > nb-layout-header ~ .layout-container > nb-sidebar:is(.start, .left):not(.drawer) {
+                &.fixed,
+                .main-container-fixed {
+                    top: 0;
+                }
+
+                .main-container {
+                    height: var(--sidebar-height);
+                }
+            }
+        }
+
+        nb-layout > .scrollable-container > .layout:has(> .layout-container > nb-sidebar.compacted:is(.start, .left)) > nb-layout-header.fixed {
+            inset-inline-start: var(--sidebar-width-compact);
+        }
+
+        // The sidebar's content starts below the toolbar's height, where the window's controls are, unless the sidebar
+        // has a header of its own there.
+        nb-sidebar:is(.start, .left):not(.drawer, :has(nb-sidebar-header)) > .main-container {
+            padding-top: var(--header-height);
+        }
+    }
+
+    // The sidebar's colour on its panel, which reaches the top, not on its place in the layout; its rows inset from
+    // its edges, a hairline at its end.
+    nb-sidebar:not(.drawer) > .main-container {
+        box-sizing: border-box;
+        border-inline-end: var(--divider-width) solid var(--divider-color);
+        background-color: var(--sidebar-background-color);
+    }
+
+    nb-sidebar nb-menu {
+        --menu-item-icon-selected-color: var(--sidebar-menu-item-icon-color);
+
+        margin-inline: 0;
+    }
+
+    // The sidebar's selection: the accent while the sidebar has the focus, grey otherwise, as in Finder and System
+    // Settings.
+    nb-sidebar:focus-within nb-menu .menu-item > a.selected {
+        background-color: var(--color-primary-default);
+        color: var(--text-control-primary-color);
+
+        nb-icon {
+            color: var(--text-control-primary-color);
+        }
+    }
+
+    // A count beside a row is plain grey text, as Mail's and Notes' are; a badge in a status keeps its colour, as an
+    // alert's red badge does in System Settings.
+    nb-sidebar nb-menu nb-badge.status-basic:not(.dot-mode) {
+        padding: 0;
+        background: none;
+        color: var(--text-hint-color);
+        font-size: var(--text-paragraph-font-size);
+        font-weight: 400;
+        line-height: var(--text-paragraph-line-height);
+        font-variant-numeric: tabular-nums;
+    }
+
+    nb-sidebar nb-menu .menu-group {
+        padding-top: 0.875rem;
+        padding-bottom: 0.3125rem;
+        font-size: 0.6875rem;
+        font-weight: 600;
+    }
+}
+
+// The toolbar: the window's colour, a hairline once the content scrolls under it, a bold title, and its buttons as
+// glass capsules.
+@mixin -toolbar() {
+    nb-layout-header > nav {
+        background-color: var(--header-background-color);
+        gap: 0.5rem;
+
+        @supports (animation-timeline: scroll()) {
+            animation: nb-macos-toolbar-edge linear both;
+            animation-range: 0 0.5rem;
+            animation-timeline: scroll(root block);
+        }
+    }
+
+    // The toolbar's buttons: glass capsules 32 points tall, an icon alone in a circle.
+    nb-layout-header :is(a, button)[nbButton]:is(.appearance-ghost, .appearance-outline) {
+        min-height: 2rem;
+        margin: 0;
+        padding-inline: 0.75rem;
+        border-radius: 100rem;
+        background-color: var(--macos-toolbar-button-background-color);
+        box-shadow:
+            0 0 0 0.5px var(--border-basic-color-4),
+            0 1px 3px rgb(0, 0, 0, 0.08);
+        color: var(--header-text-color);
+
+        &.icon-start.icon-end {
+            min-width: 2rem;
+            padding-inline: 0.5rem;
+        }
+
+        nb-icon {
+            color: inherit;
+            font-size: 1.125rem;
+        }
+    }
+
+    // Buttons in a group are one toolbar item group: a capsule of segments with a hairline between them.
+    nb-layout-header nb-button-group:not(.separate, .segmented, :has(> [nbButtonToggle])) {
+        border-radius: 100rem;
+        background-color: var(--macos-toolbar-button-background-color);
+        box-shadow:
+            0 0 0 0.5px var(--border-basic-color-4),
+            0 1px 3px rgb(0, 0, 0, 0.08);
+
+        --button-group-ghost-divider-color: transparent;
+
+        // The capsule is the segments' fill, so they have none of their own.
+        > :is(a, button)[nbButton]:is(.appearance-ghost, .appearance-outline) {
+            --macos-toolbar-button-background-color: transparent;
+
+            border-color: transparent;
+            box-shadow: none;
+
+            &:not(:first-child) {
+                border-start-start-radius: 0;
+                border-end-start-radius: 0;
+            }
+
+            &:not(:last-child) {
+                border-start-end-radius: 0;
+                border-end-end-radius: 0;
+            }
+
+            & + [nbButton] {
+                box-shadow: inset 0.5px 0 var(--border-basic-color-4);
+
+                &:dir(rtl) {
+                    box-shadow: inset -0.5px 0 var(--border-basic-color-4);
+                }
+            }
+        }
+    }
+}
+
+// Grouped lists: System Settings' rounded groups, hairlines between rows inset from the edges, and a group's header
+// above it, not in it.
+@mixin -lists() {
+    nb-list:not(nb-card nb-list, nb-dialog-container nb-list) {
+        background-color: var(--card-background-color);
+        border-radius: var(--card-border-radius);
+    }
+
+    nb-list-item {
+        position: relative;
+        border-top: 0;
+        border-bottom: 0;
+
+        & + nb-list-item:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            inset-inline: var(--list-item-padding-inline);
+            border-top: var(--list-item-divider-width) var(--list-item-divider-style) var(--list-item-divider-color);
+            pointer-events: none;
+        }
+    }
+
+    // The selected row: the accent while its list has the focus, grey otherwise, as the sidebar's, Finder's and Mail's.
+    // The hairlines above and under it give way to its fill.
+    nb-list:focus-within {
+        --list-item-selected-background-color: var(--color-primary-default);
+        --list-item-selected-hover-background-color: var(--color-primary-default);
+        --list-item-selected-active-background-color: var(--color-primary-default);
+        --list-item-selected-text-color: var(--text-control-primary-color);
+        --list-item-selected-description-text-color: var(--text-control-primary-color);
+    }
+
+    nb-list-item {
+        @include theming.nb-list-item-selected {
+            &:before,
+            & + nb-list-item:before {
+                border-top-color: transparent;
+            }
+        }
+    }
+
+    // After a row that starts with an avatar or an icon, the hairline starts where the text does.
+    nb-list-item:has(> nb-user:first-child) + nb-list-item:before {
+        inset-inline-start: calc(var(--list-item-padding-inline) + var(--user-medium-width) + var(--list-item-gap));
+    }
+
+    :where(nb-card-body) nb-list-item + nb-list-item:before {
+        inset-inline: 0;
+    }
+
+    // A card with a header over a list: the header above the group, as a section's title.
+    nb-card:has(> nb-card-header + nb-list) {
+        background-color: transparent;
+        overflow: visible;
+
+        > nb-card-header {
+            padding-block: 0 0.375rem;
+            padding-inline: 0.75rem 0;
+            border-bottom: 0;
+        }
+
+        > nb-list {
+            background-color: var(--card-background-color);
+            border-radius: var(--card-border-radius);
+        }
+    }
+
+    nb-card > nb-card-header {
+        border-bottom: 0;
+    }
+}
+
+// Controls: text fields' focus ring and the switch's raised knob.
+@mixin -controls() {
+    // A text field with the focus has the accent's ring around it, besides its accent edge, as macOS draws a focused
+    // field.
+    :is(input, textarea)[nbInput]:focus {
+        box-shadow: 0 0 0 var(--outline-width) var(--outline-color);
+    }
+
+    nb-toggle .toggle-switcher {
+        box-shadow:
+            0 0 0 0.5px rgb(0, 0, 0, 0.04),
+            0 1px 2px rgb(0, 0, 0, 0.25);
+    }
+}
+
+// Tables: a Mac table view's header of small grey titles with hairlines between the columns, compact rows and
+// alternating rows as rounded stripes.
+@mixin -tables() {
+    .nb-table {
+        // Kept apart, so the stripes' ends can be rounded.
+        border-collapse: separate;
+        border-spacing: 0;
+
+        > thead > tr > .nb-header-cell {
+            height: 1.75rem;
+            border-bottom: var(--divider-width) solid var(--divider-color);
+
+            // The column it's sorted by, in the text's colour and semibold, as Finder's.
+            &:is([aria-sort=ascending], [aria-sort=descending]) {
+                color: var(--text-basic-color);
+                font-weight: 600;
+            }
+        }
+
+        // A short hairline before each column's title but the first.
+        > thead > tr > .nb-header-cell + .nb-header-cell {
+            background-image: linear-gradient(var(--divider-color), var(--divider-color));
+            background-repeat: no-repeat;
+            background-position: left center;
+            background-size: var(--divider-width) 1rem;
+
+            &:dir(rtl) {
+                background-position: right center;
+            }
+        }
+
+        // Every other row of data, from the second, on a stripe with rounded ends; not a selected row or a detail row.
+        > tbody > tr.nb-row:not(.nb-detail-row, :has(> .nb-select-cell input:checked)):nth-child(2n) > td {
+            background-color: var(--macos-table-stripe-color);
+
+            &:first-child {
+                border-start-start-radius: var(--border-radius);
+                border-end-start-radius: var(--border-radius);
+            }
+
+            &:last-child {
+                border-start-end-radius: var(--border-radius);
+                border-end-end-radius: var(--border-radius);
+            }
+        }
+    }
+}
+
+// Menus and pop-ups: a translucent panel, rows of 13-point text 22 points tall, the accent on the row under the pointer
+// or the keyboard, few icons and none coloured.
+@mixin -menus() {
+    nb-context-menu,
+    nb-option-list,
+    nb-popover,
+    nb-datepicker-container nb-card {
+        backdrop-filter: blur(30px) saturate(1.8);
+    }
+
+    nb-context-menu {
+        padding: 0.3125rem;
+
+        nb-menu {
+            --menu-item-padding: 0.1875rem 0.625rem;
+            --menu-item-border-radius: 0.3125rem;
+            --menu-item-icon-color: currentcolor;
+            --menu-item-icon-hover-color: currentcolor;
+            --menu-item-icon-selected-color: currentcolor;
+            --menu-item-hover-background-color: var(--color-primary-default);
+            --menu-item-hover-text-color: var(--text-control-primary-color);
+            --menu-item-focus-background-color: var(--color-primary-default);
+
+            border-radius: 0;
+            overflow: visible;
+        }
+
+        .menu-item > a:focus-visible {
+            box-shadow: none;
+            color: var(--text-control-primary-color);
+        }
+
+        // A shortcut turns white with its row under the accent.
+        .menu-item > a:is(:hover, :focus-visible) .menu-shortcut {
+            color: inherit;
+        }
+    }
+
+    nb-option-list > .option-list {
+        padding: 0.3125rem;
+    }
+
+    nb-option-list nb-option {
+        border-radius: 0.3125rem;
+    }
+}
+
+// Dialogs: sheets and alerts on a plain panel; the confirm dialog as an alert, its buttons capsules the width of it.
+@mixin -dialogs() {
+    nb-dialog-container nb-card {
+        background-color: var(--window-background-color);
+        border-radius: 1rem;
+
+        > nb-card-header {
+            background-color: transparent;
+            font-size: 0.9375rem;
+        }
+
+        > nb-card-footer {
+            border-top: 0;
+        }
+    }
+
+    // The default response, the one with the focus that Return presses, in the accent, as an alert's default button;
+    // the others push buttons. A destructive one's label is red (the theme's filled danger).
+    nb-confirm-dialog [nbButton].response-default.appearance-filled.status-basic {
+        --button-filled-basic-background-color: var(--button-filled-primary-background-color);
+        --button-filled-basic-border-color: var(--button-filled-primary-border-color);
+        --button-filled-basic-text-color: var(--button-filled-primary-text-color);
+        --button-filled-basic-focus-background-color: var(--button-filled-primary-focus-background-color);
+        --button-filled-basic-focus-border-color: var(--button-filled-primary-focus-border-color);
+        --button-filled-basic-hover-background-color: var(--button-filled-primary-hover-background-color);
+        --button-filled-basic-hover-border-color: var(--button-filled-primary-hover-border-color);
+        --button-filled-basic-active-background-color: var(--button-filled-primary-active-background-color);
+        --button-filled-basic-active-border-color: var(--button-filled-primary-active-border-color);
+    }
+
+    // An alert is 260 points wide, however short its text, within a narrower window.
+    nb-confirm-dialog {
+        width: 16.25rem;
+        max-width: 100%;
+
+        nb-card {
+            border-radius: 1.375rem;
+        }
+
+        // The title and message 22 points in from the edges, both 13 points, the title bold; the buttons 16 points in.
+        nb-card > nb-card-header {
+            padding: 1.25rem 1.375rem 0;
+            font-size: 0.8125rem;
+            line-height: 1rem;
+        }
+
+        // An icon stands above the title, as an alert's app icon does.
+        nb-card > nb-card-header:has(> nb-icon) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+
+            > nb-icon {
+                font-size: 3rem;
+            }
+        }
+
+        nb-card > nb-card-body {
+            padding: 0.625rem 1.375rem 0;
+            font-size: 0.8125rem;
+            line-height: 1rem;
+        }
+
+        nb-card > nb-card-footer {
+            padding: 1rem;
+        }
+
+        nb-card-footer :is(a, button)[nbButton] {
+            min-height: 1.75rem;
+            border-radius: 100rem;
+        }
+    }
+}
+
+// Tabs and joined button groups: a segmented control, a raised pill on a grey track.
+@mixin -tabs() {
+    nb-button-group:not(.separate, .segmented):has(> [nbButtonToggle].appearance-filled) {
+        gap: 0;
+        padding: var(--button-group-segmented-padding);
+        border-radius: calc(var(--border-radius) + var(--button-group-segmented-padding));
+        background-color: var(--button-group-segmented-background-color);
+
+        > [nbButtonToggle].appearance-filled {
+            margin: 0;
+            border-color: transparent;
+            border-radius: var(--border-radius);
+            background-color: transparent;
+            color: var(--text-basic-color);
+
+            &:is([aria-pressed=true], [aria-current=page]) {
+                background-color: var(--button-group-segmented-thumb-background-color);
+                box-shadow: var(--button-group-segmented-thumb-shadow);
+            }
+
+            // As tall as a button of its size with the track around it, so the control lines up with buttons beside it.
+            @each $size in theming.nb-get-sizes() {
+                &.size-#{$size} {
+                    min-height: calc(var(--control-#{$size}-height) - 2 * var(--button-group-segmented-padding));
+                }
+            }
+        }
+    }
+
+    nb-tabset > .scroll-row {
+        display: flex;
+        justify-content: center;
+        background: none;
+
+        // The More button beside it as tall as it, with no room below for an underline, so its title is level.
+        > .more {
+            padding-bottom: 0;
+        }
+    }
+
+    nb-tabset > .scroll-row > ul.tabset {
+        flex: none;
+        margin: 0;
+        padding: var(--button-group-segmented-padding);
+        border-bottom: 0;
+        border-radius: calc(var(--border-radius) + var(--button-group-segmented-padding));
+        background-color: var(--button-group-segmented-background-color);
+
+        > li.tab {
+            margin: 0;
+            border-radius: var(--border-radius);
+
+            > .tab-link {
+                border-radius: inherit;
+                background-color: transparent;
+            }
+
+            &.selected {
+                background-color: var(--button-group-segmented-thumb-background-color);
+                box-shadow: var(--button-group-segmented-thumb-shadow);
+            }
+        }
+    }
+}
+
+/// The macOS look's structure CSS, inside the selector of its themes.
+@mixin nb-macos-structure() {
+    @include -window;
+    @include -toolbar;
+    @include -lists;
+    @include -tables;
+    @include -controls;
+    @include -menus;
+    @include -dialogs;
+    @include -tabs;
+    @include -spin-and-split-buttons;
+}
+
+/// What the structure CSS needs outside the themes' selector: the toolbar's hairline as content scrolls under it.
+@mixin nb-macos-keyframes() {
+    @keyframes nb-macos-toolbar-edge {
+        from {
+            box-shadow: 0 0 0 transparent;
+        }
+
+        to {
+            box-shadow: 0 var(--divider-width) 0 var(--divider-color);
+        }
+    }
+}
+
+// Spin buttons and split buttons, as AppKit draws them.
+@mixin -spin-and-split-buttons() {
+    // NSStepper: a narrow push button of two halves, up over down, at the field's end, a hairline between them.
+    nb-spin-buttons.layout-stacked {
+        --spin-buttons-padding: 0.1875rem;
+        --spin-buttons-border-radius: 0;
+        --spin-buttons-background-color: var(--button-filled-basic-background-color);
+        --spin-buttons-hover-background-color: var(--button-filled-basic-background-color);
+        --spin-buttons-active-background-color: var(--button-filled-basic-active-background-color);
+        --spin-buttons-text-color: var(--text-basic-color);
+        --spin-buttons-hover-text-color: var(--text-basic-color);
+        --spin-buttons-active-text-color: var(--text-basic-color);
+        --spin-buttons-disabled-background-color: var(--button-filled-basic-background-color);
+        --spin-buttons-stacked-tiny-width: 0.875rem;
+        --spin-buttons-stacked-small-width: 1rem;
+        --spin-buttons-stacked-medium-width: 1.125rem;
+        --spin-buttons-stacked-large-width: 1.3125rem;
+        --spin-buttons-stacked-giant-width: 1.5rem;
+        --spin-buttons-stacked-tiny-icon-size: 0.625rem;
+        --spin-buttons-stacked-small-icon-size: 0.6875rem;
+        --spin-buttons-stacked-medium-icon-size: 0.8125rem;
+        --spin-buttons-stacked-large-icon-size: 0.9375rem;
+        --spin-buttons-stacked-giant-icon-size: 1rem;
+
+        .spin-button:first-child {
+            border-start-start-radius: 0.3125rem;
+            border-start-end-radius: 0.3125rem;
+            box-shadow: 0 0.5px 0 var(--divider-color);
+        }
+
+        .spin-button:last-child {
+            border-end-start-radius: 0.3125rem;
+            border-end-end-radius: 0.3125rem;
+        }
+    }
+
+    // NSComboButton's split style: the arrow, a small chevron that stays still, past a hairline.
+    nb-split-button > .split-button-menu nb-icon {
+        font-size: 0.625rem;
+    }
+
+    nb-split-button > .split-button-menu:before {
+        content: "";
+        position: absolute;
+        inset-block: 0.25rem;
+        inset-inline-start: 0;
+        border-inline-start: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+    }
+
+    nb-split-button > .split-button-menu.overlay-open nb-icon {
+        transform: none;
+    }
+
+    // A heading marked `nbSectionHeader` heads its section as a grouped form's section header does in System Settings:
+    // bold at the body's size, 6pt above the group.
+    [nbSectionHeader] {
+        margin-block-end: 0.375rem;
+        font-size: var(--text-paragraph-font-size);
+        font-weight: 700;
+        line-height: var(--text-paragraph-line-height);
+    }
+}

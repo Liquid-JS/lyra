@@ -1,0 +1,57 @@
+// The macOS look: its themes, light and dark, and the structure CSS no theme variable covers. It follows macOS 27's
+// own apps (Finder, System Settings, Notes, Photos): 13px system text, compact controls, grouped cards of rows, a
+// flush sidebar whose selection carries the accent, dense menus with an accent highlight, alerts that grow in place
+// and pages that change at once.
+@use "sass:list";
+@use "sass:map";
+@use "looks";
+@use "macos/theme";
+@use "shared-structure";
+@use "macos/structure";
+
+/// The surfaces the macOS look can give the brand's colour, as `$brand`'s `brand-surfaces`:
+/// - `sidebar`: the sidebar in a deep shade of the brand's colour, its items in white, as some Mac apps draw their
+///   source list;
+/// - `header`: the toolbar in the brand's colour, its title and buttons in white.
+/// The accent (selection, switches, checkboxes, default buttons, focus rings, links) is always the brand's.
+$brand-surfaces: theme.$brand-surfaces;
+
+/// The macOS system font as a font list: San Francisco through `-apple-system` (and `BlinkMacSystemFont` in
+/// Chromium), with fallbacks off the Mac. A web app can't bundle SF; the system gives it.
+$system-font: theme.$system-font;
+
+/// The macOS look's theme, to register over Lyra's `default` theme for `$scheme: light` or its `dark` theme for
+/// `$scheme: dark`: `look: macos`, the brand's accent and fonts (see `looks.$brand-keys`) and `$brand-surfaces`, and
+/// the platform's neutrals, type, control sizes, corners, materials and motion.
+///
+/// ```scss
+/// $nb-themes: nb-register-theme(macos.nb-macos-theme($brand), macos, default);
+/// $nb-themes: nb-register-theme(macos.nb-macos-theme($brand, dark), macos-dark, dark);
+/// ```
+@function nb-macos-theme($brand: (), $scheme: light) {
+    @if not list.index((light, dark), $scheme) {
+        @error "nb-macos-theme: `$scheme` is `light` or `dark`; got `#{$scheme}`.";
+    }
+    $brand: looks.nb-brand($brand);
+    @each $surface in map.get($brand, brand-surfaces) {
+        @if not list.index($brand-surfaces, $surface) {
+            @error "nb-macos-theme: `#{$surface}` isn't a brand surface of the macOS look; they are #{list.join($brand-surfaces, (), $separator: comma)}.";
+        }
+    }
+    @return looks.nb-look-theme(macos, $brand, $system-font, theme.nb-macos-variables($brand, $scheme));
+}
+
+/// The macOS look's structure CSS, for the enabled themes whose `look` is `macos`; include it after `nb-install`. It
+/// draws what no theme variable says: the flush sidebar beside the toolbar on a desktop, grouped lists and settings
+/// cards with inset separators, table views with striped rows, translucent menus, alerts, segmented tabs and the
+/// toolbar's buttons.
+@mixin nb-macos-look() {
+    @if looks.nb-look-selector(macos) {
+        @include structure.nb-macos-keyframes;
+    }
+    @include looks.nb-for-look(macos) {
+        @include structure.nb-macos-structure;
+        @include shared-structure.up-down-chevrons;
+        @include shared-structure.first-line-boxes;
+    }
+}

@@ -1,0 +1,27 @@
+// The macOS look's themes, with and without a brand, light and dark, over Lyra's own, and its structure CSS.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-native/styles/macos";
+
+$brand: (
+    primary: #0f8b8d,
+    display-font: ("Fraunces", serif),
+);
+
+$nb-themes: nb-register-theme(macos.nb-macos-theme($brand), macos, default);
+$nb-themes: nb-register-theme(macos.nb-macos-theme($brand, dark), macos-dark, dark);
+$nb-themes: nb-register-theme(macos.nb-macos-theme(), macos-plain, default);
+$nb-themes: nb-register-theme(macos.nb-macos-theme((), dark), macos-plain-dark, dark);
+$nb-themes: nb-register-theme(
+    macos.nb-macos-theme((primary: #6b3fa0, brand-surfaces: (sidebar, header))),
+    macos-surfaces,
+    default
+);
+
+@include nb-install {
+    @include globals.nb-theme-global((table, input, sidebar, badge, card));
+}
+
+@include macos.nb-macos-look;

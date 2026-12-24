@@ -1,0 +1,750 @@
+// The macOS look's theme variables, light and dark: the values of Lyra's own variables, from the platform's system
+// colours, type and metrics (1 CSS pixel = 1 point).
+@use "sass:map";
+@use "sass:string";
+@use "@liquid-js/lyr-core/styles/theming";
+@use "../looks";
+
+/// The surfaces the look can give the brand's colour.
+$brand-surfaces: (sidebar, header);
+
+/// San Francisco, as the system gives it to web pages, with fallbacks off the Mac.
+$system-font: (-apple-system, "BlinkMacSystemFont", "SF Pro Text", "Helvetica Neue", "Helvetica", "Arial", sans-serif);
+
+// The statuses whose controls follow one pattern.
+$-statuses: (primary, success, info, warning, danger);
+
+// What both schemes share: type, sizes, corners, motion.
+$-shared: (
+    // Type: macOS's text styles, body 13/16, headline 13 bold, subheadline 11/14, title 15–26 bold.
+    text-display-font-size: 2.125rem,
+    text-display-line-height: 2.5rem,
+    text-heading-1-font-size: 1.625rem,
+    text-heading-1-line-height: 2rem,
+    text-heading-2-font-size: 1.375rem,
+    text-heading-2-line-height: 1.75rem,
+    text-heading-3-font-size: 1.0625rem,
+    text-heading-3-line-height: 1.375rem,
+    text-heading-4-font-size: 0.9375rem,
+    text-heading-4-line-height: 1.25rem,
+    text-heading-5-font-size: 0.8125rem,
+    text-heading-5-line-height: 1rem,
+    text-heading-6-font-size: 0.8125rem,
+    text-heading-6-line-height: 1rem,
+    text-subtitle-font-size: 0.8125rem,
+    text-subtitle-font-weight: 600,
+    text-subtitle-line-height: 1rem,
+    text-subtitle-2-font-size: 0.8125rem,
+    text-subtitle-2-font-weight: 400,
+    text-subtitle-2-line-height: 1rem,
+    text-paragraph-font-size: 0.8125rem,
+    text-paragraph-line-height: 1rem,
+    text-paragraph-2-font-size: 0.6875rem,
+    text-paragraph-2-line-height: 0.875rem,
+    text-label-font-size: 0.8125rem,
+    text-label-font-weight: 400,
+    text-label-line-height: 1rem,
+    text-caption-font-size: 0.6875rem,
+    text-caption-line-height: 0.875rem,
+    text-caption-2-font-size: 0.6875rem,
+    text-caption-2-line-height: 0.875rem,
+    text-code-font-size: 0.75rem,
+    text-code-line-height: 1rem,
+    text-button-font-weight: 400,
+    // Corners, the focus ring (the accent, outside the control) and hairlines.
+    border-radius: 0.375rem,
+    outline-width: 0.1875rem,
+    outline-color: color-primary-transparent-500,
+    divider-width: 0.5px,
+    scrollbar-width: 0.4375rem,
+    scrollbar-background-color: transparent,
+    // Pages change at once, as a Mac app's detail column does; colours change at once too.
+    page-transition: none,
+    state-transition-duration: 0ms,
+    // Menus appear at once and fade out; alerts and sheets grow in place from 90 %, with the window dimming.
+    overlay-enter-animation-duration: 0ms,
+    overlay-leave-animation-duration: 200ms,
+    overlay-leave-animation-timing-function: linear,
+    overlay-hidden-transform: none,
+    overlay-backdrop-transition-duration: 250ms,
+    dialog-enter-animation-duration: 180ms,
+    dialog-enter-animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1),
+    dialog-leave-animation-duration: 200ms,
+    dialog-leave-animation-timing-function: ease-in,
+    dialog-hidden-transform: scale(0.9),
+    tooltip-enter-animation-duration: 0ms,
+    tooltip-leave-animation-duration: 150ms,
+    toastr-enter-animation-duration: 250ms,
+    toastr-enter-animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1),
+    toastr-leave-animation-duration: 200ms,
+    // The window: a toolbar 52 points tall, a 220-point sidebar, 24-point insets.
+    layout-padding: 1.25rem 1.5rem,
+    layout-medium-padding: 1rem 1.25rem,
+    layout-small-padding: 1rem,
+    layout-gutter: 1.5rem,
+    layout-medium-gutter: 1.25rem,
+    layout-small-gutter: 1rem,
+    layout-content-width: 52rem,
+    header-height: 3.25rem,
+    header-padding: 0 0.75rem,
+    header-shadow: none,
+    footer-shadow: none,
+    page-header-title-text-font-family: font-family-primary,
+    page-header-title-text-font-size: 0.9375rem,
+    page-header-title-text-font-weight: 700,
+    page-header-title-text-line-height: 1.25rem,
+    sidebar-width: 13.75rem,
+    sidebar-padding: 0.625rem,
+    sidebar-header-height: 3.25rem,
+    // The sidebar is one panel up to the window's top: no hairline under its header.
+    sidebar-header-divider-width: 0px,
+    sidebar-shadow: none,
+    sidebar-transition-duration: 0.25s,
+    // Menus: the sidebar's rows (28 points, coloured icons, no indicator) and, in the structure CSS, context menus'.
+    menu-text-font-weight: 400,
+    menu-item-padding: 0.375rem 0.5rem,
+    menu-header-item-padding: 0.25rem 0.625rem,
+    menu-item-border-radius: 0.5rem,
+    menu-item-selected-indicator-width: 0px,
+    menu-item-icon-width: 1rem,
+    menu-item-icon-end-margin: 0.5rem,
+    menu-item-icon-color: color-primary-default,
+    menu-item-hover-background-color: transparent,
+    menu-item-hover-text-color: text-basic-color,
+    menu-item-icon-hover-color: menu-item-icon-color,
+    menu-item-focus-background-color: color-basic-transparent-100,
+    menu-item-selected-text-color: text-basic-color,
+    menu-item-icon-selected-color: color-primary-default,
+    menu-item-divider-width: 0px,
+    menu-divider-margin: 0.3125rem 0.625rem,
+    menu-submenu-start-padding: 1rem,
+    menu-dropdown-padding: 0.3125rem,
+    sidebar-menu-item-highlight-color: transparent,
+    // A menu item's keyboard shortcut: the menu's 13-point text in the secondary label colour, at the row's end, as
+    // macOS's menus show key equivalents.
+    menu-item-shortcut-text-font-size: 0.8125rem,
+    menu-item-shortcut-text-font-weight: 400,
+    menu-item-shortcut-start-margin: 2rem,
+    // Cards: System Settings' groups, a fill with no border; floating ones are panels with the system's shadow.
+    card-border-width: 0px,
+    card-border-radius: 0.625rem,
+    card-padding: 0.625rem 0.75rem,
+    card-header-text-font-size: 0.8125rem,
+    card-header-text-font-weight: 700,
+    card-header-text-line-height: 1rem,
+    card-header-basic-background-color: transparent,
+    card-actions-gap: 0.5rem,
+    // Lists: rows of 13-point text with 11-point details, no hover, a grey press.
+    list-item-padding: 0.625rem,
+    list-item-padding-inline: 0.75rem,
+    list-card-edge-padding: 0.75rem,
+    list-item-gap: 0.625rem,
+    list-item-actions-gap: 0.375rem,
+    list-item-description-font-size: 0.6875rem,
+    list-item-description-line-height: 0.875rem,
+    list-item-hover-background-color: transparent,
+    list-item-active-background-color: color-basic-transparent-200,
+    // Tables: a table view's 13-point rows 24 points tall with no lines between the cells, under a 28-point header of
+    // 11-point grey titles; the structure CSS draws the column hairlines and the alternating rows' stripes.
+    table-cell-border-width: 0px,
+    table-row-min-height: 1.5rem,
+    table-cell-padding: 0.25rem 0.5rem,
+    table-compact-cell-padding: 0.125rem 0.5rem,
+    table-edge-padding: 0.5rem,
+    table-card-edge-padding: 0.75rem,
+    table-header-background-color: transparent,
+    table-header-text-color: text-hint-color,
+    table-header-text-font-family: font-family-primary,
+    table-header-text-font-size: 0.6875rem,
+    table-header-text-font-weight: 400,
+    table-header-text-line-height: 0.875rem,
+    table-footer-background-color: transparent,
+    table-row-background-color: transparent,
+    table-row-even-background-color: transparent,
+    table-row-hover-background-color: transparent,
+    table-striped-row-background-color: transparent,
+    // Buttons: push buttons, regular weight, no capitals, no borders.
+    button-text-transform: none,
+    button-filled-border-width: 0px,
+    button-outline-border-width: 0px,
+    button-ghost-border-width: 0px,
+    button-tiny-icon-offset: 0.3125rem,
+    button-small-icon-offset: 0.375rem,
+    button-medium-icon-offset: 0.5rem,
+    button-large-icon-offset: 0.625rem,
+    button-giant-icon-offset: 0.75rem,
+    button-group-segmented-padding: 0.125rem,
+    // Fields: 13-point regular text in a white field with a hairline edge; the accent's edge and ring when focused.
+    input-border-width: 1px,
+    input-text-font-family: font-family-primary,
+    input-medium-text-font-weight: 400,
+    input-tiny-padding: 0 0.4375rem,
+    input-small-padding: 0 0.625rem,
+    input-medium-padding: 0 0.75rem,
+    input-large-padding: 0 0.75rem,
+    input-giant-padding: 0 0.9375rem,
+    input-tiny-width: 15rem,
+    input-small-width: 15rem,
+    input-medium-width: 15rem,
+    input-large-width: 15rem,
+    select-text-font-family: font-family-primary,
+    select-medium-text-font-weight: 400,
+    select-filled-border-width: 0px,
+    select-icon-offset: 1.5rem,
+    option-text-font-family: font-family-primary,
+    option-medium-text-font-weight: 400,
+    option-tiny-padding-inline: control-tiny-inset,
+    option-small-padding-inline: control-small-inset,
+    option-medium-padding-inline: control-medium-inset,
+    option-large-padding-inline: control-large-inset,
+    option-giant-padding-inline: control-giant-inset,
+    option-list-border-width: 0.5px,
+    option-list-border-radius: 0.625rem,
+    // Progress rings with round ends, as a circular progress indicator's.
+    progress-bar-ring-line-cap: round,
+    // A progress indicator's bar: 6px at tiny, the look's control size; Lyra's 2px steps from there.
+    progress-bar-tiny-line-thickness: 0.375rem,
+    progress-bar-small-line-thickness: 0.5rem,
+    progress-bar-medium-line-thickness: 0.625rem,
+    progress-bar-large-line-thickness: 0.75rem,
+    progress-bar-giant-line-thickness: 0.875rem,
+    // Forms: AppKit's, labels end-aligned in a column of their own beside their controls, the form centred; in a form
+    // narrower than 26 rem, labels go above their controls.
+    form-layout-label-position: start,
+    form-layout-label-text-align: end,
+    form-layout-max-width: 40rem,
+    form-layout-margin-inline: auto,
+    form-layout-column-gap: 0.5rem,
+    form-layout-row-gap: 0.5rem,
+    form-layout-stack-width: 26rem,
+    // Empty states: ContentUnavailableView, a 48 pt icon in the secondary colour, a bold Title 2 (17 pt) in the text's
+    // font and the description in the body's type, secondary, spaced as on iOS for the smaller type.
+    empty-state-icon-size: 3rem,
+    empty-state-icon-gap: 0.875rem,
+    empty-state-title-font-family: font-family-primary,
+    empty-state-title-font-size: text-heading-3-font-size,
+    empty-state-title-font-weight: 700,
+    empty-state-title-line-height: text-heading-3-line-height,
+    empty-state-text-gap: 0.25rem,
+    empty-state-actions-margin: 1rem,
+    // Checkboxes and radios: 14 points, accent-filled when on; switches 38 × 22, a plain white knob.
+    checkbox-border-radius: 0.25rem,
+    checkbox-text-space: 0.375rem,
+    radio-text-padding: 0.375rem,
+    radio-label-padding: 0.1875rem 0,
+    radio-label-end-padding: 1.25rem,
+    toggle-medium-switcher-icon-size: 0rem,
+    // Tags: capsules of tinted colour, a regular one 20 points tall.
+    tag-tiny-text-font-weight: 500,
+    tag-small-text-font-weight: 500,
+    tag-medium-text-font-weight: 500,
+    tag-large-text-font-weight: 500,
+    tag-giant-text-font-weight: 500,
+    tag-tiny-padding: 0.0625rem 0.5rem,
+    tag-small-padding: 0.125rem 0.6875rem,
+    tag-medium-padding: 0.25rem 0.875rem,
+    tag-large-padding: 0.375rem 0.875rem,
+    tag-giant-padding: 0.5rem 1.0625rem,
+    // The remove button 5px in from the end, as in Lyra's tags: their padding less 5px, as the padding is narrower.
+    tag-tiny-close-offset: 0.1875rem,
+    tag-small-close-offset: 0.375rem,
+    tag-medium-close-offset: 0.5625rem,
+    tag-large-close-offset: 0.5625rem,
+    tag-giant-close-offset: 0.75rem,
+    // Badges in 10-point text, below the regular controls' 13.
+    badge-text-font-size: 0.625rem,
+    badge-text-line-height: 0.75rem,
+    // Avatars: Contacts' monograms.
+    user-picture-box-border-width: 0px,
+    user-small-height: 1.5rem,
+    user-small-width: 1.5rem,
+    user-small-initials-text-font-size: 0.625rem,
+    user-medium-height: 2rem,
+    user-medium-width: 2rem,
+    user-medium-initials-text-font-size: 0.75rem,
+    user-medium-initials-text-line-height: 1rem,
+    user-large-height: 2.5rem,
+    user-large-width: 2.5rem,
+    user-initials-text-font-weight: 500,
+    // Tabs: a segmented control over the content, which the structure CSS draws.
+    tabset-tab-padding: 0.1875rem 0.75rem,
+    tabset-tab-small-padding: 0.125rem 0.625rem,
+    tabset-tab-text-transform: none,
+    tabset-tab-text-font-size: 0.8125rem,
+    tabset-tab-text-font-weight: 400,
+    tabset-tab-text-line-height: 1rem,
+    tabset-tab-underline-width: 0px,
+    tabset-divider-width: 0px,
+    tabset-tab-text-color: text-basic-color,
+    tabset-tab-selected-text-color: text-basic-color,
+    tabset-tab-selected-underline-color: transparent,
+    tabset-tab-hover-background-color: transparent,
+    tabset-tab-hover-text-color: text-basic-color,
+    tabset-tab-hover-underline-color: transparent,
+    tabset-tab-focus-background-color: transparent,
+    tabset-tab-focus-text-color: text-basic-color,
+    tabset-tab-focus-underline-color: transparent,
+    tabset-content-padding: 0.75rem 0 0,
+    tabset-content-small-padding: 0.75rem 0 0,
+    route-tabset-tab-text-transform: none,
+    route-tabset-tab-underline-width: 0px,
+    // Overlays: menus and pop-ups 10–12 points round, popovers 12, notifications 16.
+    context-menu-border-width: 0.5px,
+    context-menu-border-radius: 0.75rem,
+    context-menu-min-width: 12rem,
+    context-menu-max-width: 20rem,
+    popover-border-width: 0.5px,
+    popover-border-radius: 0.75rem,
+    popover-arrow-size: 0.625rem,
+    tooltip-border-width: 0.5px,
+    tooltip-border-radius: 0.3125rem,
+    tooltip-padding: 0.1875rem 0.5rem,
+    tooltip-text-font-size: 0.6875rem,
+    tooltip-text-line-height: 0.875rem,
+    tooltip-arrow-size: 0px,
+    // Notifications: a 344-point banner in the top corner, the title over the message and the actions at the end.
+    toastr-width: 21.5rem,
+    toastr-message-position: below,
+    toastr-actions-position: end,
+    toastr-border-width: 0.5px,
+    toastr-border-radius: 1rem,
+    toastr-padding: 0.75rem 0.875rem,
+    toastr-text-font-size: 0.8125rem,
+    toastr-text-line-height: 1rem,
+    toastr-title-text-font-size: 0.8125rem,
+    toastr-title-text-font-weight: 700,
+    toastr-title-text-line-height: 1rem,
+    // The icon where a banner's app icon is, 32 points, 10 points from the text.
+    toastr-icon-container-size: 2rem,
+    toastr-icon-gap: 0.625rem,
+    calendar-cell-border-radius: 100rem,
+    datepicker-border-width: 0.5px,
+    datepicker-border-radius: 0.75rem,
+    window-border-radius: 1rem,
+);
+
+// Sizes: AppKit's regular controls, 24 points tall with 13-point text, at tiny, and the other sizes a step smaller or
+// larger as Lyra's are, so medium is as tall as Lyra's; checkboxes and radios 14 points and switches 36 × 20 at tiny.
+$-shared: map.merge(
+    $-shared,
+    looks.nb-look-sizes(
+        $heights: (24, 32, 40, 48, 56),
+        $insets: (10, 14, 17, 17, 21),
+        $text: (13, 14, 16, 16, 20),
+        $lines: (16, 18, 20, 20, 24),
+        $icons: (16, 18, 20, 22, 24),
+        $regular: tiny
+    )
+);
+$-shared: map.merge($-shared, looks.nb-sized-controls($checkbox: 20, $radio: 20, $toggle: (56, 33, 30)));
+
+// A giant field's 42px tags with a little less room above and below, so a tag input or a select with tags stays 56px.
+$-shared: map.merge($-shared, (tag-list-with-input-giant-padding: 0.375rem));
+
+// A scheme's colours: the system's neutrals (no blue tint), labels, fills, materials and status colours.
+@function -colors($scheme) {
+    @if $scheme == dark {
+        @return (
+            color-basic-100: #ffffff,
+            color-basic-200: #f5f5f7,
+            color-basic-300: #e5e5ea,
+            color-basic-400: #d1d1d6,
+            color-basic-500: #98989d,
+            color-basic-600: #8d8d93,
+            color-basic-700: #48484a,
+            color-basic-800: #2c2c2e,
+            color-basic-900: #252527,
+            color-basic-1000: #1e1e1e,
+            color-basic-1100: #161617,
+            color-basic-transparent-100: rgb(255, 255, 255, 0.05),
+            color-basic-transparent-200: rgb(255, 255, 255, 0.08),
+            color-basic-transparent-300: rgb(255, 255, 255, 0.12),
+            color-basic-transparent-400: rgb(255, 255, 255, 0.16),
+            color-basic-transparent-500: rgb(255, 255, 255, 0.22),
+            color-basic-transparent-600: rgb(255, 255, 255, 0.3),
+            // Push buttons and pop-ups: a light fill on the window or a group.
+            color-basic-default: rgb(255, 255, 255, 0.14),
+            color-basic-hover: rgb(255, 255, 255, 0.14),
+            color-basic-focus: rgb(255, 255, 255, 0.14),
+            color-basic-active: rgb(255, 255, 255, 0.24),
+            color-basic-disabled: rgb(255, 255, 255, 0.06),
+            color-basic-focus-border: color-basic-focus,
+            text-basic-color: #dfdfe1,
+            text-hint-color: rgb(255, 255, 255, 0.55),
+            text-disabled-color: rgb(255, 255, 255, 0.25),
+            background-basic-color-1: #2c2c2e,
+            background-basic-color-2: #252527,
+            background-basic-color-3: #1e1e1e,
+            background-basic-color-4: #161617,
+            border-basic-color-1: rgb(255, 255, 255, 0.04),
+            border-basic-color-2: rgb(255, 255, 255, 0.06),
+            border-basic-color-3: rgb(255, 255, 255, 0.1),
+            border-basic-color-4: rgb(255, 255, 255, 0.14),
+            border-basic-color-5: rgb(255, 255, 255, 0.2),
+            divider-color: rgb(255, 255, 255, 0.1),
+            scrollbar-color: rgb(255, 255, 255, 0.28),
+            shadow: (0 0 0 0.5px rgb(0, 0, 0, 0.5), 0 0.375rem 1rem rgb(0, 0, 0, 0.3)),
+            -window: #1e1e1e,
+            -group: #2a2a2c,
+            -sidebar: #28282a,
+            -material: rgb(40, 40, 42, 0.92),
+            -material-edge: rgb(255, 255, 255, 0.14),
+            -panel: #2b2b2d,
+            -panel-shadow: (0 0 0 0.5px rgb(0, 0, 0, 0.6), 0 1.25rem 3.75rem rgb(0, 0, 0, 0.45)),
+            -menu-shadow: 0 0.625rem 1.875rem rgb(0, 0, 0, 0.4),
+            -field: rgb(255, 255, 255, 0.06),
+            -field-edge: rgb(255, 255, 255, 0.14),
+            -check-edge: rgb(255, 255, 255, 0.22),
+            -check: rgb(255, 255, 255, 0.1),
+            -switch-off: rgb(255, 255, 255, 0.16),
+            -knob: #e9e9ea,
+            -thumb: rgb(255, 255, 255, 0.24),
+            -selection: rgb(255, 255, 255, 0.1),
+            -stripe: rgb(255, 255, 255, 0.05),
+            -monogram: #6f737b,
+            -backdrop: rgb(0, 0, 0, 0.4),
+            -statuses: (success: #30d158, info: #0a84ff, warning: #ff9f0a, danger: #ff453a),
+        );
+    }
+    @return (
+        color-basic-100: #ffffff,
+        color-basic-200: #f5f5f7,
+        color-basic-300: #ececee,
+        color-basic-400: #e3e3e5,
+        color-basic-500: #c7c7cc,
+        color-basic-600: #86868b,
+        color-basic-700: #48484a,
+        color-basic-800: #1f1f21,
+        color-basic-900: #161617,
+        color-basic-1000: #0e0e0f,
+        color-basic-1100: #000000,
+        color-basic-transparent-100: rgb(0, 0, 0, 0.03),
+        color-basic-transparent-200: rgb(0, 0, 0, 0.06),
+        color-basic-transparent-300: rgb(0, 0, 0, 0.1),
+        color-basic-transparent-400: rgb(0, 0, 0, 0.14),
+        color-basic-transparent-500: rgb(0, 0, 0, 0.2),
+        color-basic-transparent-600: rgb(0, 0, 0, 0.26),
+        color-basic-default: rgb(0, 0, 0, 0.08),
+        color-basic-hover: rgb(0, 0, 0, 0.08),
+        color-basic-focus: rgb(0, 0, 0, 0.08),
+        color-basic-active: rgb(0, 0, 0, 0.16),
+        color-basic-disabled: rgb(0, 0, 0, 0.04),
+        color-basic-focus-border: color-basic-focus,
+        text-basic-color: #1f1f21,
+        text-hint-color: rgb(0, 0, 0, 0.5),
+        text-disabled-color: rgb(0, 0, 0, 0.25),
+        background-basic-color-1: #ffffff,
+        background-basic-color-2: #f5f5f7,
+        background-basic-color-3: #ececee,
+        background-basic-color-4: #e3e3e5,
+        border-basic-color-1: rgb(0, 0, 0, 0.02),
+        border-basic-color-2: rgb(0, 0, 0, 0.05),
+        border-basic-color-3: rgb(0, 0, 0, 0.08),
+        border-basic-color-4: rgb(0, 0, 0, 0.12),
+        border-basic-color-5: rgb(0, 0, 0, 0.2),
+        divider-color: rgb(0, 0, 0, 0.1),
+        scrollbar-color: rgb(0, 0, 0, 0.28),
+        shadow: (0 0 0 0.5px rgb(0, 0, 0, 0.08), 0 0.25rem 0.75rem rgb(0, 0, 0, 0.1)),
+        -window: #ffffff,
+        -group: #f5f5f7,
+        -sidebar: #efeff1,
+        -material: rgb(246, 246, 248, 0.92),
+        -material-edge: rgb(0, 0, 0, 0.12),
+        -panel: #ffffff,
+        -panel-shadow: (0 0 0 0.5px rgb(0, 0, 0, 0.12), 0 1.25rem 3.75rem rgb(0, 0, 0, 0.28)),
+        -menu-shadow: 0 0.625rem 1.875rem rgb(0, 0, 0, 0.2),
+        -field: #ffffff,
+        -field-edge: rgb(0, 0, 0, 0.14),
+        -check-edge: rgb(0, 0, 0, 0.22),
+        -check: #ffffff,
+        -switch-off: rgb(0, 0, 0, 0.09),
+        -knob: #ffffff,
+        -thumb: #ffffff,
+        -selection: rgb(0, 0, 0, 0.08),
+        -stripe: rgb(0, 0, 0, 0.04),
+        -monogram: #a0a4ac,
+        -backdrop: rgb(0, 0, 0, 0.2),
+        -statuses: (success: #34c759, info: #007aff, warning: #ff9500, danger: #ff3b30),
+    );
+}
+
+// The status palettes: the system's green, blue, orange and red.
+@function -status-palettes($statuses) {
+    $palettes: ();
+    @each $status, $color in $statuses {
+        $palettes: map.merge($palettes, theming.nb-status-palette($status, $color));
+    }
+    @return $palettes;
+}
+
+// Each status's controls: push buttons, tinted buttons, tags, checkboxes, radios and switches as macOS draws them.
+@function -controls($c) {
+    $theme: (
+        // Push buttons: the fill, with no hover change, darker when pressed.
+        button-filled-basic-text-color: text-basic-color,
+        button-filled-basic-focus-border-color: color-basic-focus,
+        button-outline-basic-background-color: color-basic-default,
+        button-outline-basic-border-color: transparent,
+        button-outline-basic-focus-background-color: color-basic-focus,
+        button-outline-basic-focus-border-color: transparent,
+        button-outline-basic-hover-background-color: color-basic-hover,
+        button-outline-basic-hover-border-color: transparent,
+        button-outline-basic-active-background-color: color-basic-active,
+        button-outline-basic-active-border-color: transparent,
+        button-outline-basic-disabled-background-color: color-basic-disabled,
+        button-outline-basic-disabled-border-color: transparent,
+        button-ghost-basic-hover-background-color: color-basic-transparent-200,
+        button-ghost-basic-focus-background-color: transparent,
+        button-ghost-basic-focus-border-color: transparent,
+        button-ghost-basic-active-background-color: color-basic-transparent-300,
+        select-filled-basic-text-color: text-basic-color,
+        select-filled-basic-icon-color: text-basic-color,
+        select-filled-basic-border-color: transparent,
+        select-filled-basic-focus-border-color: transparent,
+        select-filled-basic-hover-border-color: transparent,
+        select-outline-basic-background-color: map.get($c, -field),
+        select-outline-basic-border-color: map.get($c, -field-edge),
+        select-outline-basic-hover-background-color: map.get($c, -field),
+        select-outline-basic-hover-border-color: map.get($c, -field-edge),
+        select-outline-basic-focus-background-color: map.get($c, -field),
+        select-outline-basic-icon-color: text-basic-color,
+        tag-filled-basic-text-color: text-basic-color,
+        tag-outline-basic-background-color: color-basic-transparent-200,
+        tag-outline-basic-border-color: transparent,
+        tag-outline-basic-text-color: text-hint-color,
+        // Fields.
+        input-basic-background-color: map.get($c, -field),
+        input-basic-border-color: map.get($c, -field-edge),
+        input-basic-hover-background-color: map.get($c, -field),
+        input-basic-hover-border-color: map.get($c, -field-edge),
+        input-basic-focus-background-color: map.get($c, -field),
+        input-basic-focus-and-hover-background-color: map.get($c, -field),
+        input-basic-focus-and-hover-border-color: color-primary-default,
+        input-basic-disabled-background-color: color-basic-transparent-100,
+        input-basic-disabled-border-color: border-basic-color-3,
+        input-basic-placeholder-text-color: text-disabled-color,
+        // Avatars.
+        user-picture-box-background-color: map.get($c, -monogram),
+        user-initials-text-color: #ffffff,
+        user-initials-basic-background-color: map.get($c, -monogram),
+        user-initials-basic-text-color: #ffffff,
+        // Segmented controls: a raised pill on a grey track.
+        button-group-segmented-background-color: color-basic-transparent-200,
+        button-group-segmented-thumb-background-color: map.get($c, -thumb),
+        button-group-segmented-thumb-shadow: (0 0 0 0.5px rgb(0, 0, 0, 0.06), 0 1px 2px rgb(0, 0, 0, 0.14)),
+    );
+    @each $status in (basic, primary) {
+        $on: color-primary-default;
+        $theme: map.merge(
+            $theme,
+            (
+                checkbox-#{$status}-background-color: map.get($c, -check),
+                checkbox-#{$status}-border-color: map.get($c, -check-edge),
+                checkbox-#{$status}-focus-background-color: map.get($c, -check),
+                checkbox-#{$status}-focus-border-color: map.get($c, -check-edge),
+                checkbox-#{$status}-hover-background-color: map.get($c, -check),
+                checkbox-#{$status}-hover-border-color: map.get($c, -check-edge),
+                checkbox-#{$status}-active-background-color: color-basic-transparent-300,
+                checkbox-#{$status}-active-border-color: map.get($c, -check-edge),
+                checkbox-#{$status}-checked-background-color: $on,
+                checkbox-#{$status}-checked-border-color: $on,
+                checkbox-#{$status}-focus-checked-background-color: $on,
+                checkbox-#{$status}-focus-checked-border-color: $on,
+                checkbox-#{$status}-hover-checked-background-color: $on,
+                checkbox-#{$status}-hover-checked-border-color: $on,
+                checkbox-#{$status}-indeterminate-background-color: $on,
+                checkbox-#{$status}-indeterminate-border-color: $on,
+                radio-#{$status}-background-color: map.get($c, -check),
+                radio-#{$status}-border-color: map.get($c, -check-edge),
+                radio-#{$status}-focus-background-color: map.get($c, -check),
+                radio-#{$status}-focus-border-color: map.get($c, -check-edge),
+                radio-#{$status}-hover-background-color: map.get($c, -check),
+                radio-#{$status}-hover-border-color: map.get($c, -check-edge),
+                radio-#{$status}-active-background-color: color-basic-transparent-300,
+                radio-#{$status}-active-border-color: map.get($c, -check-edge),
+                radio-#{$status}-checked-background-color: $on,
+                radio-#{$status}-checked-border-color: $on,
+                radio-#{$status}-inner-circle-color: #ffffff,
+                radio-#{$status}-focus-checked-background-color: $on,
+                radio-#{$status}-focus-checked-border-color: $on,
+                radio-#{$status}-focus-inner-circle-color: #ffffff,
+                radio-#{$status}-hover-checked-background-color: $on,
+                radio-#{$status}-hover-checked-border-color: $on,
+                radio-#{$status}-hover-inner-circle-color: #ffffff,
+                radio-#{$status}-active-checked-background-color: color-primary-active,
+                radio-#{$status}-active-checked-border-color: color-primary-active,
+                radio-#{$status}-active-inner-circle-color: #ffffff,
+                toggle-#{$status}-background-color: map.get($c, -switch-off),
+                toggle-#{$status}-border-color: transparent,
+                toggle-#{$status}-switcher-background-color: map.get($c, -knob),
+                toggle-#{$status}-checked-switcher-background-color: map.get($c, -knob),
+                toggle-#{$status}-focus-background-color: map.get($c, -switch-off),
+                toggle-#{$status}-focus-border-color: transparent,
+                toggle-#{$status}-hover-background-color: map.get($c, -switch-off),
+                toggle-#{$status}-hover-border-color: transparent,
+                toggle-#{$status}-active-background-color: map.get($c, -switch-off),
+                toggle-#{$status}-active-border-color: transparent,
+                toggle-#{$status}-checked-background-color: $on,
+                toggle-#{$status}-checked-border-color: transparent,
+                toggle-#{$status}-focus-checked-background-color: $on,
+                toggle-#{$status}-focus-checked-border-color: transparent,
+                toggle-#{$status}-hover-checked-background-color: $on,
+                toggle-#{$status}-hover-checked-border-color: transparent,
+                toggle-#{$status}-active-checked-background-color: color-primary-active,
+                toggle-#{$status}-active-checked-border-color: transparent,
+            )
+        );
+    }
+    @each $status in $-statuses {
+        $theme: map.merge(
+            $theme,
+            (
+                // No hover change, darker when pressed.
+                color-#{$status}-hover: color-#{$status}-500,
+                color-#{$status}-focus: color-#{$status}-500,
+                color-#{$status}-hover-border: color-#{$status}-500,
+                color-#{$status}-focus-border: color-#{$status}-500,
+                // Tinted buttons and tags: a tint of the colour, no border.
+                button-outline-#{$status}-background-color: color-#{$status}-transparent-200,
+                button-outline-#{$status}-border-color: transparent,
+                button-outline-#{$status}-hover-background-color: color-#{$status}-transparent-200,
+                button-outline-#{$status}-hover-border-color: transparent,
+                button-outline-#{$status}-focus-background-color: color-#{$status}-transparent-200,
+                button-outline-#{$status}-focus-border-color: transparent,
+                button-outline-#{$status}-active-background-color: color-#{$status}-transparent-400,
+                button-outline-#{$status}-active-border-color: transparent,
+                button-ghost-#{$status}-focus-background-color: transparent,
+                button-ghost-#{$status}-focus-border-color: transparent,
+                tag-outline-#{$status}-background-color: color-#{$status}-transparent-200,
+                tag-outline-#{$status}-border-color: transparent,
+                tag-outline-#{$status}-text-color: color-#{$status}-600,
+                // Notifications: the material, the status in the icon.
+                toastr-#{$status}-background-color: map.get($c, -material),
+                toastr-#{$status}-border-color: map.get($c, -material-edge),
+                toastr-#{$status}-text-color: text-basic-color,
+                toastr-icon-#{$status}-background-color: transparent,
+                toastr-destroyable-#{$status}-hover-background-color: map.get($c, -material),
+                toastr-destroyable-#{$status}-hover-border-color: map.get($c, -material-edge),
+            )
+        );
+    }
+
+    // A destructive push button: red text on the push button's fill, as macOS draws `hasDestructiveAction`.
+    @return map.merge(
+        $theme,
+        (
+            button-filled-danger-background-color: color-basic-default,
+            button-filled-danger-border-color: transparent,
+            button-filled-danger-text-color: text-danger-color,
+            button-filled-danger-focus-background-color: color-basic-focus,
+            button-filled-danger-focus-border-color: transparent,
+            button-filled-danger-hover-background-color: color-basic-hover,
+            button-filled-danger-hover-border-color: transparent,
+            button-filled-danger-active-background-color: color-basic-active,
+            button-filled-danger-active-border-color: transparent,
+            toastr-basic-background-color: map.get($c, -material),
+            toastr-basic-border-color: map.get($c, -material-edge),
+            toastr-icon-basic-background-color: transparent,
+            toastr-destroyable-basic-hover-background-color: map.get($c, -material),
+            toastr-destroyable-basic-hover-border-color: map.get($c, -material-edge),
+            toastr-shadow: map.get($c, -menu-shadow),
+        )
+    );
+}
+
+// The window's surfaces: the content, its groups, the sidebar, the toolbar, overlays and their materials.
+@function -surfaces($c, $brand) {
+    $theme: (
+        layout-background-color: map.get($c, -window),
+        layout-window-mode-background-color: map.get($c, -sidebar),
+        card-background-color: map.get($c, -group),
+        card-filled-background-color: color-basic-transparent-200,
+        card-floating-shadow: map.get($c, -panel-shadow),
+        header-background-color: map.get($c, -window),
+        // The look's own: the fill of the toolbar's glass buttons.
+        macos-toolbar-button-background-color: background-basic-color-1,
+        // The look's own: the stripe of a table's alternating rows, as macOS's alternating content colours.
+        macos-table-stripe-color: map.get($c, -stripe),
+        footer-background-color: map.get($c, -material),
+        sidebar-background-color: map.get($c, -sidebar),
+        sidebar-menu-item-hover-background-color: transparent,
+        sidebar-menu-item-selected-background-color: map.get($c, -selection),
+        sidebar-menu-item-selected-text-color: text-basic-color,
+        sidebar-menu-item-icon-color: color-primary-default,
+        menu-item-selected-background-color: map.get($c, -selection),
+        context-menu-background-color: map.get($c, -material),
+        context-menu-border-color: map.get($c, -material-edge),
+        context-menu-shadow: map.get($c, -menu-shadow),
+        option-list-background-color: map.get($c, -material),
+        option-list-border-color: map.get($c, -material-edge),
+        option-list-shadow: map.get($c, -menu-shadow),
+        option-background-color: transparent,
+        option-hover-background-color: color-primary-default,
+        option-hover-text-color: text-control-primary-color,
+        option-focus-background-color: color-primary-default,
+        option-focus-text-color: text-control-primary-color,
+        option-active-background-color: color-primary-active,
+        option-active-text-color: text-control-primary-color,
+        option-selected-background-color: transparent,
+        option-selected-text-color: text-basic-color,
+        option-selected-hover-background-color: color-primary-default,
+        option-selected-focus-background-color: color-primary-default,
+        option-disabled-background-color: transparent,
+        popover-background-color: map.get($c, -material),
+        popover-border-color: map.get($c, -material-edge),
+        popover-shadow: map.get($c, -menu-shadow),
+        datepicker-background-color: map.get($c, -material),
+        datepicker-border-color: map.get($c, -material-edge),
+        datepicker-shadow: map.get($c, -menu-shadow),
+        tooltip-background-color: map.get($c, -panel),
+        tooltip-border-color: map.get($c, -material-edge),
+        tooltip-text-color: text-basic-color,
+        tooltip-basic-background-color: map.get($c, -panel),
+        tooltip-basic-border-color: map.get($c, -material-edge),
+        tooltip-shadow: map.get($c, -menu-shadow),
+        window-background-color: map.get($c, -panel),
+        window-shadow: map.get($c, -panel-shadow),
+        overlay-backdrop-background-color: map.get($c, -backdrop),
+    );
+    @if looks.nb-brand-has-surface($brand, sidebar) {
+        $theme: map.merge(
+            $theme,
+            (
+                sidebar-background-color: color-primary-800,
+                sidebar-text-color: #ffffff,
+                sidebar-menu-text-color: rgb(255, 255, 255, 0.92),
+                sidebar-menu-group-text-color: rgb(255, 255, 255, 0.6),
+                sidebar-menu-item-icon-color: rgb(255, 255, 255, 0.92),
+                sidebar-menu-item-hover-text-color: #ffffff,
+                sidebar-menu-item-selected-background-color: rgb(255, 255, 255, 0.18),
+                sidebar-menu-item-selected-text-color: #ffffff,
+            )
+        );
+    }
+    @if looks.nb-brand-has-surface($brand, header) {
+        $theme: map.merge(
+            $theme,
+            (
+                header-background-color: color-primary-default,
+                header-text-color: text-control-primary-color,
+                macos-toolbar-button-background-color: rgb(255, 255, 255, 0.18),
+            )
+        );
+    }
+    @return $theme;
+}
+
+/// The macOS look's own values of Lyra's variables for `$scheme`, over which `nb-look-theme` puts `look`, the brand's
+/// palette and fonts.
+@function nb-macos-variables($brand, $scheme) {
+    $colors: -colors($scheme);
+    $theme: map.merge($-shared, -status-palettes(map.get($colors, -statuses)));
+    @each $key, $value in $colors {
+        // The colours' own keys, e.g. `-window`, aren't theme variables.
+        @if string.index("#{$key}", "-") != 1 {
+            $theme: map.set($theme, $key, $value);
+        }
+    }
+    $theme: map.merge($theme, -controls($colors));
+    @return map.merge($theme, -surfaces($colors, $brand));
+}
