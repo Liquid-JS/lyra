@@ -27,6 +27,11 @@
             pointer-events: none;
             @include nb-rtl(text-align, right);
         }
+
+        // The title of the row that goes back, which a look may centre, in RTL too.
+        &.menu-back-link .menu-back-title {
+            text-align: nb-theme(menu-back-text-align);
+        }
     }
 
     // A parent with its own page: its link and the toggle of its submenu side by side.
@@ -77,6 +82,12 @@
         &.dropdown.expanded {
             transform: rotate(180deg);
         }
+
+        // A submenu that drills in is ahead of its item: the chevron points to the end.
+        &.drill {
+            transform: rotate(-90deg);
+            @include nb-rtl(transform, rotate(90deg));
+        }
     }
 
     .menu-group span {
@@ -102,4 +113,9 @@
             max-width: 100vw;
         }
     }
+}
+
+// A submenu that drills in slides in sideways, within the menu.
+:host(.drill) {
+    overflow-x: clip;
 }

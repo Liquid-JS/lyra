@@ -1,8 +1,35 @@
 <ul class="menu-items"
-    [attr.role]="menuMode() ? 'menu' : null">
-    @if (menuMode() && hasGroups(items())) {
+    [attr.role]="menuMode() ? 'menu' : null"
+    [attr.aria-label]="menuMode() ? drilled()?.title : null">
+    @if (drilled(); as parent) {
+    <!-- Drilled into a submenu: a row to go back, named by its item's title. -->
+    <li class="menu-item menu-back"
+        [attr.role]="menuMode() ? 'none' : null">
+        <a class="menu-back-link"
+            [attr.role]="menuMode() ? 'menuitem' : 'button'"
+            [attr.tabindex]="menuMode() ? -1 : 0"
+            [attr.aria-label]="texts().back(parent.title)"
+            (click)="$event.preventDefault(); drillBack()"
+            (keydown.enter)="$event.preventDefault(); drillBack()"
+            (keydown.space)="$event.preventDefault(); drillBack()">
+            @if (config().backIcon; as backIcon) {
+            <!-- The base defaults' icon, e.g. a platform look's back icon. -->
+            <nb-icon class="menu-back-icon"
+                [config]="backIcon"
+                aria-hidden="true" />
+            } @else {
+            <nb-icon class="menu-back-icon"
+                icon="chevron-left-outline"
+                pack="essentials"
+                aria-hidden="true" />
+            }
+            <span class="menu-title menu-back-title"><span dir="auto">{{ parent.title }}</span></span>
+        </a>
+    </li>
+    }
+    @if (menuMode() && hasGroups(level())) {
     <!-- In a menu, a group heading and the items after it are a group it names. -->
-    @for (section of sections(items()); track $index) {
+    @for (section of sections(level()); track $index) {
     @if (section.heading; as heading) {
     <li class="menu-section"
         role="none">
@@ -23,7 +50,7 @@
     }
     }
     } @else {
-    @for (item of items(); track itemKey($index, item)) {
+    @for (item of level(); track itemKey($index, item)) {
     <ng-container [ngTemplateOutlet]="entry"
         [ngTemplateOutletContext]="{ $implicit: item }" />
     }

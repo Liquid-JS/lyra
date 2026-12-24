@@ -5,6 +5,7 @@ import { NbMenuComponent } from '../menu/menu.component'
 import { NbPositionedContainerComponent, NbRenderableContainer } from '../cdk/overlay/overlay-container'
 import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
 import { NB_MENU_PARENT, NbMenuParent } from '../menu-parent'
+import { NB_BASE_MENU_CONFIG, nbContextMenuBaseConfig } from '../menu/menu-config'
 
 /**
  * The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
@@ -34,7 +35,11 @@ import { NB_MENU_PARENT, NbMenuParent } from '../menu-parent'
     // The menu inside reads items that apps change in place.
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NbMenuComponent],
-    providers: [{ provide: NB_MENU_PARENT, useExisting: forwardRef(() => NbContextMenuComponent) }]
+    providers: [
+        { provide: NB_MENU_PARENT, useExisting: forwardRef(() => NbContextMenuComponent) },
+        // The menu takes the base defaults for context menus, e.g. a look's submenus that drill in.
+        { provide: NB_BASE_MENU_CONFIG, useFactory: nbContextMenuBaseConfig }
+    ]
 })
 export class NbContextMenuComponent extends NbPositionedContainerComponent implements NbRenderableContainer, NbMenuParent {
     /**

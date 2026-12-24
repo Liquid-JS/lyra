@@ -154,6 +154,7 @@
         <nb-icon class="expand-state"
             [class.expanded]="menuItem().expanded"
             [class.dropdown]="dropdown()"
+            [class.drill]="drills()"
             [icon]="getExpandStateIcon()"
             pack="essentials" />
     </button>
@@ -185,11 +186,12 @@
     <nb-icon class="expand-state"
         [class.expanded]="menuItem().expanded"
         [class.dropdown]="dropdown()"
+        [class.drill]="drills()"
         [icon]="getExpandStateIcon()"
         pack="essentials" />
 </a>
 }
-@if (hasVisibleChildren()) {
+@if (hasVisibleChildren() && !drills()) {
 @let children = menuItem().children ?? [];
 <ul [class.collapsed]="!isExpanded()"
     [class.expanded]="isExpanded()"

@@ -228,6 +228,20 @@ $-disabled-icon: (
             visibility: hidden;
         }
 
+        // The row that goes back from a submenu the menu drilled into, with a chevron to the start.
+        .menu-back-icon {
+            flex: none;
+            color: nb-theme(menu-item-icon-color);
+            font-size: nb-theme(menu-item-icon-width);
+            width: 1em;
+            margin-inline-end: nb-theme(menu-item-icon-end-margin);
+            @include nb-rtl(transform, scaleX(-1));
+        }
+
+        .menu-back-title {
+            font-weight: nb-theme(menu-back-text-font-weight);
+        }
+
         .menu-item > .menu-items {
             background-color: nb-theme(menu-submenu-background-color);
             margin: nb-theme(menu-submenu-margin);

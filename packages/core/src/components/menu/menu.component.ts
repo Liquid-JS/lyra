@@ -13,6 +13,7 @@ import {
     inject,
     Injector,
     input,
+    linkedSignal,
     OnChanges,
     OnInit,
     output,
@@ -35,7 +36,9 @@ import { NB_MENU_PARENT } from '../menu-parent'
 import { NbIconComponent } from '../icon/icon.component'
 import { NbBadgeComponent } from '../badge/badge.component'
 import { NbStatusService } from '../../services/status.service'
+import { prefersReducedMotion } from '../shared/theme-motion'
 import { NbMenuInternalService, NbMenuItem, NbMenuBag, NbMenuService, NbMenuBadgeConfig } from './menu.service'
+import { injectNbMenuConfig, NbMenuSubmenus } from './menu-config'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -50,6 +53,9 @@ export type NbMenuMode = 'navigation' | 'menu'
 
 /** The items of a menu in `menu` mode, as their roles say. */
 const MENU_ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]'
+
+/** How long a submenu takes to slide in as the menu drills into it, or back out, in milliseconds. */
+const DRILL_DURATION = 200
 
 /** How long typed letters add up to one search, in milliseconds, as a select's list waits. */
 const TYPEAHEAD_DELAY = 200
@@ -155,7 +161,8 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     protected readonly destroyRef = inject(DestroyRef)
     protected readonly statusService = inject(NbStatusService)
     protected readonly texts = injectNbTexts('menu', () => ({
-        submenu: (title: string) => $localize`:@@nb.menu.submenu:${title}:title: submenu`
+        submenu: (title: string) => $localize`:@@nb.menu.submenu:${title}:title: submenu`,
+        back: (title: string) => $localize`:@@nb.menu.back:Back to ${title}:title:`
     }))
 
     readonly menuItem = input.required<NbMenuItem>()
@@ -279,6 +286,11 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     /** Whether the item is in a menu in `menu` mode. */
     protected menuMode(): boolean {
         return this.menu?.mode() === 'menu'
+    }
+
+    /** Whether the item's submenu shows in place of the menu's items, so it doesn't open under the item. */
+    protected drills(): boolean {
+        return !!this.menu?.drills()
     }
 
     /**
@@ -508,6 +520,16 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * `menuitemcheckbox`es and `menuitemradio`s, with a group heading naming the `group` of the items after it, and the
  * keyboard of a menu (see `mode`).
  *
+ * Submenus open under their items by default. With `submenus="drill"` a submenu shows in place of the menu's items,
+ * sliding in from the end, with a row at the top, named by its item's title, to go back, as on phones; a narrow menu,
+ * e.g. a context menu on a phone, then needn't grow to show it. `provideNbMenu({ submenus: 'drill' })` makes it every
+ * menu's default. A platform look of `@liquid-js/lyr-native` may make it context menus' default, as its platform's
+ * popup menus drill in, and may give the row its back icon; a sidebar's or a page's menu opens submenus under their
+ * items unless the app says otherwise.
+ * ```html
+ * <nb-menu [items]="items" submenus="drill" />
+ * ```
+ *
  * With `orientation="horizontal"` the top-level items are in a row, e.g. in the layout header, and their children
  * open in a dropdown below them. One dropdown is open at a time, and it closes when an item in it is picked, on
  * Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown. In the layout header,
@@ -544,6 +566,8 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * menu-text-font-weight:
  * menu-text-line-height:
  * menu-group-text-color:
+ * menu-back-text-align:
+ * menu-back-text-font-weight:
  * menu-item-border-radius:
  * menu-item-padding:
  * menu-header-item-padding:
@@ -621,11 +645,12 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     templateUrl: './menu.component.html',
     // Menu items are plain objects that apps and the menu service change in place.
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NbMenuItemComponent, NgTemplateOutlet],
+    imports: [NbMenuItemComponent, NgTemplateOutlet, NbIconComponent],
     // Its own, which reads the address of the router the menu is under, e.g. a nested one's, rather than the app's.
     providers: [NbMenuInternalService],
     host: {
         '[class.horizontal]': 'horizontal()',
+        '[class.drill]': 'drills()',
         '(document:click)': 'onDocumentClick($event)',
         '(focusout)': 'onFocusOut($event)',
         '(focusin)': 'onFocusIn($event)',
@@ -705,6 +730,44 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
      */
     readonly mode = input<NbMenuMode>('navigation')
 
+    /**
+     * How submenus show: `inline` (default), their items opening under their item; `drill`, their items in place of
+     * the menu's, sliding in, with a row at the top, named by their item's title, to go back; or `flyout`, beside the
+     * menu, which is coming and shows as `drill` for now. Unset, it's `provideNbMenu`'s `submenus`, or in a context menu
+     * a platform look's.
+     * A horizontal menu's dropdowns open under their items whatever it is.
+     *
+     * Drilling in moves the focus to the submenu's first item, and going back to its item. As a submenu that opens
+     * under its item, the item is `expanded` while the menu is drilled into it, and `NbMenuService.onSubmenuToggle()`
+     * tells as the menu drills in and goes back.
+     */
+    readonly submenusInput = input<NbMenuSubmenus | undefined>(undefined, { alias: 'submenus' })
+
+    protected readonly config = injectNbMenuConfig()
+
+    /** How submenus show: the `submenus` input, or the defaults'. */
+    readonly submenus = linkedSignal(() => this.submenusInput() ?? this.config().submenus ?? 'inline')
+
+    /** @internal Whether submenus show in place of the menu's items: `drill`, and `flyout` until it's there. */
+    readonly drills = computed(() => !this.horizontal() && this.submenus() !== 'inline')
+
+    // The item whose submenu shows in place of the menu's items.
+    private readonly drilledInto = signal<NbMenuItem | undefined>(undefined)
+
+    /** The item whose submenu the menu is drilled into, if it still has items to show. */
+    protected readonly drilled = computed(() => {
+        const item = this.drilledInto()
+        return this.drills() && item && !item.hidden && hasVisibleItems(item.children) ? item : undefined
+    })
+
+    /** The items the menu shows at its top: the drilled-into submenu's, or its own. */
+    protected readonly level = computed(() => this.drilled()?.children ?? this.items())
+
+    protected readonly texts = injectNbTexts('menu', () => ({
+        submenu: (title: string) => $localize`:@@nb.menu.submenu:${title}:title: submenu`,
+        back: (title: string) => $localize`:@@nb.menu.back:Back to ${title}:title:`
+    }))
+
     protected readonly horizontal = computed(() => this.orientation() === 'horizontal')
     protected readonly menuMode = computed(() => this.mode() === 'menu')
     protected readonly hasGroups = hasGroups
@@ -735,7 +798,46 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         if (roving && !roving.hidden && !roving.disabled) {
             return roving === item
         }
-        return item === this.items().find((candidate) => !candidate.hidden && !candidate.divider && !candidate.group && !candidate.disabled)
+        return item === this.level().find((candidate) => !candidate.hidden && !candidate.divider && !candidate.group && !candidate.disabled)
+    }
+
+    /**
+     * Shows an item's submenu in place of the menu's items, sliding in, and focuses its first item. The item is
+     * `expanded` meanwhile, and `NbMenuService.onSubmenuToggle()` tells of it, as of a submenu opening under its item.
+     */
+    drillInto(item: NbMenuItem) {
+        item.expanded = true
+        this.menuInternalService.submenuToggle(item, this.tag())
+        this.drilledInto.set(item)
+        this.slideLevel(true, () => this.focus(this.levelLinks()[0]))
+    }
+
+    /** Goes back from the submenu the menu is drilled into, its item no longer `expanded`, and focuses its item. */
+    drillBack() {
+        const from = this.drilled()
+        if (!from) {
+            return
+        }
+        from.expanded = false
+        this.menuInternalService.submenuToggle(from, this.tag())
+        this.drilledInto.set(from.parent)
+        this.slideLevel(false, () => {
+            const element = [...this.elementRef.nativeElement.querySelectorAll('.menu-item')].find(
+                (candidate) => this.itemComponents.get(candidate)?.menuItem() === from
+            )
+            this.focus(element?.querySelector<HTMLElement>(':scope > a, :scope > .menu-item-row > a') ?? undefined)
+        })
+    }
+
+    constructor() {
+        // A menu that goes while drilled in, e.g. a context menu that closes, opens at its top next time: its items
+        // shouldn't stay `expanded` meanwhile.
+        this.destroyRef.onDestroy(() => {
+            for (let item = this.drilled(); item?.expanded; item = item.parent) {
+                item.expanded = false
+                this.menuInternalService.submenuToggle(item, this.tag())
+            }
+        })
     }
 
     ngOnInit() {
@@ -817,6 +919,10 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         if (item.disabled || this.parent?.submenuToggle(item) === false) {
             return
         }
+        if (this.drills()) {
+            this.drillInto(item)
+            return
+        }
         if (this.horizontal() && this.items().includes(item)) {
             this.closeDropdowns(item)
         }
@@ -879,20 +985,21 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         }
     }
 
-    /** @internal The keys of a menu in `menu` mode (see `mode`). */
+    /** @internal The keys of a menu in `menu` mode (see `mode`), and going back from a submenu it drilled into. */
     onKeydown(event: KeyboardEvent) {
         const element = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>(MENU_ITEMS) : null
-        const item = this.itemOf(element)
         const handled = event.defaultPrevented && event.key !== 'Enter' && event.key !== ' '
-        if (!this.menuMode() || !element || !item || isComposing(event) || handled) {
+        if (!this.menuMode() || !element || !this.elementRef.nativeElement.contains(element) || isComposing(event) || handled) {
             return
         }
+        // The item, or none for the row that goes back.
+        const item = this.itemOf(element)
         const rtl = this.directionService.isRtl()
         const forward = rtl ? 'ArrowLeft' : 'ArrowRight'
         const backward = rtl ? 'ArrowRight' : 'ArrowLeft'
         const items = this.keyboardItems()
         const index = items.indexOf(element)
-        const menuItem = item.menuItem()
+        const menuItem = item?.menuItem()
         switch (event.key) {
             case 'ArrowDown':
             case 'ArrowUp': {
@@ -907,29 +1014,33 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
                 this.focus(items.at(-1))
                 break
             case forward:
-                if (item.hasToggle() && !menuItem.disabled) {
-                    if (!menuItem.expanded) {
+                if (item && menuItem && item.hasToggle() && !menuItem.disabled) {
+                    if (this.drills()) {
                         this.onToggleSubMenu(menuItem)
+                    } else {
+                        if (!menuItem.expanded) {
+                            this.onToggleSubMenu(menuItem)
+                        }
+                        this.focusFirstChild(item)
                     }
-                    this.focusFirstChild(item)
                 }
                 break
             case backward:
-                if (item.hasToggle() && menuItem.expanded) {
+                if (item && menuItem && !this.drills() && item.hasToggle() && menuItem.expanded) {
                     this.onToggleSubMenu(menuItem)
-                } else {
-                    this.closeParent(item)
+                } else if (!this.goBack(item)) {
+                    return
                 }
                 break
             case 'Escape':
-                if (!this.closeParent(item)) {
+                if (!this.goBack(item)) {
                     return
                 }
                 break
             case 'Enter':
             case ' ':
                 // The item handled it, e.g. opening its submenu, which then takes the focus to its first item.
-                if (item.hasToggle() && menuItem.expanded && !menuItem.link && !menuItem.url) {
+                if (item && menuItem && !this.drills() && item.hasToggle() && menuItem.expanded && !menuItem.link && !menuItem.url) {
                     this.focusFirstChild(item)
                 } else if (event.key === ' ' && !event.defaultPrevented) {
                     element.click()
@@ -944,6 +1055,15 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
                 }
         }
         event.preventDefault()
+    }
+
+    /** Goes back a level from an item: out of the submenu it drilled into, or closes the one it's in; whether it did. */
+    protected goBack(item?: NbMenuItemComponent): boolean {
+        if (this.drilled()) {
+            this.drillBack()
+            return true
+        }
+        return !!item && this.closeParent(item)
     }
 
     /** @internal Closes the open dropdown and focuses its item; then Escape closes nothing else, e.g. a popover. */
@@ -1088,7 +1208,35 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         return true
     }
 
+    /**
+     * Once the new level has rendered, slides it in from the end going in, or from the start going back, mirrored in
+     * RTL; then calls `done`, e.g. to move the focus.
+     */
+    protected slideLevel(forward: boolean, done: () => void) {
+        this.cd.markForCheck()
+        afterNextRender(() => {
+            const list = this.elementRef.nativeElement.querySelector<HTMLElement>(':scope > .menu-items')
+            if (list && typeof list.animate === 'function' && !prefersReducedMotion()) {
+                const end = this.directionService.isRtl() ? -1 : 1
+                const from = `translateX(${(forward ? end : -end) * 33}%)`
+                list.animate([{ transform: from, opacity: 0 }, { transform: 'none', opacity: 1 }], {
+                    duration: DRILL_DURATION,
+                    easing: 'cubic-bezier(0.2, 0, 0, 1)'
+                })
+            }
+            done()
+        }, { injector: this.injector })
+    }
+
+    /** The links of the items the menu shows, but not disabled ones or the row that goes back. */
+    protected levelLinks(): HTMLElement[] {
+        return [...this.elementRef.nativeElement.querySelectorAll<HTMLElement>('.menu-item a')].filter(
+            (element) => !element.classList.contains('menu-back-link') && element.getAttribute('aria-disabled') !== 'true'
+        )
+    }
+
     protected collapseAll() {
+        this.drilledInto.set(undefined)
         this.menuInternalService.collapseAll(this.items(), this.tag())
         this.cd.markForCheck()
     }

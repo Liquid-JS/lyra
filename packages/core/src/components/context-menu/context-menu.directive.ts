@@ -78,6 +78,10 @@ const FIRST_ITEM = ':is([role="menuitem"], [role="menuitemcheckbox"], [role="men
  * with the focus back on the host; the arrow towards the end opens a submenu and the one towards the start closes it;
  * Escape closes one level, and the menu at the top; Tab closes it, the focus going on from the host.
  *
+ * An item's `children` open under it, or, with `provideNbMenu({ submenus: 'drill' })` or a platform look that drills
+ * into context menus' submenus, in place of the menu's items, with a row at the top to go back, so the menu needn't
+ * grow on a phone.
+ *
  * Items are `NbMenuItem`s, as in `nb-menu`: e.g. a `shortcut` shows an item's keyboard shortcut at its end, which the
  * app binds, with `keyShortcuts` for assistive tech:
  *

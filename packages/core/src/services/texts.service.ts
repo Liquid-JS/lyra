@@ -84,6 +84,8 @@ export interface NbTexts {
     menu: {
     /** Names the button that opens and closes the submenu of an item with its own page, given the item's title. */
         submenu: (title: string) => string
+        /** Names the row that goes back from a submenu that drills in, given its item's title. */
+        back: (title: string) => string
     }
     table: {
     /** Names the checkbox that selects all rows of a table's page. */
