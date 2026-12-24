@@ -1,0 +1,780 @@
+// The Windows look: its themes, light and dark, and the structure CSS no theme variable covers. Windows 11's own apps
+// (Settings, File Explorer) and WinUI 3's theme resources are the reference: Mica under everything, cards with a
+// hairline stroke, 4px controls on 8px surfaces, 32px controls, Segoe UI's type ramp, the accent on what's on or
+// primary, and WinUI's 83/167/250ms motion.
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "sass:string";
+@use "@liquid-js/lyr-core/styles/theming" as theming;
+@use "looks";
+@use "windows/colors";
+@use "windows/structure";
+@use "shared-structure";
+
+/// Windows' system font, as a page can name it: Segoe UI Variable where Windows 11 has it, Segoe UI before it, and the
+/// system's own font elsewhere.
+$system-font: ("Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif);
+
+/// The optical size Windows uses for titles, for headings when the brand has no `display-font`.
+$display-font: string.unquote('"Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif');
+
+/// The type roles in the display face, Segoe UI Variable Display or the brand's `display-font`, unless the brand's
+/// `display-font-on` names others: the type ramp's titles, which Windows sets in Segoe UI Variable Display, Title Large
+/// (`display`), Title (`heading-1`, the page title) and Subtitle (`heading-2`). Smaller headings are Body Large and
+/// Body Strong, in the text face.
+$display-font-on: (display, heading-1, heading-2);
+
+/// The surfaces that can carry the brand's colour, as `$brand`'s `brand-surfaces`:
+/// - `header`: the title bar, as Windows shows the accent there with "Show accent colour on title bars" on;
+/// - `backdrop`: the window's backdrop, under the header, the sidebar and the page, tinted by the brand as Mica is by
+///   the wallpaper.
+$brand-surfaces: (header, backdrop);
+
+/// The Windows look's theme, to register over Lyra's `default` theme for `$scheme: light` or its `dark` theme for
+/// `$scheme: dark`: `look: windows` with WinUI's neutrals, sizes, type and motion, and the brand's colour where Windows
+/// puts the accent, from `$brand` (see `looks.$brand-keys`, and `$brand-surfaces` for its surfaces).
+///
+/// `$accent` is the accent for this scheme as it is, e.g. a designer's own dark accent, instead of the one the look
+/// derives from the brand's colour (in dark, a lighter shade of it). Every part that shows the accent reads it from the
+/// theme's `color-primary-default`, its states mixed from it, so an app can also set that variable itself.
+///
+/// ```scss
+/// $nb-themes: nb-register-theme(windows.nb-windows-theme($brand), windows, default);
+/// $nb-themes: nb-register-theme(windows.nb-windows-theme($brand, dark), windows-dark, dark);
+/// ```
+@function nb-windows-theme($brand: (), $scheme: light, $accent: null) {
+    @if not list.index((light, dark), $scheme) {
+        @error "nb-windows-theme: `$scheme` is `light` or `dark`; got `#{$scheme}`.";
+    }
+    $brand: looks.nb-brand($brand);
+    @each $surface in map.get($brand, brand-surfaces) {
+        @if not list.index($brand-surfaces, $surface) {
+            @error "nb-windows-theme: `#{$surface}` isn't a brand surface of the Windows look; they are #{list.join($brand-surfaces, (), $separator: comma)}.";
+        }
+    }
+    @if $accent and meta.type-of($accent) != "color" {
+        @error "nb-windows-theme: `$accent` is a colour; got `#{meta.inspect($accent)}`.";
+    }
+    @return looks.nb-look-theme(
+        windows,
+        $brand,
+        $system-font,
+        map.merge(-shared($brand), -colors($brand, $scheme, $accent)),
+        $display-font-on: $display-font-on
+    );
+}
+
+/// The Windows look's structure CSS, for the enabled themes whose `look` is `windows`; include it after `nb-install`.
+/// It draws what no theme variable says, e.g. settings-card rows, the navigation pane's selection pill, the darker
+/// bottom edge of controls, acrylic flyouts and the content dialog's footer band.
+@mixin nb-windows-look() {
+    @include looks.nb-for-look(windows) {
+        @include structure.nb-windows-structure;
+        @include shared-structure.first-line-boxes;
+    }
+}
+
+/// What both schemes share: type, sizes, shapes and motion.
+@function -shared($brand) {
+    $theme: (
+        // Type: Segoe UI's ramp. Caption 12/16, Body 14/20, Body Strong 14/20 semibold, Body Large 18/24, Subtitle 20/28,
+        // Title 28/36, Title Large 40/52; titles are semibold, never bold.
+        text-display-font-size: 2.5rem,
+        text-display-line-height: 3.25rem,
+        text-display-font-weight: 600,
+        text-heading-1-font-size: 1.75rem,
+        text-heading-1-line-height: 2.25rem,
+        text-heading-1-font-weight: 600,
+        text-heading-2-font-size: 1.25rem,
+        text-heading-2-line-height: 1.75rem,
+        text-heading-2-font-weight: 600,
+        text-heading-3-font-size: 1.125rem,
+        text-heading-3-line-height: 1.5rem,
+        text-heading-3-font-weight: 600,
+        text-heading-4-font-size: 1rem,
+        text-heading-4-line-height: 1.375rem,
+        text-heading-4-font-weight: 600,
+        text-heading-5-font-size: 0.875rem,
+        text-heading-5-line-height: 1.25rem,
+        text-heading-5-font-weight: 600,
+        text-heading-6-font-size: 0.875rem,
+        text-heading-6-line-height: 1.25rem,
+        text-heading-6-font-weight: 600,
+        text-subtitle-font-size: 0.875rem,
+        text-subtitle-line-height: 1.25rem,
+        text-subtitle-font-weight: 600,
+        text-subtitle-2-font-size: 0.875rem,
+        text-subtitle-2-line-height: 1.25rem,
+        text-subtitle-2-font-weight: 600,
+        text-paragraph-font-size: 0.875rem,
+        text-paragraph-line-height: 1.25rem,
+        text-paragraph-2-font-size: 0.75rem,
+        text-paragraph-2-line-height: 1rem,
+        text-label-font-size: 0.875rem,
+        text-label-font-weight: 400,
+        text-label-line-height: 1.25rem,
+        text-caption-font-size: 0.75rem,
+        text-caption-line-height: 1rem,
+        text-caption-2-font-size: 0.75rem,
+        text-caption-2-line-height: 1rem,
+        text-button-font-weight: 400,
+        // Shapes: ControlCornerRadius 4px on controls and what's in the page, cards too; OverlayCornerRadius 8px on
+        // flyouts and dialogs.
+        border-radius: 0.25rem,
+        card-border-radius: 0.25rem,
+        context-menu-border-radius: 0.5rem,
+        popover-border-radius: 0.5rem,
+        option-list-border-radius: 0.5rem,
+        datepicker-border-radius: 0.5rem,
+        toastr-border-radius: 0.5rem,
+        checkbox-border-radius: 0.25rem,
+        button-text-transform: none,
+        button-tiny-icon-offset: 0.375rem,
+        button-small-icon-offset: 0.5rem,
+        button-medium-icon-offset: 0.625rem,
+        button-large-icon-offset: 0.75rem,
+        button-giant-icon-offset: 0.75rem,
+        input-medium-text-font-weight: 400,
+        input-medium-placeholder-text-font-weight: 400,
+        select-medium-text-font-weight: 400,
+        select-medium-placeholder-text-font-weight: 400,
+        option-medium-text-font-weight: 400,
+        option-list-border-width: 1px,
+        badge-text-font-size: 0.75rem,
+        badge-text-line-height: 1rem,
+        // A field as wide at small, WinUI's standard size, as Lyra's is at medium.
+        input-small-width: 13rem,
+        // Check boxes and radios are 20px, switches 40×20 with a 12px knob; their labels are Body text, 8px away.
+        checkbox-medium-text-font-weight: 400,
+        checkbox-text-space: 0.5rem,
+        radio-medium-text-font-weight: 400,
+        radio-text-padding: 0.5rem,
+        radio-label-end-padding: 1.5rem,
+        // ToggleSwitch: 40×20 with its 1px border, which the width and height don't count; the knob's 16px box draws a
+        // 12px knob, 4px inside the edge.
+        toggle-medium-switcher-icon-size: 0,
+        toggle-border-width: 1px,
+        toggle-medium-text-font-weight: 400,
+        // Tags read as small labels, not buttons.
+        tag-text-transform: none,
+        tag-tiny-text-font-weight: 400,
+        tag-small-text-font-weight: 400,
+        tag-medium-text-font-weight: 400,
+        tag-large-text-font-weight: 400,
+        tag-giant-text-font-weight: 400,
+        // Tabs: SelectorBar's, Body text in sentence case with a short pill under the selected one.
+        tabset-tab-text-transform: none,
+        tabset-tab-text-font-weight: 400,
+        tabset-tab-text-font-size: 0.875rem,
+        tabset-tab-padding: 0.75rem,
+        tabset-tab-underline-width: 0.1875rem,
+        tabset-content-padding: 1rem 0,
+        route-tabset-tab-text-transform: none,
+        route-tabset-tab-text-font-weight: 400,
+        route-tabset-tab-text-font-size: 0.875rem,
+        route-tabset-tab-padding: 0.75rem,
+        route-tabset-tab-underline-width: 0.1875rem,
+        route-tabset-bar-tab-text-font-weight: 400,
+        // The window: a 48px title bar and a 280px navigation pane on Mica, the page beside it.
+        header-height: 3rem,
+        header-padding: 0 1rem,
+        header-shadow: none,
+        header-text-font-size: 0.875rem,
+        header-text-line-height: 1.25rem,
+        sidebar-width: 17.5rem,
+        sidebar-width-compact: 3rem,
+        sidebar-padding: 0.25rem 0.75rem,
+        sidebar-shadow: none,
+        sidebar-header-height: auto,
+        sidebar-header-divider-width: 0,
+        sidebar-footer-height: auto,
+        footer-shadow: none,
+        layout-padding: 0.5rem 2.5rem 2.5rem 1.5rem,
+        layout-medium-padding: 0.5rem 1.5rem 2rem,
+        layout-small-padding: 0.5rem 1rem 1.5rem,
+        // Page titles: Title, 28/36 semibold.
+        page-header-title-text-font-family: text-heading-1-font-family,
+        page-header-title-text-font-size: text-heading-1-font-size,
+        page-header-title-text-font-weight: text-heading-1-font-weight,
+        page-header-title-text-line-height: text-heading-1-line-height,
+        // NavigationView's items: 36px, Body text, a 16px icon 12px before the label.
+        menu-text-font-size: 0.875rem,
+        menu-text-font-weight: 400,
+        menu-text-line-height: 1.25rem,
+        menu-item-padding: 0.5rem 0.75rem,
+        menu-item-border-radius: 0.25rem,
+        menu-item-icon-width: 1rem,
+        menu-item-icon-end-margin: 0.75rem,
+        menu-item-selected-indicator-width: 0.1875rem,
+        menu-item-divider-width: 0,
+        menu-divider-margin: 0.25rem 0,
+        menu-dropdown-padding: 0.25rem,
+        // A menu item's keyboard accelerator, as MenuFlyoutItem's: Caption, 24px after the label, at the end.
+        menu-item-shortcut-text-font-size: text-caption-font-size,
+        menu-item-shortcut-text-font-weight: text-caption-font-weight,
+        menu-item-shortcut-start-margin: 1.5rem,
+        // Cards: SettingsCard's padding, a hairline and no shadow.
+        card-padding: 1rem,
+        card-shadow: none,
+        card-header-text-font-size: 0.875rem,
+        card-header-text-line-height: 1.25rem,
+        // Lists: ListView's rows, Body text with a Caption line under it.
+        list-item-padding: 0.75rem,
+        list-item-padding-inline: 1rem,
+        list-card-edge-padding: 1rem,
+        list-item-gap: 0.75rem,
+        list-item-title-font-weight: 400,
+        list-item-title-font-size: 0.875rem,
+        list-item-title-line-height: 1.25rem,
+        // PersonPicture: 32px with semibold initials.
+        user-medium-width: 2rem,
+        user-medium-height: 2rem,
+        user-medium-initials-text-font-size: 0.75rem,
+        user-medium-initials-text-line-height: 1rem,
+        user-initials-text-font-weight: 600,
+        user-picture-box-border-width: 0,
+        user-small-width: 1.5rem,
+        user-small-height: 1.5rem,
+        user-small-initials-text-font-size: 0.625rem,
+        // Progress: ProgressBar's rounded line, and ProgressRing's round ends.
+        progress-bar-border-radius: 0.125rem,
+        // ProgressBar's 3px indicator (ProgressBarMinHeight) at small, the look's control size; the steps around it.
+        progress-bar-tiny-line-thickness: 0.125rem,
+        progress-bar-small-line-thickness: 0.1875rem,
+        progress-bar-medium-line-thickness: 0.25rem,
+        // BreadcrumbBar: Body text, every item in the primary text colour, the current one too, a 12px chevron between
+        // them, 2px either side of it; an item only lightens under the pointer.
+        breadcrumbs-gap: 0.25rem,
+        breadcrumbs-text-font-family: text-paragraph-font-family,
+        breadcrumbs-text-font-size: text-paragraph-font-size,
+        breadcrumbs-text-font-weight: text-paragraph-font-weight,
+        breadcrumbs-text-line-height: text-paragraph-line-height,
+        breadcrumbs-text-color: text-basic-color,
+        breadcrumbs-link-text-color: text-basic-color,
+        breadcrumbs-link-hover-text-color: text-hint-color,
+        breadcrumbs-current-text-color: text-basic-color,
+        breadcrumbs-separator-text-color: text-basic-color,
+        breadcrumbs-separator-icon-size: 0.75rem,
+        // Expander: each item a card of its own, 4px apart, its header in Body text, its content 16px inside, on the
+        // card's secondary fill under the header.
+        accordion-border-radius: 0.25rem,
+        accordion-padding: 1rem,
+        accordion-header-text-font-family: text-paragraph-font-family,
+        accordion-header-text-font-size: text-paragraph-font-size,
+        accordion-header-text-font-weight: text-paragraph-font-weight,
+        accordion-header-text-line-height: text-paragraph-line-height,
+        // The content layer's top-start corner, beside the navigation pane: OverlayCornerRadius.
+        windows-content-layer-border-radius: 0.5rem,
+        progress-bar-ring-line-cap: round,
+        // Forms: each control's header above it, 8px away, and 12px between one control and the next header, as
+        // Windows spaces a control from its header and content areas from each other.
+        label-margin: 0 0 0.5rem,
+        form-layout-label-position: top,
+        form-layout-row-gap: 0.75rem,
+        // Empty states: WinUI has none; the title in Subtitle (20/28 semibold), the rest Lyra's.
+        empty-state-title-font-size: text-heading-2-font-size,
+        empty-state-title-font-weight: text-heading-2-font-weight,
+        empty-state-title-line-height: text-heading-2-line-height,
+        // Flyouts and tooltips.
+        popover-padding: 0.75rem 1rem,
+        context-menu-min-width: 10rem,
+        context-menu-max-width: 20rem,
+        tooltip-padding: 0.3125rem 0.5rem,
+        // Alerts as InfoBars: Body text, 48px high on one line, the title semibold (Body Strong). The severity's icon is
+        // a 16px disc, 16px from the start and 14px before the text: Lyra's filled discs fill 20 of their 24px, so 1.2rem
+        // draws them 16px across. Informational ones, and plain ones, are in the accent.
+        alert-padding: 0.875rem 1rem,
+        alert-text-font-size: 0.875rem,
+        alert-text-font-weight: 400,
+        alert-text-line-height: 1.25rem,
+        alert-closable-start-padding: 3rem,
+        alert-title-text-font-weight: 600,
+        alert-icon-size: 1.2rem,
+        alert-icon-gap: 0.675rem,
+        alert-outline-basic-icon-color: color-primary-default,
+        alert-outline-info-icon-color: color-primary-default,
+        tooltip-border-radius: 0.25rem,
+        tooltip-border-width: 1px,
+        // Toasts as app notifications: 364px wide, 12px from the screen's edge, the title over the message, the
+        // actions on a row under them, sliding in from the side.
+        toastr-width: 22.75rem,
+        toastr-margin: 0.75rem,
+        toastr-message-position: below,
+        toastr-actions-position: bottom,
+        toastr-animation: slide,
+        toastr-padding: 1rem,
+        toastr-text-font-size: 0.875rem,
+        toastr-text-line-height: 1.25rem,
+        toastr-title-text-font-size: 0.875rem,
+        toastr-title-text-line-height: 1.25rem,
+        toastr-title-text-font-weight: 600,
+        // The status's 16px icon, an InfoBar's, 12px from the text and not in a box of its own.
+        toastr-icon-size: 1rem,
+        toastr-icon-container-size: 0,
+        toastr-icon-gap: 0.75rem,
+        // The calendar flyout: CalendarView's round days.
+        calendar-cell-border-radius: 50%,
+        calendar-text-font-weight: 400,
+        calendar-navigation-title-text-font-weight: 600,
+        calendar-cell-active-text-font-weight: 400,
+        calendar-cell-hover-text-font-weight: 400,
+        calendar-cell-selected-text-font-weight: 400,
+        calendar-cell-today-text-font-weight: 600,
+        calendar-weekday-divider-width: 0,
+        // Focus: the system's 2px focus rectangle, never a fill.
+        outline-width: 0.125rem,
+        button-outline-focus-inset-shadow-color: transparent,
+        button-ghost-focus-inset-shadow-color: transparent,
+        // Motion: WinUI's 83/167/250ms, Fast Out Slow In to enter, Slow Out Fast In to leave.
+        state-transition-duration: 83ms,
+        state-transition-timing-function: linear,
+        overlay-backdrop-transition-duration: 167ms,
+        overlay-enter-animation-duration: 167ms,
+        overlay-enter-animation-timing-function: cubic-bezier(0, 0, 0, 1),
+        overlay-leave-animation-duration: 83ms,
+        overlay-leave-animation-timing-function: linear,
+        overlay-hidden-transform: translateY(-0.5rem),
+        dialog-enter-animation-duration: 250ms,
+        dialog-enter-animation-timing-function: cubic-bezier(0, 0, 0, 1),
+        dialog-leave-animation-duration: 167ms,
+        dialog-leave-animation-timing-function: cubic-bezier(1, 0, 1, 1),
+        dialog-hidden-transform: scale(1.05),
+        toastr-enter-animation-duration: 250ms,
+        toastr-enter-animation-timing-function: cubic-bezier(0, 0, 0, 1),
+        toastr-leave-animation-duration: 167ms,
+        toastr-leave-animation-timing-function: cubic-bezier(1, 0, 1, 1),
+        tooltip-enter-animation-duration: 83ms,
+        tooltip-leave-animation-duration: 83ms,
+        // Drill in: the new page grows into place as the old one fades.
+        page-transition: zoom,
+        page-transition-duration: 250ms,
+        page-transition-easing: cubic-bezier(0, 0, 0, 1),
+        page-transition-fade-duration: 83ms,
+        page-transition-zoom-scale: 0.94,
+    );
+
+    // Sizes: WinUI's standard controls, 32px tall with Body text and 11px of padding inside the stroke, at small, and
+    // the other sizes a step smaller or larger as Lyra's are, so medium is as tall as Lyra's; checkboxes and radios
+    // 20px and switches 40×20 at small. A list's rows are WinUI's 32px at small.
+    $theme: map.merge(
+        $theme,
+        looks.nb-look-sizes(
+            $heights: (24, 32, 40, 48, 56),
+            $insets: (9, 12, 15, 15, 18),
+            $text: (12, 14, 16, 16, 18),
+            $lines: (16, 20, 22, 22, 24),
+            $icons: (12, 16, 20, 20, 24),
+            $regular: small
+        )
+    );
+    $theme: map.merge(
+        $theme,
+        (
+            option-tiny-padding: 0.25rem,
+            option-small-padding: 0.375rem,
+            option-medium-padding: 0.5625rem,
+            option-large-padding: 0.8125rem,
+            option-giant-padding: 1rem,
+        )
+    );
+    $theme: map.merge($theme, looks.nb-sized-controls($checkbox: 25, $radio: 25, $toggle: (48, 25, 22)));
+    $theme: map.merge($theme, looks.nb-compact-tags());
+
+    // Titles in Segoe UI's display size, unless the brand has a display face of its own.
+    @if not map.get($brand, display-font) {
+        $theme: map.set($theme, font-family-secondary, $display-font);
+    }
+    @return $theme;
+}
+
+/// The colours of `$scheme`: WinUI's neutrals and status colours, the brand's accent, and the brand surfaces.
+@function -colors($brand, $scheme, $own-accent: null) {
+    $c: map.get(colors.$schemes, $scheme);
+    $accent: colors.accent($scheme, map.get($brand, primary), $own-accent);
+
+    // The accent is set once, as `color-primary-default`; everything else names it, and its states mix it with the
+    // window's colour, as WinUI's secondary and tertiary accent fills are it at 90% and 80% over the window.
+    $fill: color-primary-default;
+    $hover: string.unquote("color-mix(in srgb, var(--color-primary-default) 90%, #{map.get($c, base)})");
+    $pressed: string.unquote("color-mix(in srgb, var(--color-primary-default) 80%, #{map.get($c, base)})");
+    $on: text-control-primary-color;
+    $accent-text: text-primary-color;
+    $text: map.get($c, text);
+    $hint: map.get($c, text-secondary);
+    $disabled: map.get($c, text-disabled);
+    $surfaces: map.get($brand, brand-surfaces);
+
+    // The window's backdrop: Mica's base, tinted by the brand where it's a brand surface.
+    $backdrop: map.get($c, base);
+    @if list.index($surfaces, backdrop) {
+        $backdrop: colors.over(map.get($brand, primary), $backdrop, 6%);
+    }
+
+    $theme: map.merge(
+        -status-palettes($c, $scheme, map.get($accent, fill)),
+        (
+            // Accent: the brand's colour as WinUI's AccentFillColorDefault, at 90% under the pointer and 80% pressed.
+            color-primary-default: map.get($accent, fill),
+            color-primary-focus: $fill,
+            color-primary-hover: $hover,
+            color-primary-active: $pressed,
+            color-primary-default-border: $fill,
+            color-primary-focus-border: $fill,
+            color-primary-hover-border: $hover,
+            color-primary-active-border: $pressed,
+            color-primary-disabled: map.get($c, control-strong-stroke-disabled),
+            color-primary-disabled-border: transparent,
+            text-control-primary-color: map.get($accent, on),
+            text-primary-color: map.get($accent, text),
+            text-primary-focus-color: $accent-text,
+            text-primary-hover-color: $accent-text,
+            text-primary-active-color: $accent-text,
+            // Neutrals: cards on Mica.
+            background-basic-color-1: map.get($c, card),
+            background-basic-color-2: map.get($c, card-hover),
+            background-basic-color-3: $backdrop,
+            background-basic-color-4: map.get($c, card-pressed),
+            border-basic-color-1: map.get($c, card),
+            border-basic-color-2: map.get($c, card-stroke),
+            border-basic-color-3: map.get($c, card-stroke),
+            border-basic-color-4: map.get($c, card-stroke),
+            border-basic-color-5: map.get($c, control-strong-stroke),
+            text-basic-color: $text,
+            text-heading-color: $text,
+            text-hint-color: $hint,
+            text-label-color: $text,
+            text-disabled-color: $disabled,
+            divider-color: map.get($c, divider),
+            shadow: map.get($c, flyout-shadow),
+            outline-color: map.get($c, focus-outer),
+            link-outline-color: map.get($c, subtle-hover),
+            scrollbar-color: map.get($c, control-strong-stroke),
+            scrollbar-background-color: transparent,
+            scrollbar-width: 0.375rem,
+            overlay-backdrop-background-color: map.get($c, smoke),
+            color-basic-transparent-100: map.get($c, subtle-pressed),
+            color-basic-transparent-200: map.get($c, subtle-hover),
+            color-basic-transparent-300: map.get($c, control-alt-hover),
+            color-basic-transparent-400: map.get($c, control-alt-pressed),
+            color-basic-transparent-500: map.get($c, control-stroke-bottom),
+            color-basic-transparent-600: $disabled,
+            // The window, on Mica.
+            layout-background-color: $backdrop,
+            header-background-color: $backdrop,
+            header-text-color: $text,
+            sidebar-background-color: $backdrop,
+            footer-background-color: $backdrop,
+            footer-divider-color: map.get($c, divider),
+            // The content layer, the page beside the navigation pane and under the title bar, as a NavigationView's:
+            // LayerFillColorDefault over the backdrop, solid so a page that moves isn't see-through, edged with
+            // CardStrokeColorDefault.
+            windows-content-layer-background-color: colors.over(map.get($c, layer), $backdrop, map.get($c, layer-opacity)),
+            windows-content-layer-border-color: map.get($c, layer-stroke),
+            // The navigation pane: a subtle fill under the pointer and on the selected item, which has the accent pill.
+            menu-text-color: $text,
+            menu-group-text-color: $hint,
+            menu-item-icon-color: $text,
+            menu-item-hover-text-color: $text,
+            menu-item-hover-background-color: map.get($c, subtle-hover),
+            menu-item-focus-background-color: map.get($c, subtle-hover),
+            menu-item-selected-text-color: $text,
+            menu-item-selected-background-color: map.get($c, subtle-hover),
+            menu-item-selected-indicator-color: $fill,
+            menu-item-checkmark-color: $text,
+            menu-item-shortcut-text-color: $hint,
+            sidebar-menu-item-highlight-color: $fill,
+            // Cards: CardBackgroundFillColorDefault with CardStrokeColorDefault.
+            card-background-color: map.get($c, card),
+            card-border-color: map.get($c, card-stroke),
+            card-hover-background-color: map.get($c, card-hover),
+            card-hover-border-color: map.get($c, card-stroke),
+            card-active-background-color: map.get($c, card-pressed),
+            card-active-border-color: map.get($c, card-stroke),
+            card-filled-background-color: map.get($c, card-hover),
+            card-header-basic-background-color: transparent,
+            card-divider-color: map.get($c, divider),
+            accordion-header-border-color: map.get($c, card-stroke),
+            accordion-header-hover-background-color: map.get($c, card),
+            // Lists: subtle fills under the pointer and pressed.
+            list-item-hover-background-color: map.get($c, subtle-hover),
+            list-item-active-background-color: map.get($c, subtle-pressed),
+            list-item-divider-color: map.get($c, divider),
+            // The selected row, as the navigation pane's: the next fill under the pointer, back to its own pressed.
+            list-item-selected-hover-background-color: map.get($c, subtle-pressed),
+            list-item-selected-active-background-color: map.get($c, subtle-hover),
+            // Standard buttons (filled and outline basic): ControlFillColorDefault and a hairline; the bottom edge is
+            // structure CSS. Subtle buttons (ghost): no fill until the pointer is over them.
+            button-filled-basic-background-color: map.get($c, control),
+            button-filled-basic-border-color: map.get($c, control-stroke),
+            button-filled-basic-text-color: $text,
+            button-filled-basic-focus-background-color: map.get($c, control),
+            button-filled-basic-focus-border-color: map.get($c, control-stroke),
+            button-filled-basic-hover-background-color: map.get($c, control-hover),
+            button-filled-basic-hover-border-color: map.get($c, control-stroke),
+            button-filled-basic-active-background-color: map.get($c, control-pressed),
+            button-filled-basic-active-border-color: map.get($c, control-stroke),
+            button-filled-basic-disabled-background-color: map.get($c, control-disabled),
+            button-filled-basic-disabled-border-color: map.get($c, control-stroke),
+            button-outline-basic-background-color: map.get($c, control),
+            button-outline-basic-border-color: map.get($c, control-stroke),
+            button-outline-basic-text-color: $text,
+            button-outline-basic-focus-background-color: map.get($c, control),
+            button-outline-basic-focus-border-color: map.get($c, control-stroke),
+            button-outline-basic-focus-text-color: $text,
+            button-outline-basic-hover-background-color: map.get($c, control-hover),
+            button-outline-basic-hover-border-color: map.get($c, control-stroke),
+            button-outline-basic-hover-text-color: $text,
+            button-outline-basic-active-background-color: map.get($c, control-pressed),
+            button-outline-basic-active-border-color: map.get($c, control-stroke),
+            button-outline-basic-active-text-color: $hint,
+            button-outline-basic-disabled-background-color: map.get($c, control-disabled),
+            button-outline-basic-disabled-border-color: map.get($c, control-stroke),
+            button-ghost-basic-text-color: $text,
+            button-ghost-basic-focus-background-color: transparent,
+            button-ghost-basic-focus-border-color: transparent,
+            button-ghost-basic-focus-text-color: $text,
+            button-ghost-basic-hover-background-color: map.get($c, subtle-hover),
+            button-ghost-basic-hover-text-color: $text,
+            button-ghost-basic-active-background-color: map.get($c, subtle-pressed),
+            button-ghost-basic-active-text-color: $hint,
+            button-filled-primary-text-color: $on,
+            // Text fields: ControlFillColorDefault, the input-active fill once they have the focus; the strong bottom
+            // edge and the accent line are structure CSS.
+            input-basic-background-color: map.get($c, control),
+            input-basic-border-color: map.get($c, control-stroke),
+            input-basic-hover-background-color: map.get($c, control-hover),
+            input-basic-hover-border-color: map.get($c, control-stroke),
+            input-basic-focus-background-color: map.get($c, control-input-active),
+            input-basic-focus-border-color: map.get($c, control-stroke),
+            input-basic-focus-and-hover-background-color: map.get($c, control-input-active),
+            input-basic-focus-and-hover-border-color: map.get($c, control-stroke),
+            input-basic-disabled-background-color: map.get($c, control-disabled),
+            input-basic-disabled-border-color: map.get($c, control-stroke),
+            input-basic-placeholder-text-color: $hint,
+            // Combo boxes: a standard button with a chevron.
+            select-outline-basic-background-color: map.get($c, control),
+            select-outline-basic-border-color: map.get($c, control-stroke),
+            select-outline-basic-icon-color: $hint,
+            select-outline-basic-text-color: $text,
+            select-outline-basic-placeholder-text-color: $hint,
+            select-outline-basic-focus-background-color: map.get($c, control),
+            select-outline-basic-focus-border-color: map.get($c, control-stroke),
+            select-outline-basic-hover-background-color: map.get($c, control-hover),
+            select-outline-basic-hover-border-color: map.get($c, control-stroke),
+            select-outline-basic-focus-and-hover-background-color: map.get($c, control-hover),
+            select-outline-basic-focus-and-hover-border-color: map.get($c, control-stroke),
+            select-outline-basic-disabled-background-color: map.get($c, control-disabled),
+            select-outline-basic-disabled-border-color: map.get($c, control-stroke),
+            select-outline-basic-open-border-color: map.get($c, control-stroke),
+            select-outline-basic-adjacent-border-color: map.get($c, control-stroke),
+            // Flyouts: acrylic, a hairline and the flyout shadow.
+            option-list-background-color: map.get($c, acrylic),
+            option-list-border-color: map.get($c, flyout-stroke),
+            option-list-shadow: map.get($c, flyout-shadow),
+            option-background-color: transparent,
+            option-text-color: $text,
+            option-hover-background-color: map.get($c, subtle-hover),
+            option-hover-text-color: $text,
+            option-focus-background-color: map.get($c, subtle-hover),
+            option-focus-text-color: $text,
+            option-active-background-color: map.get($c, subtle-pressed),
+            option-active-text-color: $text,
+            option-selected-background-color: map.get($c, subtle-hover),
+            option-selected-text-color: $text,
+            option-selected-hover-background-color: map.get($c, subtle-hover),
+            option-selected-hover-text-color: $text,
+            option-selected-focus-background-color: map.get($c, subtle-hover),
+            option-selected-focus-text-color: $text,
+            option-selected-active-background-color: map.get($c, subtle-pressed),
+            option-selected-active-text-color: $text,
+            context-menu-background-color: map.get($c, acrylic),
+            context-menu-border-color: map.get($c, flyout-stroke),
+            context-menu-border-width: 1px,
+            context-menu-shadow: map.get($c, flyout-shadow),
+            popover-background-color: map.get($c, acrylic),
+            popover-border-color: map.get($c, flyout-stroke),
+            popover-shadow: map.get($c, flyout-shadow),
+            datepicker-background-color: map.get($c, acrylic),
+            datepicker-border-color: map.get($c, flyout-stroke),
+            datepicker-border-width: 1px,
+            datepicker-shadow: map.get($c, flyout-shadow),
+            calendar-background-color: transparent,
+            calendar-border-width: 0,
+            calendar-cell-hover-background-color: map.get($c, subtle-hover),
+            calendar-cell-today-background-color: transparent,
+            calendar-cell-today-border-color: $fill,
+            calendar-cell-today-text-color: $accent-text,
+            calendar-cell-today-hover-background-color: map.get($c, subtle-hover),
+            calendar-cell-today-hover-border-color: color-primary-hover,
+            calendar-cell-today-active-background-color: map.get($c, subtle-pressed),
+            calendar-cell-today-active-border-color: color-primary-active,
+            tooltip-background-color: map.get($c, acrylic-solid),
+            tooltip-border-color: map.get($c, flyout-stroke),
+            tooltip-text-color: $text,
+            toastr-shadow: map.get($c, flyout-shadow),
+            // Check boxes, radios and switches: ControlAltFillColor with a strong stroke while off, the accent once on.
+            checkbox-basic-background-color: map.get($c, control-alt),
+            checkbox-basic-border-color: map.get($c, control-strong-stroke),
+            checkbox-basic-hover-background-color: map.get($c, control-alt-hover),
+            checkbox-basic-hover-border-color: map.get($c, control-strong-stroke),
+            checkbox-basic-focus-background-color: map.get($c, control-alt),
+            checkbox-basic-focus-border-color: map.get($c, control-strong-stroke),
+            checkbox-basic-active-background-color: map.get($c, control-alt-pressed),
+            checkbox-basic-active-border-color: map.get($c, control-strong-stroke),
+            checkbox-basic-checked-checkmark-color: $on,
+            checkbox-basic-indeterminate-checkmark-color: $on,
+            checkbox-basic-text-color: $text,
+            radio-basic-background-color: map.get($c, control-alt),
+            radio-basic-border-color: map.get($c, control-strong-stroke),
+            radio-basic-hover-background-color: map.get($c, control-alt-hover),
+            radio-basic-hover-border-color: map.get($c, control-strong-stroke),
+            radio-basic-focus-background-color: map.get($c, control-alt),
+            radio-basic-focus-border-color: map.get($c, control-strong-stroke),
+            radio-basic-active-background-color: map.get($c, control-alt-pressed),
+            radio-basic-active-border-color: map.get($c, control-strong-stroke),
+            radio-basic-checked-background-color: $fill,
+            radio-basic-checked-border-color: $fill,
+            radio-basic-inner-circle-color: $on,
+            radio-basic-focus-checked-background-color: $fill,
+            radio-basic-focus-checked-border-color: $fill,
+            radio-basic-focus-inner-circle-color: $on,
+            radio-basic-hover-checked-background-color: color-primary-hover,
+            radio-basic-hover-checked-border-color: color-primary-hover,
+            radio-basic-hover-inner-circle-color: $on,
+            radio-basic-active-checked-background-color: color-primary-active,
+            radio-basic-active-checked-border-color: color-primary-active,
+            radio-basic-active-inner-circle-color: $on,
+            radio-basic-text-color: $text,
+            toggle-basic-background-color: map.get($c, control-alt),
+            toggle-basic-border-color: map.get($c, control-strong-stroke),
+            toggle-basic-hover-background-color: map.get($c, control-alt-hover),
+            toggle-basic-hover-border-color: map.get($c, control-strong-stroke),
+            toggle-basic-focus-background-color: map.get($c, control-alt),
+            toggle-basic-focus-border-color: map.get($c, control-strong-stroke),
+            toggle-basic-active-background-color: map.get($c, control-alt-pressed),
+            toggle-basic-active-border-color: map.get($c, control-strong-stroke),
+            toggle-basic-switcher-background-color: $hint,
+            toggle-basic-checked-switcher-background-color: $on,
+            toggle-basic-checked-switcher-checkmark-color: $fill,
+            toggle-basic-text-color: $text,
+            // Segmented groups: a recessed track with the selected item raised on it.
+            button-group-segmented-background-color: map.get($c, control-alt),
+            button-group-segmented-thumb-background-color: map.get($c, surface),
+            button-group-segmented-thumb-shadow: (0 0 0 1px map.get($c, control-stroke), 0 1px 0 map.get($c, control-stroke-bottom)),
+            button-group-filled-button-basic-text-color: $hint,
+            button-group-filled-basic-divider-color: map.get($c, divider),
+            button-group-ghost-divider-color: map.get($c, divider),
+            // Tabs: secondary text, primary once selected, an accent pill under it and no rule under the row.
+            tabset-tab-text-color: $hint,
+            tabset-tab-selected-text-color: $text,
+            tabset-tab-hover-text-color: $text,
+            tabset-tab-focus-text-color: $text,
+            tabset-tab-selected-underline-color: $fill,
+            tabset-tab-hover-underline-color: transparent,
+            tabset-tab-focus-underline-color: transparent,
+            tabset-divider-color: transparent,
+            route-tabset-tab-text-color: $hint,
+            route-tabset-tab-selected-text-color: $text,
+            route-tabset-tab-hover-text-color: $text,
+            route-tabset-tab-focus-text-color: $text,
+            route-tabset-tab-selected-underline-color: $fill,
+            route-tabset-tab-hover-underline-color: transparent,
+            route-tabset-tab-focus-underline-color: transparent,
+            route-tabset-divider-color: transparent,
+            // PersonPicture: a neutral disc.
+            user-picture-box-background-color: map.get($c, person),
+            user-initials-basic-background-color: map.get($c, person),
+            user-initials-basic-text-color: $text,
+            user-initials-text-color: $text,
+            user-title-text-color: $hint,
+            // Alerts as InfoBars, in the outline appearance: the severity's background, the card's hairline and Body
+            // text; informational ones on the secondary card fill.
+            alert-outline-width: 1px,
+            alert-outline-basic-color: map.get($c, card-stroke),
+            alert-outline-primary-color: map.get($c, card-stroke),
+            alert-outline-info-color: map.get($c, card-stroke),
+            alert-outline-success-color: map.get($c, card-stroke),
+            alert-outline-warning-color: map.get($c, card-stroke),
+            alert-outline-danger-color: map.get($c, card-stroke),
+            alert-outline-basic-background-color: map.get($c, info-background),
+            alert-outline-primary-background-color: map.get($c, info-background),
+            alert-outline-info-background-color: map.get($c, info-background),
+            alert-outline-success-background-color: map.get($c, success-background),
+            alert-outline-warning-background-color: map.get($c, warning-background),
+            alert-outline-danger-background-color: map.get($c, danger-background),
+            // Progress: the accent on a faint track.
+            progress-bar-primary-background-color: map.get($c, control-alt-pressed),
+            progress-bar-primary-filled-background-color: $fill,
+            progress-bar-basic-background-color: map.get($c, control-alt-pressed),
+        )
+    );
+
+    // Toasts: app notifications on the flyout surface whatever their status, which their icon shows in the severity's
+    // colour, as an InfoBar's.
+    $toast-icons: (basic: $fill, control: $fill, primary: $fill, info: color-info-default, success: color-success-default,
+    warning: color-warning-default, danger: color-danger-default);
+    @each $status, $icon in $toast-icons {
+        $theme: map.merge(
+            $theme,
+            (
+                toastr-#{$status}-background-color: map.get($c, acrylic-solid),
+                toastr-#{$status}-border-color: map.get($c, flyout-stroke),
+                toastr-#{$status}-text-color: $text,
+                toastr-icon-#{$status}-background-color: transparent,
+                toastr-icon-#{$status}-color: $icon,
+                toastr-destroyable-#{$status}-hover-background-color: map.get($c, acrylic-solid),
+                toastr-destroyable-#{$status}-hover-border-color: map.get($c, flyout-stroke),
+            )
+        );
+    }
+    @if list.index($surfaces, header) {
+        $theme: map.merge(
+            $theme,
+            (
+                header-background-color: $fill,
+                header-text-color: $on,
+            )
+        );
+    }
+    @return $theme;
+}
+
+/// The status palettes from Windows' own status colours rather than Lyra's: success, caution (`warning`) and critical
+/// (`danger`); informational (`info`) is the accent, `$accent`, as in Windows' InfoBar, its main colours naming the
+/// accent's.
+@function -status-palettes($c, $scheme, $accent) {
+    $bases: (
+        success: map.get($c, success),
+        warning: map.get($c, warning),
+        danger: map.get($c, danger),
+        info: $accent,
+    );
+    $palettes: ();
+    @each $status, $base in $bases {
+        $palettes: map.merge($palettes, theming.nb-status-palette($status, $base));
+
+        // Status text in the status's colour, as WinUI colours it with the status fill, naming it, so an app's own
+        // status palettes reach the text too.
+        $palettes: map.merge(
+            $palettes,
+            (
+                text-#{$status}-color: color-#{$status}-default,
+                text-control-#{$status}-color: colors.on($base),
+            )
+        );
+    }
+
+    // Informational is the accent wherever the accent comes from, e.g. an app's own `color-primary-default`.
+    @return map.merge(
+        $palettes,
+        (
+            color-info-default: color-primary-default,
+            color-info-focus: color-primary-focus,
+            color-info-hover: color-primary-hover,
+            color-info-active: color-primary-active,
+            text-info-color: color-primary-default,
+            text-control-info-color: text-control-primary-color,
+        )
+    );
+}

@@ -1,0 +1,41 @@
+// The Windows look's themes, with and without a brand, light and dark, one with an app's own accent, beside Lyra's own, and its structure CSS.
+@use "sass:map";
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-core/styles/globals";
+@use "@liquid-js/lyr-native/styles/windows";
+
+$brand: (
+    primary: #0f8b8d,
+    display-font: ("Fraunces", serif),
+    brand-surfaces: (header, backdrop),
+);
+
+$nb-themes: nb-register-theme(windows.nb-windows-theme(), windows, default);
+$nb-themes: nb-register-theme(windows.nb-windows-theme((), dark), windows-dark, dark);
+$nb-themes: nb-register-theme(windows.nb-windows-theme($brand), brand, default);
+$nb-themes: nb-register-theme(windows.nb-windows-theme($brand, dark), brand-dark, dark);
+
+// An app's own accent for the dark scheme, which the look takes as it is.
+$nb-themes: nb-register-theme(windows.nb-windows-theme($brand, dark, $accent: #4cc2ff), accent-dark, dark);
+
+// An app's own status colours over the look's.
+$nb-themes: nb-register-theme(
+    map.merge(windows.nb-windows-theme($brand), nb-status-palettes((success: #2e7d32, warning: #b26a00, danger: #c62828))),
+    statuses,
+    default
+);
+
+// An app's own headings, e.g. a display face that's regular at heading 2, which dialog titles don't take.
+$nb-themes: nb-register-theme(
+    map.merge(windows.nb-windows-theme($brand), (text-heading-2-font-size: 1.5rem, text-heading-2-font-weight: 400)),
+    headings,
+    default
+);
+
+// The components whose own styles the look's go with, which specs don't load otherwise.
+@include nb-install {
+    @include globals.nb-theme-components((alert, card, toast, overlay, layout, accordion, breadcrumbs));
+}
+@include windows.nb-windows-look;
