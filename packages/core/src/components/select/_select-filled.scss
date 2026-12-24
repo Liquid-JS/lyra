@@ -14,11 +14,11 @@
             @include nb-ltr(padding-right, nb-theme(select-icon-offset));
             @include nb-rtl(padding-left, nb-theme(select-icon-offset));
 
-            // Chips that wrap onto more rows are as far from its edges as a single row in the middle of it is.
+            // Its tags as a tag input's: the same size, as far from its edges, a row of them in its middle.
             &:has(.select-chips) {
-                $room: calc(nb-theme(control-#{$size}-height) - nb-theme(select-#{$size}-text-line-height));
-
-                padding-block: calc($room / 2 - nb-theme(select-filled-border-width));
+                display: flex;
+                align-items: center;
+                padding-block: nb-theme(tag-list-with-input-#{$size}-padding);
             }
         }
 

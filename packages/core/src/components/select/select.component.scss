@@ -58,17 +58,17 @@
     transform: translateY(-50%) rotate(180deg);
 }
 
-// The label is at least a line tall (see the theme), so a row of tags is centered in it without making the select taller.
+// The tags take the select's width, up to its icon, and wrap onto more rows.
 .select-label-chips {
     display: flex;
+    flex: 1;
     align-items: center;
+    min-width: 0;
 }
 
-// Tags wrap onto more rows; the theme's negative margin lets a single row fit the select's line.
 .select-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
     white-space: normal;
 }
 

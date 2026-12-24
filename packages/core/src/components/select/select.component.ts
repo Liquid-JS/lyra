@@ -133,8 +133,9 @@ export function nbSelectFormFieldControlConfigFactory() {
  * bound to a `boolean` that may be either gives either. See `NbSelectValue`.
  * @stacked-example(Multiple, select/select-multiple.component)
  *
- * With `chips`, a multiple select shows its selected options as tags. The select keeps its background under the
- * pointer while it shows them, as a tag list with an input does, so the tags stay apart from the field:
+ * With `chips`, a multiple select shows its selected options as tags of its own size, as far from its edges and from
+ * each other as a tag list with an input of that size shows them, wrapping onto more rows. The select keeps its
+ * background under the pointer while it shows them, as such a tag list does, so the tags stay apart from the field:
  * @stacked-example(Chips, select/select-chips.component)
  *
  * With `searchable`, the open list has a search input that filters the options by their text, ignoring case and
@@ -239,15 +240,10 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-ghost-background-color:
  * select-ghost-border-color:
  * select-tiny-width:
- * select-tiny-chips-margin:
  * select-small-width:
- * select-small-chips-margin:
  * select-medium-width:
- * select-medium-chips-margin:
  * select-large-width:
- * select-large-chips-margin:
  * select-giant-width:
- * select-giant-chips-margin:
  * select-icon-offset:
  * select-text-font-family:
  * select-placeholder-text-font-family:
@@ -863,12 +859,6 @@ implements AfterViewInit, AfterContentChecked, OnDestroy, ControlValueAccessor, 
     protected readonly activeOptionId = signal<string | undefined>(undefined)
     // Moves the active option without taking focus from the search input.
     protected searchKeyManager?: NbActiveDescendantKeyManager<NbOptionListItem>
-
-    // Tags one size smaller than the select fit in its line, so a row of them doesn't make it taller.
-    protected readonly chipSize = computed<NbComponentSize>(() => {
-        const sizes: NbComponentSize[] = ['tiny', 'tiny', 'small', 'medium', 'large']
-        return sizes[['tiny', 'small', 'medium', 'large', 'giant'].indexOf(this.size())] ?? 'small'
-    })
 
     /**
      * The options' distance from the select, in pixels.

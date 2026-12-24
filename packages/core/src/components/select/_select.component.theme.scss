@@ -62,15 +62,9 @@
     }
 
     @each $size in nb-get-sizes() {
-        // How much taller a tag is than the line, so a row of them fits without making the select taller.
-        nb-select.size-#{$size} {
-            .select-label-chips {
-                min-height: nb-theme(select-#{$size}-text-line-height);
-            }
-
-            .select-chips {
-                margin-block: nb-theme(select-#{$size}-chips-margin);
-            }
+        // Its tags as far apart as a tag list's.
+        nb-select.size-#{$size} .select-chips {
+            gap: calc(2 * #{nb-theme(tag-list-#{$size}-tag-offset)});
         }
 
         nb-select.size-#{$size} {

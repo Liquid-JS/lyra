@@ -29,7 +29,7 @@
         <span class="select-chips">
             @for (option of selectionModel(); track option) {
             <nb-tag [text]="option.content.trim()"
-                [size]="chipSize()" />
+                [size]="size()" />
             }
         </span>
         } @else {
