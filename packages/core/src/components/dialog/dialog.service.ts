@@ -196,6 +196,8 @@ declare const $localize: NbLocalize
  * button takes `confirmAppearance`, the others `cancelAppearance`; a `confirm` response takes `status`, a `destructive`
  * one `destructiveStatus`, the others `cancelStatus`, unless a response gives its own. A response's `action` runs
  * before it resolves, as `confirm`'s does. Each button has the `response-<role>` class, e.g. `response-cancel`.
+ * `stackFrom` stacks the buttons once there are at least that many, as an iOS or macOS alert stacks three or more: the
+ * confirming one on top, Cancel at the bottom, whatever `buttonOrder` says; with fewer, `buttonLayout` applies.
  * @stacked-example(Questions, dialog/dialog-ask.component)
  *
  * ### Anchored dialogs
@@ -338,6 +340,7 @@ export class NbDialogService {
             icon: options.icon,
             buttonOrder: options.buttonOrder,
             buttonLayout: options.buttonLayout,
+            stackFrom: options.stackFrom,
             focusedButton: options.focusedButton,
             responses: [
                 {

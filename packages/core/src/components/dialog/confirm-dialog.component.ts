@@ -1,8 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common'
 import {
+    afterRenderEffect,
     Component,
     computed,
     DestroyRef,
+    ElementRef,
     ErrorHandler,
     inject,
     InjectionToken,
@@ -11,7 +13,8 @@ import {
     Provider,
     Signal,
     signal,
-    TemplateRef
+    TemplateRef,
+    viewChild
 } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { isObservable, lastValueFrom, Observable } from 'rxjs'
@@ -72,16 +75,23 @@ export interface NbConfirmDialogOptions {
      */
     icon?: string | NbIconConfig
     /**
-     * Which button comes first: on the start side, or on top when they're stacked; `cancel-first` (default) or
-     * `confirm-first`. Defaults to the `provideNbConfirmDialog` option.
+     * Which button comes first: on the start side, or on top when `buttonLayout` stacks them; `cancel-first` (default)
+     * or `confirm-first`. Defaults to the `provideNbConfirmDialog` option.
      */
     buttonOrder?: NbConfirmDialogButtonOrder
     /**
-     * How the buttons are laid out: `end`, side by side at the end (default); `fill`, sharing the width, each on a row
-     * of its own when they don't fit; or `stack`, one above the other at full width. Defaults to the
-     * `provideNbConfirmDialog` option.
+     * How the buttons are laid out: `end`, side by side at the end (default); `fill`, sharing the width, all as wide,
+     * each on a row of its own when they don't fit so, the confirming one on top, as stacked; or `stack`, one above the
+     * other at full width. Defaults to the `provideNbConfirmDialog` option.
      */
     buttonLayout?: NbConfirmDialogButtonLayout
+    /**
+     * The number of buttons from which they stack whatever `buttonLayout` says, e.g. `3`, as an iOS alert stacks three
+     * or more: the one that confirms on top, then the others, Cancel at the bottom, whatever `buttonOrder` says. With
+     * fewer, `buttonLayout` and `buttonOrder` apply; unset, the number never stacks them. Defaults to the
+     * `provideNbConfirmDialog` option.
+     */
+    stackFrom?: number
     /**
      * The button that has the focus as the dialog opens, so Enter presses it: `cancel` (default), `confirm`, `auto`
      * (Cancel when confirming is `destructive`, else the confirm button), or `none`, the dialog itself, so Enter presses
@@ -156,6 +166,11 @@ export interface NbAskDialogOptions<T> {
     buttonOrder?: NbConfirmDialogButtonOrder
     /** How the buttons are laid out, as for `confirm`. Defaults to the `provideNbConfirmDialog` option. */
     buttonLayout?: NbConfirmDialogButtonLayout
+    /**
+     * The number of responses from which their buttons stack, as for `confirm`: the confirming one on top, Cancel at
+     * the bottom. Defaults to the `provideNbConfirmDialog` option.
+     */
+    stackFrom?: number
     /**
      * What has the focus as the dialog opens, as for `confirm`: `confirm` is the response that confirms, `cancel` the
      * first `cancel` one. Defaults to the `provideNbConfirmDialog` option.
@@ -237,7 +252,7 @@ export function nbConfirmDialogDefaults(injector: Injector): NbConfirmDialogDefa
           }
         </nb-card-body>
       }
-      <nb-card-footer class="actions" [class]="'layout-' + buttonLayout()">
+      <nb-card-footer #actions class="actions" [class]="'layout-' + layout()" [class.cancel-first]="buttonOrder() === 'cancel-first'">
         @for (response of buttons(); track response) {
           <button
             nbButton
@@ -286,10 +301,26 @@ export function nbConfirmDialogDefaults(injector: Injector): NbConfirmDialogDefa
       gap: 0.5rem;
     }
 
-    /* Each as wide as the widest, filling the row; one that doesn't fit takes a row of its own. */
+    /*
+     * All as wide, sharing the row, where it holds them at the widest one's width, --nb-fill-button-width, which the
+     * component measures, as --nb-fill-width for them all; otherwise each on a row of its own. Each at least as wide
+     * as the widest, so a dialog that's as wide as its content makes room for them side by side.
+     */
     .layout-fill > [nbButton] {
-      flex: 1 1 0;
-      min-width: max-content;
+      flex: 1 1 calc((var(--nb-fill-width, 0px) - 100%) * 999);
+      min-width: var(--nb-fill-button-width, max-content);
+    }
+
+    /* Each at its own width, to measure the widest. */
+    .layout-fill.measuring > [nbButton] {
+      flex: none;
+      width: max-content;
+      min-width: 0;
+    }
+
+    /* Wrapped, the confirming one on top, as alerts stack their buttons: Cancel leads a row, and goes to the bottom. */
+    .layout-fill.cancel-first {
+      flex-wrap: wrap-reverse;
     }
 
     .layout-stack {
@@ -314,9 +345,23 @@ export class NbConfirmDialogComponent {
     // The app's defaults over the base ones, e.g. a platform look's.
     protected readonly defaults = computed<NbConfirmDialogDefaults>(() => ({ ...this.baseDefaults?.(), ...this.appDefaults }))
     protected readonly errorHandler = inject(ErrorHandler)
+    protected readonly actions = viewChild.required('actions', { read: ElementRef<HTMLElement> })
 
     constructor() {
-    // Escape dismisses it, unless an action is running; it's for this dialog only, not one it was opened from.
+        // `fill` needs the width its buttons take side by side at the widest one's width, which changes with their
+        // labels and fonts, not with the dialog's width.
+        afterRenderEffect((onCleanup) => {
+            const actions = this.actions().nativeElement
+            if (this.layout() !== 'fill' || !this.buttons().length) {
+                return
+            }
+            this.measureFill(actions)
+            let current = true
+            void actions.ownerDocument.fonts.ready.then(() => current && this.measureFill(actions))
+            onCleanup(() => (current = false))
+        })
+
+        // Escape dismisses it, unless an action is running; it's for this dialog only, not one it was opened from.
         const escape = inject(NbEscapeStack).add(() => this.dismiss())
         inject(DestroyRef).onDestroy(() => escape.remove())
         // As does a click beside it, where it closes on one, e.g. an anchored dialog.
@@ -356,6 +401,12 @@ export class NbConfirmDialogComponent {
     protected readonly buttonOrder = computed(() => this.options().buttonOrder ?? this.defaults().buttonOrder ?? 'cancel-first')
     protected readonly buttonLayout = computed(() => this.options().buttonLayout ?? this.defaults().buttonLayout ?? 'end')
     protected readonly focusedButton = computed(() => this.options().focusedButton ?? this.defaults().focusedButton ?? 'cancel')
+    /** Whether there are enough responses that `stackFrom` stacks them. */
+    protected readonly stackedByCount = computed(() => {
+        const stackFrom = this.options().stackFrom ?? this.defaults().stackFrom
+        return stackFrom !== undefined && this.options().responses.length >= stackFrom
+    })
+    protected readonly layout = computed(() => (this.stackedByCount() ? 'stack' : this.buttonLayout()))
 
     /** The response that confirms: the first `confirm` one, or else the first `destructive` one. */
     protected readonly confirming = computed(() => {
@@ -364,7 +415,10 @@ export class NbConfirmDialogComponent {
     })
     protected readonly cancelling = computed(() => this.options().responses.find(({ role }) => role === 'cancel'))
 
-    /** The responses in their buttons' order: the confirming one, the others as given, then Cancel, or the reverse. */
+    /**
+     * The responses in their buttons' order: the confirming one, the others as given, then Cancel, or the reverse;
+     * stacked by `stackFrom`, always the former, the confirming one on top, as alerts stack their buttons.
+     */
     protected readonly buttons = computed(() => {
         const confirming = this.confirming()
         const responses = this.options().responses
@@ -373,7 +427,7 @@ export class NbConfirmDialogComponent {
             ...responses.filter((response) => response !== confirming && response.role !== 'cancel'),
             ...responses.filter(({ role }) => role === 'cancel')
         ]
-        return this.buttonOrder() === 'confirm-first' ? ordered : ordered.reverse()
+        return this.stackedByCount() || this.buttonOrder() === 'confirm-first' ? ordered : ordered.reverse()
     })
 
     /** The response whose button has the focus as the dialog opens. */
@@ -449,6 +503,18 @@ export class NbConfirmDialogComponent {
         if (!this.busy()) {
             this.dialogRef.close()
         }
+    }
+
+    private measureFill(actions: HTMLElement) {
+        actions.classList.add('measuring')
+        // At their own size, not as the dialog's opening animation scales them.
+        const scale = actions.getBoundingClientRect().width / actions.offsetWidth || 1
+        const widths = [...actions.children].map((button) => button.getBoundingClientRect().width / scale)
+        actions.classList.remove('measuring')
+        const widest = Math.max(0, ...widths)
+        const gap = parseFloat(getComputedStyle(actions).columnGap) || 0
+        actions.style.setProperty('--nb-fill-button-width', `${widest}px`)
+        actions.style.setProperty('--nb-fill-width', `${widths.length * widest + (widths.length - 1) * gap}px`)
     }
 
     protected isTemplate(message: string | TemplateRef<void>): message is TemplateRef<void> {

@@ -295,17 +295,19 @@ describe('NbDialogService.confirm', () => {
                 expect(cancel.width + 8 + confirm.width).toBeCloseTo(contentWidth(), 0)
             })
 
-            it('should give each button a row of its own with fill, where they don\'t fit side by side', async () => {
-                void dialog.confirm({ title: 'Delete?', confirmText: 'Delete everything in this project', buttonLayout: 'fill' })
-                await render()
-                // Narrower than the two buttons side by side.
-                const confirm = overlayContainer.querySelector<HTMLElement>('nb-confirm-dialog')
-                confirm?.style.setProperty('max-width', '16rem')
+            for (const buttonOrder of ['cancel-first', 'confirm-first'] as const) {
+                it(`should give each button a row of its own with fill, where they don't fit side by side, the confirming one on top (${buttonOrder})`, async () => {
+                    void dialog.confirm({ title: 'Delete?', confirmText: 'Delete everything in this project', buttonLayout: 'fill', buttonOrder })
+                    await render()
+                    // Narrower than the two buttons side by side.
+                    const confirm = overlayContainer.querySelector<HTMLElement>('nb-confirm-dialog')
+                    confirm?.style.setProperty('max-width', '16rem')
 
-                expect(button('Delete everything in this project').getBoundingClientRect().top)
-                    .toBeGreaterThan(button('Cancel').getBoundingClientRect().bottom)
-                expect(button('Cancel').getBoundingClientRect().width).toBeCloseTo(contentWidth(), 0)
-            })
+                    expect(button('Cancel').getBoundingClientRect().top)
+                        .toBeGreaterThan(button('Delete everything in this project').getBoundingClientRect().bottom)
+                    expect(button('Cancel').getBoundingClientRect().width).toBeCloseTo(contentWidth(), 0)
+                })
+            }
 
             it('should stack the buttons at full width with stack', async () => {
                 void dialog.confirm({ title: 'Delete?', message, confirmText: 'Delete', buttonLayout: 'stack', buttonOrder: 'confirm-first' })

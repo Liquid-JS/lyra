@@ -157,6 +157,87 @@ describe('NbDialogService.ask', () => {
             expect(button('Archive').classList).toContain('appearance-outline')
         })
 
+        it('should stack the buttons from stackFrom responses, the confirming one on top', async () => {
+            void dialog.ask(saveQuestion({ stackFrom: 3, buttonLayout: 'fill' }))
+            await render()
+            const footer = overlayContainer.querySelector('nb-card-footer')
+
+            expect(footer?.classList).toContain('layout-stack')
+            expect(buttons()).toEqual(['Save', "Don't save", 'Cancel'])
+            expect(button('Save').getBoundingClientRect().bottom).toBeLessThanOrEqual(button("Don't save").getBoundingClientRect().top)
+            expect(button("Don't save").getBoundingClientRect().bottom).toBeLessThanOrEqual(button('Cancel').getBoundingClientRect().top)
+        })
+
+        it('should lay out fewer than stackFrom responses by buttonLayout and buttonOrder', async () => {
+            void dialog.ask({
+                title: 'Save?',
+                stackFrom: 3,
+                buttonLayout: 'fill',
+                responses: [
+                    { value: 'save', text: 'Save', role: 'confirm' },
+                    { value: 'cancel', text: 'Cancel', role: 'cancel' }
+                ]
+            })
+            await render()
+
+            expect(overlayContainer.querySelector('nb-card-footer')?.classList).toContain('layout-fill')
+            expect(buttons()).toEqual(['Cancel', 'Save'])
+        })
+
+        it('should make fill buttons all as wide, side by side where they fit so, else each on a row of its own', async () => {
+            void dialog.ask({
+                title: 'How do you get home?',
+                buttonLayout: 'fill',
+                responses: [
+                    { value: 'direct', text: 'Go', role: 'confirm' },
+                    { value: 'share', text: 'Send my arrival time', role: 'other' },
+                    { value: 'cancel', text: 'Cancel', role: 'cancel' }
+                ]
+            })
+            await render()
+            const confirm = overlayContainer.querySelector<HTMLElement>('nb-confirm-dialog')
+            assert(confirm, 'no dialog')
+            const frames = async () => {
+                for (let frame = 0; frame < 3; frame++) {
+                    await new Promise((resolve) => requestAnimationFrame(resolve))
+                }
+            }
+            const boxes = () => ['Go', 'Send my arrival time', 'Cancel'].map((text) => button(text).getBoundingClientRect())
+
+            // As wide as its content, with no limit: room for three of the widest.
+            confirm.style.setProperty('max-width', 'none')
+            await frames()
+            const [go, share, cancel] = boxes()
+            expect(share.width).toBeCloseTo(go.width, 0)
+            expect(cancel.width).toBeCloseTo(go.width, 0)
+            expect(new Set([go.top, share.top, cancel.top]).size).toBe(1)
+
+            // Room for the three at their own widths, but not three of the widest: one above the other, the confirming one
+            // on top, Cancel at the bottom.
+            const footer = overlayContainer.querySelector<HTMLElement>('nb-card-footer')
+            assert(footer, 'no footer')
+            const natural = ['Go', 'Send my arrival time', 'Cancel'].map((text) => {
+                const element = button(text)
+                element.style.setProperty('flex', 'none')
+                element.style.setProperty('width', 'max-content')
+                const width = element.getBoundingClientRect().width
+                element.style.removeProperty('flex')
+                element.style.removeProperty('width')
+                return width
+            })
+            const gaps = 2 * parseFloat(getComputedStyle(footer).columnGap)
+            const own = natural.reduce((sum, width) => sum + width) + gaps
+            const widest = 3 * Math.max(...natural) + gaps
+            footer.style.setProperty('box-sizing', 'content-box')
+            footer.style.setProperty('width', `${(own + widest) / 2}px`)
+            await frames()
+            const [goStacked, shareStacked, cancelStacked] = boxes()
+            expect(goStacked.bottom).toBeLessThanOrEqual(shareStacked.top)
+            expect(shareStacked.bottom).toBeLessThanOrEqual(cancelStacked.top)
+            expect(goStacked.width).toBeCloseTo(shareStacked.width, 0)
+            expect(cancelStacked.width).toBeCloseTo(shareStacked.width, 0)
+        })
+
         it('should style each response by its role, and give each button its role\'s class', async () => {
             void dialog.ask(saveQuestion())
             await render()
@@ -271,6 +352,26 @@ describe('NbDialogService.ask', () => {
             expect(button('Cancel').disabled).toBe(false)
             button('Cancel').click()
             await expect(answer).resolves.toBe('cancel')
+        })
+    })
+
+    describe('with stackFrom in provideNbConfirmDialog', () => {
+        it('should take stackFrom from provideNbConfirmDialog', async () => {
+            setup([provideNbConfirmDialog({ stackFrom: 3 })])
+            void dialog.ask(saveQuestion())
+            await render()
+
+            expect(overlayContainer.querySelector('nb-card-footer')?.classList).toContain('layout-stack')
+            expect(buttons()).toEqual(['Save', "Don't save", 'Cancel'])
+        })
+
+        it('should take confirm()\'s own stackFrom over the default', async () => {
+            setup([provideNbConfirmDialog({ stackFrom: 3 })])
+            void dialog.confirm({ title: 'Delete?', confirmText: 'Delete', stackFrom: 2 })
+            await render()
+
+            expect(overlayContainer.querySelector('nb-card-footer')?.classList).toContain('layout-stack')
+            expect(buttons()).toEqual(['Delete', 'Cancel'])
         })
     })
 
