@@ -520,6 +520,12 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-filled-control-disabled-border-color:
  * select-filled-control-disabled-icon-color:
  * select-filled-control-disabled-text-color:
+ * select-hero-gradient-direction:
+ * select-hero-gradient-midpoint:
+ * select-hero-text-shadow:
+ * select-hero-bevel-size:
+ * select-hero-glow-size:
+ * select-hero-shadow:
  * select-hero-tiny-padding:
  * select-hero-small-padding:
  * select-hero-medium-padding:
@@ -529,6 +535,8 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-hero-basic-right-background-color:
  * select-hero-basic-icon-color:
  * select-hero-basic-text-color:
+ * select-hero-basic-bevel-color:
+ * select-hero-basic-glow-color:
  * select-hero-basic-placeholder-text-color:
  * select-hero-basic-focus-left-background-color:
  * select-hero-basic-focus-right-background-color:
@@ -543,6 +551,8 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-hero-primary-right-background-color:
  * select-hero-primary-icon-color:
  * select-hero-primary-text-color:
+ * select-hero-primary-bevel-color:
+ * select-hero-primary-glow-color:
  * select-hero-primary-placeholder-text-color:
  * select-hero-primary-focus-left-background-color:
  * select-hero-primary-focus-right-background-color:
@@ -557,6 +567,8 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-hero-success-right-background-color:
  * select-hero-success-icon-color:
  * select-hero-success-text-color:
+ * select-hero-success-bevel-color:
+ * select-hero-success-glow-color:
  * select-hero-success-placeholder-text-color:
  * select-hero-success-focus-left-background-color:
  * select-hero-success-focus-right-background-color:
@@ -571,6 +583,8 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-hero-info-right-background-color:
  * select-hero-info-icon-color:
  * select-hero-info-text-color:
+ * select-hero-info-bevel-color:
+ * select-hero-info-glow-color:
  * select-hero-info-placeholder-text-color:
  * select-hero-info-focus-left-background-color:
  * select-hero-info-focus-right-background-color:
@@ -585,6 +599,8 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-hero-warning-right-background-color:
  * select-hero-warning-icon-color:
  * select-hero-warning-text-color:
+ * select-hero-warning-bevel-color:
+ * select-hero-warning-glow-color:
  * select-hero-warning-placeholder-text-color:
  * select-hero-warning-focus-left-background-color:
  * select-hero-warning-focus-right-background-color:
@@ -599,6 +615,8 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-hero-danger-right-background-color:
  * select-hero-danger-icon-color:
  * select-hero-danger-text-color:
+ * select-hero-danger-bevel-color:
+ * select-hero-danger-glow-color:
  * select-hero-danger-placeholder-text-color:
  * select-hero-danger-focus-left-background-color:
  * select-hero-danger-focus-right-background-color:
@@ -613,6 +631,8 @@ export function nbSelectFormFieldControlConfigFactory() {
  * select-hero-control-right-background-color:
  * select-hero-control-icon-color:
  * select-hero-control-text-color:
+ * select-hero-control-bevel-color:
+ * select-hero-control-glow-color:
  * select-hero-control-placeholder-text-color:
  * select-hero-control-focus-left-background-color:
  * select-hero-control-focus-right-background-color:

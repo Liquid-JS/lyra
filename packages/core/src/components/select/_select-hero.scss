@@ -1,12 +1,24 @@
 @use "../../styles/theming" as *;
 @use "../form-field/form-field.component.theme" as form-field-theme;
 
+// The hero button's gradient, along `select-hero-gradient-direction`, halfway between its colours at
+// `select-hero-gradient-midpoint`.
+@function -gradient($start, $end) {
+    @return linear-gradient(
+        nb-theme(select-hero-gradient-direction),
+        $start,
+        nb-theme(select-hero-gradient-midpoint),
+        $end
+    );
+}
+
 @mixin select-hero {
     // A transparent border as wide as the other selects', so its text, a prefix's and the arrow are as far in as theirs;
     // the gradient runs under it.
     nb-select.appearance-hero .select-button {
         border: nb-theme(select-outline-border-width) solid transparent;
         background-origin: border-box;
+        text-shadow: nb-theme(select-hero-text-shadow);
     }
 
     @each $size in nb-get-sizes() {
@@ -34,7 +46,11 @@
             $left-color: nb-theme(select-hero-#{$status}-left-background-color);
             $right-color: nb-theme(select-hero-#{$status}-right-background-color);
 
-            background-image: linear-gradient(to right, $left-color, $right-color);
+            $bevel: nb-theme(select-hero-bevel-size) nb-theme(select-hero-#{$status}-bevel-color);
+            $glow: nb-theme(select-hero-glow-size) nb-theme(select-hero-#{$status}-glow-color);
+
+            background-image: -gradient($left-color, $right-color);
+            box-shadow: $bevel, $glow, nb-theme(select-hero-shadow);
             color: nb-theme(select-hero-#{$status}-text-color);
 
             &.placeholder {
@@ -45,7 +61,7 @@
                 $left-color: nb-theme(select-hero-#{$status}-focus-left-background-color);
                 $right-color: nb-theme(select-hero-#{$status}-focus-right-background-color);
 
-                background-image: linear-gradient(to right, $left-color, $right-color);
+                background-image: -gradient($left-color, $right-color);
             }
 
             @include nb-hover {
@@ -53,7 +69,7 @@
                     $left-color: nb-theme(select-hero-#{$status}-hover-left-background-color);
                     $right-color: nb-theme(select-hero-#{$status}-hover-right-background-color);
 
-                    background-image: linear-gradient(to right, $left-color, $right-color);
+                    background-image: -gradient($left-color, $right-color);
                 }
             }
 
@@ -62,7 +78,7 @@
                     $left-color: nb-theme(select-hero-#{$status}-focus-and-hover-left-background-color);
                     $right-color: nb-theme(select-hero-#{$status}-focus-and-hover-right-background-color);
 
-                    background-image: linear-gradient(to right, $left-color, $right-color);
+                    background-image: -gradient($left-color, $right-color);
                 }
             }
 

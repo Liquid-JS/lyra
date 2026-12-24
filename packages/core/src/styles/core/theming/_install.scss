@@ -76,6 +76,12 @@
         // A unit by multiplying, which writes 0px.
         @return 0 * 1px;
     }
+
+    // A hero shadow of none, e.g. Corporate's, as a shadow that draws nothing: the hero button, select and tag list it
+    // after their bevel and glow, and none in a list makes the whole box-shadow invalid, which drops the glow too.
+    @if $value == none and -ends-with($var, "hero-shadow") {
+        @return 0 0 transparent;
+    }
     @return $value;
 }
 

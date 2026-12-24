@@ -43,7 +43,8 @@ import { NbButton } from './base-button'
  *
  * A theme turns the gradient with `button-hero-gradient-direction`, a side or an angle, e.g. `300deg`, which may name
  * the colour space to mix in, e.g. `to right in oklch`, and moves the point where its colours mix half and half with
- * `button-hero-gradient-midpoint`, e.g. `67%`. Hero tags follow them.
+ * `button-hero-gradient-midpoint`, e.g. `67%`. Hero selects and tags follow them, and the hero button's colours,
+ * text shadow, bevel, glow and shadow.
  *
  * The shapes combine with the other properties:
  * @stacked-example(Button Shapes, button/button-shapes.component)

@@ -234,7 +234,12 @@ let tagUniqueId = 0
  * tag-hero-text-shadow:
  * tag-hero-gradient-direction:
  * tag-hero-gradient-midpoint:
+ * tag-hero-bevel-size:
+ * tag-hero-glow-size:
+ * tag-hero-shadow:
  * tag-hero-basic-text-color:
+ * tag-hero-basic-bevel-color:
+ * tag-hero-basic-glow-color:
  * tag-hero-basic-left-background-color:
  * tag-hero-basic-right-background-color:
  * tag-hero-basic-active-left-background-color:
@@ -244,6 +249,8 @@ let tagUniqueId = 0
  * tag-hero-basic-selected-left-background-color:
  * tag-hero-basic-selected-right-background-color:
  * tag-hero-primary-text-color:
+ * tag-hero-primary-bevel-color:
+ * tag-hero-primary-glow-color:
  * tag-hero-primary-left-background-color:
  * tag-hero-primary-right-background-color:
  * tag-hero-primary-active-left-background-color:
@@ -253,6 +260,8 @@ let tagUniqueId = 0
  * tag-hero-primary-selected-left-background-color:
  * tag-hero-primary-selected-right-background-color:
  * tag-hero-success-text-color:
+ * tag-hero-success-bevel-color:
+ * tag-hero-success-glow-color:
  * tag-hero-success-left-background-color:
  * tag-hero-success-right-background-color:
  * tag-hero-success-active-left-background-color:
@@ -262,6 +271,8 @@ let tagUniqueId = 0
  * tag-hero-success-selected-left-background-color:
  * tag-hero-success-selected-right-background-color:
  * tag-hero-info-text-color:
+ * tag-hero-info-bevel-color:
+ * tag-hero-info-glow-color:
  * tag-hero-info-left-background-color:
  * tag-hero-info-right-background-color:
  * tag-hero-info-active-left-background-color:
@@ -271,6 +282,8 @@ let tagUniqueId = 0
  * tag-hero-info-selected-left-background-color:
  * tag-hero-info-selected-right-background-color:
  * tag-hero-warning-text-color:
+ * tag-hero-warning-bevel-color:
+ * tag-hero-warning-glow-color:
  * tag-hero-warning-left-background-color:
  * tag-hero-warning-right-background-color:
  * tag-hero-warning-active-left-background-color:
@@ -280,6 +293,8 @@ let tagUniqueId = 0
  * tag-hero-warning-selected-left-background-color:
  * tag-hero-warning-selected-right-background-color:
  * tag-hero-danger-text-color:
+ * tag-hero-danger-bevel-color:
+ * tag-hero-danger-glow-color:
  * tag-hero-danger-left-background-color:
  * tag-hero-danger-right-background-color:
  * tag-hero-danger-active-left-background-color:
@@ -289,6 +304,8 @@ let tagUniqueId = 0
  * tag-hero-danger-selected-left-background-color:
  * tag-hero-danger-selected-right-background-color:
  * tag-hero-control-text-color:
+ * tag-hero-control-bevel-color:
+ * tag-hero-control-glow-color:
  * tag-hero-control-left-background-color:
  * tag-hero-control-right-background-color:
  * tag-hero-control-active-left-background-color:

@@ -1,6 +1,8 @@
-// The default theme, and one over it whose hero gradients run at an angle, the colours mixed further along.
+// The default theme; one over it whose hero gradients run at an angle, the colours mixed further along; and one that
+// gives the hero button its own colours, a text shadow, a bevel, a glow and a shadow; and one with a glow and no shadow.
 @use "@liquid-js/lyr-core/styles/all" as *;
 @use "button.component.theme" as button;
+@use "../select/select.component.theme" as select;
 @use "../tag/tag.component.theme" as tag;
 
 $nb-themes: nb-register-theme(
@@ -11,11 +13,34 @@ $nb-themes: nb-register-theme(
     hero-angled,
     default
 );
+$nb-themes: nb-register-theme(
+    (
+        button-hero-primary-left-background-color: #7c3aed,
+        button-hero-primary-right-background-color: #2563eb,
+        button-hero-primary-text-color: #fffbeb,
+        button-hero-text-shadow: 0 1px 2px #000000,
+        button-hero-bevel-size: 0 -2px 0 0,
+        button-hero-glow-size: 0 0 12px 0,
+        button-hero-shadow: 0 4px 8px #00000033,
+    ),
+    hero-branded,
+    default
+);
 
-$nb-enabled-themes: (default, hero-angled);
+$nb-themes: nb-register-theme(
+    (
+        button-hero-glow-size: 0 0 12px 0,
+        button-hero-shadow: none,
+    ),
+    hero-unshadowed,
+    default
+);
+
+$nb-enabled-themes: (default, hero-angled, hero-branded, hero-unshadowed);
 
 @include nb-install {
     @include nb-theme-base;
     @include button.nb-buttons-theme;
+    @include select.nb-select-theme;
     @include tag.nb-tags-theme;
 }

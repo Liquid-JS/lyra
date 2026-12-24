@@ -1,7 +1,7 @@
 @use "../../styles/theming" as *;
 
-// The hero button's gradients, for tags, along `tag-hero-gradient-direction`, halfway between their colours at
-// `tag-hero-gradient-midpoint`.
+// The hero button's look, for tags: its gradients, along `tag-hero-gradient-direction`, halfway between their colours
+// at `tag-hero-gradient-midpoint`, with its text shadow, bevel, glow and shadow.
 @mixin nb-tag-hero() {
     &.appearance-hero {
         border-color: transparent;
@@ -9,6 +9,10 @@
 
         @each $status in nb-get-statuses() {
             &.status-#{$status} {
+                $bevel: nb-theme(tag-hero-bevel-size) nb-theme(tag-hero-#{$status}-bevel-color);
+                $glow: nb-theme(tag-hero-glow-size) nb-theme(tag-hero-#{$status}-glow-color);
+
+                box-shadow: $bevel, $glow, nb-theme(tag-hero-shadow);
                 background-image:
                     linear-gradient(
                         nb-theme(tag-hero-gradient-direction),
@@ -17,6 +21,11 @@
                         nb-theme(tag-hero-#{$status}-right-background-color)
                     );
                 color: nb-theme(tag-hero-#{$status}-text-color);
+
+                // Moved to with the keyboard in a list, its focus ring as well, as a hero button's.
+                nb-tag-list:focus-visible &.active {
+                    box-shadow: $bevel, $glow, nb-theme(tag-hero-shadow), 0 0 0 nb-theme(outline-width) nb-theme(outline-color);
+                }
 
                 &.selected {
                     background-image:
