@@ -402,8 +402,20 @@ function arcOf(node: CapturedNode, style: LayerStyle): { path: string, paint: Pa
 
 /** A corner's radius in pixels, a percentage of the element's size worked out. */
 function radiusOf(node: CapturedNode, corner: 'TopLeft' | 'TopRight' | 'BottomRight' | 'BottomLeft'): number {
-    const value = node.style[`border${corner}Radius`] ?? '0'
-    return value.endsWith('%') ? (px(value) / 100) * Math.min(node.width, node.height) : px(value)
+    return cornerLength(node.style[`border${corner}Radius`] ?? '0', Math.min(node.width, node.height))
+}
+
+/**
+ * A corner's length in pixels, a percentage of `whole`; and one the styles cap, e.g. a checkbox's `min(3px, 25%)`, as
+ * the browser reports it, worked out.
+ */
+function cornerLength(value: string, whole: number): number {
+    const capped = /^(min|max)\((.*)\)$/.exec(value.trim())
+    if (capped) {
+        const lengths = (capped[2] ?? '').split(',').map((part) => cornerLength(part, whole))
+        return capped[1] === 'min' ? Math.min(...lengths) : Math.max(...lengths)
+    }
+    return value.endsWith('%') ? (px(value) / 100) * whole : px(value)
 }
 
 const draws = (style: LayerStyle) => style.fills.length > 0 || !!style.border || style.shadows.length > 0
@@ -1648,7 +1660,9 @@ function draftOf(
             const follows = current.colourVariables?.text
             tints.set(name, { part, paint, symbol, ...(follows ? { follows } : {}) })
             const turned = Math.round(turn) % 360
-            return { ...base, kind: 'icon', icon: { symbol, paint, ...(turned ? { turn: turned } : {}) } }
+            // An icon whose size the theme sets, e.g. a checkbox's mark, a share of its box: its glyph follows it.
+            const sizedIcon = isSized(current, spec.sized, parent) ? { ...(current.bindings?.width ? { width: current.bindings.width } : {}), ...(current.bindings?.height ? { height: current.bindings.height } : {}) } : {}
+            return { ...base, kind: 'icon', icon: { symbol, paint, ...(turned ? { turn: turned } : {}) }, ...(Object.keys(sizedIcon).length ? { bindings: sizedIcon } : {}) }
         }
         // A component inside this one is an instance of its symbol, unless it's drawn in place as part of this one; the
         // root is always drawn, e.g. when a nested component is drafted on its own to check it fits its symbol.

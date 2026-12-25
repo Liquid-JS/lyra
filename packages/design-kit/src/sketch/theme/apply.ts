@@ -1044,12 +1044,15 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                             const bound = settingOf<FrameBindings>(child, 'lyra-bindings')
                             return !!bound && !!(bound.width || bound.height)
                         }
+                        // An icon's box, e.g. a checkbox's mark, a share of its box, draws its glyph square and centred
+                        // in it, as a browser draws an icon's SVG, whatever its new shape.
+                        const glyph = childrenOf(layer).find((child) => child.type === 'SymbolInstance' && child.name === `${layer.name} Glyph`)
                         const loose = stack
                             ? []
                             : childrenOf(layer)
                                 .filter((child, index) => {
                                     const childData = data.layers?.[index]
-                                    return (!!childData && sizedApart(childData)) || ['Text', 'SymbolInstance', 'Group'].includes(child.type)
+                                    return child.id !== glyph?.id && ((!!childData && sizedApart(childData)) || ['Text', 'SymbolInstance', 'Group'].includes(child.type))
                                 })
                                 .map(partsAt)
                         const before = { width: layer.frame.width, height: layer.frame.height }
@@ -1091,6 +1094,12 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                             layOutFromTop(sized)
                         }
                         keepParts(loose, before, { width: layer.frame.width, height: layer.frame.height })
+                        if (glyph) {
+                            const side = Math.min(layer.frame.width, layer.frame.height)
+                            glyph.frame = { x: (layer.frame.width - side) / 2, y: (layer.frame.height - side) / 2, width: side, height: side }
+                            // The size it's drawn at now, which instances are given back after the layout.
+                            drawnSizes.set(glyph.id, { width: side, height: side })
+                        }
                         changed = true
                         laidOut.add(master.name)
                     }

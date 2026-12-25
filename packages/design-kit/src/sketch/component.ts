@@ -580,7 +580,8 @@ class ComponentBuilder {
             made = this.placeFrame(layer, parent, parentLayer, frame)
         }
         // How its corners, padding and gap follow the theme, with what they are now, for the kit's theme script.
-        if (layer.bindings && layer.kind === 'frame') {
+        // An icon's box too, e.g. a checkbox's mark, a share of its box, which the theme resizes with its glyph.
+        if (layer.bindings && (layer.kind === 'frame' || layer.kind === 'icon')) {
             const at = { radius: layer.radius ?? [0, 0, 0, 0], padding: layer.layout?.padding, gap: layer.layout?.gap, width: layer.width, height: layer.height }
             sketch.Settings.setLayerSettingForKey(made, 'lyra-bindings', { ...layer.bindings, at })
         }
