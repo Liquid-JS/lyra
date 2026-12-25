@@ -153,7 +153,7 @@ async function buildInSketch(kitRun: { document: string, theme: string, builds: 
         throw new Error('The build in Sketch ended without its result: see its output above')
     }
     // Sketch prints a plugin's lines quoted, an apostrophe in them escaped.
-    const result = JSON.parse(line.replaceAll("\\'", "'")) as { error?: string, built?: string[], failed?: Array<{ component: string, error: string }>, themeWarnings?: string[] }
+    const result = JSON.parse(line.replaceAll("\\'", "'")) as { error?: string, built?: string[], failed?: Array<{ component: string, error: string }>, themeWarnings?: string[], iconsMixed?: string[] }
     if (result.error) {
         throw new Error(`The build in Sketch failed: ${result.error}`)
     }
@@ -162,6 +162,9 @@ async function buildInSketch(kitRun: { document: string, theme: string, builds: 
     }
     for (const warning of result.themeWarnings ?? []) {
         console.warn(`Theme: ${warning}`)
+    }
+    for (const icon of result.iconsMixed ?? []) {
+        console.warn(`${icon} has shapes of more than one colour, so it keeps a colour override for each`)
     }
     return result.built ?? []
 }

@@ -179,6 +179,8 @@ declare module 'sketch' {
         readonly isFrame: boolean
         /** A graphic, a frame whose layers scale with it. */
         readonly isGraphicFrame: boolean
+        /** Fits the group to its layers, which keep where they are on the page. */
+        adjustToFit(): void
     }
 
     export interface Page {
@@ -294,6 +296,8 @@ declare module 'sketch' {
     }
     export const Text: new (init: Parented & { text: string }) => Text
     export const Group: { Frame: new (init: Parented) => Group }
+    /** A combined shape: its layers' outlines drawn as one, with its own style; Sketch starts it with a rectangle. */
+    export const Shape: new (init: Parented) => Group
     /** An image layer, from a file's path or its data; its `image` is what an image override takes. */
     export const Image: new (init: { image: string | { base64: string }, name?: string, parent?: Group | Page, frame?: Partial<Rectangle> }) => Layer & { image: unknown }
     export const SharedStyle: { fromStyle(init: { name: string, style: Style, document: Document }): SharedStyle }

@@ -67,6 +67,8 @@ export interface FileLayer {
     attributedString?: { string: string }
     /** A path's points, e.g. a line's two. */
     points?: unknown[]
+    /** How a part of a combined shape joins the parts before it: -1 none, 0 union, 1 subtract, 2 intersect. */
+    booleanOperation?: number
     /** Layer settings, by the plugin or script that wrote them. */
     userInfo?: Record<string, Record<string, unknown> | undefined>
 }

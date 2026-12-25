@@ -105,7 +105,8 @@ new ID, and instances lose their overrides of it: rename with care once the kit 
 The generator builds the components on the kit's foundations, which it doesn't make: the colour variables, the
 typography text styles, the icon symbols and the Colors, Typography and Effects pages. They were made once for the Sketch
 file; a component's run warns about any it can't find. The docs' Theme Editor updates the colour variables and fonts
-from a theme (its Design kit tab).
+from a theme (its Design kit tab). The build gives each icon one layer, `Icon`, which holds its only fill, so an
+instance's one colour override recolours the whole icon; it warns of an icon whose shapes have more than one colour.
 
 ## Phones and right to left
 

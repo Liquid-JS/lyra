@@ -400,7 +400,7 @@ const flags = {
 
 const icons = {
     $comment:
-        'Each icon is a symbol, Icon/Outline/{name} or Icon/Fill/{name}, and in code <nb-icon icon="{name}-outline" /> or <nb-icon icon="{name}" />. A component\'s icon is swapped by the symbol override of its layer named … Glyph.',
+        'Each icon is a symbol, Icon/Outline/{name} or Icon/Fill/{name}, and in code <nb-icon icon="{name}-outline" /> or <nb-icon icon="{name}" />. Its colour is its Icon layer\'s fill, one colour override. A component\'s icon is swapped by the symbol override of its layer named … Glyph.',
     outline: iconNames('outline'),
     fill: iconNames('fill')
 }
