@@ -50,6 +50,7 @@
 @forward "../../components/input-group/input-group.component.theme";
 @forward "../../components/form-layout/form-layout.component.theme";
 @forward "../../components/number-input/spin-buttons.component.theme";
+@forward "../../components/split-button/split-button.component.theme";
 @forward "../../components/pagination/pagination.component.theme";
 @forward "../../components/breadcrumbs/breadcrumbs.component.theme";
 @forward "../../components/toc/toc.component.theme";
@@ -108,6 +109,7 @@
 @use "../../components/input-group/input-group.component.theme" as input-group-theme;
 @use "../../components/form-layout/form-layout.component.theme" as form-layout-theme;
 @use "../../components/number-input/spin-buttons.component.theme" as spin-buttons-theme;
+@use "../../components/split-button/split-button.component.theme" as split-button-theme;
 @use "../../components/pagination/pagination.component.theme" as pagination-theme;
 @use "../../components/breadcrumbs/breadcrumbs.component.theme" as breadcrumbs-theme;
 @use "../../components/toc/toc.component.theme" as toc-theme;
@@ -172,6 +174,7 @@ $-components: (
     input-group,
     form-layout,
     spin-buttons,
+    split-button,
 );
 
 /// The components each one shows, e.g. a select its option list, whose styles it needs too.
@@ -201,6 +204,7 @@ $-parts: (
     search: (icon, button),
     select: (icon, input, option-list),
     spin-buttons: (icon),
+    split-button: (button, context-menu, icon),
     stepper: (icon),
     table: (checkbox, spinner),
     tabset: (badge, icon),
@@ -342,6 +346,9 @@ $-parts: (
     }
     @if -has($themes, button-group) {
         @include button-group-theme.nb-buttons-group-theme;
+    }
+    @if -has($themes, split-button) {
+        @include split-button-theme.nb-split-button-theme;
     }
     @if -has($themes, list) {
         @include list-theme.nb-list-theme;

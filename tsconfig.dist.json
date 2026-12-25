@@ -144,6 +144,9 @@
             "@liquid-js/lyr-core/spinner": [
                 "./dist/core/spinner"
             ],
+            "@liquid-js/lyr-core/split-button": [
+                "./dist/core/split-button"
+            ],
             "@liquid-js/lyr-core/stepper": [
                 "./dist/core/stepper"
             ],

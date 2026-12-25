@@ -34,6 +34,10 @@ export const WITH_LAYOUT_ROUTES: Routes = [
                 loadChildren: () => import('./button-group/button-group.routes').then((m) => m.BUTTON_GROUP_ROUTES)
             },
             {
+                path: 'split-button',
+                loadChildren: () => import('./split-button/split-button.routes').then((m) => m.SPLIT_BUTTON_ROUTES)
+            },
+            {
                 path: 'calendar',
                 loadChildren: () => import('./calendar/calendar.routes').then((m) => m.CALENDAR_ROUTES)
             },

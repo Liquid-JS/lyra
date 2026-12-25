@@ -1,0 +1,90 @@
+@use "../../styles/theming" as *;
+@use "../button-group/button-group.component.theme" as button-group;
+
+/// A status's hero gradient, at rest or in a state (`focus-`, `hover-` or `active-`), as a hero button draws it.
+@function -hero-gradient($status, $state: "") {
+    @return linear-gradient(
+        nb-theme(button-hero-gradient-direction),
+        nb-theme(button-hero-#{$status}-#{$state}left-background-color),
+        nb-theme(button-hero-gradient-midpoint),
+        nb-theme(button-hero-#{$status}-#{$state}right-background-color)
+    );
+}
+
+@mixin nb-split-button-theme() {
+    // The app's button and the menu button, joined as in a button group.
+    nb-split-button {
+        display: inline-flex;
+
+        // Lines up with fields and buttons of its size by its middle, as they do.
+        vertical-align: middle;
+
+        @include button-group.nb-button-group-joined;
+        @include button-group.nb-button-group-buttons;
+
+        > .split-button-menu nb-icon {
+            @include nb-component-animation(transform);
+        }
+
+        // Its chevron turns over while the menu is open.
+        > .split-button-menu.overlay-open nb-icon {
+            transform: rotate(180deg);
+        }
+
+        // Hero: one button, as one call to action, with a divider between its parts: its gradient, glow and shadow run
+        // across both, and so does the gradient of its hover, focus or press on either part, as a gradient over half of
+        // it would read as another button. The focus ring stays on the part with focus.
+        &.appearance-hero {
+            @each $shape in (rectangle, semi-round, round) {
+                &.shape-#{$shape} {
+                    border-radius: nb-theme(button-#{$shape}-border-radius);
+                }
+            }
+
+            @each $status in nb-get-statuses() {
+                &.status-#{$status}:not(.disabled) {
+                    background-image: -hero-gradient($status);
+                    box-shadow:
+                        nb-theme(button-hero-bevel-size) nb-theme(button-hero-#{$status}-bevel-color),
+                        nb-theme(button-hero-glow-size) nb-theme(button-hero-#{$status}-glow-color),
+                        nb-theme(button-hero-shadow);
+
+                    &:has(> [nbButton]:focus-visible) {
+                        background-image: -hero-gradient($status, focus-);
+                    }
+
+                    @include nb-hover {
+                        &:has(> [nbButton]:hover) {
+                            background-image: -hero-gradient($status, hover-);
+                        }
+                    }
+
+                    &:has(> [nbButton]:active) {
+                        background-image: -hero-gradient($status, active-);
+                    }
+                }
+            }
+
+            > [nbButton].appearance-hero:not(.btn-disabled) {
+                &,
+                &:focus-visible,
+                &:hover,
+                &:active {
+                    background-image: none;
+                    background-color: transparent;
+                    box-shadow: none;
+                }
+
+                &:focus-visible {
+                    box-shadow: 0 0 0 nb-theme(button-hero-outline-width) nb-theme(button-hero-outline-color);
+                }
+            }
+
+            // Disabled too, over a disabled hero button's border, as a disabled filled split button keeps its divider.
+            > [nbButton].split-button-menu.appearance-hero,
+            > [nbButton].split-button-menu.appearance-hero.btn-disabled {
+                border-inline-start: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+            }
+        }
+    }
+}

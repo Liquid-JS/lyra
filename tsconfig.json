@@ -161,6 +161,9 @@
             "@liquid-js/lyr-core/spinner": [
                 "./packages/core/src/components/spinner/public-api.ts"
             ],
+            "@liquid-js/lyr-core/split-button": [
+                "./packages/core/src/components/split-button/public-api.ts"
+            ],
             "@liquid-js/lyr-core/stepper": [
                 "./packages/core/src/components/stepper/public-api.ts"
             ],

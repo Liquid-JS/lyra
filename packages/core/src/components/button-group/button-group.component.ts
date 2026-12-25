@@ -112,6 +112,9 @@ function valuesOf<T>(value: T | T[] | null | undefined): T[] {
  * fields of its size. The thumb takes the time the theme's `button-group-segmented-thumb-animation-duration` gives,
  * one that suits the distance while it's `auto`, and doesn't move with reduced motion.
  * @stacked-example(Segmented Button Group, button-group/button-group-segmented.component)
+ *
+ * A button with a menu of related actions beside it is a split button, `NbSplitButtonComponent`: it joins the two as
+ * a group does.
  * @playground
  * ```html
  * <nb-button-group>

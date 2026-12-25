@@ -325,6 +325,23 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
         ]
     },
     {
+        path: 'split-button',
+        children: [
+            {
+                path: 'split-button-showcase.component',
+                link: '/split-button/split-button-showcase.component',
+                component: 'SplitButtonShowcaseComponent',
+                name: 'Split Button Showcase'
+            },
+            {
+                path: 'split-button-appearances.component',
+                link: '/split-button/split-button-appearances.component',
+                component: 'SplitButtonAppearancesComponent',
+                name: 'Split Button Appearances'
+            }
+        ]
+    },
+    {
         path: 'calendar',
         children: [
             {

@@ -94,6 +94,7 @@
         "./slider": "./src/components/slider/public-api.ts",
         "./sort": "./src/components/tree-grid/sort.public-api.ts",
         "./spinner": "./src/components/spinner/public-api.ts",
+        "./split-button": "./src/components/split-button/public-api.ts",
         "./stepper": "./src/components/stepper/public-api.ts",
         "./swatch": "./src/components/swatch/public-api.ts",
         "./table": "./src/components/table/public-api.ts",

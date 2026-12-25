@@ -392,7 +392,7 @@ export const structure: NgdAreaEntry[] = [
                         type: 'tabs',
                         name: 'Button Group',
                         icon: 'button-group.svg',
-                        source: ['NbButtonGroupComponent', 'NbButtonToggleDirective']
+                        source: ['NbButtonGroupComponent', 'NbButtonToggleDirective', 'NbSplitButtonComponent']
                     },
                     {
                         type: 'tabs',

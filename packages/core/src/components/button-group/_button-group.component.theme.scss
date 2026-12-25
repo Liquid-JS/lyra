@@ -1,5 +1,109 @@
 @use "../../styles/theming" as *;
 
+/// A joined group's buttons: one strip, rounded at its ends, neighbours sharing a border; for `nb-button-group` and
+/// the groups that join buttons as it does, e.g. `nb-split-button`.
+@mixin nb-button-group-joined() {
+    [nbButton],
+    [nbButtonToggle] {
+        @include nb-ltr {
+            &:first-child:not(:last-child) {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+
+            &:last-child:not(:first-child) {
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+        }
+        @include nb-rtl {
+            &:first-child:not(:last-child) {
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+
+            &:last-child:not(:first-child) {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+        }
+
+        &:not(:first-child, :last-child) {
+            border-radius: 0;
+        }
+
+        // Neighbours share one border, so a divider is as thin as the outline: each button overlaps the one before.
+        position: relative;
+
+        @each $appearance in (filled, outline, ghost) {
+            &.appearance-#{$appearance}:not(:first-child) {
+                margin-inline-start: calc(-1 * #{nb-theme(button-#{$appearance}-border-width)});
+            }
+        }
+
+        // The start border of a filled or ghost button divides it from the one before, hovered or pressed too, so a
+        // button's background shows between its dividers; a focused or disabled one has its own border.
+        @each $status in nb-get-statuses() {
+            &.appearance-filled.status-#{$status}:not(:first-child):not(:focus-visible):not([disabled]) {
+                @include nb-ltr(border-left-color, nb-theme(button-group-filled-#{$status}-divider-color));
+                @include nb-rtl(border-right-color, nb-theme(button-group-filled-#{$status}-divider-color));
+            }
+        }
+
+        // A pressed filled toggle's dividers on both sides are its own: its end border, in its divider colour, goes
+        // over the next button's start border.
+        @each $status in nb-get-statuses() {
+            &.appearance-filled.status-#{$status}:is([aria-pressed=true], [aria-current=page]):not(:last-child):not(:focus-visible):not([disabled]) {
+                z-index: 1;
+
+                @include nb-ltr(border-right-color, nb-theme(button-group-filled-#{$status}-divider-color));
+                @include nb-rtl(border-left-color, nb-theme(button-group-filled-#{$status}-divider-color));
+            }
+        }
+
+        &.appearance-ghost:not(:first-child, :focus-visible, [disabled]) {
+            @include nb-ltr(border-left-color, nb-theme(button-group-ghost-divider-color));
+            @include nb-rtl(border-right-color, nb-theme(button-group-ghost-divider-color));
+        }
+    }
+}
+
+/// The stacking of a group's buttons in their states, and their borders and text in the group.
+@mixin nb-button-group-buttons() {
+    [nbButton],
+    [nbButtonToggle] {
+        // An outline button in a state shows its whole border over its neighbours, and a focused one its ring; filled and
+        // ghost ones show theirs in their background, between the dividers.
+        &.appearance-outline:is([aria-pressed=true], [aria-current=page]) {
+            z-index: 1;
+        }
+
+        &.appearance-outline:hover,
+        &.appearance-outline:active {
+            z-index: 2;
+        }
+
+        &:focus-visible {
+            z-index: 3;
+        }
+
+        &.appearance-filled,
+        &.appearance-ghost {
+            // Makes border same color as background. We need to keep the border so that buttons inside and outside
+            // the group have the same height.
+            border-color: transparent;
+        }
+
+        &.appearance-filled {
+            @each $status in nb-get-statuses() {
+                &.status-#{$status} {
+                    color: nb-theme(button-group-filled-button-#{$status}-text-color);
+                }
+            }
+        }
+    }
+}
+
 @mixin nb-buttons-group-theme() {
     nb-button-group {
         display: inline-flex;
@@ -25,69 +129,7 @@
 
         // Joined buttons: one strip, rounded at its ends, neighbours sharing a border.
         &:not(.separate, .segmented) {
-            [nbButton],
-            [nbButtonToggle] {
-                @include nb-ltr {
-                    &:first-child:not(:last-child) {
-                        border-top-right-radius: 0;
-                        border-bottom-right-radius: 0;
-                    }
-
-                    &:last-child:not(:first-child) {
-                        border-top-left-radius: 0;
-                        border-bottom-left-radius: 0;
-                    }
-                }
-                @include nb-rtl {
-                    &:first-child:not(:last-child) {
-                        border-top-left-radius: 0;
-                        border-bottom-left-radius: 0;
-                    }
-
-                    &:last-child:not(:first-child) {
-                        border-top-right-radius: 0;
-                        border-bottom-right-radius: 0;
-                    }
-                }
-
-                &:not(:first-child, :last-child) {
-                    border-radius: 0;
-                }
-
-                // Neighbours share one border, so a divider is as thin as the outline: each button overlaps the one before.
-                position: relative;
-
-                @each $appearance in (filled, outline, ghost) {
-                    &.appearance-#{$appearance}:not(:first-child) {
-                        margin-inline-start: calc(-1 * #{nb-theme(button-#{$appearance}-border-width)});
-                    }
-                }
-
-                // The start border of a filled or ghost button divides it from the one before, hovered or pressed too, so a
-                // button's background shows between its dividers; a focused or disabled one has its own border.
-                @each $status in nb-get-statuses() {
-                    &.appearance-filled.status-#{$status}:not(:first-child):not(:focus-visible):not([disabled]) {
-                        @include nb-ltr(border-left-color, nb-theme(button-group-filled-#{$status}-divider-color));
-                        @include nb-rtl(border-right-color, nb-theme(button-group-filled-#{$status}-divider-color));
-                    }
-                }
-
-                // A pressed filled toggle's dividers on both sides are its own: its end border, in its divider colour, goes
-                // over the next button's start border.
-                @each $status in nb-get-statuses() {
-                    &.appearance-filled.status-#{$status}:is([aria-pressed=true], [aria-current=page]):not(:last-child):not(:focus-visible):not([disabled]) {
-                        z-index: 1;
-
-                        @include nb-ltr(border-right-color, nb-theme(button-group-filled-#{$status}-divider-color));
-                        @include nb-rtl(border-left-color, nb-theme(button-group-filled-#{$status}-divider-color));
-                    }
-                }
-
-                &.appearance-ghost:not(:first-child, :focus-visible, [disabled]) {
-                    @include nb-ltr(border-left-color, nb-theme(button-group-ghost-divider-color));
-                    @include nb-rtl(border-right-color, nb-theme(button-group-ghost-divider-color));
-                }
-            }
+            @include nb-button-group-joined;
         }
 
         // A segmented control: the toggles on a track, each as tall as a field of its size with the track around it,
@@ -150,37 +192,6 @@
             }
         }
 
-        [nbButton],
-        [nbButtonToggle] {
-            // An outline button in a state shows its whole border over its neighbours, and a focused one its ring; filled and
-            // ghost ones show theirs in their background, between the dividers.
-            &.appearance-outline:is([aria-pressed=true], [aria-current=page]) {
-                z-index: 1;
-            }
-
-            &.appearance-outline:hover,
-            &.appearance-outline:active {
-                z-index: 2;
-            }
-
-            &:focus-visible {
-                z-index: 3;
-            }
-
-            &.appearance-filled,
-            &.appearance-ghost {
-                // Makes border same color as background. We need to keep the border so that buttons inside and outside
-                // the group have the same height.
-                border-color: transparent;
-            }
-
-            &.appearance-filled {
-                @each $status in nb-get-statuses() {
-                    &.status-#{$status} {
-                        color: nb-theme(button-group-filled-button-#{$status}-text-color);
-                    }
-                }
-            }
-        }
+        @include nb-button-group-buttons;
     }
 }

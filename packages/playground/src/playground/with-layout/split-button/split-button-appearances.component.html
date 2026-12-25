@@ -1,0 +1,29 @@
+<nb-card>
+    <nb-card-body class="example-items-col">
+        @for (appearance of appearances; track appearance) {
+            <div class="row">
+                @for (status of statuses; track status) {
+                    <nb-split-button [appearance]="appearance"
+                        [status]="status"
+                        [items]="items">
+                        <button nbButton>Export</button>
+                    </nb-split-button>
+                }
+            </div>
+        }
+        <div class="row">
+            <nb-split-button size="small"
+                [items]="items">
+                <button nbButton>Small</button>
+            </nb-split-button>
+            <nb-split-button shape="round"
+                [items]="items">
+                <button nbButton>Round</button>
+            </nb-split-button>
+            <nb-split-button disabled
+                [items]="items">
+                <button nbButton>Disabled</button>
+            </nb-split-button>
+        </div>
+    </nb-card-body>
+</nb-card>

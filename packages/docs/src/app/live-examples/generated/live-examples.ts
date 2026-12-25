@@ -264,6 +264,8 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'spinner/spinner-colors.component',
     'spinner/spinner-sizes.component',
     'spinner/spinner-tabs.component',
+    'split-button/split-button-showcase.component',
+    'split-button/split-button-appearances.component',
     'stepper/stepper-showcase.component',
     'stepper/stepper-validation.component',
     'stepper/stepper-vertical.component',

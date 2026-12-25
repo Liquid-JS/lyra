@@ -1,0 +1,13 @@
+<nb-card>
+    <nb-card-body class="example-items-col">
+        <form (submit)="save($event)">
+            <nb-split-button status="primary"
+                tag="split-button-save"
+                [items]="saveItems">
+                <button nbButton
+                    type="submit">Save</button>
+            </nb-split-button>
+        </form>
+        <p class="caption">{{ lastAction() }}</p>
+    </nb-card-body>
+</nb-card>

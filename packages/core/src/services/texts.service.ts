@@ -164,6 +164,10 @@ export interface NbTexts {
         close: string
     }
     select: NbSelectTexts
+    splitButton: {
+    /** Label of the button that opens a split button's menu. */
+        more: string
+    }
     spinner: {
     /** Shown with the spinner. */
         message: string

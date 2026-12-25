@@ -1,0 +1,9 @@
+// The default theme's button, icon, context menu and split button styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include nb-theme-components((split-button));
+}
