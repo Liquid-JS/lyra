@@ -50,6 +50,11 @@
     position: relative;
 }
 
+// The toast's icon keeps its size beside a message that wraps.
+:where(.icon-container) {
+    flex-shrink: 0;
+}
+
 // The toast's icon; buttons size their own.
 :where(.icon-container nb-icon) {
     font-size: 2.5rem;

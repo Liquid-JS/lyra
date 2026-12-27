@@ -1,0 +1,17 @@
+// The default theme's icons and toasts, which specs don't load otherwise, and one whose theme sets the icon's size and gap.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "../icon/icon.component.theme" as icon;
+@use "toast.component.theme" as toast;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include icon.nb-icon-theme;
+    @include toast.nb-toast-theme;
+}
+
+.toast-icon-small {
+    --toastr-icon-size: 1rem;
+    --toastr-icon-container-size: 0;
+    --toastr-icon-gap: 0.75rem;
+}

@@ -37,18 +37,18 @@
         }
 
         .icon-container {
-            @include nb-ltr(margin-right, 1.25rem);
-            @include nb-rtl(margin-left, 1.25rem);
+            @include nb-ltr(margin-right, nb-theme(toastr-icon-gap));
+            @include nb-rtl(margin-left, nb-theme(toastr-icon-gap));
 
             border-radius: nb-theme(toastr-border-radius);
-            min-width: 2.5rem;
-            min-height: 2.5rem;
+            min-width: nb-theme(toastr-icon-container-size);
+            min-height: nb-theme(toastr-icon-container-size);
             display: flex;
             justify-content: center;
             align-items: center;
 
             nb-icon {
-                font-size: 1.5rem;
+                font-size: nb-theme(toastr-icon-size);
             }
         }
 

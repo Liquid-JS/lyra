@@ -43,6 +43,9 @@ declare const $localize: NbLocalize
  * toastr-border-radius:
  * toastr-padding:
  * toastr-shadow:
+ * toastr-icon-size:
+ * toastr-icon-container-size:
+ * toastr-icon-gap:
  * toastr-enter-animation-duration:
  * toastr-enter-animation-timing-function:
  * toastr-leave-animation-duration:

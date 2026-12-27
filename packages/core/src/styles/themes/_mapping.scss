@@ -550,6 +550,11 @@ $nb-mapping: (
     toastr-border-radius: border-radius,
     toastr-padding: 1rem,
     toastr-shadow: shadow,
+    // The status's icon, in a box at least `toastr-icon-container-size` wide and tall, which the status's icon
+    // background fills; `toastr-icon-gap` from the text.
+    toastr-icon-size: 1.5rem,
+    toastr-icon-container-size: 2.5rem,
+    toastr-icon-gap: 1.25rem,
     toastr-enter-animation-duration: 100ms,
     toastr-enter-animation-timing-function: linear,
     toastr-leave-animation-duration: 100ms,
