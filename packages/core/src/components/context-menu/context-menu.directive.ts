@@ -104,13 +104,15 @@ const FIRST_ITEM = ':is([role="menuitem"], [role="menuitemcheckbox"], [role="men
  * items = [{ title: 'Profile' }, { title: 'Log out' }];
  * ```
  *
- * When the menu doesn't fit the viewport it moves to another side, `clockwise` by default; `nbContextMenuAdjustment`
- * changes that to `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep it where it is. `vertical` moves a
- * corner above or below the host and keeps the side it lines up with, e.g. from `bottom-start` to `top-start`, for a
- * menu near the bottom of a page:
+ * When the menu doesn't fit the viewport it moves above or below the host, never beside it, where it would cover the
+ * host's neighbours (`nbContextMenuAdjustment`, `vertical` by default): a corner flips over and keeps the edge it lines
+ * up with, e.g. from `bottom-end` to `top-end` for a "More" button at the end of a row near the bottom of the page, and
+ * the middle of a side moves to a corner first, e.g. from `bottom` to `bottom-end` for a button at the window's edge.
+ * `clockwise` and `counterclockwise` move it round the host instead, `horizontal` to its other side, and `noop` keeps
+ * it where it is:
  *
  * ```html
- * <button [nbContextMenu]="items" nbContextMenuPlacement="bottom-start" nbContextMenuAdjustment="vertical"></button>
+ * <button [nbContextMenu]="items" nbContextMenuPlacement="bottom-end"></button>
  * ```
  *
  * ```ts
@@ -185,11 +187,11 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     })
 
     /**
-     * Where the menu moves when it doesn't fit the viewport: to the next side `clockwise` (default) or
-     * `counterclockwise`, to the opposite side `vertical`ly or `horizontal`ly, or nowhere with `noop`. A corner moves to
-     * its mirror image: `vertical`ly from `bottom-start` to `top-start`, `horizontal`ly to `bottom-end`.
+     * Where the menu moves when it doesn't fit the viewport: above or below the host, `vertical` (default), a corner to
+     * its mirror image, from `bottom-start` to `top-start`, then to its other edge; to the next side `clockwise` or
+     * `counterclockwise`; to the opposite side `horizontal`ly; or nowhere with `noop`.
      */
-    readonly adjustment = input<NbAdjustment, NbAdjustmentValues>(NbAdjustment.CLOCKWISE, {
+    readonly adjustment = input<NbAdjustment, NbAdjustmentValues>(NbAdjustment.VERTICAL, {
         alias: 'nbContextMenuAdjustment',
         transform: (value) => value as NbAdjustment
     })

@@ -299,7 +299,10 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
         element they belong to moves, e.g. as a sidebar opens beside it;
     -   placed at a corner, such as `bottom-start`, with the `vertical` or `horizontal` adjustment, they move to the
         corner's mirror image, e.g. `top-start` or `bottom-end`, instead of to `top` and `bottom` or `start` and `end`,
-        which left the corner out;
+        which left the corner out; with `vertical`, an overlay that fits neither tries the other edge, and one at a
+        side's middle, e.g. `bottom`, tries that side's corners before the other side;
+    -   context menus move above or below their host where they don't fit (`nbContextMenuAdjustment`, `vertical` by
+        default), not beside it, where they covered its neighbours; set `clockwise` for the previous behaviour;
     -   themed scrollbars have the theme's colours in Firefox too, through `scrollbar-color`;
     -   disabled ghost buttons stay transparent, as the design intends, instead of turning grey;
     -   a window moves focus to its title when it opens, without a focus ring, instead of leaving it on the page;

@@ -221,7 +221,25 @@ describe('NbAdjustableConnectedPositionStrategy', () => {
 
         expect(withPositionsSpy).toHaveBeenCalledWith([
             { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 15 },
-            { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -15 }
+            { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -15 },
+            // Then lined up with the other edge, for an overlay that doesn't fit lined up with the end.
+            { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 15 },
+            { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -15 }
+        ])
+    })
+
+    it('should flip a side-beside corner vertically to its mirror image only', () => {
+        const withPositionsSpy = vi.spyOn(strategy, 'withPositions')
+
+        strategy.position(NbPosition.END_TOP).adjustment(NbAdjustment.VERTICAL)
+
+        const overlayService: NbOverlayService = TestBed.inject(NbOverlayService)
+        overlayRef = overlayService.create({ positionStrategy: strategy })
+        overlayRef.attach(new NbComponentPortal(PortalComponent))
+
+        expect(withPositionsSpy).toHaveBeenCalledWith([
+            { originX: 'end', originY: 'top', overlayX: 'start', overlayY: 'top', offsetX: 15 },
+            { originX: 'end', originY: 'bottom', overlayX: 'start', overlayY: 'bottom', offsetX: 15 }
         ])
     })
 
@@ -251,7 +269,12 @@ describe('NbAdjustableConnectedPositionStrategy', () => {
 
         expect(withPositionsSpy).toHaveBeenCalledWith([
             { originX: 'center', originY: 'top', overlayX: 'center', overlayY: 'bottom', offsetY: -15 },
-            { originX: 'center', originY: 'bottom', overlayX: 'center', overlayY: 'top', offsetY: 15 }
+            // The side's corners before the other side, so it stays above the host where it fits there.
+            { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -15 },
+            { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -15 },
+            { originX: 'center', originY: 'bottom', overlayX: 'center', overlayY: 'top', offsetY: 15 },
+            { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 15 },
+            { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 15 }
         ])
     })
 })

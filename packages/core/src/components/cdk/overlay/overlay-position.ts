@@ -140,6 +140,27 @@ const VERTICAL_MIRRORS: Partial<Record<NbPosition, NbPosition>> = {
     [NbPosition.END_TOP]: NbPosition.END_BOTTOM,
     [NbPosition.END_BOTTOM]: NbPosition.END_TOP
 }
+// The corners above and below the host, which `vertical` keeps an overlay to.
+const VERTICAL_CORNERS = [NbPosition.TOP_START, NbPosition.TOP_END, NbPosition.BOTTOM_START, NbPosition.BOTTOM_END]
+// A side above or below the host, for the `vertical` adjustment: its middle and corners, then the other side's.
+const VERTICAL_SIDE_POSITIONS: Partial<Record<NbPosition, NbPosition[]>> = {
+    [NbPosition.BOTTOM]: [
+        NbPosition.BOTTOM,
+        NbPosition.BOTTOM_START,
+        NbPosition.BOTTOM_END,
+        NbPosition.TOP,
+        NbPosition.TOP_START,
+        NbPosition.TOP_END
+    ],
+    [NbPosition.TOP]: [
+        NbPosition.TOP,
+        NbPosition.TOP_START,
+        NbPosition.TOP_END,
+        NbPosition.BOTTOM,
+        NbPosition.BOTTOM_START,
+        NbPosition.BOTTOM_END
+    ]
+}
 // A corner's mirror image at the host's other side, for the `horizontal` adjustment.
 const HORIZONTAL_MIRRORS: Partial<Record<NbPosition, NbPosition>> = {
     [NbPosition.TOP_START]: NbPosition.TOP_END,
@@ -166,7 +187,8 @@ function comparePositions(p1: NbConnectedPosition, p2: NbConnectedPosition): boo
  * the side of the host the overlay opens on, then the edge it lines up with, as Floating UI and CSS anchor positioning
  * do: `bottom-start` is below the host, lined up with its start, and `end-top` past its end, lined up with its top.
  * The `vertical` and `horizontal` adjustments try a corner's mirror image next, e.g. `top-start` or `bottom-end` for
- * `bottom-start`.
+ * `bottom-start`; `vertical` keeps the overlay above or below the host, trying the other edge, and a side's corners,
+ * before it gives up.
  */
 export class NbAdjustableConnectedPositionStrategy
     extends NbFlexibleConnectedPositionStrategy
@@ -262,8 +284,32 @@ export class NbAdjustableConnectedPositionStrategy
             case NbAdjustment.HORIZONTAL:
                 return this.mirroredPositions(HORIZONTAL_MIRRORS) ?? this.reorderPreferredPositions(HORIZONTAL_POSITIONS)
             case NbAdjustment.VERTICAL:
-                return this.mirroredPositions(VERTICAL_MIRRORS) ?? this.reorderPreferredPositions(VERTICAL_POSITIONS)
+                return this.verticalPositions()
+                    ?? this.mirroredPositions(VERTICAL_MIRRORS)
+                    ?? this.reorderPreferredPositions(VERTICAL_POSITIONS)
         }
+    }
+
+    /**
+     * For `vertical`, above or below the host only, never beside it: a position on its top or bottom, then the same on
+     * the other side, e.g. `bottom-end` then `top-end`, so a corner keeps the edge it lines up with; then, for an
+     * overlay that doesn't fit lined up that way, the other edge (`bottom-start`, `top-start`). A side tries its corners
+     * before the other side, e.g. `bottom`, `bottom-start`, `bottom-end`, then `top`..., so it stays below where it fits
+     * there lined up with an edge. Undefined for a position beside the host.
+     */
+    protected verticalPositions(): NbPosition[] | undefined {
+        const position = this._position
+        const side = VERTICAL_SIDE_POSITIONS[position]
+        if (side) {
+            return side
+        }
+        const mirror = VERTICAL_MIRRORS[position]
+        const other = HORIZONTAL_MIRRORS[position]
+        if (!VERTICAL_CORNERS.includes(position) || !mirror || !other) {
+            return undefined
+        }
+        const otherMirror = VERTICAL_MIRRORS[other]
+        return otherMirror && [position, mirror, other, otherMirror]
     }
 
     // A corner, then its mirror image; a side has none.

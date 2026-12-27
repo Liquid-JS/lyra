@@ -298,6 +298,37 @@ describe('Directive: NbContextMenuDirective', () => {
             }
         })
 
+        it('should open above a host at the bottom of the viewport, lined up with its end, not beside it', async () => {
+            fixture = TestBed.createComponent(NbContextMenuBindingsTestComponent)
+            fixture.componentInstance.adjustment.set(NbAdjustment.VERTICAL)
+            fixture.detectChanges()
+            const button: HTMLButtonElement = fixture.componentInstance.button()?.nativeElement
+            // A "More" button at the end of a row near the bottom of a page.
+            button.style.position = 'fixed'
+            button.style.bottom = '4px'
+            button.style.right = '4px'
+            button.style.width = '32px'
+
+            for (const position of [NbPosition.BOTTOM, NbPosition.BOTTOM_END]) {
+                fixture.componentInstance.position.set(position)
+                fixture.detectChanges()
+                fixture.componentInstance.contextMenu().show()
+                fixture.detectChanges()
+                await fixture.whenStable()
+
+                const menu = document.querySelector('nb-context-menu')
+                assert(menu, `no menu at ${position}`)
+                const menuRect = menu.getBoundingClientRect()
+                const buttonRect = button.getBoundingClientRect()
+                expect(menuRect.bottom, position).toBeLessThanOrEqual(buttonRect.top)
+                expect(Math.abs(menuRect.right - buttonRect.right), position).toBeLessThan(1)
+
+                fixture.componentInstance.contextMenu().hide()
+                fixture.detectChanges()
+                await fixture.whenStable()
+            }
+        })
+
         it('should stay closed without items and open once items are set', () => {
             fixture = TestBed.createComponent(NbContextMenuDefaultTestComponent)
             fixture.componentInstance.items.set([])
@@ -376,7 +407,8 @@ describe('Directive: NbContextMenuDirective', () => {
                 expect(triggerSpy).toHaveBeenCalledTimes(2)
                 expect(triggerSpy).toHaveBeenCalledWith(NbTrigger.CLICK)
                 expect(adjustmentSpy).toHaveBeenCalledTimes(2)
-                expect(adjustmentSpy).toHaveBeenCalledWith(NbAdjustment.CLOCKWISE)
+                // Above or below the host, not beside it, where the menu would cover the host's neighbours.
+                expect(adjustmentSpy).toHaveBeenCalledWith(NbAdjustment.VERTICAL)
                 expect(contentSpy).toHaveBeenCalledTimes(0)
                 expect(contextSpy).toHaveBeenCalledTimes(2)
                 expect(contextSpy).toHaveBeenCalledWith({

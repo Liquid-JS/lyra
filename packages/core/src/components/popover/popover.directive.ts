@@ -158,7 +158,8 @@ export class NbPopoverDirective implements NbDynamicOverlayController, OnChanges
     /**
      * The order in which other sides are tried when the popover doesn't fit the viewport: `clockwise` (default),
      * `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement. `vertical` and `horizontal` move a
-     * corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`.
+     * corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`; `vertical` then tries the other edge,
+     * and from a side's middle its corners first, so it stays above or below the host.
      */
     readonly adjustment = input<NbAdjustment, NbAdjustmentValues>(NbAdjustment.CLOCKWISE, {
         alias: 'nbPopoverAdjustment',
