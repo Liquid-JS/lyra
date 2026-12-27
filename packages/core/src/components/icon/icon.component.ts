@@ -18,6 +18,11 @@ export interface NbIconConfig {
     status?: NbComponentOrCustomStatus
     /** Options for its pack, which it renders the icon with. */
     options?: NbIconOptions
+    /**
+     * The style to draw it in, as `nb-icon`'s `iconStyle`, which wins when set: e.g. `filled` for a status's filled
+     * glyph where the app's icons are outlined; `null` as named.
+     */
+    iconStyle?: NbIconStyle | null
 }
 
 /**
@@ -153,7 +158,8 @@ export class NbIconComponent {
                 icon: given.icon,
                 pack: given.pack ?? this.pack(),
                 status: this.status() ?? given.status,
-                options: this.options() ?? given.options
+                options: this.options() ?? given.options,
+                iconStyle: given.iconStyle
             }
         }
         if (!config) {
@@ -168,9 +174,9 @@ export class NbIconComponent {
     /**
      * Draws the icon in a style, `outline` or `filled`, where its pack has the icon in both, e.g. `star-outline` as
      * `star` with `filled`. A pack names its styles as Lyra's does, or by its own `styledName` (see `NbIconPackParams`).
-     * Unset, the icon takes the app's `iconStyle` (`NbComponentDefaults`); `null` draws it as named whatever that is.
-     * Menus and tabs draw a selected item's icon in the `selectedIconStyle` default this way, and its own
-     * `selectedIcon` with `null`.
+     * Unset, the icon takes its config's `iconStyle`, then the app's `iconStyle` (`NbComponentDefaults`); `null` draws
+     * it as named whatever those are. Menus and tabs draw a selected item's icon in the `selectedIconStyle` default
+     * this way, and its own `selectedIcon` with `null`.
      */
     readonly iconStyle = input<NbIconStyle | null>()
 
@@ -178,8 +184,9 @@ export class NbIconComponent {
     protected readonly defaultIconStyle = injectNbIconStyle()
 
     protected readonly iconDefinition = computed(() => {
-        const { icon, pack } = this.resolved()
-        const style = this.iconStyle()
+        const { icon, pack, iconStyle } = this.resolved()
+        const given = this.iconStyle()
+        const style = given === undefined ? iconStyle : given
         // An unset icon is still looked up (as an empty name), so a missing pack fails as it does for a set one.
         return this.iconLibrary.getIcon(icon ?? '', pack, style === null ? undefined : style ?? this.defaultIconStyle())
     })

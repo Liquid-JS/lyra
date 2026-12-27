@@ -206,6 +206,39 @@ describe('NbComponentDefaults.iconStyle', () => {
 
 @Component({
     template: `
+    <nb-icon [config]="{ icon: 'star', pack: 'test', iconStyle: 'filled' }" />
+    <nb-icon [config]="{ icon: 'star', pack: 'test', iconStyle: null }" />
+    <nb-icon [config]="{ icon: 'star', pack: 'test', iconStyle: 'filled' }" iconStyle="outline" />
+    <nb-icon [config]="{ icon: 'star-outline', pack: 'test' }" />
+  `,
+    imports: [NbIconComponent]
+})
+class ConfigStyleTestComponent {}
+
+describe('An icon config\'s iconStyle', () => {
+    function icons() {
+        TestBed.configureTestingModule({
+            imports: [ConfigStyleTestComponent],
+            providers: [provideNbTheme(), provideNbComponentDefaults({ iconStyle: 'outline' })]
+        })
+        TestBed.inject(NbIconLibraries).registerSvgPack('test', {
+            'star': '<svg><path d="filled"/></svg>',
+            'star-outline': '<svg><path d="outline"/></svg>'
+        })
+        const fixture = TestBed.createComponent(ConfigStyleTestComponent)
+        fixture.detectChanges()
+        return [...(fixture.nativeElement as HTMLElement).querySelectorAll('nb-icon path')].map((path) =>
+            path.getAttribute('d')
+        )
+    }
+
+    it('should draw the icon in its own style over the app\'s, unless the nb-icon sets one', () => {
+        expect(icons()).toEqual(['filled', 'filled', 'outline', 'outline'])
+    })
+})
+
+@Component({
+    template: `
     <nb-icon icon="star_20_regular" pack="fluent" />
     <nb-icon icon="star_20_regular" pack="fluent" iconStyle="filled" />
     <nb-icon icon="star_20_regular" pack="fluent" [iconStyle]="null" />
