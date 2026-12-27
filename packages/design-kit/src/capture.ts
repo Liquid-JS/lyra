@@ -915,7 +915,8 @@ function nudgesOf(name: string, value: string): Nudge[] {
     if (name.endsWith('letter-spacing') && /^(|inherit|normal)$/.test(value)) {
         return [{ variable: name, part: 0, value: SPACING_PROBE }]
     }
-    if (/color|shadow|cursor|background/.test(name) || !value) {
+    // Colours and the like aren't measures; the colour picker's variables are named for the component, not a colour.
+    if (/color|shadow|cursor|background/.test(name.replace(/^color-picker-/, '')) || !value) {
         return []
     }
     // A text's family, a part's or one the theme names, e.g. `font-family-primary`, which a part may use directly.
