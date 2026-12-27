@@ -412,6 +412,39 @@ $-disabled-icon: (
         }
     }
 
+    // A flyout submenu's card, beside the menu: a horizontal menu's dropdown's, its items as the menu's own, not inset.
+    // Its item takes the hover background while it's open, as a parent does while the mouse is on it.
+    nb-menu.flyout {
+        .menu-item > .menu-items {
+            background-color: nb-theme(menu-dropdown-background-color);
+            border:
+                nb-theme(menu-dropdown-border-width) nb-theme(menu-dropdown-border-style)
+                nb-theme(menu-dropdown-border-color);
+            border-radius: nb-theme(menu-dropdown-border-radius);
+            box-shadow: nb-theme(menu-dropdown-shadow);
+            min-width: nb-theme(menu-dropdown-min-width);
+            max-width: calc(100vw - 1rem);
+            margin: 0;
+            padding: nb-theme(menu-dropdown-padding) 0;
+        }
+
+        .menu-item a:has(> .expand-state) {
+            @include nb-hover {
+                &:hover {
+                    background-color: nb-theme(menu-item-hover-background-color);
+                }
+            }
+
+            &:focus-visible {
+                background-color: nb-theme(menu-item-focus-background-color);
+            }
+        }
+
+        .menu-item:has(> .menu-items.expanded) > a {
+            background-color: nb-theme(menu-item-hover-background-color);
+        }
+    }
+
     nb-menu.horizontal > .menu-items {
         > .menu-item {
             border: none;

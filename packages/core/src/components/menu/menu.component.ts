@@ -58,6 +58,16 @@ const MENU_ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuite
 /** How long a submenu takes to slide in as the menu drills into it, or back out, in milliseconds. */
 const DRILL_DURATION = 200
 
+/** How long a flyout submenu takes to fade in, in milliseconds, as an overlay does. */
+const FLYOUT_DURATION = 120
+
+/** How long the pointer rests on a parent before its flyout submenu opens, in milliseconds, as desktop menus wait. */
+const FLYOUT_HOVER_DELAY = 200
+
+/** The space between a flyout submenu and its menu, and the least it keeps from the viewport's edges, in pixels. */
+const FLYOUT_GAP = 4
+const FLYOUT_MARGIN = 8
+
 /** How long typed letters add up to one search, in milliseconds, as a select's list waits. */
 const TYPEAHEAD_DELAY = 200
 
@@ -201,7 +211,7 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
         if (hasChoices(parent?.children ?? this.menu?.items())) {
             return true
         }
-        while (parent && !this.drills()) {
+        while (parent && !this.drills() && !this.flyout()) {
             parent = parent.parent
             if (hasChoices(parent?.children ?? this.menu?.items())) {
                 return true
@@ -248,7 +258,13 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
         const submenu = this.submenu()?.nativeElement
         if (submenu && this.rendered?.submenu === submenu && this.rendered.state !== this.toggleState) {
             const expanded = this.toggleState === NbToggleStates.Expanded
-            animateExpand(submenu, expanded, { easing: 'ease-in-out' }, expanded ? {} : this.closing)
+            if (this.flyout()) {
+                if (expanded) {
+                    this.menu?.placeFlyout(this.elementRef.nativeElement, submenu)
+                }
+            } else {
+                animateExpand(submenu, expanded, { easing: 'ease-in-out' }, expanded ? {} : this.closing)
+            }
         }
         this.closing = undefined
         this.rendered = submenu ? { submenu, state: this.toggleState } : undefined
@@ -295,6 +311,11 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
         return !!this.menu?.drills()
     }
 
+    /** Whether the item's submenu opens beside the menu rather than under the item. */
+    protected flyout(): boolean {
+        return !!this.menu?.flyout()
+    }
+
     /**
      * The role of the item's link: in a menu, a `menuitem`, or a `menuitemcheckbox` or `menuitemradio` for a choice;
      * else the item's `ariaRole`, which for an action is a `button`, or a `checkbox` for a choice, by default.
@@ -320,7 +341,11 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     protected submenuEnter(event: AnimationCallbackEvent) {
         const submenu = event.target as HTMLElement
         if (this.itemRendered && submenu !== this.firstSubmenu && submenu.classList.contains('expanded')) {
-            animateExpand(submenu, true, { easing: 'ease-in-out' })
+            if (this.flyout()) {
+                this.menu?.placeFlyout(this.elementRef.nativeElement, submenu)
+            } else {
+                animateExpand(submenu, true, { easing: 'ease-in-out' })
+            }
         }
         event.animationComplete()
     }
@@ -328,7 +353,7 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
     /** A submenu that goes while it shows, as the item loses its children, closes first. */
     protected submenuLeave(event: AnimationCallbackEvent) {
         const submenu = event.target as HTMLElement
-        const animation = submenu.classList.contains('expanded')
+        const animation = submenu.classList.contains('expanded') && !this.flyout()
             ? animateExpand(submenu, false, { easing: 'ease-in-out' })
             : undefined
         if (animation) {
@@ -672,7 +697,9 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
         '[class.horizontal]': 'horizontal()',
         '[class.drill]': 'drills()',
         '[class.stack]': '!!behind()',
+        '[class.flyout]': 'flyout()',
         '(click)': 'onStackClick($event)',
+        '(pointerover)': 'onPointerOver($event)',
         '(document:click)': 'onDocumentClick($event)',
         '(focusout)': 'onFocusOut($event)',
         '(focusin)': 'onFocusIn($event)',
@@ -756,14 +783,20 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
      * How submenus show: `inline` (default), their items opening under their item; `drill`, their items in place of
      * the menu's, sliding in, with a row at the top, named by their item's title, to go back; `stack`, their items on a
      * card that grows over the menu from their item's row, headed by the item with its chevron turned down, the menu
-     * dimmed behind it, where a click goes back, as iOS's menus open theirs; or `flyout`, beside the menu, which is
-     * coming and shows as `drill` for now. Unset, it's `provideNbMenu`'s `submenus`, or in a context menu a platform
-     * look's.
+     * dimmed behind it, where a click goes back, as iOS's menus open theirs; or `flyout`, on a card of their own beside
+     * the menu, at their item's row, past the menu's end or, where there's no room there, its start, as a desktop's
+     * cascading menus open theirs. Unset, it's `provideNbMenu`'s `submenus`, or in a context menu a platform look's.
      * A horizontal menu's dropdowns open under their items whatever it is.
      *
      * Drilling in moves the focus to the submenu's first item, and going back to its item. As a submenu that opens
      * under its item, the item is `expanded` while the menu is drilled into it, and `NbMenuService.onSubmenuToggle()`
      * tells as the menu drills in and goes back.
+     *
+     * A flyout opens as a submenu under its item does, with a click, Enter, Space or the arrow towards the end, the focus
+     * going to its first item, and with the mouse resting on its item; one is open on each level. The arrow keys and
+     * typed letters move through its items only; the arrow towards the start and Escape close it, the focus going back
+     * to its item. Where a flyout fits beside the menu on neither side, e.g. on a phone, it opens over the menu: drill in
+     * there instead, e.g. with a platform look's phone defaults.
      */
     readonly submenusInput = input<NbMenuSubmenus | undefined>(undefined, { alias: 'submenus' })
 
@@ -772,8 +805,11 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
     /** How submenus show: the `submenus` input, or the defaults'. */
     readonly submenus = linkedSignal(() => this.submenusInput() ?? this.config().submenus ?? 'inline')
 
-    /** @internal Whether submenus show in place of the menu's items: `drill`, and `flyout` until it's there. */
-    readonly drills = computed(() => !this.horizontal() && this.submenus() !== 'inline')
+    /** @internal Whether submenus show in place of the menu's items: `drill` and `stack`. */
+    readonly drills = computed(() => !this.horizontal() && this.submenus() !== 'inline' && this.submenus() !== 'flyout')
+
+    /** @internal Whether submenus open beside the menu, each on a card of its own at its item's row: `flyout`. */
+    readonly flyout = computed(() => !this.horizontal() && this.submenus() === 'flyout')
 
     // The item whose submenu shows in place of the menu's items.
     private readonly drilledInto = signal<NbMenuItem | undefined>(undefined)
@@ -879,6 +915,11 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
                 item.expanded = false
                 this.menuInternalService.submenuToggle(item, this.tag())
             }
+            // Its flyout submenus too, which would open again unplaced.
+            if (this.flyout()) {
+                this.closeFlyouts(this.items())
+            }
+            clearTimeout(this.hoverTimer)
         })
     }
 
@@ -965,6 +1006,11 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
             this.drillInto(item)
             return
         }
+        if (this.flyout()) {
+            // One flyout open on each level, as a desktop's cascading menus have; closing one closes those it opened.
+            this.closeFlyouts(item.expanded ? (item.children ?? []) : (item.parent?.children ?? this.items()), item)
+            this.cd.markForCheck()
+        }
         if (this.horizontal() && this.items().includes(item)) {
             this.closeDropdowns(item)
         }
@@ -1039,7 +1085,8 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
         const rtl = this.directionService.isRtl()
         const forward = rtl ? 'ArrowLeft' : 'ArrowRight'
         const backward = rtl ? 'ArrowRight' : 'ArrowLeft'
-        const items = this.keyboardItems()
+        // Flyouts are menus of their own: the arrow keys and typed letters stay in the item's.
+        const items = this.flyout() ? this.levelItems(element) : this.keyboardItems()
         const index = items.indexOf(element)
         const menuItem = item?.menuItem()
         switch (event.key) {
@@ -1202,6 +1249,112 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
 
     protected focus(element?: HTMLElement) {
         element?.focus()
+    }
+
+    /** With `flyout`, the keyboard's items on the same card as an item: its flyout's, or the menu's own. */
+    protected levelItems(element: HTMLElement): HTMLElement[] {
+        const level = this.flyoutOf(element)
+        return this.keyboardItems().filter((candidate) => this.flyoutOf(candidate) === level)
+    }
+
+    /** The flyout submenu an element is in, or none for the menu's own items. */
+    protected flyoutOf(element: Element): Element | undefined {
+        const flyout = element.closest('.menu-item > .menu-items')
+        return flyout && this.elementRef.nativeElement.contains(flyout) ? flyout : undefined
+    }
+
+    /** Closes the open submenus of the items, but the given one's, and the submenus open in them. */
+    protected closeFlyouts(items: NbMenuItem[], except?: NbMenuItem) {
+        for (const item of items) {
+            if (item === except) {
+                continue
+            }
+            if (item.children) {
+                this.closeFlyouts(item.children)
+            }
+            if (item.expanded) {
+                item.expanded = false
+                this.menuInternalService.submenuToggle(item, this.tag())
+            }
+        }
+    }
+
+    private hoverTimer?: ReturnType<typeof setTimeout>
+    // The item the mouse came to, until its submenu opens.
+    private hovering?: NbMenuItem
+
+    /**
+     * @internal With `flyout`, the mouse resting on an item opens its submenu, and closes the others open on its level, as
+     * a desktop's cascading menus do; touch and pen open them with a tap.
+     */
+    onPointerOver(event: PointerEvent) {
+        const item = this.flyout() && event.pointerType === 'mouse' ? this.itemOf(event.target) : undefined
+        const menuItem = item?.menuItem()
+        if (!item || !menuItem || menuItem === this.hovering) {
+            return
+        }
+        this.hovering = menuItem
+        clearTimeout(this.hoverTimer)
+        this.hoverTimer = setTimeout(() => {
+            this.hovering = undefined
+            if (menuItem.disabled) {
+                return
+            }
+            if (item.hasToggle() && !menuItem.expanded) {
+                this.onToggleSubMenu(menuItem)
+            } else {
+                this.closeFlyouts(menuItem.parent?.children ?? this.items(), menuItem)
+                this.cd.markForCheck()
+            }
+        }, FLYOUT_HOVER_DELAY)
+    }
+
+    /**
+     * @internal With `flyout`, places a submenu that opens beside the menu, on a card of its own: past the end of the
+     * card its item is on, its first item level with the item, or past its start where there's no room at its end; where
+     * there's room on neither side, over the menu, inside the viewport. It moves up as far as it must to fit the
+     * viewport, and fades in.
+     */
+    placeFlyout(row: HTMLElement, submenu: HTMLElement) {
+        const view = row.ownerDocument.defaultView
+        if (!view) {
+            return
+        }
+        const host = this.elementRef.nativeElement
+        const card = this.flyoutOf(row) ?? host
+        const rowRect = row.getBoundingClientRect()
+        const cardRect = card.getBoundingClientRect()
+        const width = submenu.offsetWidth
+        const height = submenu.offsetHeight
+        const viewWidth = row.ownerDocument.documentElement.clientWidth || view.innerWidth
+        const viewHeight = view.innerHeight
+
+        const right = cardRect.right + FLYOUT_GAP
+        const left = cardRect.left - FLYOUT_GAP - width
+        const roomRight = viewWidth - FLYOUT_MARGIN - right - width
+        const roomLeft = left - FLYOUT_MARGIN
+        const rtl = this.directionService.isRtl()
+        const sides = rtl ? [[left, roomLeft], [right, roomRight]] : [[right, roomRight], [left, roomLeft]]
+        const fitting = sides.find(([, room]) => room >= 0)
+        const [x] = fitting ?? (roomRight >= roomLeft ? [right] : [left])
+        const clampedX = Math.max(FLYOUT_MARGIN, Math.min(x, viewWidth - FLYOUT_MARGIN - width))
+
+        const style = getComputedStyle(submenu)
+        const rowTop = rowRect.top - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.borderTopWidth) || 0)
+        const y = Math.max(FLYOUT_MARGIN, Math.min(rowTop, viewHeight - FLYOUT_MARGIN - height))
+
+        // From the row's padding box, which the submenu is positioned in.
+        submenu.style.left = `${clampedX - rowRect.left - row.clientLeft}px`
+        submenu.style.top = `${y - rowRect.top - row.clientTop}px`
+
+        if (typeof submenu.animate === 'function' && !prefersReducedMotion()) {
+            const towardsRight = clampedX >= cardRect.left
+            submenu.style.transformOrigin = `${towardsRight ? 'left' : 'right'} ${rowRect.top - y}px`
+            submenu.animate([{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }], {
+                duration: FLYOUT_DURATION,
+                easing: 'cubic-bezier(0.2, 0, 0, 1)'
+            })
+        }
     }
 
     /** Focuses an item's first child, once its submenu shows. */

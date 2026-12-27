@@ -27,5 +27,31 @@
                 pointer-events: none;
             }
         }
+
+        // Flyout submenus' cards are the context menu's. The menu doesn't clip its items then, so the items at a card's
+        // top and bottom take its rounded corners.
+        nb-menu.flyout {
+            .menu-item > .menu-items {
+                background-color: nb-theme(context-menu-background-color);
+                border-color: nb-theme(context-menu-border-color);
+                border-style: nb-theme(context-menu-border-style);
+                border-width: nb-theme(context-menu-border-width);
+                border-radius: nb-theme(context-menu-border-radius);
+                box-shadow: nb-theme(context-menu-shadow);
+                min-width: nb-theme(context-menu-min-width);
+                max-width: nb-theme(context-menu-max-width);
+                padding: 0;
+            }
+
+            .menu-items > .menu-item:first-child > a {
+                border-start-start-radius: nb-theme(context-menu-border-radius);
+                border-start-end-radius: nb-theme(context-menu-border-radius);
+            }
+
+            .menu-items > .menu-item:last-child > a {
+                border-end-start-radius: nb-theme(context-menu-border-radius);
+                border-end-end-radius: nb-theme(context-menu-border-radius);
+            }
+        }
     }
 }

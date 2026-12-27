@@ -151,3 +151,36 @@
         }
     }
 }
+
+// A flyout submenu opens beside the menu, on a card of its own at its item's row, which the menu places; the menu and
+// its lists don't clip it. Its item's chevron keeps pointing towards the end while it's open.
+:host(.flyout) {
+    overflow: visible;
+
+    ::ng-deep {
+        .menu-items {
+            overflow: visible;
+        }
+
+        .menu-item:has(> .menu-items) {
+            position: relative;
+        }
+
+        .menu-item > .menu-items {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            width: max-content;
+
+            &.collapsed {
+                display: none;
+            }
+        }
+
+        .expand-state.expanded:not(.dropdown) {
+            transform: rotate(-90deg);
+            @include nb-rtl(transform, rotate(90deg));
+        }
+    }
+}

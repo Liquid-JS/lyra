@@ -80,7 +80,8 @@ const FIRST_ITEM = ':is([role="menuitem"], [role="menuitemcheckbox"], [role="men
  *
  * An item's `children` open under it, or, with `provideNbMenu({ submenus: 'drill' })` or a platform look that drills
  * into context menus' submenus, in place of the menu's items, with a row at the top to go back, so the menu needn't
- * grow on a phone.
+ * grow on a phone; with `submenus: 'flyout'`, they cascade beside the menu, on a card of their own at the item's row,
+ * as a desktop's menus open theirs.
  *
  * Disabled items, checkable ones, radios in a group and submenus:
  * @stacked-example(Kinds of items, context-menu/context-menu-items.component)

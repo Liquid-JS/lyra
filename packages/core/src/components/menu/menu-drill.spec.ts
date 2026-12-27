@@ -292,15 +292,6 @@ describe('nb-menu submenus', () => {
         })
     })
 
-    it('should show flyout submenus as drill, until flyouts are there', async () => {
-        create([provideNbMenu()])
-        host.submenus.set('flyout')
-        await render()
-        link('Move to')?.click()
-        await render()
-        expect(shown()).toEqual(['Move to', 'Trash', 'Archive', 'Projects'])
-    })
-
     it('should leave a horizontal menu\'s dropdowns under their items', async () => {
         create([provideNbMenu()])
         host.orientation.set('horizontal')
