@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core'
+import { Component, CUSTOM_ELEMENTS_SCHEMA, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing'
 import { provideRouter, Router } from '@angular/router'
 
@@ -410,7 +410,51 @@ class RouteCollapsedDisabledTestComponent {
     ]
 }
 
+@Component({
+    // The header as a theme draws it, a bar taller than the default with its content in the middle.
+    template: `
+    <nb-layout-header class="tall-header" style="display: flex; align-items: center; height: 6rem">
+        <nb-route-tabset [tabs]="tabs" outlet="false" collapse="menu" below="md" />
+    </nb-layout-header>
+  `,
+    // A button as small as a theme draws it, which the default 15px under it leaves inside the header.
+    styles: '.tall-header .menu-button { width: 2.5rem; height: 2.5rem; padding: 0 } .tall-header svg { width: 1.25rem; height: 1.25rem }',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbRouteTabsetComponent],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
+})
+class RouteTallHeaderTestComponent {
+    readonly tabs: NbRouteTab[] = [
+        { title: 'Orders', route: '/orders' },
+        { title: 'Archive', route: '/archive' }
+    ]
+}
+
 describe('nb-route-tabset folded into a menu', () => {
+    it('should open the menu at the bottom of a header taller than the default, not over it', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbMenu(), provideRouter([])] })
+        TestBed.inject(NbThemeService).changeWindowWidth(390)
+        const fixture = TestBed.createComponent(RouteTallHeaderTestComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+
+        const button = await loadedMenuButton(fixture)
+        // The header's bottom is measured as the header and the button are laid out.
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+        fixture.detectChanges()
+        button.click()
+        await fixture.whenStable()
+        fixture.detectChanges()
+
+        const header = (fixture.nativeElement as HTMLElement).querySelector('nb-layout-header')
+        const menu = document.querySelector('nb-context-menu')
+        expect(header).not.toBeNull()
+        expect(menu).not.toBeNull()
+        const headerBottom = header?.getBoundingClientRect().bottom ?? 0
+        expect(button.getBoundingClientRect().bottom + 15).toBeLessThan(headerBottom)
+        expect(menu?.getBoundingClientRect().top).toBeCloseTo(headerBottom, 0)
+    })
+
     it('should keep a disabled tab in the menu, shown disabled and not to be picked', async () => {
         TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbMenu(), provideRouter([])] })
         TestBed.inject(NbThemeService).changeWindowWidth(390)

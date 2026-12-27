@@ -136,7 +136,8 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * a `bar`'s always do.
  *
  * Or the header's tabs fold into a menu button below a breakpoint, `collapse="menu" below="md"`: at the header's end,
- * after its calls to action, with the page dimmed under the open menu, unless `backdrop="false"`. The menu is a
+ * after its calls to action, with the page dimmed under the open menu, unless `backdrop="false"`; the menu opens at the
+ * header's bottom, whatever the header's height. The menu is a
  * context menu: a theme styles it with the Context Menu's variables, e.g. its width `context-menu-min-width`, and its
  * items with the Menu's, e.g. `menu-item-padding`.
  *
@@ -352,6 +353,9 @@ export class NbRouteTabsetComponent {
     /** The menu button was pressed before the menu loaded. */
     protected readonly menuRequested = signal(false)
 
+    /** How far under its button the folded menu opens: the context menu's own 15px, or in a header, to its bottom. */
+    protected readonly menuOffset = signal(15)
+
     constructor() {
         afterRenderEffect((onCleanup) => {
             const list = this.list()?.nativeElement
@@ -364,6 +368,22 @@ export class NbRouteTabsetComponent {
                     defaults: { duration: 'auto', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
                 }))
             }
+        })
+
+        // In a layout's header, the folded menu opens at the header's bottom, whatever the header's height, rather than
+        // a fixed distance under its button, which overlaps a taller header.
+        afterRenderEffect((onCleanup) => {
+            const host = this.hostElement.nativeElement
+            const header = this.menu() ? host.closest('nb-layout-header') : null
+            const button = host.querySelector('.menu-button')
+            if (!header || !button) {
+                return
+            }
+            const observer = new ResizeObserver(() =>
+                this.menuOffset.set(Math.max(0, header.getBoundingClientRect().bottom - button.getBoundingClientRect().bottom)))
+            observer.observe(header)
+            observer.observe(button)
+            onCleanup(() => observer.disconnect())
         })
 
         effect(() => {
