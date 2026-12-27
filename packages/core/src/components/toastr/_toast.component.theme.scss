@@ -1,21 +1,38 @@
-@use "../../styles/theming" as *;
+@use "../../styles/global/breakpoints" as *;
 @use "../../styles/global/safe-area" as *;
+@use "../../styles/theming" as *;
+
+// A toast's least width and its margin from the other toasts. The least is a length rather than a percentage, so a
+// toast as wide as its text still makes its container that wide; on a screen narrower than it, the screen's width
+// less the margins is. Its margin from the screen's sides is its container's, which its width then counts, wherever
+// it keeps to.
+@mixin -toast-spacing($margin, $min-width) {
+    min-width: min(#{$min-width}, calc(100vw - #{$safe-left} - #{$safe-right} - 2 * #{$margin}));
+    margin: $margin 0;
+}
+
+// The toasts' room from the screen's sides: their margin, beside a phone's notch; at the bottom, above a fixed footer,
+// e.g. a phone's tab bar and its accessory, whose height the layout gives, which counts the home bar.
+@mixin -container-spacing($margin) {
+    max-width: calc(100vw - #{$safe-left} - #{$safe-right} - 2 * #{$margin});
+    margin:
+        $safe-top calc(#{$safe-right} + #{$margin}) max(#{$safe-bottom}, var(--nb-layout-footer-height, 0px))
+        calc(#{$safe-left} + #{$margin});
+}
 
 @mixin nb-toast-theme() {
     nb-toast {
         // As wide as `toastr-width`, within its least and most, and never wider than its container, which stays inside
-        // the window. The least is a length rather than a percentage, so a toast as wide as its text still makes its
-        // container that wide; on a screen narrower than it, the screen's width less the margins is.
+        // the window. On a phone, below the `md` breakpoint, the least and the margin are the `small` ones.
         width: nb-theme(toastr-width);
-        min-width:
-            min(
-                #{nb-theme(toastr-min-width)},
-                calc(100vw - #{$safe-left} - #{$safe-right} - 2 * #{nb-theme(toastr-margin)})
-            );
         max-width: min(#{nb-theme(toastr-max-width)}, 100%);
 
-        // Its margin from the screen's sides is its container's, which its width then counts, wherever it keeps to.
-        margin: nb-theme(toastr-margin) 0;
+        @include -toast-spacing(nb-theme(toastr-margin), nb-theme(toastr-min-width));
+
+        @include media-breakpoint-down(sm) {
+            @include -toast-spacing(nb-theme(toastr-small-margin), nb-theme(toastr-small-min-width));
+        }
+
         border-style: nb-theme(toastr-border-style);
         border-width: nb-theme(toastr-border-width);
         border-radius: nb-theme(toastr-border-radius);
@@ -109,12 +126,14 @@
     .toastr-overlay-container nb-toastr-container {
         display: block;
         box-sizing: border-box;
-        max-width: calc(100vw - #{$safe-left} - #{$safe-right} - 2 * #{nb-theme(toastr-margin)});
-        margin:
-            $safe-top calc(#{$safe-right} + #{nb-theme(toastr-margin)}) $safe-bottom
-            calc(#{$safe-left} + #{nb-theme(toastr-margin)});
         padding: nb-theme(toastr-offset);
         pointer-events: none;
+
+        @include -container-spacing(nb-theme(toastr-margin));
+
+        @include media-breakpoint-down(sm) {
+            @include -container-spacing(nb-theme(toastr-small-margin));
+        }
 
         > nb-toast {
             pointer-events: auto;

@@ -272,7 +272,8 @@ export class NbToastrContainerRegistry {
  * `position` - where on the screen the toast appears: at a corner, by the layout's direction (`top-end`) or its sides
  * (`top-right`), or centred at the top or the bottom (`top-center`, `bottom-center`), where it slides in from that edge.
  * Default is `top-end`. The theme's `toastr-offset` keeps toasts clear of what's fixed at the screen's edges, e.g.
- * `calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem besides.
+ * `calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem besides. At the
+ * bottom, toasts show above a fixed `nb-layout-footer`, e.g. a phone's tab bar, by its height.
  * @stacked-example(Position, toastr/toastr-positions.component)
  *
  * `status` - the colour and icon of the toast.

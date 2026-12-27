@@ -35,6 +35,8 @@ declare const $localize: NbLocalize
  * toastr-min-width:
  * toastr-max-width:
  * toastr-margin:
+ * toastr-small-min-width:
+ * toastr-small-margin:
  * toastr-message-position:
  * toastr-actions-position:
  * toastr-animation:
