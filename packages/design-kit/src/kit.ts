@@ -267,6 +267,8 @@ export interface KitTheme {
     /** What each symbol depends on, by its name. */
     symbols: Record<string, ThemedSymbol>
     knobs: ThemeKnob[]
+    /** Lyra's version the kit is made from, which its cover names. */
+    version: string
     /** Changes with the kit's data, so a theme applied with other data is applied in full again. */
     stamp: string
 }

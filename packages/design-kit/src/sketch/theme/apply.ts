@@ -1374,6 +1374,13 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         await writeThemeBoard(page, board, boardData, shown, values, pace)
     }
 
+    // The kit's cover names its version and the theme it's in, e.g. a dark copy's.
+    const coverTexts = (layers: sketch.Layer[]): sketch.Text[] => layers.flatMap((layer) => (layer.type === 'Text' ? [layer as sketch.Text] : coverTexts(childrenOf(layer))))
+    const cover = doc.pages.find((candidate) => candidate.name === 'Cover')
+    for (const text of coverTexts(cover?.layers ?? []).filter((layer) => /^LYRA \S+ · /.test(layer.text))) {
+        text.text = `LYRA ${kit.version} · ${/theme$/i.test(themeName) ? themeName : `${themeName} theme`}`.toUpperCase()
+    }
+
     // The theme, recorded for whoever builds from the document, as the Theme Editor gives it to an app: CSS variables
     // over the base theme, or the Sass that registers it, with the shades worked out; and the values it was given, to
     // apply it again after the kit is rebuilt.

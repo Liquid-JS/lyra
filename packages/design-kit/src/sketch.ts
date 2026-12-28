@@ -331,7 +331,8 @@ if (!only.length || only.includes('theme')) {
     )
     // The typography text styles' prefixes, e.g. Heading/H1, by their typography, e.g. heading-1.
     const typography = Object.fromEntries(Object.entries(TYPOGRAPHY).map(([category, prefix]) => [prefix, category]))
-    const contents: Omit<KitTheme, 'stamp'> = { theme, formulas, bases, swatches, styles: kit.styleBindings, typography, typographyColours: Object.values(TYPOGRAPHY_COLOURS), symbols: themedSymbols(), knobs: knobsOf(formulas) }
+    const { version } = JSON.parse(readFileSync(join(root, 'packages', 'core', 'package.json'), 'utf8')) as { version: string }
+    const contents: Omit<KitTheme, 'stamp'> = { version, theme, formulas, bases, swatches, styles: kit.styleBindings, typography, typographyColours: Object.values(TYPOGRAPHY_COLOURS), symbols: themedSymbols(), knobs: knobsOf(formulas) }
     const data: KitTheme = { ...contents, stamp: createHash('sha256').update(JSON.stringify(contents)).digest('hex').slice(0, 12) }
     // The apply gives Sketch turns as it goes, so it returns a promise.
     const script = bundle(`const { applyTheme } = require('./theme/apply.ts')\nmodule.exports = (options) => applyTheme(${JSON.stringify(data)}, options)\n`)
