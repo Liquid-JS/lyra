@@ -9,6 +9,9 @@ import type { FileColour, FileLayer } from './file-format.ts'
  */
 export const samePath = (path: string): string => decodeURIComponent(path).normalize('NFC').replace(/^\/private\/(tmp|var|etc)\//, '/$1/')
 
+/** Whether an item comes from the library, e.g. a design's copy of a kit's symbol; with none, whether it's the design's own. */
+export const sameLibrary = (item: { getLibrary(): sketch.Library | null }, library: sketch.Library | null): boolean => (item.getLibrary()?.id ?? null) === (library?.id ?? null)
+
 /** An open document by its path, or by its ID: copies of a file share its ID, so a path finds the right one. */
 export function openDocument(pathOrId: string): sketch.Document {
     const opened = sketch.getDocuments()

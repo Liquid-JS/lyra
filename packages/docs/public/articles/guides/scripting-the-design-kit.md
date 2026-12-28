@@ -73,9 +73,9 @@ then when it `finished`, or its `error`; then `again: false` lists what it found
 left, for the screens you name: `require('…/mirror.js')({ document: '<path>', boards: ['Home · Phone'] })`. Its
 `unwrap.js` is Lyra › Unwrap starters, for the layers you name, and swaps each for `symbol` with its look:
 `require('…/unwrap.js')({ document: '<path>', layers: ['<ID>'], symbol: 'Tag/Small/Plain' })`, or a symbol named short
-of a part's place, e.g. `Button Group Toggle/Large/Rectangle`, for each in its own, `…/First`, `…/Middle` or
-`…/Last`; a starter without an
-icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label's colour. An instance that isn't a
+of a part's place or state, e.g. `Button Group Toggle/Large/Rectangle`, for each in its own, `…/First`, `…/Middle` or
+`…/Last`, or `Checkbox/Large`, a checked one to `Checkbox/Large/Checked`; a starter without an icon unwrapped to a
+symbol with one, e.g. `Icon Start`, gives the icon its label's colour. An instance that isn't a
 starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
 label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to }] }`, each one's `id`, the `was` of
 the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›

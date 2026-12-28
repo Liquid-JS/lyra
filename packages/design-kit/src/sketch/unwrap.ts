@@ -1,29 +1,48 @@
 import sketch = require('sketch')
 
 import type { UnwrapOptions } from '../kit.ts'
-import { childrenOf, keyOf, namedOverrides, openDocument, restoreOverrides, savedOverrides, type SavedOverride } from './document.ts'
+import { childrenOf, keyOf, namedOverrides, openDocument, restoreOverrides, sameLibrary, savedOverrides, type SavedOverride } from './document.ts'
 
 /**
  * Turns a design's starters into the symbols they hold, with the starter's look set on the instance: a starter's look
  * is set inside it, so swapping its symbol for another size loses it, while an instance's own overrides carry over to
  * the symbol swapped in, by the names of the layers they change. With `symbol`, swaps each for it too, e.g.
- * `Tag/Small/Plain`; icons the symbol adds, e.g. a button's with an icon, take the label's colour. An instance that
+ * `Tag/Small/Plain`, in the state it's in: `Checkbox/Large` for a checked one is `Checkbox/Large/Checked`. Icons the
+ * symbol adds, e.g. a button's with an icon, take the label's colour. An instance that
  * isn't a starter is swapped for `symbol` with its overrides, e.g. a field for its Error symbol with its label.
  */
 export function unwrapStarters(components: string[], options: UnwrapOptions): string {
     const doc = openDocument(options.document)
     const isKits = (name: string) => components.some((component) => name === component || name.startsWith(`${component}/`))
-    // The symbol to swap to: the document's, or imported from the kit's library its starters come from.
-    let target = options.symbol ? doc.getSymbols().find((master) => master.name === options.symbol) : undefined
-    const importTarget = (library: sketch.Library | null) => {
-        if (!target && options.symbol && library) {
-            target = library.getImportableSymbolReferencesForDocument(doc).find((reference) => reference.name === options.symbol)?.import()
+    // The design's symbols, listed once: imported ones are found by `inLibrary` before they're listed.
+    let symbols: sketch.SymbolMaster[] | undefined
+    const designs = () => (symbols ??= doc.getSymbols())
+    /**
+     * The symbol `fits` names from the instance's library, e.g. the dark kit's for a starter from the dark kit: the
+     * design's copy from it, else imported from it, else the design's of any library.
+     */
+    const inLibrary = (fits: (name: string) => boolean, library: sketch.Library | null) =>
+        designs().find((master) => fits(master.name) && sameLibrary(master, library)) ??
+        library?.getImportableSymbolReferencesForDocument(doc).find((reference) => fits(reference.name))?.import() ??
+        designs().find((master) => fits(master.name))
+    // The symbol to swap to, for each library the instances come from.
+    const targets = new Map<string, sketch.SymbolMaster | undefined>()
+    const targetFor = (library: sketch.Library | null) => {
+        const symbol = options.symbol
+        if (!symbol) {
+            return undefined
         }
+        const key = library?.id ?? ''
+        if (!targets.has(key)) {
+            targets.set(key, inLibrary((name) => name === symbol, library))
+        }
+        return targets.get(key)
     }
 
     /**
-     * The symbol for one named short of a part's place in it, e.g. `Button Group Toggle/Large/Rectangle` for toggles,
-     * which are `…/First`, `…/Middle` or `…/Last`: the one that ends as the instance's own symbol does.
+     * The symbol for one named short of a part's place or state in it, e.g. `Button Group Toggle/Large/Rectangle` for
+     * toggles, which are `…/First`, `…/Middle` or `…/Last`, or `Checkbox/Large` for a checked checkbox, whose symbol is
+     * `Checkbox/Large/Checked`: the one that ends as the instance's own symbol does, before the one named.
      */
     const completed = (own: string | undefined, library: sketch.Library | null): sketch.SymbolMaster | undefined => {
         const short = options.symbol
@@ -34,7 +53,7 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
             const rest = name.startsWith(`${short}/`) ? name.slice(short.length + 1) : ''
             return !!rest && !rest.includes('/') && own.endsWith(`/${rest}`)
         }
-        return doc.getSymbols().find((master) => fits(master.name)) ?? library?.getImportableSymbolReferencesForDocument(doc).find((reference) => fits(reference.name))?.import()
+        return inLibrary(fits, library)
     }
 
     /** The kit's symbol a starter holds: its one layer, an instance of the kit's. */
@@ -78,7 +97,11 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
             const name = parts.map((part) => (part === was ? now : part)).join('/')
             const library = style.getLibrary() ?? to.getLibrary()
             const references = library ? (text ? library.getImportableTextStyleReferencesForDocument(doc) : library.getImportableLayerStyleReferencesForDocument(doc)) : []
-            const resized = styles.find((candidate) => candidate.name.split('/').map((part) => part.trim()).join('/') === name) ?? references.find((reference) => reference.name.split('/').map((part) => part.trim()).join('/') === name)?.import()
+            const named = (candidate: { name: string }) => candidate.name.split('/').map((part) => part.trim()).join('/') === name
+            const resized =
+                styles.find((candidate) => named(candidate) && sameLibrary(candidate, library)) ??
+                references.find(named)?.import() ??
+                styles.find(named)
             return resized ? [{ ...override, value: resized.id }] : []
         })
     }
@@ -91,11 +114,11 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
         if (!parent) {
             return
         }
+        const library = instance.master?.getLibrary() ?? null
         // Not a starter, but a symbol to swap: the instance for it, with its overrides by the names of the layers they
         // change, e.g. a field's label as it goes to its Error symbol.
         if (!held?.master) {
-            importTarget(instance.master?.getLibrary() ?? null)
-            const swapTo = target ?? completed(instance.master?.name, instance.master?.getLibrary() ?? null)
+            const swapTo = completed(instance.master?.name, library) ?? targetFor(library)
             if (!swapTo || !options.symbol) {
                 return
             }
@@ -110,8 +133,7 @@ export function unwrapStarters(components: string[], options: UnwrapOptions): st
             instance.remove()
             return
         }
-        importTarget(instance.master?.getLibrary() ?? null)
-        const goal = target ?? completed(held.master.name, instance.master?.getLibrary() ?? null)
+        const goal = completed(held.master.name, library) ?? targetFor(library)
         if (options.symbol && !goal) {
             throw new Error(`No symbol ${options.symbol} in the document or the kit's library`)
         }

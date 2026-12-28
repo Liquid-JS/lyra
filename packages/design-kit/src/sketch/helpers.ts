@@ -2,7 +2,7 @@ import sketch = require('sketch')
 
 import { themeVariableOf } from '../../../docs/src/design-kit-names.ts'
 import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PictureOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ProgressOptions, ResizeOptions, TextStyleSizeOptions, WeightOptions } from '../kit.ts'
-import { childrenOf, fileFormatOf, LOGO, namedOverrides, openDocument, overrideText, samePath, shownText, unmirrored } from './document.ts'
+import { childrenOf, fileFormatOf, LOGO, namedOverrides, openDocument, overrideText, sameLibrary, samePath, shownText, unmirrored } from './document.ts'
 import { weightOf, weightOfFace } from './theme/values.ts'
 
 /**
@@ -454,10 +454,13 @@ type LibraryKind = 'symbols' | 'layerStyles' | 'textStyles' | 'swatches'
 /**
  * What a call finds in the design's libraries by name, looked up once: the libraries the design uses, collected only
  * when a name isn't the design's own, with `kit` among them, and each library's items of a kind, listed once and kept
- * by name. A table's cells placed in one call, e.g., list the kit's symbols once rather than for each.
+ * by name. A table's cells placed in one call, e.g., list the kit's symbols once rather than for each. The kit named,
+ * or the libraries a lookup gives, come first, so a design using a light and a dark kit gets the one asked for.
  */
 function lookupIn(doc: sketch.Document, kit?: string) {
     let libraries: sketch.Library[] | undefined
+    let kitsLibrary: sketch.Library | undefined
+    const namedKit = () => (kitsLibrary ??= kitLibrary(kit ?? ''))
     const listed = new Map<string, Map<string, { import(): unknown }>>()
     // The design's own items of each kind, listed once a call and only where one is looked up: listing a kit's symbols
     // takes seconds.
@@ -502,7 +505,7 @@ function lookupIn(doc: sketch.Document, kit?: string) {
                 }
             }
             if (kit) {
-                const library = kitLibrary(kit)
+                const library = namedKit()
                 found.set(library.id, library)
             }
             libraries = [...found.values()]
@@ -536,10 +539,20 @@ function lookupIn(doc: sketch.Document, kit?: string) {
         }
         return byName
     }
-    /** The design's own item of the name, else the first of `from`'s, the libraries it uses by default, imported. */
-    return <T extends { name: string }>(kind: LibraryKind, name: string, from?: sketch.Library[]): T | undefined =>
-        (ownNamed(kind, name) as T | undefined) ??
-        ((from ?? used()).map((library) => referencesOf(library, kind).get(name)).find(Boolean)?.import() as T | undefined)
+    const importFrom = (from: sketch.Library[], kind: LibraryKind, name: string) => from.map((library) => referencesOf(library, kind).get(name)).find(Boolean)?.import()
+    /** The item of the name from the libraries: the design's copy from one of them, else imported from the first. */
+    const fromLibraries = (from: sketch.Library[], kind: LibraryKind, name: string) =>
+        ownOf(kind).find((item) => item.name === name && from.some((library) => sameLibrary(item, library))) ?? importFrom(from, kind, name)
+    /**
+     * The item of the name from `from`, else from the kit named, so a dark kit's beside a light kit's of the same name
+     * comes from the one asked for. Else the design's own of any library, else the first of the libraries it uses,
+     * imported.
+     */
+    return <T extends { name: string }>(kind: LibraryKind, name: string, from?: sketch.Library[]): T | undefined => {
+        const preferred = from ?? (kit ? [namedKit()] : [])
+        const found = preferred.length ? fromLibraries(preferred, kind, name) : undefined
+        return (found ?? ownNamed(kind, name) ?? importFrom(used(), kind, name)) as T | undefined
+    }
 }
 
 /**
@@ -613,8 +626,9 @@ export function setOverrides(options: OverridesOptions): string {
 }
 
 function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, options: OverridesOptions, find: ReturnType<typeof lookupIn>): object {
-    // The instance's library, else those the design already uses, e.g. the kit for a symbol of the design's own: not
-    // every library the app has, whose names can be alike.
+    // The instance's library first, e.g. the dark kit for an instance of its symbol, else the design's own, else the
+    // libraries the design already uses, e.g. the kit for a symbol of the design's own: not every library the app has,
+    // whose names can be alike.
     const master = instance.master?.getLibrary()
     const from = master ? [master] : undefined
     const valueOf = (property: string, value: string): { value?: unknown, swatch?: sketch.Swatch, unknown?: true } => {
