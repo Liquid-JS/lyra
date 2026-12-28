@@ -79,8 +79,11 @@ function paintOf(value: string | undefined): Paint | undefined {
 
 const transparent = (paint: Paint | undefined) => !paint || (paint.color.length === 9 && paint.color.endsWith('00'))
 
-/** The colour variables of a tab's background in each state, which a theme colours though they're transparent by default. */
-const TAB_BACKGROUNDS = /^(route-)?tabset-tab(-selected|-disabled)?-background-color$/
+/**
+ * Colour variables of backgrounds a theme colours though they're transparent by default: a tab's in each state, and a
+ * checked radio's circle, which a look fills, e.g. macOS's.
+ */
+const THEMED_BACKGROUNDS = /^((route-)?tabset-tab(-selected|-disabled)?|radio-[a-z]+(-[a-z]+)?-checked)-background-color$/
 
 function shadowsOf(value: string | undefined): Shadow[] {
     if (!value || value === 'none') {
@@ -287,9 +290,10 @@ function drawingOf(node: CapturedNode, bandSides: ReadonlySet<string> = new Set(
     const bands: Band[] = []
     const background = paintOf(node.style.backgroundColor)
     // A tab's transparent background is a fill too, linked to its colour variable, e.g. `route-tabset-tab-background-color`,
-    // as a theme colours a site's navigation that way, e.g. as signs: other parts' transparent backgrounds aren't drawn.
-    const themedTab = TAB_BACKGROUNDS.test(node.colourVariables?.fill ?? '')
-    if (background && (!transparent(background) || themedTab)) {
+    // as a theme colours a site's navigation that way, e.g. as signs, and so is a checked radio's: other parts'
+    // transparent backgrounds aren't drawn.
+    const themed = THEMED_BACKGROUNDS.test(node.colourVariables?.fill ?? '')
+    if (background && (!transparent(background) || themed)) {
         style.fills.push(background)
     }
     // Each gradient of a background image is a fill, over the background colour, the first one on top as in CSS;
