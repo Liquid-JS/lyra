@@ -699,6 +699,22 @@ describe('NbMenuInternalService', () => {
         expect(fixture.nativeElement.querySelector('.menu-item a.active')).toBeNull()
     })
 
+    it('should keep a selection the app set on items without links', async () => {
+        await router.navigate(['menu-1/2'])
+        const fixture = TestBed.createComponent(SingleMenuTestComponent)
+        fixture.componentInstance.items.set([
+            { title: 'Menu 1', link: '/menu-1' },
+            { title: 'Group', children: [{ title: 'Section A' }, { title: 'Section B', selected: true }] }
+        ])
+        fixture.detectChanges()
+        await new Promise((resolve) => setTimeout(resolve))
+        await router.navigate(['menu-2/menu-2-level-2'])
+        fixture.detectChanges()
+
+        const [, group] = fixture.componentInstance.items()
+        expect(group.children?.map((item) => !!item.selected)).toEqual([false, true])
+    })
+
     it('should render the current page\'s submenu open, without animating it open', async () => {
         await router.navigate(['menu-2/menu-2-level-2'])
         const fixture = TestBed.createComponent(SingleMenuTestComponent)

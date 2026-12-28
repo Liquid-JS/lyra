@@ -275,15 +275,28 @@ export class NbMenuInternalService {
 
     /**
      * Selects the item matching the current URL. With `resetIfNoMatch`, a URL that matches no item clears the selection,
-     * so the item of the previous page doesn't stay selected.
+     * so the item of the previous page doesn't stay selected; a selected item without a `link` keeps it.
      */
     selectFromUrl(items: NbMenuItem[], tag?: string, collapseOther: boolean = false, resetIfNoMatch: boolean = false) {
         const selectedItem = this.findItemByUrl(items)
         if (selectedItem) {
             this.selectItem(selectedItem, items, collapseOther, tag)
-        } else if (resetIfNoMatch) {
+        } else if (resetIfNoMatch && this.findSelectedItem(items)?.link != null) {
+            // Only a selection the URL can make goes stale; one on an item without a link is the app's or a click's.
             this.resetSelection(items)
         }
+    }
+
+    /**
+     * The deepest selected item, children before their parent.
+     */
+    private findSelectedItem(items: NbMenuItem[]): NbMenuItem | undefined {
+        for (const item of items) {
+            if (item.selected) {
+                return this.findSelectedItem(item.children ?? []) ?? item
+            }
+        }
+        return undefined
     }
 
     selectItem(item: NbMenuItem, items: NbMenuItem[], collapseOther: boolean = false, tag?: string) {
