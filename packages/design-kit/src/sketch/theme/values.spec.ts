@@ -40,6 +40,13 @@ describe('the theme values', () => {
         expect(colourIn('0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)')).toBe('#2c33491a')
     })
 
+    it('reads Sass\'s percentage channels and works out a look\'s colours mixed from the brand\'s', () => {
+        expect(sketchColour('rgb(100%, 50%, 0%)')).toBe('#ff8000ff')
+        const value = valuesOf({ 'color-primary-500': '#1e3a8a', 'hover': 'color-mix(in srgb, var(--color-primary-500) 30%, #ffffff)' })
+        expect(value('hover')).toBe('#bcc4dcff')
+        expect(colourIn('0 1px 0 color-mix(in srgb, #000000 50%, rgb(100%, 100%, 100%))')).toBe('#808080ff')
+    })
+
     it('splits shadows into outer and inner ones', () => {
         const { outer, inner } = shadowsOf('0 0.5rem 1rem 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px #fff')
         expect(outer).toEqual([{ color: '#00000080', x: 0, y: 8, blur: 16, spread: 0, enabled: true }])

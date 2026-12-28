@@ -214,7 +214,7 @@ export function valuesOf(values: Variables): (name: string) => string | undefine
             return undefined
         }
         resolving.add(name)
-        const value = substitute(String(own))
+        const value = mixed(substitute(String(own)))
         resolving.delete(name)
         cache.set(name, value)
         return value
@@ -250,6 +250,34 @@ export function valuesOf(values: Variables): (name: string) => string | undefine
     return valueOf
 }
 
+/**
+ * The value with each `color-mix(in srgb, A p%, B)` of two plain colours worked out, as `#rrggbbaa`, e.g. a look's colour
+ * mixed from the brand's: the browser's mix, the first colour's share `p`, or half without one.
+ */
+export function mixed(value: string): string {
+    return value.replace(/color-mix\(\s*in srgb\s*,\s*([^,()]+(?:\([^()]*\))?[^,()]*)\s*,\s*([^,()]+(?:\([^()]*\))?[^,()]*)\s*\)/g, (whole, first: string, second: string) => {
+        const [a, share] = mixPart(first)
+        const [b, rest] = mixPart(second)
+        const one = sketchColour(a)
+        const two = sketchColour(b)
+        if (!one || !two) {
+            return whole
+        }
+        const weight = share ?? (rest === undefined ? 0.5 : 1 - rest)
+        const channels = [0, 1, 2, 3].map((at) => {
+            const channel = (colour: string) => parseInt(colour.slice(1 + at * 2, 3 + at * 2), 16)
+            return Math.round(channel(one) * weight + channel(two) * (1 - weight)).toString(16).padStart(2, '0')
+        })
+        return `#${channels.join('')}`
+    })
+}
+
+/** A `color-mix()` colour and its share, e.g. `#fff 30%` as `#fff` and 0.3. */
+function mixPart(part: string): [string, number | undefined] {
+    const share = /\s+([\d.]+)%\s*$/.exec(part)
+    return share ? [part.slice(0, share.index).trim(), Number(share[1]) / 100] : [part.trim(), undefined]
+}
+
 /** A CSS colour as Sketch's `#rrggbbaa`. */
 export function sketchColour(value: string): string | undefined {
     const text = value.trim()
@@ -265,14 +293,16 @@ export function sketchColour(value: string): string | undefined {
     if (rgb) {
         const [r = '0', g = '0', b = '0', a = '1'] = rgb.split(/[\s,/]+/).filter(Boolean)
         const byte = (number: number) => Math.round(Math.max(0, Math.min(255, number))).toString(16).padStart(2, '0')
-        return `#${byte(+r)}${byte(+g)}${byte(+b)}${byte(parseFloat(a) * (a.endsWith('%') ? 2.55 : 255))}`
+        // A channel as a number or a percentage, e.g. Sass's `rgb(28.35%, 47.06%, 83.76%)`.
+        const channel = (part: string) => (part.endsWith('%') ? (parseFloat(part) / 100) * 255 : parseFloat(part))
+        return `#${byte(channel(r))}${byte(channel(g))}${byte(channel(b))}${byte(parseFloat(a) * (a.endsWith('%') ? 2.55 : 255))}`
     }
     return undefined
 }
 
 /** The colour in a value, e.g. a shadow's, as Sketch's `#rrggbbaa`. */
 export function colourIn(value: string | undefined): string | undefined {
-    const colour = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|transparent/i.exec(value ?? '')
+    const colour = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|transparent/i.exec(mixed(value ?? ''))
     return colour ? sketchColour(colour[0]) : undefined
 }
 
