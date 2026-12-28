@@ -7,6 +7,8 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](docs/guide
 
 **Before you start**, what costs scripts the most time:
 
+-   Parse what a script returns: `helpers.js`'s functions and the plugin's scripts return JSON text, e.g.
+    `JSON.parse(setOverrides({ … })).missing`, and a theme's or an update's run a promise of it.
 -   Resize a board or frame with `helpers.js`'s `resizeLayer`, never by setting its `frame`, `layer.frame = …` or
     `frame.height = …`, which scales everything in it, e.g. cards squashed when a page grows: Sketch resizes a board's
     or frame's layers with it unless they're pinned. Set a frame's size as you make it, before anything goes in it.
@@ -18,8 +20,7 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](docs/guide
     didn't find, e.g. a style's or an icon's name, in `unknown`, an object of each override with its value, e.g. `{
     'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`, and the names
     that fit several overrides in `ambiguous`, with the overrides each could be, e.g. `text` on a stepper step with
-    an index and a label. Layers of one name in one place, e.g. an icon's paths, each `Path`, are all set, and listed
-    in `duplicates` with how many. An override the kit's symbol doesn't let change, a part its component draws the same
+    an index and a label. Layers of one name in one place are all set, and listed in `duplicates` with how many. An override the kit's symbol doesn't let change, a part its component draws the same
     in every use, is in `locked`, with what it shows and, for a theme's colour, the theme variable to change instead.
     Each item `placeSymbols` couldn't place has its `error`, and the others have these as `setOverrides`
     returns them.

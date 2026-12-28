@@ -1325,7 +1325,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             inputs: {
                 place: 'An item of an `<nb-list>` placed directly in an `<nb-card>` (`In Card`), whose items line up with the card\'s header by `list-card-edge-padding` and whose dividers reach the card\'s edges; or in an `<nb-card-body>` (`In Card Body`), drawn in a frame padded as a `Card Body`, whose items and dividers line up with the body\'s text.',
                 start: 'What comes before the title (`Start`): an `<nb-user onlyPicture>` as drawn, or what the design swaps it for, e.g. an `<nb-icon>` or an element of its own, first in the `<nb-list-item>`.',
-                end: 'An `<nb-list-item-actions>` after the title (`Actions`), with what\'s at the item\'s end, e.g. a tag, a badge or a button; the tag it draws is `size="small"`. With an `<nb-icon>` alone in it (`Icon`), e.g. a chevron on a link\'s row, its `Glyph` the icon.',
+                end: 'An `<nb-list-item-actions>` after the title (`Actions`), with what\'s at the item\'s end, e.g. a tag, a badge or a button; the tag it draws is `size="small"`. With an `<nb-icon>` alone in it (`Icon`), e.g. a chevron on a link\'s row, its `Icon Glyph` the icon.',
                 content: 'What the item holds: a `title`, or a spinner (`Loading`), the item the list shows while more load: not an item of the app\'s own, but the `<nb-list>`\'s `[loading]` (after its items) or `[loadingPrevious]` (before them), e.g. `nbInfiniteItems`\' `loading()` and `loadingPrevious()`.'
             },
             notes: [

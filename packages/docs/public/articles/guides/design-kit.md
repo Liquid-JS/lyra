@@ -94,11 +94,11 @@ change it in its overrides:
     starter of the state you want: a toggle's `On` starter unwrapped to `Toggle/Medium/Off` still looks on. A state's
     style alone, e.g. a checkbox's `Box` given the checked style, changes its colours, not what it shows, e.g. the check
     mark, which only the `…/Checked` symbol has.
--   **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
-    phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon
-    placed on its own is drawn in `Text/Basic`: its `Path`'s colour is an override, any colour variable, e.g.
-    `Text/Primary/Default`, as an `<nb-icon>` takes the colour of the text around it. An icon drawn in several layers,
-    e.g. `list`'s dots and bars, has a colour override for each: set them all, or the icon shows in two colours.
+-   **Texts and icons**: override the text; a component's icon is the symbol of its layer named `… Glyph`, e.g. a
+    button's `Icon Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a phone input's flag its `Flag`, any
+    `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon placed on its own is drawn in
+    `Text/Basic`: the colour of its one layer, `Icon`, is an override, any colour variable, e.g. `Text/Primary/Default`,
+    as an `<nb-icon>` takes the colour of the text around it.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -195,7 +195,7 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     symbol that isn't a stack is squeezed to the slot's. The same goes for your own symbol in any slot, e.g. a picture
     in a `List Item`'s start. `helpers.js`'s `makeLogo` builds it from your layers. A longer user's name widens the user too. On a tablet the
     header's user is its picture alone, so five tabs with short titles fit beside the actions.
-    The tabs' titles and their icons' `Glyph` are overrides too. A layout draws the page's colour over its board: a
+    The tabs' titles and their icons' `Icon Glyph` are overrides too. A layout draws the page's colour over its board: a
     background of your own across the page, e.g. a texture, goes in a layer just above the layout and under your
     content, clear of its header and bar.
 -   **Websites**: `Site Layout/Laptop`, `/Tablet` and `/Phone` show a website's screen at each size: a header with the
