@@ -2176,6 +2176,24 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
         entries = draftAll(new Map([...misfits].map(([symbol, misfit]) => [symbol, new Set(misfit.keys())])))
         resolveAll(entries)
     }
+    // Rows of symbols as tall as their content, stretched across the row, drawn at the symbols' own height, which a
+    // design tool's stack lets the row grow with, e.g. a bar's tabs in a theme with taller ones.
+    const ownHeights = (layer: Layer) => {
+        const inFlow = layer.children.filter((child) => !child.absolute)
+        if (
+            spec.ownHeights?.includes(layer.name) &&
+            layer.layout?.direction === 'row' &&
+            layer.layout.align === 'stretch' &&
+            inFlow.length > 0 &&
+            inFlow.every((child) => child.kind === 'ref' && child.ref?.hug?.height && Math.abs(child.height - inFlow[0].height) < 0.5)
+        ) {
+            layer.layout.align = 'start'
+            layer.layout.hug.height = true
+            inFlow.forEach((child) => (child.fill = false))
+        }
+        layer.children.forEach(ownHeights)
+    }
+    entries.forEach(({ draft }) => ownHeights(draft.layer))
     // A part of the kit's with no symbol for its inputs would be drawn as no symbol at all: the kit's captures lack it.
     const unresolved = entries.flatMap(({ draft }) => refsOf(draft.layer)).filter((layer) => layer.ref && known.has(layer.ref.component) && !layer.ref.symbol)
     if (unresolved.length) {

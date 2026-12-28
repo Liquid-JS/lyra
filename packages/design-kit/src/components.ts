@@ -132,6 +132,11 @@ export interface ComponentSpec {
     /** Rows whose parts share their width alike, as it's drawn narrower or wider, e.g. a calendar's weeks. */
     shares?: string[]
     /**
+     * Rows of symbols as tall as their content, which the row stretches across it, e.g. a bar's tabs: drawn at the
+     * symbols' own height, so the row grows with them, as in the browser, when a theme makes them taller.
+     */
+    ownHeights?: string[]
+    /**
      * Overlays, by their layers' names, that hang from another part, e.g. a site's open menu from its menu button: they
      * keep their offset from it as the theme lays the symbol out again, e.g. in a taller header.
      */
@@ -1056,6 +1061,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['appearance'],
         labels: { appearance: { tabs: 'Tabs', bar: 'Bar' } },
         starter: { appearance: 'tabs', fullWidth: false, tabs: 4 },
+        ownHeights: ['Route Tabset'],
         renamed: { 'Selected Tab': 'Active Tab', 'Selected Tab Link': 'Active Tab Link', 'Selected Tab Icon': 'Active Tab Icon', 'Selected Tab Label': 'Active Tab Label' },
         parts: { 'root': 'Route Tabset', '.selected': 'Selected Tab', '.disabled': 'Disabled Tab', '.route-tab': 'Tab', '.tab-link': '{parent} Link', '.tab-icon': '{parent} Icon', '.tab-text': '{parent} Label' }
     },
