@@ -1228,7 +1228,10 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             ]
             add('Text without a style', layer, textLook.filter(Boolean).join(', '), `A text style of the design\'s own, which theme-files.mjs writes as a class for the app, or custom CSS, e.g. for "${String((layer as sketch.Text).text).slice(0, 30)}".`)
         }
-        if (layer.type !== 'Artboard') {
+        // A layer as the kit's layer style draws it, e.g. a toast's, takes its colours from the style, which the theme
+        // sets, even where the theme gives a colour of its own rather than a variable.
+        const kitStyled = !!layer.sharedStyle && !!kit.styles[layer.sharedStyle.name] && !layer.style.isOutOfSyncWithSharedStyle(layer.sharedStyle)
+        if (layer.type !== 'Artboard' && !kitStyled) {
             for (const loose of looseColours(fileFormatOf(layer))) {
                 const close = nearest(loose.colour, loose.role)
                 const variable = close && cssVariable(close.name)
