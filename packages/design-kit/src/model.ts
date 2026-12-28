@@ -643,17 +643,19 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
     // A grid of one row, e.g. a chat form's field with its send button, lays its parts out as a row, its widest taking
     // the room, as a `1fr` column does: a design tool's stack can't draw a grid's tracks.
     const gridRow = shown === 'grid' && oneGridRow(children)
-    const display = field || gridRow ? 'flex' : shown ?? 'block'
+    const flowing = children.filter((child) => flows(child, node))
+    // A block button keeps its content in the middle, as a field does, e.g. a select's value.
+    const middled = field || (node.tag === 'button' && shown === 'block' && flowing.length === 1)
+    const display = middled || gridRow ? 'flex' : shown ?? 'block'
     if (!['flex', 'block', 'inline-flex'].includes(display)) {
         return undefined
     }
-    const flowing = children.filter((child) => flows(child, node))
     const inline =
         display === 'block' &&
         flowing.length > 1 &&
         flowing.every((child) => child.tag === '#text' || (child.style.display ?? '').startsWith('inline')) &&
         flowing.every((child) => Math.abs(child.y - flowing[0].y) < 4 && (child.lines ?? 1) === 1)
-    const direction = field || inline ? 'row' : display === 'block' ? 'column' : node.style.flexDirection?.startsWith('column') ? 'column' : 'row'
+    const direction = middled || inline ? 'row' : display === 'block' ? 'column' : node.style.flexDirection?.startsWith('column') ? 'column' : 'row'
     const padding = (['Top', 'Right', 'Bottom', 'Left'] as const).map(
         (side) => px(node.style[`padding${side}`]) + ((node.style[`border${side}Style`] ?? 'none') === 'none' ? 0 : px(node.style[`border${side}Width`]))
     ) as [number, number, number, number]
@@ -668,7 +670,7 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
     const flexValue = (value: string | undefined, fallback: string) =>
         !value || value === 'normal' ? fallback : value.replace(/^(flex|flow|self)-/, '').replace('space-between', 'between')
     // A reversed row or column is laid out from its end: its children are drafted in reverse, packed at the other end.
-    const reversed = !field && !inline && display !== 'block' && !!node.style.flexDirection?.endsWith('-reverse')
+    const reversed = !middled && !inline && display !== 'block' && !!node.style.flexDirection?.endsWith('-reverse')
     // Children that grow take the room the justification would spread, e.g. a stepper's connectors.
     // A table cell centres its content in a taller row, as a cell's `vertical-align: middle` does, e.g. a text beside a
     // tag a row of tags makes taller.
@@ -681,7 +683,7 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
     // Inline elements of different heights line up on their middles, e.g. a sortable header's button and arrow.
     const middle = (child: CapturedNode) => child.y + child.height / 2
     const centredLine = inline && flowing.every((child) => Math.abs(middle(child) - middle(flowing[0])) < 1)
-    const align = field
+    const align = middled
         ? node.tag === 'textarea'
             ? 'start'
             : 'center'
@@ -703,9 +705,9 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
         gap,
         padding,
         align,
-        justify: field || inline ? 'start' : packed,
+        justify: middled || inline ? 'start' : packed,
         hug: { width: false, height: false },
-        ...(field ? { fixed: true } : {}),
+        ...(middled ? { fixed: true } : {}),
         ...(cellMiddle ? { cell: true } : {})
     }
 }
@@ -1749,6 +1751,15 @@ function draftOf(
         // A positioned child's z-index, kept by the layer it became, which may not be the one its visit started with.
         drafted.forEach((entry, index) => ['fixed', 'absolute'].includes(current.children[index]?.style.position ?? '') && entry.z && fixedZ.set(entry.layer, entry.z))
         layer.children = drafted.map((entry) => entry.layer)
+        // A block button's text takes its width, e.g. a select's value, whatever it says.
+        const buttonLayout = current.tag === 'button' ? layer.layout : undefined
+        if (buttonLayout?.fixed) {
+            for (const child of layer.children.filter((candidate) => !candidate.absolute && candidate.kind === 'text')) {
+                child.grow = true
+                child.textSizing = 'fixed'
+                child.width = round(layer.width - buttonLayout.padding[1] - buttonLayout.padding[3])
+            }
+        }
         // A ring's arc over its track, e.g. a progress ring's value.
         if (arc) {
             const arcName = unique(`${named} Arc`)
