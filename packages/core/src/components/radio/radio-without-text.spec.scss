@@ -1,0 +1,12 @@
+// The global styles and the radio's and checkbox's themes, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "radio.component.theme" as radio;
+@use "../checkbox/checkbox.component.theme" as checkbox;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include radio.nb-radio-theme;
+    @include checkbox.nb-checkbox-theme;
+}

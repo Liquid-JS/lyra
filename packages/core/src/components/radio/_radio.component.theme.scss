@@ -7,7 +7,12 @@
             padding-inline-end: nb-theme(radio-label-end-padding);
         }
 
-        > label > .text {
+        // Without text, e.g. a radio labelled by its row, the circle alone: no room for a text before it or after it.
+        > label:has(> .text:empty) {
+            padding-inline-end: 0;
+        }
+
+        > label > .text:not(:empty) {
             padding-inline-start: nb-theme(radio-text-padding);
         }
 
