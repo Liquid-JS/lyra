@@ -1,0 +1,14 @@
+// The default theme's route tabset, badge and icon styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "route-tabset.component.theme" as route-tabset;
+@use "../badge/badge.component.theme" as badge;
+@use "../icon/icon.component.theme" as icon;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include route-tabset.nb-route-tabset-theme;
+    @include badge.nb-badge-theme;
+    @include icon.nb-icon-theme;
+}

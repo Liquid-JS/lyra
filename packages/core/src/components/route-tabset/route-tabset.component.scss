@@ -37,15 +37,10 @@
 }
 
 :host {
+    // A badge on the icon sits over its top end corner (see the theme).
     .tab-icon {
         position: relative;
         display: inline-flex;
-
-        // A badge on the icon sits over its corner, as an action's does, so it covers only that corner.
-        nb-badge.position-top.position-end {
-            @include nb-ltr(translate, 50% -50%);
-            @include nb-rtl(translate, -50% -50%);
-        }
     }
 
     // By the page's direction: the title's own, `auto`, is its text's.
@@ -65,6 +60,12 @@
 :host(:not(.appearance-bar)) .tab-icon {
     align-self: center;
     margin-block: -0.5rem;
+
+    // A dot on the icon sits over its corner by half its size, as a bar's does by default.
+    nb-badge.position-top.position-end {
+        @include nb-ltr(translate, 50% -50%);
+        @include nb-rtl(translate, -50% -50%);
+    }
 }
 
 // On one line that scrolls sideways, rather than shrinking its tabs.

@@ -164,6 +164,25 @@
                     line-height: 1;
                 }
             }
+
+            // A badge on the icon: from its end at the icon's end and its top at the icon's top, moved toward the end
+            // and down by the offsets, by default half its size, so it sits over the corner as an action's does and
+            // covers only that corner.
+            .tab-icon nb-badge.position-top.position-end {
+                $x: nb-theme(route-tabset-bar-badge-horizontal-offset);
+                $y: nb-theme(route-tabset-bar-badge-vertical-offset);
+
+                @include nb-ltr(translate, $x $y);
+                @include nb-rtl(translate, nb-theme-var-negative($x) $y);
+
+                &.dot-mode {
+                    $x: nb-theme(route-tabset-bar-badge-dot-mode-horizontal-offset);
+                    $y: nb-theme(route-tabset-bar-badge-dot-mode-vertical-offset);
+
+                    @include nb-ltr(translate, $x $y);
+                    @include nb-rtl(translate, nb-theme-var-negative($x) $y);
+                }
+            }
         }
 
         .route-tab.responsive {

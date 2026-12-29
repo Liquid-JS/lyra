@@ -153,11 +153,13 @@
     <!-- The selected tab shows its selectedIcon as named, or its icon in the selected icon style. -->
     @let selected = activeIndex() === index;
     @let icon = showIcons() ? (selected && tab.selectedIcon) || tab.icon : undefined;
+    <!-- A dot marks the icon, as tab bars and view switchers do; in a bar, a count does too. -->
+    @let badgeOnIcon = !!icon && (!!tab.badgeDot || appearance() === 'bar');
     @if (icon) {
     <span class="tab-icon">
         <nb-icon [config]="icon"
             [iconStyle]="!selected ? undefined : tab.selectedIcon ? null : selectedIconStyle()" />
-        @if (appearance() === 'bar' && (tab.badgeDot || tab.badgeText)) {
+        @if (badgeOnIcon && (tab.badgeDot || tab.badgeText)) {
         <nb-badge [text]="tab.badgeText"
             [dotMode]="!!tab.badgeDot"
             [status]="tab.badgeStatus ?? 'basic'"
@@ -169,7 +171,7 @@
     <span class="tab-text"
         dir="auto">{{ tab.title }}</span>
     }
-    @if ((appearance() !== 'bar' || !icon) && (tab.badgeDot || tab.badgeText)) {
+    @if (!badgeOnIcon && (tab.badgeDot || tab.badgeText)) {
     <nb-badge class="tab-count"
         position="inline"
         [text]="tab.badgeDot ? '' : tab.badgeText"

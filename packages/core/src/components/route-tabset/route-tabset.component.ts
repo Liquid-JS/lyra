@@ -70,7 +70,7 @@ export interface NbRouteTab {
     badgeText?: string
     /** The badge's status colour; `basic` by default. */
     badgeStatus?: NbComponentOrCustomStatus
-    /** Shows the badge as a dot, without its text. */
+    /** Shows the badge as a dot, without its text: over the icon, if the tab shows one. */
     badgeDot?: boolean
 }
 
@@ -107,7 +107,10 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * ```
  *
  * A tab is active while its link is, by `activeLinkOptions`; a tab's own `activeLinkOptions` add to the tabset's.
- * A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it.
+ * A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it: in a `bar`,
+ * over its icon's top end corner, which the `route-tabset-bar-badge-*-offset` variables move it from, as `translate`
+ * does (percentages of the badge's size), e.g. for a platform's own placement. In the other appearances, a dot is over
+ * the icon's corner too, as a view switcher marks a page, and a count follows the title; without an icon, both do.
  *
  * A tab with a `url` rather than a `route` is a plain link, e.g. to a page outside the app beside the app's own, in
  * the tab row and in the menu the tabs fold into alike; `target` says where it opens:
@@ -222,6 +225,10 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * route-tabset-bar-tab-text-font-weight:
  * route-tabset-bar-tab-text-line-height:
  * route-tabset-bar-tab-text-transform:
+ * route-tabset-bar-badge-horizontal-offset:
+ * route-tabset-bar-badge-vertical-offset:
+ * route-tabset-bar-badge-dot-mode-horizontal-offset:
+ * route-tabset-bar-badge-dot-mode-vertical-offset:
  */
 @Component({
     selector: 'nb-route-tabset',
