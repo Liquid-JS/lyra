@@ -190,6 +190,12 @@ export interface NbConfirmDialogDefaults extends Omit<NbConfirmDialogOptions, 't
      * The status of a `destructive` response's button, e.g. a `destructive` confirm button; `danger` unless set.
      */
     destructiveStatus?: NbComponentOrCustomStatus
+    /**
+     * Whether the dialog shows as a sheet, over the dialogs' own `sheet` default, e.g. `false` where dialogs are sheets
+     * on a phone but a confirmation stays a dialog, as Material's is. A `sheet` in the config passed to `confirm` or `ask`
+     * wins over it.
+     */
+    sheet?: boolean
 }
 
 export const NB_CONFIRM_DIALOG_DEFAULTS = new InjectionToken<NbConfirmDialogDefaults>('Lyra Confirm Dialog Defaults', {

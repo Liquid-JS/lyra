@@ -385,9 +385,12 @@ export class NbDialogService {
      */
     ask<T>(options: NbAskDialogOptions<T>, userConfig: Partial<NbDialogConfig> = {}): Promise<T | undefined> {
         const ids = NbConfirmDialogComponent.nextIds()
-        const config = this.resolveConfig(userConfig)
+        const defaults = nbConfirmDialogDefaults(this.contentInjector(userConfig))
+        // The confirm defaults' `sheet` over the dialogs', under the call's own.
+        const askConfig: Partial<NbDialogConfig> = defaults.sheet === undefined ? userConfig : { sheet: defaults.sheet, ...userConfig }
+        const config = this.resolveConfig(askConfig)
         const anchored = nbDialogShowsAnchored(config)
-        const focusedButton = options.focusedButton ?? nbConfirmDialogDefaults(this.contentInjector(userConfig)).focusedButton
+        const focusedButton = options.focusedButton ?? defaults.focusedButton
         const dialogRef = this.open<NbConfirmDialogComponent, NbDialogResponse<T>>(NbConfirmDialogComponent, {
             // The dialog handles Escape and backdrop clicks itself, so it can ignore them while an action runs.
             closeOnEsc: false,
@@ -397,7 +400,7 @@ export class NbDialogService {
             ariaDescribedBy: options.message ? ids.messageId : undefined,
             // With the focus on none of its buttons, the dialog takes it itself.
             ...focusedButton === 'none' ? { autoFocus: false } : {},
-            ...userConfig,
+            ...askConfig,
             context: {
                 options: options as NbAskDialogOptions<unknown>,
                 ...ids,

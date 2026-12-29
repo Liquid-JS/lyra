@@ -375,6 +375,32 @@ describe('NbDialogService.ask', () => {
         })
     })
 
+    describe('with sheet in provideNbConfirmDialog', () => {
+        it('should show a confirmation as a dialog where dialogs are sheets', async () => {
+            setup([provideNbDialog({ sheet: true }), provideNbConfirmDialog({ sheet: false })])
+            void dialog.confirm({ title: 'Empty the cart?' })
+            await settle()
+
+            expect(container().classList).not.toContain('sheet')
+        })
+
+        it('should let the call\'s own config win over it', async () => {
+            setup([provideNbConfirmDialog({ sheet: false })])
+            void dialog.confirm({ title: 'Empty the cart?' }, { sheet: true })
+            await settle()
+
+            expect(container().classList).toContain('sheet')
+        })
+
+        it('should show a confirmation as a sheet where dialogs are, without it', async () => {
+            setup([provideNbDialog({ sheet: true })])
+            void dialog.confirm({ title: 'Empty the cart?' })
+            await settle()
+
+            expect(container().classList).toContain('sheet')
+        })
+    })
+
     describe('confirm with destructive', () => {
         it('should give the confirm button the destructive role, danger by default, and focus Cancel with auto', async () => {
             setup()
