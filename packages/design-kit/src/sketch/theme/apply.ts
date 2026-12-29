@@ -5,7 +5,7 @@ import { contrast, MINIMUM_CONTRAST } from '../../../../docs/src/app/blocks/comp
 import { designOverLook, lookOfBase, lookScss, sassEntry } from '../../look-code.ts'
 import { cssNameOf } from '../../names.ts'
 import type { Binding, KitTheme, Layer, LayerBindings, StyleMeasure, ThemeOptions, ThemeOutcome } from '../../kit.ts'
-import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, pacer, readSetting, REBUILT, settingOf } from '../document.ts'
+import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, overridesForSize, pacer, readSetting, REBUILT, restoreOverrides, savedOverrides, settingOf } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
 import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
@@ -1149,6 +1149,45 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
 
     lap('symbols')
 
+    // ---- Starters' size ----
+
+    // On a look's base, the starters draw their component in the look's size for it, as the app does where it sets
+    // none, e.g. macOS's tiny controls or Android's large fields; on Lyra's own themes, in medium. The sized symbols stay
+    // as they are. Only when the base's look changed, or a rebuild drew a starter in medium again.
+    const sizingLook = lookOfBase(baseTheme)?.look ?? ''
+    const sizes = kit.starterSizes.looks[sizingLook] ?? {}
+    const sizedFor = readSetting<string>(doc, 'lyra-theme-starter-size') ?? ''
+    // The starters boards whose starters changed size, laid out again below.
+    const resizedBoards = new Set<string>()
+    for (const [name, [type, medium]] of Object.entries(kit.starterSizes.starters)) {
+        if (sizedFor === sizingLook && !rebuiltSymbols.has(name)) {
+            continue
+        }
+        const size = sizes[type] ?? 'medium'
+        const wanted = medium.split('/').map((part) => (part === 'Medium' ? size.charAt(0).toUpperCase() + size.slice(1) : part)).join('/')
+        const starter = localByName().get(name)
+        const instance = starter?.layers.find((layer) => layer.type === 'SymbolInstance') as sketch.SymbolInstance | undefined
+        // A component drawn in medium alone, e.g. an open colour picker, stays so.
+        const symbol = localByName().get(wanted) ?? localByName().get(medium)
+        if (!starter || !instance || !symbol || instance.master?.id === symbol.id) {
+            continue
+        }
+        // Its choices, by the layers' names, which the other size's layers have too, its styles the new size's.
+        const saved = overridesForSize(doc, savedOverrides(doc, instance), instance.master?.name, symbol)
+        instance.symbolId = symbol.symbolId
+        restoreOverrides(doc, instance, saved)
+        starter.frame = { x: starter.frame.x, y: starter.frame.y, width: symbol.frame.width, height: symbol.frame.height }
+        instance.frame = { x: 0, y: 0, width: symbol.frame.width, height: symbol.frame.height }
+        starter.stackLayout?.apply()
+        // Drawn at its symbol's size now, not the one recorded before.
+        drawnSizes.delete(instance.id)
+        resizedBoards.add(kit.symbols[name]?.board ?? '')
+        changedSymbols.add(`${name} › Size`)
+        counts.layers++
+        await pace()
+    }
+    sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme-starter-size', sizingLook)
+
     // ---- Boards ----
     progress('boards')
 
@@ -1244,7 +1283,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const background = moved('background-basic-color-1') ? colourIn(themed('background-basic-color-1')) : undefined
         for (const page of doc.pages) {
             for (const starters of page.layers.filter((layer) => layer.type === 'Artboard' && / \/ Starters$/.test(layer.name)) as sketch.Artboard[]) {
-                if (!previous || boards.has(starters.name)) {
+                if (!previous || boards.has(starters.name) || resizedBoards.has(starters.name)) {
                     relayout(starters)
                     await pace()
                 }

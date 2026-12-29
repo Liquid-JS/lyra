@@ -9,6 +9,7 @@ import { componentData, fingerprintOf } from './component-data.ts'
 import { COMPONENTS } from './components.ts'
 import { lookOfBase } from './look-code.ts'
 import { lookThemes } from './look-themes.ts'
+import { lookSizes, SIZE_DEFAULTS } from './look-sizes.ts'
 import { KIT_DIR, KIT_FILE, ROOT } from './paths.ts'
 import { builtThemes, themeFormulas } from './theme-formulas.ts'
 import type { Binding, Kit, KitCheck, KitTheme, Layer, Starter, ThemedSymbol, ThemeKnob, TypographyData } from './kit.ts'
@@ -332,7 +333,15 @@ if (!only.length || only.includes('theme')) {
     // The typography text styles' prefixes, e.g. Heading/H1, by their typography, e.g. heading-1.
     const typography = Object.fromEntries(Object.entries(TYPOGRAPHY).map(([category, prefix]) => [prefix, category]))
     const { version } = JSON.parse(readFileSync(join(root, 'packages', 'core', 'package.json'), 'utf8')) as { version: string }
-    const contents: Omit<KitTheme, 'stamp'> = { version, theme, formulas, bases, swatches, styles: kit.styleBindings, typography, typographyColours: Object.values(TYPOGRAPHY_COLOURS), symbols: themedSymbols(), knobs: knobsOf(formulas) }
+    // The starters in medium of the components that take the controls' size, which a look's base draws in its own.
+    const sizedStarters = Object.fromEntries(
+        kit.components.flatMap((component) => {
+            const type = SIZE_DEFAULTS[component.key]
+            return type ? component.starters.filter((starter) => starter.inputs['size'] === 'medium').map((starter): [string, [string, string]] => [starter.name, [type, starter.symbol]]) : []
+        })
+    )
+    const starterSizes = { starters: sizedStarters, looks: lookSizes() }
+    const contents: Omit<KitTheme, 'stamp'> = { version, theme, formulas, bases, swatches, styles: kit.styleBindings, typography, typographyColours: Object.values(TYPOGRAPHY_COLOURS), symbols: themedSymbols(), knobs: knobsOf(formulas), starterSizes }
     const data: KitTheme = { ...contents, stamp: createHash('sha256').update(JSON.stringify(contents)).digest('hex').slice(0, 12) }
     // The apply gives Sketch turns as it goes, so it returns a promise.
     const script = bundle(`const { applyTheme } = require('./theme/apply.ts')\nmodule.exports = (options) => applyTheme(${JSON.stringify(data)}, options)\n`)

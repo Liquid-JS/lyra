@@ -386,6 +386,9 @@ A design for one of Lyra's [platform looks](docs/native/platform-looks) can star
 over them, with Sass for the app that registers the look's theme from your brand. The kit's symbols stay Lyra's: the
 look's own drawing, e.g. GNOME's boxed lists or iOS's glass bars, is its structure CSS in the app, which the kit
 doesn't have, and the Android look's colours, which Material makes from the primary, are only near the app's.
+The starters draw the controls in the size the look gives them where an app sets none, as the Theme page says: tiny
+on macOS, small on Windows, GNOME and KDE, large fields and selects on Android. In code, leave their `size` to the
+look; the sized symbols, e.g. `Button/Medium/…`, are still each size.
 
 The kit holds one theme. For light and dark screens, keep a second copy of the kit themed dark beside it: Sketch tells
 libraries apart by their documents' IDs, so a copy made in Finder is the same library as the kit. Copy it with the

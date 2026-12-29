@@ -43,10 +43,40 @@ const baseOf = (values: BoardValues) => {
     return look ? `the ${LOOK_TITLES[look.look]} look's ${look.scheme === 'dark' ? 'dark ' : ''}theme` : `Lyra's ${values.baseTheme} theme`
 }
 const titleOf = (values: BoardValues) => `Theme: ${values.themeName}, over ${baseOf(values)}`
-const introductionOf = (values: BoardValues) =>
+
+/** The controls a defaults type sizes, as the board names them. */
+const SIZED: Record<string, string> = {
+    button: 'buttons',
+    buttonGroup: 'button groups',
+    input: 'fields',
+    select: 'selects',
+    checkbox: 'checkboxes',
+    radio: 'radios',
+    toggle: 'toggles',
+    tag: 'tags',
+    slider: 'sliders',
+    swatch: 'swatches',
+    fileDrop: 'file drops'
+}
+
+/** Over a look whose controls aren't medium, the size its starters draw them in, e.g. `tiny controls` on macOS's. */
+const startersSizeOf = (values: BoardValues, kit: KitTheme) => {
+    const look = lookOfBase(values.baseTheme)
+    const sizes = Object.entries(look ? (kit.starterSizes.looks[look.look] ?? {}) : {})
+    if (!sizes.length) {
+        return ''
+    }
+    const types = new Set(Object.values(kit.starterSizes.starters).map(([type]) => type))
+    const one = new Set(sizes.map(([, size]) => size))
+    const named = sizes.map(([type, size]) => `${size} ${SIZED[type] ?? type}`)
+    const what = sizes.length === types.size && one.size === 1 ? `${sizes[0]?.[1] ?? ''} controls` : named.length > 1 ? `${named.slice(0, -1).join(', ')} and ${named[named.length - 1] ?? ''}` : (named[0] ?? '')
+    return ` Its starters draw ${what}, as the look gives an app's controls that set no size: leave their size to the look in code.`
+}
+
+const introductionOf = (values: BoardValues, kit: KitTheme) =>
     values.design
-        ? `The theme's own values, over ${baseOf(values)}, as this design records them for the app. Change them on the Theme page of your copy of the kit, then apply the theme here again.`
-        : `Every value the kit follows, by what it's for: a value of the theme's own, or the formula it follows from others, as ${baseOf(values)} sets it. Change a value, or a colour's chip, then run Lyra › Apply theme: everything that follows it changes with it, as it does in the app. Clear a value for that theme's again. Any other variable in tokens.json can be given to the theme script, as the design kit guide shows: the theme keeps it when it's applied from here again.`
+        ? `The theme's own values, over ${baseOf(values)}, as this design records them for the app. Change them on the Theme page of your copy of the kit, then apply the theme here again.${startersSizeOf(values, kit)}`
+        : `Every value the kit follows, by what it's for: a value of the theme's own, or the formula it follows from others, as ${baseOf(values)} sets it. Change a value, or a colour's chip, then run Lyra › Apply theme: everything that follows it changes with it, as it does in the app. Clear a value for that theme's again. Any other variable in tokens.json can be given to the theme script, as the design kit guide shows: the theme keeps it when it's applied from here again.${startersSizeOf(values, kit)}`
 
 /**
  * What the theme sets, and what the kit follows, on a board of its own, to change and apply again: each variable's own
@@ -93,7 +123,7 @@ export async function writeThemeBoard(page: sketch.Page, board: sketch.Artboard 
         return made
     }
     write(titleOf(values), { x: PADDING, y: PADDING, width: 1200 }, 28, 8, DARK, 'Title')
-    write(introductionOf(values), { x: PADDING, y: PADDING + 48, width: 1200 }, 14, 5, HINT, 'Introduction')
+    write(introductionOf(values, kit), { x: PADDING, y: PADDING + 48, width: 1200 }, 14, 5, HINT, 'Introduction')
     for (const { group, x: left, y: top } of places) {
         write(group.name, { x: left, y: top + 16, width: COLUMN - 32 }, 16, 8, DARK, group.name)
         group.knobs.forEach((knob, index) => {
@@ -174,8 +204,8 @@ async function updateThemeBoard(board: sketch.Artboard, boardData: FileLayer, ki
     if (textOf('Title') !== titleOf(values)) {
         setText('Title', titleOf(values))
     }
-    if (textOf('Introduction') !== introductionOf(values)) {
-        setText('Introduction', introductionOf(values))
+    if (textOf('Introduction') !== introductionOf(values, kit)) {
+        setText('Introduction', introductionOf(values, kit))
     }
     let rows = 0
     for (const knob of kit.knobs) {

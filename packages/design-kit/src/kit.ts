@@ -267,6 +267,12 @@ export interface KitTheme {
     /** What each symbol depends on, by its name. */
     symbols: Record<string, ThemedSymbol>
     knobs: ThemeKnob[]
+    /**
+     * The starters drawn in a control size, by name: the defaults type whose size they take and their base symbol in
+     * medium, e.g. `['button', 'Button/Medium/Rectangle']`; and each look's size by type where it isn't medium, which a
+     * theme on the look's base draws them in.
+     */
+    starterSizes: { starters: Record<string, [string, string]>, looks: Record<string, Record<string, string>> }
     /** Lyra's version the kit is made from, which its cover names. */
     version: string
     /** Changes with the kit's data, so a theme applied with other data is applied in full again. */

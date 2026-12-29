@@ -178,6 +178,8 @@ export interface SavedOverride {
     value: unknown
     swatch?: sketch.Swatch
     depth: number
+    /** Sets the symbol's own value instead, e.g. where a style the instance had is one the new symbol has no size of. */
+    own?: boolean
 }
 
 /** An instance's overrides that aren't its symbol's own values, swaps first, outermost first. */
@@ -197,7 +199,7 @@ export function restoreOverrides(doc: sketch.Document, instance: sketch.SymbolIn
     // By key, found again after a swap, which brings the swapped symbol's overrides.
     const byKey = () => new Map(namedOverrides(doc, instance).flatMap((named) => (keyOf(named) ? [[keyOf(named), named.override] as const] : [])))
     let targets = byKey()
-    for (const { key, property, value, swatch } of saved) {
+    for (const { key, property, value, swatch, own } of saved) {
         const target = targets.get(key)
         if (!target || target.property !== property) {
             continue
@@ -206,12 +208,66 @@ export function restoreOverrides(doc: sketch.Document, instance: sketch.SymbolIn
             const swapped = doc.getSymbolMasterWithID(String(value))
             target.value = swapped ? swapIn(swapped).symbolId : value
             targets = byKey()
+        } else if (own) {
+            // As Sketch keeps an override across a swap by its layer's name, the new symbol's value for the same layer.
+            const symbolValue = instance.master?.overrides.find((candidate) => candidate.path === target.path && candidate.property === property)?.value
+            if (symbolValue !== undefined) {
+                target.value = symbolValue
+            }
         } else if (swatch) {
             target.swatchValue = swatch
         } else {
             target.value = value
         }
     }
+}
+
+const SIZES = ['Tiny', 'Small', 'Medium', 'Large', 'Giant']
+const sizeOf = (name: string | undefined) => name?.split('/').map((part) => part.trim()).find((part) => SIZES.includes(part))
+
+/**
+ * Saved overrides for another size of their symbol, e.g. `Select/Tiny/…` for `Select/Medium/…`: a style override is the
+ * style of the same name at the new size, e.g. `Input/Small/…` for `Input/Medium/…`, else the new symbol's own one,
+ * rather than the old size's type in the new size's box. A text style that has no such style, e.g. a filled
+ * select's value in `Basic 800`, which the kit draws in medium alone, leaves its colour as the text's own.
+ */
+export function overridesForSize(doc: sketch.Document, saved: SavedOverride[], from: string | undefined, to: sketch.SymbolMaster): SavedOverride[] {
+    const [was, now] = [sizeOf(from), sizeOf(to.name)]
+    if (!was || !now || was === now) {
+        return saved
+    }
+    const coloured = new Set(saved.filter((override) => override.property === 'textColor').map((override) => override.key))
+    return saved.flatMap((override): SavedOverride[] => {
+        if (override.property !== 'textStyle' && override.property !== 'layerStyle') {
+            return [override]
+        }
+        const text = override.property === 'textStyle'
+        const styles: sketch.SharedStyle[] = text ? doc.sharedTextStyles : doc.sharedLayerStyles
+        const style = styles.find((candidate) => candidate.id === String(override.value))
+        const parts = style?.name.split('/').map((part) => part.trim())
+        if (!style || !parts?.includes(was)) {
+            return [override]
+        }
+        const name = parts.map((part) => (part === was ? now : part)).join('/')
+        const library = style.getLibrary() ?? to.getLibrary()
+        const references = library ? (text ? library.getImportableTextStyleReferencesForDocument(doc) : library.getImportableLayerStyleReferencesForDocument(doc)) : []
+        const named = (candidate: { name: string }) => candidate.name.split('/').map((part) => part.trim()).join('/') === name
+        const resized =
+            styles.find((candidate) => named(candidate) && sameLibrary(candidate, library)) ??
+            references.find(named)?.import() ??
+            styles.find(named)
+        if (resized) {
+            return [{ ...override, value: resized.id }]
+        }
+        // The new symbol's own style, which Sketch would otherwise keep the old size's override over, as the layer has
+        // the same name.
+        const own = { ...override, own: true }
+        const colourKey = override.key.replace(/_textStyle$/, '_textColor')
+        if (!text || coloured.has(colourKey)) {
+            return [own]
+        }
+        return [own, { key: colourKey, property: 'textColor', value: style.style.textColor, swatch: style.style.textSwatch, depth: override.depth }]
+    })
 }
 
 /**
