@@ -2,6 +2,7 @@ import {
     afterRenderEffect,
     AfterViewInit,
     Component,
+    computed,
     Directive,
     ElementRef,
     NgZone,
@@ -53,6 +54,18 @@ import { NbSpinnerComponent } from '../spinner/spinner.component'
  * It's drawn as the title, not as a link or a button.
  * @stacked-example(Item layout and links, list/list-item-layout.component)
  *
+ * The selected item, e.g. the one a list–details layout shows beside the list, as a mail app's folders or a settings
+ * app's sections, takes the menu's selected colours, so a list matches the sidebar. An item whose `nbListItemLink` is
+ * the current page is selected by itself, with `routerLinkActive` and `ariaCurrentWhenActive` setting its
+ * `aria-current`; `selected` marks any other item, which then says so with `aria-current="true"`, or with
+ * `aria-selected="true"` where its `role` takes that, e.g. `option` in a `listbox`. With `arrowKeys`, Tab reaches the
+ * selected item until another has had the focus.
+ *
+ * ```html
+ * <a nbListItemLink routerLink="drafts" routerLinkActive ariaCurrentWhenActive="page">Drafts</a>
+ * ```
+ * @stacked-example(Selected item, list/list-selected.component)
+ *
  * A row about a person is an `nb-user` in the item, its `name` and `title` the row's texts, before its actions:
  *
  * ```html
@@ -85,7 +98,7 @@ import { NbSpinnerComponent } from '../spinner/spinner.component'
  * @playground
  * ```html
  * <nb-list>
- *   <nb-list-item>Inbox</nb-list-item>
+ *   <nb-list-item selected>Inbox</nb-list-item>
  *   <nb-list-item>Drafts</nb-list-item>
  *   <nb-list-item>Archive</nb-list-item>
  * </nb-list>
@@ -120,6 +133,11 @@ import { NbSpinnerComponent } from '../spinner/spinner.component'
  * list-item-actions-gap:
  * list-item-hover-background-color:
  * list-item-active-background-color:
+ * list-item-selected-background-color:
+ * list-item-selected-text-color:
+ * list-item-selected-description-text-color:
+ * list-item-selected-hover-background-color:
+ * list-item-selected-active-background-color:
  * list-item-outline-width:
  * list-item-outline-color:
  */
@@ -164,7 +182,7 @@ export class NbListComponent implements AfterViewInit, OnDestroy {
 
     /** Watches for items coming and going while `arrowKeys` is on. */
     protected itemsObserver?: MutationObserver
-    /** The item target the Tab key reaches. */
+    /** The item target that last had the focus, which the Tab key reaches. */
     protected current?: HTMLElement
     /** The tabindex each target had before the list set its own, to put back. */
     protected readonly ownTabIndexes = new Map<HTMLElement, string | null>()
@@ -253,7 +271,20 @@ export class NbListComponent implements AfterViewInit, OnDestroy {
         return this.items().map((item) => this.target(item))
     }
 
-    /** Gives the current item's target the Tab stop and the others none, or puts their own tabindex back. */
+    /** The target of the selected item, by `selected` or as the current page. */
+    protected selectedTarget(): HTMLElement | undefined {
+        const item = this.items().find(
+            (candidate) =>
+                candidate.classList.contains('selected') ||
+                candidate.querySelector('.list-item-link[aria-current]:not([aria-current=""], [aria-current="false"])')
+        )
+        return item && this.target(item)
+    }
+
+    /**
+     * Gives the Tab stop to the target that last had the focus, or the selected item's, or the first, and the others
+     * none, or puts their own tabindex back.
+     */
     protected updateRoving(current?: HTMLElement) {
         const targets = this.arrowKeys() ? this.targets() : []
         for (const [element, tabIndex] of this.ownTabIndexes) {
@@ -274,17 +305,26 @@ export class NbListComponent implements AfterViewInit, OnDestroy {
             }
             return
         }
-        this.current = current && targets.includes(current) ? current : this.current && targets.includes(this.current) ? this.current : targets[0]
+        if (current && targets.includes(current)) {
+            this.current = current
+        }
+        const tabStop = this.current && targets.includes(this.current) ? this.current : (this.selectedTarget() ?? targets[0])
         for (const target of targets) {
             if (!this.ownTabIndexes.has(target)) {
                 this.ownTabIndexes.set(target, target.getAttribute('tabindex'))
             }
-            target.setAttribute('tabindex', target === this.current ? '0' : '-1')
+            target.setAttribute('tabindex', target === tabStop ? '0' : '-1')
         }
         if (!this.itemsObserver && typeof MutationObserver !== 'undefined') {
             this.zone.runOutsideAngular(() => {
+                // Items coming and going, and the selected one changing, e.g. as `routerLinkActive` sets `aria-current`.
                 this.itemsObserver = new MutationObserver(() => this.updateRoving())
-                this.itemsObserver.observe(this.hostRef.nativeElement, { childList: true, subtree: true })
+                this.itemsObserver.observe(this.hostRef.nativeElement, {
+                    childList: true,
+                    subtree: true,
+                    attributes: true,
+                    attributeFilter: ['class', 'aria-current']
+                })
             })
         }
     }
@@ -305,6 +345,9 @@ export class NbListComponent implements AfterViewInit, OnDestroy {
     }
 }
 
+/** The roles whose items say they're selected with `aria-selected`; other items say it with `aria-current`. */
+const SELECTABLE_ROLES = new Set(['option', 'row', 'gridcell', 'treeitem', 'tab'])
+
 /**
  * An item of a `nb-list`, holding any content; a direct child of the list.
  */
@@ -313,12 +356,23 @@ export class NbListComponent implements AfterViewInit, OnDestroy {
     template: '<ng-content />',
     styleUrls: ['list-item.component.scss'],
     host: {
-        '[attr.role]': 'role()'
+        '[attr.role]': 'role()',
+        '[class.selected]': 'selected()',
+        '[attr.aria-selected]': 'selectable() && selected() ? "true" : null',
+        '[attr.aria-current]': '!selectable() && selected() ? "true" : null'
     }
 })
 export class NbListItemComponent {
     /** The ARIA role; `listitem` by default. */
     readonly role = input('listitem')
+
+    /**
+     * Marks the item as the selected one, e.g. the one a list–details layout shows. An item whose `nbListItemLink` is
+     * the current page, its `aria-current` set, as `routerLinkActive` sets it, is selected without it.
+     */
+    readonly selected = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    protected readonly selectable = computed(() => SELECTABLE_ROLES.has(this.role()))
 }
 
 /**

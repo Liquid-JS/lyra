@@ -1,0 +1,20 @@
+<nb-card>
+    <nb-list>
+        @for (folder of folders; track folder.title) {
+        <nb-list-item>
+            <nb-icon [icon]="folder.icon" />
+            <nb-list-item-title>
+                <a nbListItemLink
+                    routerLink="."
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                    [queryParams]="{ folder: folder.id }"
+                    [routerLinkActiveOptions]="{ exact: true }">{{ folder.title }}</a>
+                <nb-list-item-description>{{ folder.description }}</nb-list-item-description>
+            </nb-list-item-title>
+        </nb-list-item>
+        }
+    </nb-list>
+</nb-card>
+
+<p class="result">Showing: {{ shown() }}.</p>

@@ -159,6 +159,14 @@
     transition: opacity 0.3s ease;
 }
 
+/// Styles for a selected `nb-list-item`, inside its rule: one with `selected`, or whose `nbListItemLink` is the current
+/// page, its `aria-current` set and not "false" (or empty), as `routerLinkActive` sets it.
+@mixin nb-list-item-selected {
+    &:is(.selected, :has(.list-item-link[aria-current]:not([aria-current=""], [aria-current="false"]))) {
+        @content;
+    }
+}
+
 /// A link inside `$container` (matched by `$link`) that covers it, so a click anywhere follows it, while the
 /// container's other controls stay above it and work on their own. The container shows the link's states itself.
 // A container with a link that covers it, e.g. a card with an `nbCardLink`. A container holding another one, e.g. a

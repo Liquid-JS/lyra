@@ -99,6 +99,34 @@
         }
     }
 
+    // The selected item, by `selected` or as the current page: its title, its text and its icon in the selected colours.
+    // Under the pointer and pressed it takes the selected states' own backgrounds, which keep those colours readable.
+    nb-list-item {
+        @include nb-list-item-selected {
+            background-color: nb-theme(list-item-selected-background-color);
+
+            &,
+            nb-list-item-title,
+            > nb-icon {
+                color: nb-theme(list-item-selected-text-color);
+            }
+
+            nb-list-item-description {
+                color: nb-theme(list-item-selected-description-text-color);
+            }
+
+            @include nb-hover {
+                &:has(.list-item-link:hover) {
+                    background-color: nb-theme(list-item-selected-hover-background-color);
+                }
+            }
+
+            &:has(.list-item-link:active) {
+                background-color: nb-theme(list-item-selected-active-background-color);
+            }
+        }
+    }
+
     // An item that takes the focus itself, as in a list with arrowKeys, shows the ring its link would.
     nb-list-item:focus-visible {
         outline: none;

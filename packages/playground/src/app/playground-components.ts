@@ -997,6 +997,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/list/list-item-layout.component',
                 component: 'ListItemLayoutComponent',
                 name: 'List Item Layout'
+            },
+            {
+                path: 'list-selected.component',
+                link: '/list/list-selected.component',
+                component: 'ListSelectedComponent',
+                name: 'List Selected'
             }
         ]
     },

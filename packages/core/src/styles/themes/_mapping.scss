@@ -1912,6 +1912,13 @@ $nb-mapping: (
     list-item-actions-gap: 0.5rem,
     list-item-hover-background-color: background-basic-color-2,
     list-item-active-background-color: background-basic-color-3,
+    // The selected row, e.g. the one a list–details layout shows: the menu's selection, so it matches the sidebar; it
+    // stays as it is under the pointer and while pressed, unless a theme gives those states their own.
+    list-item-selected-background-color: menu-item-selected-background-color,
+    list-item-selected-text-color: menu-item-selected-text-color,
+    list-item-selected-description-text-color: list-item-description-text-color,
+    list-item-selected-hover-background-color: list-item-selected-background-color,
+    list-item-selected-active-background-color: list-item-selected-background-color,
     list-item-outline-width: outline-width,
     list-item-outline-color: outline-color,
     calendar-width: 20.625rem,
