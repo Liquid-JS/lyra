@@ -189,7 +189,10 @@ theme gets these two alone, named after its file.
 With a dark copy of the design, or of the kit, themed dark under a name of its own, add `--dark` and its file, e.g.
 `node "…/theme-files.mjs" Design.sketch src/theme --dark "Design Dark.sketch"`: it writes `<id>-themes.scss` too, both
 themes in one file, each registered by its own ID, e.g. `drumroll` and `drumroll-dark`, for `provideNbTheme` to switch
-between.
+between. The dark file's own colours give the design's own colours of the same names their dark values, in
+`<id>-colours.css` under the dark theme's class, e.g. `.nb-theme-drumroll-dark`, and in the JSON's `darkColours`: keep
+a colour's dark value in the dark copy under the light one's name, e.g. `Drumroll/Ink` in both, as the kit's own colours
+are. The console names the design's colours the dark file has none of, which keep one value in both schemes.
 
 For an app on one of Lyra's [platform looks](docs/native/platform-looks), add `--look` and the look, e.g. `node
 "…/theme-files.mjs" Design.sketch src/theme --look gnome`: it writes `<id>-gnome-look.scss`, the look's theme from the

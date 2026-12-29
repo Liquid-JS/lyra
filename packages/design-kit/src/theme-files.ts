@@ -57,13 +57,22 @@ function ownColours(document: FileDocument): Array<{ id: string, name: string, p
         .map((swatch) => ({ id: swatch.do_objectID, name: swatch.name, property: cssNameOf(swatch.name), value: hexOf(swatch.value as FileColour) }))
 }
 
-/** The design's own colour variables as custom properties, for its own CSS and typography classes. */
-function coloursCss(theme: RecordedTheme, colours: ReturnType<typeof ownColours>): string {
+/**
+ * The design's own colour variables as custom properties, for its own CSS and typography classes; with a dark copy's
+ * theme, the dark copy's own colours of the same names under that theme's class, where their colours differ.
+ */
+function coloursCss(theme: RecordedTheme, colours: ReturnType<typeof ownColours>, dark?: { theme: RecordedTheme, colours: ReturnType<typeof ownColours> }): string {
+    const darkByName = new Map(dark?.colours.map((colour) => [colour.name, colour]))
+    const darker = colours.flatMap((colour) => {
+        const other = darkByName.get(colour.name)
+        return other && other.value !== colour.value ? [other] : []
+    })
     return [
         `/* ${theme.name}'s own colours, beside its theme's variables: use them in the app's CSS, e.g. color: var(--${colours[0].property}). */`,
         ':root {',
         ...colours.map((colour) => `  --${colour.property}: ${colour.value}; /* ${colour.name} */`),
         '}',
+        ...dark && darker.length ? [`.nb-theme-${dark.theme.id} {`, ...darker.map((colour) => `  --${colour.property}: ${colour.value}; /* ${colour.name} */`), '}'] : [],
         ''
     ].join('\n')
 }
@@ -378,8 +387,9 @@ function recordedTheme(file: string, document = readDocument(file)): RecordedThe
  * `acme-typography.css`, where it has any; it names the fonts the app loads for
  * it, in the CSS and the JSON, and on the console. The design's last check, if it was checked, goes to
  * `acme-check.md` and `acme-check.json`, with the boards that gained or lost layers since; a design without a theme gets
- * those alone, named after its file. It reads the saved `.sketch` file, so Sketch needn't run, e.g. for a developer or an
- * agent handed the design:
+ * those alone, named after its file. With `--dark` and a dark copy, both themes go in one Sass file too, and the
+ * dark copy's own colours of the design's colours' names are their dark values. It reads the saved `.sketch` file, so
+ * Sketch needn't run, e.g. for a developer or an agent handed the design:
  *
  * ```sh
  * node theme-files.mjs "Design.sketch" src/theme
@@ -417,7 +427,12 @@ function main(file: string | undefined, outDir = '.', options: { look?: LookName
     const { line, googleFonts } = fontsText(fonts)
     const colours = ownColours(document)
     const ownVariables = Object.fromEntries(colours.map((colour) => [colour.property, colour.value]))
-    writeFileSync(written.json, `${JSON.stringify({ name: theme.name, id: theme.id, base: theme.base, variables: theme.variables, ...(colours.length ? { colours: ownVariables } : {}), fonts }, null, 2)}\n`)
+    // A dark copy's theme, e.g. the kit copied with kit-copy.mjs and themed over Dark, and its own colours, which give
+    // the design's own colours of the same names their dark values.
+    const darkDocument = options.dark ? readDocument(options.dark) : undefined
+    const dark = options.dark && darkDocument ? { theme: recordedTheme(options.dark, darkDocument), colours: ownColours(darkDocument) } : undefined
+    const darkVariables = Object.fromEntries((dark?.colours ?? []).filter((colour) => ownVariables[colour.property] !== undefined && ownVariables[colour.property] !== colour.value).map((colour) => [colour.property, colour.value]))
+    writeFileSync(written.json, `${JSON.stringify({ name: theme.name, id: theme.id, base: theme.base, variables: theme.variables, ...(colours.length ? { colours: ownVariables } : {}), ...(Object.keys(darkVariables).length ? { darkColours: darkVariables } : {}), fonts }, null, 2)}\n`)
     // Lyra ships no fonts: the app loads the theme's, e.g. from Google Fonts where they're there.
     const fontsComment = fonts.length ? `/* Load these fonts in the app, as Lyra ships none: ${line}. From Google Fonts, if they're there: ${googleFonts}, which serves each family's weights at its default optical size and width, as its static files named after the family alone are */\n` : ''
     writeFileSync(written.css, `${fontsComment}${theme.css.endsWith('\n') ? theme.css : `${theme.css}\n`}`)
@@ -425,7 +440,7 @@ function main(file: string | undefined, outDir = '.', options: { look?: LookName
     // The design's own colours, if it has any, as custom properties.
     if (colours.length) {
         written.colours = join(outDir, `${theme.id}-colours.css`)
-        writeFileSync(written.colours, coloursCss(theme, colours))
+        writeFileSync(written.colours, coloursCss(theme, colours, dark))
     }
     // The design's own text styles, if it has any, as classes for its texts.
     const typography = typographyCss(document, theme, colours)
@@ -438,18 +453,23 @@ function main(file: string | undefined, outDir = '.', options: { look?: LookName
         console.log(`Load these fonts in the app, as Lyra ships none: ${line}\nFrom Google Fonts, if they're there: ${googleFonts}`)
     }
     typography?.notes.forEach((note) => console.log(note))
-    // A dark copy's theme, e.g. the kit copied with kit-copy.mjs and themed over Dark, beside this one's in one file.
-    const dark = options.dark ? recordedTheme(options.dark) : undefined
+    // The dark copy's theme beside this one's in one file.
     if (dark) {
-        if (schemeOf(dark) !== 'dark' || dark.id === theme.id) {
-            console.log(`${basename(options.dark ?? '')}'s theme, ${dark.name}, should be a dark one of its own name, over Dark or a look's dark theme: it's over ${dark.base}.`)
+        if (schemeOf(dark.theme) !== 'dark' || dark.theme.id === theme.id) {
+            console.log(`${basename(options.dark ?? '')}'s theme, ${dark.theme.name}, should be a dark one of its own name, over Dark or a look's dark theme: it's over ${dark.theme.base}.`)
         }
         const both = join(outDir, `${theme.id}-themes.scss`)
-        writeFileSync(both, bothSchemes(theme.scss, dark.scss))
-        console.log(`${theme.name} and ${dark.name}, provideNbTheme({ name: '${theme.id}' }) and '${dark.id}' → ${both}`)
+        writeFileSync(both, bothSchemes(theme.scss, dark.theme.scss))
+        console.log(`${theme.name} and ${dark.theme.name}, provideNbTheme({ name: '${theme.id}' }) and '${dark.theme.id}' → ${both}`)
+        // The design's own colours the dark copy has none of by the same name keep one value in both schemes.
+        const darkNames = new Set(dark.colours.map((colour) => colour.name))
+        const lightOnly = colours.filter((colour) => !darkNames.has(colour.name)).map((colour) => colour.name)
+        if (colours.length && lightOnly.length) {
+            console.log(`${basename(options.dark ?? '')} has no colours named as these, which keep their one value in both schemes: ${lightOnly.join(', ')}. Add each to it by the same name, its dark value, for a dark one.`)
+        }
     }
     if (options.look) {
-        writeLookTheme(outDir, theme, options.look, options.keep, dark)
+        writeLookTheme(outDir, theme, options.look, options.keep, dark?.theme)
     }
     if (check) {
         writeCheck(file, outDir, theme.id, check, { name: theme.name, id: theme.id, base: theme.base })

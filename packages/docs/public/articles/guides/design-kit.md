@@ -394,8 +394,10 @@ The kit holds one theme. For light and dark screens, keep a second copy of the k
 libraries apart by their documents' IDs, so a copy made in Finder is the same library as the kit. Copy it with the
 plugin's `kit-copy.mjs`, which gives the copy an ID of its own, `node "…/Contents/Sketch/kit-copy.mjs" "Lyra design
 kit.sketch" "Lyra design kit Dark.sketch"`, apply your dark theme to the copy over Dark, or a look's dark theme, under a
-name of its own, e.g. Drumroll Dark, and add it as a library too. `theme-files.mjs --dark` writes both themes in one
-Sass file for the app, as [Design kit in code](docs/guides/design-kit-in-code) shows.
+name of its own, e.g. Drumroll Dark, and add it as a library too. Give your own colours, e.g. a brand ink, the same
+names in both copies, each copy its scheme's value, as the kit's colours have: a board then switches scheme with its
+library, and `theme-files.mjs --dark` writes both themes in one Sass file for the app, and your colours' dark values
+under the dark theme, as [Design kit in code](docs/guides/design-kit-in-code) shows.
 
 The variables a brand changes most:
 
