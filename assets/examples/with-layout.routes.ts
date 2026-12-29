@@ -34,6 +34,10 @@ export const WITH_LAYOUT_ROUTES: Routes = [
                 loadChildren: () => import('./button-group/button-group.routes').then((m) => m.BUTTON_GROUP_ROUTES)
             },
             {
+                path: 'split-button',
+                loadChildren: () => import('./split-button/split-button.routes').then((m) => m.SPLIT_BUTTON_ROUTES)
+            },
+            {
                 path: 'calendar',
                 loadChildren: () => import('./calendar/calendar.routes').then((m) => m.CALENDAR_ROUTES)
             },
@@ -173,6 +177,10 @@ export const WITH_LAYOUT_ROUTES: Routes = [
             {
                 path: 'input-group',
                 loadChildren: () => import('./input-group/input-group.routes').then((m) => m.INPUT_GROUP_ROUTES)
+            },
+            {
+                path: 'form-layout',
+                loadChildren: () => import('./form-layout/form-layout.routes').then((m) => m.FORM_LAYOUT_ROUTES)
             },
             {
                 path: 'validation',

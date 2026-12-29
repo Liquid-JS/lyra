@@ -185,7 +185,7 @@ the row, e.g. a time at its end, the whole row selecting it:
 - `radio-small-height`: `1rem`
 - `radio-medium-width`: `1.25rem`
 - `radio-medium-height`: `1.25rem`
-- `radio-label-padding`: `0.375rem,0`
+- `radio-label-padding`: `0.375rem 0`
 - `radio-large-width`: `1.5rem`
 - `radio-large-height`: `1.5rem`
 - `radio-giant-width`: `1.75rem`

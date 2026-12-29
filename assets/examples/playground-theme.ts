@@ -10,17 +10,25 @@ const PLAYGROUND_THEME_BUNDLE = 'playground-theme'
  * example) read their themed styles when they initialise.
  */
 export function loadPlaygroundTheme(): Signal<boolean> {
+    return loadPlaygroundStyles(PLAYGROUND_THEME_BUNDLE)
+}
+
+/**
+ * Links one of the playground's global style bundles, built with `inject: false` (see angular.json), once, and reports
+ * when it has loaded, or failed to.
+ */
+export function loadPlaygroundStyles(bundle: string): Signal<boolean> {
     const document = inject(DOCUMENT)
-    let link = document.getElementById(PLAYGROUND_THEME_BUNDLE) as HTMLLinkElement | null
+    let link = document.getElementById(bundle) as HTMLLinkElement | null
     const loaded = signal(!!link?.sheet)
     if (loaded()) {
         return loaded.asReadonly()
     }
     if (!link) {
         link = document.createElement('link')
-        link.id = PLAYGROUND_THEME_BUNDLE
+        link.id = bundle
         link.rel = 'stylesheet'
-        link.href = `${PLAYGROUND_THEME_BUNDLE}.css`
+        link.href = `${bundle}.css`
         document.head.appendChild(link)
     }
     // Render without the theme rather than not at all if the stylesheet fails to load.

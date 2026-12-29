@@ -14,7 +14,8 @@ It adds `@liquid-js/lyr-core`, `@angular/cdk` and `@liquid-js/lyr-icons`, provid
 router, installs the theme you pick (as customizable SCSS, or as the prebuilt CSS with `--no-customization`) and
 wraps the root component in `nb-layout` (skip it with `--no-layout`). Lyra's theme styles every component, about 740 kB
 of CSS before it's compressed, more than a new app's budget allows, so it raises the `initial` budget in
-`angular.json` to `2mb`. That's it: `@liquid-js/lyra` holds only this schematic, and stays in your dev dependencies.
+`angular.json` to `2mb`. It adds `viewport-fit=cover` to the page's viewport, so on a phone the page reaches under
+the notch and the home bar, and the layout keeps its header and footer clear of them. That's it: `@liquid-js/lyra` holds only this schematic, and stays in your dev dependencies.
 
 Its options, for a run without questions, e.g. `ng add @liquid-js/lyra --theme=dark --defaults`:
 

@@ -152,6 +152,88 @@ export class ContextMenuClickComponent implements OnInit {
 </nb-layout>
 ```
 
+The menu is an `nb-menu` in `menu` mode: a `menu` of `menuitem`s to assistive tech, which the arrow keys, Home, End
+and typed letters move through, passing over disabled items. Enter and Space choose an item, which closes the menu
+with the focus back on the host; the arrow towards the end opens a submenu and the one towards the start closes it;
+Escape closes one level, and the menu at the top; Tab closes it, the focus going on from the host.
+
+An item's `children` open under it, or, with `provideNbMenu({ submenus: 'drill' })` or a platform look that drills
+into context menus' submenus, in place of the menu's items, with a row at the top to go back, so the menu needn't
+grow on a phone; with `submenus: 'flyout'`, they cascade beside the menu, on a card of their own at the item's row,
+as a desktop's menus open theirs.
+
+Disabled items, checkable ones, radios in a group and submenus:
+
+### Example: Kinds of items
+
+`context-menu/context-menu-items.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbButtonComponent,
+    NbContextMenuDirective,
+    NbLayoutColumnComponent,
+    NbLayoutComponent,
+    NbMenuItem
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-context-menu-items',
+    templateUrl: './context-menu-items.component.html',
+    styles: [
+        `
+      :host nb-layout-column {
+        height: 50cqw;
+      }
+    `
+    ],
+    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbButtonComponent, NbContextMenuDirective]
+})
+export class ContextMenuItemsComponent {
+    readonly items: NbMenuItem[] = [
+        { title: 'Open' },
+        { title: 'Paste', disabled: true },
+        { title: '', divider: true },
+        { title: 'Sort by', group: true },
+        { title: 'Name', ariaRole: 'radio', checked: true },
+        { title: 'Date modified', ariaRole: 'radio', checked: false },
+        { title: '', divider: true },
+        { title: 'Show hidden files', checked: false },
+        {
+            title: 'Move to',
+            children: [
+                { title: 'Documents' },
+                { title: 'Shared', disabled: true },
+                { title: 'Archive', children: [{ title: '2025' }, { title: '2026' }] }
+            ]
+        },
+        { title: '', divider: true },
+        { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
+    ]
+}
+```
+
+`context-menu/context-menu-items.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-column>
+        <button nbButton
+            [nbContextMenu]="items">
+            File actions
+        </button>
+    </nb-layout-column>
+</nb-layout>
+```
+
+Items are `NbMenuItem`s, as in `nb-menu`: e.g. a `shortcut` shows an item's keyboard shortcut at its end, which the
+app binds, with `keyShortcuts` for assistive tech:
+
+```ts
+items = [{ title: 'Copy', shortcut: 'Ctrl+C', keyShortcuts: 'Control+C' }, { title: 'Paste', shortcut: 'Ctrl+V' }];
+```
+
 `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
 or at a corner, which names the side and then the edge the menu lines up with: `bottom-start` lines the menu up
 with the host's start, and `bottom-end` with its end, e.g. for a button at the end of a row:
@@ -164,13 +246,15 @@ with the host's start, and `bottom-end` with its end, e.g. for a button at the e
 items = [{ title: 'Profile' }, { title: 'Log out' }];
 ```
 
-When the menu doesn't fit the viewport it moves to another side, `clockwise` by default; `nbContextMenuAdjustment`
-changes that to `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep it where it is. `vertical` moves a
-corner above or below the host and keeps the side it lines up with, e.g. from `bottom-start` to `top-start`, for a
-menu near the bottom of a page:
+When the menu doesn't fit the viewport it moves above or below the host, never beside it, where it would cover the
+host's neighbours (`nbContextMenuAdjustment`, `vertical` by default): a corner flips over and keeps the edge it lines
+up with, e.g. from `bottom-end` to `top-end` for a "More" button at the end of a row near the bottom of the page, and
+the middle of a side moves to a corner first, e.g. from `bottom` to `bottom-end` for a button at the window's edge.
+`clockwise` and `counterclockwise` move it round the host instead, `horizontal` to its other side, and `noop` keeps
+it where it is:
 
 ```html
-<button [nbContextMenu]="items" nbContextMenuPlacement="bottom-start" nbContextMenuAdjustment="vertical"></button>
+<button [nbContextMenu]="items" nbContextMenuPlacement="bottom-end"></button>
 ```
 
 ```ts
@@ -179,8 +263,13 @@ items = [{ title: 'Profile' }, { title: 'Log out' }];
 `nbContextMenuTrigger` sets what opens and closes the menu:
 
 - `click` (default) opens it with a click on the host and closes it with a click elsewhere on the page. The host
-is a disclosure then, with `aria-expanded` and `aria-controls`; a menu opened by keyboard takes the focus to its
-first item, and Escape brings it back.
+says it opens a menu then, with `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`; a menu opened by
+keyboard takes the focus to its first item that isn't disabled, and Escape brings it back.
+- `contextmenu` opens it where the pointer is, with a right click on the host or a touch held on it for half a
+second (moving the finger cancels), instead of the browser's menu; the ContextMenu key and Shift+F10 open it at the
+host, in its `nbContextMenuPlacement`, with the focus on its first item. It closes as `click`'s does, and with a
+right click elsewhere. Text fields in the host keep the browser's menu. It's a shortcut, so give the host's actions
+another way too, such as a "More" button.
 - `hint` opens it while the pointer is over the host.
 - `hover` is `hint`, but the menu stays open while the pointer moves from the host onto it, so its items can be
 clicked.
@@ -215,7 +304,10 @@ clicked.
 </nb-layout>
 ```
 
-`noop` is for a menu opened from code, e.g. after a request or a check, or on a right click:
+While the menu is open, its host has the `overlay-open` class, whatever the trigger, as a popover's has, e.g. for a
+Sort button that shows pressed, or a row that stays highlighted, while its menu is open.
+
+`noop` is for a menu opened from code, e.g. after a request or a check:
 
 ### Example: Manual Control
 
@@ -289,47 +381,58 @@ export class ContextMenuNoopComponent {
 </nb-layout>
 ```
 
+`show()` works with any trigger, and as the page starts too, e.g. from an effect that reads a state in the URL: called
+before the view initialises, it opens the menu once it's built. A menu shown from code closes as its trigger closes
+it, e.g. `click`'s on a click elsewhere or Escape; with `noop`, only `hide()` does.
+
+A right click or a long press on a row opens its menu with `contextmenu`, and its "More" button with `click`:
+
 ### Example: Right Click
 
 `context-menu/context-menu-right-click.component.ts`:
 
 ```ts
-import { Component, viewChild } from '@angular/core'
+import { Component } from '@angular/core'
 import {
-    NbContextMenuDirective,
-    NbLayoutComponent,
-    NbLayoutColumnComponent,
     NbButtonComponent,
-    NbContextMenuDirective as NbContextMenuDirective_1
+    NbCardComponent,
+    NbContextMenuDirective,
+    NbIconComponent,
+    NbLayoutColumnComponent,
+    NbLayoutComponent,
+    NbListComponent,
+    NbListItemActionsComponent,
+    NbListItemComponent,
+    NbListItemTitleComponent,
+    NbMenuItem
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-context-menu-right-click',
     templateUrl: './context-menu-right-click.component.html',
-    styles: [
-        `
-      button {
-        margin-inline-end: 1rem;
-        margin-top: 1rem;
-      }
-    `
-    ],
-    host: { '(document:click)': 'close()' },
-    imports: [NbLayoutComponent, NbLayoutColumnComponent, NbButtonComponent, NbContextMenuDirective_1]
+    imports: [
+        NbLayoutComponent,
+        NbLayoutColumnComponent,
+        NbCardComponent,
+        NbListComponent,
+        NbListItemComponent,
+        NbListItemTitleComponent,
+        NbListItemActionsComponent,
+        NbIconComponent,
+        NbButtonComponent,
+        NbContextMenuDirective
+    ]
 })
 export class ContextMenuRightClickComponent {
-    readonly contextMenu = viewChild.required(NbContextMenuDirective)
+    readonly files = ['Annual report.pdf', 'Budget 2027.xlsx', 'Meeting notes.docx']
 
-    items = [{ title: 'Profile' }, { title: 'Logout' }]
-
-    open() {
-        this.contextMenu().show()
-        return false
-    }
-
-    close() {
-        this.contextMenu().hide()
-    }
+    readonly items: NbMenuItem[] = [
+        { title: 'Open' },
+        { title: 'Rename' },
+        { title: 'Pinned', checked: false },
+        { title: '', divider: true },
+        { title: 'Delete', status: 'danger' }
+    ]
 }
 ```
 
@@ -338,28 +441,51 @@ export class ContextMenuRightClickComponent {
 ```html
 <nb-layout>
     <nb-layout-column class="colored-column-basic">
-        <button class="menu-target"
-            nbButton
-            [nbContextMenu]="items"
-            nbContextMenuTrigger="noop"
-            (contextmenu)="open()">
-            Right Click
-        </button>
+        <nb-card>
+            <nb-list arrowKeys>
+                @for (file of files; track file) {
+                <nb-list-item [nbContextMenu]="items"
+                    nbContextMenuTrigger="contextmenu"
+                    nbContextMenuTag="file-actions">
+                    <nb-icon icon="file-text-outline" />
+                    <nb-list-item-title>{{ file }}</nb-list-item-title>
+                    <nb-list-item-actions>
+                        <button nbButton
+                            edge="end"
+                            ghost
+                            size="small"
+                            type="button"
+                            [attr.aria-label]="'More for ' + file"
+                            [nbContextMenu]="items"
+                            nbContextMenuTag="file-actions"
+                            nbContextMenuPlacement="bottom-end">
+                            <nb-icon icon="more-horizontal-outline" />
+                        </button>
+                    </nb-list-item-actions>
+                </nb-list-item>
+                }
+            </nb-list>
+        </nb-card>
     </nb-layout-column>
 </nb-layout>
 ```
 
+It fades in from the theme's `overlay-hidden-transform`, a slight drop, and out to it, over the times and
+curves of the `overlay-enter-animation-*` and `overlay-leave-animation-*` variables, as lists, pickers and
+popovers do. With a duration of `0`, an animation of the app's own on `nb-context-menu` takes over; Lyra's never
+replaces or restarts it.
+
 ### Inputs
 
-- `nbContextMenuAdjustment`: `NbAdjustment` — Where the menu moves when it doesn't fit the viewport: to the next side `clockwise` (default) or `counterclockwise`, to the opposite side `vertical`ly or `horizontal`ly, or nowhere with `noop`. A corner moves to its mirror image: `vertical`ly from `bottom-start` to `top-start`, `horizontal`ly to `bottom-end`.
+- `nbContextMenuAdjustment`: `NbAdjustment` — Where the menu moves when it doesn't fit the viewport: above or below the host, `vertical` (default), a corner to its mirror image, from `bottom-start` to `top-start`, then to its other edge; to the next side `clockwise` or `counterclockwise`; to the opposite side `horizontal`ly; or nowhere with `noop`.
 - `nbContextMenuBackdrop`: `boolean` — Dims the page under the open menu with the theme's backdrop, `overlay-backdrop-background-color`, as a dialog's is, e.g. a phone's menu; a click on it closes the menu.
-- `nbContextMenuClass`: `string` — Class added to the overlay pane, for styling the menu.
+- `nbContextMenuClass`: `string` — Classes, space-separated, for the overlay pane (`.cdk-overlay-pane`) that holds the `nb-context-menu`, not for the menu itself: style it as `.my-class nb-context-menu`, or its `nb-menu` inside.
 - `nbContextMenuDisabled`: `boolean` — Keeps the menu from opening, as a popover's `nbPopoverDisabled`.
 - `nbContextMenu`: `NbMenuItem[]` — The menu items. Without any, the menu doesn't open.
 - `nbContextMenuOffset`: `number` — The menu's distance from its host, as a popover's `nbPopoverOffset`.
 - `nbContextMenuPlacement`: `NbPosition` — Where the menu opens, relative to the host: `bottom` (default), `top`, `start`, `end`, `left`, `right`, or a corner such as `bottom-start`, below the host and lined up with its start.
 - `nbContextMenuTag`: `string` — The tag of the `nb-menu` inside, which tells its events apart in `NbMenuService`.
-- `nbContextMenuTrigger`: `NbTrigger` — What opens and closes the menu: `click` (default), `hover`, `hint`, `focus` or `noop`.
+- `nbContextMenuTrigger`: `NbTrigger` — What opens and closes the menu: `click` (default), `contextmenu`, `hover`, `hint`, `focus` or `noop`.
 
 ### Properties
 
@@ -373,7 +499,7 @@ export class ContextMenuRightClickComponent {
 - `ngOnDestroy(): void`
 - `ngOnInit(): void`
 - `rebuild(): void`
-- `show(): void`
+- `show(): void` — Opens the context menu. Called before the view initialises, e.g. from an effect as the page starts, it opens once the context menu is built.
 - `toggle(): void`
 
 ## NbContextMenuComponent
@@ -394,7 +520,12 @@ The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
 - `context-menu-text-align`: `start`
 - `context-menu-min-width`: `10rem`
 - `context-menu-max-width`: `15rem`
-- `context-menu-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `context-menu-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
+- `overlay-enter-animation-duration`: `120ms`
+- `overlay-enter-animation-timing-function`: `ease-out`
+- `overlay-leave-animation-duration`: `100ms`
+- `overlay-leave-animation-timing-function`: `ease-out`
+- `overlay-hidden-transform`: `translateY(-0.25rem)`
 
 This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/
 

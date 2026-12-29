@@ -451,7 +451,7 @@
 - `scrollbar-color`: `#ece6f0`, following `background-basic-color-4`
 - `scrollbar-background-color`: `#f7f2fa`, following `background-basic-color-2`
 - `scrollbar-width`: `0.3125rem`, following `scrollbar-width`
-- `shadow`: `0,1px,2px,0,rgba(0, 0, 0, 0.3),0,2px,6px,2px,rgba(0, 0, 0, 0.15)`
+- `shadow`: `0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15)`
 - `divider-color`: `#cac4d0`, following `border-basic-color-3`
 - `divider-style`: `solid`, following `divider-style`
 - `divider-width`: `1px`, following `divider-width`
@@ -459,10 +459,7 @@
 - `card-border-color`: `#cac4d0`, following `border-basic-color-3`
 - `tag-border-radius`: `0.5rem`, following `border-radius`
 - `checkbox-border-radius`: `0.125rem`, following `border-radius`
-- `button-filled-text-transform`: `none`
-- `button-outline-text-transform`: `none`
-- `button-ghost-text-transform`: `none`
-- `button-hero-text-transform`: `none`
+- `button-text-transform`: `none`
 - `tabset-tab-text-transform`: `none`
 - `route-tabset-tab-text-transform`: `none`
 - `tag-text-transform`: `none`

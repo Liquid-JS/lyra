@@ -487,8 +487,8 @@ provideNbTimepicker({
 - `timepicker-cell-hover-text-color`: `#222b45`, following `text-basic-color`
 - `timepicker-cell-focus-background-color`: `#e4e9f2`, following `color-basic-focus`
 - `timepicker-cell-focus-text-color`: `#222b45`, following `text-basic-color`
-- `timepicker-cell-active-background-color`: `#3469d1`, following `color-primary-default`
-- `timepicker-cell-active-text-color`: `#ffffff`, following `text-control-primary-color`
+- `timepicker-cell-selected-background-color`: `#3469d1`, following `color-primary-default`
+- `timepicker-cell-selected-text-color`: `#ffffff`, following `text-control-primary-color`
 - `timepicker-cell-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `timepicker-cell-text-font-size`: `0.9375rem`, following `text-subtitle-font-size`
 - `timepicker-cell-text-font-family`: `Inter, sans-serif`, following `text-subtitle-font-family`

@@ -16,8 +16,12 @@ export class ToastrIconComponent {
         this.toastrService.show('Message', `Toast: ${++this.index}`)
     }
 
-    showToast(iconName: string) {
-        const iconConfig: NbIconConfig = { icon: iconName, pack: 'icons' }
-        this.toastrService.show('Message', `Toast: ${++this.index}`, iconConfig)
+    showWithoutIcon() {
+        this.toastrService.show('Message', `Toast: ${++this.index}`, { hasIcon: false })
+    }
+
+    showCustomIcon(icon: string) {
+        const iconConfig: NbIconConfig = { icon, pack: 'icons' }
+        this.toastrService.show('Message', `Toast: ${++this.index}`, { icon: iconConfig })
     }
 }

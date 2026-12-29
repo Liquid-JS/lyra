@@ -20,7 +20,8 @@ export class PageComponent { }
 ### Usage
 
 `value` is a percentage, 0 to 100. It's a `progressbar` for assistive technologies, with its value; name it with
-`aria-label` or `aria-labelledby`:
+`aria-label` or `aria-labelledby`. Bind a changing name as `[aria-label]`: the progress bar writes the attribute
+itself, over one set with `[attr.aria-label]`.
 
 ```html
 <nb-progress-bar [value]="uploaded" aria-label="Upload" />
@@ -276,6 +277,10 @@ export class ProgressBarRingComponent {
 </nb-card>
 ```
 
+The ring's value ends square across it. A theme's `progress-bar-ring-line-cap: round` rounds both ends, as many
+platforms draw their rings; at 0 the ring shows no ends. In CSS, set it on the rings it's for, e.g.
+`nb-progress-bar { --progress-bar-ring-line-cap: round; }`.
+
 The filled part animates as the value and the status change:
 
 ### Example: Progress bar interactive
@@ -415,6 +420,7 @@ export class ProgressBarInteractiveComponent {
 - `progress-bar-control-filled-background-color`: `#ffffff`, following `color-control-default`
 - `progress-bar-control-text-color`: `#222b45`, following `color-basic-800`
 - `progress-bar-ring-text-color`: `#222b45`, following `text-basic-color`
+- `progress-bar-ring-line-cap`: `butt`
 - `progress-bar-tiny-ring-size`: `2rem`
 - `progress-bar-tiny-ring-thickness`: `0.25rem`
 - `progress-bar-tiny-ring-text-font-size`: `0.75rem`, following `text-caption-2-font-size`

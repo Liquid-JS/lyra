@@ -303,6 +303,97 @@ nb-card {
 }
 ```
 
+An item with `divider` is a line between groups of items. An item's `status` colours it, e.g. `danger` for one
+that deletes. A `disabled` item shows in `menu-item-disabled-text-color`, as one that can't be used now: it has
+`aria-disabled`, isn't followed, checked or opened, sends no click or select events, and the keyboard passes over
+it. An action item with `checked` is a choice with a check mark: a `checkbox`, or with `ariaRole: 'radio'` one of
+the radios up to the next divider or group heading, e.g. a sort order. The menu checks it as it's clicked:
+```ts
+items: NbMenuItem[] = [
+  { title: 'Name', ariaRole: 'radio', checked: true },
+  { title: 'Date modified', ariaRole: 'radio', checked: false },
+  { title: 'Show archived', checked: false },
+  { divider: true, title: '' },
+  { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
+]
+```
+
+An item's `shortcut` shows its keyboard shortcut at its end, muted, e.g. `⌘N` or `Ctrl+N`, in a menu and in a
+context menu alike. The menu doesn't bind the keys: the app does. `keyShortcuts` gives them to assistive tech in
+`aria-keyshortcuts` syntax, e.g. `Control+N`, which then reads them rather than the shown text, so they aren't
+read twice:
+
+### Example: Shortcuts
+
+`menu/menu-shortcuts.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { NbMenuItem, NbCardComponent, NbMenuComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-menu-shortcuts',
+    templateUrl: './menu-shortcuts.component.html',
+    styleUrls: ['./menu-shortcuts.component.scss'],
+    imports: [NbCardComponent, NbMenuComponent]
+})
+export class MenuShortcutsComponent {
+
+    items: NbMenuItem[] = [
+        { title: 'New document', shortcut: 'Ctrl+N', keyShortcuts: 'Control+N' },
+        { title: 'Open…', shortcut: 'Ctrl+O', keyShortcuts: 'Control+O' },
+        { title: 'Save', shortcut: 'Ctrl+S', keyShortcuts: 'Control+S' },
+        { title: '', divider: true },
+        { title: 'Print…', shortcut: 'Ctrl+P', keyShortcuts: 'Control+P' },
+        { title: 'Close', shortcut: 'Ctrl+W', keyShortcuts: 'Control+W' }
+    ]
+}
+```
+
+`menu/menu-shortcuts.component.html`:
+
+```html
+<nb-card>
+    <nb-menu [items]="items" />
+</nb-card>
+```
+
+`menu/menu-shortcuts.component.scss`:
+
+```scss
+nb-card {
+    width: 20rem;
+}
+```
+
+The `menu-*` theme variables apply to every menu: in the sidebar, in the header and in context menus. A sidebar's
+menu takes its colours from the `sidebar-menu-*` ones (see the sidebar). To size one kind of menu apart, set a
+variable on it in CSS, e.g. smaller items in context menus:
+```css
+nb-context-menu nb-menu {
+  --menu-item-padding: 0.375rem 0.75rem;
+  --menu-submenu-item-padding: 0.375rem 0.75rem;
+}
+```
+A theme's variables that take another's value, such as `menu-submenu-item-padding` from `menu-item-padding`, get it
+as the theme is built, so set them too.
+
+A menu is navigation by default: links to the app's pages, e.g. in a sidebar, the selected one marked as the current
+page. With `mode="menu"` it's a menu of actions and choices, as a context menu's is: a `menu` of `menuitem`s,
+`menuitemcheckbox`es and `menuitemradio`s, with a group heading naming the `group` of the items after it, and the
+keyboard of a menu (see `mode`).
+
+Submenus open under their items by default. With `submenus="drill"` a submenu shows in place of the menu's items,
+sliding in from the end, with a row at the top, named by its item's title, to go back, as on phones; a narrow menu,
+e.g. a context menu on a phone, then needn't grow to show it. With `submenus="stack"` a submenu shows on a card that
+grows over the menu from its item's row, headed by the item, the menu dimmed behind it, as iOS's menus open theirs.
+`provideNbMenu({ submenus: 'drill' })` makes it every menu's default. A platform look of `@liquid-js/lyr-native` may
+make one context menus' default, as its platform's popup menus open theirs, and may give the row its back icon; a
+sidebar's or a page's menu opens submenus under their items unless the app says otherwise.
+```html
+<nb-menu [items]="items" submenus="drill" />
+```
+
 With `orientation="horizontal"` the top-level items are in a row, e.g. in the layout header, and their children
 open in a dropdown below them. One dropdown is open at a time, and it closes when an item in it is picked, on
 Escape, and when focus or a click goes elsewhere. Deeper levels expand inside the dropdown. In the layout header,
@@ -393,23 +484,40 @@ nb-card-body {
 
 - `autoCollapse`: `boolean` — Closes the other submenus when one opens, and when an item is selected.
 - `highlightParents`: `boolean` — Shows the parents of the selected item as selected too (`true` by default). With `false` only the item shows as selected, and a parent while its closed submenu hides the item.
-- `items`: `NbMenuItem[]` — The items. The menu changes them in place: it sets `parent`, `selected` and `expanded`.
+- `items`: `NbMenuItem[]` — The items. The menu changes them in place: it sets `parent`, `selected` and `expanded`. A new array, e.g. from a `computed()`, keeps the rendered items and open submenus of those with the same place, title and link, unless an item sets `expanded` itself.
+- `mode`: `NbMenuMode` — What the menu is to assistive tech and the keyboard: `navigation` (default), links to the app's pages, e.g. a sidebar's, the selected one the current page (`aria-current`); or `menu`, a menu of actions and choices, e.g. a context menu's, which takes this: a `menu` of `menuitem`s, `menuitemcheckbox`es and `menuitemradio`s, the arrow keys, Home, End and typed letters moving between them and passing over disabled ones, Enter and Space choosing one, the arrow towards the end opening a submenu and the one towards the start closing it, Escape closing one level and Tab closing the context menu.
 - `orientation`: `NbMenuOrientation` — Shows the top-level items in a column, or in a row with their children in dropdowns.
+- `submenus`: `NbMenuSubmenus | undefined` — How submenus show: `inline` (default), their items opening under their item; `drill`, their items in place of the menu's, sliding in, with a row at the top, named by their item's title, to go back; `stack`, their items on a card that grows over the menu from their item's row, headed by the item with its chevron turned down, the menu dimmed behind it, where a click goes back, as iOS's menus open theirs; or `flyout`, on a card of their own beside the menu, at their item's row, past the menu's end or, where there's no room there, its start, as a desktop's cascading menus open theirs. Unset, it's `provideNbMenu`'s `submenus`, or in a context menu a platform look's. A horizontal menu's dropdowns open under their items whatever it is.
 - `tag`: `string` — Names the menu, so `NbMenuService` can address it and tell its events apart when there are several menus.
+
+### Properties
+
+- `drills`: `Signal<boolean>`
+- `flyout`: `Signal<boolean>`
+- `submenus`: `WritableSignal<NbMenuSubmenus>` — How submenus show: the `submenus` input, or the defaults'.
 
 ### Methods
 
+- `drillBack(): void` — Goes back from the submenu the menu is drilled into, its item no longer `expanded`, and focuses its item.
+- `drillInto(item: NbMenuItem): void` — Shows an item's submenu in place of the menu's items, sliding in, and focuses its first item. The item is `expanded` meanwhile, and `NbMenuService.onSubmenuToggle()` tells of it, as of a submenu opening under its item.
+- `isRoving(item: NbMenuItem): boolean`
 - `ngAfterViewInit(): void`
 - `ngOnChanges(changes: SimpleChanges): void`
 - `ngOnInit(): void`
 - `onAddItem(data: {tag: string, items: NbMenuItem[]}): void`
 - `onDocumentClick(event: MouseEvent): void`
 - `onEscape(event: Event): void`
+- `onFocusIn(event: FocusEvent): void`
 - `onFocusOut(event: FocusEvent): void`
 - `onHoverItem(item: NbMenuItem): void`
 - `onItemClick(item: NbMenuItem): void`
+- `onKeydown(event: KeyboardEvent): void`
+- `onPointerOver(event: PointerEvent): void`
 - `onSelectItem(item: NbMenuItem): void`
+- `onStackClick(event: MouseEvent): void`
 - `onToggleSubMenu(item: NbMenuItem): void`
+- `placeFlyout(row: HTMLElement, submenu: HTMLElement): void`
+- `registerItem(element: Element, item: NbMenuItemComponent): void`
 
 ### Theme variables
 
@@ -420,9 +528,11 @@ nb-card-body {
 - `menu-text-font-weight`: `600`, following `text-subtitle-2-font-weight`
 - `menu-text-line-height`: `1.5rem`, following `text-subtitle-2-line-height`
 - `menu-group-text-color`: `#8f9bb3`, following `text-hint-color`
+- `menu-back-text-align`: `start`
+- `menu-back-text-font-weight`: `600`, following `menu-text-font-weight`
 - `menu-item-border-radius`: `0`
-- `menu-item-padding`: `0.75rem,1rem`
-- `menu-header-item-padding`: `0.5rem,1rem`
+- `menu-item-padding`: `0.75rem 1rem`
+- `menu-header-item-padding`: `0.5rem 1rem`
 - `menu-item-hover-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `menu-item-hover-cursor`: `pointer`
 - `menu-item-focus-background-color`: `#edf1f7`, following `background-basic-color-3`
@@ -430,17 +540,35 @@ nb-card-body {
 - `menu-item-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `menu-item-hover-text-color`: `#5c89e4`, following `text-primary-hover-color`
 - `menu-item-icon-hover-color`: `#5c89e4`, following `menu-item-hover-text-color`
-- `menu-item-active-background-color`: `rgba(52, 105, 209, 0.08)`, following `color-primary-transparent-100`
-- `menu-item-active-text-color`: `#3469d1`, following `text-primary-color`
-- `menu-item-icon-active-color`: `#3469d1`, following `menu-item-active-text-color`
-- `menu-item-active-indicator-width`: `0.25rem`
-- `menu-item-active-indicator-color`: `#3469d1`, following `menu-item-active-text-color`
+- `menu-item-selected-background-color`: `rgba(52, 105, 209, 0.08)`, following `color-primary-transparent-100`
+- `menu-item-selected-text-color`: `#3469d1`, following `text-primary-color`
+- `menu-item-icon-selected-color`: `#3469d1`, following `menu-item-selected-text-color`
+- `menu-item-selected-indicator-width`: `0.25rem`
+- `menu-item-selected-indicator-color`: `#3469d1`, following `menu-item-selected-text-color`
 - `menu-item-icon-color`: `#8f9bb3`, following `text-hint-color`
+- `menu-item-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
+- `menu-item-icon-disabled-color`: `rgba(143, 155, 179, 0.48)`, following `menu-item-disabled-text-color`
 - `menu-item-icon-end-margin`: `0.5rem`
 - `menu-item-icon-width`: `1.25rem`
 - `menu-item-divider-color`: `#edf1f7`, following `divider-color`
 - `menu-item-divider-style`: `solid`, following `divider-style`
 - `menu-item-divider-width`: `1px`, following `divider-width`
+- `menu-item-checkmark-color`: `#3469d1`, following `menu-item-selected-text-color`
+- `menu-item-shortcut-text-color`: `#8f9bb3`, following `text-hint-color`
+- `menu-item-shortcut-text-font-size`: `0.8125rem`, following `text-paragraph-2-font-size`
+- `menu-item-shortcut-text-font-weight`: `400`, following `text-paragraph-2-font-weight`
+- `menu-item-shortcut-start-margin`: `1.5rem`
+- `menu-item-basic-text-color`: `#222b45`, following `text-basic-color`
+- `menu-item-primary-text-color`: `#3469d1`, following `text-primary-color`
+- `menu-item-success-text-color`: `#03ce86`, following `text-success-color`
+- `menu-item-info-text-color`: `#0095ff`, following `text-info-color`
+- `menu-item-warning-text-color`: `#ffaa00`, following `text-warning-color`
+- `menu-item-danger-text-color`: `#ff3d71`, following `text-danger-color`
+- `menu-item-control-text-color`: `#ffffff`, following `text-control-color`
+- `menu-divider-color`: `#edf1f7`, following `menu-item-divider-color`
+- `menu-divider-style`: `solid`, following `menu-item-divider-style`
+- `menu-divider-width`: `1px`, following `divider-width`
+- `menu-divider-margin`: `0.25rem 0`
 - `menu-submenu-background-color`: `rgba(0, 0, 0, 0)`, following `menu-background-color`
 - `menu-submenu-text-color`: `#222b45`, following `text-basic-color`
 - `menu-submenu-margin`: `0`
@@ -449,20 +577,20 @@ nb-card-body {
 - `menu-submenu-item-border-style`: `solid`
 - `menu-submenu-item-border-width`: `0`
 - `menu-submenu-item-border-radius`: `0`, following `menu-item-border-radius`
-- `menu-submenu-item-padding`: `0.75rem,1rem`, following `menu-item-padding`
+- `menu-submenu-item-padding`: `0.75rem 1rem`, following `menu-item-padding`
 - `menu-submenu-item-hover-background-color`: `#f7f9fc`, following `menu-item-hover-background-color`
 - `menu-submenu-item-focus-background-color`: `#edf1f7`, following `menu-item-focus-background-color`
 - `menu-submenu-item-hover-border-color`: `rgba(0, 0, 0, 0)`, following `menu-submenu-item-border-color`
 - `menu-submenu-item-hover-text-color`: `#5c89e4`, following `menu-item-hover-text-color`
 - `menu-submenu-item-icon-hover-color`: `#5c89e4`, following `menu-item-icon-hover-color`
-- `menu-submenu-item-active-background-color`: `rgba(52, 105, 209, 0.08)`, following `menu-item-active-background-color`
-- `menu-submenu-item-active-border-color`: `#3469d1`, following `color-primary-default`
-- `menu-submenu-item-active-text-color`: `#3469d1`, following `menu-item-active-text-color`
-- `menu-submenu-item-icon-active-color`: `#3469d1`, following `menu-item-icon-active-color`
-- `menu-submenu-item-active-hover-background-color`: `#f7f9fc`, following `menu-submenu-item-hover-background-color`
-- `menu-submenu-item-active-hover-border-color`: `#5c89e4`, following `color-primary-hover`
-- `menu-submenu-item-active-hover-text-color`: `#5c89e4`, following `menu-submenu-item-hover-text-color`
-- `menu-submenu-item-icon-active-hover-color`: `#5c89e4`, following `menu-submenu-item-icon-hover-color`
+- `menu-submenu-item-selected-background-color`: `rgba(52, 105, 209, 0.08)`, following `menu-item-selected-background-color`
+- `menu-submenu-item-selected-border-color`: `#3469d1`, following `color-primary-default`
+- `menu-submenu-item-selected-text-color`: `#3469d1`, following `menu-item-selected-text-color`
+- `menu-submenu-item-icon-selected-color`: `#3469d1`, following `menu-item-icon-selected-color`
+- `menu-submenu-item-selected-hover-background-color`: `#f7f9fc`, following `menu-submenu-item-hover-background-color`
+- `menu-submenu-item-selected-hover-border-color`: `#5c89e4`, following `color-primary-hover`
+- `menu-submenu-item-selected-hover-text-color`: `#5c89e4`, following `menu-submenu-item-hover-text-color`
+- `menu-submenu-item-icon-selected-hover-color`: `#5c89e4`, following `menu-submenu-item-icon-hover-color`
 - `menu-dropdown-background-color`: `#ffffff`, following `option-list-background-color`
 - `menu-dropdown-border-style`: `solid`, following `option-list-border-style`
 - `menu-dropdown-border-width`: `0.0625rem`, following `option-list-border-width`
@@ -542,20 +670,27 @@ export class MenuLinkParamsComponent {
 
 ### Properties
 
-- `ariaRole`: `string` — ARIA role of the link; an item with neither `link` nor `url` is a `button` by default.
+- `ariaRole`: `string` — ARIA role of the link; an item with neither `link` nor `url` is a `button` by default, or a `checkbox` when it has `checked`. `radio` makes such a choice one of a set.
 - `badge`: `NbMenuBadgeConfig` — A badge shown after the title.
+- `checked`: `boolean` — Makes an item without `link`, `url` or children a choice, which shows a check mark at its start while it's `true`; the other items of its level keep the mark's space, so the titles line up. A click turns a `checkbox` on or off; with `ariaRole: 'radio'` it checks the item and unchecks the radios beside it, up to a divider or a group heading, e.g. a sort order; its mark has the `radio` class, for a look that draws a dot. The menu changes `checked` in place, before the click event.
 - `children`: `Array<NbMenuItem<D>>` — The items of the submenu.
 - `collapsible`: `boolean` — Whether the submenu opens and closes (`true` by default). With `false` the children always show and the item has no toggle, e.g. the sections of the page it links to. A horizontal menu's dropdowns still open and close.
 - `data`: `D` — The app's own data of the item.
+- `disabled`: `boolean` — Shows the item dimmed, as one that can't be used now: it isn't followed, checked or opened, sends no click or select events, and the keyboard passes over it.
+- `divider`: `boolean` — A line between groups of items rather than an item: its other fields don't apply.
 - `expanded`: `boolean` — Whether the submenu is open; the menu updates it as the user opens and closes submenus.
 - `group`: `boolean` — A heading rather than a link: shown as plain text.
 - `hidden`: `boolean` — Leaves the item out of the menu; a parent whose children are all hidden shows as a plain item.
 - `home`: `boolean` — The item `NbMenuService.navigateHome()` goes to.
 - `icon`: `string | NbIconConfig` — Icon name, or an icon config.
+- `keyShortcuts`: `string` — The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`. The menu doesn't bind them. With them, `shortcut` is only shown, so it isn't read twice.
 - `link`: `string` — Link for the router (`routerLink`).
 - `pathMatch`: `'full' | 'prefix'` — How the URL must match `link` for the item to be selected: wholly (`full`, the default), or as a prefix ending at a path segment (`prefix`). `queryParams` and `fragment` are matched the same way.
 - `queryParams`: `Params` — Query params of the `routerLink`; they also tell items with the same `link` apart when selecting from the URL.
+- `selectedIcon`: `string | NbIconConfig` — The icon while the item shows as selected, e.g. a filled one for `home-outline`, drawn as named. Unset, the item's `icon` shows, in `NbComponentDefaults.selectedIconStyle` if the app or its look sets one.
+- `shortcut`: `string` — The keyboard shortcut shown at the item's end, as display text, e.g. `⌘N` or `Ctrl+N`. The menu doesn't bind the keys: the app does. Without `keyShortcuts`, assistive tech reads it with the title.
 - `skipLocationChange`: `boolean` — The `routerLink`'s `skipLocationChange`.
+- `status`: `NbComponentOrCustomStatus` — Colours the title and the icon, e.g. `danger` for an item that deletes. Some platforms don't, e.g. macOS, so a look of their kind leaves it out.
 - `target`: `string` — The link's `target`; a link that opens elsewhere (e.g. `_blank`) doesn't take the selection.
 - `url`: `string` — Plain `href`, e.g. for a page outside the app.
 

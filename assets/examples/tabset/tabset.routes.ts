@@ -53,6 +53,14 @@ export const TABSET_ROUTES: Routes = [
         loadComponent: () => import('./tabset-width.component').then((m) => m.TabsetWidthComponent)
     },
     {
+        path: 'tabset-sliding-underline.component',
+        loadComponent: () => import('./tabset-sliding-underline.component').then((m) => m.TabsetSlidingUnderlineComponent)
+    },
+    {
+        path: 'tabset-control.component',
+        loadComponent: () => import('./tabset-control.component').then((m) => m.TabsetControlComponent)
+    },
+    {
         path: 'tabset-disabled.component',
         loadComponent: () => import('./tabset-disabled.component').then((m) => m.TabsetDisabledComponent)
     },

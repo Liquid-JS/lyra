@@ -1,0 +1,1 @@
+import{D as O,Di as Nt,T as F,Wr as E}from"./main-PZAXQM7I.js";function d(s){let c=E(O),m=E(F);return Nt(()=>{let i=s(),t=m.breakpoint();if(!i||!t||isNaN(t.width))return!1;let n=c.getByName(i).width;return!isNaN(n)&&t.width<n})}export{d as t};

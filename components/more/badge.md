@@ -167,7 +167,7 @@ nb-list-item {
 - `badge-text-font-size`: `0.625rem`, following `text-button-tiny-font-size`
 - `badge-text-font-weight`: `700`, following `text-button-font-weight`
 - `badge-text-line-height`: `0.75rem`, following `text-button-tiny-line-height`
-- `badge-padding`: `0.25rem,0.4rem`
+- `badge-padding`: `0.25rem 0.4rem`
 - `badge-basic-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `badge-dot-mode-border-radius`: `0.5rem`
 - `badge-basic-text-color`: `#222b45`, following `text-basic-color`

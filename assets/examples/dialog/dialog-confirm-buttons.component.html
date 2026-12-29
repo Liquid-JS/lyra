@@ -1,0 +1,17 @@
+<div class="example-items-rows">
+    <button nbButton
+        outline
+        (click)="stacked()">Stacked</button>
+    <button nbButton
+        outline
+        (click)="filled()">Sharing the width</button>
+    <button nbButton
+        outline
+        (click)="text()">Text buttons</button>
+    <button nbButton
+        outline
+        (click)="withIcon()">With an icon</button>
+</div>
+@if (answer(); as answer) {
+<p>{{ answer }}</p>
+}

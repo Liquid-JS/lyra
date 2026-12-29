@@ -1,0 +1,1 @@
+import{K as Jt}from"./main-PZAXQM7I.js";var i=[Jt()];export{i as providers};

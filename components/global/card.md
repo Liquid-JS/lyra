@@ -798,9 +798,10 @@ border, e.g. an image that fills its top. A child with corners of its own, e.g. 
 - `card-border-color`: `#e4e9f2`, following `border-basic-color-4`
 - `card-border-radius`: `0.25rem`, following `border-radius`
 - `card-accent-height`: `0.25rem`
-- `card-padding`: `1rem,1.5rem`
+- `card-padding`: `1rem 1.5rem`
+- `card-safe-area-overlap`: `1rem`
 - `card-shadow`: `none`
-- `card-floating-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `card-floating-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
 - `card-divider-color`: `#edf1f7`, following `divider-color`
 - `card-divider-style`: `solid`, following `divider-style`
 - `card-divider-width`: `1px`, following `divider-width`

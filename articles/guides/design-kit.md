@@ -40,7 +40,8 @@ notices for Eva Icons and Nebular, which the kit's icons and components come fro
     need, as [Design with it](#design-with-it) says. `lyra-kit.json` names a component's starters and symbols, e.g.
     `jq -r '.components.alert | (.starters, .symbols) | keys[]' lyra-kit.json`.
 4.  Compose cards, lists and tables from their parts, as [Compose your screens](#compose-your-screens) says.
-5.  Apply the theme in the design, and run **Lyra › Check design**: it lists what's the design's own.
+5.  Apply the theme in the design, and run **Lyra › Check design**: it lists what's the design's own. Save the design
+    after it: the file keeps the check, which `theme-files.mjs` writes out for whoever builds it without Sketch.
 
 Read the sections below as you need them. Note how each screen is reached, e.g. from which tab or button, where the
 design doesn't show it: the app's flows need it.
@@ -93,10 +94,11 @@ change it in its overrides:
     starter of the state you want: a toggle's `On` starter unwrapped to `Toggle/Medium/Off` still looks on. A state's
     style alone, e.g. a checkbox's `Box` given the checked style, changes its colours, not what it shows, e.g. the check
     mark, which only the `…/Checked` symbol has.
--   **Texts and icons**: override the text; an icon is its `Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a
-    phone input's flag its `Flag`, any `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon
-    placed on its own is drawn in `Text/Basic`: its `Path`'s colour is an override, any colour variable, e.g.
-    `Text/Primary/Default`, as an `<nb-icon>` takes the colour of the text around it.
+-   **Texts and icons**: override the text; a component's icon is the symbol of its layer named `… Glyph`, e.g. a
+    button's `Icon Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a phone input's flag its `Flag`, any
+    `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon placed on its own is drawn in
+    `Text/Basic`: the colour of its one layer, `Icon`, is an override, any colour variable, e.g. `Text/Primary/Default`,
+    as an `<nb-icon>` takes the colour of the text around it.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -143,8 +145,11 @@ one where every field is needed, draws them all `Optional` and says so in the ha
 marker out. Keep instances attached: a detached copy no
 longer maps to code.
 
-Use the colour variables and text styles for your own layers too, so they map to the theme's variables. Hover, focus
-and active looks show what a component looks like as people use it; in code they come with interaction.
+Use the colour variables and text styles for your own layers too, so they map to the theme's variables. A layer in a
+surface's colour, e.g. a panel the sidebar's grey, is `Surface/Sidebar`, and likewise `Surface/Layout`, `/Header`,
+`/Footer`, `/Card`, `/Window`, `/Popover` and `/Context Menu`: a theme, or a platform look, sets each apart from the
+backgrounds, so it follows the surface, not `Background/Basic/1`. Hover, focus and active looks show what a component
+looks like as people use it; in code they come with interaction.
 
 Type your design needs beyond the kit's, e.g. an eyebrow, a second display size or a serif for names, is best a text
 style of the design's own, its colour a colour variable: `theme-files.mjs` writes each as a class for the app, over the
@@ -193,7 +198,7 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     symbol that isn't a stack is squeezed to the slot's. The same goes for your own symbol in any slot, e.g. a picture
     in a `List Item`'s start. `helpers.js`'s `makeLogo` builds it from your layers. A longer user's name widens the user too. On a tablet the
     header's user is its picture alone, so five tabs with short titles fit beside the actions.
-    The tabs' titles and their icons' `Glyph` are overrides too. A layout draws the page's colour over its board: a
+    The tabs' titles and their icons' `Icon Glyph` are overrides too. A layout draws the page's colour over its board: a
     background of your own across the page, e.g. a texture, goes in a layer just above the layout and under your
     content, clear of its header and bar.
 -   **Websites**: `Site Layout/Laptop`, `/Tablet` and `/Phone` show a website's screen at each size: a header with the
@@ -218,21 +223,22 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     symbols, and make a board taller by as much, with `helpers.js`'s `resizeLayer`. Its notes in `lyra-kit.json` show the
     markup and the gutter that lines the header and the footer up with the page.
 -   **Menus**: `Menu Item/…` for each item, by kind: `Icon`, `Collapsed` and `Expanded` for items with children,
-    `Child`, `Badge` and `Group`, each also `Selected`. Starters show them at rest, hovered and selected. A context
-    menu's rows, e.g. a phone's open menu's, are `Context Menu Item/Text/…` or `/Icon/…`, `Default`, `Hover` or
-    `Selected`, the last one `…/Last`, without a divider below it.
+    `Child`, `Badge` and `Group`, each also `Selected`; `Icon` and `Text` also `…/Danger`, an item in the `danger`
+    status, e.g. Delete. Starters show them at rest, hovered and selected. A context menu's rows, e.g. a phone's open
+    menu's, are `Context Menu Item/Text/…` or `/Icon/…`, plain or `…/Danger/…`, `Default`, `Hover` or `Selected`, the
+    last one `…/Last`, without a divider below it.
 -   **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
     code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
--   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Active` look; a `Tabset`'s tabs
+-   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Selected` look; a `Tabset`'s tabs
     are these too, `Tabset/2 Tabs` to `/5 Tabs`, with the content under them. Each tab of a tabset or a bar is its own symbol: swap any of them, e.g.
     to `…/Badge` for a badge on that tab, then give it its title and its title's colour again, e.g. `Title Text
-    textColor` in a header, and the `Active` look below if it's the page's. Tabs that link to pages, e.g. a header's navigation, are `Route Tab/…`, or `Route Tabset/2 Tabs` to `/5 Tabs`, an
+    textColor` in a header, and the `Selected` look below if it's the page's. Tabs that link to pages, e.g. a header's navigation, are `Route Tab/…`, or `Route Tabset/2 Tabs` to `/5 Tabs`, an
     `nb-route-tabset` with `outlet="false"` in code, and a phone's along the bottom are `Route Tabset/Bar/3 Tabs` to `/5 Tabs`,
     `appearance="bar"` in a fixed footer, whose tabs are `Route Tab/Bar/…`; one list of tabs serves both, with
-    `showIcons="false"` on the header's where its tabs are text. Give the page's tab the `Active` look and
-    the others `Default`: its `Link` and `Link Before` take `Route Tab Link/Active` and `Route Tab Link Before/Active`,
-    its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Active` starter shows. In a script,
-    `helpers.js`'s `setActiveTab` moves that look to another tab in one call, or takes it off, for a page that isn't
+    `showIcons="false"` on the header's where its tabs are text. Give the page's tab the `Selected` look and
+    the others `Default`: its `Link` and `Link Before` take `Route Tab Link/Selected` and `Route Tab Link Before/Selected`,
+    its `Icon` and `Title Text` `Text/Primary/Default`, as the `Route Tab/Bar/Selected` starter shows. In a script,
+    `helpers.js`'s `setSelectedTab` moves that look to another tab in one call, or takes it off, for a page that isn't
     one of the tabs, e.g. a home page. A tab's badge is drawn `danger`: give its
     `Badge` a `Badge/<Status>` style for another, e.g. `Badge/Primary`, its `badgeStatus` in code.
 -   **Tables**: a row of `Table Header Cell/…`, `Unsorted` or sorted by its column, above rows of `Table Cell/…`, or
@@ -247,8 +253,8 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     another of the kit's symbols, e.g. a badge or a button; `List Item/Start/…` has a part before its title, a user's
     picture you swap for anything, e.g. an icon or a symbol of your own. In a card, `List Item/In Card/…`, as wide as the card, line up with its
     header and their dividers reach its edges, as a list straight in a card does in code; `List Item/In Card Body/…`, in
-    a frame padded as a `Card Body`, line up with its text, dividers too, as a list in a card's body does.
-    `List Item/Loading`, in each place, is the item a list that loads more as it scrolls shows while they load: last,
+    a frame padded as a `Card Body`, line up with its text, dividers too, as a list in a card's body does. Each has a
+    `…/Title Only` one, a row of one line without the description. `List Item/Loading`, in each place, is the item a list that loads more as it scrolls shows while they load: last,
     or first while earlier items load.
 -   **Cards**: a frame with a card's layer style, such as `Card/Outline`, holding a `Card Header` starter for its
     status, whose text is `Card Header Text/…`, the card header's own font, e.g. a serif the theme gives it through
@@ -373,6 +379,23 @@ A theme starts from one of Lyra's themes, as in the Theme Editor: Default, Dark,
 Material Dark. The base theme sets everything your theme doesn't, e.g. Dark's backgrounds, borders, text colours and
 shadows, so a dark design starts from Dark and changes only what makes it yours. Pick the base in the Theme Editor:
 its script applies your theme over it, and the Theme page names it. The starters boards take the theme's background.
+
+A design for one of Lyra's [platform looks](docs/native/platform-looks) can start from the look's theme instead:
+`android`, `gnome`, `ios`, `kde`, `macos` or `windows`, or its dark theme, e.g. `gnome-dark`, as the theme script's
+`base`. The kit then takes the look's colours, sizes, corners and type, and the theme records only what you change
+over them, with Sass for the app that registers the look's theme from your brand. The kit's symbols stay Lyra's: the
+look's own drawing, e.g. GNOME's boxed lists or iOS's glass bars, is its structure CSS in the app, which the kit
+doesn't have, and the Android look's colours, which Material makes from the primary, are only near the app's.
+The starters draw the controls in the size the look gives them where an app sets none, as the Theme page says: tiny
+on macOS, small on Windows, GNOME and KDE, large fields and selects on Android. In code, leave their `size` to the
+look; the sized symbols, e.g. `Button/Medium/…`, are still each size.
+
+The kit holds one theme. For light and dark screens, keep a second copy of the kit themed dark beside it: Sketch tells
+libraries apart by their documents' IDs, so a copy made in Finder is the same library as the kit. Copy it with the
+plugin's `kit-copy.mjs`, which gives the copy an ID of its own, `node "…/Contents/Sketch/kit-copy.mjs" "Lyra design
+kit.sketch" "Lyra design kit Dark.sketch"`, apply your dark theme to the copy over Dark, or a look's dark theme, under a
+name of its own, e.g. Drumroll Dark, and add it as a library too. `theme-files.mjs --dark` writes both themes in one
+Sass file for the app, as [Design kit in code](docs/guides/design-kit-in-code) shows.
 
 The variables a brand changes most:
 

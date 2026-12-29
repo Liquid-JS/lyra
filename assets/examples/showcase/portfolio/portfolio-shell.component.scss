@@ -162,7 +162,11 @@ npg-showcase-grain {
         align-items: center;
         gap: 1.5rem;
         height: auto;
-        padding: 1rem 1.25rem;
+
+        // Below a phone's status bar and beside its notch, in an app that reaches under them (viewport-fit=cover).
+        padding:
+            max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 1rem
+            max(1.25rem, env(safe-area-inset-left));
         border-inline-end: 0;
         border-bottom: 1px solid nb-theme(divider-color);
         background: nb-theme(layout-background-color);

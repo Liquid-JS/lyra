@@ -410,7 +410,7 @@ nb-user.dome {
 - `user-round-border-radius`: `50%`
 - `user-tiny-height`: `1.25rem`
 - `user-tiny-width`: `1.25rem`
-- `user-tiny-initials-text-font-size`: `0.75rem`, following `text-caption-font-size`
+- `user-tiny-initials-text-font-size`: `0.5625rem`
 - `user-tiny-initials-text-line-height`: `1rem`, following `text-caption-line-height`
 - `user-tiny-name-text-font-size`: `0.75rem`, following `text-caption-font-size`
 - `user-tiny-name-text-line-height`: `1rem`, following `text-caption-line-height`

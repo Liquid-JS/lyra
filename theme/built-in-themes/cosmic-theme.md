@@ -451,7 +451,7 @@
 - `scrollbar-color`: `#13132b`, following `background-basic-color-4`
 - `scrollbar-background-color`: `#252547`, following `background-basic-color-2`
 - `scrollbar-width`: `0.3125rem`, following `scrollbar-width`
-- `shadow`: `0,0.5rem,1rem,0,#1a1f33`
+- `shadow`: `0 0.5rem 1rem 0 #1a1f33`, following `shadow`
 - `divider-color`: `#1b1b38`, following `border-basic-color-3`
 - `divider-style`: `solid`, following `divider-style`
 - `divider-width`: `1px`, following `divider-width`

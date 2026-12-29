@@ -484,9 +484,9 @@ export class ValidationGroupComponent {
 - `validation-errors-text-font-size`: `0.75rem`, following `text-caption-font-size`
 - `validation-errors-text-font-weight`: `400`, following `text-caption-font-weight`
 - `validation-errors-text-line-height`: `1rem`, following `text-caption-line-height`
-- `validation-errors-margin`: `0.25rem,0,0`
+- `validation-errors-margin`: `0.25rem 0 0`
 - `validation-helper-text-color`: `#8f9bb3`, following `text-hint-color`
-- `validation-helper-margin`: `0.25rem,0,0`
+- `validation-helper-margin`: `0.25rem 0 0`
 
 ## NbValidationDirective
 
@@ -545,18 +545,22 @@ Labels a control with `nbValidation`, styled as Lyra's labels, and marks it when
 <nb-validation-errors [for]="email" />
 ```
 
+`for` takes the control's `nbValidation`, not an id (`for="email"` is a type error): through it the label reaches a
+field inside a control, such as `nb-select`'s, and knows when the control is required. `nbValidation` needs no
+validators, and works outside a form too, e.g. on a select bound to a signal,
+`<nb-select nbValidation #teamField="nbValidation" [selected]="team()">`. A native field labelled by its id, without
+`nbValidation`, takes a plain label in the same text style, `<label class="label" for="email">`, laid out by the
+form's own CSS and with no required marker.
+
 It labels a native field with `for`, giving the field an id when it has none, and a control whose field is inside
 it, such as `nb-select`, with `aria-labelledby`; clicking the label focuses the field either way. A required
 control, in any kind of form, gets a `*` after the label, which assistive technologies skip, as the field is
 `aria-required`; `provideNbValidation({ requiredMarker: false })` leaves it out.
 
-It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it. A
-label beside its control, e.g. in a horizontal form, is the form's own CSS, `display: inline` or a grid. Its text is
-the theme's label style, `text-label-*`, in `text-label-color`.
-
-`for` takes the control's `nbValidation`, not an id: `nbValidation` works outside a form too, e.g. on a select bound
-to a signal, `<nb-select nbValidation #teamField="nbValidation" [selected]="team()">`. A label for a native field by its
-id alone, styled as Lyra's, is `<label class="label" for="email">`.
+It sits above its control, `label-margin` from it, as the control's errors are `validation-errors-margin` below it.
+`nb-form-layout` can put labels beside their controls, in a column of their own; elsewhere, a label beside its
+control is the form's own CSS, `display: inline` or a grid. Its text is the theme's label style, `text-label-*`, in
+`text-label-color`.
 
 ### Inputs
 
@@ -569,7 +573,7 @@ id alone, styled as Lyra's, is `<label class="label" for="email">`.
 ### Theme variables
 
 - `label-required-text-color`: `#ff3d71`, following `text-danger-color`
-- `label-margin`: `0,0,0.25rem`
+- `label-margin`: `0 0 0.25rem`
 
 ## NbValidationErrorDirective
 

@@ -1802,11 +1802,11 @@ export class TreeGridVariantsComponent {
 - `tree-grid-cell-border-style`: `solid`
 - `tree-grid-cell-border-color`: `#edf1f7`, following `list-item-divider-color`
 - `tree-grid-row-min-height`: `2rem`
-- `tree-grid-cell-padding`: `0.875rem,1.25rem`
-- `tree-grid-compact-cell-padding`: `0.375rem,1.25rem`
+- `tree-grid-cell-padding`: `0.875rem 1.25rem`
+- `tree-grid-compact-cell-padding`: `0.375rem 1.25rem`
 - `tree-grid-card-edge-padding`: `1.5rem`
 - `tree-grid-edge-padding`: `1.1875rem`, following `list-item-padding-inline`
-- `tree-grid-floating-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `card-floating-shadow`
+- `tree-grid-floating-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `card-floating-shadow`
 - `tree-grid-header-background-color`: `#ffffff`, following `background-basic-color-1`
 - `tree-grid-header-text-color`: `#222b45`, following `text-basic-color`
 - `tree-grid-header-text-font-family`: `Inter, sans-serif`, following `text-subtitle-font-family`
@@ -1829,7 +1829,7 @@ export class TreeGridVariantsComponent {
 - `tree-grid-row-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
 - `tree-grid-striped-row-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `tree-grid-no-data-text-color`: `#8f9bb3`, following `text-hint-color`
-- `tree-grid-no-data-padding`: `2rem,1.25rem`
+- `tree-grid-no-data-padding`: `2rem 1.25rem`
 - `tree-grid-sort-header-button-background-color`: `rgba(0, 0, 0, 0)`
 - `tree-grid-sort-header-button-border`: `none`
 - `tree-grid-sort-header-button-padding`: `0`

@@ -298,8 +298,21 @@ export class CardWithoutBodyComponent {
 A list that scrolls, e.g. one with a fixed height, takes the keyboard focus so it can be scrolled with the keys; a
 `tabindex` set on it is left alone.
 
+With `arrowKeys`, the list is one Tab stop, as a desktop's lists are: Tab reaches the item that last had the focus,
+or the first, and the arrow keys, Home and End move between the items. An item's `nbListItemLink` takes the focus, or
+the item itself; other controls in the items, such as their actions, keep their own Tab stops.
+
+```html
+<nb-list arrowKeys>
+  @for (file of files; track file.id) {
+    <nb-list-item><nb-list-item-title><a nbListItemLink [routerLink]="file.id">{{ file.name }}</a></nb-list-item-title></nb-list-item>
+  }
+</nb-list>
+```
+
 ### Inputs
 
+- `arrowKeys`: `boolean` — Makes the list one Tab stop, with the arrow keys, Home and End moving the focus between its items.
 - `loading`: `boolean` — Shows a spinner as the last item, e.g. while more items load as an infinite list is scrolled to its end.
 - `loadingPrevious`: `boolean` — Shows a spinner as the first item, e.g. while earlier items load as an infinite list is scrolled to its start.
 - `role`: `string` — The ARIA role; `list` by default.
@@ -308,6 +321,8 @@ A list that scrolls, e.g. one with a fixed height, takes the keyboard focus so i
 
 - `ngAfterViewInit(): void`
 - `ngOnDestroy(): void`
+- `onFocusIn(event: FocusEvent): void`
+- `onKeydown(event: KeyboardEvent): void`
 
 ### Theme variables
 

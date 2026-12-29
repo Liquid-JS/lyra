@@ -767,6 +767,11 @@ With 100 or more options shown, it lays out only the ones near its view; see `Nb
 - `option-list-adjacent-border-color`: `#e4e9f2`, following `option-list-border-color`
 - `option-list-adjacent-border-style`: `solid`, following `option-list-border-style`
 - `option-list-adjacent-border-width`: `0.0625rem`, following `option-list-border-width`
+- `overlay-enter-animation-duration`: `120ms`
+- `overlay-enter-animation-timing-function`: `ease-out`
+- `overlay-leave-animation-duration`: `100ms`
+- `overlay-leave-animation-timing-function`: `ease-out`
+- `overlay-hidden-transform`: `translateY(-0.25rem)`
 
 ## NbOptionGroupComponent
 

@@ -297,7 +297,7 @@ row, e.g. a price at its end, the whole row checking it:
 - `checkbox-giant-text-line-height`: `1.5rem`, following `text-heading-6-line-height`
 - `checkbox-text-space`: `0.6875rem`
 - `checkbox-padding`: `0`
-- `checkbox-focus-inset-shadow-length`: `0,0,0,100vmax`
+- `checkbox-focus-inset-shadow-length`: `0 0 0 100vmax`
 - `checkbox-basic-text-color`: `#222b45`, following `text-basic-color`
 - `checkbox-basic-background-color`: `rgba(143, 155, 179, 0.08)`, following `color-basic-transparent-default`
 - `checkbox-basic-border-color`: `#8f9bb3`, following `color-basic-transparent-default-border`

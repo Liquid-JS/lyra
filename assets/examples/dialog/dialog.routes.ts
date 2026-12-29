@@ -45,6 +45,18 @@ export const DIALOG_ROUTES: Routes = [
                 loadComponent: () => import('./dialog-confirm.component').then((m) => m.DialogConfirmComponent)
             },
             {
+                path: 'dialog-confirm-buttons.component',
+                loadComponent: () => import('./dialog-confirm-buttons.component').then((m) => m.DialogConfirmButtonsComponent)
+            },
+            {
+                path: 'dialog-ask.component',
+                loadComponent: () => import('./dialog-ask.component').then((m) => m.DialogAskComponent)
+            },
+            {
+                path: 'dialog-anchored.component',
+                loadComponent: () => import('./dialog-anchored.component').then((m) => m.DialogAnchoredComponent)
+            },
+            {
                 path: 'dialog-position.component',
                 loadComponent: () => import('./dialog-position.component').then((m) => m.DialogPositionComponent)
             }

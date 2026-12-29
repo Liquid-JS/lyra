@@ -27,6 +27,7 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 - [Input](https://liquid-js.github.io/lyra/components/forms/input.md): Styles an `<input>` or `<textarea>` as a field of the design system.
 - [Input Group](https://liquid-js.github.io/lyra/components/forms/input-group.md): Joins adjacent controls into one, as `nb-button-group` does for buttons.
 - [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md): Shows the errors of a control with `nbValidation` once they should show, and describes the control with them (`aria-describedby`).
+- [Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md): Lays out a form's rows:
 - [File Drop](https://liquid-js.github.io/lyra/components/forms/file-drop.md): A form control for choosing files by dropping them, pasting them, or picking them in the browser's file dialog.
 - [Button](https://liquid-js.github.io/lyra/components/forms/button.md): Basic button component.
 - [Button Group](https://liquid-js.github.io/lyra/components/forms/button-group.md): Groups buttons into one strip, and sets their appearance, size, shape, status and disabled state as a group.

@@ -455,7 +455,6 @@
 - `divider-color`: `#edf1f7`, following `border-basic-color-3`
 - `divider-style`: `solid`, following `divider-style`
 - `divider-width`: `1px`, following `divider-width`
-- `button-hero-glow-size`: `0,0,20px,0`
 - `card-border-width`: `1px`
 - `card-border-color`: `#e4e9f2`, following `border-basic-color-4`
 - `context-menu-border-width`: `1px`

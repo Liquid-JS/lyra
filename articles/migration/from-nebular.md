@@ -126,7 +126,7 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
     `border-primary-color-*` are primary shades instead of grey ones.
 -   `nb-divider` draws a themed line, optionally `vertical` or with content such as "or" in the middle, and a plain `<hr>`
     in themed content gets the same line.
--   The selected menu item has a bar on its start edge (`menu-item-active-indicator-*`), not only a different colour; a
+-   The selected menu item has a bar on its start edge (`menu-item-selected-indicator-*`), not only a different colour; a
     collapsed parent of the selected item shows it. A horizontal menu marks it by colour alone, as before.
 -   A list item can be laid out with `nb-list-item-title`, `nb-list-item-description` and `nb-list-item-actions`, and an
     `nbListItemLink` covers the item like `nbCardLink` covers a card.
@@ -223,6 +223,8 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
     `table > :is(thead, tbody, tfoot) > tr`. A `<caption>` or `<colgroup>` in it shows.
 -   A sort header's chevron points up while it sorts ascending and down while it sorts descending, the other way round
     from Nebular's; a custom `*nbSortHeaderIcon` draws its own.
+-   A menu item's closed submenu points its chevron to the item's end, as platforms' menus do, rather than to its start
+    as Nebular's; it still points down while the submenu is open.
 -   One Escape closes one overlay: the dialog, window, popover, context menu or tooltip opened, or brought to the front,
     last (`NbEscapeStack`). Stacked dialogs close one at a time, a confirmation cancels without its dialog, only the
     window in front closes (not a minimized one), and a dialog that doesn't close on Escape keeps it from what's under
@@ -276,8 +278,8 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
     message.
 -   Windows and confirm dialogs float over the page: a shadow (`card-floating-shadow`) instead of a border.
 -   A window's `states` sets which of full screen, docked and minimized it can be in, and it has a button to each other
-    one; it opens in `initialState` when that's one of them, otherwise in the first. `states: ['docked', 'minimized']`
-    keeps a window docked, like a chat.
+    one; it opens in `initialState` when that's one of them, otherwise in the first.
+    `states: [NbWindowState.DOCKED, NbWindowState.MINIMIZED]` keeps a window docked, like a chat.
 -   A calendar range's corner where it runs on into the next row is square (`calendar-cell-range-joined-border-radius`;
     a theme with gaps between rows can round it).
 -   Layout fixes that apps used to make with overrides:
@@ -297,7 +299,10 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
         element they belong to moves, e.g. as a sidebar opens beside it;
     -   placed at a corner, such as `bottom-start`, with the `vertical` or `horizontal` adjustment, they move to the
         corner's mirror image, e.g. `top-start` or `bottom-end`, instead of to `top` and `bottom` or `start` and `end`,
-        which left the corner out;
+        which left the corner out; with `vertical`, an overlay that fits neither tries the other edge, and one at a
+        side's middle, e.g. `bottom`, tries that side's corners before the other side;
+    -   context menus move above or below their host where they don't fit (`nbContextMenuAdjustment`, `vertical` by
+        default), not beside it, where they covered its neighbours; set `clockwise` for the previous behaviour;
     -   themed scrollbars have the theme's colours in Firefox too, through `scrollbar-color`;
     -   disabled ghost buttons stay transparent, as the design intends, instead of turning grey;
     -   a window moves focus to its title when it opens, without a focus ring, instead of leaving it on the page;
@@ -660,6 +665,7 @@ in the [icon browser](icons/browse-icons).
     9.5rem row.
 -   Windows have states instead of button flags: `NbWindowConfig.buttons` (`NbWindowControlButtonsConfig`,
     `NB_WINDOW_DEFAULT_BUTTONS_CONFIG`) is replaced by `states`, the states a window can be in, whose buttons follow
-    from them, and `closeButton`. `{ minimize: false }` becomes `states: ['full-screen', 'docked']`, and
+    from them, and `closeButton`. `{ minimize: false }` becomes
+    `states: [NbWindowState.FULL_SCREEN, NbWindowState.DOCKED]`, and
     `{ close: false }` becomes `closeButton: false`. The docked state is `NbWindowState.DOCKED` (`'docked'`) instead of
     `MAXIMIZED` (`'maximized'`), `NbWindowRef.maximize()` is `dock()`, and the window's host class is `docked`.

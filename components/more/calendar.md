@@ -840,7 +840,7 @@ export class CalendarCustomDayCellComponent extends NbCalendarDayCellComponent<D
 - `calendar-navigation-title-text-font-size`: `0.875rem`, following `text-button-medium-font-size`
 - `calendar-navigation-title-text-font-weight`: `700`, following `text-button-font-weight`
 - `calendar-navigation-title-text-line-height`: `1rem`, following `text-button-medium-line-height`
-- `calendar-navigation-padding`: `0.5rem,0.625rem`
+- `calendar-navigation-padding`: `0.5rem 0.625rem`
 - `calendar-cell-inactive-text-color`: `#8f9bb3`, following `text-hint-color`
 - `calendar-cell-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `calendar-cell-hover-background-color`: `#f7f9fc`, following `background-basic-color-2`

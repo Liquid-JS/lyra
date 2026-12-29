@@ -188,6 +188,9 @@ export class TooltipTemplateComponent {
 </ng-template>
 ```
 
+`nbTooltipArrow` set to `false` leaves out its arrow, as desktops' tooltips have none; a theme leaves it out of
+every tooltip with `tooltip-arrow-size: 0`.
+
 `nbTooltipStatus` colours it:
 
 ### Example: Colored Tooltips
@@ -286,7 +289,8 @@ Escape.
 
 ### Inputs
 
-- `nbTooltipAdjustment`: `NbAdjustment` — The order in which other sides are tried when the tooltip doesn't fit the viewport: `clockwise` (default), `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement. `vertical` and `horizontal` move a corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`.
+- `nbTooltipAdjustment`: `NbAdjustment` — The order in which other sides are tried when the tooltip doesn't fit the viewport: `clockwise` (default), `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement. `vertical` and `horizontal` move a corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`; `vertical` then tries the other edge, and from a side's middle its corners first, so it stays above or below the host.
+- `nbTooltipArrow`: `boolean` — Shows the arrow that points at the host (`true` by default), as a popover's `nbPopoverArrow`.
 - `nbTooltip`: `string | TemplateRef<unknown>` — The hint: text, or a template. Without text or an icon the tooltip doesn't show.
 - `nbTooltipDisabled`: `boolean` — Keeps the tooltip closed.
 - `nbTooltipIcon`: `string | NbIconConfig` — An icon before the text: its name, or an `NbIconConfig` with its pack, status or options.
@@ -313,7 +317,7 @@ Escape.
 - `ngOnDestroy(): void`
 - `ngOnInit(): void`
 - `rebuild(): void` — Applies settings changed in code; bindings apply on their own.
-- `show(): void`
+- `show(): void` — Opens the tooltip. Called before the view initialises, e.g. from an effect as the page starts, it opens once the tooltip is built.
 - `toggle(): void`
 
 ## NbTooltipComponent
@@ -336,7 +340,7 @@ The bubble `nbTooltip` opens, with the directive's text or template and an optio
 - `tooltip-border-style`: `solid`
 - `tooltip-border-width`: `0`
 - `tooltip-border-radius`: `0.25rem`, following `border-radius`
-- `tooltip-padding`: `0.5rem,1rem`
+- `tooltip-padding`: `0.5rem 1rem`
 - `tooltip-text-color`: `#ffffff`, following `text-alternate-color`
 - `tooltip-text-font-family`: `Inter, sans-serif`, following `text-caption-font-family`
 - `tooltip-text-font-size`: `0.75rem`, following `text-caption-font-size`
@@ -345,6 +349,7 @@ The bubble `nbTooltip` opens, with the directive's text or template and an optio
 - `tooltip-icon-height`: `1rem`
 - `tooltip-icon-width`: `1rem`
 - `tooltip-max-width`: `16rem`
+- `tooltip-arrow-size`: `6px`
 - `tooltip-basic-background-color`: `#edf1f7`, following `background-basic-color-3`
 - `tooltip-basic-border-color`: `rgba(0, 0, 0, 0)`
 - `tooltip-basic-text-color`: `#222b45`, following `text-basic-color`
@@ -366,7 +371,12 @@ The bubble `nbTooltip` opens, with the directive's text or template and an optio
 - `tooltip-control-background-color`: `#ffffff`, following `color-control-default`
 - `tooltip-control-border-color`: `rgba(0, 0, 0, 0)`
 - `tooltip-control-text-color`: `#222b45`, following `color-basic-800`
-- `tooltip-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `tooltip-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
+- `tooltip-enter-animation-duration`: `100ms`
+- `tooltip-enter-animation-timing-function`: `linear`
+- `tooltip-leave-animation-duration`: `100ms`
+- `tooltip-leave-animation-timing-function`: `linear`
+- `tooltip-hidden-transform`: `none`
 
 This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/tooltip/
 

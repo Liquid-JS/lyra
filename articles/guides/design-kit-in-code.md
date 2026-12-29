@@ -13,7 +13,8 @@ the kit](docs/guides/design-kit#get-the-kit) lists.
 3.  Look up each instance's symbol in `lyra-kit.json`: its component's `selector` and inputs, its look's inputs from
     `layerStyles`, and its `notes`. [From design to code](#from-design-to-code) has the steps.
 4.  Lay the components out as the frames are, with the theme's CSS variables and typography classes for the design's
-    own layers; **Lyra › Check design** lists what's the design's own.
+    own layers; **Lyra › Check design** lists what's the design's own, and `theme-files.mjs` writes its last check to
+    `<id>-check.md`.
 5.  Compare a screenshot of the result with the design.
 
 * * *
@@ -177,7 +178,24 @@ capitals a theme gives headings, don't change it; a text typed in capitals keeps
 named for a size, e.g. `Greeting/Phone`, is one class that changes at Lyra's breakpoints, `.<id>-greeting`, and a class
 per size that doesn't, `.<id>-greeting-phone`, for a text that keeps that size's look on another size's screen. Lyra ships no fonts: it names the families the theme uses, with the weights and italics the
 design's texts take, in the CSS, the JSON's `fonts` and on the console, with a Google Fonts address for them, for the
-app to load.
+app to load. A design saved after **Lyra › Check design** keeps its check, which it writes too: `<id>-check.md`, the
+Check page's rows by kind, each with what to use in the app and its layers' IDs, and `<id>-check.json`, every finding.
+Both name the boards that gained or lost layers since the check, which it may be out of date for; a design without a
+theme gets these two alone, named after its file.
+
+With a dark copy of the design, or of the kit, themed dark under a name of its own, add `--dark` and its file, e.g.
+`node "…/theme-files.mjs" Design.sketch src/theme --dark "Design Dark.sketch"`: it writes `<id>-themes.scss` too, both
+themes in one file, each registered by its own ID, e.g. `drumroll` and `drumroll-dark`, for `provideNbTheme` to switch
+between.
+
+For an app on one of Lyra's [platform looks](docs/native/platform-looks), add `--look` and the look, e.g. `node
+"…/theme-files.mjs" Design.sketch src/theme --look gnome`: it writes `<id>-gnome-look.scss`, the look's theme from the
+design's brand, its primary and fonts, with the design's other values merged over it, registered by the theme's ID in
+place of `<id>-theme.scss`, and `<id>-gnome-look.json`, what went where. A value the look sets itself, e.g. its
+surfaces, paddings or corners, stays the look's, as the look's structure CSS is drawn with it: the console and the JSON's
+`dropped` list each with both values. `--keep` keeps them all, and `--keep=card-border-radius,…` those named, e.g. a
+corner that's part of the brand. A design that starts from the look's theme, as its `base`, keeps all its values. With
+`--dark` too, the file registers both schemes over the look.
 
 ## One screen, step by step
 

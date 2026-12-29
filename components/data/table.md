@@ -612,11 +612,11 @@ own CSS, e.g. its width or alignment: `.nb-column-price { width: 8rem; text-alig
 - `table-cell-border-style`: `solid`, following `tree-grid-cell-border-style`
 - `table-cell-border-color`: `#edf1f7`, following `tree-grid-cell-border-color`
 - `table-row-min-height`: `2rem`, following `tree-grid-row-min-height`
-- `table-cell-padding`: `0.875rem,1.25rem`, following `tree-grid-cell-padding`
-- `table-compact-cell-padding`: `0.375rem,1.25rem`, following `tree-grid-compact-cell-padding`
+- `table-cell-padding`: `0.875rem 1.25rem`, following `tree-grid-cell-padding`
+- `table-compact-cell-padding`: `0.375rem 1.25rem`, following `tree-grid-compact-cell-padding`
 - `table-card-edge-padding`: `1.5rem`, following `tree-grid-card-edge-padding`
 - `table-edge-padding`: `1.1875rem`, following `tree-grid-edge-padding`
-- `table-floating-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `tree-grid-floating-shadow`
+- `table-floating-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `tree-grid-floating-shadow`
 - `table-header-background-color`: `#ffffff`, following `tree-grid-header-background-color`
 - `table-header-text-color`: `#222b45`, following `tree-grid-header-text-color`
 - `table-header-text-font-family`: `Inter, sans-serif`, following `tree-grid-header-text-font-family`
@@ -641,7 +641,7 @@ own CSS, e.g. its width or alignment: `.nb-column-price { width: 8rem; text-alig
 - `table-striped-row-background-color`: `#f7f9fc`, following `tree-grid-striped-row-background-color`
 - `table-detail-row-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `table-no-data-text-color`: `#8f9bb3`, following `tree-grid-no-data-text-color`
-- `table-no-data-padding`: `2rem,1.25rem`, following `tree-grid-no-data-padding`
+- `table-no-data-padding`: `2rem 1.25rem`, following `tree-grid-no-data-padding`
 
 ## NbTableDataSource
 

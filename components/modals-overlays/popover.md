@@ -158,6 +158,8 @@ except an overlay opened from it (such as a select's options), and on Escape. Th
 - `hover` is `hint` for the mouse only, and keeps the popover open while the mouse moves into it, so its content
 can be used.
 - `focus` shows it while the focus is in the host or the popover, and hides it on a click outside both.
+- `contextmenu` shows it where the pointer is, on a right click or a touch held on the host, and at the host with the
+ContextMenu key or Shift+F10, as a context menu's `contextmenu` trigger does; it hides as `click`'s does.
 - `noop` leaves it to `show()`, `hide()` and `toggle()`.
 
 ### Example: Available Triggers
@@ -187,6 +189,15 @@ can be used.
         Hover Mode
     </button>
 </div>
+```
+
+While the popover is open, its host has the `overlay-open` class, whatever the trigger, e.g. for a toolbar button
+that shows pressed while its popover is open:
+
+```css
+[nbButton].overlay-open {
+  background-color: var(--button-ghost-basic-active-background-color);
+}
 ```
 
 `noop` fits a popover the app controls, e.g. shown after a request or a validation check:
@@ -249,6 +260,13 @@ export class PopoverNoopComponent {
         (click)="close()">Close Popover</button>
 </div>
 ```
+
+`show()` works with any trigger, and as the page starts too, e.g. from an effect that reads a state in the URL: called
+before the view initialises, it opens the popover once it's built. A popover shown from code closes as its trigger
+closes it; with `noop`, only `hide()` does.
+
+`nbPopoverArrow` set to `false` leaves out the arrow, e.g. for a popover that's a menu, as on macOS; a theme leaves
+it out of every popover with `popover-arrow-size: 0`. A context menu has none.
 
 The settings are inputs, so bindings can change them while the popover is in use, and it follows at once:
 
@@ -493,16 +511,22 @@ export class PopoverListComponent {}
 export class PopoverTabsComponent {}
 ```
 
+It fades in from the theme's `overlay-hidden-transform`, a slight drop, and out to it, over the times and
+curves of the `overlay-enter-animation-*` and `overlay-leave-animation-*` variables, as lists, pickers and
+context menus do. With a duration of `0`, an animation of the app's own on `nb-popover` takes over; Lyra's never
+replaces or restarts it.
+
 ### Inputs
 
-- `nbPopoverAdjustment`: `NbAdjustment` — The order in which other sides are tried when the popover doesn't fit the viewport: `clockwise` (default), `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement. `vertical` and `horizontal` move a corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`.
+- `nbPopoverAdjustment`: `NbAdjustment` — The order in which other sides are tried when the popover doesn't fit the viewport: `clockwise` (default), `counterclockwise`, `vertical`, `horizontal`, or `noop` to keep the placement. `vertical` and `horizontal` move a corner to its mirror image, e.g. `top-start` to `bottom-start` or `top-end`; `vertical` then tries the other edge, and from a side's middle its corners first, so it stays above or below the host.
+- `nbPopoverArrow`: `boolean` — Shows the arrow that points at the host (`true` by default). Without it, e.g. for a popover that's a menu, a smaller `nbPopoverOffset` brings it closer to the host.
 - `nbPopover`: `NbOverlayContent` — The popover's content: a template, a component or a text.
 - `nbPopoverContext`: `object` — A template's `$implicit` context, or a component's inputs.
 - `nbPopoverDisabled`: `boolean` — Keeps the popover closed; a disabled popover doesn't open on its trigger.
 - `nbPopoverOffset`: `number` — The distance from the host, in pixels.
-- `nbPopoverClass`: `string` — A class for the overlay pane, e.g. to size the popover.
+- `nbPopoverClass`: `string` — Classes, space-separated, for the overlay pane (`.cdk-overlay-pane`) that holds the `nb-popover`, not for the popover itself: style it as `.my-class nb-popover`, or size the pane.
 - `nbPopoverPlacement`: `NbPosition` — The side of the host the popover opens on: `top` (default), `bottom`, `left`, `right`, `start` or `end`, or a corner such as `top-start`, above the host and lined up with its start, or `end-bottom`.
-- `nbPopoverTrigger`: `NbTrigger` — What shows and hides the popover: `click` (default), `hover`, `hint`, `focus` or `noop`.
+- `nbPopoverTrigger`: `NbTrigger` — What shows and hides the popover: `click` (default), `hover`, `hint`, `focus`, `contextmenu` or `noop`.
 
 ### Outputs
 
@@ -516,7 +540,7 @@ export class PopoverTabsComponent {}
 - `ngOnDestroy(): void`
 - `ngOnInit(): void`
 - `rebuild(): void` — Applies settings changed in code; bindings apply on their own.
-- `show(): void`
+- `show(): void` — Opens the popover. Called before the view initialises, e.g. from an effect as the page starts, it opens once the popover is built.
 - `toggle(): void`
 
 ## NbPopoverComponent
@@ -539,9 +563,14 @@ string.
 - `popover-border-width`: `1px`
 - `popover-border-color`: `rgba(0, 0, 0, 0)`
 - `popover-border-radius`: `0.25rem`, following `border-radius`
-- `popover-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `popover-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
 - `popover-arrow-size`: `0.6875rem`
-- `popover-padding`: `0.75rem,1rem`
+- `popover-padding`: `0.75rem 1rem`
+- `overlay-enter-animation-duration`: `120ms`
+- `overlay-enter-animation-timing-function`: `ease-out`
+- `overlay-leave-animation-duration`: `100ms`
+- `overlay-leave-animation-timing-function`: `ease-out`
+- `overlay-hidden-transform`: `translateY(-0.25rem)`
 
 This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/popover/
 

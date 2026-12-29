@@ -263,6 +263,20 @@ export class SidebarCloseComponent {
 </nb-layout>
 ```
 
+A menu in the sidebar takes its colours from the `sidebar-menu-*` variables, e.g. for a dark sidebar beside a light
+page, while menus elsewhere, such as context menus, keep the `menu-*` ones. Each is the matching `menu-*` colour
+unless a theme sets it. In the sidebar, `sidebar-menu-item-hover-text-color` is also the hover colour of icons and
+of submenu items, `sidebar-menu-item-selected-text-color` the selected item's icon and submenu item colour,
+`sidebar-menu-item-focus-background-color` the submenu items' focus background, `sidebar-menu-item-highlight-color`
+the selected item's bar and `sidebar-menu-item-divider-color` the dividers' colour. In CSS, set them as the
+sidebar's, e.g. `--sidebar-menu-text-color`, as the sidebar gives its menu's `--menu-*` colours from them.
+
+Its rows are the menu's too, unless a theme sets `sidebar-menu-item-padding` and `sidebar-menu-item-border-radius`,
+and `sidebar-menu-items-padding` and `sidebar-menu-items-gap` put room around them and between them, e.g. for rows
+inset from the sidebar's edges with rounded corners, as a compact navigation pane draws them. The other `menu-*`
+variables, such as fonts and submenu backgrounds, are shared by every menu; set them on the sidebar's menu in CSS to
+change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-icon-end-margin: 0.75rem; }`.
+
 ### Inputs
 
 - `closeOnNavigation`: `boolean` — Closes the sidebar when the router navigates or a link in it is picked, while it's expanded over the content.
@@ -278,7 +292,7 @@ export class SidebarCloseComponent {
 - `right`: `boolean` — Places the sidebar on the right, whatever the direction of the page.
 - `start`: `boolean` — Places the sidebar on the start edge of the layout, as it is by default; takes precedence over the others.
 - `state`: `NbSidebarState` — The state; `expanded` by default. The sidebar changes it too, on toggles, breakpoints and closing.
-- `swipeToOpen`: `boolean` — Whether a touch that starts at the screen's edge on the drawer's side and swipes inward opens a collapsed drawer, as many phone apps' menus open. In Safari, a swipe in from the left edge also goes back a page, so a drawer on the left opens this way best in an app added to the home screen.
+- `swipeToOpen`: `boolean` — Whether a touch that starts at the screen's edge on the drawer's side and swipes inward opens a collapsed drawer, as many phone apps' menus open. In Safari, a swipe in from the left edge also goes back a page, so a drawer on the left opens this way best in an app added to the home screen. Android's gesture navigation takes a swipe from either edge as its back gesture, so there it doesn't open the drawer, in the browser or an app.
 - `tag`: `string` — Tells the sidebars apart in `NbSidebarService` when a page has several: a call with a tag reaches the sidebar with that tag, and the sidebars without one.
 
 ### Outputs
@@ -314,30 +328,36 @@ export class SidebarCloseComponent {
 - `sidebar-width-compact`: `3.5rem`
 - `sidebar-transition-duration`: `0.2s`
 - `sidebar-padding`: `1.25rem`
+- `sidebar-safe-area-overlap`: `1.25rem`
 - `sidebar-header-height`: `3.5rem`
 - `sidebar-header-divider-color`: `#edf1f7`, following `divider-color`
 - `sidebar-header-divider-style`: `solid`, following `divider-style`
 - `sidebar-header-divider-width`: `1px`, following `divider-width`
 - `sidebar-footer-height`: `3.5rem`
-- `sidebar-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
-- `sidebar-menu-item-highlight-color`: `#3469d1`, following `menu-item-active-indicator-color`
+- `sidebar-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
+- `sidebar-menu-item-highlight-color`: `#3469d1`, following `menu-item-selected-indicator-color`
 - `sidebar-menu-text-color`: `#222b45`, following `menu-text-color`
 - `sidebar-menu-group-text-color`: `#8f9bb3`, following `menu-group-text-color`
 - `sidebar-menu-item-icon-color`: `#8f9bb3`, following `menu-item-icon-color`
 - `sidebar-menu-item-hover-background-color`: `#f7f9fc`, following `menu-item-hover-background-color`
 - `sidebar-menu-item-hover-text-color`: `#5c89e4`, following `menu-item-hover-text-color`
 - `sidebar-menu-item-focus-background-color`: `#edf1f7`, following `menu-item-focus-background-color`
-- `sidebar-menu-item-active-background-color`: `rgba(52, 105, 209, 0.08)`, following `menu-item-active-background-color`
-- `sidebar-menu-item-active-text-color`: `#3469d1`, following `menu-item-active-text-color`
+- `sidebar-menu-item-selected-background-color`: `rgba(52, 105, 209, 0.08)`, following `menu-item-selected-background-color`
+- `sidebar-menu-item-selected-text-color`: `#3469d1`, following `menu-item-selected-text-color`
 - `sidebar-menu-item-divider-color`: `#edf1f7`, following `menu-item-divider-color`
 - `sidebar-menu-submenu-text-color`: `#222b45`, following `menu-submenu-text-color`
+- `sidebar-menu-item-padding`: `0.75rem 1rem`, following `menu-item-padding`
+- `sidebar-menu-item-border-radius`: `0`, following `menu-item-border-radius`
+- `sidebar-menu-items-padding`: `0`
+- `sidebar-menu-items-gap`: `0`
 - `sidebar-scrollbar-background-color`: `#f7f9fc`, following `scrollbar-background-color`
 - `sidebar-scrollbar-color`: `#e4e9f2`, following `scrollbar-color`
 - `sidebar-scrollbar-width`: `0.3125rem`, following `scrollbar-width`
 
 ## NbSidebarHeaderComponent
 
-The top of a sidebar, outside its scrolling content.
+The top of a sidebar, outside its scrolling content. It's a block, which an app's CSS can make a row, e.g.
+`nb-sidebar-header { display: flex; }`.
 
 ## NbSidebarFooterComponent
 

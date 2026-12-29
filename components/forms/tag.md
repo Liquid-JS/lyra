@@ -475,35 +475,35 @@ export class TagInputComponent {
 - `tag-input-tiny-placeholder-text-font-size`: `0.75rem`, following `input-tiny-placeholder-text-font-size`
 - `tag-input-tiny-placeholder-text-font-weight`: `400`, following `input-tiny-placeholder-text-font-weight`
 - `tag-input-tiny-placeholder-text-line-height`: `1rem`, following `input-tiny-placeholder-text-line-height`
-- `tag-input-tiny-padding`: `0.125rem,0`
+- `tag-input-tiny-padding`: `0.125rem 0`
 - `tag-input-small-text-font-size`: `0.8125rem`, following `input-small-text-font-size`
 - `tag-input-small-text-font-weight`: `600`, following `input-small-text-font-weight`
 - `tag-input-small-text-line-height`: `1.5rem`, following `input-small-text-line-height`
 - `tag-input-small-placeholder-text-font-size`: `0.8125rem`, following `input-small-placeholder-text-font-size`
 - `tag-input-small-placeholder-text-font-weight`: `400`, following `input-small-placeholder-text-font-weight`
 - `tag-input-small-placeholder-text-line-height`: `1.5rem`, following `input-small-placeholder-text-line-height`
-- `tag-input-small-padding`: `0.125rem,0`
+- `tag-input-small-padding`: `0.125rem 0`
 - `tag-input-medium-text-font-size`: `0.9375rem`, following `input-medium-text-font-size`
 - `tag-input-medium-text-font-weight`: `600`, following `input-medium-text-font-weight`
 - `tag-input-medium-text-line-height`: `1.5rem`, following `input-medium-text-line-height`
 - `tag-input-medium-placeholder-text-font-size`: `0.9375rem`, following `input-medium-placeholder-text-font-size`
 - `tag-input-medium-placeholder-text-font-weight`: `400`, following `input-medium-placeholder-text-font-weight`
 - `tag-input-medium-placeholder-text-line-height`: `1.5rem`, following `input-medium-placeholder-text-line-height`
-- `tag-input-medium-padding`: `0.25rem,0`
+- `tag-input-medium-padding`: `0.25rem 0`
 - `tag-input-large-text-font-size`: `0.9375rem`, following `input-large-text-font-size`
 - `tag-input-large-text-font-weight`: `600`, following `input-large-text-font-weight`
 - `tag-input-large-text-line-height`: `1.5rem`, following `input-large-text-line-height`
 - `tag-input-large-placeholder-text-font-size`: `0.9375rem`, following `input-large-placeholder-text-font-size`
 - `tag-input-large-placeholder-text-font-weight`: `400`, following `input-large-placeholder-text-font-weight`
 - `tag-input-large-placeholder-text-line-height`: `1.5rem`, following `input-large-placeholder-text-line-height`
-- `tag-input-large-padding`: `0.375rem,0`
+- `tag-input-large-padding`: `0.375rem 0`
 - `tag-input-giant-text-font-size`: `1.125rem`, following `input-giant-text-font-size`
 - `tag-input-giant-text-font-weight`: `700`, following `input-giant-text-font-weight`
 - `tag-input-giant-text-line-height`: `1.5rem`, following `input-giant-text-line-height`
 - `tag-input-giant-placeholder-text-font-size`: `1.125rem`, following `input-giant-placeholder-text-font-size`
 - `tag-input-giant-placeholder-text-font-weight`: `400`, following `input-giant-placeholder-text-font-weight`
 - `tag-input-giant-placeholder-text-line-height`: `1.5rem`, following `input-giant-placeholder-text-line-height`
-- `tag-input-giant-padding`: `0.5rem,0`
+- `tag-input-giant-padding`: `0.5rem 0`
 
 ## NbTagComponent
 
@@ -737,27 +737,27 @@ export class TagStatusComponent {
 - `tag-tiny-text-font-size`: `0.75rem`, following `input-tiny-text-font-size`
 - `tag-tiny-text-font-weight`: `600`, following `input-tiny-text-font-weight`
 - `tag-tiny-text-line-height`: `1rem`, following `input-tiny-text-line-height`
-- `tag-tiny-padding`: `0.0625rem,0.9375rem`
+- `tag-tiny-padding`: `0.0625rem 0.9375rem`
 - `tag-tiny-close-offset`: `0.625rem`
 - `tag-small-text-font-size`: `0.8125rem`, following `input-small-text-font-size`
 - `tag-small-text-font-weight`: `600`, following `input-small-text-font-weight`
 - `tag-small-text-line-height`: `1.5rem`, following `input-small-text-line-height`
-- `tag-small-padding`: `0.0625rem,0.9375rem`
+- `tag-small-padding`: `0.0625rem 0.9375rem`
 - `tag-small-close-offset`: `0.625rem`
 - `tag-medium-text-font-size`: `0.9375rem`, following `input-medium-text-font-size`
 - `tag-medium-text-font-weight`: `600`, following `input-medium-text-font-weight`
 - `tag-medium-text-line-height`: `1.5rem`, following `input-medium-text-line-height`
-- `tag-medium-padding`: `0.1875rem,0.9375rem`
+- `tag-medium-padding`: `0.1875rem 0.9375rem`
 - `tag-medium-close-offset`: `0.625rem`
 - `tag-large-text-font-size`: `0.9375rem`, following `input-large-text-font-size`
 - `tag-large-text-font-weight`: `600`, following `input-large-text-font-weight`
 - `tag-large-text-line-height`: `1.5rem`, following `input-large-text-line-height`
-- `tag-large-padding`: `0.3125rem,0.9375rem`
+- `tag-large-padding`: `0.3125rem 0.9375rem`
 - `tag-large-close-offset`: `0.625rem`
 - `tag-giant-text-font-size`: `1.125rem`, following `input-giant-text-font-size`
 - `tag-giant-text-font-weight`: `700`, following `input-giant-text-font-weight`
 - `tag-giant-text-line-height`: `1.5rem`, following `input-giant-text-line-height`
-- `tag-giant-padding`: `0.4375rem,0.9375rem`
+- `tag-giant-padding`: `0.4375rem 0.9375rem`
 - `tag-giant-close-offset`: `0.625rem`
 - `tag-filled-basic-background-color`: `#edf1f7`, following `color-basic-default`
 - `tag-filled-basic-border-color`: `#edf1f7`, following `color-basic-default-border`
@@ -906,10 +906,15 @@ export class TagStatusComponent {
 - `tag-outline-control-selected-background-color`: `rgba(255, 255, 255, 0.24)`, following `color-control-transparent-active`
 - `tag-outline-control-selected-border-color`: `#ffffff`, following `color-control-transparent-active-border`
 - `tag-outline-control-selected-text-color`: `#ffffff`, following `text-control-color`
-- `tag-hero-text-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `button-hero-text-shadow`
-- `tag-hero-gradient-direction`: `to,right`, following `button-hero-gradient-direction`
+- `tag-hero-text-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `button-hero-text-shadow`
+- `tag-hero-gradient-direction`: `to right`, following `button-hero-gradient-direction`
 - `tag-hero-gradient-midpoint`: `50%`, following `button-hero-gradient-midpoint`
+- `tag-hero-bevel-size`: `0 0 0 0`, following `button-hero-bevel-size`
+- `tag-hero-glow-size`: `0 0 0 0`, following `button-hero-glow-size`
+- `tag-hero-shadow`: `0 0 rgba(0, 0, 0, 0)`, following `button-hero-shadow`
 - `tag-hero-basic-text-color`: `#8f9bb3`, following `button-hero-basic-text-color`
+- `tag-hero-basic-bevel-color`: `#8f9bb3`, following `button-hero-basic-bevel-color`
+- `tag-hero-basic-glow-color`: `#2e3a59`, following `button-hero-basic-glow-color`
 - `tag-hero-basic-left-background-color`: `#f7f9fc`, following `button-hero-basic-left-background-color`
 - `tag-hero-basic-right-background-color`: `#edf1f7`, following `button-hero-basic-right-background-color`
 - `tag-hero-basic-active-left-background-color`: `#edf1f7`, following `button-hero-basic-focus-left-background-color`
@@ -919,6 +924,8 @@ export class TagStatusComponent {
 - `tag-hero-basic-selected-left-background-color`: `#edf1f7`, following `button-hero-basic-active-left-background-color`
 - `tag-hero-basic-selected-right-background-color`: `#e4e9f2`, following `button-hero-basic-active-right-background-color`
 - `tag-hero-primary-text-color`: `#ffffff`, following `button-hero-primary-text-color`
+- `tag-hero-primary-bevel-color`: `#2955b1`, following `button-hero-primary-bevel-color`
+- `tag-hero-primary-glow-color`: `#1e4396`, following `button-hero-primary-glow-color`
 - `tag-hero-primary-left-background-color`: `#5c89e4`, following `button-hero-primary-left-background-color`
 - `tag-hero-primary-right-background-color`: `#3469d1`, following `button-hero-primary-right-background-color`
 - `tag-hero-primary-active-left-background-color`: `#3469d1`, following `button-hero-primary-focus-left-background-color`
@@ -928,6 +935,8 @@ export class TagStatusComponent {
 - `tag-hero-primary-selected-left-background-color`: `#3469d1`, following `button-hero-primary-active-left-background-color`
 - `tag-hero-primary-selected-right-background-color`: `#2955b1`, following `button-hero-primary-active-right-background-color`
 - `tag-hero-success-text-color`: `#ffffff`, following `button-hero-success-text-color`
+- `tag-hero-success-bevel-color`: `#02b184`, following `button-hero-success-bevel-color`
+- `tag-hero-success-glow-color`: `#00997a`, following `button-hero-success-glow-color`
 - `tag-hero-success-left-background-color`: `#3ae195`, following `button-hero-success-left-background-color`
 - `tag-hero-success-right-background-color`: `#03ce86`, following `button-hero-success-right-background-color`
 - `tag-hero-success-active-left-background-color`: `#03ce86`, following `button-hero-success-focus-left-background-color`
@@ -937,6 +946,8 @@ export class TagStatusComponent {
 - `tag-hero-success-selected-left-background-color`: `#03ce86`, following `button-hero-success-active-left-background-color`
 - `tag-hero-success-selected-right-background-color`: `#02b184`, following `button-hero-success-active-right-background-color`
 - `tag-hero-info-text-color`: `#ffffff`, following `button-hero-info-text-color`
+- `tag-hero-info-bevel-color`: `#006fd6`, following `button-hero-info-bevel-color`
+- `tag-hero-info-glow-color`: `#0057c2`, following `button-hero-info-glow-color`
 - `tag-hero-info-left-background-color`: `#42aaff`, following `button-hero-info-left-background-color`
 - `tag-hero-info-right-background-color`: `#0095ff`, following `button-hero-info-right-background-color`
 - `tag-hero-info-active-left-background-color`: `#0095ff`, following `button-hero-info-focus-left-background-color`
@@ -946,6 +957,8 @@ export class TagStatusComponent {
 - `tag-hero-info-selected-left-background-color`: `#0095ff`, following `button-hero-info-active-left-background-color`
 - `tag-hero-info-selected-right-background-color`: `#006fd6`, following `button-hero-info-active-right-background-color`
 - `tag-hero-warning-text-color`: `#ffffff`, following `button-hero-warning-text-color`
+- `tag-hero-warning-bevel-color`: `#db8b00`, following `button-hero-warning-bevel-color`
+- `tag-hero-warning-glow-color`: `#b86e00`, following `button-hero-warning-glow-color`
 - `tag-hero-warning-left-background-color`: `#ffc94d`, following `button-hero-warning-left-background-color`
 - `tag-hero-warning-right-background-color`: `#ffaa00`, following `button-hero-warning-right-background-color`
 - `tag-hero-warning-active-left-background-color`: `#ffaa00`, following `button-hero-warning-focus-left-background-color`
@@ -955,6 +968,8 @@ export class TagStatusComponent {
 - `tag-hero-warning-selected-left-background-color`: `#ffaa00`, following `button-hero-warning-active-left-background-color`
 - `tag-hero-warning-selected-right-background-color`: `#db8b00`, following `button-hero-warning-active-right-background-color`
 - `tag-hero-danger-text-color`: `#ffffff`, following `button-hero-danger-text-color`
+- `tag-hero-danger-bevel-color`: `#db2c66`, following `button-hero-danger-bevel-color`
+- `tag-hero-danger-glow-color`: `#b81d5b`, following `button-hero-danger-glow-color`
 - `tag-hero-danger-left-background-color`: `#ff708d`, following `button-hero-danger-left-background-color`
 - `tag-hero-danger-right-background-color`: `#ff3d71`, following `button-hero-danger-right-background-color`
 - `tag-hero-danger-active-left-background-color`: `#ff3d71`, following `button-hero-danger-focus-left-background-color`
@@ -964,6 +979,8 @@ export class TagStatusComponent {
 - `tag-hero-danger-selected-left-background-color`: `#ff3d71`, following `button-hero-danger-active-left-background-color`
 - `tag-hero-danger-selected-right-background-color`: `#db2c66`, following `button-hero-danger-active-right-background-color`
 - `tag-hero-control-text-color`: `#222b45`, following `button-hero-control-text-color`
+- `tag-hero-control-bevel-color`: `#8f9bb3`, following `button-hero-control-bevel-color`
+- `tag-hero-control-glow-color`: `#2e3a59`, following `button-hero-control-glow-color`
 - `tag-hero-control-left-background-color`: `#ffffff`, following `button-hero-control-left-background-color`
 - `tag-hero-control-right-background-color`: `#ffffff`, following `button-hero-control-right-background-color`
 - `tag-hero-control-active-left-background-color`: `#f7f9fc`, following `button-hero-control-focus-left-background-color`

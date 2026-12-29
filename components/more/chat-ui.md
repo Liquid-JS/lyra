@@ -1087,8 +1087,8 @@ table {
 - `chat-border-color`: `#e4e9f2`, following `card-border-color`
 - `chat-border-radius`: `0.25rem`, following `card-border-radius`
 - `chat-shadow`: `none`, following `card-shadow`
-- `chat-floating-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `card-floating-shadow`
-- `chat-padding`: `1rem,1.5rem`, following `card-padding`
+- `chat-floating-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `card-floating-shadow`
+- `chat-padding`: `1rem 1.5rem`, following `card-padding`
 - `chat-scrollbar-color`: `#e4e9f2`, following `scrollbar-color`
 - `chat-scrollbar-background-color`: `#f7f9fc`, following `scrollbar-background-color`
 - `chat-scrollbar-width`: `0.3125rem`, following `scrollbar-width`

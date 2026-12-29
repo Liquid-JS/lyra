@@ -291,9 +291,9 @@ all its accordions with `provideNbComponentDefaults({ accordion: { renderOnServe
 - `accordion-border-style`: `solid`, following `card-border-style`
 - `accordion-border-color`: `#e4e9f2`, following `card-border-color`
 - `accordion-border-radius`: `0.25rem`, following `card-border-radius`
-- `accordion-padding`: `1rem,1.5rem`, following `card-padding`
+- `accordion-padding`: `1rem 1.5rem`, following `card-padding`
 - `accordion-shadow`: `none`, following `card-shadow`
-- `accordion-floating-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `card-floating-shadow`
+- `accordion-floating-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `card-floating-shadow`
 - `accordion-header-text-color`: `#222b45`, following `text-basic-color`
 - `accordion-header-text-font-family`: `Inter, sans-serif`, following `text-subtitle-font-family`
 - `accordion-header-text-font-size`: `0.9375rem`, following `text-subtitle-font-size`

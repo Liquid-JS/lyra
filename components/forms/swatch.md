@@ -280,6 +280,10 @@ block of your own, not a swatch, which would be announced and chosen as an optio
 
 `max` shows that many swatches, and the chosen ones, with a button that shows the others.
 
+A `semi-round` swatch's corners are twice the theme's `border-radius` at every size, so a theme that raises
+`border-radius` rounds the smaller swatches into circles. For corners in proportion to the swatch, give
+`swatch-semi-round-border-radius` a percentage, e.g. `25%`.
+
 ### Example: Sizes and shapes
 
 `swatch/swatch-sizes.component.ts`:

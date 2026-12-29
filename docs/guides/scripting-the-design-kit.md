@@ -7,6 +7,8 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](https://li
 
 **Before you start**, what costs scripts the most time:
 
+-   Parse what a script returns: `helpers.js`'s functions and the plugin's scripts return JSON text, e.g.
+    `JSON.parse(setOverrides({ … })).missing`, and a theme's or an update's run a promise of it.
 -   Resize a board or frame with `helpers.js`'s `resizeLayer`, never by setting its `frame`, `layer.frame = …` or
     `frame.height = …`, which scales everything in it, e.g. cards squashed when a page grows: Sketch resizes a board's
     or frame's layers with it unless they're pinned. Set a frame's size as you make it, before anything goes in it.
@@ -18,8 +20,10 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](https://li
     didn't find, e.g. a style's or an icon's name, in `unknown`, an object of each override with its value, e.g. `{
     'User symbolID': 'Icon/Outline/email-outline' }`, so test it with `Object.keys`, not `length`, and the names
     that fit several overrides in `ambiguous`, with the overrides each could be, e.g. `text` on a stepper step with
-    an index and a label; each item `placeSymbols` couldn't place has its `error`, and the others have these as
-    `setOverrides` returns them.
+    an index and a label. Layers of one name in one place are all set, and listed in `duplicates` with how many. An override the kit's symbol doesn't let change, a part its component draws the same
+    in every use, is in `locked`, with what it shows and, for a theme's colour, the theme variable to change instead.
+    Each item `placeSymbols` couldn't place has its `error`, and the others have these as `setOverrides`
+    returns them.
 -   Swap an instance for another symbol with `unwrap.js` and its `symbol`, which keeps its texts and looks, rather than
     by `symbolId`.
 -   An instance inside a kit symbol keeps its size when its text changes, e.g. a stepper's steps, whose longer labels
@@ -33,7 +37,8 @@ plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](https://li
 
 To apply a theme to the kit, run the plugin's theme script, `Contents/Sketch/theme.js` in the plugin, with the document,
 the base theme, the theme's name and its variables: `require('…/theme.js')({ document: '<path>', base: 'dark', name:
-'Drumroll', theme: { 'border-radius': '0.75rem' } })`. Without a `base`, the theme goes over Default; the `name` gives
+'Drumroll', theme: { 'border-radius': '0.75rem' } })`. Without a `base`, the theme goes over Default; a look's
+theme, e.g. `base: 'gnome'` or `'gnome-dark'`, is a base too, for a design for that platform; the `name` gives
 the theme its `id`, e.g. `drumroll`, which `provideNbTheme` takes. A variable's name starts with its group, as
 `tokens.json` has it, e.g. `text-heading-1-font-size` or `button-filled-primary-background-color`; `jq -r
 'paths(objects and has("$value")) | join("-")' tokens.json` lists them all, and `jq -r '.components.alert.follows[]'
@@ -69,9 +74,9 @@ then when it `finished`, or its `error`; then `again: false` lists what it found
 left, for the screens you name: `require('…/mirror.js')({ document: '<path>', boards: ['Home · Phone'] })`. Its
 `unwrap.js` is Lyra › Unwrap starters, for the layers you name, and swaps each for `symbol` with its look:
 `require('…/unwrap.js')({ document: '<path>', layers: ['<ID>'], symbol: 'Tag/Small/Plain' })`, or a symbol named short
-of a part's place, e.g. `Button Group Toggle/Large/Rectangle`, for each in its own, `…/First`, `…/Middle` or
-`…/Last`; a starter without an
-icon unwrapped to a symbol with one, e.g. `Icon Start`, gives the icon its label's colour. An instance that isn't a
+of a part's place or state, e.g. `Button Group Toggle/Large/Rectangle`, for each in its own, `…/First`, `…/Middle` or
+`…/Last`, or `Checkbox/Large`, a checked one to `Checkbox/Large/Checked`; a starter without an icon unwrapped to a
+symbol with one, e.g. `Icon Start`, gives the icon its label's colour. An instance that isn't a
 starter is swapped for `symbol` with its overrides kept by layer name, e.g. a field for its `Field/…/Error` with its
 label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to }] }`, each one's `id`, the `was` of
 the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
@@ -87,9 +92,9 @@ path>', items: [{ symbol: 'Table Cell/Middle', parent: '<frame ID>', frame: { x:
 a board or frame without scaling what's in it, or any other layer but a group, which fits what's in it, e.g. an instance, `require('…/helpers.js').resizeLayer({ document: '<path>', layer:
 '<ID>', height: 1800 })`, and `setCalendarMonth`, which sets a calendar instance to a month, with its title,
 weekdays and days, and the days in its other looks: `setCalendarMonth({ document: '<path>', layer: '<ID>', month:
-'2026-11', firstDay: 1, selected: [28], today: 27, disabled: [30] })`, and `setActiveTab`, which makes another of an
-instance's tabs the active one, e.g. a header's, by its title or its number from 1, or none with `tab: null`, e.g. on a
-home page that isn't a section: `setActiveTab({ document: '<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
+'2026-11', firstDay: 1, selected: [28], today: 27, disabled: [30] })`, and `setSelectedTab`, which makes another of an
+instance's tabs the selected one, e.g. a header's, by its title or its number from 1, or none with `tab: null`, e.g. on a
+home page that isn't a section: `setSelectedTab({ document: '<path>', layer: '<ID>', tab: 'Shed' })`, and `setPressed`, which presses another of a button group's toggles, by its
 text or its number from 1, as code presses any of them: `setPressed({ document: '<path>', layer: '<ID>', toggle: '60 min' })`,
 and `setProgress`, which sets a progress bar or ring, or a starter with one, to a value from 0 to 100: the kit draws
 them in steps of 10, so it takes the nearest, and one that shows its value shows the one given, e.g. `37%` on the 40%

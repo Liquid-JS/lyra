@@ -171,6 +171,12 @@ import { NbCardComponent, NbCardBodyComponent, NbToggleComponent } from '@liquid
 export class ToggleLabelPositionComponent {}
 ```
 
+A `fullWidth` toggle spans its row, and its text the room beside the switch; with the label at the start, the switch
+sits at the row's end, as in a list of settings, the whole row switching it:
+```html
+<nb-toggle fullWidth labelPosition="start">Notifications</nb-toggle>
+```
+
 Bind `checked` and `checkedChange` without forms:
 
 ```html
@@ -217,12 +223,16 @@ export class ToggleFormComponent {
 </nb-card>
 ```
 
+A size's `height` and `width` don't include `toggle-border-width`: a medium toggle, 1.875rem by 3.125rem with a 1px
+border, takes 2px more each way.
+
 ### Inputs
 
 - `aria-label`: `string` — The toggle's name where it has no text of its own, e.g. one in a table's row: its native input takes it.
 - `aria-labelledby`: `string` — Id of the element that names the toggle, e.g. a heading over it: its native input takes it. Bind it as `[aria-labelledby]` (or set it as a plain attribute); `[attr.aria-labelledby]` bypasses the toggle.
 - `checked`: `boolean` — Whether the toggle is on; a user or a form changes it from there, see `isChecked`.
 - `disabled`: `boolean` — Disables the toggle; a form changes it from there, see `isDisabled`.
+- `fullWidth`: `boolean` — Spans its row, its text the room beside the switch, e.g. with the switch at the row's end.
 - `labelPosition`: `'left' | 'right' | 'start' | 'end'` — Where the label goes: `left`, `right`, `start` or `end` (default).
 - `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium` (default), `large` or `giant`.
 - `status`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `success`, `warning`, `danger`, `info` or `control`. With `nbValidation`, the validation status takes over while the control shows errors or success.

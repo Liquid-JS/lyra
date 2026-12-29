@@ -1,1 +1,0 @@
-import{t as g}from"./chunk-FUbq7S_P.js";import"./chunk-wTR3ti9f.js";import"./main-6ZPAWXT2.js";export{g as MenuHorizontalComponent};

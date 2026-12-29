@@ -215,7 +215,7 @@ export class AlertOutlineComponent {
 
 - `alert-border-radius`: `0.25rem`, following `border-radius`
 - `alert-bottom-margin`: `0`
-- `alert-padding`: `1rem,1.125rem`
+- `alert-padding`: `1rem 1.125rem`
 - `alert-scrollbar-color`: `#e4e9f2`, following `scrollbar-color`
 - `alert-scrollbar-background-color`: `#f7f9fc`, following `scrollbar-background-color`
 - `alert-scrollbar-width`: `0.3125rem`, following `scrollbar-width`

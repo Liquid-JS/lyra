@@ -198,6 +198,11 @@ The result:
 The rest of the theme variables change the same way; they are listed under
 [Default Theme Variables](theme/built-in-themes/default-theme).
 
+A theme can add variables of its own, for an app's own styles. The build warns of a variable the parent theme doesn't
+have, or a value naming one, where Lyra's variables start the same way, as `button-filled-primary-background-colour`,
+which is likely misspelt. Name your own apart from Lyra's, e.g. `app-header-logo-size`. A variable listed twice in one
+map stops the build with Sass's `Duplicate key.` error, whose excerpt shows both lines.
+
 * * *
 
 ## Related Articles

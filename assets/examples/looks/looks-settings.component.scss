@@ -1,0 +1,9 @@
+nb-list-item {
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+// A toggle spans its row, its switch at the end.
+nb-toggle {
+    flex: 1;
+}

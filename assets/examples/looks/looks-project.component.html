@@ -1,0 +1,92 @@
+<nb-card>
+    <nb-card-body class="summary">
+        <nb-progress-bar shape="ring"
+            size="large"
+            status="primary"
+            displayValue
+            [value]="project().progress"
+            [attr.aria-label]="'Progress of ' + project().name" />
+        <div class="heading">
+            <h2>{{ project().name }}</h2>
+            <span class="caption">{{ project().client }}</span>
+        </div>
+        <div class="actions">
+            <button nbButton
+                status="primary"
+                type="button"
+                (click)="actions.edit(project())">
+                <nb-icon nbLookIcon="edit" />
+                Edit
+            </button>
+            <button nbButton
+                outline
+                type="button"
+                (click)="actions.share(project())">
+                <nb-icon nbLookIcon="share" />
+                Share
+            </button>
+            <button nbButton
+                ghost
+                type="button"
+                aria-label="More"
+                nbContextMenuTag="looks-project-page"
+                [nbContextMenu]="menu()">
+                <nb-icon nbLookIcon="more" />
+            </button>
+        </div>
+    </nb-card-body>
+</nb-card>
+
+<nb-card>
+    <dl class="details">
+        <div class="row">
+            <dt class="label">Owner</dt>
+            <dd><nb-user size="small"
+                    [name]="project().owner" /></dd>
+        </div>
+        <div class="row">
+            <dt class="label">Due</dt>
+            <dd>{{ project().due }}</dd>
+        </div>
+        <div class="row">
+            <dt class="label">Status</dt>
+            <dd>{{ project().status }}</dd>
+        </div>
+        <div class="row">
+            <dt class="label">Description</dt>
+            <dd>{{ project().description }}</dd>
+        </div>
+    </dl>
+</nb-card>
+
+<section class="tasks"
+    aria-labelledby="looks-project-tasks">
+    <h2 class="subtitle"
+        id="looks-project-tasks">Tasks</h2>
+    <nb-list>
+        @for (task of tasks(); track task.id) {
+        <nb-list-item>
+            @if (task.done) {
+            <nb-icon nbLookIcon="check"
+                status="success"
+                aria-label="Done" />
+            }
+            <nb-list-item-title>{{ task.title }}</nb-list-item-title>
+            <span class="caption">{{ task.due }}</span>
+        </nb-list-item>
+        } @empty {
+        <nb-list-item>No tasks yet.</nb-list-item>
+        }
+    </nb-list>
+</section>
+
+<div class="danger-zone">
+    <button nbButton
+        status="danger"
+        ghost
+        type="button"
+        (click)="actions.remove(project(), '/looks/projects')">
+        <nb-icon nbLookIcon="delete" />
+        Delete project
+    </button>
+</div>

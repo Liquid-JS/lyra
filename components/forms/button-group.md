@@ -596,6 +596,67 @@ export class ButtonGroupSizesComponent {
 
 Buttons group shapes:
 
+### Example: Segmented Button Group
+
+`button-group/button-group-segmented.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbButtonGroupComponent,
+    NbButtonToggleDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-button-group-segmented',
+    templateUrl: './button-group-segmented.component.html',
+    styleUrls: ['./button-group-spacing.scss'],
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonGroupComponent, NbButtonToggleDirective]
+})
+export class ButtonGroupSegmentedComponent {
+    readonly priority = signal('medium')
+    readonly view = signal('week')
+}
+```
+
+`button-group/button-group-segmented.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body class="example-items-col">
+        <nb-button-group segmented
+            fullWidth
+            [(value)]="priority">
+            <button nbButtonToggle
+                value="low">Low</button>
+            <button nbButtonToggle
+                value="medium">Medium</button>
+            <button nbButtonToggle
+                value="high">High</button>
+        </nb-button-group>
+
+        <nb-button-group segmented
+            shape="round"
+            size="small"
+            [(value)]="view">
+            <button nbButtonToggle
+                value="day">Day</button>
+            <button nbButtonToggle
+                value="week">Week</button>
+            <button nbButtonToggle
+                value="month">Month</button>
+            <button nbButtonToggle
+                value="year">Year</button>
+        </nb-button-group>
+    </nb-card-body>
+</nb-card>
+```
+
+A button with a menu of related actions beside it is a split button, `NbSplitButtonComponent`: it joins the two as
+a group does.
+
 ### Inputs
 
 - `appearance`: `NbButtonToggleAppearance | undefined` — Appearance of the buttons: `filled`, `outline` or `ghost`. Unset, it follows the app's default, or `filled`.
@@ -605,6 +666,7 @@ Buttons group shapes:
 - `ghost`: `boolean` — Sets the `ghost` appearance, over `appearance`, `filled` and `outline`.
 - `multiple`: `boolean` — Lets any number of toggles stay pressed, and makes the value an array. Off by default: the toggle pressed last stays pressed, and clicking it again doesn't unpress it.
 - `outline`: `boolean` — Sets the `outline` appearance, over `appearance` and `filled`.
+- `segmented`: `boolean` — Draws the group as a segmented control: its `ghost` toggles on a track, the pressed one on a thumb that slides to the next one pressed. It's joined, whatever `separate` says.
 - `separate`: `boolean` — Keeps the buttons apart, each with its own corners and border, wrapping onto more rows as they need, e.g. for times to pick from; by default they're joined in one strip.
 - `shape`: `NbComponentShape | undefined` — Shape of the buttons: `rectangle`, `semi-round` or `round`. Unset, it follows the app's default, or `rectangle`.
 - `size`: `NbComponentSize | undefined` — Size of the buttons: `tiny`, `small`, `medium`, `large` or `giant`. Unset, it follows the app's default, or `medium`.
@@ -648,6 +710,12 @@ Buttons group shapes:
 - `button-group-filled-control-divider-color`: `#edf1f7`, following `color-control-focus`
 - `button-group-ghost-divider-color`: `#c5cee0`, following `color-basic-focus-border`
 - `button-group-separate-gap`: `0.5rem`
+- `button-group-segmented-background-color`: `#edf1f7`, following `background-basic-color-3`
+- `button-group-segmented-padding`: `0.125rem`
+- `button-group-segmented-thumb-background-color`: `#ffffff`, following `background-basic-color-1`
+- `button-group-segmented-thumb-shadow`: `0 0.0625rem 0.1875rem 0 rgba(44, 51, 73, 0.15)`
+- `button-group-segmented-thumb-animation-duration`: `auto`
+- `button-group-segmented-thumb-animation-timing-function`: `cubic-bezier(0.4, 0, 0.2, 1)`
 
 ## NbButtonToggleDirective
 
@@ -677,7 +745,7 @@ the link and leaves the pressed state to `pressed`, which shows as `aria-current
 - `shape`: `NbComponentShape | undefined` — Button shape: `rectangle`, `semi-round` or `round`. Unset, it follows the app's default, or `rectangle`.
 - `size`: `NbComponentSize | undefined` — Button size: `tiny`, `small`, `medium`, `large` or `giant`. Unset, it follows the app's default, or `medium`.
 - `status`: `NbComponentOrCustomStatus` — Button status: `basic` (default), `primary`, `info`, `success`, `warning`, `danger`, `control` or a custom one.
-- `tabIndex`: `number | undefined` — Tabindex of the button, e.g. `tabIndex="-1"`, as a select's.
+- `tabIndex`: `number | undefined` — Tabindex of the button, e.g. `tabIndex="-1"`, as a select's. A plain `tabindex` attribute counts too.
 - `value`: `unknown` — Value the button group emits in `valueChange` while the toggle is pressed.
 
 ### Outputs
@@ -697,6 +765,176 @@ the link and leaves the pressed state to `pressed`, which shows as `aria-current
 - `ngAfterContentChecked(): void`
 - `onClick(): void`
 - `setPressed(pressed: boolean): void` — Sets the pressed state and emits `pressedChange` when it changes.
+
+## NbSplitButtonComponent
+
+A button with a menu of related actions beside it, e.g. Save, with Save as and Save a copy in its menu. The main
+button is the app's own, so it keeps its `type`, `routerLink`, `loading` and click; the split button adds the menu
+button after it, with a chevron, which opens the items as a context menu:
+
+```html
+<nb-split-button [items]="saveItems" tag="save" status="primary">
+  <button nbButton type="submit">Save</button>
+</nb-split-button>
+```
+
+### Example: Split button
+
+`split-button/split-button-showcase.component.ts`:
+
+```ts
+import { Component, DestroyRef, inject, signal } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
+import { filter } from 'rxjs/operators'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbMenuItem,
+    NbMenuService,
+    NbSplitButtonComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-split-button-showcase',
+    templateUrl: './split-button-showcase.component.html',
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbSplitButtonComponent]
+})
+export class SplitButtonShowcaseComponent {
+    readonly saveItems: NbMenuItem[] = [{ title: 'Save as…' }, { title: 'Save a copy' }, { title: 'Save as template' }]
+    readonly lastAction = signal('Nothing saved yet')
+
+    constructor() {
+        inject(NbMenuService)
+            .onItemClick()
+            .pipe(filter(({ tag }) => tag === 'split-button-save'), takeUntilDestroyed(inject(DestroyRef)))
+            .subscribe(({ item }) => this.lastAction.set(`${item.title} was chosen`))
+    }
+
+    save(event: Event) {
+        event.preventDefault()
+        this.lastAction.set('Saved')
+    }
+}
+```
+
+`split-button/split-button-showcase.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body class="example-items-col">
+        <form (submit)="save($event)">
+            <nb-split-button status="primary"
+                tag="split-button-save"
+                [items]="saveItems">
+                <button nbButton
+                    type="submit">Save</button>
+            </nb-split-button>
+        </form>
+        <p class="caption">{{ lastAction() }}</p>
+    </nb-card-body>
+</nb-card>
+```
+
+The two are joined as in a button group, which the split button is to them: its `appearance`, `status`, `size` and
+`shape` replace the buttons' own, and its `disabled` disables both; the main button's own `disabled` disables it
+alone.
+
+The menu is an `nbContextMenu`: item clicks come through `NbMenuService` with the split button's `tag`, and it needs
+`provideNbMenu()` in the app's providers. It opens below the split button, lined up with its end (`placement`,
+`bottom-end` by default), and moves above it where there's no room below (`adjustment`, `vertical` by default). The
+menu button is named for screen readers by `menuLabel`, e.g. "More ways to save", or else "More options", the
+`splitButton` texts of `provideNbTexts`, and says whether the menu is open.
+
+### Example: Split button appearances
+
+`split-button/split-button-appearances.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbButtonAppearance,
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbComponentStatus,
+    NbMenuItem,
+    NbSplitButtonComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-split-button-appearances',
+    templateUrl: './split-button-appearances.component.html',
+    styles: '.row { display: flex; flex-wrap: wrap; gap: 1rem; }',
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbSplitButtonComponent]
+})
+export class SplitButtonAppearancesComponent {
+    readonly appearances: NbButtonAppearance[] = ['filled', 'outline', 'ghost', 'hero']
+    readonly statuses: NbComponentStatus[] = ['basic', 'primary', 'danger']
+    readonly items: NbMenuItem[] = [{ title: 'Export as PDF' }, { title: 'Export as CSV' }]
+}
+```
+
+`split-button/split-button-appearances.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body class="example-items-col">
+        @for (appearance of appearances; track appearance) {
+            <div class="row">
+                @for (status of statuses; track status) {
+                    <nb-split-button [appearance]="appearance"
+                        [status]="status"
+                        [items]="items">
+                        <button nbButton>Export</button>
+                    </nb-split-button>
+                }
+            </div>
+        }
+        <div class="row">
+            <nb-split-button size="small"
+                [items]="items">
+                <button nbButton>Small</button>
+            </nb-split-button>
+            <nb-split-button shape="round"
+                [items]="items">
+                <button nbButton>Round</button>
+            </nb-split-button>
+            <nb-split-button disabled
+                [items]="items">
+                <button nbButton>Disabled</button>
+            </nb-split-button>
+        </div>
+    </nb-card-body>
+</nb-card>
+```
+
+Import `NbSplitButtonComponent` from `@liquid-js/lyr-core/split-button`, beside `NbButtonComponent`.
+
+### Inputs
+
+- `adjustment`: `NbAdjustmentValues` — Where the menu moves when it doesn't fit the viewport, as `nbContextMenuAdjustment`: above the split button, `vertical`, by default.
+- `appearance`: `NbButtonAppearance | undefined` — Appearance of the buttons: `filled`, `outline`, `ghost` or `hero`. Hero draws them as one call to action: one gradient and glow across both, which either one's hover, focus or press changes as a whole. Unset, it follows the app's default for buttons, or `filled`.
+- `disabled`: `boolean` — Disables both buttons.
+- `filled`: `boolean` — Sets the `filled` appearance, over `appearance`.
+- `ghost`: `boolean` — Sets the `ghost` appearance, over `appearance`, `filled` and `outline`.
+- `hero`: `boolean` — Sets the `hero` appearance, over `appearance` and the other boolean appearances.
+- `items`: `NbMenuItem[]` — The items of the menu, as `nbContextMenu`'s. Without any, the menu button doesn't open a menu.
+- `menuLabel`: `string` — The menu button's name for screen readers, e.g. "More ways to save". Unset, it's the `splitButton` texts' `more`, "More options".
+- `outline`: `boolean` — Sets the `outline` appearance, over `appearance` and `filled`.
+- `placement`: `NbPositionValues` — Where the menu opens, as `nbContextMenuPlacement`: below the split button and lined up with its end, `bottom-end`, by default.
+- `shape`: `NbComponentShape | undefined` — Shape of the buttons: `rectangle`, `semi-round` or `round`. Unset, it follows the app's default for buttons, or `rectangle`.
+- `size`: `NbComponentSize | undefined` — Size of the buttons: `tiny`, `small`, `medium`, `large` or `giant`. Unset, it follows the app's default for buttons, or `medium`.
+- `status`: `NbComponentOrCustomStatus` — Status of the buttons: `basic` (default), `primary`, `info`, `success`, `warning`, `danger`, `control` or a custom one.
+- `tag`: `string` — The tag of the menu, which tells its item clicks apart in `NbMenuService`, as `nbContextMenuTag`.
+
+### Properties
+
+- `appearance`: `WritableSignal<NbButtonAppearance>` — The appearance in use: the input's, the app's default, or 'filled'.
+- `buttonProperties`: `Signal<NbButtonProperties>` — The properties the two buttons render with.
+- `multiple`: `Signal<boolean>` — A split button holds no toggles.
+- `shape`: `WritableSignal<NbComponentShape>` — The shape in use: the input's, the app's default, or 'rectangle'.
+- `size`: `WritableSignal<NbComponentSize>` — The size in use: the input's, the app's default, or 'medium'.
 
 This page on the web: https://liquid-js.github.io/lyra/components/forms/button-group/
 

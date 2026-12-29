@@ -477,6 +477,10 @@ whose `for` takes the control's `nbValidation`, with `NbValidationDirective`, `N
 <nb-validation-errors [for]="email">We'll send the receipt here.</nb-validation-errors>
 ```
 
+A field without `nbValidation` takes a plain label by its id, in the same text style: `<label class="label" for="email">`.
+`nb-form-layout` lays out a form's labels, fields and errors in rows, see
+[Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md).
+
 `<nb-form-field>` adds content before (`nbPrefix`) or after (`nbSuffix`) the field, such as an icon or a button.
 
 ### Example: Prefix and suffix
@@ -732,6 +736,16 @@ export class FormFieldTextComponent {}
 
 ### Theme variables
 
+- `control-tiny-height`: `calc(1.375rem + 2px)`, following `input-tiny-text-line-height`
+- `control-small-height`: `calc(1.875rem + 2px)`, following `input-small-text-line-height`
+- `control-medium-height`: `calc(2.375rem + 2px)`, following `input-medium-text-line-height`
+- `control-large-height`: `calc(2.875rem + 2px)`, following `input-large-text-line-height`
+- `control-giant-height`: `calc(3.375rem + 2px)`, following `input-giant-text-line-height`
+- `control-tiny-inset`: `0.6875rem`
+- `control-small-inset`: `0.9375rem`
+- `control-medium-inset`: `1.1875rem`
+- `control-large-inset`: `1.1875rem`
+- `control-giant-inset`: `1.4375rem`
 - `input-ghost-background-color`: `rgba(0, 0, 0, 0)`
 - `input-ghost-border-color`: `rgba(0, 0, 0, 0)`
 - `input-tiny-width`: `11.25rem`
@@ -987,6 +1001,12 @@ export class InputNumberComponent {
 </nb-card>
 ```
 
+The arrow keys step the value, as on any number input, and Page Up and Page Down by ten steps. `stepUp()` and
+`stepDown()` step it from code, and `canStepUp` and `canStepDown` say whether a step is possible: not at a limit,
+nor while the input is disabled or read-only.
+
+`nb-spin-buttons` adds buttons that step it, see `NbSpinButtonsComponent`.
+
 It's in an entry point of its own, as it brings `@angular/forms` with it: import `NbNumberInputDirective` from `@liquid-js/lyr-core/number-input` beside `NbInputDirective`.
 
 It sets the input's type; leave the `type` attribute out, as Angular's own `min` and `max` validators apply to
@@ -997,16 +1017,249 @@ inputs with it, and they compare the value without its scale.
 - `max`: `number | undefined` — The greatest number it accepts, in the units it shows.
 - `min`: `number | undefined` — The least number it accepts, in the units it shows.
 - `scale`: `number` — How many of the units it shows make up one of the value's, e.g. 100 for a fraction shown as a percent.
-- `step`: `number | 'any' | undefined` — How far the arrow keys and the spin buttons move it, in the units it shows; `any` for no steps. 1 by default, as on any number input.
+- `step`: `number | 'any' | undefined` — How far the arrow keys and the spin buttons move it, in the units it shows; `any` for no steps, which steps by 1. 1 by default, as on any number input.
+
+### Properties
+
+- `canStepDown`: `Signal<boolean>` — Whether a step down is possible now: above `min`, and the input neither disabled nor read-only.
+- `canStepUp`: `Signal<boolean>` — Whether a step up is possible now: below `max`, and the input neither disabled nor read-only.
 
 ### Methods
 
+- `ngOnInit(): void`
 - `registerOnChange(fn: (value: number | null) => void): void`
 - `registerOnTouched(fn: () => void): void`
 - `registerOnValidatorChange(fn: () => void): void`
 - `setDisabledState(isDisabled: boolean): void`
+- `stepDown(count: ): void` — Steps the value down by `count` steps, as the arrow key does: onto the next step from `min`, at least to `min`. The form control updates and the input fires `input` and `change`, as when it's typed. Nothing changes at the limit, or while the input is disabled or read-only.
+- `stepUp(count: ): void` — Steps the value up by `count` steps, as the arrow key does: onto the next step from `min`, at most to `max`. The form control updates and the input fires `input` and `change`, as when it's typed. Nothing changes at the limit, or while the input is disabled or read-only.
 - `validate(control: AbstractControl): ValidationErrors | null`
 - `writeValue(value: unknown): void`
+
+## NbSpinButtonsComponent
+
+Buttons that step a number input up and down, beside it, e.g. for a quantity. Put them in the field's suffix, where
+they step its `nbNumberInput`:
+
+```html
+<nb-form-field>
+  <input nbInput nbNumberInput min="1" max="20" [(ngModel)]="guests" />
+  <nb-spin-buttons nbSuffix />
+</nb-form-field>
+```
+
+Elsewhere, `for` names the input: its `nbNumberInput`, e.g. `#guests="nbNumberInput"`, or its element.
+
+### Example: Spin buttons
+
+`input/input-spin-buttons.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { FormControl, ReactiveFormsModule } from '@angular/forms'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbFormFieldComponent,
+    NbInputDirective,
+    NbNumberInputDirective,
+    NbSpinButtonsComponent,
+    NbSuffixDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-input-spin-buttons',
+    templateUrl: './input-spin-buttons.component.html',
+    // The buttons beside the field, rather than in it.
+    styles: '.price { display: flex; align-items: center; gap: 0.5rem; }',
+    imports: [
+        ReactiveFormsModule,
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbFormFieldComponent,
+        NbSuffixDirective,
+        NbInputDirective,
+        NbNumberInputDirective,
+        NbSpinButtonsComponent
+    ]
+})
+export class InputSpinButtonsComponent {
+    readonly guests = new FormControl(2)
+    readonly nightlyPrice = new FormControl(120)
+}
+```
+
+`input/input-spin-buttons.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body class="example-items-col">
+        <label for="input-spin-guests">Guests</label>
+        <nb-form-field>
+            <input nbInput
+                nbNumberInput
+                id="input-spin-guests"
+                min="1"
+                max="8"
+                [formControl]="guests" />
+            <nb-spin-buttons nbSuffix />
+        </nb-form-field>
+
+        <label for="input-spin-price">Price per night (USD)</label>
+        <div class="price">
+            <input nbInput
+                nbNumberInput
+                #price="nbNumberInput"
+                id="input-spin-price"
+                min="50"
+                max="500"
+                step="10"
+                [formControl]="nightlyPrice" />
+            <nb-spin-buttons layout="inline"
+                [for]="price" />
+        </div>
+        <p class="caption">{{ guests.value }} guests, {{ nightlyPrice.value }} USD a night</p>
+    </nb-card-body>
+</nb-card>
+```
+
+A button steps the value as the arrow keys do, within `min` and `max` and by `step`, and the form control updates as
+when it's typed. Held down, it steps again after 0.4 seconds, then 20 times a second, until it's released, the
+pointer leaves it or the window loses the focus. Each button is disabled at its limit, and both while the input is
+disabled or read-only.
+
+The buttons don't take the focus: keyboard users step with the arrow keys and Page Up and Page Down in the input
+itself, so the buttons are skipped by Tab, and a mouse press on one puts the focus in the input, as the browser's
+own spin buttons do; a touch doesn't, so it doesn't open the on-screen keyboard. Screen readers name them
+"Increase" and "Decrease", the `numberInput` texts of `provideNbTexts`. With them, the browser's own spin buttons
+are hidden.
+
+`layout` is `stacked` (the default), two small arrows one above the other at the field's end, as on macOS and in
+KDE, or `inline`, a decrease and an increase button side by side, as on Windows, in GNOME and on phones. The app's
+default is `spinButtons.layout` in `provideNbComponentDefaults`, which each platform look sets to its own.
+
+### Example: Spin button layouts
+
+`input/input-spin-buttons-layouts.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import { FormControl, ReactiveFormsModule } from '@angular/forms'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbComponentSize,
+    NbFormFieldComponent,
+    NbInputDirective,
+    NbNumberInputDirective,
+    NbSpinButtonsComponent,
+    NbSuffixDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-input-spin-buttons-layouts',
+    templateUrl: './input-spin-buttons-layouts.component.html',
+    styles: '.row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }',
+    imports: [
+        ReactiveFormsModule,
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbFormFieldComponent,
+        NbSuffixDirective,
+        NbInputDirective,
+        NbNumberInputDirective,
+        NbSpinButtonsComponent
+    ]
+})
+export class InputSpinButtonsLayoutsComponent {
+    readonly sizes: NbComponentSize[] = ['small', 'medium', 'large']
+    readonly quantity = new FormControl(3)
+}
+```
+
+`input/input-spin-buttons-layouts.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body class="example-items-col">
+        @for (size of sizes; track size) {
+            <div class="row">
+                <nb-form-field>
+                    <input nbInput
+                        nbNumberInput
+                        [fieldSize]="size"
+                        min="0"
+                        max="99"
+                        [attr.aria-label]="'Stacked, ' + size"
+                        [formControl]="quantity" />
+                    <nb-spin-buttons nbSuffix
+                        layout="stacked" />
+                </nb-form-field>
+                <nb-form-field>
+                    <input nbInput
+                        nbNumberInput
+                        [fieldSize]="size"
+                        min="0"
+                        max="99"
+                        [attr.aria-label]="'Inline, ' + size"
+                        [formControl]="quantity" />
+                    <nb-spin-buttons nbSuffix
+                        layout="inline" />
+                </nb-form-field>
+            </div>
+        }
+    </nb-card-body>
+</nb-card>
+```
+
+They take the size of the field. In a right-to-left page they're at the field's left end, and in the `inline` layout
+the increase button is the leftmost; the arrows still point up and down.
+
+It's in the number input's entry point: import `NbSpinButtonsComponent` from `@liquid-js/lyr-core/number-input`.
+
+### Inputs
+
+- `for`: `NbNumberInputDirective | HTMLInputElement` — The number input the buttons step: its `nbNumberInput`, e.g. `#guests="nbNumberInput"`, or its element. In an `nb-form-field`, its number input by default.
+- `layout`: `NbSpinButtonsLayout | undefined` — `stacked`, two small arrows one above the other, or `inline`, a decrease and an increase button side by side. Unset, it follows the app's default, or `stacked`.
+
+### Properties
+
+- `layout`: `WritableSignal<NbSpinButtonsLayout>` — The layout in use: the input's, the app's default, or 'stacked'.
+- `target`: `Signal<NbNumberInputDirective | undefined>` — The number input the buttons step: the one `for` names, or the form field's.
+
+### Theme variables
+
+- `spin-buttons-padding`: `0.1875rem`
+- `spin-buttons-gap`: `0`
+- `spin-buttons-border-radius`: `0.25rem`, following `border-radius`
+- `spin-buttons-background-color`: `rgba(0, 0, 0, 0)`
+- `spin-buttons-text-color`: `#8f9bb3`, following `text-hint-color`
+- `spin-buttons-hover-background-color`: `rgba(143, 155, 179, 0.08)`, following `color-basic-transparent-100`
+- `spin-buttons-hover-text-color`: `#222b45`, following `text-basic-color`
+- `spin-buttons-active-background-color`: `rgba(143, 155, 179, 0.16)`, following `color-basic-transparent-200`
+- `spin-buttons-active-text-color`: `#222b45`, following `text-basic-color`
+- `spin-buttons-disabled-background-color`: `rgba(0, 0, 0, 0)`
+- `spin-buttons-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
+- `spin-buttons-stacked-tiny-width`: `1rem`
+- `spin-buttons-stacked-small-width`: `1.125rem`
+- `spin-buttons-stacked-medium-width`: `1.25rem`
+- `spin-buttons-stacked-large-width`: `1.5rem`
+- `spin-buttons-stacked-giant-width`: `1.75rem`
+- `spin-buttons-stacked-tiny-icon-size`: `0.75rem`
+- `spin-buttons-stacked-small-icon-size`: `0.875rem`
+- `spin-buttons-stacked-medium-icon-size`: `1rem`
+- `spin-buttons-stacked-large-icon-size`: `1.125rem`
+- `spin-buttons-stacked-giant-icon-size`: `1.25rem`
+- `spin-buttons-inline-tiny-width`: `calc(-0.375rem + calc(1.375rem + 2px))`, following `control-tiny-height`
+- `spin-buttons-inline-small-width`: `calc(-0.375rem + calc(1.875rem + 2px))`, following `control-small-height`
+- `spin-buttons-inline-medium-width`: `calc(-0.375rem + calc(2.375rem + 2px))`, following `control-medium-height`
+- `spin-buttons-inline-large-width`: `calc(-0.375rem + calc(2.875rem + 2px))`, following `control-large-height`
+- `spin-buttons-inline-giant-width`: `calc(-0.375rem + calc(3.375rem + 2px))`, following `control-giant-height`
+- `spin-buttons-inline-tiny-icon-size`: `0.75rem`, following `form-field-addon-tiny-icon-size`
+- `spin-buttons-inline-small-icon-size`: `1rem`, following `form-field-addon-small-icon-size`
+- `spin-buttons-inline-medium-icon-size`: `1.25rem`, following `form-field-addon-medium-icon-size`
+- `spin-buttons-inline-large-icon-size`: `1.5rem`, following `form-field-addon-large-icon-size`
+- `spin-buttons-inline-giant-icon-size`: `1.5rem`, following `form-field-addon-giant-icon-size`
 
 ## NbTextareaAutosizeDirective
 
@@ -1040,6 +1293,9 @@ Shows content before and after a control, such as `nbInput`: an icon, a button o
 
 Addons are at least `form-field-addon-{size}-width` wide, and grow to fit their content, e.g. a unit or a URL
 scheme; the control's padding follows their width.
+
+The form field is `form-field-{size}-width` wide, at most `form-field-{size}-max-width`, as its control is. Make the
+control `fullWidth` to have both fill their container, rather than setting a width on `nb-form-field`.
 
 ### Methods
 

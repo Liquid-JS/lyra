@@ -102,6 +102,16 @@ fixed footer reach its edges with their content clear of them, and the page and 
 sideways. The browser gives the insets; a native shell that knows them otherwise sets `--nb-safe-area-top`,
 `--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`.
 
+Their own padding shares the insets' space rather than adding to it, as far as the theme's overlaps say: the header's
+bar's top padding by `header-safe-area-overlap`, a fixed footer's bottom padding by `footer-safe-area-overlap`, an
+open drawer's by `sidebar-safe-area-overlap`, and a card's bottom padding in a sheet by `card-safe-area-overlap`,
+each its padding by default, so the content sits just inside the insets. An app that pads one less sets its overlap
+to that padding at most, e.g. `nb-layout { --footer-padding: 0.5rem 1rem; --footer-safe-area-overlap: 0.5rem; }`,
+and the header's to the space above its bar's content, e.g. less for a shorter `header-height`. A footer holding a
+phone's tab bar (`nb-route-tabset` with `appearance="bar"`), which has no padding, keeps the whole inset below it;
+`footer-tab-bar-safe-area-overlap` is how much of the inset the bar and the space below it may lie over instead,
+`0px` by default, e.g. the whole home bar for a bar that floats over it, as iOS's does.
+
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 ```
@@ -294,6 +304,33 @@ export class LayoutAdaptiveComponent {
 }
 ```
 
+### Page transitions
+
+With `withNbPageTransitions` in the router's features, the pages give way to each other as an app's do, with the
+browser's View Transitions:
+```ts
+provideRouter(routes, withNbPageTransitions({ transition: 'slide' }))
+```
+`transition`, or the theme's `page-transition` without one, is `slide`, the new page sliding in from the end over
+the one under it, which moves back by `page-transition-slide-parallax` (0 for none) and darkens by
+`page-transition-slide-shade`, as a phone's do; `rise`, the new page rising by `page-transition-rise-offset` as it
+fades in; `zoom`, the new page growing from `page-transition-zoom-scale` as the old one fades out, as a Windows app's
+do; `fade`; or `none`, as on a Mac. A page under the current one's path, e.g. `/projects/12` from `/projects`, comes
+forward, and going up plays the transition back; `direction` decides where the paths don't tell. Another top-level
+section, e.g. from a tab bar, switches at once, or cross-fades with `switch: 'fade'`, and never slides. The motion
+mirrors in a right-to-left page, and with reduced motion pages change at once, as they do where the browser has no
+View Transitions.
+
+The outermost layout's columns move, with the page, over the layout's background colour, which the columns have; its
+header and footer stay above them, what changes in them, e.g. the page's header in an `nb-page-header-outlet`,
+cross-fading in `page-transition-fade-duration`. While a transition plays, the browser draws the header and the
+footer from images of their own, so a translucent bar's backdrop blur doesn't blur the page moving under it until it
+ends; a `view-transition-name` an app gives a bar itself stops its blur at all times, as a named element is a
+backdrop root.
+
+A navigation that doesn't animate still waits a frame for the browser to capture the page; a transition takes the
+page's pointer events while it plays, for `page-transition-duration`.
+
 ### Inputs
 
 - `center`: `boolean` — The columns take the theme's `layout-content-width` and sit in the middle of wider screens.
@@ -328,13 +365,23 @@ export class LayoutAdaptiveComponent {
 - `layout-window-mode-min-width`: `300px`
 - `layout-window-mode-background-color`: `#edf1f7`, following `background-basic-color-3`
 - `layout-window-mode-padding-top`: `4.75rem`
-- `layout-window-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `layout-window-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
 - `layout-padding`: `2.25rem`
 - `layout-medium-padding`: `1.5rem`
 - `layout-small-padding`: `1rem`
 - `layout-scrollbar-background-color`: `#f7f9fc`, following `scrollbar-background-color`
 - `layout-scrollbar-color`: `#e4e9f2`, following `scrollbar-color`
 - `layout-scrollbar-width`: `0.3125rem`, following `scrollbar-width`
+- `page-transition`: `slide`
+- `page-transition-duration`: `300ms`
+- `page-transition-easing`: `cubic-bezier(0.2, 0, 0, 1)`
+- `page-transition-fade-duration`: `150ms`
+- `page-transition-slide-offset`: `100%`
+- `page-transition-slide-parallax`: `30%`
+- `page-transition-slide-shade`: `4%`
+- `page-transition-slide-opacity`: `1`
+- `page-transition-rise-offset`: `50%`
+- `page-transition-zoom-scale`: `0.94`
 
 ## NbLayoutHeaderComponent
 
@@ -522,6 +569,18 @@ export class LayoutSubheaderComponent {
 </nb-layout>
 ```
 
+A routed page puts its title and actions into the header with an `nb-page-header`, where the header has an
+`nb-page-header-outlet`, e.g. a desktop app's toolbar in a subheader, or a phone's navigation bar in a fixed header.
+
+In a desktop app that draws its page over its title bar, e.g. Electron's `titleBarOverlay` or an installed web app's
+window controls overlay, a top header's bar starts beside the window controls, and moves the window as a title bar
+does, its links, buttons and fields still working. A subheader, beside a sidebar that runs to the top as a Mac app's
+does, moves it too, and so does that sidebar's header, under the controls at the start. Where the page isn't told where the controls are, e.g. with
+Tauri's overlay title bar, the app sets the title bar's area beside them, as `env(titlebar-area-*)` would:
+```css
+nb-layout { --nb-titlebar-area-x: 78px; }
+```
+
 ### Inputs
 
 - `fixed`: `boolean` — The header stays at the top of the view port while the page scrolls.
@@ -541,7 +600,8 @@ export class LayoutSubheaderComponent {
 - `header-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
 - `header-height`: `4.5rem`
 - `header-padding`: `1.25rem`
-- `header-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `header-safe-area-overlap`: `1.25rem`
+- `header-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
 
 ## NbLayoutColumnComponent
 
@@ -611,10 +671,140 @@ goes with the footer.
 - `footer-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
 - `footer-text-highlight-color`: `#3469d1`, following `text-primary-color`
 - `footer-padding`: `1.25rem`
+- `footer-safe-area-overlap`: `1.25rem`
+- `footer-tab-bar-safe-area-overlap`: `0px`
 - `footer-divider-color`: `#edf1f7`, following `divider-color`
 - `footer-divider-style`: `solid`, following `divider-style`
 - `footer-divider-width`: `1px`, following `divider-width`
-- `footer-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `footer-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
+
+## NbPageHeaderComponent
+
+A routed page's header: a bar with what goes at its start, e.g. a back button, its title, and what goes at its end,
+e.g. the page's actions, each a template of the page's:
+
+```html
+<nb-page-header>
+  <button nbButton ghost *nbPageHeaderStart routerLink=".." aria-label="Back">
+    <nb-icon icon="arrow-back-outline" />
+  </button>
+  <h1 *nbPageHeaderTitle>Edit project</h1>
+  <ng-container *nbPageHeaderEnd>
+    <button nbButton ghost routerLink="..">Cancel</button>
+    <button nbButton status="primary" type="submit" form="project">Save</button>
+  </ng-container>
+</nb-page-header>
+```
+
+Where the layout's header has an `nb-page-header-outlet`, the page's header shows there, e.g. as a desktop app's
+toolbar or a phone's navigation bar, and nothing shows in the page; without one, it's a bar at the top of the page,
+padded below by `page-header-padding`. Its content keeps the page's bindings, and renders on the server as in the
+browser.
+
+A child route's page header takes the outlet over from its parent's, which shows again once the child's goes.
+
+`page-header-title-text-align: center` centres the title on the bar, in the outlet and in the page alike, with the
+start and the end the same room either side of it.
+
+### Example: Page Header
+
+`layout/layout-page-header.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    NbButtonComponent,
+    NbIconComponent,
+    NbLayoutColumnComponent,
+    NbLayoutComponent,
+    NbLayoutHeaderComponent,
+    NbPageHeaderComponent,
+    NbPageHeaderEndDirective,
+    NbPageHeaderOutletComponent,
+    NbPageHeaderStartDirective,
+    NbPageHeaderTitleDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-page-header',
+    templateUrl: './layout-page-header.component.html',
+    imports: [
+        NbButtonComponent,
+        NbIconComponent,
+        NbLayoutColumnComponent,
+        NbLayoutComponent,
+        NbLayoutHeaderComponent,
+        NbPageHeaderComponent,
+        NbPageHeaderEndDirective,
+        NbPageHeaderOutletComponent,
+        NbPageHeaderStartDirective,
+        NbPageHeaderTitleDirective
+    ]
+})
+export class LayoutPageHeaderComponent {
+    readonly saved = signal(false)
+}
+```
+
+`layout/layout-page-header.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-header>
+        <nb-page-header-outlet />
+    </nb-layout-header>
+
+    <nb-layout-column class="colored-column-basic">
+        <!-- The routed page's header, which shows in the layout's header. -->
+        <nb-page-header>
+            <button nbButton
+                ghost
+                type="button"
+                aria-label="Back"
+                *nbPageHeaderStart><nb-icon icon="arrow-back-outline" /></button>
+            <h1 *nbPageHeaderTitle>Edit project</h1>
+            <button nbButton
+                status="primary"
+                type="button"
+                *nbPageHeaderEnd
+                (click)="saved.set(true)">{{ saved() ? 'Saved' : 'Save' }}</button>
+        </nb-page-header>
+        The project's details.
+    </nb-layout-column>
+</nb-layout>
+```
+
+### Properties
+
+- `end`: `Signal<NbPageHeaderEndDirective | undefined>` — What goes at the header's end.
+- `start`: `Signal<NbPageHeaderStartDirective | undefined>` — What goes at the header's start.
+- `title`: `Signal<NbPageHeaderTitleDirective | undefined>` — The page's title.
+
+### Theme variables
+
+- `page-header-gap`: `0.5rem`
+- `page-header-padding`: `0 0 1rem`
+- `page-header-title-text-align`: `start`
+- `page-header-title-text-font-family`: `Inter, sans-serif`, following `text-heading-6-font-family`
+- `page-header-title-text-font-size`: `1.125rem`, following `text-heading-6-font-size`
+- `page-header-title-text-font-weight`: `700`, following `text-heading-6-font-weight`
+- `page-header-title-text-line-height`: `1.5rem`, following `text-heading-6-line-height`
+
+## NbPageHeaderOutletComponent
+
+Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title and end, in a bar
+that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that runs to the
+top makes it a desktop app's toolbar:
+
+```html
+<nb-layout-header subheader>
+  <nb-page-header-outlet />
+</nb-layout-header>
+```
+
+The bar shows the page's title at its start, by `page-header-title-text-align`; `center` centres it on the bar, as a
+phone's navigation bar does, also with something at only one end, e.g. a back button: the start and the end take as
+much room either side, unless the title leaves them too little, when it's cut short between them.
 
 ## NbShownAboveDirective
 

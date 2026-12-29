@@ -349,8 +349,8 @@ export class WindowsBackdropComponent {
 A window is full screen, over the page, docked at the bottom of the page, or minimized to its header there. `states`
 sets which of them it can be in, and it has a button to each other one: Minimize, Collapse (to docked, Restore from
 minimized) and Expand (to full screen). It opens in `initialState` when that's one of them, otherwise in the first,
-in that order; e.g. `states: ['docked', 'minimized']` keeps a window docked, like a chat. `closeButton: false` leaves
-out the close button.
+in that order; e.g. `states: [NbWindowState.DOCKED, NbWindowState.MINIMIZED]` keeps a window docked, like a chat.
+`closeButton: false` leaves out the close button.
 
 ### Example: States
 
@@ -443,8 +443,9 @@ nb-checkbox {
 - `window-background-color`: `#ffffff`, following `card-background-color`
 - `window-border-color`: `rgba(0, 0, 0, 0)`
 - `window-border-radius`: `0.25rem`, following `card-border-radius`
-- `window-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `card-floating-shadow`
+- `window-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `card-floating-shadow`
 - `overlay-backdrop-background-color`: `rgba(0, 0, 0, 0.35)`
+- `overlay-backdrop-transition-duration`: `150ms`
 
 ## NbWindowRef
 
@@ -483,7 +484,7 @@ A window's options: the app's defaults from `provideNbWindow()`, which `NbWindow
 - `context`: `object` — Data for the content: set as the component's properties, or the template's `$implicit`.
 - `hasBackdrop`: `boolean` — Whether a backdrop covers the page while the window is full screen; docked and minimized windows leave the page uncovered. Windows share one backdrop, shown while any of them that has one is full screen. True by default.
 - `initialState`: `NbWindowState` — The state the window opens in, when it's one of `states`; otherwise the first of them, in the order full screen, docked, minimized. Full screen by default.
-- `states`: `NbWindowState[]` — The states the window can be in, which its buttons move it between: `full-screen`, over the page; `docked`, open at the bottom of the page; and `minimized`, collapsed to its header there. All three by default; e.g. `['docked', 'minimized']` keeps a window docked, like a chat.
+- `states`: `NbWindowState[]` — The states the window can be in, which its buttons move it between: `FULL_SCREEN`, over the page; `DOCKED`, open at the bottom of the page; and `MINIMIZED`, collapsed to its header there. All three by default; e.g. `[NbWindowState.DOCKED, NbWindowState.MINIMIZED]` keeps a window docked, like a chat.
 - `title`: `string` — The title, which names the window for assistive technologies and takes the focus as it opens.
 - `titleTemplate`: `TemplateRef<unknown>` — A template in place of `title`, with `titleTemplateContext` as its `$implicit` context.
 - `titleTemplateContext`: `object` — The `$implicit` context of `titleTemplate`.

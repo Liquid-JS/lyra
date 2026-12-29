@@ -52,6 +52,10 @@ export const WITHOUT_LAYOUT_ROUTES: Routes = [
             {
                 path: 'smart-home',
                 loadChildren: () => import('./smart-home/smart-home.routes').then((m) => m.SMART_HOME_ROUTES)
+            },
+            {
+                path: 'looks',
+                loadChildren: () => import('./looks/looks.routes').then((m) => m.LOOKS_ROUTES)
             }
         ]
     }

@@ -63,7 +63,8 @@ toastRef.close();
 
 The config's options:
 
-`position` - where on the screen the toast appears.
+`position` - where on the screen the toast appears: at a corner, by the layout's direction (`top-end`) or its sides
+(`top-right`), or centred at the top or the bottom (`top-center`, `bottom-center`), where it slides in from that edge.
 Default is `top-end`. The theme's `toastr-offset` keeps toasts clear of what's fixed at the screen's edges, e.g.
 `calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem besides.
 
@@ -120,6 +121,10 @@ export class ToastrPositionsComponent {
     (click)="showToast(logicalPositions.TOP_START)">Top Start</button>
 <button nbButton
     (click)="showToast(logicalPositions.BOTTOM_START)">Bottom Start</button>
+<button nbButton
+    (click)="showToast(logicalPositions.TOP_CENTER)">Top Center</button>
+<button nbButton
+    (click)="showToast(logicalPositions.BOTTOM_CENTER)">Bottom Center</button>
 ```
 
 `status` - the colour and icon of the toast.
@@ -392,7 +397,8 @@ export class ToastrLimitComponent {
 }
 ```
 
-`icon` - a custom icon, by name or config; the status's icon by default, and `''` for none.
+`icon` - a custom icon, by name or config; the status's icon by default. `hasIcon: false`, or `icon: ''`, leaves
+it out.
 
 ### Example: Has icon
 
@@ -417,9 +423,13 @@ export class ToastrIconComponent {
         this.toastrService.show('Message', `Toast: ${++this.index}`)
     }
 
-    showToast(iconName: string) {
-        const iconConfig: NbIconConfig = { icon: iconName, pack: 'icons' }
-        this.toastrService.show('Message', `Toast: ${++this.index}`, iconConfig)
+    showWithoutIcon() {
+        this.toastrService.show('Message', `Toast: ${++this.index}`, { hasIcon: false })
+    }
+
+    showCustomIcon(icon: string) {
+        const iconConfig: NbIconConfig = { icon, pack: 'icons' }
+        this.toastrService.show('Message', `Toast: ${++this.index}`, { icon: iconConfig })
     }
 }
 ```
@@ -430,12 +440,12 @@ export class ToastrIconComponent {
 <button nbButton
     (click)="showDefaultIcon()">With icon</button>
 <button nbButton
-    (click)="showToast('')">Without icon</button>
+    (click)="showWithoutIcon()">Without icon</button>
 <button nbButton
-    (click)="showToast('headphones-outline')">Custom icon</button>
+    (click)="showCustomIcon('headphones-outline')">Custom icon</button>
 ```
 
-`actions` - buttons under the message, e.g. to undo what the toast tells about. The toast closes after an action
+`actions` - buttons under the message (or at its end, by the theme), e.g. to undo what the toast tells about. The toast closes after an action
 (unless it sets `close: false`); an action that returns a promise shows a loading button until it completes. The
 toast's timer is paused while the focus is in it, or an action runs.
 
@@ -493,6 +503,34 @@ export class ToastrActionsComponent {
     (click)="share()">Copy link</button>
 ```
 
+### Layout
+
+The theme lays toasts out, e.g. as a platform's snackbars, with no CSS of the app's own:
+
+- `toastr-width` (by default `27.125rem`), within `toastr-min-width` and `toastr-max-width`: `fit-content` makes a
+  toast as wide as its text; `toastr-margin` keeps toasts apart and from the screen's edges;
+- `toastr-message-position`: `auto`, under the title with an icon and beside it without; `below` the title; or
+  `inline`, on one line with the title, both cut short with an ellipsis;
+- `toastr-actions-position`: on a line of their own at the `bottom`, or at the `end` of the message's line, while
+  the title and the message fit beside them, and otherwise under the message, at the end;
+- `toastr-animation`: toasts `slide` in from the screen's edge, `rise` a little from it and fade, or `fade`.
+
+```scss
+$nb-themes: nb-register-theme(
+  (
+    toastr-width: fit-content,
+    toastr-max-width: 36rem,
+    toastr-message-position: inline,
+    toastr-actions-position: end,
+    toastr-animation: rise,
+  ),
+  default,
+  default
+);
+```
+
+The toast's own layout rules are weaker than an app's, so a theme's CSS for its parts wins over them.
+
 ### Methods
 
 - `control(message: string, title: string, config: Partial<NbToastrConfig>): NbToastRef | undefined` — `show` with the `control` status.
@@ -512,7 +550,8 @@ or `duration`; `success()` and the other statuses' methods take them too
 
 A toast, as `NbToastrService` shows it. A `danger` or `warning` toast is a live `alert`, announced at once; the
 others are a polite `status`. Its auto-dismiss timer pauses while the focus is in it, an action runs, or (with
-`pauseOnHover`) the pointer is over it.
+`pauseOnHover`) the pointer is over it. The theme lays it out: its width, where its message and actions go, and how
+it comes and goes; its own layout rules are weaker than an app's CSS.
 
 ### Outputs
 
@@ -520,6 +559,7 @@ others are a polite `status`. Its auto-dismiss timer pauses while the focus is i
 
 ### Properties
 
+- `hasIcon`: `Signal<boolean>` — Whether the toast shows an icon: unless `hasIcon` is off, or its icon is `''` or a config without a name.
 - `ref`: `NbToastRef` — The toast's ref, which actions get; set by its container.
 
 ### Methods
@@ -533,11 +573,27 @@ others are a polite `status`. Its auto-dismiss timer pauses while the focus is i
 
 ### Theme variables
 
+- `toastr-width`: `27.125rem`
+- `toastr-min-width`: `0`
+- `toastr-max-width`: `100%`
+- `toastr-margin`: `0.5rem`
+- `toastr-small-min-width`: `0`, following `toastr-min-width`
+- `toastr-small-margin`: `0.5rem`, following `toastr-margin`
+- `toastr-message-position`: `auto`
+- `toastr-actions-position`: `bottom`
+- `toastr-animation`: `slide`
 - `toastr-border-style`: `solid`
 - `toastr-border-width`: `1px`
 - `toastr-border-radius`: `0.25rem`, following `border-radius`
 - `toastr-padding`: `1rem`
-- `toastr-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
+- `toastr-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
+- `toastr-icon-size`: `1.5rem`
+- `toastr-icon-container-size`: `2.5rem`
+- `toastr-icon-gap`: `1.25rem`
+- `toastr-enter-animation-duration`: `100ms`
+- `toastr-enter-animation-timing-function`: `linear`
+- `toastr-leave-animation-duration`: `100ms`
+- `toastr-leave-animation-timing-function`: `linear`
 - `toastr-text-font-family`: `Inter, sans-serif`, following `text-paragraph-2-font-family`
 - `toastr-text-font-size`: `0.8125rem`, following `text-paragraph-2-font-size`
 - `toastr-text-font-weight`: `400`, following `text-paragraph-2-font-weight`
@@ -608,11 +664,11 @@ A toast's options: the app's defaults from `provideNbToastr()`, which `NbToastrS
 - `destroyByClick`: `boolean` — A click on the toast closes it.
 - `duplicatesBehaviour`: `NbDuplicateToastBehaviour` — What `preventDuplicates` compares a toast with: the previous toast, or all the visible ones.
 - `duration`: `number` — How long the toast stays, in ms. `0` keeps it until it's closed by a click, the close button or an action.
-- `hasIcon`: `boolean` — Has no effect at present: the toast shows its `icon` whenever there is one, and `icon: ''` leaves it out.
+- `hasIcon`: `boolean` — Shows the toast's icon; `false` leaves it out, as `icon: ''` does, and lays the toast out without it.
 - `icon`: `string | NbIconConfig` — A custom icon, by name or config. By default the status's icon, from `statusIcons` or the built-in ones; `''` for none.
 - `limit`: `number` — How many toasts a position shows at once; the oldest goes when a new one exceeds it. Unlimited by default.
 - `pauseOnHover`: `boolean` — Pauses the auto-dismiss timer while the pointer is over the toast. The full duration starts again once the pointer leaves.
-- `position`: `NbGlobalPosition` — Where on the screen the toast appears.
+- `position`: `NbGlobalPosition` — Where on the screen the toast appears: at a corner, or centred at the top or the bottom (`top-center`, `bottom-center`). Toasts in one place stack, the newest nearest the screen's edge.
 - `preventDuplicates`: `boolean` — Drops a toast with the same title, message and status as the one `duplicatesBehaviour` compares it with; `show` then returns `undefined`.
 - `status`: `NbComponentOrCustomStatus` — The colour and icon of the toast. A `danger` or `warning` toast is announced as an alert, the others politely.
 - `statusIcons`: `Partial<Record<NbComponentStatus, string | NbIconConfig>>` — Replaces the built-in status icons for the statuses it lists, unless a toast sets its own `icon`.

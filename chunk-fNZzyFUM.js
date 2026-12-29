@@ -1,0 +1,1 @@
+var e=[{path:`toc-showcase.component`,loadComponent:()=>import(`./chunk-D2j8iBV8.js`).then(o=>o.TocShowcaseComponent)}];export{e as TOC_ROUTES};

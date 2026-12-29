@@ -37,6 +37,30 @@
     <loc>https://liquid-js.github.io/lyra/docs/guides/server-deployment/</loc>
   </url>
   <url>
+    <loc>https://liquid-js.github.io/lyra/docs/guides/native-apps/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/docs/guides/platform-looks/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/docs/guides/ios-look/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/docs/guides/android-look/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/docs/guides/macos-look/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/docs/guides/windows-look/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/docs/guides/gnome-look/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/docs/guides/kde-look/</loc>
+  </url>
+  <url>
     <loc>https://liquid-js.github.io/lyra/docs/migration/general-instructions/</loc>
   </url>
   <url>
@@ -236,6 +260,15 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/forms/validation/examples/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/components/forms/form-layout/overview/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/components/forms/form-layout/theme/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/components/forms/form-layout/examples/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/components/forms/file-drop/overview/</loc>
@@ -722,6 +755,9 @@
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/theme/customization/component-defaults/</loc>
+  </url>
+  <url>
+    <loc>https://liquid-js.github.io/lyra/theme/customization/override-component-styles/</loc>
   </url>
   <url>
     <loc>https://liquid-js.github.io/lyra/theme/customization/css-custom-properties/</loc>

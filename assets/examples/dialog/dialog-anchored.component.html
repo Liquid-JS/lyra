@@ -1,0 +1,14 @@
+<div class="example-items-rows">
+    @for (item of items(); track item) {
+    <button nbButton
+        ghost
+        (click)="remove(item, $event)">Remove {{ item }}</button>
+    } @empty {
+    <p>The cart is empty.</p>
+    }
+    <button nbButton
+        outline
+        status="danger"
+        [disabled]="!items().length"
+        (click)="empty($event)">Empty cart</button>
+</div>

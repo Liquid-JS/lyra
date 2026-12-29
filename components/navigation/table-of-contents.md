@@ -126,14 +126,14 @@ above it. Before any heading's turn the first section is current. Its link has `
 - `toc-text-font-weight`: `400`, following `text-paragraph-2-font-weight`
 - `toc-text-line-height`: `1.125rem`, following `text-paragraph-2-line-height`
 - `toc-text-color`: `#8f9bb3`, following `text-hint-color`
-- `toc-item-padding`: `0.25rem,0.75rem`
+- `toc-item-padding`: `0.25rem 0.75rem`
 - `toc-item-indent`: `0.75rem`
 - `toc-border-width`: `0.125rem`
 - `toc-border-color`: `#edf1f7`, following `divider-color`
 - `toc-hover-text-color`: `#5c89e4`, following `link-text-hover-color`
 - `toc-focus-text-color`: `#222b45`, following `text-basic-color`
-- `toc-active-text-color`: `#3469d1`, following `text-primary-color`
-- `toc-active-border-color`: `#3469d1`, following `color-primary-default`
+- `toc-selected-text-color`: `#3469d1`, following `text-primary-color`
+- `toc-selected-border-color`: `#3469d1`, following `color-primary-default`
 - `toc-outline-width`: `0.375rem`, following `outline-width`
 - `toc-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `toc-border-radius`: `0.25rem`, following `border-radius`

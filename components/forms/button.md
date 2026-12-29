@@ -169,7 +169,8 @@ and `hero`, with a gradient and a glow:
 
 A theme turns the gradient with `button-hero-gradient-direction`, a side or an angle, e.g. `300deg`, which may name
 the colour space to mix in, e.g. `to right in oklch`, and moves the point where its colours mix half and half with
-`button-hero-gradient-midpoint`, e.g. `67%`. Hero tags follow them.
+`button-hero-gradient-midpoint`, e.g. `67%`. Hero selects and tags follow them, and the hero button's colours,
+text shadow, bevel, glow and shadow.
 
 The shapes combine with the other properties:
 
@@ -267,7 +268,7 @@ A `fullWidth` button fills its container:
 ```
 
 An icon at the start or the end of the content gets its spacing from the text, and a button with an icon alone is
-padded for it:
+square, as wide as the size's controls are tall, with the icon in the middle:
 
 ### Example: Icon Button
 
@@ -384,7 +385,7 @@ export class ButtonLoadingComponent {
 - `shape`: `NbComponentShape | undefined` — Button shape: `rectangle`, `semi-round` or `round`. Unset, it follows the app's default, or `rectangle`.
 - `size`: `NbComponentSize | undefined` — Button size: `tiny`, `small`, `medium`, `large` or `giant`. Unset, it follows the app's default, or `medium`.
 - `status`: `NbComponentOrCustomStatus` — Button status: `basic` (default), `primary`, `info`, `success`, `warning`, `danger`, `control` or a custom one.
-- `tabIndex`: `number | undefined` — Tabindex of the button, e.g. `tabIndex="-1"`, as a select's.
+- `tabIndex`: `number | undefined` — Tabindex of the button, e.g. `tabIndex="-1"`, as a select's. A plain `tabindex` attribute counts too.
 
 ### Properties
 
@@ -400,11 +401,22 @@ export class ButtonLoadingComponent {
 
 ### Theme variables
 
+- `control-tiny-height`: `calc(1.375rem + 2px)`, following `input-tiny-text-line-height`
+- `control-small-height`: `calc(1.875rem + 2px)`, following `input-small-text-line-height`
+- `control-medium-height`: `calc(2.375rem + 2px)`, following `input-medium-text-line-height`
+- `control-large-height`: `calc(2.875rem + 2px)`, following `input-large-text-line-height`
+- `control-giant-height`: `calc(3.375rem + 2px)`, following `input-giant-text-line-height`
+- `control-tiny-inset`: `0.6875rem`
+- `control-small-inset`: `0.9375rem`
+- `control-medium-inset`: `1.1875rem`
+- `control-large-inset`: `1.1875rem`
+- `control-giant-inset`: `1.4375rem`
 - `button-cursor`: `pointer`
 - `button-outline-width`: `0.375rem`, following `outline-width`
 - `button-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `button-text-font-family`: `Inter, sans-serif`, following `text-button-font-family`
 - `button-text-font-weight`: `700`, following `text-button-font-weight`
+- `button-text-transform`: `uppercase`
 - `button-disabled-cursor`: `default`
 - `button-loading-cursor`: `progress`
 - `button-spinner-border-width`: `0.125rem`
@@ -438,17 +450,17 @@ export class ButtonLoadingComponent {
 - `button-round-border-radius`: `100rem`
 - `button-filled-border-style`: `solid`
 - `button-filled-border-width`: `0.0625rem`
-- `button-filled-text-transform`: `uppercase`
+- `button-filled-text-transform`: `uppercase`, following `button-text-transform`
 - `button-filled-tiny-padding`: `0.625rem`, following `control-tiny-inset`
-- `icon-button-filled-tiny-padding`: `0.4375rem,0.3125rem`
+- `icon-button-filled-tiny-padding`: `calc(-0.4375rem + calc(calc(1.375rem + 2px) * 0.5))`, following `control-tiny-height`
 - `button-filled-small-padding`: `0.875rem`, following `control-small-inset`
-- `icon-button-filled-small-padding`: `0.5625rem,0.4375rem`
+- `icon-button-filled-small-padding`: `calc(-0.5625rem + calc(calc(1.875rem + 2px) * 0.5))`, following `control-small-height`
 - `button-filled-medium-padding`: `1.125rem`, following `control-medium-inset`
-- `icon-button-filled-medium-padding`: `0.6875rem,0.5625rem`
+- `icon-button-filled-medium-padding`: `calc(-0.6875rem + calc(calc(2.375rem + 2px) * 0.5))`, following `control-medium-height`
 - `button-filled-large-padding`: `1.125rem`, following `control-large-inset`
-- `icon-button-filled-large-padding`: `0.8125rem,0.6875rem`
+- `icon-button-filled-large-padding`: `calc(-0.8125rem + calc(calc(2.875rem + 2px) * 0.5))`, following `control-large-height`
 - `button-filled-giant-padding`: `1.375rem`, following `control-giant-inset`
-- `icon-button-filled-giant-padding`: `1.0625rem,0.9375rem`
+- `icon-button-filled-giant-padding`: `calc(-0.8125rem + calc(calc(3.375rem + 2px) * 0.5))`, following `control-giant-height`
 - `button-filled-basic-background-color`: `#edf1f7`, following `color-basic-default`
 - `button-filled-basic-border-color`: `#edf1f7`, following `color-basic-default-border`
 - `button-filled-basic-text-color`: `#222b45`, following `color-basic-800`
@@ -535,18 +547,19 @@ export class ButtonLoadingComponent {
 - `button-filled-control-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `button-outline-border-style`: `solid`
 - `button-outline-border-width`: `0.0625rem`
-- `button-outline-text-transform`: `uppercase`
-- `button-outline-focus-inset-shadow-length`: `0,0,0,100vmax`
+- `button-outline-text-transform`: `uppercase`, following `button-text-transform`
+- `button-outline-focus-inset-shadow-length`: `0 0 0 100vmax`
+- `button-outline-focus-inset-shadow-color`: `rgba(143, 155, 179, 0.16)`, following `button-outline-color`
 - `button-outline-tiny-padding`: `0.625rem`, following `control-tiny-inset`
-- `icon-button-outline-tiny-padding`: `0.4375rem,0.3125rem`
+- `icon-button-outline-tiny-padding`: `calc(-0.4375rem + calc(calc(1.375rem + 2px) * 0.5))`, following `control-tiny-height`
 - `button-outline-small-padding`: `0.875rem`, following `control-small-inset`
-- `icon-button-outline-small-padding`: `0.5625rem,0.4375rem`
+- `icon-button-outline-small-padding`: `calc(-0.5625rem + calc(calc(1.875rem + 2px) * 0.5))`, following `control-small-height`
 - `button-outline-medium-padding`: `1.125rem`, following `control-medium-inset`
-- `icon-button-outline-medium-padding`: `0.6875rem,0.5625rem`
+- `icon-button-outline-medium-padding`: `calc(-0.6875rem + calc(calc(2.375rem + 2px) * 0.5))`, following `control-medium-height`
 - `button-outline-large-padding`: `1.125rem`, following `control-large-inset`
-- `icon-button-outline-large-padding`: `0.8125rem,0.6875rem`
+- `icon-button-outline-large-padding`: `calc(-0.8125rem + calc(calc(2.875rem + 2px) * 0.5))`, following `control-large-height`
 - `button-outline-giant-padding`: `1.375rem`, following `control-giant-inset`
-- `icon-button-outline-giant-padding`: `1.0625rem,0.9375rem`
+- `icon-button-outline-giant-padding`: `calc(-0.8125rem + calc(calc(3.375rem + 2px) * 0.5))`, following `control-giant-height`
 - `button-outline-basic-background-color`: `rgba(143, 155, 179, 0.08)`, following `color-basic-transparent-default`
 - `button-outline-basic-border-color`: `#8f9bb3`, following `color-basic-transparent-default-border`
 - `button-outline-basic-text-color`: `#222b45`, following `text-basic-color`
@@ -656,18 +669,19 @@ export class ButtonLoadingComponent {
 - `button-ghost-border-color`: `rgba(0, 0, 0, 0)`
 - `button-ghost-border-style`: `solid`
 - `button-ghost-border-width`: `0.0625rem`
-- `button-ghost-text-transform`: `uppercase`
-- `button-ghost-focus-inset-shadow-length`: `0,0,0,100vmax`
+- `button-ghost-text-transform`: `uppercase`, following `button-text-transform`
+- `button-ghost-focus-inset-shadow-length`: `0 0 0 100vmax`
+- `button-ghost-focus-inset-shadow-color`: `rgba(143, 155, 179, 0.16)`, following `button-outline-color`
 - `button-ghost-tiny-padding`: `0.625rem`, following `control-tiny-inset`
-- `icon-button-ghost-tiny-padding`: `0.4375rem,0.3125rem`
+- `icon-button-ghost-tiny-padding`: `calc(-0.4375rem + calc(calc(1.375rem + 2px) * 0.5))`, following `control-tiny-height`
 - `button-ghost-small-padding`: `0.875rem`, following `control-small-inset`
-- `icon-button-ghost-small-padding`: `0.5625rem,0.4375rem`
+- `icon-button-ghost-small-padding`: `calc(-0.5625rem + calc(calc(1.875rem + 2px) * 0.5))`, following `control-small-height`
 - `button-ghost-medium-padding`: `1.125rem`, following `control-medium-inset`
-- `icon-button-ghost-medium-padding`: `0.6875rem,0.5625rem`
+- `icon-button-ghost-medium-padding`: `calc(-0.6875rem + calc(calc(2.375rem + 2px) * 0.5))`, following `control-medium-height`
 - `button-ghost-large-padding`: `1.125rem`, following `control-large-inset`
-- `icon-button-ghost-large-padding`: `0.8125rem,0.6875rem`
+- `icon-button-ghost-large-padding`: `calc(-0.8125rem + calc(calc(2.875rem + 2px) * 0.5))`, following `control-large-height`
 - `button-ghost-giant-padding`: `1.375rem`, following `control-giant-inset`
-- `icon-button-ghost-giant-padding`: `1.0625rem,0.9375rem`
+- `icon-button-ghost-giant-padding`: `calc(-0.8125rem + calc(calc(3.375rem + 2px) * 0.5))`, following `control-giant-height`
 - `button-ghost-basic-text-color`: `#222b45`, following `text-basic-color`
 - `button-ghost-basic-focus-background-color`: `rgba(143, 155, 179, 0.16)`, following `color-basic-transparent-200`
 - `button-ghost-basic-focus-border-color`: `rgba(143, 155, 179, 0.4)`, following `color-basic-transparent-500`
@@ -762,22 +776,22 @@ export class ButtonLoadingComponent {
 - `button-hero-border-color`: `rgba(0, 0, 0, 0)`
 - `button-hero-border-style`: `solid`
 - `button-hero-border-width`: `0`
-- `button-hero-text-transform`: `uppercase`
+- `button-hero-text-transform`: `uppercase`, following `button-text-transform`
 - `button-hero-tiny-padding`: `0.6875rem`, following `control-tiny-inset`
-- `icon-button-hero-tiny-padding`: `0.5rem,0.375rem`
+- `icon-button-hero-tiny-padding`: `calc(-0.375rem + calc(calc(1.375rem + 2px) * 0.5) + calc(0 * -1))`, following `control-tiny-height`
 - `button-hero-small-padding`: `0.9375rem`, following `control-small-inset`
-- `icon-button-hero-small-padding`: `0.5625rem,0.5rem`
+- `icon-button-hero-small-padding`: `calc(-0.5rem + calc(calc(1.875rem + 2px) * 0.5) + calc(0 * -1))`, following `control-small-height`
 - `button-hero-medium-padding`: `1.1875rem`, following `control-medium-inset`
-- `icon-button-hero-medium-padding`: `0.75rem,0.625rem`
+- `icon-button-hero-medium-padding`: `calc(-0.625rem + calc(calc(2.375rem + 2px) * 0.5) + calc(0 * -1))`, following `control-medium-height`
 - `button-hero-large-padding`: `1.1875rem`, following `control-large-inset`
-- `icon-button-hero-large-padding`: `0.875rem,0.75rem`
+- `icon-button-hero-large-padding`: `calc(-0.75rem + calc(calc(2.875rem + 2px) * 0.5) + calc(0 * -1))`, following `control-large-height`
 - `button-hero-giant-padding`: `1.4375rem`, following `control-giant-inset`
-- `icon-button-hero-giant-padding`: `1.0625rem,1rem`
-- `button-hero-shadow`: `0,0,rgba(0, 0, 0, 0)`
-- `button-hero-text-shadow`: `0,0.5rem,1rem,0,rgba(44, 51, 73, 0.1)`, following `shadow`
-- `button-hero-bevel-size`: `0,0,0,0`
-- `button-hero-glow-size`: `0,0,0,0`
-- `button-hero-gradient-direction`: `to,right`
+- `icon-button-hero-giant-padding`: `calc(-0.75rem + calc(calc(3.375rem + 2px) * 0.5) + calc(0 * -1))`, following `control-giant-height`
+- `button-hero-shadow`: `0 0 rgba(0, 0, 0, 0)`
+- `button-hero-text-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
+- `button-hero-bevel-size`: `0 0 0 0`
+- `button-hero-glow-size`: `0 0 0 0`
+- `button-hero-gradient-direction`: `to right`
 - `button-hero-gradient-midpoint`: `50%`
 - `button-hero-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `button-hero-outline-width`: `0.375rem`, following `outline-width`

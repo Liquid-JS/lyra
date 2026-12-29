@@ -115,17 +115,17 @@ page, and the focus with it.
 
 - `page-indicator-gap`: `0`
 - `page-indicator-dot-size`: `0.5rem`
-- `page-indicator-dot-padding`: `0,0.5rem`
-- `page-indicator-active-dot-width`: `1.5rem`
+- `page-indicator-dot-padding`: `0 0.5rem`
+- `page-indicator-selected-dot-width`: `1.5rem`
 - `page-indicator-dot-color`: `rgba(143, 155, 179, 0.4)`, following `color-basic-transparent-500`
 - `page-indicator-dot-hover-color`: `rgba(143, 155, 179, 0.48)`, following `color-basic-transparent-600`
-- `page-indicator-basic-active-color`: `#edf1f7`, following `color-basic-default`
-- `page-indicator-primary-active-color`: `#3469d1`, following `color-primary-default`
-- `page-indicator-success-active-color`: `#03ce86`, following `color-success-default`
-- `page-indicator-info-active-color`: `#0095ff`, following `color-info-default`
-- `page-indicator-warning-active-color`: `#ffaa00`, following `color-warning-default`
-- `page-indicator-danger-active-color`: `#ff3d71`, following `color-danger-default`
-- `page-indicator-control-active-color`: `#ffffff`, following `color-control-default`
+- `page-indicator-basic-selected-color`: `#edf1f7`, following `color-basic-default`
+- `page-indicator-primary-selected-color`: `#3469d1`, following `color-primary-default`
+- `page-indicator-success-selected-color`: `#03ce86`, following `color-success-default`
+- `page-indicator-info-selected-color`: `#0095ff`, following `color-info-default`
+- `page-indicator-warning-selected-color`: `#ffaa00`, following `color-warning-default`
+- `page-indicator-danger-selected-color`: `#ff3d71`, following `color-danger-default`
+- `page-indicator-control-selected-color`: `#ffffff`, following `color-control-default`
 - `page-indicator-outline-width`: `0.375rem`, following `outline-width`
 - `page-indicator-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `page-indicator-animation-duration`: `0.2s`

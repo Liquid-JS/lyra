@@ -1,0 +1,1 @@
+import{t}from"./chunk-CC8mTYvx.js";export{t as TABSET_ROUTES};

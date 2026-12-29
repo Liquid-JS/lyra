@@ -299,23 +299,23 @@ do; the others, e.g. a user's picture, stay:
 - `actions-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `actions-tiny-height`: `1rem`
 - `actions-tiny-icon-height`: `1rem`, following `actions-tiny-height`
-- `actions-tiny-padding`: `0,1.25rem`
+- `actions-tiny-padding`: `0 1.25rem`
 - `actions-tiny-text-font-size`: `0.625rem`, following `text-button-tiny-font-size`
 - `actions-small-height`: `1.5rem`
 - `actions-small-icon-height`: `1.5rem`, following `actions-small-height`
-- `actions-small-padding`: `0,1.25rem`
+- `actions-small-padding`: `0 1.25rem`
 - `actions-small-text-font-size`: `0.75rem`, following `text-button-small-font-size`
 - `actions-medium-height`: `2.25rem`
 - `actions-medium-icon-height`: `2.25rem`, following `actions-medium-height`
-- `actions-medium-padding`: `0,1.25rem`
+- `actions-medium-padding`: `0 1.25rem`
 - `actions-medium-text-font-size`: `0.875rem`, following `text-button-medium-font-size`
 - `actions-large-height`: `3.5rem`
 - `actions-large-icon-height`: `3.5rem`, following `actions-large-height`
-- `actions-large-padding`: `0,1.25rem`
+- `actions-large-padding`: `0 1.25rem`
 - `actions-large-text-font-size`: `1rem`, following `text-button-large-font-size`
 - `actions-giant-height`: `4rem`
 - `actions-giant-icon-height`: `4rem`, following `actions-giant-height`
-- `actions-giant-padding`: `0,1.25rem`
+- `actions-giant-padding`: `0 1.25rem`
 - `actions-giant-text-font-size`: `1.125rem`, following `text-button-giant-font-size`
 
 ## NbActionComponent

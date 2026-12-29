@@ -93,7 +93,8 @@ export const appState = declareStorage<AppState>('app-state', {
 
 On the server, stored signals work but nothing is kept: each request renders with the defaults, and a value set while
 it renders lasts only in its signal. In a browser without IndexedDB, values are kept in memory for as long as the page
-is open. `backend` swaps in another store.
+is open. Where the browser has IndexedDB but denies it, e.g. in a third-party frame, signals keep their defaults with the
+failure in `error()`, and the storage's promises reject. `backend` swaps in another store.
 
 A web worker reads and writes the same values with `NbIndexedDbStore`, which has no Angular dependency:
 

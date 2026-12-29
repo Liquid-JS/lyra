@@ -712,7 +712,8 @@ export class ScrollDialogComponent {
 </nb-card>
 ```
 
-`autoFocus` - focuses the dialog's first focusable element once it opens. Default is true. Without it a modal
+`autoFocus` - focuses the dialog's first focusable element once it opens, or the one marked `cdkFocusInitial`, e.g.
+the Cancel button of a dialog that deletes something. Default is true. Without it a modal
 dialog takes the focus itself, e.g. so a phone doesn't open its keyboard for a field, and Tab goes to its first
 element; either way the focus stays in it while it's open, and returns to the element that opened it when it
 closes. A dialog without a backdrop, e.g. a notice, leaves the focus where it is without it.
@@ -897,17 +898,28 @@ export class DialogPositionComponent {
 
 `sheet` - a sheet along the bottom of the screen, as a phone's: a card's details under the thumb, as wide as the
 screen up to 36rem, flush with the bottom. It slides up as it opens and back down as it closes, rather than fading.
-One that `closeOnBackdropClick` closes is swiped down to close too, once its content is scrolled to the top.
+One that `closeOnBackdropClick` closes is swiped down to close too, once its content is scrolled to the top. The
+page dims under it by the theme's `dialog-sheet-backdrop-background-color`, the dialogs' backdrop colour unless set.
+`sheetOffset` floats it that far from the screen's sides and bottom with all its corners round, as iOS's sheets, and
+`sheetHandle` shows a drag handle at its top, as Android's.
 ```ts
 this.dialogService.open(DetailsComponent, { sheet: true, closeOnBackdropClick: true })
 ```
 
 `fullScreen` - the dialog over the whole window, e.g. a step that takes a phone's whole attention, its content
 filling it with square corners. The content keeps clear of a phone's notch and home bar itself, e.g. with
-`padding-top: env(safe-area-inset-top)`.
+`padding-top: env(safe-area-inset-top)`, or `fullScreenSafeArea` pads it clear of them, its colour reaching the
+screen's edges and a card's own padding sharing their space.
 ```ts
-this.dialogService.open(RecordingComponent, { fullScreen: true, closeOnBackdropClick: false })
+this.dialogService.open(RecordingComponent, { fullScreen: true, fullScreenSafeArea: true, closeOnBackdropClick: false })
 ```
+
+### Motion
+
+The pane fades in from `dialog-hidden-transform`, a slight scale, and out to it, over the times and curves of the
+`dialog-enter-animation-*` and `dialog-leave-animation-*` theme variables; a sheet slides as `dialog-sheet-*` set,
+over a time that suits its height while it's `auto`. Set a duration to `0` to give the pane an animation of the app's
+own instead. With reduced motion, the pane doesn't move.
 
 ### Confirm dialog
 
@@ -977,13 +989,239 @@ export class DialogConfirmComponent {
 }
 ```
 
-Set the default button texts and status, e.g. to translate them, with `provideNbConfirmDialog`.
+Its buttons follow the options, as each platform lays them out: `buttonOrder` puts the confirm button first,
+`buttonLayout` shares the width between them (`fill`) or stacks them (`stack`), `confirmAppearance`,
+`cancelAppearance` and `cancelStatus` style each, e.g. as text buttons, and `focusedButton` gives the confirm
+button the focus, so Enter presses it. `icon` shows an icon before the title.
+
+### Example: Confirm buttons
+
+`dialog/dialog-confirm-buttons.component.ts`:
+
+```ts
+import { Component, inject, signal } from '@angular/core'
+import { NbButtonComponent, NbConfirmDialogOptions, NbDialogService } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-dialog-confirm-buttons',
+    templateUrl: './dialog-confirm-buttons.component.html',
+    imports: [NbButtonComponent]
+})
+export class DialogConfirmButtonsComponent {
+    private readonly dialogService = inject(NbDialogService)
+
+    readonly answer = signal('')
+
+    private readonly question: NbConfirmDialogOptions = {
+        title: 'Delete the project?',
+        message: 'Its 12 tasks are deleted too. This can\'t be undone.',
+        confirmText: 'Delete',
+        status: 'danger'
+    }
+
+    // Stacked full-width buttons, the confirming one on top, as phone apps lay them out.
+    stacked() {
+        void this.ask({ buttonLayout: 'stack', buttonOrder: 'confirm-first', cancelAppearance: 'ghost' })
+    }
+
+    // Buttons sharing the width, the confirming one first, as some desktops order them.
+    filled() {
+        void this.ask({ buttonLayout: 'fill', buttonOrder: 'confirm-first' })
+    }
+
+    // Text buttons at the end, the confirming one focused.
+    text() {
+        void this.ask({ confirmAppearance: 'ghost', cancelAppearance: 'ghost', cancelStatus: 'primary', focusedButton: 'confirm' })
+    }
+
+    // A warning icon before the title, the buttons left as they are.
+    withIcon() {
+        void this.ask({ icon: { icon: 'alert-triangle-outline', status: 'warning' }, status: 'basic', confirmAppearance: 'outline' })
+    }
+
+    private async ask(options: Partial<NbConfirmDialogOptions>) {
+        const confirmed = await this.dialogService.confirm({ ...this.question, ...options })
+        this.answer.set(confirmed ? 'Deleted' : 'Kept')
+    }
+}
+```
+
+`dialog/dialog-confirm-buttons.component.html`:
+
+```html
+<div class="example-items-rows">
+    <button nbButton
+        outline
+        (click)="stacked()">Stacked</button>
+    <button nbButton
+        outline
+        (click)="filled()">Sharing the width</button>
+    <button nbButton
+        outline
+        (click)="text()">Text buttons</button>
+    <button nbButton
+        outline
+        (click)="withIcon()">With an icon</button>
+</div>
+@if (answer(); as answer) {
+<p>{{ answer }}</p>
+}
+```
+
+`destructive: true` marks an action that destroys something, e.g. deleting: the confirm button takes the
+`destructiveStatus` of `provideNbConfirmDialog` (`danger` unless set; a platform look's may differ, e.g. Windows draws
+it in the accent), and `focusedButton: 'auto'` focuses Cancel for it, so Enter doesn't destroy anything by mistake,
+and the confirm button otherwise. `focusedButton: 'none'` focuses the dialog itself, so Enter presses neither. The
+focused button has the `response-default` class, which a theme may tint as its platform's default button.
+
+Set their defaults, e.g. a platform's button order, or the button texts to translate them, with
+`provideNbConfirmDialog`:
+```ts
+provideNbConfirmDialog({ buttonOrder: 'confirm-first', buttonLayout: 'fill', focusedButton: 'auto' })
+```
+
+### Questions
+
+`ask` asks a question with any number of responses, e.g. "Save", "Don't save" and "Cancel", and resolves to the
+value of the one chosen, or `undefined` when the dialog closes otherwise, e.g. with Escape. Each response has a
+`role`: `confirm` carries out what the dialog asks, `destructive` does so by destroying something, `cancel` leaves
+things as they were, and `other` is any other choice. The roles place the buttons: with `confirm-first`, the
+confirming response (the first `confirm` one, or else the first `destructive` one), then the others as given, then
+Cancel; `cancel-first` is the reverse. They style them too, by the `provideNbConfirmDialog` options: the confirming
+button takes `confirmAppearance`, the others `cancelAppearance`; a `confirm` response takes `status`, a `destructive`
+one `destructiveStatus`, the others `cancelStatus`, unless a response gives its own. A response's `action` runs
+before it resolves, as `confirm`'s does. Each button has the `response-<role>` class, e.g. `response-cancel`.
+`stackFrom` stacks the buttons once there are at least that many, as an iOS or macOS alert stacks three or more: the
+confirming one on top, Cancel at the bottom, whatever `buttonOrder` says; with fewer, `buttonLayout` applies.
+
+### Example: Questions
+
+`dialog/dialog-ask.component.ts`:
+
+```ts
+import { Component, inject, signal } from '@angular/core'
+import { NbButtonComponent, NbDialogService } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-dialog-ask',
+    templateUrl: './dialog-ask.component.html',
+    imports: [NbButtonComponent]
+})
+export class DialogAskComponent {
+    private readonly dialogService = inject(NbDialogService)
+
+    readonly answer = signal('')
+
+    async close() {
+        const answer = await this.dialogService.ask({
+            title: 'Save the changes to "Quarterly report"?',
+            message: 'Your changes will be lost if you don\'t save them.',
+            responses: [
+                // Stands in for a request.
+                { value: 'saved', text: 'Save', role: 'confirm', action: () => new Promise((resolve) => setTimeout(resolve, 1000)) },
+                { value: 'discarded', text: 'Don\'t save', role: 'destructive' },
+                { value: 'kept open', text: 'Cancel', role: 'cancel' }
+            ]
+        })
+        this.answer.set(answer ? `The report was ${answer}.` : 'The question was dismissed.')
+    }
+}
+```
+
+`dialog/dialog-ask.component.html`:
+
+```html
+<button nbButton
+    (click)="close()">Close report</button>
+@if (answer(); as answer) {
+<p>{{ answer }}</p>
+}
+```
+
+### Anchored dialogs
+
+`anchor` is the element a dialog is about, usually the button that opened it. The dialog shows by it as a modal
+popover, at `anchorPlacement` (`bottom` unless set) or another side where that doesn't fit, e.g. a small confirmation
+by its button; a click beside it closes it, and `confirm` and `ask` resolve to `undefined` then. `anchored: false`,
+e.g. in `provideNbDialog`, shows it as any other dialog, and a `sheet` or `fullScreen` dialog shows as such all the
+same, e.g. on a phone. Either way the focus returns to the anchor as the dialog closes, and the dialog grows from it
+as it opens. The theme's `dialog-anchored-*` variables set the space between them, the arrow that points at the
+anchor (none unless set) and the backdrop (see-through unless set).
+```ts
+this.dialogService.confirm({ title: 'Empty the cart?', confirmText: 'Empty cart', destructive: true }, { anchor: button })
+```
+
+### Example: Anchored
+
+`dialog/dialog-anchored.component.ts`:
+
+```ts
+import { Component, inject, signal } from '@angular/core'
+import { NbButtonComponent, NbDialogService } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-dialog-anchored',
+    templateUrl: './dialog-anchored.component.html',
+    imports: [NbButtonComponent]
+})
+export class DialogAnchoredComponent {
+    private readonly dialogService = inject(NbDialogService)
+
+    readonly items = signal(['Desk lamp', 'Notebook', 'Fountain pen'])
+
+    // The button clicked is the confirmation's anchor.
+    async empty(event: Event) {
+        const button = event.currentTarget as HTMLElement
+        const emptied = await this.dialogService.confirm(
+            { title: 'Empty the cart?', message: 'All items will be removed.', confirmText: 'Empty cart', destructive: true },
+            { anchor: button }
+        )
+        if (emptied) {
+            this.items.set([])
+        }
+    }
+
+    async remove(item: string, event: Event) {
+        const button = event.currentTarget as HTMLElement
+        const removed = await this.dialogService.confirm(
+            { title: `Remove ${item}?`, confirmText: 'Remove', destructive: true },
+            { anchor: button, anchorPlacement: 'end' }
+        )
+        if (removed) {
+            this.items.update((items) => items.filter((i) => i !== item))
+        }
+    }
+}
+```
+
+`dialog/dialog-anchored.component.html`:
+
+```html
+<div class="example-items-rows">
+    @for (item of items(); track item) {
+    <button nbButton
+        ghost
+        (click)="remove(item, $event)">Remove {{ item }}</button>
+    } @empty {
+    <p>The cart is empty.</p>
+    }
+    <button nbButton
+        outline
+        status="danger"
+        [disabled]="!items().length"
+        (click)="empty($event)">Empty cart</button>
+</div>
+```
 
 ### Methods
 
+- `ask(options: NbAskDialogOptions<T>, userConfig: Partial<NbDialogConfig>): Promise<T | undefined>` — Asks a question with any number of responses, e.g. "Save", "Don't save" and "Cancel"; resolves to the `value` of the one chosen, once its `action`, if it has one, completes, or to `undefined` when the dialog closes otherwise, e.g. with Escape, as `confirm` does. Each response's `role` places its button and styles it, following the `provideNbConfirmDialog` options, as `confirm`'s buttons do.
+  - `options`: what it asks, and its responses: an `NbAskDialogOptions`
+  - `userConfig`: the dialog's config, as `open()` takes it, e.g. `{ anchor: button }`
 - `confirm(options: NbConfirmDialogOptions, userConfig: Partial<NbDialogConfig>): Promise<boolean | undefined>` — Asks the user to confirm an action; resolves to `true` once they confirm and `action`, if given, completes, `false` when they press the cancel button, which may be a choice of its own, e.g. "Join the waitlist", or `undefined` when they close it otherwise, e.g. with Escape: either is falsy where only confirming counts.
   - `options`: what it asks, and its buttons: an `NbConfirmDialogOptions`
-  - `userConfig`: the dialog's config, as `open()` takes it, e.g. `{ position: 'top', positionOffset: '6rem' }`
+  - `userConfig`: the dialog's config, as `open()` takes it, e.g. `{ position: 'top', positionOffset: '6rem' }`,
+or `{ anchor: button }` to show it by the button that asks
 - `open(content: Type<T> | TemplateRef<T>, userConfig: Partial<NbDialogConfig<Partial<T> | string>>): NbDialogRef<T, R>` — Opens a dialog with the component or template. `R` is the type of the result the dialog closes with, which `onClose` emits, e.g. `open<EditComponent, Customer>(EditComponent)`.
   - `content`: the component or template the dialog shows
   - `userConfig`: an `NbDialogConfig`'s options over `provideNbDialog()`'s, e.g. its `context`, `position`
@@ -992,6 +1230,25 @@ or `dialogClass`
 ### Theme variables
 
 - `overlay-backdrop-background-color`: `rgba(0, 0, 0, 0.35)`
+- `dialog-sheet-backdrop-background-color`: `rgba(0, 0, 0, 0.35)`, following `overlay-backdrop-background-color`
+- `dialog-sheet-handle-color`: `#8f9bb3`, following `text-hint-color`
+- `dialog-sheet-handle-width`: `2rem`
+- `dialog-sheet-handle-height`: `0.25rem`
+- `dialog-sheet-handle-border-radius`: `0.125rem`
+- `dialog-sheet-handle-margin`: `0.75rem`
+- `dialog-anchored-backdrop-background-color`: `rgba(0, 0, 0, 0)`
+- `dialog-anchored-offset`: `0.5rem`
+- `dialog-anchored-arrow-size`: `0`
+- `overlay-backdrop-transition-duration`: `150ms`
+- `dialog-enter-animation-duration`: `150ms`
+- `dialog-enter-animation-timing-function`: `ease-out`
+- `dialog-leave-animation-duration`: `100ms`
+- `dialog-leave-animation-timing-function`: `ease-in`
+- `dialog-hidden-transform`: `scale(0.96)`
+- `dialog-sheet-enter-animation-duration`: `auto`
+- `dialog-sheet-enter-animation-timing-function`: `cubic-bezier(0.2, 0.8, 0.2, 1)`
+- `dialog-sheet-leave-animation-duration`: `auto`
+- `dialog-sheet-leave-animation-timing-function`: `cubic-bezier(0.4, 0, 1, 1)`
 
 ## NbDialogRef
 
@@ -1015,22 +1272,28 @@ The options of `NbDialogService.open`, and the defaults given to `provideNbDialo
 
 ### Properties
 
+- `anchor`: `Element | ElementRef<Element>` — The element the dialog is about, usually the button that opened it: with `anchored`, the dialog shows by it as a popover, unless it's a `sheet` or `fullScreen`. Either way the focus returns to it as the dialog closes, and the dialog grows from it as it opens.
+- `anchored`: `boolean` — Shows a dialog that has an `anchor` by it, as a modal popover, e.g. a small confirmation by its button; `true` by default. A `sheet` or a `fullScreen` dialog shows as such all the same, e.g. on a phone. A click beside it reaches its backdrop, which is see-through unless the theme's `dialog-anchored-backdrop-background-color` says.
+- `anchorPlacement`: `NbPositionValues` — Where an anchored dialog shows by its anchor: `bottom` (default), `top`, `start`, `end`, or a corner such as `bottom-start`; it moves to another side where it doesn't fit.
 - `ariaDescribedBy`: `string` — Id of the element that describes the dialog, e.g. its message.
 - `ariaLabelledBy`: `string` — Id of the element that names the dialog, usually its title. Without it, the dialog is named by its card's header, or else its first heading.
-- `autoFocus`: `boolean` — Focuses the dialog's first focusable element once it opens; `true` by default. Otherwise a modal dialog takes the focus itself, and one without a backdrop leaves it where it was. A dialog with the focus keeps it while it's open, and returns it where it was when it closes.
+- `autoFocus`: `boolean` — Focuses the dialog's first focusable element, or the one marked `cdkFocusInitial`, once it opens, showing the focus ring only if a click or a tap didn't open it; `true` by default. Otherwise a modal dialog takes the focus itself, and one without a backdrop leaves it where it was. A dialog with the focus keeps it while it's open, and returns it where it was when it closes.
 - `backdropClass`: `string` — Class of the backdrop element.
 - `closeOnBackdropClick`: `boolean` — Closes the dialog with a click on the backdrop; `true` by default.
 - `closeOnEsc`: `boolean` — Closes the dialog with Escape; `true` by default. Either way the dialog takes Escape from what's under it.
 - `closeOnNavigation`: `boolean` — Closes the dialog when a navigation leaves its page, e.g. with the browser's back button; `false` by default. A navigation that only changes the query or fragment, as apps do to keep state in the URL, leaves it open.
 - `context`: `NbComponentContext<D>` — Data for the content: a component's inputs, or what a template gets as `$implicit`.
 - `dialogClass`: `string` — Class of the overlay pane around the dialog.
-- `fullScreen`: `boolean` — Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content filling it with square corners; `position` and `positionOffset` don't apply. The content keeps clear of a phone's notch and home bar itself, e.g. with `env(safe-area-inset-top)`.
+- `fullScreen`: `boolean` — Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content (as for `sheet`) filling it with square corners; `position` and `positionOffset` don't apply. The content keeps clear of a phone's notch and home bar itself, e.g. with `env(safe-area-inset-top)`, unless `fullScreenSafeArea` does it.
+- `fullScreenSafeArea`: `boolean` — Pads a `fullScreen` dialog's content clear of a phone's notch, home bar and rounded corners, as a sheet's is of the home bar: its colour reaches the screen's edges, and its own top and bottom padding shares the space, a card's by the theme's `card-safe-area-overlap` and a component's host that draws the dialog itself by its `--nb-sheet-safe-area-overlap`. The padding replaces the content's own, so a host that draws the dialog pads an element inside it.
 - `hasBackdrop`: `boolean` — Shows a backdrop under the dialog, which makes it modal; `true` by default.
 - `hasScroll`: `boolean` — Lets the page scroll under the dialog; by default it can't.
 - `position`: `NbDialogPosition` — Where the dialog appears: `center` (default), `top`, `bottom`, or a corner such as `bottom-start`; `start` and `end` follow the layout direction.
 - `positionOffset`: `string` — Space between the dialog and the viewport edges it's placed against, e.g. `1rem`.
 - `role`: `'dialog' | 'alertdialog'` — The dialog's ARIA role: `dialog`, or `alertdialog` for one that asks the user to confirm or acknowledge something.
-- `sheet`: `boolean` — Shows the dialog as a sheet along the bottom of the screen, as a phone's: at the bottom whatever its `position`, as wide as the screen up to 36rem, its content's bottom corners square and its end clear of a phone's home bar. With `closeOnBackdropClick`, it's swiped down to close too.
+- `sheet`: `boolean` — Shows the dialog as a sheet along the bottom of the screen, as a phone's: at the bottom whatever its `position`, as wide as the screen up to 36rem, its content's bottom corners square and its end clear of a phone's home bar. The content is what the dialog shows, or the card that a component's template is. Its own bottom padding shares the home bar's space: a card's by the theme's `card-safe-area-overlap`, and a component's host that draws the sheet itself by its `--nb-sheet-safe-area-overlap`, e.g. its bottom padding. A component's own styles on its card win over the sheet's: one that changes the bottom padding of the card or of its last part sets the card's `--nb-sheet-safe-area-overlap` to as much of it as may lie over the home bar, e.g. `0px` for none. With `closeOnBackdropClick`, it's swiped down to close too.
+- `sheetHandle`: `boolean` — Shows a drag handle at the top of a sheet, as Android's sheets have, over room that the content's top padding makes for it, a card's above its own; it pairs with `closeOnBackdropClick`, which lets the sheet be swiped down. The theme's `dialog-sheet-handle-*` variables draw it.
+- `sheetOffset`: `string` — Space between a sheet and the screen's sides and bottom, e.g. `0.5rem`, as iOS's floating sheets have; with it, the sheet's bottom corners keep their radius. A phone's home bar may lie over the space: the content's bottom padding is what's left of it. A zero, e.g. `0px`, keeps the sheet flush, as without one, e.g. over an app's default.
 - `viewContainerRef`: `ViewContainerRef` — Where the attached component should live in Angular's *logical* component tree. This affects what is available for injection and the change detection order for the component instantiated inside of the dialog. This does not affect where the dialog content will be rendered.
 
 ## NbConfirmDialogOptions
@@ -1040,10 +1303,19 @@ What `NbDialogService.confirm` asks, and its buttons.
 ### Properties
 
 - `action`: `() => Promise<unknown> | Observable<unknown>` — Runs when the user confirms. The dialog stays open until it completes, with the confirm button loading and the dialog not dismissable; if it fails, the dialog stays open so the user can retry or cancel, and the error goes to Angular's `ErrorHandler`.
+- `buttonLayout`: `NbConfirmDialogButtonLayout` — How the buttons are laid out: `end`, side by side at the end (default); `fill`, sharing the width, each on a row of its own when they don't fit, the confirming one on top, as stacked; or `stack`, one above the other at full width. Defaults to the `provideNbConfirmDialog` option.
+- `buttonOrder`: `NbConfirmDialogButtonOrder` — Which button comes first: on the start side, or on top when `buttonLayout` stacks them; `cancel-first` (default) or `confirm-first`. Defaults to the `provideNbConfirmDialog` option.
+- `cancelAppearance`: `NbButtonAppearance` — The cancel button's appearance. Defaults to the `provideNbConfirmDialog` option, `outline` unless set.
+- `cancelStatus`: `NbComponentOrCustomStatus` — The cancel button's status. Defaults to the `provideNbConfirmDialog` option, `basic` unless set.
 - `cancelText`: `string` — The cancel button's text. Defaults to the `provideNbConfirmDialog` option, "Cancel" unless set.
+- `confirmAppearance`: `NbButtonAppearance` — The confirm button's appearance, e.g. `ghost` for a text button. Defaults to the `provideNbConfirmDialog` option, or else the app's default for buttons.
 - `confirmText`: `string` — The confirm button's text, e.g. "Delete". Defaults to the `provideNbConfirmDialog` option, "Confirm" unless set.
+- `destructive`: `boolean` — Whether confirming destroys something, e.g. deletes it: the confirm button takes the `destructive` role, so its status is the `provideNbConfirmDialog` option `destructiveStatus` (`danger` unless set) and `focusedButton: 'auto'` focuses Cancel.
+- `focusedButton`: `NbConfirmDialogFocus` — The button that has the focus as the dialog opens, so Enter presses it: `cancel` (default), `confirm`, `auto` (Cancel when confirming is `destructive`, else the confirm button), or `none`, the dialog itself, so Enter presses neither, as the dialog's `autoFocus: false` does. Its button gets the `response-default` class, which a theme may tint as its platform's default button. Defaults to the `provideNbConfirmDialog` option.
+- `icon`: `string | NbIconConfig` — An icon before the title, by name or config, e.g. `{ icon: 'alert-triangle-outline', status: 'warning' }`. Defaults to the `provideNbConfirmDialog` option, none unless set.
 - `message`: `string | TemplateRef<void>` — More about what confirming does: text, or a template for richer content.
-- `status`: `NbComponentOrCustomStatus` — The confirm button's status, e.g. `danger` for a destructive action. Defaults to the `provideNbConfirmDialog` option, `primary` unless set.
+- `stackFrom`: `number` — The number of buttons from which they stack whatever `buttonLayout` says, e.g. `3`, as an iOS alert stacks three or more: the one that confirms on top, then the others, Cancel at the bottom, whatever `buttonOrder` says. With fewer, `buttonLayout` and `buttonOrder` apply; unset, the number never stacks them. Defaults to the `provideNbConfirmDialog` option.
+- `status`: `NbComponentOrCustomStatus` — The confirm button's status, e.g. `danger` for a destructive action. Defaults to the `provideNbConfirmDialog` option, `primary` unless set; with `destructive`, its `destructiveStatus`.
 - `title`: `string` — The question, e.g. "Delete the invoice?".
 
 This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/dialog/

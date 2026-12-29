@@ -1,1 +1,0 @@
-var o=[{path:`user-test.component`,loadComponent:()=>import(`./chunk-Djj_X7Ji.js`).then(e=>e.UserTestComponent)}];export{o as USER_ROUTES};

@@ -819,14 +819,14 @@ button {
 - `stepper-step-text-font-size`: `0.9375rem`, following `text-paragraph-font-size`
 - `stepper-step-text-font-weight`: `400`, following `text-paragraph-font-weight`
 - `stepper-step-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
-- `stepper-step-active-text-color`: `#2955b1`, following `text-primary-active-color`
+- `stepper-step-selected-text-color`: `#2955b1`, following `text-primary-active-color`
 - `stepper-step-completed-text-color`: `#3469d1`, following `text-primary-color`
 - `stepper-step-index-border-color`: `#e4e9f2`, following `border-basic-color-4`
 - `stepper-step-index-border-style`: `solid`
 - `stepper-step-index-border-width`: `1px`
 - `stepper-step-index-border-radius`: `50%`
 - `stepper-step-index-width`: `2rem`
-- `stepper-step-index-active-border-color`: `#2955b1`, following `color-primary-active`
+- `stepper-step-index-selected-border-color`: `#2955b1`, following `color-primary-active`
 - `stepper-step-index-completed-background-color`: `#3469d1`, following `color-primary-default`
 - `stepper-step-index-completed-border-color`: `#3469d1`, following `color-primary-default`
 - `stepper-step-index-completed-text-color`: `#ffffff`, following `text-control-primary-color`
@@ -837,7 +837,7 @@ button {
 - `stepper-vertical-connector-margin`: `1rem`
 - `stepper-vertical-connector-length`: `2rem`
 - `stepper-step-content-padding`: `1.25rem`
-- `stepper-step-content-small-padding`: `1.25rem,0`
+- `stepper-step-content-small-padding`: `1.25rem 0`
 - `stepper-step-outline-width`: `0.375rem`, following `outline-width`
 - `stepper-step-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 

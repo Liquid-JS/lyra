@@ -87,8 +87,8 @@ It's a `separator` for assistive technologies, which skip its content. A plain `
 
 ### Theme variables
 
-- `divider-margin`: `1rem,0`
-- `divider-vertical-margin`: `0,0.75rem`
+- `divider-margin`: `1rem 0`
+- `divider-vertical-margin`: `0 0.75rem`
 - `divider-content-gap`: `1rem`
 - `divider-content-text-color`: `#8f9bb3`, following `text-hint-color`
 - `divider-content-text-font-family`: `Inter, sans-serif`, following `text-caption-font-family`

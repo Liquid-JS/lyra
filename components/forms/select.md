@@ -96,8 +96,9 @@ export class SelectMultipleComponent {
 </nb-card>
 ```
 
-With `chips`, a multiple select shows its selected options as tags. The select keeps its background under the
-pointer while it shows them, as a tag list with an input does, so the tags stay apart from the field:
+With `chips`, a multiple select shows its selected options as tags of its own size, as far from its edges and from
+each other as a tag list with an input of that size shows them, wrapping onto more rows. The select keeps its
+background under the pointer while it shows them, as such a tag list does, so the tags stay apart from the field:
 
 ### Example: Chips
 
@@ -1313,20 +1314,25 @@ export class SelectIconComponent {}
 
 ### Theme variables
 
+- `control-tiny-height`: `calc(1.375rem + 2px)`, following `input-tiny-text-line-height`
+- `control-small-height`: `calc(1.875rem + 2px)`, following `input-small-text-line-height`
+- `control-medium-height`: `calc(2.375rem + 2px)`, following `input-medium-text-line-height`
+- `control-large-height`: `calc(2.875rem + 2px)`, following `input-large-text-line-height`
+- `control-giant-height`: `calc(3.375rem + 2px)`, following `input-giant-text-line-height`
+- `control-tiny-inset`: `0.6875rem`
+- `control-small-inset`: `0.9375rem`
+- `control-medium-inset`: `1.1875rem`
+- `control-large-inset`: `1.1875rem`
+- `control-giant-inset`: `1.4375rem`
 - `select-cursor`: `pointer`
 - `select-disabled-cursor`: `default`
 - `select-ghost-background-color`: `rgba(0, 0, 0, 0)`, following `input-ghost-background-color`
 - `select-ghost-border-color`: `rgba(0, 0, 0, 0)`, following `input-ghost-border-color`
 - `select-tiny-width`: `11.25rem`, following `input-tiny-width`
-- `select-tiny-chips-margin`: `-0.125rem`
 - `select-small-width`: `11.5rem`, following `input-small-width`
-- `select-small-chips-margin`: `0`
 - `select-medium-width`: `13rem`, following `input-medium-width`
-- `select-medium-chips-margin`: `-0.125rem`
 - `select-large-width`: `13rem`, following `input-large-width`
-- `select-large-chips-margin`: `-0.25rem`
 - `select-giant-width`: `15.75rem`, following `input-giant-width`
-- `select-giant-chips-margin`: `-0.375rem`
 - `select-icon-offset`: `2rem`
 - `select-text-font-family`: `Inter, sans-serif`, following `text-subtitle-font-family`
 - `select-placeholder-text-font-family`: `Inter, sans-serif`, following `text-paragraph-font-family`
@@ -1603,106 +1609,126 @@ export class SelectIconComponent {}
 - `select-filled-control-disabled-border-color`: `#f7f9fc`, following `border-basic-color-2`
 - `select-filled-control-disabled-icon-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `select-filled-control-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
+- `select-hero-gradient-direction`: `to right`, following `button-hero-gradient-direction`
+- `select-hero-gradient-midpoint`: `50%`, following `button-hero-gradient-midpoint`
+- `select-hero-text-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `button-hero-text-shadow`
+- `select-hero-bevel-size`: `0 0 0 0`, following `button-hero-bevel-size`
+- `select-hero-glow-size`: `0 0 0 0`, following `button-hero-glow-size`
+- `select-hero-shadow`: `0 0 rgba(0, 0, 0, 0)`, following `button-hero-shadow`
 - `select-hero-tiny-padding`: `calc(0.6875rem - 1px)`, following `control-tiny-inset`
 - `select-hero-small-padding`: `calc(0.9375rem - 1px)`, following `control-small-inset`
 - `select-hero-medium-padding`: `calc(1.1875rem - 1px)`, following `control-medium-inset`
 - `select-hero-large-padding`: `calc(1.1875rem - 1px)`, following `control-large-inset`
 - `select-hero-giant-padding`: `calc(1.4375rem - 1px)`, following `control-giant-inset`
-- `select-hero-basic-left-background-color`: `#f7f9fc`, following `color-basic-200`
-- `select-hero-basic-right-background-color`: `#edf1f7`, following `color-basic-default`
-- `select-hero-basic-icon-color`: `#222b45`, following `color-basic-800`
+- `select-hero-basic-left-background-color`: `#f7f9fc`, following `button-hero-basic-left-background-color`
+- `select-hero-basic-right-background-color`: `#edf1f7`, following `button-hero-basic-right-background-color`
+- `select-hero-basic-icon-color`: `#222b45`, following `select-hero-basic-text-color`
 - `select-hero-basic-text-color`: `#222b45`, following `color-basic-800`
+- `select-hero-basic-bevel-color`: `#8f9bb3`, following `button-hero-basic-bevel-color`
+- `select-hero-basic-glow-color`: `#2e3a59`, following `button-hero-basic-glow-color`
 - `select-hero-basic-placeholder-text-color`: `#8f9bb3`, following `text-hint-color`
-- `select-hero-basic-focus-left-background-color`: `#edf1f7`, following `color-basic-300`
-- `select-hero-basic-focus-right-background-color`: `#e4e9f2`, following `color-basic-400`
+- `select-hero-basic-focus-left-background-color`: `#edf1f7`, following `button-hero-basic-focus-left-background-color`
+- `select-hero-basic-focus-right-background-color`: `#e4e9f2`, following `button-hero-basic-focus-right-background-color`
 - `select-hero-basic-focus-and-hover-left-background-color`: `#ffffff`, following `select-hero-basic-hover-left-background-color`
 - `select-hero-basic-focus-and-hover-right-background-color`: `#f7f9fc`, following `select-hero-basic-hover-right-background-color`
-- `select-hero-basic-hover-left-background-color`: `#ffffff`, following `color-basic-100`
-- `select-hero-basic-hover-right-background-color`: `#f7f9fc`, following `color-basic-hover`
+- `select-hero-basic-hover-left-background-color`: `#ffffff`, following `button-hero-basic-hover-left-background-color`
+- `select-hero-basic-hover-right-background-color`: `#f7f9fc`, following `button-hero-basic-hover-right-background-color`
 - `select-hero-basic-disabled-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `select-hero-basic-disabled-icon-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `select-hero-basic-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
-- `select-hero-primary-left-background-color`: `#5c89e4`, following `color-primary-400`
-- `select-hero-primary-right-background-color`: `#3469d1`, following `color-primary-default`
-- `select-hero-primary-icon-color`: `#ffffff`, following `text-control-primary-color`
-- `select-hero-primary-text-color`: `#ffffff`, following `text-control-primary-color`
-- `select-hero-primary-placeholder-text-color`: `#ffffff`, following `text-control-primary-color`
-- `select-hero-primary-focus-left-background-color`: `#3469d1`, following `color-primary-500`
-- `select-hero-primary-focus-right-background-color`: `#2955b1`, following `color-primary-focus`
+- `select-hero-primary-left-background-color`: `#5c89e4`, following `button-hero-primary-left-background-color`
+- `select-hero-primary-right-background-color`: `#3469d1`, following `button-hero-primary-right-background-color`
+- `select-hero-primary-icon-color`: `#ffffff`, following `select-hero-primary-text-color`
+- `select-hero-primary-text-color`: `#ffffff`, following `button-hero-primary-text-color`
+- `select-hero-primary-bevel-color`: `#2955b1`, following `button-hero-primary-bevel-color`
+- `select-hero-primary-glow-color`: `#1e4396`, following `button-hero-primary-glow-color`
+- `select-hero-primary-placeholder-text-color`: `#ffffff`, following `select-hero-primary-text-color`
+- `select-hero-primary-focus-left-background-color`: `#3469d1`, following `button-hero-primary-focus-left-background-color`
+- `select-hero-primary-focus-right-background-color`: `#2955b1`, following `button-hero-primary-focus-right-background-color`
 - `select-hero-primary-focus-and-hover-left-background-color`: `#a0baf5`, following `select-hero-primary-hover-left-background-color`
 - `select-hero-primary-focus-and-hover-right-background-color`: `#5c89e4`, following `select-hero-primary-hover-right-background-color`
-- `select-hero-primary-hover-left-background-color`: `#a0baf5`, following `color-primary-300`
-- `select-hero-primary-hover-right-background-color`: `#5c89e4`, following `color-primary-hover`
+- `select-hero-primary-hover-left-background-color`: `#a0baf5`, following `button-hero-primary-hover-left-background-color`
+- `select-hero-primary-hover-right-background-color`: `#5c89e4`, following `button-hero-primary-hover-right-background-color`
 - `select-hero-primary-disabled-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `select-hero-primary-disabled-icon-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `select-hero-primary-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
-- `select-hero-success-left-background-color`: `#3ae195`, following `color-success-400`
-- `select-hero-success-right-background-color`: `#03ce86`, following `color-success-default`
-- `select-hero-success-icon-color`: `#ffffff`, following `text-control-success-color`
-- `select-hero-success-text-color`: `#ffffff`, following `text-control-success-color`
-- `select-hero-success-placeholder-text-color`: `#ffffff`, following `text-control-success-color`
-- `select-hero-success-focus-left-background-color`: `#03ce86`, following `color-success-500`
-- `select-hero-success-focus-right-background-color`: `#02b184`, following `color-success-focus`
+- `select-hero-success-left-background-color`: `#3ae195`, following `button-hero-success-left-background-color`
+- `select-hero-success-right-background-color`: `#03ce86`, following `button-hero-success-right-background-color`
+- `select-hero-success-icon-color`: `#ffffff`, following `select-hero-success-text-color`
+- `select-hero-success-text-color`: `#ffffff`, following `button-hero-success-text-color`
+- `select-hero-success-bevel-color`: `#02b184`, following `button-hero-success-bevel-color`
+- `select-hero-success-glow-color`: `#00997a`, following `button-hero-success-glow-color`
+- `select-hero-success-placeholder-text-color`: `#ffffff`, following `select-hero-success-text-color`
+- `select-hero-success-focus-left-background-color`: `#03ce86`, following `button-hero-success-focus-left-background-color`
+- `select-hero-success-focus-right-background-color`: `#02b184`, following `button-hero-success-focus-right-background-color`
 - `select-hero-success-focus-and-hover-left-background-color`: `#8cfac7`, following `select-hero-success-hover-left-background-color`
 - `select-hero-success-focus-and-hover-right-background-color`: `#3ae195`, following `select-hero-success-hover-right-background-color`
-- `select-hero-success-hover-left-background-color`: `#8cfac7`, following `color-success-300`
-- `select-hero-success-hover-right-background-color`: `#3ae195`, following `color-success-hover`
+- `select-hero-success-hover-left-background-color`: `#8cfac7`, following `button-hero-success-hover-left-background-color`
+- `select-hero-success-hover-right-background-color`: `#3ae195`, following `button-hero-success-hover-right-background-color`
 - `select-hero-success-disabled-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `select-hero-success-disabled-icon-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `select-hero-success-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
-- `select-hero-info-left-background-color`: `#42aaff`, following `color-info-400`
-- `select-hero-info-right-background-color`: `#0095ff`, following `color-info-default`
-- `select-hero-info-icon-color`: `#ffffff`, following `text-control-info-color`
-- `select-hero-info-text-color`: `#ffffff`, following `text-control-info-color`
-- `select-hero-info-placeholder-text-color`: `#ffffff`, following `text-control-info-color`
-- `select-hero-info-focus-left-background-color`: `#0095ff`, following `color-info-500`
-- `select-hero-info-focus-right-background-color`: `#006fd6`, following `color-info-focus`
+- `select-hero-info-left-background-color`: `#42aaff`, following `button-hero-info-left-background-color`
+- `select-hero-info-right-background-color`: `#0095ff`, following `button-hero-info-right-background-color`
+- `select-hero-info-icon-color`: `#ffffff`, following `select-hero-info-text-color`
+- `select-hero-info-text-color`: `#ffffff`, following `button-hero-info-text-color`
+- `select-hero-info-bevel-color`: `#006fd6`, following `button-hero-info-bevel-color`
+- `select-hero-info-glow-color`: `#0057c2`, following `button-hero-info-glow-color`
+- `select-hero-info-placeholder-text-color`: `#ffffff`, following `select-hero-info-text-color`
+- `select-hero-info-focus-left-background-color`: `#0095ff`, following `button-hero-info-focus-left-background-color`
+- `select-hero-info-focus-right-background-color`: `#006fd6`, following `button-hero-info-focus-right-background-color`
 - `select-hero-info-focus-and-hover-left-background-color`: `#94cbff`, following `select-hero-info-hover-left-background-color`
 - `select-hero-info-focus-and-hover-right-background-color`: `#42aaff`, following `select-hero-info-hover-right-background-color`
-- `select-hero-info-hover-left-background-color`: `#94cbff`, following `color-info-300`
-- `select-hero-info-hover-right-background-color`: `#42aaff`, following `color-info-hover`
+- `select-hero-info-hover-left-background-color`: `#94cbff`, following `button-hero-info-hover-left-background-color`
+- `select-hero-info-hover-right-background-color`: `#42aaff`, following `button-hero-info-hover-right-background-color`
 - `select-hero-info-disabled-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `select-hero-info-disabled-icon-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `select-hero-info-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
-- `select-hero-warning-left-background-color`: `#ffc94d`, following `color-warning-400`
-- `select-hero-warning-right-background-color`: `#ffaa00`, following `color-warning-default`
-- `select-hero-warning-icon-color`: `#ffffff`, following `text-control-warning-color`
-- `select-hero-warning-text-color`: `#ffffff`, following `text-control-warning-color`
-- `select-hero-warning-placeholder-text-color`: `#ffffff`, following `text-control-warning-color`
-- `select-hero-warning-focus-left-background-color`: `#ffaa00`, following `color-warning-500`
-- `select-hero-warning-focus-right-background-color`: `#db8b00`, following `color-warning-focus`
+- `select-hero-warning-left-background-color`: `#ffc94d`, following `button-hero-warning-left-background-color`
+- `select-hero-warning-right-background-color`: `#ffaa00`, following `button-hero-warning-right-background-color`
+- `select-hero-warning-icon-color`: `#ffffff`, following `select-hero-warning-text-color`
+- `select-hero-warning-text-color`: `#ffffff`, following `button-hero-warning-text-color`
+- `select-hero-warning-bevel-color`: `#db8b00`, following `button-hero-warning-bevel-color`
+- `select-hero-warning-glow-color`: `#b86e00`, following `button-hero-warning-glow-color`
+- `select-hero-warning-placeholder-text-color`: `#ffffff`, following `select-hero-warning-text-color`
+- `select-hero-warning-focus-left-background-color`: `#ffaa00`, following `button-hero-warning-focus-left-background-color`
+- `select-hero-warning-focus-right-background-color`: `#db8b00`, following `button-hero-warning-focus-right-background-color`
 - `select-hero-warning-focus-and-hover-left-background-color`: `#ffe59e`, following `select-hero-warning-hover-left-background-color`
 - `select-hero-warning-focus-and-hover-right-background-color`: `#ffc94d`, following `select-hero-warning-hover-right-background-color`
-- `select-hero-warning-hover-left-background-color`: `#ffe59e`, following `color-warning-300`
-- `select-hero-warning-hover-right-background-color`: `#ffc94d`, following `color-warning-hover`
+- `select-hero-warning-hover-left-background-color`: `#ffe59e`, following `button-hero-warning-hover-left-background-color`
+- `select-hero-warning-hover-right-background-color`: `#ffc94d`, following `button-hero-warning-hover-right-background-color`
 - `select-hero-warning-disabled-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `select-hero-warning-disabled-icon-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `select-hero-warning-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
-- `select-hero-danger-left-background-color`: `#ff708d`, following `color-danger-400`
-- `select-hero-danger-right-background-color`: `#ff3d71`, following `color-danger-default`
-- `select-hero-danger-icon-color`: `#ffffff`, following `text-control-danger-color`
-- `select-hero-danger-text-color`: `#ffffff`, following `text-control-danger-color`
-- `select-hero-danger-placeholder-text-color`: `#ffffff`, following `text-control-danger-color`
-- `select-hero-danger-focus-left-background-color`: `#ff3d71`, following `color-danger-500`
-- `select-hero-danger-focus-right-background-color`: `#db2c66`, following `color-danger-focus`
+- `select-hero-danger-left-background-color`: `#ff708d`, following `button-hero-danger-left-background-color`
+- `select-hero-danger-right-background-color`: `#ff3d71`, following `button-hero-danger-right-background-color`
+- `select-hero-danger-icon-color`: `#ffffff`, following `select-hero-danger-text-color`
+- `select-hero-danger-text-color`: `#ffffff`, following `button-hero-danger-text-color`
+- `select-hero-danger-bevel-color`: `#db2c66`, following `button-hero-danger-bevel-color`
+- `select-hero-danger-glow-color`: `#b81d5b`, following `button-hero-danger-glow-color`
+- `select-hero-danger-placeholder-text-color`: `#ffffff`, following `select-hero-danger-text-color`
+- `select-hero-danger-focus-left-background-color`: `#ff3d71`, following `button-hero-danger-focus-left-background-color`
+- `select-hero-danger-focus-right-background-color`: `#db2c66`, following `button-hero-danger-focus-right-background-color`
 - `select-hero-danger-focus-and-hover-left-background-color`: `#ffa8b4`, following `select-hero-danger-hover-left-background-color`
 - `select-hero-danger-focus-and-hover-right-background-color`: `#ff708d`, following `select-hero-danger-hover-right-background-color`
-- `select-hero-danger-hover-left-background-color`: `#ffa8b4`, following `color-danger-300`
-- `select-hero-danger-hover-right-background-color`: `#ff708d`, following `color-danger-hover`
+- `select-hero-danger-hover-left-background-color`: `#ffa8b4`, following `button-hero-danger-hover-left-background-color`
+- `select-hero-danger-hover-right-background-color`: `#ff708d`, following `button-hero-danger-hover-right-background-color`
 - `select-hero-danger-disabled-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `select-hero-danger-disabled-icon-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `select-hero-danger-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
-- `select-hero-control-left-background-color`: `#ffffff`, following `color-control-default`
-- `select-hero-control-right-background-color`: `#ffffff`, following `color-control-default`
-- `select-hero-control-icon-color`: `#222b45`, following `color-basic-800`
-- `select-hero-control-text-color`: `#222b45`, following `color-basic-800`
+- `select-hero-control-left-background-color`: `#ffffff`, following `button-hero-control-left-background-color`
+- `select-hero-control-right-background-color`: `#ffffff`, following `button-hero-control-right-background-color`
+- `select-hero-control-icon-color`: `#222b45`, following `select-hero-control-text-color`
+- `select-hero-control-text-color`: `#222b45`, following `button-hero-control-text-color`
+- `select-hero-control-bevel-color`: `#8f9bb3`, following `button-hero-control-bevel-color`
+- `select-hero-control-glow-color`: `#2e3a59`, following `button-hero-control-glow-color`
 - `select-hero-control-placeholder-text-color`: `#8f9bb3`, following `text-hint-color`
-- `select-hero-control-focus-left-background-color`: `#f7f9fc`, following `color-basic-200`
-- `select-hero-control-focus-right-background-color`: `#edf1f7`, following `color-control-focus`
+- `select-hero-control-focus-left-background-color`: `#f7f9fc`, following `button-hero-control-focus-left-background-color`
+- `select-hero-control-focus-right-background-color`: `#edf1f7`, following `button-hero-control-focus-right-background-color`
 - `select-hero-control-focus-and-hover-left-background-color`: `#ffffff`, following `select-hero-control-hover-left-background-color`
 - `select-hero-control-focus-and-hover-right-background-color`: `#f7f9fc`, following `select-hero-control-hover-right-background-color`
-- `select-hero-control-hover-left-background-color`: `#ffffff`, following `color-basic-100`
-- `select-hero-control-hover-right-background-color`: `#f7f9fc`, following `color-control-hover`
+- `select-hero-control-hover-left-background-color`: `#ffffff`, following `button-hero-control-hover-left-background-color`
+- `select-hero-control-hover-right-background-color`: `#f7f9fc`, following `button-hero-control-hover-right-background-color`
 - `select-hero-control-disabled-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `select-hero-control-disabled-icon-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 - `select-hero-control-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
@@ -1827,6 +1853,11 @@ With 100 or more options shown, it lays out only the ones near its view; see `Nb
 - `option-list-adjacent-border-color`: `#e4e9f2`, following `option-list-border-color`
 - `option-list-adjacent-border-style`: `solid`, following `option-list-border-style`
 - `option-list-adjacent-border-width`: `0.0625rem`, following `option-list-border-width`
+- `overlay-enter-animation-duration`: `120ms`
+- `overlay-enter-animation-timing-function`: `ease-out`
+- `overlay-leave-animation-duration`: `100ms`
+- `overlay-leave-animation-timing-function`: `ease-out`
+- `overlay-hidden-transform`: `translateY(-0.25rem)`
 
 ## NbOptionGroupComponent
 

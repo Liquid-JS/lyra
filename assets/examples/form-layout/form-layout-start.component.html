@@ -1,0 +1,53 @@
+<nb-card>
+    <nb-card-body>
+        <form [formGroup]="form"
+            (ngSubmit)="form.markAllAsTouched()">
+            <nb-form-layout>
+                <label nbLabel
+                    [for]="name">Display name</label>
+                <input nbInput
+                    fullWidth
+                    formControlName="name"
+                    nbValidation
+                    #name="nbValidation" />
+                <nb-validation-errors [for]="name">Shown to people you share projects with.</nb-validation-errors>
+
+                <label nbLabel
+                    [for]="language">Language</label>
+                <nb-select formControlName="language"
+                    nbValidation
+                    #language="nbValidation">
+                    <nb-option value="en-US">English (US)</nb-option>
+                    <nb-option value="en-GB">English (UK)</nb-option>
+                </nb-select>
+
+                <label nbLabel
+                    [for]="updates">Check for updates</label>
+                <nb-radio-group formControlName="updates"
+                    nbValidation
+                    #updates="nbValidation">
+                    <nb-radio value="daily">Daily</nb-radio>
+                    <nb-radio value="weekly">Weekly</nb-radio>
+                    <nb-radio value="never">Never</nb-radio>
+                </nb-radio-group>
+
+                <label nbLabel
+                    [for]="sync">Sync</label>
+                <nb-toggle formControlName="sync"
+                    nbValidation
+                    #sync="nbValidation">Keep files in sync</nb-toggle>
+
+                <nb-checkbox formControlName="reports">Send crash reports</nb-checkbox>
+
+                <div class="buttons">
+                    <button nbButton
+                        type="button"
+                        (click)="form.reset()">Revert</button>
+                    <button nbButton
+                        status="primary"
+                        type="submit">Save</button>
+                </div>
+            </nb-form-layout>
+        </form>
+    </nb-card-body>
+</nb-card>

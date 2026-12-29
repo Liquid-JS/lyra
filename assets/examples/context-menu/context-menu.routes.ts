@@ -21,6 +21,10 @@ export const CONTEXT_MENU_ROUTES: Routes = [
                 loadComponent: () => import('./context-menu-test.component').then((m) => m.ContextMenuTestComponent)
             },
             {
+                path: 'context-menu-items.component',
+                loadComponent: () => import('./context-menu-items.component').then((m) => m.ContextMenuItemsComponent)
+            },
+            {
                 path: 'context-menu-modes.component',
                 loadComponent: () => import('./context-menu-modes.component').then((m) => m.ContextMenuModesComponent)
             },

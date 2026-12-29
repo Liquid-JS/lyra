@@ -127,6 +127,12 @@ export class IconColorsComponent {
 ```html
 <nb-icon icon="star" pack="font-awesome"></nb-icon>
 ```
+`iconStyle` draws the icon in another style where its pack has it, e.g. filled for a selected item; `null` draws it
+as named, whatever the app's `iconStyle` default:
+```html
+<nb-icon icon="star-outline" iconStyle="filled"></nb-icon>
+```
+
 `options` passes settings the icon pack supports, if any:
 
 ```html
@@ -140,9 +146,14 @@ right away instead of on hover:
 <nb-icon icon="heart-outline" [options]="{ animation: { type: 'pulse', infinite: true, hover: false } }"></nb-icon>
 ```
 
+A font icon's name or character, e.g. a ligature font's `edit`, is hidden from screen readers, so it doesn't join the
+name of the button or item the icon is in. An icon that means something on its own takes a label, e.g.
+`role="img" aria-label="Overdue"`.
+
 ### Inputs
 
 - `icon`: `string` — The icon's name in its pack.
+- `iconStyle`: `NbIconStyle | null` — Draws the icon in a style, `outline` or `filled`, where its pack has the icon in both, e.g. `star-outline` as `star` with `filled`. A pack names its styles as Lyra's does, or by its own `styledName` (see `NbIconPackParams`). Unset, the icon takes its config's `iconStyle`, then the app's `iconStyle` (`NbComponentDefaults`); `null` draws it as named whatever those are. Menus and tabs draw a selected item's icon in the `selectedIconStyle` default this way, and its own `selectedIcon` with `null`.
 - `options`: `NbIconOptions` — Settings the icon pack supports, e.g. an animation.
 - `pack`: `string` — The pack to take the icon from; the default pack when unset. Throws when no pack is registered as the default.
 - `status`: `NbComponentOrCustomStatus` — Colours the icon with a status colour.
@@ -182,8 +193,8 @@ icons it shows, and hands them to the browser with the page, so they show there 
 - `getSvgIcon(name: string, pack: string): NbIconDefinition | undefined` — An icon of an SVG pack (the default one when `pack` is unset), or `undefined` when the pack doesn't have it. Throws when the pack isn't registered or isn't an SVG pack.
 - `registerFontPack(name: string, params: NbFontIconPackParams): void` — Registers a font pack, or replaces the one of that name. A font icon is drawn by its classes (`packClass` and the name, with `iconClassPrefix`), with the name as its content when the font uses ligatures.
 - `registerSvgIconDefaults(name: string, icons: NbIcons): void` — Adds icons to a registered SVG pack where it has none of the name, keeping those it has, e.g. an app's own for a library's components, which add their icons to the `essentials` pack this way.
-- `registerSvgIcons(name: string, icons: NbIcons): void` — Adds icons to a registered SVG pack, or replaces ones of the same name: `NbIcon`s, or markup the pack makes icons of (whole SVG files, unless the pack says otherwise with `createIcon`). An SVG file can be imported as text with `import vegan from './vegan.svg' with { loader: 'text' };`.
-- `registerSvgPack(name: string, icons: NbIcons, params: NbIconPackParams): void` — Registers an SVG pack, or replaces the one of that name; `icons` maps names to `NbIcon`s or markup.
+- `registerSvgIcons(name: string, icons: NbIcons, params: NbIconPackParams): void` — Adds icons to an SVG pack, or replaces ones of the same name: `NbIcon`s, or markup the pack makes icons of (whole SVG files, unless the pack says otherwise with `createIcon`). An SVG file can be imported as text with `import vegan from './vegan.svg' with { loader: 'text' };`.
+- `registerSvgPack(name: string, icons: NbIcons, params: NbIconPackParams): void` — Registers an SVG pack, or replaces the one of that name; `icons` maps names to `NbIcon`s or markup. Icons that `registerSvgIcons` (or `provideNbSvgIcons`) gave the name before the pack was registered stay in it, over the pack's own of the same name.
 - `setDefaultPack(name: string): void` — Makes a registered pack the one icons are taken from when no pack is named; throws when it isn't registered.
 
 This page on the web: https://liquid-js.github.io/lyra/components/more/icon/

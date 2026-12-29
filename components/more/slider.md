@@ -424,7 +424,7 @@ or `max` error, and a range whose start is after its end `nbSliderOrder`.
 - `slider-value-text-font-size`: `0.75rem`, following `text-caption-font-size`
 - `slider-value-text-font-weight`: `400`, following `text-caption-font-weight`
 - `slider-value-text-line-height`: `1rem`, following `text-caption-line-height`
-- `slider-value-padding`: `0.25rem,0.5rem`
+- `slider-value-padding`: `0.25rem 0.5rem`
 - `slider-value-border-radius`: `0.25rem`, following `border-radius`
 - `slider-value-margin`: `0.5rem`
 - `slider-vertical-height`: `10rem`
