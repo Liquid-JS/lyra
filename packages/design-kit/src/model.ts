@@ -1698,8 +1698,16 @@ function draftOf(
             const follows = current.colourVariables?.text
             tints.set(name, { part, paint, symbol, ...(follows ? { follows } : {}) })
             const turned = Math.round(turn) % 360
-            // An icon whose size the theme sets, e.g. a checkbox's mark, a share of its box: its glyph follows it.
-            const sizedIcon = isSized(current, spec.sized, parent) ? { ...(current.bindings?.width ? { width: current.bindings.width } : {}), ...(current.bindings?.height ? { height: current.bindings.height } : {}) } : {}
+            // An icon's size, where the theme sets it, e.g. a menu item's, `menu-item-icon-width`, or a checkbox's mark, a
+            // share of its box: its glyph follows it.
+            // A glyph scales evenly, so where both its sides follow variables, each follows those that move both: a
+            // squeeze on one side, e.g. a compacted sidebar's icon in a row its padding narrows, isn't its size.
+            const { width, height } = current.bindings ?? {}
+            const both = (side: Binding, other?: Binding): Binding => {
+                const shared = side.terms?.filter((term) => other?.terms?.some((each) => each.variable === term.variable))
+                return other?.terms && shared?.length ? { ...side, terms: shared } : side
+            }
+            const sizedIcon = { ...(width ? { width: both(width, height) } : {}), ...(height ? { height: both(height, width) } : {}) }
             return { ...base, kind: 'icon', icon: { symbol, paint, ...(turned ? { turn: turned } : {}) }, ...(Object.keys(sizedIcon).length ? { bindings: sizedIcon } : {}) }
         }
         // A component inside this one is an instance of its symbol, unless it's drawn in place as part of this one; the
@@ -1912,6 +1920,14 @@ function draftOf(
         }
         showCoveredBands(layer, looks)
         drawLastOnTop(layer, new Map(drafted.map((entry) => [entry.layer, current.children[entry.index]])), looks)
+        // A row of icons whose size the theme sets, e.g. a tab's icon box, sizes to them, as the browser's does: an icon
+        // has a height of its own, which a row's stretch doesn't change, so a theme's smaller icons don't stretch to it.
+        const rowParts = layer.children.filter((child) => !child.absolute)
+        if (layer.layout?.direction === 'row' && layer.layout.align === 'stretch' && rowParts.length && rowParts.every((child) => child.kind === 'icon' && child.bindings?.height)) {
+            layer.layout.align = 'center'
+            layer.layout.hug.height = true
+            rowParts.forEach((child) => delete child.fill)
+        }
         // In a stack the order is the layout; else children are reordered as they're stacked, e.g. a form field's
         // addons over its input.
         if (!layer.layout) {

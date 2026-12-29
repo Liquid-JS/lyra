@@ -973,9 +973,9 @@ function measuresOf(node: CapturedNode, parent: CapturedNode | undefined, sized:
         fontFamily: text.fontFamily,
         boxShadow: style.boxShadow ?? 'none',
         ...(heldTall(node) ? { height: String(node.height) } : {}),
-        // A size the styles set rather than the layout, e.g. a selected menu item's indicator, an alert's accent or a
-        // progress bar's track.
-        ...(node.tag[0] === ':' || style.position === 'absolute' || isSized(node, sized, parent) ? { width: String(node.width), height: String(node.height) } : {})
+        // A size the styles set rather than the layout, e.g. a selected menu item's indicator, an alert's accent, a
+        // progress bar's track or an icon, e.g. a menu item's, `menu-item-icon-width` wide.
+        ...(node.tag[0] === ':' || node.icon || style.position === 'absolute' || isSized(node, sized, parent) ? { width: String(node.width), height: String(node.height) } : {})
     }
 }
 
