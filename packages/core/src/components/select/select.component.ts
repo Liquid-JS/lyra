@@ -768,7 +768,9 @@ implements AfterViewInit, AfterContentChecked, OnDestroy, ControlValueAccessor, 
     readonly disabled = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /**
-     * Stretches the select to its container's width.
+     * Stretches the select to its container's width. Otherwise it's at least the theme's `select-<size>-width` wide
+     * and at most its `select-<size>-max-width`: set those, e.g. `--select-medium-width: 10rem`, for a narrower or
+     * wider select, rather than its `width`.
      */
     readonly fullWidth = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
