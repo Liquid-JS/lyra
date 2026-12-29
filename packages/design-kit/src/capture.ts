@@ -823,8 +823,9 @@ function inheritText(node: CapturedNode, parent?: CapturedNode) {
  * Runs in the page.
  */
 function themeVariablesInUse(): Array<{ name: string, value: string }> {
-    // States are forced while reading, and pseudo-elements are their elements' parts, so a rule counts without them.
-    const STATES = /::?(hover|focus|focus-visible|focus-within|active|checked|disabled|enabled|before|after|placeholder)\b/g
+    // States are forced while reading, and pseudo-elements are their elements' parts, so a rule counts without them;
+    // each name whole, so `:focus-visible` goes, not `:focus` leaving `-visible`.
+    const STATES = /::?(hover|focus|focus-visible|focus-within|active|checked|disabled|enabled|before|after|placeholder)(?![\w-])/g
     const used = new Set<string>()
     // Inside a tagged component, or around one, whose fonts and colours it inherits, e.g. a table's header row around
     // a tagged header cell.
