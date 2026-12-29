@@ -45,11 +45,14 @@ export type NbSidebarResponsiveState = 'mobile' | 'tablet' | 'pc'
 export class NbSidebarHeaderComponent {}
 
 /**
- * The bottom of a sidebar, outside its scrolling content.
+ * The bottom of a sidebar, outside its scrolling content. It's a block, which an app's CSS can make a row, e.g.
+ * `nb-sidebar-footer { display: flex; }`.
  */
 @Component({
     selector: 'nb-sidebar-footer',
-    template: ' <ng-content /> '
+    template: ' <ng-content /> ',
+    // Without specificity, so any rule of the app's wins; at the sidebar's bottom, below what its content leaves.
+    styles: ':where(:host) { display: block; margin-top: auto; }'
 })
 export class NbSidebarFooterComponent {}
 
@@ -132,6 +135,12 @@ export class NbSidebarFooterComponent {}
  * inset from the sidebar's edges with rounded corners, as a compact navigation pane draws them. The other `menu-*`
  * variables, such as fonts and submenu backgrounds, are shared by every menu; set them on the sidebar's menu in CSS to
  * change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-icon-end-margin: 0.75rem; }`.
+ *
+ * Its header is padded by `sidebar-header-padding`, the sidebar's padding unless a theme sets it, at least
+ * `sidebar-header-height` high, with a `sidebar-header-divider-*` line under it. Set them on the sidebar in CSS for a
+ * header of the app's own, e.g. one that fills it as the layout's header does:
+ * `nb-sidebar.drawer { --sidebar-header-padding: 0; --sidebar-header-divider-width: 0; }`. Its footer is padded by
+ * `sidebar-footer-padding`, the sidebar's padding too unless a theme sets it, at least `sidebar-footer-height` high.
  * @additional-example(Right Sidebar, sidebar/sidebar-right.component)
  * @additional-example(Fixed Sidebar, sidebar/sidebar-fixed.component)
  * @playground
@@ -156,10 +165,12 @@ export class NbSidebarFooterComponent {}
  * sidebar-transition-duration:
  * sidebar-padding:
  * sidebar-safe-area-overlap:
+ * sidebar-header-padding:
  * sidebar-header-height:
  * sidebar-header-divider-color:
  * sidebar-header-divider-style:
  * sidebar-header-divider-width:
+ * sidebar-footer-padding:
  * sidebar-footer-height:
  * sidebar-shadow:
  * sidebar-menu-item-highlight-color:
