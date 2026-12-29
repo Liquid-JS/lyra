@@ -1,0 +1,35 @@
+<nb-card>
+    <nb-card-body>
+        <nb-alert status="info"
+            icon="info-outline"
+            closable>
+            <nb-alert-title>Sync is paused</nb-alert-title>
+            Your changes stay on this device until you're back online.
+            <nb-alert-actions>
+                <button nbButton
+                    size="small"
+                    status="control">Retry</button>
+            </nb-alert-actions>
+        </nb-alert>
+        <nb-alert status="warning"
+            icon="alert-triangle-outline">
+            <nb-alert-title>Storage almost full</nb-alert-title>
+            Free up space or upgrade your plan.
+            <nb-alert-actions>
+                <button nbButton
+                    size="small"
+                    status="control">Manage</button>
+            </nb-alert-actions>
+        </nb-alert>
+        <nb-alert status="success"
+            outline
+            icon="checkmark-circle-2-outline">
+            Jane Doe accepted your invitation to the Marketing project.
+            <nb-alert-actions>
+                <button nbButton
+                    size="small"
+                    status="basic">View project</button>
+            </nb-alert-actions>
+        </nb-alert>
+    </nb-card-body>
+</nb-card>

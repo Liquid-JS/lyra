@@ -16,6 +16,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'alert/alert-accents.component',
     'alert/alert-colors.component',
     'alert/alert-outline.component',
+    'alert/alert-parts.component',
     'alert/alert-showcase.component',
     'alert/alert-sizes.component',
     'autocomplete/autocomplete-showcase.component',

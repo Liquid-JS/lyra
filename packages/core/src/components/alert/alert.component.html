@@ -1,3 +1,16 @@
+<!-- The icon and the text, which the actions go beside or under. -->
+<div class="main">
+    @if (hasIcon()) {
+    <nb-icon class="icon"
+        aria-hidden="true"
+        [config]="icon()" />
+    }
+    <div class="text">
+        <ng-content select="nb-alert-title" />
+        <ng-content />
+    </div>
+</div>
+<ng-content select="nb-alert-actions" />
 @if (closable()) {
 <!-- Chrome, as a window's close button: ghost, in the alert's text colour. -->
 <button type="button"
@@ -12,4 +25,3 @@
         pack="essentials" />
 </button>
 }
-<ng-content />

@@ -99,6 +99,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Alert Outline'
             },
             {
+                path: 'alert-parts.component',
+                link: '/alert/alert-parts.component',
+                component: 'AlertPartsComponent',
+                name: 'Alert Parts'
+            },
+            {
                 path: 'alert-showcase.component',
                 link: '/alert/alert-showcase.component',
                 component: 'AlertShowcaseComponent',

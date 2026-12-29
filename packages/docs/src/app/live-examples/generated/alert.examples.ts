@@ -3,6 +3,7 @@ import { Component, input } from '@angular/core'
 import { AlertAccentsComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-accents.component'
 import { AlertColorsComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-colors.component'
 import { AlertOutlineComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-outline.component'
+import { AlertPartsComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-parts.component'
 import { AlertShowcaseComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-showcase.component'
 import { AlertSizesComponent } from '../../../../../playground/src/playground/with-layout/alert/alert-sizes.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
@@ -23,6 +24,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('alert/alert-outline.component') {
           <nb-alert-outline />
         }
+        @case ('alert/alert-parts.component') {
+          <nb-alert-parts />
+        }
         @case ('alert/alert-showcase.component') {
           <nb-alert-showcase />
         }
@@ -37,6 +41,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         AlertAccentsComponent,
         AlertColorsComponent,
         AlertOutlineComponent,
+        AlertPartsComponent,
         AlertShowcaseComponent,
         AlertSizesComponent
     ]

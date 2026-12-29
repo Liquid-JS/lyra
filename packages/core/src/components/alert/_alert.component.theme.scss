@@ -7,6 +7,13 @@
     }
 }
 
+// The icon's colour, weaker than an `nb-icon`'s status, so an icon config's own status colours it.
+@mixin -icon-color($color) {
+    @at-root :where(#{&} > .main) > .icon {
+        color: $color;
+    }
+}
+
 @mixin nb-alert-theme() {
     nb-alert {
         border-radius: nb-theme(alert-border-radius);
@@ -28,6 +35,47 @@
         &.closable {
             padding-inline-end: nb-theme(alert-closable-start-padding);
         }
+
+        // Between the text and its actions, beside it or under it.
+        gap: nb-theme(alert-actions-gap);
+
+        > .main {
+            gap: nb-theme(alert-icon-gap);
+        }
+
+        // The icon in the middle of the first line: the message's, or the title's.
+        > .main > .icon {
+            font-size: nb-theme(alert-icon-size);
+            margin-top: calc((#{nb-theme(alert-text-line-height)} - #{nb-theme(alert-icon-size)}) / 2);
+        }
+
+        &:has(> .main > .text > nb-alert-title) > .main > .icon {
+            margin-top: calc((#{nb-theme(alert-title-text-line-height)} - #{nb-theme(alert-icon-size)}) / 2);
+        }
+    }
+
+    nb-alert-title {
+        display: block;
+        font-family: nb-theme(alert-title-text-font-family);
+        font-size: nb-theme(alert-title-text-font-size);
+        font-weight: nb-theme(alert-title-text-font-weight);
+        line-height: nb-theme(alert-title-text-line-height);
+    }
+
+    // The actions' layout, in :where() so a look's own CSS outweighs it: beside the text, centred on it, while they fit
+    // beside it, and under it, at the end, when they don't; in a closable alert, on a row of their own under the text,
+    // at the end, clear of the close button.
+    :where(nb-alert-actions) {
+        display: flex;
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-inline-start: auto;
+    }
+
+    :where(nb-alert.closable > nb-alert-actions) {
+        flex-basis: 100%;
     }
 
     @each $size in nb-get-sizes() {
@@ -39,11 +87,13 @@
     @each $status in nb-get-statuses() {
         nb-alert.status-#{$status} {
             &.appearance-filled {
+                @include -icon-color(nb-theme(alert-#{$status}-icon-color));
+
                 color: nb-theme(alert-#{$status}-text-color);
                 background-color: nb-theme(alert-#{$status}-background-color);
 
-                a,
-                a:hover {
+                .text a,
+                .text a:hover {
                     color: nb-theme(alert-#{$status}-text-color);
                 }
 
@@ -57,12 +107,14 @@
 
             // Tinted, with the alert's own text colour, so it reads as a message rather than an outline button.
             &.appearance-outline {
+                @include -icon-color(nb-theme(alert-outline-#{$status}-icon-color));
+
                 color: nb-theme(alert-outline-#{$status}-text-color);
                 background-color: nb-theme(alert-outline-#{$status}-background-color);
                 border: nb-theme(alert-outline-width) solid nb-theme(alert-outline-#{$status}-color);
 
-                a,
-                a:hover {
+                .text a,
+                .text a:hover {
                     color: nb-theme(alert-outline-#{$status}-text-color);
                 }
 
@@ -73,12 +125,14 @@
             }
 
             &.appearance-accent {
+                @include -icon-color(nb-theme(alert-accent-#{$status}-icon-color));
+
                 color: nb-theme(alert-basic-text-color);
                 background-color: nb-theme(alert-basic-background-color);
                 border-top: nb-theme(alert-border-radius) solid nb-theme(alert-accent-#{$status}-color);
 
-                a,
-                a:hover {
+                .text a,
+                .text a:hover {
                     color: nb-theme(alert-basic-text-color);
                 }
 

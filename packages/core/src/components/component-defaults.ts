@@ -3,6 +3,8 @@ import { computed, inject, InjectionToken, isSignal, Provider, Signal, signal } 
 import type { NbAlertAppearance, NbButtonAppearance, NbButtonToggleAppearance, NbSelectAppearance, NbTagAppearance } from './component-appearance'
 import type { NbComponentShape } from './component-shape'
 import type { NbComponentSize } from './component-size'
+import type { NbComponentStatus } from './component-status'
+import type { NbIconConfig } from './icon/icon.component'
 
 /** Outline or filled icons, as icon packs like Lyra's have most icons in both (`star-outline` and `star`). */
 export type NbIconStyle = 'outline' | 'filled'
@@ -81,8 +83,12 @@ export interface NbComponentDefaults extends NbControlDefaults {
     swatch?: NbControlDefaults
     /** A number input's spin buttons, `nb-spin-buttons`; they take the size of their field. */
     spinButtons?: { layout?: NbSpinButtonsLayout }
-    /** Alerts; their size is a height, so the controls' size doesn't apply. */
-    alert?: { appearance?: NbAlertAppearance }
+    /**
+     * Alerts; their size is a height, so the controls' size doesn't apply. `statusIcons` gives an alert of a status an
+     * icon unless it sets its own, by name or config, e.g. an information sign for `info`; a status it leaves out, or
+     * sets to `''`, has none. Defaults closer to an alert replace the map as a whole.
+     */
+    alert?: { appearance?: NbAlertAppearance, statusIcons?: Partial<Record<NbComponentStatus, string | NbIconConfig>> }
     /** Cards; their size is a height, so the controls' size doesn't apply. */
     card?: { appearance?: NbCardAppearance }
     chat?: { appearance?: NbContainerAppearance }

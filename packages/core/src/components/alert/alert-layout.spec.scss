@@ -1,0 +1,18 @@
+// The default theme's alerts, buttons and icons, which specs don't load otherwise, and a look's own rules for them.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "alert.component.theme" as alert;
+@use "../button/button.component.theme" as button;
+@use "../icon/icon.component.theme" as icon;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include alert.nb-alert-theme;
+    @include button.nb-buttons-theme;
+    @include icon.nb-icon-theme;
+}
+
+// A look's structure CSS, which outweighs the alert's own layout: its actions always under the text.
+.alert-layout-look nb-alert-actions {
+    flex-basis: 100%;
+}

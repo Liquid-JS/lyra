@@ -1,13 +1,41 @@
 @use "../../styles/theming" as *;
 
-// Its content flows as text, so a link or emphasis stays in its line; `flow-root` keeps its children's margins inside.
-:host {
-    display: flow-root;
-    position: relative;
+// The alert's layout, each rule in :where() so a theme's or a look's own CSS outweighs it: the icon and the text, then
+// the actions (`nb-alert-actions`, laid out by the alert's theme) beside them or under them, and the close button at
+// the end. The theme's alert-* variables give the sizes and gaps.
+:where(:host) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
 
-    .close {
-        position: absolute;
-        top: 0.5rem;
-        inset-inline-end: 0.5rem;
-    }
+    // A fixed-height alert keeps its text at the top.
+    align-content: flex-start;
+    position: relative;
+}
+
+// As wide as its text on one line, so the actions go beside a short message and under a long one, which then takes the
+// alert's width.
+:where(.main) {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+:where(.icon) {
+    flex: none;
+}
+
+// Its content flows as text, so a link or emphasis stays in its line; as a flex item, it keeps its children's margins
+// inside.
+:where(.text) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+// Not in :where(), so a focused button's own `position: relative` doesn't move it.
+:host .close {
+    position: absolute;
+    top: 0.5rem;
+    inset-inline-end: 0.5rem;
 }

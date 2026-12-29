@@ -1,6 +1,6 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core'
 import { NbButtonComponent } from '../button/button.component'
-import { NbIconComponent } from '../icon/icon.component'
+import { NbIconComponent, NbIconConfig } from '../icon/icon.component'
 
 import { injectNbDefaults } from '../component-defaults'
 import { NbComponentSize } from '../component-size'
@@ -28,10 +28,11 @@ declare const $localize: NbLocalize
  * ```
  * ### Installation
  *
- * Import `NbAlertComponent` into your standalone component:
+ * Import `NbAlertComponent`, and `NbAlertTitleComponent` and `NbAlertActionsComponent` for its parts, into your
+ * standalone component:
  * ```ts
  * @Component({
- *   imports: [NbAlertComponent],
+ *   imports: [NbAlertComponent, NbAlertTitleComponent, NbAlertActionsComponent],
  * })
  * export class PageComponent { }
  * ```
@@ -43,6 +44,64 @@ declare const $localize: NbLocalize
  * <nb-alert status="success" closable (close)="onClose()">
  *   You have been successfully authenticated!
  * </nb-alert>
+ * ```
+ *
+ * An alert can have an `icon` at its start, a title above its message, `nb-alert-title`, and actions,
+ * `nb-alert-actions`, such as buttons. In a closable alert, the actions go on a row of their own under the message, at
+ * the end, clear of the close button; otherwise they sit beside the text, centred on it, while they fit beside it, and
+ * go under it, at the end, when they don't, so a long message keeps the alert's width:
+ *
+ * ```html
+ * <nb-alert status="warning" icon="alert-triangle-outline">
+ *   <nb-alert-title>Storage almost full</nb-alert-title>
+ *   Free up space or upgrade your plan.
+ *   <nb-alert-actions>
+ *     <button nbButton size="small" status="control" (click)="manage()">Manage</button>
+ *   </nb-alert-actions>
+ * </nb-alert>
+ * ```
+ * @stacked-example(Icon and parts, alert/alert-parts.component)
+ *
+ * The icon lines up with the first line of the text, the title's or the message's, in the theme's colour for the
+ * status and appearance, or its own `status`'s. Without an `icon`, an alert shows its status's icon from the app's
+ * defaults, `alert.statusIcons` in `provideNbComponentDefaults`, if they give one, as some platform looks do; `icon=""`
+ * shows none:
+ *
+ * ```ts
+ * provideNbComponentDefaults({
+ *   alert: { statusIcons: { info: 'info-outline', warning: 'alert-triangle-outline', danger: 'alert-circle-outline' } },
+ * })
+ * ```
+ *
+ * ### Banner
+ *
+ * A banner, as GNOME's and Android's are, is an alert across the page under its header, about the whole app or the
+ * page, e.g. that it's offline, with an action or two. Put it first in the column, and, in the app's global styles,
+ * give the column's padding to the page under it, so the banner reaches the column's edges:
+ *
+ * ```html
+ * <nb-layout-column>
+ *   <nb-alert class="banner" status="warning" icon="wifi-off-outline">
+ *     You're offline. Changes are saved on this device.
+ *     <nb-alert-actions><button nbButton size="small" status="control">Retry</button></nb-alert-actions>
+ *   </nb-alert>
+ *   <div class="page">…</div>
+ * </nb-layout-column>
+ * ```
+ *
+ * ```scss
+ * // The column's padding goes to the page, under the banner, which runs from edge to edge, square.
+ * nb-layout:has(nb-alert.banner) {
+ *   --nb-layout-column-padding: 0;
+ * }
+ *
+ * nb-layout-column > nb-alert.banner {
+ *   border-radius: 0;
+ * }
+ *
+ * nb-layout-column > .page {
+ *   padding: var(--nb-layout-padding);
+ * }
  * ```
  *
  * Colored alerts could be simply configured by providing a `status` property:
@@ -58,6 +117,14 @@ declare const $localize: NbLocalize
  *
  * An alert has no margin of its own: space it with the layout around it, e.g. a `gap`, or the theme's
  * `alert-bottom-margin` for alerts stacked without one.
+ * @playground
+ * ```html
+ * <nb-alert status="info" icon="info-outline">
+ *   <nb-alert-title>{{title: Sync is paused}}</nb-alert-title>
+ *   {{content: Your changes stay on this device until you're back online.}}
+ *   <nb-alert-actions><button nbButton size="small" status="control">{{action: Retry}}</button></nb-alert-actions>
+ * </nb-alert>
+ * ```
  * @styles
  *
  * alert-border-radius:
@@ -72,6 +139,13 @@ declare const $localize: NbLocalize
  * alert-text-font-weight:
  * alert-text-line-height:
  * alert-closable-start-padding:
+ * alert-icon-size:
+ * alert-icon-gap:
+ * alert-actions-gap:
+ * alert-title-text-font-family:
+ * alert-title-text-font-size:
+ * alert-title-text-font-weight:
+ * alert-title-text-line-height:
  * alert-tiny-height:
  * alert-small-height:
  * alert-medium-height:
@@ -79,18 +153,25 @@ declare const $localize: NbLocalize
  * alert-giant-height:
  * alert-basic-background-color:
  * alert-basic-text-color:
+ * alert-basic-icon-color:
  * alert-primary-background-color:
  * alert-primary-text-color:
+ * alert-primary-icon-color:
  * alert-success-background-color:
  * alert-success-text-color:
+ * alert-success-icon-color:
  * alert-info-background-color:
  * alert-info-text-color:
+ * alert-info-icon-color:
  * alert-warning-background-color:
  * alert-warning-text-color:
+ * alert-warning-icon-color:
  * alert-danger-background-color:
  * alert-danger-text-color:
+ * alert-danger-icon-color:
  * alert-control-background-color:
  * alert-control-text-color:
+ * alert-control-icon-color:
  * alert-accent-basic-color:
  * alert-accent-primary-color:
  * alert-accent-info-color:
@@ -98,6 +179,13 @@ declare const $localize: NbLocalize
  * alert-accent-warning-color:
  * alert-accent-danger-color:
  * alert-accent-control-color:
+ * alert-accent-basic-icon-color:
+ * alert-accent-primary-icon-color:
+ * alert-accent-info-icon-color:
+ * alert-accent-success-icon-color:
+ * alert-accent-warning-icon-color:
+ * alert-accent-danger-icon-color:
+ * alert-accent-control-icon-color:
  * alert-outline-width:
  * alert-outline-basic-color:
  * alert-outline-primary-color:
@@ -120,6 +208,13 @@ declare const $localize: NbLocalize
  * alert-outline-warning-text-color:
  * alert-outline-danger-text-color:
  * alert-outline-control-text-color:
+ * alert-outline-basic-icon-color:
+ * alert-outline-primary-icon-color:
+ * alert-outline-info-icon-color:
+ * alert-outline-success-icon-color:
+ * alert-outline-warning-icon-color:
+ * alert-outline-danger-icon-color:
+ * alert-outline-control-icon-color:
  */
 @Component({
     selector: 'nb-alert',
@@ -128,7 +223,8 @@ declare const $localize: NbLocalize
     imports: [NbButtonComponent, NbIconComponent],
     host: {
         '[class]': 'hostClasses()',
-        '[class.closable]': 'closable()'
+        '[class.closable]': 'closable()',
+        '[class.has-icon]': 'hasIcon()'
     }
 })
 export class NbAlertComponent {
@@ -181,6 +277,25 @@ export class NbAlertComponent {
     readonly accent = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /**
+     * An icon at the start, by name or config, e.g. the status's, lined up with the first line of the text: the title's,
+     * or the message's. Unset, the status's icon from the app's defaults (`alert.statusIcons`, e.g. a platform look's),
+     * or none; `''` for none.
+     */
+    readonly iconInput = input<string | NbIconConfig | undefined>(undefined, { alias: 'icon' })
+    /** The icon in use: the input's, or the status's from the app's defaults. */
+    readonly icon = linkedSignal<string | NbIconConfig | undefined>(() => {
+        // A custom status has no icon of its own.
+        const statusIcons: Partial<Record<string, string | NbIconConfig>> | undefined = this.nbDefaults().statusIcons
+        return this.iconInput() ?? statusIcons?.[this.status()]
+    })
+
+    /** Whether the alert shows an icon: unless it has none, or its icon is `''` or a config without a name. */
+    readonly hasIcon = computed(() => {
+        const icon = this.icon()
+        return !!(typeof icon === 'string' ? icon : icon?.icon)
+    })
+
+    /**
      * Shows a close button, which emits `close`.
      */
     readonly closable = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
@@ -219,3 +334,20 @@ export class NbAlertComponent {
         ].filter(Boolean)
     )
 }
+
+/** The title of a `nb-alert`: a line above its message, in the alert's title type. */
+@Component({
+    selector: 'nb-alert-title',
+    template: '<ng-content />'
+})
+export class NbAlertTitleComponent {}
+
+/**
+ * The actions of a `nb-alert`, such as buttons: beside the message while they fit, or else under it, at the end; on a
+ * row of their own under the message, at the end, in a closable alert.
+ */
+@Component({
+    selector: 'nb-alert-actions',
+    template: '<ng-content />'
+})
+export class NbAlertActionsComponent {}

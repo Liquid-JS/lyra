@@ -14,6 +14,10 @@ export const ALERT_ROUTES: Routes = [
         loadComponent: () => import('./alert-outline.component').then((m) => m.AlertOutlineComponent)
     },
     {
+        path: 'alert-parts.component',
+        loadComponent: () => import('./alert-parts.component').then((m) => m.AlertPartsComponent)
+    },
+    {
         path: 'alert-showcase.component',
         loadComponent: () => import('./alert-showcase.component').then((m) => m.AlertShowcaseComponent)
     },
