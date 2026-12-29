@@ -88,6 +88,8 @@ The look's structure CSS only styles markup an app writes anyway:
 -   **Forms**: an `nb-form-layout` is Kirigami's FormLayout: the labels beside the fields, aligned to their end, the
     form centred and 30rem wide at most, 4 px between rows and 8 px between a label and its field; the labels go above
     the fields when the form is narrower than 20rem.
+-   **Empty states**: an `nb-empty-state` is Kirigami's PlaceholderMessage: a 96 px icon, a demibold heading and the
+    explanation, 8 px apart, at 75 % opacity until it has an action, which shows them whole.
 -   **The sidebar**: items 4 px in from its edge with 8 px between them, as Kirigami's global drawer.
 
 Two KDE patterns need the app's own markup:
@@ -128,6 +130,15 @@ accent comes from the brand's `primary`.
 | `text-paragraph-line-height`         | `1.125rem`          | `1.125rem`          | Its line                                 |
 | `page-header-title-text-font-size`   | `1.125rem`          | `1.125rem`          | A page's title                           |
 | `page-header-title-text-font-family` | the text font       | the text font       | A pushed page's title                    |
+| `sidebar-header-height`              | `2.875rem`          | `2.875rem`          | The sidebar's header, at least           |
+| `sidebar-header-padding`             | `0.25rem`           | `0.25rem`           | Room around the sidebar header's content |
+| `sidebar-header-divider-width`       | `1px`               | `1px`               | The line under the sidebar's header      |
+
+Set them on an element to change one part rather than the whole app, e.g. a sidebar header of the app's own as tall as
+the toolbar band, `nb-sidebar { --sidebar-header-padding: 0; --sidebar-header-divider-width: 0; }`, or pushed pages'
+titles in smaller type on the outlet that shows them,
+`nb-page-header-outlet:has(> .page-header-start:not(:empty)) { --page-header-title-text-font-size: 0.833125rem; }`: see
+[Restyling a look's parts](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#restyling-a-look-s-parts).
 
 Parts the table doesn't name, and what draws them:
 
@@ -137,6 +148,8 @@ Parts the table doesn't name, and what draws them:
 -   **The sidebar's selected row**: `sidebar-menu-item-selected-background-color`, the accent, with
     `sidebar-menu-item-selected-text-color`, `text-control-primary-color`; the row under the pointer,
     `sidebar-menu-item-hover-background-color`, the accent at 30 % over the view, outlined by the structure CSS.
+-   **A list's selected row**: the menu's selected colours, the accent with `text-control-primary-color`, which
+    `list-item-selected-description-text-color` gives its description too.
 -   **A section's root page title**: the structure CSS sets it in `font-family-secondary`, the brand's display font;
     a pushed page's title stays in `page-header-title-text-font-family`.
 -   **Dialog titles**: the structure CSS sets them in the look's own type for them, Kirigami's level 1 heading, apart
@@ -154,7 +167,8 @@ Parts the table doesn't name, and what draws them:
 
 -   **Size**: `small`, Breeze's regular controls, for every control the app doesn't size; an app's own `size` in
     `provideNbComponentDefaults` wins, e.g. `medium` for Lyra's 40 px controls.
--   **Alerts**: outlined, as Kirigami's inline messages.
+-   **Alerts**: outlined, as Kirigami's inline messages, with their type's icon (`alert.statusIcons`): an information
+    sign, a check, a warning triangle or an error sign; a plain alert has none.
 -   **Spin buttons**: `stacked`, as a QSpinBox's arrows.
 -   **The confirm dialog**: the confirming button first, both at the end, push buttons, the one with the focus tinted
     as Breeze's default button: the action, or Cancel when the action is `destructive`, whose text is then red, as

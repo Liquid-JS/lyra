@@ -251,6 +251,10 @@ export const WITH_LAYOUT_ROUTES: Routes = [
                 loadChildren: () => import('./skeleton/skeleton.routes').then((m) => m.SKELETON_ROUTES)
             },
             {
+                path: 'empty-state',
+                loadChildren: () => import('./empty-state/empty-state.routes').then((m) => m.EMPTY_STATE_ROUTES)
+            },
+            {
                 path: 'page-indicator',
                 loadChildren: () => import('./page-indicator/page-indicator.routes').then((m) => m.PAGE_INDICATOR_ROUTES)
             },

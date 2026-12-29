@@ -213,6 +213,98 @@ export class ListItemLayoutComponent {
 <p class="result">Opened: {{ opened() }}. Paying: {{ paying() }}.</p>
 ```
 
+The selected item, e.g. the one a list–details layout shows beside the list, as a mail app's folders or a settings
+app's sections, takes the menu's selected colours, so a list matches the sidebar. An item whose `nbListItemLink` is
+the current page is selected by itself, with `routerLinkActive` and `ariaCurrentWhenActive` setting its
+`aria-current`; `selected` marks any other item, which then says so with `aria-current="true"`, or with
+`aria-selected="true"` where its `role` takes that, e.g. `option` in a `listbox`. With `arrowKeys`, Tab reaches the
+selected item until another has had the focus.
+
+```html
+<a nbListItemLink routerLink="drafts" routerLinkActive ariaCurrentWhenActive="page">Drafts</a>
+```
+
+### Example: Selected item
+
+`list/list-selected.component.ts`:
+
+```ts
+import { Component, inject } from '@angular/core'
+import { toSignal } from '@angular/core/rxjs-interop'
+import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router'
+import { map } from 'rxjs'
+import {
+    NbCardComponent,
+    NbIconComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbListItemDescriptionComponent,
+    NbListItemLinkDirective,
+    NbListItemTitleComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-list-selected',
+    templateUrl: './list-selected.component.html',
+    styleUrls: ['./list-selected.component.scss'],
+    imports: [
+        RouterLink,
+        RouterLinkActive,
+        NbCardComponent,
+        NbIconComponent,
+        NbListComponent,
+        NbListItemComponent,
+        NbListItemTitleComponent,
+        NbListItemDescriptionComponent,
+        NbListItemLinkDirective
+    ]
+})
+export class ListSelectedComponent {
+    // Inbox is the folder shown without one in the address, so its link has no query parameter.
+    readonly folders = [
+        { id: null, title: 'Inbox', description: '12 unread', icon: 'inbox-outline' },
+        { id: 'drafts', title: 'Drafts', description: '2 drafts', icon: 'edit-outline' },
+        { id: 'sent', title: 'Sent', description: 'Yesterday', icon: 'paper-plane-outline' },
+        { id: 'archive', title: 'Archive', description: '1,204 messages', icon: 'archive-outline' }
+    ]
+
+    readonly shown = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('folder') ?? 'inbox')))
+}
+```
+
+`list/list-selected.component.html`:
+
+```html
+<nb-card>
+    <nb-list>
+        @for (folder of folders; track folder.title) {
+        <nb-list-item>
+            <nb-icon [icon]="folder.icon" />
+            <nb-list-item-title>
+                <a nbListItemLink
+                    routerLink="."
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                    [queryParams]="{ folder: folder.id }"
+                    [routerLinkActiveOptions]="{ exact: true }">{{ folder.title }}</a>
+                <nb-list-item-description>{{ folder.description }}</nb-list-item-description>
+            </nb-list-item-title>
+        </nb-list-item>
+        }
+    </nb-list>
+</nb-card>
+
+<p class="result">Showing: {{ shown() }}.</p>
+```
+
+`list/list-selected.component.scss`:
+
+```scss
+nb-card {
+    max-width: 20rem;
+}
+```
+
 A row about a person is an `nb-user` in the item, its `name` and `title` the row's texts, before its actions:
 
 ```html
@@ -354,6 +446,11 @@ the item itself; other controls in the items, such as their actions, keep their 
 - `list-item-actions-gap`: `0.5rem`
 - `list-item-hover-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `list-item-active-background-color`: `#edf1f7`, following `background-basic-color-3`
+- `list-item-selected-background-color`: `rgba(52, 105, 209, 0.08)`, following `menu-item-selected-background-color`
+- `list-item-selected-text-color`: `#3469d1`, following `menu-item-selected-text-color`
+- `list-item-selected-description-text-color`: `#8f9bb3`, following `list-item-description-text-color`
+- `list-item-selected-hover-background-color`: `rgba(52, 105, 209, 0.08)`, following `list-item-selected-background-color`
+- `list-item-selected-active-background-color`: `rgba(52, 105, 209, 0.08)`, following `list-item-selected-background-color`
 - `list-item-outline-width`: `0.375rem`, following `outline-width`
 - `list-item-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 
@@ -364,6 +461,7 @@ An item of a `nb-list`, holding any content; a direct child of the list.
 ### Inputs
 
 - `role`: `string` — The ARIA role; `listitem` by default.
+- `selected`: `boolean` — Marks the item as the selected one, e.g. the one a list–details layout shows. An item whose `nbListItemLink` is the current page, its `aria-current` set, as `routerLinkActive` sets it, is selected without it.
 
 ## NbListItemTitleComponent
 

@@ -1,0 +1,1 @@
+import{J as Ft}from"./main-E4ET6HKP.js";var i=[Ft()];export{i as providers};

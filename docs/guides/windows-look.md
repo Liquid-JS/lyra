@@ -49,6 +49,8 @@ The themes, `nb-windows-theme($brand, $scheme, $accent)`, light and dark:
 -   **Forms**: an `nb-form-layout` puts each control's header above it, 8px away, and 12px between one control and
     the next header, as Windows spaces a header from its control and content areas from each other. A checkbox or
     radio beside a label that wraps sits by its first line, as WinUI's do; a switch stays in the middle of its label.
+-   **Empty states**: WinUI has no control for them; an `nb-empty-state`'s title is in Subtitle, 20px semibold, and the
+    rest is Lyra's.
 -   **Menus**: a menu item's `shortcut` is MenuFlyout's keyboard accelerator text: Caption, in the secondary text
     colour, 24px after the label, at the item's end. A checked item shows a check at its start, as
     ToggleMenuFlyoutItem does, and a checked radio (`ariaRole: 'radio'`) a dot, as RadioMenuFlyoutItem does.
@@ -69,10 +71,10 @@ Its structure CSS, `nb-windows-look`, draws what no theme variable says, only un
 -   lists on the page as settings cards, each row a card of its own 4px from the next, as in Windows Settings;
 -   lists right in a card as a list view's: rows inset 4px from the card's edges with 4px corners, so the fill under
     the pointer is rounded inside the card, divided by lines inset to their content;
--   alerts in the outline appearance as InfoBars: the severity's 16px icon at the start, a leading title semibold
-    before the message on the same line, the severity's background and the card's hairline, 48px high on one line;
--   the 3×16px accent pill of the selected item in the navigation pane, menus and option lists, and a 16px pill under
-    the selected tab;
+-   alerts in the outline appearance as InfoBars: a leading `strong` or heading in the message semibold before it on
+    the same line, the severity's background and the card's hairline, 48px high on one line;
+-   the 3×16px accent pill of the selected item in the navigation pane, menus, option lists and lists, and a 16px pill
+    under the selected tab;
 -   the darker bottom edge of buttons, combo boxes and text fields;
 -   acrylic menus, option lists, popovers and date pickers, blurred over what's behind them;
 -   switches with a 12px knob that grows under the pointer;
@@ -90,7 +92,9 @@ Its structure CSS, `nb-windows-look`, draws what no theme variable says, only un
     `provideNbComponentDefaults` wins, e.g. `medium` for Lyra's 40px controls.
 -   **Components**: rectangular shapes, with the theme's small corners; cards drawn as outlines; round avatars; line
     icons (`iconStyle: 'outline'`), the selected tab's or menu item's filled (`selectedIconStyle: 'filled'`), as
-    Fluent 2 shows a selected state; alerts in the outline appearance, the look's InfoBar.
+    Fluent 2 shows a selected state; alerts in the outline appearance, the look's InfoBar, each with its severity's
+    16px icon at the start (`alert.statusIcons`): a filled disc, the accent's for a plain or informational one, as
+    the InfoBar's are.
 -   **Confirm dialogs**: as a ContentDialog, the confirm button first and filled with the accent, Cancel beside it,
     both sharing the footer's width, the focus on the confirm button, or on Cancel when it's `destructive`, so Enter
     doesn't delete by mistake. `ask()` orders three responses as ContentDialog's primary, secondary and close
@@ -161,14 +165,19 @@ The look uses Lyra's components as they are; a few patterns read best:
     rounded fill under the pointer on rows with an `nbListItemLink`.
 
 -   **Navigation**: an `nb-sidebar` with an `nb-menu` is the navigation pane; the page title goes in the header
-    through `nb-page-header-outlet`, in Title.
+    through `nb-page-header-outlet`, in Title. A `*nbPageHeaderSubtitle` goes under it in Caption, the title's line as
+    tall as its text, so both fit the 48px bar.
 
--   **InfoBars**: start an `nb-alert` with its title in a `strong` (or a heading), then the message; `closable` adds
-    the close button at the end. `status` picks the severity: `info` (or none), `success`, `warning` or `danger`.
+-   **InfoBars**: an `nb-alert` with its title in `nb-alert-title`, on a line above the message, and its button in
+    `nb-alert-actions`; `closable` adds the close button at the end. A title in a leading `strong` (or a heading)
+    stays on the message's line instead. `status` picks the severity, and with it the icon: `info` (or none),
+    `success`, `warning` or `danger`.
 
     ```html
     <nb-alert status="warning" closable>
-        <strong>Sync paused</strong> Changes are saved on this device until you're back online.
+        <nb-alert-title>Sync paused</nb-alert-title>
+        Changes are saved on this device until you're back online.
+        <nb-alert-actions><button nbButton>Retry</button></nb-alert-actions>
     </nb-alert>
     ```
 
@@ -278,6 +287,7 @@ The theme variables an app is most likely to set over the look's, in its own the
 | `page-header-title-text-font-size`        | Title, `1.75rem`                                           | The page title in the header                     |
 | `header-height`                           | `3rem`                                                     | The header                                       |
 | `alert-outline-<status>-background-color` | WinUI's InfoBar backgrounds                                | An InfoBar's background for each severity        |
+| `alert-outline-<status>-icon-color`       | the severity's colour; the accent for `basic` and `info`   | An InfoBar's icon for each severity              |
 | `toastr-width`, `toastr-margin`           | `22.75rem`, `0.75rem`                                      | A toast's width and its distance from the edges  |
 | `toastr-message-position`                 | `below`                                                    | A toast's title over its message                 |
 | `form-layout-row-gap`, `label-margin`     | `0.75rem`, `0 0 0.5rem`                                    | A form's spacing between controls, and headers'  |

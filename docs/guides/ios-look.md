@@ -79,8 +79,9 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
     [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md) and the [Layout](https://liquid-js.github.io/lyra/components/global/layout.md) page). The title is centred on
     the screen in the Headline style (17 pt semibold, the text font), also when only the start has a button; ghost and
     outline buttons in the header are glass circles (an icon) or capsules (a label), and the buttons of an
-    `nb-button-group` there share one capsule, as iOS's grouped bar buttons do; give the group an `aria-label`. The
-    content scrolls under the header, which fades it out.
+    `nb-button-group` there share one capsule, as iOS's grouped bar buttons do; give the group an `aria-label`. A
+    `*nbPageHeaderSubtitle` is a line under the title in Footnote (13 pt) and the secondary label's grey, as iOS 26's
+    navigation subtitle. The content scrolls under the header, which fades it out.
 
     ```html
     <nb-layout-header fixed>
@@ -133,6 +134,9 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
     cards: the labels line up with the fields' text, half a line above them, with a header's height and a half between
     one field and the next label. For rows of settings, values at their end, use the grouped list pattern above (see
     [Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md)).
+
+-   **Empty states**: an `nb-empty-state` is laid out as ContentUnavailableView: a 48pt icon in the secondary colour, a
+    bold Title 2 and the description in Subheadline, secondary.
 
     ```html
     <nb-form-layout>

@@ -1,1 +1,0 @@
-import{pt as rt}from"./main-PZAXQM7I.js";var i=[rt()];export{i as providers};

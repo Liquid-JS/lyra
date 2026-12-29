@@ -64,6 +64,7 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 - [Divider](https://liquid-js.github.io/lyra/components/more/divider.md): A line that separates content:
 - [Slider](https://liquid-js.github.io/lyra/components/more/slider.md): A slider picks a number, or a range with `range`, by dragging a thumb along a track, or with the keyboard.
 - [Skeleton](https://liquid-js.github.io/lyra/components/more/skeleton.md): Shows an element as a placeholder while its content loads:
+- [Empty State](https://liquid-js.github.io/lyra/components/more/empty-state.md): Stands in for content there's none of, e.g. a search with no results, an empty folder, or a list with nothing in it yet:
 - [Page Indicator](https://liquid-js.github.io/lyra/components/more/page-indicator.md): A row of dots for the pages of a pager, such as slides, onboarding screens or the steps of a form, with the current page's dot drawn long.
 - [Chat UI](https://liquid-js.github.io/lyra/components/more/chat-ui.md): A chat:
 - [Calendar](https://liquid-js.github.io/lyra/components/more/calendar.md): Picks a date from a grid of days, months or years.

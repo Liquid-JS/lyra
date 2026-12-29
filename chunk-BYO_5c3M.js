@@ -1,0 +1,1 @@
+import{G as Kt}from"./main-E4ET6HKP.js";var i=[Kt()];export{i as providers};

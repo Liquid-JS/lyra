@@ -48,7 +48,10 @@ The themes set:
     side.
 -   **Forms**: an `nb-form-layout` puts each label above its field, 16dp from the next.
 -   **Menus**: a menu item's `shortcut` is trailing text in on-surface-variant, label large, 12dp after the title, as
-    Android's menus show shortcuts with a hardware keyboard.
+    Android's menus show shortcuts with a hardware keyboard. A menu item's badge count is plain text at the row's end,
+    label large in the row's colour, as a navigation drawer's badge label; a dot stays the small badge.
+-   **Badges**: an `nb-badge` elsewhere, e.g. on a tab or an icon button, is Material 3's: a count 16dp high and at
+    least as wide, in label small with round ends; a dot 6dp across.
 -   **Focus and scrims**: a 3dp focus ring in the secondary colour, and a 32% black scrim behind dialogs and sheets.
 -   **Motion**: see [Motion](#motion).
 
@@ -97,7 +100,8 @@ It works on the markup an app writes anyway, with a few patterns:
 -   **A section's title is the heading right before its list**: a heading, `h1` to `h6`, or an element with the
     `subtitle`, `subtitle-2` or `label` class, right before an `nb-list` takes the primary colour and the section
     title's type, 8dp in from the group's edge, 24dp below what's above it (8dp when it starts its container) and 8dp
-    above the group:
+    above the group. Its colour and padding are `android-section-title-text-color` and
+    `android-section-title-padding`:
 
     ```html
     <h2 class="subtitle-2">Notifications</h2>
@@ -107,26 +111,31 @@ It works on the markup an app writes anyway, with a few patterns:
     ```
 
 -   **A card that holds a list is a titled group**: an `nb-card` with an `nb-card-header` and an `nb-list` loses its
-    own background, and its header becomes the section's title.
+    own background, and its header becomes the section's title. Its rows are padded as a list's, by
+    `list-item-padding-inline`, not a card's.
 
 -   **Rows have no disclosure chevron**: Android doesn't show one, so an `nb-icon` with the static attribute
     `nbLookIcon="disclosure"` is hidden. Write it as a static attribute, not a binding, for the look to find it.
 
--   **The navigation bar** is an `nb-route-tabset` with `appearance="bar"` in a fixed `nb-layout-footer`: the active
-    tab's icon gets Material's pill. Snackbars then show above it.
+-   **The navigation bar** is an `nb-route-tabset` with `appearance="bar"` in a fixed `nb-layout-footer`, 64dp high
+    as Material 3 Expressive's: the active tab's icon gets Material's pill, and is the filled one where the icon pack
+    has it (`selectedIconStyle: 'filled'`). A tab's badge is Material 3's: a count 16dp high and round, its start
+    12dp before the icon's end and 2dp above it; a dot 6dp across in the icon's top end corner. Snackbars then show
+    above it.
 
 -   **Connected button groups**: an `nb-button-group` that isn't `separate` or `segmented` draws its buttons as
     Material's connected group, 2dp apart with pill ends.
 
 -   **The top app bar** is the layout's header with an `nb-page-header-outlet` in it: the page's `nb-page-header` puts
-    the back button in its start and the page's `h1` in its title, in title large (22sp). The bar is 64dp below the
-    status bar, its colour reaching under it.
+    the back button in its start and the page's `h1` in its title, in title large (22sp), and a `*nbPageHeaderSubtitle`
+    under it in label medium (12sp), as Material 3 Expressive's subtitle. The bar is 64dp below the status bar, its
+    colour reaching under it.
 
 -   **Dialogs** are Material's: a card in an `nb-dialog-container` takes 28dp corners (through `--card-border-radius`,
     so what fills its first or last part keeps to them), the dialog surface and a 24sp headline. A sheet's card has
     square bottom corners, its title starts right under the drag handle, and its content clears the gesture bar. The
-    look's padding of a dialog's header, body and footer is weak: a dialog component's own styles on its card win. In a
-    sheet, the confirm dialog's title and text are centred.
+    look's padding of a dialog's header, body and footer is weak: a dialog component's own styles on its card win. A
+    confirm dialog the app shows in a sheet has its title and text centred.
 
 -   **Navigation drawer**: an `nb-menu` in an `nb-sidebar` has pill items.
 
@@ -159,7 +168,8 @@ properties at runtime:
 | `button-filled-basic-background-color`                         | secondary container                      | tonal buttons: filled buttons of the `basic` status                         |
 | `datepicker-background-color`                                  | surface container high                   | dialogs and the date picker                                                 |
 | `background-basic-color-2`                                     | surface container low; container in dark | sheets                                                                      |
-| `text-primary-color`                                           | primary                                  | section titles                                                              |
+| `android-section-title-text-color`                             | `text-primary-color`, the primary        | section titles: a heading before a list, a titled group's header            |
+| `android-section-title-padding`                                | 1.5rem 0.5rem 0.5rem                     | their padding; 0.5rem at the top when a title starts its container          |
 | `font-family-primary`, `font-family-secondary`                 | Roboto; the brand's display font         | text; display, headings 1--5 and the top app bar's title                    |
 | `page-header-title-text-font-size`                             | 1.375rem (title large)                   | the top app bar's title                                                     |
 | `control-medium-height`, `control-large-height`                | 2.5rem, 3.5rem                           | 40dp buttons; 56dp fields and large buttons, M3 Expressive's medium button  |
@@ -182,7 +192,17 @@ properties at runtime:
 | `progress-bar-ring-line-cap`                                   | round                                    | the progress ring's ends                                                    |
 | `form-layout-row-gap`                                          | 1rem                                     | the space between a form's fields                                           |
 | `menu-item-shortcut-text-color`                                | on-surface variant                       | a menu item's shortcut                                                      |
+| `list-item-padding`, `list-item-padding-inline`                | 0.75rem 1rem, 1rem                       | a row's padding, a titled group's too; the inline one wins over the first's |
 | `--nb-android-list-radius` (CSS only)                          | 1.25rem                                  | a segmented group's outer corners                                           |
+| `tag-outline-basic-background-color`                           | transparent                              | an outline tag, Material's chip; `-border-color`, outline variant           |
+| `tag-outline-basic-selected-background-color`                  | secondary container                      | a selected one, as a selected filter chip                                   |
+| `button-group-segmented-thumb-background-color`                | surface container lowest; high in dark   | a segmented group's thumb; `-thumb-shadow` its shadow                       |
+| `badge-padding`, `badge-border-radius`                         | 0 0.25rem, 0.5rem                        | a badge's count, Material 3's; `badge-text-*` its type, `-dot-mode-` a dot  |
+| `route-tabset-bar-badge-horizontal-offset`, `-vertical-offset` | calc(100% - 1.75rem), 0.125rem           | where a count sits on its icon; the `-dot-mode-` pair for a dot             |
+
+To change them for one part of a page rather than the whole app, set them on an element around it, e.g.
+`app-filter-chips nb-tag { --tag-outline-basic-background-color: transparent; }`, and the badge variables on a bar, a
+tabset or a badge: see [Restyling a look's parts](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#restyling-a-look-s-parts).
 
 Colours are easier to change as roles, through `$roles`, than one variable at a time. As in Material, one role colours
 several parts: the secondary container fills the navigation bar's pill, tonal buttons, a progress track and the
@@ -198,11 +218,11 @@ all, and a part's own variable only that part.
 -   **Components**: round buttons and button groups, large inputs, and large outlined selects; the selected tab's or
     menu item's icon filled (`selectedIconStyle: 'filled'`), as Material's navigation draws the selected destination.
 -   **Spin buttons**: `inline`, − and + side by side.
--   **Confirm dialog**: on a tablet or desktop, text buttons at the end, Cancel first and the action last, with the
-    focus on the action, or on Cancel when it's `destructive`, which keeps Material's primary colour; on a phone, a
-    bottom sheet with the confirm button filled above a text Cancel, as Android's own sheets ask. `ask()` with three
-    responses puts Cancel first and the action last in a row (Cancel, Don't save, Save), and the action on top when
-    they stack, as Material's dialogs do.
+-   **Confirm dialog**: Material's basic dialog, on a phone too (`sheet: false`), as Material's confirmations are
+    dialogs: text buttons at the end, Cancel first and the action last, with the focus on the action, or on Cancel
+    when it's `destructive`, which keeps Material's primary colour. `ask()` with three responses puts Cancel first and
+    the action last in a row (Cancel, Don't save, Save), and the action on top when they stack, as Material's dialogs
+    do. A confirmation the app wants in a sheet passes `{ sheet: true }`.
 -   **Dialogs**: on a phone, bottom sheets with a handle that close on a tap outside them. A dialog's `anchor` is where
     it grows from and gives the focus back to; it shows in the middle all the same (`anchored: false`), as Material's
     dialogs do.
@@ -263,7 +283,6 @@ a preview on a desktop; an app that shows the look off Android can bundle Roboto
 
 -   **No ripple**, and no press morph of a button's shape: a press only changes colour.
 -   **No floating action button**: Lyra has none, so a page's main action is a button in its header or content.
--   **The navigation bar can't fill the active tab's icon**, as Material's filled icons do; the pill marks it instead.
 -   **Progress bars and rings have no gap** between their value and their track, and a bar no stop indicator at its
     end, as Material 3's have.
 -   **Menu shortcuts show without a keyboard too**: Android shows them only with a hardware keyboard, which a page

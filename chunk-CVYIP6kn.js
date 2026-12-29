@@ -1,1 +1,0 @@
-import{J as Ft}from"./main-PZAXQM7I.js";var i=[Ft()];export{i as providers};

@@ -733,7 +733,9 @@ tabs: NbRouteTab[] = [
 ```
 
 A tab is active while its link is, by `activeLinkOptions`; a tab's own `activeLinkOptions` add to the tabset's.
-A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it.
+A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it: in a `bar`,
+over its icon's top end corner, which the `route-tabset-bar-badge-*-offset` variables move it from, as `translate`
+does (percentages of the badge's size), e.g. for a platform's own placement.
 
 A tab with a `url` rather than a `route` is a plain link, e.g. to a page outside the app beside the app's own, in
 the tab row and in the menu the tabs fold into alike; `target` says where it opens:
@@ -935,6 +937,10 @@ export class RouteTabsetShowcaseComponent {
 - `route-tabset-bar-tab-text-font-weight`: `600`, following `text-caption-2-font-weight`
 - `route-tabset-bar-tab-text-line-height`: `1rem`, following `text-caption-2-line-height`
 - `route-tabset-bar-tab-text-transform`: `none`
+- `route-tabset-bar-badge-horizontal-offset`: `50%`
+- `route-tabset-bar-badge-vertical-offset`: `-50%`
+- `route-tabset-bar-badge-dot-mode-horizontal-offset`: `50%`, following `route-tabset-bar-badge-horizontal-offset`
+- `route-tabset-bar-badge-dot-mode-vertical-offset`: `-50%`, following `route-tabset-bar-badge-vertical-offset`
 
 ## NbRouteTab
 

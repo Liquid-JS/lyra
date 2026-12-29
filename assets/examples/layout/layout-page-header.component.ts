@@ -9,6 +9,7 @@ import {
     NbPageHeaderEndDirective,
     NbPageHeaderOutletComponent,
     NbPageHeaderStartDirective,
+    NbPageHeaderSubtitleDirective,
     NbPageHeaderTitleDirective
 } from '@liquid-js/lyr-core'
 
@@ -25,6 +26,7 @@ import {
         NbPageHeaderEndDirective,
         NbPageHeaderOutletComponent,
         NbPageHeaderStartDirective,
+        NbPageHeaderSubtitleDirective,
         NbPageHeaderTitleDirective
     ]
 })

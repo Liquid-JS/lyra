@@ -12,6 +12,7 @@
                 aria-label="Back"
                 *nbPageHeaderStart><nb-icon icon="arrow-back-outline" /></button>
             <h1 *nbPageHeaderTitle>Edit project</h1>
+            <p *nbPageHeaderSubtitle>{{ saved() ? 'All changes saved' : 'Unsaved changes' }}</p>
             <button nbButton
                 status="primary"
                 type="button"

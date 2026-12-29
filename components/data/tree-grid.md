@@ -1499,6 +1499,9 @@ Its `nbTreeGridNoDataCell` spans the columns the grid shows.
 </tr>
 ```
 
+An `nb-empty-state` alone in the cell, e.g. for an empty folder, pads itself in place of the cell's
+`tree-grid-no-data-padding`: `<td nbTreeGridNoDataCell><nb-empty-state icon="folder-outline">…</nb-empty-state></td>`.
+
 ### Example: No data
 
 `tree-grid/tree-grid-no-data.component.ts`:

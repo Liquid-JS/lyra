@@ -706,6 +706,22 @@ A child route's page header takes the outlet over from its parent's, which shows
 `page-header-title-text-align: center` centres the title on the bar, in the outlet and in the page alike, with the
 start and the end the same room either side of it.
 
+A heading or paragraph as the title takes the `page-header-title-text-*` type, without its margins. Those variables
+set on the heading change that page's title alone, e.g. a larger one on a section's first page:
+
+```html
+<h1 *nbPageHeaderTitle style="--page-header-title-text-font-size: 2rem">Projects</h1>
+```
+
+A `*nbPageHeaderSubtitle` is a second line under the title, e.g. a count or a status, as a desktop app's toolbar
+or a phone's navigation bar shows one: aligned as the title is, in the caption's type and the hint's colour by the
+`page-header-subtitle-text-*` variables, and, like the title, cut short on one line.
+
+```html
+<h1 *nbPageHeaderTitle>Inbox</h1>
+<p *nbPageHeaderSubtitle>12 unread</p>
+```
+
 ### Example: Page Header
 
 `layout/layout-page-header.component.ts`:
@@ -722,6 +738,7 @@ import {
     NbPageHeaderEndDirective,
     NbPageHeaderOutletComponent,
     NbPageHeaderStartDirective,
+    NbPageHeaderSubtitleDirective,
     NbPageHeaderTitleDirective
 } from '@liquid-js/lyr-core'
 
@@ -738,6 +755,7 @@ import {
         NbPageHeaderEndDirective,
         NbPageHeaderOutletComponent,
         NbPageHeaderStartDirective,
+        NbPageHeaderSubtitleDirective,
         NbPageHeaderTitleDirective
     ]
 })
@@ -763,6 +781,7 @@ export class LayoutPageHeaderComponent {
                 aria-label="Back"
                 *nbPageHeaderStart><nb-icon icon="arrow-back-outline" /></button>
             <h1 *nbPageHeaderTitle>Edit project</h1>
+            <p *nbPageHeaderSubtitle>{{ saved() ? 'All changes saved' : 'Unsaved changes' }}</p>
             <button nbButton
                 status="primary"
                 type="button"
@@ -778,6 +797,7 @@ export class LayoutPageHeaderComponent {
 
 - `end`: `Signal<NbPageHeaderEndDirective | undefined>` — What goes at the header's end.
 - `start`: `Signal<NbPageHeaderStartDirective | undefined>` — What goes at the header's start.
+- `subtitle`: `Signal<NbPageHeaderSubtitleDirective | undefined>` — The line under the title.
 - `title`: `Signal<NbPageHeaderTitleDirective | undefined>` — The page's title.
 
 ### Theme variables
@@ -789,12 +809,17 @@ export class LayoutPageHeaderComponent {
 - `page-header-title-text-font-size`: `1.125rem`, following `text-heading-6-font-size`
 - `page-header-title-text-font-weight`: `700`, following `text-heading-6-font-weight`
 - `page-header-title-text-line-height`: `1.5rem`, following `text-heading-6-line-height`
+- `page-header-subtitle-text-color`: `#8f9bb3`, following `text-hint-color`
+- `page-header-subtitle-text-font-family`: `Inter, sans-serif`, following `text-caption-font-family`
+- `page-header-subtitle-text-font-size`: `0.75rem`, following `text-caption-font-size`
+- `page-header-subtitle-text-font-weight`: `400`, following `text-caption-font-weight`
+- `page-header-subtitle-text-line-height`: `1rem`, following `text-caption-line-height`
 
 ## NbPageHeaderOutletComponent
 
-Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title and end, in a bar
-that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that runs to the
-top makes it a desktop app's toolbar:
+Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle and end,
+in a bar that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that
+runs to the top makes it a desktop app's toolbar:
 
 ```html
 <nb-layout-header subheader>

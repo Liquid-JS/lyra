@@ -119,6 +119,7 @@ The look styles the markup an app writes with Lyra anyway; these patterns give G
 | A context menu item's `children`                                          | A submenu that slides in in place of the menu, a row at its top to go back      |
 | A submenu's row to go back                                                | Its header: the back arrow at its start, its title centred and bold             |
 | An `nb-form-layout` of labels and controls                                | A form: labels above the controls, at most 600px wide and centred, as AdwClamp  |
+| An `nb-empty-state`                                                       | A status page: a 128px dimmed icon, a large bold title, 36px apart              |
 
 ```html
 <nb-card>
@@ -141,7 +142,8 @@ The look styles the markup an app writes with Lyra anyway; these patterns give G
 ```
 
 A page's header bar comes from its `nb-page-header`, shown in the layout header's outlet: the back button at the start,
-the title centred on the bar, actions at the end.
+the title centred on the bar, actions at the end. A `*nbPageHeaderSubtitle` is a dim caption under the title, as
+AdwWindowTitle's subtitle.
 
 ```html
 <!-- The shell -->
@@ -154,6 +156,21 @@ the title centred on the bar, actions at the end.
   <a nbButton ghost *nbPageHeaderStart routerLink=".." aria-label="Back"><nb-icon nbLookIcon="back" /></a>
   <h1 *nbPageHeaderTitle>Website refresh</h1>
 </nb-page-header>
+```
+
+A status page in a small space, such as a sidebar or a popover, is libadwaita's compact one: a 96px icon, a title-2
+title and 24px apart. Like libadwaita's `.compact`, it's the app's to choose, by the empty state's variables, e.g. on a
+class of its own:
+
+```css
+nb-empty-state.compact {
+  --empty-state-padding: 1.5rem 0.75rem;
+  --empty-state-icon-size: 6rem;
+  --empty-state-icon-gap: 1.5rem;
+  --empty-state-title-font-size: 1.25rem;
+  --empty-state-title-line-height: 1.5625rem;
+  --empty-state-actions-margin: 1.5rem;
+}
 ```
 
 A `center` layout's content is 600px wide at most, as a GNOME preferences page is. GNOME's own settings are boxed lists

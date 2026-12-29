@@ -12,5 +12,9 @@ export const LIST_ROUTES: Routes = [
     {
         path: 'list-item-layout.component',
         loadComponent: () => import('./list-item-layout.component').then((m) => m.ListItemLayoutComponent)
+    },
+    {
+        path: 'list-selected.component',
+        loadComponent: () => import('./list-selected.component').then((m) => m.ListSelectedComponent)
     }
 ]

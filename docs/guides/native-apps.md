@@ -214,6 +214,125 @@ A page's title and actions go where the platform has them, a phone's navigation 
 `nb-page-header` in the page and an `nb-page-header-outlet` in the layout's header. A phone's bar centres its title,
 `page-header-title-text-align: center`; a desktop toolbar keeps it at the start.
 
+### A page's bottom toolbar
+
+iOS toolbars, Material's bottom app bar and GNOME's bottom bars hold a page's actions under its content. Lyra has no
+part for one yet: a named router outlet in the layout's footer shows each page's own, which its route gives beside the
+page, and nothing on pages without one. The address stays the page's, e.g. `/inbox`.
+
+```html
+<nb-layout>
+  <nb-layout-column><router-outlet /></nb-layout-column>
+  <nb-layout-footer fixed><router-outlet name="toolbar" /></nb-layout-footer>
+</nb-layout>
+```
+
+```ts
+export const routes: Routes = [
+  {
+    path: 'inbox',
+    children: [
+      { path: '', component: InboxComponent },
+      { path: '', outlet: 'toolbar', component: InboxToolbarComponent },
+    ],
+  },
+];
+```
+
+### A sheet's header bar
+
+iOS sheets, GNOME's dialogs and Material's full-screen dialogs put Cancel, the title and the action in one bar at the
+top. In a dialog, that's its card's header laid out as a row; a page header can't be used there, as it would take the
+layout's header over:
+
+```html
+<nb-card>
+  <nb-card-header class="sheet-bar">
+    <button nbButton ghost (click)="dialogRef.close()">Cancel</button>
+    <h2>New event</h2>
+    <button nbButton ghost status="primary" type="submit" form="event">Add</button>
+  </nb-card-header>
+  <nb-card-body>…</nb-card-body>
+</nb-card>
+```
+
+```css
+.sheet-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sheet-bar > :first-child {
+  justify-self: start;
+}
+
+.sheet-bar > :last-child {
+  justify-self: end;
+}
+
+.sheet-bar h2 {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+```
+
+Material's full-screen dialog keeps its title at the start, after the close button, and its action at the end: there,
+`grid-template-columns: auto 1fr auto`.
+
+### A list beside its details
+
+Mail, Settings and Files show a list with the open item's details beside it, and on a phone the list, then the item as
+a page of its own. In Lyra, that's a list whose rows link to a child route, with the child's outlet beside the list. A
+row's `nbListItemLink` with `aria-current` shows the row as selected, in each look's own way:
+
+```ts
+const routes: Routes = [{ path: 'mail', component: MailComponent, children: [{ path: ':id', component: MessageComponent }] }]
+```
+
+```html
+<div class="split">
+  <nb-list>
+    @for (message of messages(); track message.id) {
+      <nb-list-item>
+        <nb-list-item-title>
+          <a nbListItemLink [routerLink]="message.id" routerLinkActive ariaCurrentWhenActive="page">
+            {{ message.subject }}
+          </a>
+          <nb-list-item-description>{{ message.from }}</nb-list-item-description>
+        </nb-list-item-title>
+      </nb-list-item>
+    }
+  </nb-list>
+  <div class="details"><router-outlet /></div>
+</div>
+```
+
+On a narrow screen, the list shows until an item is open, then the item alone:
+
+```css
+.split {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) 2fr;
+}
+
+@media (width < 40rem) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .split:has(.details router-outlet + *) > nb-list {
+    display: none;
+  }
+
+  .split:not(:has(.details router-outlet + *)) > .details {
+    display: none;
+  }
+}
+```
+
 ## Related Articles
 
 -   [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md)

@@ -61,7 +61,8 @@ bootstrapApplication(AppComponent, {
     red text on a push button's fill, not a red button.
 -   **Focus**: the accent's ring, 3px wide, around the control; a text field also takes the accent on its edge.
 -   **Lists and settings**: rows in rounded groups, hairlines between rows inset from the group's edges, and a group's
-    title above it rather than in it, as in System Settings.
+    title above it rather than in it, as in System Settings. A list's selected row is grey, and the accent while the
+    list has the focus, as the sidebar's.
 -   **Window**: on a desktop, the sidebar runs to the top of the window, beside the toolbar, and its icons take the
     accent. The selected row is grey, and the accent while the sidebar has the focus. A count beside a row is plain
     grey text, as Mail's are; a badge in a status, e.g. `danger`, stays a coloured capsule.
@@ -81,6 +82,8 @@ bootstrapApplication(AppComponent, {
     controls, on the line of the controls' text, the form at most 40rem wide and centred. Narrower than 26rem, the
     labels go above their controls. A checkbox or radio beside a label that wraps sits by its first line, as AppKit's
     do; a switch stays in the middle of its label.
+-   **Empty states**: an `nb-empty-state` is laid out as ContentUnavailableView: a 48pt icon in the secondary colour, a
+    bold 17pt title and the description in the body's type, secondary.
 -   **Progress rings** have round ends, as a circular progress indicator's.
 -   **Dialogs**: dialogs hang under the toolbar as sheets do; the confirm dialog is an alert: 260px wide, its bold
     title and its message in 13px text 22px from its edges, an icon, if it has one, 48px above the title, and two
@@ -141,9 +144,9 @@ The look styles the markup a Lyra app writes anyway. These patterns get the most
     ```
 
 -   **The toolbar**: each page's `nb-page-header`, shown in the header's `nb-page-header-outlet` (see
-    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md)): its title in 15px bold at the start, a back button in its start and its
-    actions in its end, as ghost or outline buttons; an icon alone gets a round button. Name icons by role, e.g.
-    `<nb-icon nbLookIcon="back" />`.
+    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md)): its title in 15px bold at the start, with a `*nbPageHeaderSubtitle` under
+    it in 11px grey, a back button in its start and its actions in its end, as ghost or outline buttons; an icon alone
+    gets a round button. Name icons by role, e.g. `<nb-icon nbLookIcon="back" />`.
 
 -   **A group of rows**: an `nb-list` outside a card is a group. A row that starts with an `nb-user` insets the
     hairline below it to where the text starts.
@@ -281,7 +284,8 @@ With reduced motion, Lyra's own reductions apply, e.g. overlays close without fa
 -   **Selects**: a select's menu opens below it, not over it with the chosen item on the pop-up button as macOS's
     does.
 -   **The switch** moves its knob with Lyra's timing, not the platform's spring.
--   **The sidebar's selection** takes the accent while the sidebar has the focus, not while the window is active.
+-   **The sidebar's selection**, and a list's, takes the accent while the sidebar or the list has the focus, not while
+    the window is active.
 -   **The confirm dialog** always focuses a button; macOS can show an alert where no button is the default.
 -   **Materials** blur only where the browser supports `backdrop-filter`; elsewhere they're nearly opaque.
 

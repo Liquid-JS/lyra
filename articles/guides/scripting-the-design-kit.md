@@ -57,7 +57,7 @@ read com.bohemiancoding.sketch3 lyra-theme-progress`, its `phase`, e.g. `symbols
 through, and the `seconds` each one before it took, then when it `finished`, as no script can while it runs; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
 changes everything again. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
 before it's done, and Sketch runs other scripts only after it, so they wait, or time out too. When it's done, the
-document's `lyra-theme-result` setting has what changed, with `finished`, or the `error`, with the `phase` it was in,
+document's `lyra-theme-result` setting has what changed, as an object, which the call itself returns as JSON text, with `finished`, or the `error`, with the `phase` it was in,
 e.g. `symbols`; read it before running other scripts on the document. A run started while another is still going, e.g.
 one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing
 keeps the result before it, with `checkedAgain`. Its `check.js` is Lyra › Check design:
@@ -188,8 +188,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     to see whether it's done, e.g. the layers it makes or the setting it keeps its result in.
 -   A stack lays out its top layer first, and a layer you add goes on top: add a stack's layers last to first, or set
     each one's `index`, else they come out in reverse.
--   Make a text style of your own with `sketch.SharedStyle.fromStyle({ name, style: text.style, document })`; pushing
-    one onto `document.sharedTextStyles` throws, yet can leave it made, or made twice.
+-   Make a text style of your own by pushing it onto the document's styles, `document.sharedTextStyles.push({ name,
+    style: text.style })`, and a layer style onto `document.sharedLayerStyles`; `sketch.SharedStyle.fromStyle` still
+    works, but Sketch logs that it's deprecated.
 -   A script that times out at a run-code tool still runs to its end, and what it logs can come with the next call's
     result.
 -   An instance doesn't resize to its overrides by itself: after changing a text in a tag or a button, call
@@ -202,8 +203,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     places in it. Use a frame for layers you place yourself.
 -   An override that swaps a symbol holds the master's `symbolId`, not its layer `id`, which Sketch takes and ignores:
     the design's `getSymbols()` names the kit's symbols it uses.
--   Add the kit as a library once, with `Library.getLibraryForDocumentAtPath`, then find it in `Library.getLibraries()`;
-    `remove()` it when you're done. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
+-   Add the kit as a library once, with `Library.getLibraryForDocumentAtPath`, and `remove()` the `Library` it gives when
+    you're done. A library has no path: to find it again in `Library.getLibraries()`, match its `id`, the kit copy's
+    document ID, which each copy `kit-copy.mjs` makes has of its own. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
     few seconds later, as Sketch reads a changed library again after a moment: if nothing updated, run it again. It
     syncs the kit's symbols, whose layers carry its looks, and the colour variables your own layers use, e.g. a
     backdrop's. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch

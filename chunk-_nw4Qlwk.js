@@ -1,1 +1,0 @@
-import{Qa as gr,wn as F,yi as Lo}from"./main-PZAXQM7I.js";var t=class extends F{};var M=class a{create(...r){if(r.length===1)return new t(r[0]);let[e,i]=r;return gr(e)?new t(e,i):new t(e)}static{this.ɵfac=function(e){return new(e||a)}}static{this.ɵprov=Lo({token:a,factory:a.ɵfac})}};export{M as t};

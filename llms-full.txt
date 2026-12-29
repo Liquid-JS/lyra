@@ -954,8 +954,10 @@ The kit holds one theme. For light and dark screens, keep a second copy of the k
 libraries apart by their documents' IDs, so a copy made in Finder is the same library as the kit. Copy it with the
 plugin's `kit-copy.mjs`, which gives the copy an ID of its own, `node "…/Contents/Sketch/kit-copy.mjs" "Lyra design
 kit.sketch" "Lyra design kit Dark.sketch"`, apply your dark theme to the copy over Dark, or a look's dark theme, under a
-name of its own, e.g. Drumroll Dark, and add it as a library too. `theme-files.mjs --dark` writes both themes in one
-Sass file for the app, as [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
+name of its own, e.g. Drumroll Dark, and add it as a library too. Give your own colours, e.g. a brand ink, the same
+names in both copies, each copy its scheme's value, as the kit's colours have: a board then switches scheme with its
+library, and `theme-files.mjs --dark` writes both themes in one Sass file for the app, and your colours' dark values
+under the dark theme, as [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
 
 The variables a brand changes most:
 
@@ -1055,7 +1057,10 @@ For each instance in a design:
 1.  Find its symbol in a component's `symbols`, or its starter in `starters`: that's the component and the inputs its
     layout stands for, e.g. `Field/Large/Required/Hint` a field whose `size` is `large`, which its `inputs` say is the
     `fieldSize`: `jq -c --arg s 'Field/Large/Required/Hint' '.components | to_entries[] | select(.value.symbols[$s]) |
-    {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`.
+    {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`. A starter's `inputs` have `size: medium`, but in a
+    design whose theme is made over a platform look, its `base`, e.g. `gnome`, the starters draw the look's own default
+    size instead, e.g. a GNOME button `Button/Small/…` in its `Button/Filled/Primary/Default` starter: leave `size`
+    unset there, as the look sets it.
 2.  Look up the layer styles in its overrides in `layerStyles`: their `usedBy` gives the inputs for its look, such as
     `appearance`, `status` and `state`. It lists every combination that looks alike, e.g. a plain card and an outline
     one: take the one its other styles share, else the one with the fewest inputs set. A part without a layer style, e.g. a text, has its look in its colour: the
@@ -1199,7 +1204,10 @@ theme gets these two alone, named after its file.
 With a dark copy of the design, or of the kit, themed dark under a name of its own, add `--dark` and its file, e.g.
 `node "…/theme-files.mjs" Design.sketch src/theme --dark "Design Dark.sketch"`: it writes `<id>-themes.scss` too, both
 themes in one file, each registered by its own ID, e.g. `drumroll` and `drumroll-dark`, for `provideNbTheme` to switch
-between.
+between. The dark file's own colours give the design's own colours of the same names their dark values, in
+`<id>-colours.css` under the dark theme's class, e.g. `.nb-theme-drumroll-dark`, and in the JSON's `darkColours`: keep
+a colour's dark value in the dark copy under the light one's name, e.g. `Drumroll/Ink` in both, as the kit's own colours
+are. The console names the design's colours the dark file has none of, which keep one value in both schemes.
 
 For an app on one of Lyra's [platform looks](docs/native/platform-looks), add `--look` and the look, e.g. `node
 "…/theme-files.mjs" Design.sketch src/theme --look gnome`: it writes `<id>-gnome-look.scss`, the look's theme from the
@@ -1319,7 +1327,7 @@ read com.bohemiancoding.sketch3 lyra-theme-progress`, its `phase`, e.g. `symbols
 through, and the `seconds` each one before it took, then when it `finished`, as no script can while it runs; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
 changes everything again. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
 before it's done, and Sketch runs other scripts only after it, so they wait, or time out too. When it's done, the
-document's `lyra-theme-result` setting has what changed, with `finished`, or the `error`, with the `phase` it was in,
+document's `lyra-theme-result` setting has what changed, as an object, which the call itself returns as JSON text, with `finished`, or the `error`, with the `phase` it was in,
 e.g. `symbols`; read it before running other scripts on the document. A run started while another is still going, e.g.
 one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing
 keeps the result before it, with `checkedAgain`. Its `check.js` is Lyra › Check design:
@@ -1450,8 +1458,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     to see whether it's done, e.g. the layers it makes or the setting it keeps its result in.
 -   A stack lays out its top layer first, and a layer you add goes on top: add a stack's layers last to first, or set
     each one's `index`, else they come out in reverse.
--   Make a text style of your own with `sketch.SharedStyle.fromStyle({ name, style: text.style, document })`; pushing
-    one onto `document.sharedTextStyles` throws, yet can leave it made, or made twice.
+-   Make a text style of your own by pushing it onto the document's styles, `document.sharedTextStyles.push({ name,
+    style: text.style })`, and a layer style onto `document.sharedLayerStyles`; `sketch.SharedStyle.fromStyle` still
+    works, but Sketch logs that it's deprecated.
 -   A script that times out at a run-code tool still runs to its end, and what it logs can come with the next call's
     result.
 -   An instance doesn't resize to its overrides by itself: after changing a text in a tag or a button, call
@@ -1464,8 +1473,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     places in it. Use a frame for layers you place yourself.
 -   An override that swaps a symbol holds the master's `symbolId`, not its layer `id`, which Sketch takes and ignores:
     the design's `getSymbols()` names the kit's symbols it uses.
--   Add the kit as a library once, with `Library.getLibraryForDocumentAtPath`, then find it in `Library.getLibraries()`;
-    `remove()` it when you're done. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
+-   Add the kit as a library once, with `Library.getLibraryForDocumentAtPath`, and `remove()` the `Library` it gives when
+    you're done. A library has no path: to find it again in `Library.getLibraries()`, match its `id`, the kit copy's
+    document ID, which each copy `kit-copy.mjs` makes has of its own. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
     few seconds later, as Sketch reads a changed library again after a moment: if nothing updated, run it again. It
     syncs the kit's symbols, whose layers carry its looks, and the colour variables your own layers use, e.g. a
     backdrop's. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
@@ -1737,6 +1747,125 @@ A page's title and actions go where the platform has them, a phone's navigation 
 `nb-page-header` in the page and an `nb-page-header-outlet` in the layout's header. A phone's bar centres its title,
 `page-header-title-text-align: center`; a desktop toolbar keeps it at the start.
 
+### A page's bottom toolbar
+
+iOS toolbars, Material's bottom app bar and GNOME's bottom bars hold a page's actions under its content. Lyra has no
+part for one yet: a named router outlet in the layout's footer shows each page's own, which its route gives beside the
+page, and nothing on pages without one. The address stays the page's, e.g. `/inbox`.
+
+```html
+<nb-layout>
+  <nb-layout-column><router-outlet /></nb-layout-column>
+  <nb-layout-footer fixed><router-outlet name="toolbar" /></nb-layout-footer>
+</nb-layout>
+```
+
+```ts
+export const routes: Routes = [
+  {
+    path: 'inbox',
+    children: [
+      { path: '', component: InboxComponent },
+      { path: '', outlet: 'toolbar', component: InboxToolbarComponent },
+    ],
+  },
+];
+```
+
+### A sheet's header bar
+
+iOS sheets, GNOME's dialogs and Material's full-screen dialogs put Cancel, the title and the action in one bar at the
+top. In a dialog, that's its card's header laid out as a row; a page header can't be used there, as it would take the
+layout's header over:
+
+```html
+<nb-card>
+  <nb-card-header class="sheet-bar">
+    <button nbButton ghost (click)="dialogRef.close()">Cancel</button>
+    <h2>New event</h2>
+    <button nbButton ghost status="primary" type="submit" form="event">Add</button>
+  </nb-card-header>
+  <nb-card-body>…</nb-card-body>
+</nb-card>
+```
+
+```css
+.sheet-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sheet-bar > :first-child {
+  justify-self: start;
+}
+
+.sheet-bar > :last-child {
+  justify-self: end;
+}
+
+.sheet-bar h2 {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+```
+
+Material's full-screen dialog keeps its title at the start, after the close button, and its action at the end: there,
+`grid-template-columns: auto 1fr auto`.
+
+### A list beside its details
+
+Mail, Settings and Files show a list with the open item's details beside it, and on a phone the list, then the item as
+a page of its own. In Lyra, that's a list whose rows link to a child route, with the child's outlet beside the list. A
+row's `nbListItemLink` with `aria-current` shows the row as selected, in each look's own way:
+
+```ts
+const routes: Routes = [{ path: 'mail', component: MailComponent, children: [{ path: ':id', component: MessageComponent }] }]
+```
+
+```html
+<div class="split">
+  <nb-list>
+    @for (message of messages(); track message.id) {
+      <nb-list-item>
+        <nb-list-item-title>
+          <a nbListItemLink [routerLink]="message.id" routerLinkActive ariaCurrentWhenActive="page">
+            {{ message.subject }}
+          </a>
+          <nb-list-item-description>{{ message.from }}</nb-list-item-description>
+        </nb-list-item-title>
+      </nb-list-item>
+    }
+  </nb-list>
+  <div class="details"><router-outlet /></div>
+</div>
+```
+
+On a narrow screen, the list shows until an item is open, then the item alone:
+
+```css
+.split {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) 2fr;
+}
+
+@media (width < 40rem) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .split:has(.details router-outlet + *) > nb-list {
+    display: none;
+  }
+
+  .split:not(:has(.details router-outlet + *)) > .details {
+    display: none;
+  }
+}
+```
+
 ## Related Articles
 
 -   [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md)
@@ -1867,6 +1996,42 @@ Each value merged this way replaces the look's, wherever the look uses it. So do
 default theme wholesale: its heading sizes, paddings and surfaces are that theme's, and over a look they break the
 parts drawn with them. Set the brand, then only the differences the product needs, and check the look's alerts,
 lists, headers and dialogs after. Each look's page lists the variables apps most often change and the parts they draw.
+
+* * *
+
+## Restyling a look's parts
+
+A look's structure CSS is scoped by its themes' classes, so its rules are often more specific than an app's plain
+ones: a rule like `nb-tag.chip { background: none; }` can lose to the look's or Lyra's, and a longer selector that
+wins breaks when the look changes. Restyle a look's parts through the variables they're drawn with instead, as CSS custom properties:
+
+-   **On the theme**, for the whole app: merge them over the look's theme, as above, or set them on the theme's class,
+    e.g. `.nb-theme-android { --android-section-title-text-color: var(--text-hint-color); }`.
+-   **On an element**, for one part or one area: set them on the part, or on an element around it, e.g.
+    `app-filter-chips nb-tag { --tag-outline-basic-background-color: transparent; }`. The part reads the value
+    nearest to it, whatever the selectors, so a plain rule is enough. Where the look sets a variable on an element
+    of its own, e.g. the Android look's badge variables on the navigation bar, set it on the part itself or on that
+    element.
+
+Set the variable the part reads, not one it follows: a variable that follows another is worked out on the theme's
+class, so changing the other one lower down doesn't reach it (see [Override Component
+Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-styles.md)).
+
+| Part                                        | Its variables                                                                                                                                             |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A list's rows                               | `list-item-padding`, and `list-item-padding-inline`, which wins over its inline part                                                                      |
+| Tags and chips                              | `tag-<appearance>-<status>-*`, e.g. `tag-outline-basic-background-color`, `-border-color`, `-text-color` and their `-hover-`, `-active-` and `-selected-` |
+| A segmented button group's thumb            | `button-group-segmented-thumb-background-color`, `button-group-segmented-thumb-shadow`; its track, `button-group-segmented-background-color`              |
+| A navigation bar's badges                   | the badge's own, e.g. `badge-padding` and `badge-border-radius`; where they sit on the icon, `route-tabset-bar-badge-horizontal-offset` and its kin       |
+| A page's title in the layout's header       | `page-header-title-text-*`, on the `nb-page-header-outlet` for every page, or on one page's title heading for that page                                   |
+| A sidebar's header and footer               | `sidebar-header-padding`, `sidebar-header-height`, `sidebar-header-divider-*`, `sidebar-footer-padding` and `sidebar-footer-height`, on the `nb-sidebar`  |
+| Parts a look draws that Lyra's themes don't | the look's own variables, named after it, e.g. `android-section-title-*`, `kde-dialog-title-*`; each look's page lists them                               |
+
+A rule of the app's own is still needed for what no variable says, e.g. a check mark before a selected chip, and for
+the app's own parts. Write it for the part's element with a class of the app's. Where the look
+pads a part itself, e.g. the Android look's dialogs, its rules are as weak as the component's own, so a plain rule
+wins; where a rule of the app's still loses, look for the part's variable on the look's page before writing a longer
+selector.
 
 * * *
 
@@ -2097,8 +2262,9 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
     [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md) and the [Layout](https://liquid-js.github.io/lyra/components/global/layout.md) page). The title is centred on
     the screen in the Headline style (17 pt semibold, the text font), also when only the start has a button; ghost and
     outline buttons in the header are glass circles (an icon) or capsules (a label), and the buttons of an
-    `nb-button-group` there share one capsule, as iOS's grouped bar buttons do; give the group an `aria-label`. The
-    content scrolls under the header, which fades it out.
+    `nb-button-group` there share one capsule, as iOS's grouped bar buttons do; give the group an `aria-label`. A
+    `*nbPageHeaderSubtitle` is a line under the title in Footnote (13 pt) and the secondary label's grey, as iOS 26's
+    navigation subtitle. The content scrolls under the header, which fades it out.
 
     ```html
     <nb-layout-header fixed>
@@ -2151,6 +2317,9 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
     cards: the labels line up with the fields' text, half a line above them, with a header's height and a half between
     one field and the next label. For rows of settings, values at their end, use the grouped list pattern above (see
     [Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md)).
+
+-   **Empty states**: an `nb-empty-state` is laid out as ContentUnavailableView: a 48pt icon in the secondary colour, a
+    bold Title 2 and the description in Subheadline, secondary.
 
     ```html
     <nb-form-layout>
@@ -2422,7 +2591,10 @@ The themes set:
     side.
 -   **Forms**: an `nb-form-layout` puts each label above its field, 16dp from the next.
 -   **Menus**: a menu item's `shortcut` is trailing text in on-surface-variant, label large, 12dp after the title, as
-    Android's menus show shortcuts with a hardware keyboard.
+    Android's menus show shortcuts with a hardware keyboard. A menu item's badge count is plain text at the row's end,
+    label large in the row's colour, as a navigation drawer's badge label; a dot stays the small badge.
+-   **Badges**: an `nb-badge` elsewhere, e.g. on a tab or an icon button, is Material 3's: a count 16dp high and at
+    least as wide, in label small with round ends; a dot 6dp across.
 -   **Focus and scrims**: a 3dp focus ring in the secondary colour, and a 32% black scrim behind dialogs and sheets.
 -   **Motion**: see [Motion](#motion).
 
@@ -2471,7 +2643,8 @@ It works on the markup an app writes anyway, with a few patterns:
 -   **A section's title is the heading right before its list**: a heading, `h1` to `h6`, or an element with the
     `subtitle`, `subtitle-2` or `label` class, right before an `nb-list` takes the primary colour and the section
     title's type, 8dp in from the group's edge, 24dp below what's above it (8dp when it starts its container) and 8dp
-    above the group:
+    above the group. Its colour and padding are `android-section-title-text-color` and
+    `android-section-title-padding`:
 
     ```html
     <h2 class="subtitle-2">Notifications</h2>
@@ -2481,26 +2654,31 @@ It works on the markup an app writes anyway, with a few patterns:
     ```
 
 -   **A card that holds a list is a titled group**: an `nb-card` with an `nb-card-header` and an `nb-list` loses its
-    own background, and its header becomes the section's title.
+    own background, and its header becomes the section's title. Its rows are padded as a list's, by
+    `list-item-padding-inline`, not a card's.
 
 -   **Rows have no disclosure chevron**: Android doesn't show one, so an `nb-icon` with the static attribute
     `nbLookIcon="disclosure"` is hidden. Write it as a static attribute, not a binding, for the look to find it.
 
--   **The navigation bar** is an `nb-route-tabset` with `appearance="bar"` in a fixed `nb-layout-footer`: the active
-    tab's icon gets Material's pill. Snackbars then show above it.
+-   **The navigation bar** is an `nb-route-tabset` with `appearance="bar"` in a fixed `nb-layout-footer`, 64dp high
+    as Material 3 Expressive's: the active tab's icon gets Material's pill, and is the filled one where the icon pack
+    has it (`selectedIconStyle: 'filled'`). A tab's badge is Material 3's: a count 16dp high and round, its start
+    12dp before the icon's end and 2dp above it; a dot 6dp across in the icon's top end corner. Snackbars then show
+    above it.
 
 -   **Connected button groups**: an `nb-button-group` that isn't `separate` or `segmented` draws its buttons as
     Material's connected group, 2dp apart with pill ends.
 
 -   **The top app bar** is the layout's header with an `nb-page-header-outlet` in it: the page's `nb-page-header` puts
-    the back button in its start and the page's `h1` in its title, in title large (22sp). The bar is 64dp below the
-    status bar, its colour reaching under it.
+    the back button in its start and the page's `h1` in its title, in title large (22sp), and a `*nbPageHeaderSubtitle`
+    under it in label medium (12sp), as Material 3 Expressive's subtitle. The bar is 64dp below the status bar, its
+    colour reaching under it.
 
 -   **Dialogs** are Material's: a card in an `nb-dialog-container` takes 28dp corners (through `--card-border-radius`,
     so what fills its first or last part keeps to them), the dialog surface and a 24sp headline. A sheet's card has
     square bottom corners, its title starts right under the drag handle, and its content clears the gesture bar. The
-    look's padding of a dialog's header, body and footer is weak: a dialog component's own styles on its card win. In a
-    sheet, the confirm dialog's title and text are centred.
+    look's padding of a dialog's header, body and footer is weak: a dialog component's own styles on its card win. A
+    confirm dialog the app shows in a sheet has its title and text centred.
 
 -   **Navigation drawer**: an `nb-menu` in an `nb-sidebar` has pill items.
 
@@ -2533,7 +2711,8 @@ properties at runtime:
 | `button-filled-basic-background-color`                         | secondary container                      | tonal buttons: filled buttons of the `basic` status                         |
 | `datepicker-background-color`                                  | surface container high                   | dialogs and the date picker                                                 |
 | `background-basic-color-2`                                     | surface container low; container in dark | sheets                                                                      |
-| `text-primary-color`                                           | primary                                  | section titles                                                              |
+| `android-section-title-text-color`                             | `text-primary-color`, the primary        | section titles: a heading before a list, a titled group's header            |
+| `android-section-title-padding`                                | 1.5rem 0.5rem 0.5rem                     | their padding; 0.5rem at the top when a title starts its container          |
 | `font-family-primary`, `font-family-secondary`                 | Roboto; the brand's display font         | text; display, headings 1--5 and the top app bar's title                    |
 | `page-header-title-text-font-size`                             | 1.375rem (title large)                   | the top app bar's title                                                     |
 | `control-medium-height`, `control-large-height`                | 2.5rem, 3.5rem                           | 40dp buttons; 56dp fields and large buttons, M3 Expressive's medium button  |
@@ -2556,7 +2735,17 @@ properties at runtime:
 | `progress-bar-ring-line-cap`                                   | round                                    | the progress ring's ends                                                    |
 | `form-layout-row-gap`                                          | 1rem                                     | the space between a form's fields                                           |
 | `menu-item-shortcut-text-color`                                | on-surface variant                       | a menu item's shortcut                                                      |
+| `list-item-padding`, `list-item-padding-inline`                | 0.75rem 1rem, 1rem                       | a row's padding, a titled group's too; the inline one wins over the first's |
 | `--nb-android-list-radius` (CSS only)                          | 1.25rem                                  | a segmented group's outer corners                                           |
+| `tag-outline-basic-background-color`                           | transparent                              | an outline tag, Material's chip; `-border-color`, outline variant           |
+| `tag-outline-basic-selected-background-color`                  | secondary container                      | a selected one, as a selected filter chip                                   |
+| `button-group-segmented-thumb-background-color`                | surface container lowest; high in dark   | a segmented group's thumb; `-thumb-shadow` its shadow                       |
+| `badge-padding`, `badge-border-radius`                         | 0 0.25rem, 0.5rem                        | a badge's count, Material 3's; `badge-text-*` its type, `-dot-mode-` a dot  |
+| `route-tabset-bar-badge-horizontal-offset`, `-vertical-offset` | calc(100% - 1.75rem), 0.125rem           | where a count sits on its icon; the `-dot-mode-` pair for a dot             |
+
+To change them for one part of a page rather than the whole app, set them on an element around it, e.g.
+`app-filter-chips nb-tag { --tag-outline-basic-background-color: transparent; }`, and the badge variables on a bar, a
+tabset or a badge: see [Restyling a look's parts](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#restyling-a-look-s-parts).
 
 Colours are easier to change as roles, through `$roles`, than one variable at a time. As in Material, one role colours
 several parts: the secondary container fills the navigation bar's pill, tonal buttons, a progress track and the
@@ -2572,11 +2761,11 @@ all, and a part's own variable only that part.
 -   **Components**: round buttons and button groups, large inputs, and large outlined selects; the selected tab's or
     menu item's icon filled (`selectedIconStyle: 'filled'`), as Material's navigation draws the selected destination.
 -   **Spin buttons**: `inline`, − and + side by side.
--   **Confirm dialog**: on a tablet or desktop, text buttons at the end, Cancel first and the action last, with the
-    focus on the action, or on Cancel when it's `destructive`, which keeps Material's primary colour; on a phone, a
-    bottom sheet with the confirm button filled above a text Cancel, as Android's own sheets ask. `ask()` with three
-    responses puts Cancel first and the action last in a row (Cancel, Don't save, Save), and the action on top when
-    they stack, as Material's dialogs do.
+-   **Confirm dialog**: Material's basic dialog, on a phone too (`sheet: false`), as Material's confirmations are
+    dialogs: text buttons at the end, Cancel first and the action last, with the focus on the action, or on Cancel
+    when it's `destructive`, which keeps Material's primary colour. `ask()` with three responses puts Cancel first and
+    the action last in a row (Cancel, Don't save, Save), and the action on top when they stack, as Material's dialogs
+    do. A confirmation the app wants in a sheet passes `{ sheet: true }`.
 -   **Dialogs**: on a phone, bottom sheets with a handle that close on a tap outside them. A dialog's `anchor` is where
     it grows from and gives the focus back to; it shows in the middle all the same (`anchored: false`), as Material's
     dialogs do.
@@ -2637,7 +2826,6 @@ a preview on a desktop; an app that shows the look off Android can bundle Roboto
 
 -   **No ripple**, and no press morph of a button's shape: a press only changes colour.
 -   **No floating action button**: Lyra has none, so a page's main action is a button in its header or content.
--   **The navigation bar can't fill the active tab's icon**, as Material's filled icons do; the pill marks it instead.
 -   **Progress bars and rings have no gap** between their value and their track, and a bar no stop indicator at its
     end, as Material 3's have.
 -   **Menu shortcuts show without a keyboard too**: Android shows them only with a hardware keyboard, which a page
@@ -2713,7 +2901,8 @@ bootstrapApplication(AppComponent, {
     red text on a push button's fill, not a red button.
 -   **Focus**: the accent's ring, 3px wide, around the control; a text field also takes the accent on its edge.
 -   **Lists and settings**: rows in rounded groups, hairlines between rows inset from the group's edges, and a group's
-    title above it rather than in it, as in System Settings.
+    title above it rather than in it, as in System Settings. A list's selected row is grey, and the accent while the
+    list has the focus, as the sidebar's.
 -   **Window**: on a desktop, the sidebar runs to the top of the window, beside the toolbar, and its icons take the
     accent. The selected row is grey, and the accent while the sidebar has the focus. A count beside a row is plain
     grey text, as Mail's are; a badge in a status, e.g. `danger`, stays a coloured capsule.
@@ -2733,6 +2922,8 @@ bootstrapApplication(AppComponent, {
     controls, on the line of the controls' text, the form at most 40rem wide and centred. Narrower than 26rem, the
     labels go above their controls. A checkbox or radio beside a label that wraps sits by its first line, as AppKit's
     do; a switch stays in the middle of its label.
+-   **Empty states**: an `nb-empty-state` is laid out as ContentUnavailableView: a 48pt icon in the secondary colour, a
+    bold 17pt title and the description in the body's type, secondary.
 -   **Progress rings** have round ends, as a circular progress indicator's.
 -   **Dialogs**: dialogs hang under the toolbar as sheets do; the confirm dialog is an alert: 260px wide, its bold
     title and its message in 13px text 22px from its edges, an icon, if it has one, 48px above the title, and two
@@ -2793,9 +2984,9 @@ The look styles the markup a Lyra app writes anyway. These patterns get the most
     ```
 
 -   **The toolbar**: each page's `nb-page-header`, shown in the header's `nb-page-header-outlet` (see
-    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md)): its title in 15px bold at the start, a back button in its start and its
-    actions in its end, as ghost or outline buttons; an icon alone gets a round button. Name icons by role, e.g.
-    `<nb-icon nbLookIcon="back" />`.
+    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md)): its title in 15px bold at the start, with a `*nbPageHeaderSubtitle` under
+    it in 11px grey, a back button in its start and its actions in its end, as ghost or outline buttons; an icon alone
+    gets a round button. Name icons by role, e.g. `<nb-icon nbLookIcon="back" />`.
 
 -   **A group of rows**: an `nb-list` outside a card is a group. A row that starts with an `nb-user` insets the
     hairline below it to where the text starts.
@@ -2933,7 +3124,8 @@ With reduced motion, Lyra's own reductions apply, e.g. overlays close without fa
 -   **Selects**: a select's menu opens below it, not over it with the chosen item on the pop-up button as macOS's
     does.
 -   **The switch** moves its knob with Lyra's timing, not the platform's spring.
--   **The sidebar's selection** takes the accent while the sidebar has the focus, not while the window is active.
+-   **The sidebar's selection**, and a list's, takes the accent while the sidebar or the list has the focus, not while
+    the window is active.
 -   **The confirm dialog** always focuses a button; macOS can show an alert where no button is the default.
 -   **Materials** blur only where the browser supports `backdrop-filter`; elsewhere they're nearly opaque.
 
@@ -2992,6 +3184,8 @@ The themes, `nb-windows-theme($brand, $scheme, $accent)`, light and dark:
 -   **Forms**: an `nb-form-layout` puts each control's header above it, 8px away, and 12px between one control and
     the next header, as Windows spaces a header from its control and content areas from each other. A checkbox or
     radio beside a label that wraps sits by its first line, as WinUI's do; a switch stays in the middle of its label.
+-   **Empty states**: WinUI has no control for them; an `nb-empty-state`'s title is in Subtitle, 20px semibold, and the
+    rest is Lyra's.
 -   **Menus**: a menu item's `shortcut` is MenuFlyout's keyboard accelerator text: Caption, in the secondary text
     colour, 24px after the label, at the item's end. A checked item shows a check at its start, as
     ToggleMenuFlyoutItem does, and a checked radio (`ariaRole: 'radio'`) a dot, as RadioMenuFlyoutItem does.
@@ -3012,10 +3206,10 @@ Its structure CSS, `nb-windows-look`, draws what no theme variable says, only un
 -   lists on the page as settings cards, each row a card of its own 4px from the next, as in Windows Settings;
 -   lists right in a card as a list view's: rows inset 4px from the card's edges with 4px corners, so the fill under
     the pointer is rounded inside the card, divided by lines inset to their content;
--   alerts in the outline appearance as InfoBars: the severity's 16px icon at the start, a leading title semibold
-    before the message on the same line, the severity's background and the card's hairline, 48px high on one line;
--   the 3×16px accent pill of the selected item in the navigation pane, menus and option lists, and a 16px pill under
-    the selected tab;
+-   alerts in the outline appearance as InfoBars: a leading `strong` or heading in the message semibold before it on
+    the same line, the severity's background and the card's hairline, 48px high on one line;
+-   the 3×16px accent pill of the selected item in the navigation pane, menus, option lists and lists, and a 16px pill
+    under the selected tab;
 -   the darker bottom edge of buttons, combo boxes and text fields;
 -   acrylic menus, option lists, popovers and date pickers, blurred over what's behind them;
 -   switches with a 12px knob that grows under the pointer;
@@ -3033,7 +3227,9 @@ Its structure CSS, `nb-windows-look`, draws what no theme variable says, only un
     `provideNbComponentDefaults` wins, e.g. `medium` for Lyra's 40px controls.
 -   **Components**: rectangular shapes, with the theme's small corners; cards drawn as outlines; round avatars; line
     icons (`iconStyle: 'outline'`), the selected tab's or menu item's filled (`selectedIconStyle: 'filled'`), as
-    Fluent 2 shows a selected state; alerts in the outline appearance, the look's InfoBar.
+    Fluent 2 shows a selected state; alerts in the outline appearance, the look's InfoBar, each with its severity's
+    16px icon at the start (`alert.statusIcons`): a filled disc, the accent's for a plain or informational one, as
+    the InfoBar's are.
 -   **Confirm dialogs**: as a ContentDialog, the confirm button first and filled with the accent, Cancel beside it,
     both sharing the footer's width, the focus on the confirm button, or on Cancel when it's `destructive`, so Enter
     doesn't delete by mistake. `ask()` orders three responses as ContentDialog's primary, secondary and close
@@ -3104,14 +3300,19 @@ The look uses Lyra's components as they are; a few patterns read best:
     rounded fill under the pointer on rows with an `nbListItemLink`.
 
 -   **Navigation**: an `nb-sidebar` with an `nb-menu` is the navigation pane; the page title goes in the header
-    through `nb-page-header-outlet`, in Title.
+    through `nb-page-header-outlet`, in Title. A `*nbPageHeaderSubtitle` goes under it in Caption, the title's line as
+    tall as its text, so both fit the 48px bar.
 
--   **InfoBars**: start an `nb-alert` with its title in a `strong` (or a heading), then the message; `closable` adds
-    the close button at the end. `status` picks the severity: `info` (or none), `success`, `warning` or `danger`.
+-   **InfoBars**: an `nb-alert` with its title in `nb-alert-title`, on a line above the message, and its button in
+    `nb-alert-actions`; `closable` adds the close button at the end. A title in a leading `strong` (or a heading)
+    stays on the message's line instead. `status` picks the severity, and with it the icon: `info` (or none),
+    `success`, `warning` or `danger`.
 
     ```html
     <nb-alert status="warning" closable>
-        <strong>Sync paused</strong> Changes are saved on this device until you're back online.
+        <nb-alert-title>Sync paused</nb-alert-title>
+        Changes are saved on this device until you're back online.
+        <nb-alert-actions><button nbButton>Retry</button></nb-alert-actions>
     </nb-alert>
     ```
 
@@ -3221,6 +3422,7 @@ The theme variables an app is most likely to set over the look's, in its own the
 | `page-header-title-text-font-size`        | Title, `1.75rem`                                           | The page title in the header                     |
 | `header-height`                           | `3rem`                                                     | The header                                       |
 | `alert-outline-<status>-background-color` | WinUI's InfoBar backgrounds                                | An InfoBar's background for each severity        |
+| `alert-outline-<status>-icon-color`       | the severity's colour; the accent for `basic` and `info`   | An InfoBar's icon for each severity              |
 | `toastr-width`, `toastr-margin`           | `22.75rem`, `0.75rem`                                      | A toast's width and its distance from the edges  |
 | `toastr-message-position`                 | `below`                                                    | A toast's title over its message                 |
 | `form-layout-row-gap`, `label-margin`     | `0.75rem`, `0 0 0.5rem`                                    | A form's spacing between controls, and headers'  |
@@ -3389,6 +3591,7 @@ The look styles the markup an app writes with Lyra anyway; these patterns give G
 | A context menu item's `children`                                          | A submenu that slides in in place of the menu, a row at its top to go back      |
 | A submenu's row to go back                                                | Its header: the back arrow at its start, its title centred and bold             |
 | An `nb-form-layout` of labels and controls                                | A form: labels above the controls, at most 600px wide and centred, as AdwClamp  |
+| An `nb-empty-state`                                                       | A status page: a 128px dimmed icon, a large bold title, 36px apart              |
 
 ```html
 <nb-card>
@@ -3411,7 +3614,8 @@ The look styles the markup an app writes with Lyra anyway; these patterns give G
 ```
 
 A page's header bar comes from its `nb-page-header`, shown in the layout header's outlet: the back button at the start,
-the title centred on the bar, actions at the end.
+the title centred on the bar, actions at the end. A `*nbPageHeaderSubtitle` is a dim caption under the title, as
+AdwWindowTitle's subtitle.
 
 ```html
 <!-- The shell -->
@@ -3424,6 +3628,21 @@ the title centred on the bar, actions at the end.
   <a nbButton ghost *nbPageHeaderStart routerLink=".." aria-label="Back"><nb-icon nbLookIcon="back" /></a>
   <h1 *nbPageHeaderTitle>Website refresh</h1>
 </nb-page-header>
+```
+
+A status page in a small space, such as a sidebar or a popover, is libadwaita's compact one: a 96px icon, a title-2
+title and 24px apart. Like libadwaita's `.compact`, it's the app's to choose, by the empty state's variables, e.g. on a
+class of its own:
+
+```css
+nb-empty-state.compact {
+  --empty-state-padding: 1.5rem 0.75rem;
+  --empty-state-icon-size: 6rem;
+  --empty-state-icon-gap: 1.5rem;
+  --empty-state-title-font-size: 1.25rem;
+  --empty-state-title-line-height: 1.5625rem;
+  --empty-state-actions-margin: 1.5rem;
+}
 ```
 
 A `center` layout's content is 600px wide at most, as a GNOME preferences page is. GNOME's own settings are boxed lists
@@ -3601,6 +3820,8 @@ The look's structure CSS only styles markup an app writes anyway:
 -   **Forms**: an `nb-form-layout` is Kirigami's FormLayout: the labels beside the fields, aligned to their end, the
     form centred and 30rem wide at most, 4 px between rows and 8 px between a label and its field; the labels go above
     the fields when the form is narrower than 20rem.
+-   **Empty states**: an `nb-empty-state` is Kirigami's PlaceholderMessage: a 96 px icon, a demibold heading and the
+    explanation, 8 px apart, at 75 % opacity until it has an action, which shows them whole.
 -   **The sidebar**: items 4 px in from its edge with 8 px between them, as Kirigami's global drawer.
 
 Two KDE patterns need the app's own markup:
@@ -3641,6 +3862,15 @@ accent comes from the brand's `primary`.
 | `text-paragraph-line-height`         | `1.125rem`          | `1.125rem`          | Its line                                 |
 | `page-header-title-text-font-size`   | `1.125rem`          | `1.125rem`          | A page's title                           |
 | `page-header-title-text-font-family` | the text font       | the text font       | A pushed page's title                    |
+| `sidebar-header-height`              | `2.875rem`          | `2.875rem`          | The sidebar's header, at least           |
+| `sidebar-header-padding`             | `0.25rem`           | `0.25rem`           | Room around the sidebar header's content |
+| `sidebar-header-divider-width`       | `1px`               | `1px`               | The line under the sidebar's header      |
+
+Set them on an element to change one part rather than the whole app, e.g. a sidebar header of the app's own as tall as
+the toolbar band, `nb-sidebar { --sidebar-header-padding: 0; --sidebar-header-divider-width: 0; }`, or pushed pages'
+titles in smaller type on the outlet that shows them,
+`nb-page-header-outlet:has(> .page-header-start:not(:empty)) { --page-header-title-text-font-size: 0.833125rem; }`: see
+[Restyling a look's parts](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#restyling-a-look-s-parts).
 
 Parts the table doesn't name, and what draws them:
 
@@ -3650,6 +3880,8 @@ Parts the table doesn't name, and what draws them:
 -   **The sidebar's selected row**: `sidebar-menu-item-selected-background-color`, the accent, with
     `sidebar-menu-item-selected-text-color`, `text-control-primary-color`; the row under the pointer,
     `sidebar-menu-item-hover-background-color`, the accent at 30 % over the view, outlined by the structure CSS.
+-   **A list's selected row**: the menu's selected colours, the accent with `text-control-primary-color`, which
+    `list-item-selected-description-text-color` gives its description too.
 -   **A section's root page title**: the structure CSS sets it in `font-family-secondary`, the brand's display font;
     a pushed page's title stays in `page-header-title-text-font-family`.
 -   **Dialog titles**: the structure CSS sets them in the look's own type for them, Kirigami's level 1 heading, apart
@@ -3667,7 +3899,8 @@ Parts the table doesn't name, and what draws them:
 
 -   **Size**: `small`, Breeze's regular controls, for every control the app doesn't size; an app's own `size` in
     `provideNbComponentDefaults` wins, e.g. `medium` for Lyra's 40 px controls.
--   **Alerts**: outlined, as Kirigami's inline messages.
+-   **Alerts**: outlined, as Kirigami's inline messages, with their type's icon (`alert.statusIcons`): an information
+    sign, a check, a warning triangle or an error sign; a plain alert has none.
 -   **Spin buttons**: `stacked`, as a QSpinBox's arrows.
 -   **The confirm dialog**: the confirming button first, both at the end, push buttons, the one with the focus tinted
     as Breeze's default button: the action, or Cancel when the action is `destructive`, whose text is then red, as
@@ -4590,6 +4823,7 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 - [Divider](https://liquid-js.github.io/lyra/components/more/divider.md): A line that separates content:
 - [Slider](https://liquid-js.github.io/lyra/components/more/slider.md): A slider picks a number, or a range with `range`, by dragging a thumb along a track, or with the keyboard.
 - [Skeleton](https://liquid-js.github.io/lyra/components/more/skeleton.md): Shows an element as a placeholder while its content loads:
+- [Empty State](https://liquid-js.github.io/lyra/components/more/empty-state.md): Stands in for content there's none of, e.g. a search with no results, an empty folder, or a list with nothing in it yet:
 - [Page Indicator](https://liquid-js.github.io/lyra/components/more/page-indicator.md): A row of dots for the pages of a pager, such as slides, onboarding screens or the steps of a form, with the current page's dot drawn long.
 - [Chat UI](https://liquid-js.github.io/lyra/components/more/chat-ui.md): A chat:
 - [Calendar](https://liquid-js.github.io/lyra/components/more/calendar.md): Picks a date from a grid of days, months or years.
@@ -5317,6 +5551,22 @@ A child route's page header takes the outlet over from its parent's, which shows
 `page-header-title-text-align: center` centres the title on the bar, in the outlet and in the page alike, with the
 start and the end the same room either side of it.
 
+A heading or paragraph as the title takes the `page-header-title-text-*` type, without its margins. Those variables
+set on the heading change that page's title alone, e.g. a larger one on a section's first page:
+
+```html
+<h1 *nbPageHeaderTitle style="--page-header-title-text-font-size: 2rem">Projects</h1>
+```
+
+A `*nbPageHeaderSubtitle` is a second line under the title, e.g. a count or a status, as a desktop app's toolbar
+or a phone's navigation bar shows one: aligned as the title is, in the caption's type and the hint's colour by the
+`page-header-subtitle-text-*` variables, and, like the title, cut short on one line.
+
+```html
+<h1 *nbPageHeaderTitle>Inbox</h1>
+<p *nbPageHeaderSubtitle>12 unread</p>
+```
+
 ### Example: Page Header
 
 `layout/layout-page-header.component.ts`:
@@ -5333,6 +5583,7 @@ import {
     NbPageHeaderEndDirective,
     NbPageHeaderOutletComponent,
     NbPageHeaderStartDirective,
+    NbPageHeaderSubtitleDirective,
     NbPageHeaderTitleDirective
 } from '@liquid-js/lyr-core'
 
@@ -5349,6 +5600,7 @@ import {
         NbPageHeaderEndDirective,
         NbPageHeaderOutletComponent,
         NbPageHeaderStartDirective,
+        NbPageHeaderSubtitleDirective,
         NbPageHeaderTitleDirective
     ]
 })
@@ -5374,6 +5626,7 @@ export class LayoutPageHeaderComponent {
                 aria-label="Back"
                 *nbPageHeaderStart><nb-icon icon="arrow-back-outline" /></button>
             <h1 *nbPageHeaderTitle>Edit project</h1>
+            <p *nbPageHeaderSubtitle>{{ saved() ? 'All changes saved' : 'Unsaved changes' }}</p>
             <button nbButton
                 status="primary"
                 type="button"
@@ -5389,6 +5642,7 @@ export class LayoutPageHeaderComponent {
 
 - `end`: `Signal<NbPageHeaderEndDirective | undefined>` — What goes at the header's end.
 - `start`: `Signal<NbPageHeaderStartDirective | undefined>` — What goes at the header's start.
+- `subtitle`: `Signal<NbPageHeaderSubtitleDirective | undefined>` — The line under the title.
 - `title`: `Signal<NbPageHeaderTitleDirective | undefined>` — The page's title.
 
 ### Theme variables
@@ -5400,12 +5654,17 @@ export class LayoutPageHeaderComponent {
 - `page-header-title-text-font-size`: `1.125rem`, following `text-heading-6-font-size`
 - `page-header-title-text-font-weight`: `700`, following `text-heading-6-font-weight`
 - `page-header-title-text-line-height`: `1.5rem`, following `text-heading-6-line-height`
+- `page-header-subtitle-text-color`: `#8f9bb3`, following `text-hint-color`
+- `page-header-subtitle-text-font-family`: `Inter, sans-serif`, following `text-caption-font-family`
+- `page-header-subtitle-text-font-size`: `0.75rem`, following `text-caption-font-size`
+- `page-header-subtitle-text-font-weight`: `400`, following `text-caption-font-weight`
+- `page-header-subtitle-text-line-height`: `1rem`, following `text-caption-line-height`
 
 ## NbPageHeaderOutletComponent
 
-Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title and end, in a bar
-that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that runs to the
-top makes it a desktop app's toolbar:
+Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle and end,
+in a bar that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that
+runs to the top makes it a desktop app's toolbar:
 
 ```html
 <nb-layout-header subheader>
@@ -8468,6 +8727,98 @@ export class ListItemLayoutComponent {
 <p class="result">Opened: {{ opened() }}. Paying: {{ paying() }}.</p>
 ```
 
+The selected item, e.g. the one a list–details layout shows beside the list, as a mail app's folders or a settings
+app's sections, takes the menu's selected colours, so a list matches the sidebar. An item whose `nbListItemLink` is
+the current page is selected by itself, with `routerLinkActive` and `ariaCurrentWhenActive` setting its
+`aria-current`; `selected` marks any other item, which then says so with `aria-current="true"`, or with
+`aria-selected="true"` where its `role` takes that, e.g. `option` in a `listbox`. With `arrowKeys`, Tab reaches the
+selected item until another has had the focus.
+
+```html
+<a nbListItemLink routerLink="drafts" routerLinkActive ariaCurrentWhenActive="page">Drafts</a>
+```
+
+### Example: Selected item
+
+`list/list-selected.component.ts`:
+
+```ts
+import { Component, inject } from '@angular/core'
+import { toSignal } from '@angular/core/rxjs-interop'
+import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router'
+import { map } from 'rxjs'
+import {
+    NbCardComponent,
+    NbIconComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbListItemDescriptionComponent,
+    NbListItemLinkDirective,
+    NbListItemTitleComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-list-selected',
+    templateUrl: './list-selected.component.html',
+    styleUrls: ['./list-selected.component.scss'],
+    imports: [
+        RouterLink,
+        RouterLinkActive,
+        NbCardComponent,
+        NbIconComponent,
+        NbListComponent,
+        NbListItemComponent,
+        NbListItemTitleComponent,
+        NbListItemDescriptionComponent,
+        NbListItemLinkDirective
+    ]
+})
+export class ListSelectedComponent {
+    // Inbox is the folder shown without one in the address, so its link has no query parameter.
+    readonly folders = [
+        { id: null, title: 'Inbox', description: '12 unread', icon: 'inbox-outline' },
+        { id: 'drafts', title: 'Drafts', description: '2 drafts', icon: 'edit-outline' },
+        { id: 'sent', title: 'Sent', description: 'Yesterday', icon: 'paper-plane-outline' },
+        { id: 'archive', title: 'Archive', description: '1,204 messages', icon: 'archive-outline' }
+    ]
+
+    readonly shown = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((params) => params.get('folder') ?? 'inbox')))
+}
+```
+
+`list/list-selected.component.html`:
+
+```html
+<nb-card>
+    <nb-list>
+        @for (folder of folders; track folder.title) {
+        <nb-list-item>
+            <nb-icon [icon]="folder.icon" />
+            <nb-list-item-title>
+                <a nbListItemLink
+                    routerLink="."
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                    [queryParams]="{ folder: folder.id }"
+                    [routerLinkActiveOptions]="{ exact: true }">{{ folder.title }}</a>
+                <nb-list-item-description>{{ folder.description }}</nb-list-item-description>
+            </nb-list-item-title>
+        </nb-list-item>
+        }
+    </nb-list>
+</nb-card>
+
+<p class="result">Showing: {{ shown() }}.</p>
+```
+
+`list/list-selected.component.scss`:
+
+```scss
+nb-card {
+    max-width: 20rem;
+}
+```
+
 A row about a person is an `nb-user` in the item, its `name` and `title` the row's texts, before its actions:
 
 ```html
@@ -8609,6 +8960,11 @@ the item itself; other controls in the items, such as their actions, keep their 
 - `list-item-actions-gap`: `0.5rem`
 - `list-item-hover-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `list-item-active-background-color`: `#edf1f7`, following `background-basic-color-3`
+- `list-item-selected-background-color`: `rgba(52, 105, 209, 0.08)`, following `menu-item-selected-background-color`
+- `list-item-selected-text-color`: `#3469d1`, following `menu-item-selected-text-color`
+- `list-item-selected-description-text-color`: `#8f9bb3`, following `list-item-description-text-color`
+- `list-item-selected-hover-background-color`: `rgba(52, 105, 209, 0.08)`, following `list-item-selected-background-color`
+- `list-item-selected-active-background-color`: `rgba(52, 105, 209, 0.08)`, following `list-item-selected-background-color`
 - `list-item-outline-width`: `0.375rem`, following `outline-width`
 - `list-item-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 
@@ -8619,6 +8975,7 @@ An item of a `nb-list`, holding any content; a direct child of the list.
 ### Inputs
 
 - `role`: `string` — The ARIA role; `listitem` by default.
+- `selected`: `boolean` — Marks the item as the selected one, e.g. the one a list–details layout shows. An item whose `nbListItemLink` is the current page, its `aria-current` set, as `routerLinkActive` sets it, is selected without it.
 
 ## NbListItemTitleComponent
 
@@ -9658,6 +10015,12 @@ inset from the sidebar's edges with rounded corners, as a compact navigation pan
 variables, such as fonts and submenu backgrounds, are shared by every menu; set them on the sidebar's menu in CSS to
 change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-icon-end-margin: 0.75rem; }`.
 
+Its header is padded by `sidebar-header-padding`, the sidebar's padding unless a theme sets it, at least
+`sidebar-header-height` high, with a `sidebar-header-divider-*` line under it. Set them on the sidebar in CSS for a
+header of the app's own, e.g. one that fills it as the layout's header does:
+`nb-sidebar.drawer { --sidebar-header-padding: 0; --sidebar-header-divider-width: 0; }`. Its footer is padded by
+`sidebar-footer-padding`, the sidebar's padding too unless a theme sets it, at least `sidebar-footer-height` high.
+
 ### Inputs
 
 - `closeOnNavigation`: `boolean` — Closes the sidebar when the router navigates or a link in it is picked, while it's expanded over the content.
@@ -9710,10 +10073,12 @@ change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-icon-end-margin:
 - `sidebar-transition-duration`: `0.2s`
 - `sidebar-padding`: `1.25rem`
 - `sidebar-safe-area-overlap`: `1.25rem`
+- `sidebar-header-padding`: `1.25rem`, following `sidebar-padding`
 - `sidebar-header-height`: `3.5rem`
 - `sidebar-header-divider-color`: `#edf1f7`, following `divider-color`
 - `sidebar-header-divider-style`: `solid`, following `divider-style`
 - `sidebar-header-divider-width`: `1px`, following `divider-width`
+- `sidebar-footer-padding`: `1.25rem`, following `sidebar-padding`
 - `sidebar-footer-height`: `3.5rem`
 - `sidebar-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
 - `sidebar-menu-item-highlight-color`: `#3469d1`, following `menu-item-selected-indicator-color`
@@ -9742,7 +10107,8 @@ The top of a sidebar, outside its scrolling content. It's a block, which an app'
 
 ## NbSidebarFooterComponent
 
-The bottom of a sidebar, outside its scrolling content.
+The bottom of a sidebar, outside its scrolling content. It's a block, which an app's CSS can make a row, e.g.
+`nb-sidebar-footer { display: flex; }`.
 
 ## NbSidebarService
 
@@ -11480,7 +11846,9 @@ tabs: NbRouteTab[] = [
 ```
 
 A tab is active while its link is, by `activeLinkOptions`; a tab's own `activeLinkOptions` add to the tabset's.
-A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it.
+A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it: in a `bar`,
+over its icon's top end corner, which the `route-tabset-bar-badge-*-offset` variables move it from, as `translate`
+does (percentages of the badge's size), e.g. for a platform's own placement.
 
 A tab with a `url` rather than a `route` is a plain link, e.g. to a page outside the app beside the app's own, in
 the tab row and in the menu the tabs fold into alike; `target` says where it opens:
@@ -11682,6 +12050,10 @@ export class RouteTabsetShowcaseComponent {
 - `route-tabset-bar-tab-text-font-weight`: `600`, following `text-caption-2-font-weight`
 - `route-tabset-bar-tab-text-line-height`: `1rem`, following `text-caption-2-line-height`
 - `route-tabset-bar-tab-text-transform`: `none`
+- `route-tabset-bar-badge-horizontal-offset`: `50%`
+- `route-tabset-bar-badge-vertical-offset`: `-50%`
+- `route-tabset-bar-badge-dot-mode-horizontal-offset`: `50%`, following `route-tabset-bar-badge-horizontal-offset`
+- `route-tabset-bar-badge-dot-mode-vertical-offset`: `-50%`, following `route-tabset-bar-badge-vertical-offset`
 
 ## NbRouteTab
 
@@ -20540,7 +20912,7 @@ export class SelectIconComponent {}
 - `compareWith`: `NbSelectCompareFunction<T>` — Compares an option's value with the select's; strict equality (`===`) by default. `null` and `undefined` never reach it: they only match themselves.
 - `disabled`: `boolean` — Disables the select, until a form sets its disabled state; see `isDisabled`.
 - `filled`: `boolean` — `appearance="filled"` as an attribute.
-- `fullWidth`: `boolean` — Stretches the select to its container's width.
+- `fullWidth`: `boolean` — Stretches the select to its container's width. Otherwise it's at least the theme's `select-<size>-width` wide and at most its `select-<size>-max-width`: set those, e.g. `--select-medium-width: 10rem`, for a narrower or wider select, rather than its `width`.
 - `ghost`: `boolean` — `appearance="ghost"` as an attribute.
 - `hero`: `boolean` — `appearance="hero"` as an attribute.
 - `maxSelections`: `number` — In a multiple select, the most options the user can select; once reached, the others are disabled until one is deselected. A value written with more is kept as it is.
@@ -29373,10 +29745,11 @@ Alert configuration:
 ```
 ### Installation
 
-Import `NbAlertComponent` into your standalone component:
+Import `NbAlertComponent`, and `NbAlertTitleComponent` and `NbAlertActionsComponent` for its parts, into your
+standalone component:
 ```ts
 @Component({
-  imports: [NbAlertComponent],
+  imports: [NbAlertComponent, NbAlertTitleComponent, NbAlertActionsComponent],
 })
 export class PageComponent { }
 ```
@@ -29388,6 +29761,123 @@ Alert could additionally have a `close` button when `closable` property is set:
 <nb-alert status="success" closable (close)="onClose()">
   You have been successfully authenticated!
 </nb-alert>
+```
+
+An alert can have an `icon` at its start, a title above its message, `nb-alert-title`, and actions,
+`nb-alert-actions`, such as buttons. In a closable alert, the actions go on a row of their own under the message, at
+the end, clear of the close button; otherwise they sit beside the text, centred on it, while they fit beside it, and
+go under it, at the end, when they don't, so a long message keeps the alert's width:
+
+```html
+<nb-alert status="warning" icon="alert-triangle-outline">
+  <nb-alert-title>Storage almost full</nb-alert-title>
+  Free up space or upgrade your plan.
+  <nb-alert-actions>
+    <button nbButton size="small" status="control" (click)="manage()">Manage</button>
+  </nb-alert-actions>
+</nb-alert>
+```
+
+### Example: Icon and parts
+
+`alert/alert-parts.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbAlertActionsComponent, NbAlertComponent, NbAlertTitleComponent, NbButtonComponent, NbCardBodyComponent, NbCardComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-alert-parts',
+    templateUrl: './alert-parts.component.html',
+    styleUrls: ['./alert-example.component.scss'],
+    imports: [NbCardComponent, NbCardBodyComponent, NbAlertComponent, NbAlertTitleComponent, NbAlertActionsComponent, NbButtonComponent]
+})
+export class AlertPartsComponent {
+}
+```
+
+`alert/alert-parts.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <nb-alert status="info"
+            icon="info-outline"
+            closable>
+            <nb-alert-title>Sync is paused</nb-alert-title>
+            Your changes stay on this device until you're back online.
+            <nb-alert-actions>
+                <button nbButton
+                    size="small"
+                    status="control">Retry</button>
+            </nb-alert-actions>
+        </nb-alert>
+        <nb-alert status="warning"
+            icon="alert-triangle-outline">
+            <nb-alert-title>Storage almost full</nb-alert-title>
+            Free up space or upgrade your plan.
+            <nb-alert-actions>
+                <button nbButton
+                    size="small"
+                    status="control">Manage</button>
+            </nb-alert-actions>
+        </nb-alert>
+        <nb-alert status="success"
+            outline
+            icon="checkmark-circle-2-outline">
+            Jane Doe accepted your invitation to the Marketing project.
+            <nb-alert-actions>
+                <button nbButton
+                    size="small"
+                    status="basic">View project</button>
+            </nb-alert-actions>
+        </nb-alert>
+    </nb-card-body>
+</nb-card>
+```
+
+The icon lines up with the first line of the text, the title's or the message's, in the theme's colour for the
+status and appearance, or its own `status`'s. Without an `icon`, an alert shows its status's icon from the app's
+defaults, `alert.statusIcons` in `provideNbComponentDefaults`, if they give one, as some platform looks do; `icon=""`
+shows none:
+
+```ts
+provideNbComponentDefaults({
+  alert: { statusIcons: { info: 'info-outline', warning: 'alert-triangle-outline', danger: 'alert-circle-outline' } },
+})
+```
+
+### Banner
+
+A banner, as GNOME's and Android's are, is an alert across the page under its header, about the whole app or the
+page, e.g. that it's offline, with an action or two. Put it first in the column, and, in the app's global styles,
+give the column's padding to the page under it, so the banner reaches the column's edges:
+
+```html
+<nb-layout-column>
+  <nb-alert class="banner" status="warning" icon="wifi-off-outline">
+    You're offline. Changes are saved on this device.
+    <nb-alert-actions><button nbButton size="small" status="control">Retry</button></nb-alert-actions>
+  </nb-alert>
+  <div class="page">…</div>
+</nb-layout-column>
+```
+
+```scss
+// The column's padding goes to the page, under the banner, which runs from edge to edge, square.
+nb-layout:has(nb-alert.banner) {
+  --nb-layout-column-padding: 0;
+}
+
+nb-layout-column > nb-alert.banner {
+  border-radius: 0;
+}
+
+nb-layout-column > .page {
+  padding: var(--nb-layout-padding);
+}
 ```
 
 Colored alerts could be simply configured by providing a `status` property:
@@ -29525,6 +30015,7 @@ export class AlertOutlineComponent {
 - `appearance`: `NbAlertAppearance | undefined` — How the alert shows its status: `filled`, `outline` or `accent`. Unset, it follows the app's default, or `filled`.
 - `closable`: `boolean` — Shows a close button, which emits `close`.
 - `filled`: `boolean` — Sets the `filled` appearance, over `appearance`.
+- `icon`: `string | NbIconConfig | undefined` — An icon at the start, by name or config, e.g. the status's, lined up with the first line of the text: the title's, or the message's. Unset, the status's icon from the app's defaults (`alert.statusIcons`, e.g. a platform look's), or none; `''` for none.
 - `outline`: `boolean` — Sets the `outline` appearance, tinted with a border in the status' colour, over `appearance` and the other boolean appearances.
 - `size`: `'' | NbComponentSize` — A fixed height: `tiny`, `small`, `medium`, `large` or `giant`. Unset by default, so the alert is as tall as its content.
 - `status`: `NbComponentOrCustomStatus` — Alert status: `basic` (default), `primary`, `success`, `info`, `warning`, `danger`, `control` or a custom one.
@@ -29536,6 +30027,8 @@ export class AlertOutlineComponent {
 ### Properties
 
 - `appearance`: `WritableSignal<NbAlertAppearance>` — The appearance in use: the input's, the app's default, or 'filled'.
+- `hasIcon`: `Signal<boolean>` — Whether the alert shows an icon: unless it has none, or its icon is `''` or a config without a name.
+- `icon`: `WritableSignal<string | NbIconConfig | undefined>` — The icon in use: the input's, or the status's from the app's defaults.
 
 ### Methods
 
@@ -29555,6 +30048,13 @@ export class AlertOutlineComponent {
 - `alert-text-font-weight`: `600`, following `text-subtitle-font-weight`
 - `alert-text-line-height`: `1.5rem`, following `text-subtitle-line-height`
 - `alert-closable-start-padding`: `3rem`
+- `alert-icon-size`: `1.25rem`
+- `alert-icon-gap`: `0.75rem`
+- `alert-actions-gap`: `0.75rem`
+- `alert-title-text-font-family`: `Inter, sans-serif`, following `alert-text-font-family`
+- `alert-title-text-font-size`: `0.9375rem`, following `alert-text-font-size`
+- `alert-title-text-font-weight`: `800`
+- `alert-title-text-line-height`: `1.5rem`, following `alert-text-line-height`
 - `alert-tiny-height`: `4.5rem`
 - `alert-small-height`: `5.75rem`
 - `alert-medium-height`: `7rem`
@@ -29562,18 +30062,25 @@ export class AlertOutlineComponent {
 - `alert-giant-height`: `9.5rem`
 - `alert-basic-background-color`: `#f7f9fc`, following `background-basic-color-2`
 - `alert-basic-text-color`: `#222b45`, following `text-basic-color`
+- `alert-basic-icon-color`: `#222b45`, following `alert-basic-text-color`
 - `alert-primary-background-color`: `#3469d1`, following `color-primary-default`
 - `alert-primary-text-color`: `#ffffff`, following `text-control-primary-color`
+- `alert-primary-icon-color`: `#ffffff`, following `alert-primary-text-color`
 - `alert-success-background-color`: `#03ce86`, following `color-success-default`
 - `alert-success-text-color`: `#ffffff`, following `text-control-success-color`
+- `alert-success-icon-color`: `#ffffff`, following `alert-success-text-color`
 - `alert-info-background-color`: `#0095ff`, following `color-info-default`
 - `alert-info-text-color`: `#ffffff`, following `text-control-info-color`
+- `alert-info-icon-color`: `#ffffff`, following `alert-info-text-color`
 - `alert-warning-background-color`: `#ffaa00`, following `color-warning-default`
 - `alert-warning-text-color`: `#ffffff`, following `text-control-warning-color`
+- `alert-warning-icon-color`: `#ffffff`, following `alert-warning-text-color`
 - `alert-danger-background-color`: `#ff3d71`, following `color-danger-default`
 - `alert-danger-text-color`: `#ffffff`, following `text-control-danger-color`
+- `alert-danger-icon-color`: `#ffffff`, following `alert-danger-text-color`
 - `alert-control-background-color`: `#ffffff`, following `color-control-default`
 - `alert-control-text-color`: `#222b45`, following `color-basic-800`
+- `alert-control-icon-color`: `#222b45`, following `alert-control-text-color`
 - `alert-accent-basic-color`: `#edf1f7`, following `border-basic-color-3`
 - `alert-accent-primary-color`: `#3469d1`, following `color-primary-default`
 - `alert-accent-info-color`: `#0095ff`, following `color-info-default`
@@ -29581,6 +30088,13 @@ export class AlertOutlineComponent {
 - `alert-accent-warning-color`: `#ffaa00`, following `color-warning-default`
 - `alert-accent-danger-color`: `#ff3d71`, following `color-danger-default`
 - `alert-accent-control-color`: `#ffffff`, following `color-control-default`
+- `alert-accent-basic-icon-color`: `#8f9bb3`, following `text-hint-color`
+- `alert-accent-primary-icon-color`: `#3469d1`, following `alert-accent-primary-color`
+- `alert-accent-info-icon-color`: `#0095ff`, following `alert-accent-info-color`
+- `alert-accent-success-icon-color`: `#03ce86`, following `alert-accent-success-color`
+- `alert-accent-warning-icon-color`: `#ffaa00`, following `alert-accent-warning-color`
+- `alert-accent-danger-icon-color`: `#ff3d71`, following `alert-accent-danger-color`
+- `alert-accent-control-icon-color`: `#222b45`, following `alert-basic-text-color`
 - `alert-outline-width`: `1px`
 - `alert-outline-basic-color`: `#c5cee0`, following `color-basic-focus-border`
 - `alert-outline-primary-color`: `#1e4396`, following `color-primary-focus-border`
@@ -29603,6 +30117,13 @@ export class AlertOutlineComponent {
 - `alert-outline-warning-text-color`: `#222b45`, following `text-basic-color`
 - `alert-outline-danger-text-color`: `#222b45`, following `text-basic-color`
 - `alert-outline-control-text-color`: `#ffffff`, following `text-control-color`
+- `alert-outline-basic-icon-color`: `#8f9bb3`, following `text-hint-color`
+- `alert-outline-primary-icon-color`: `#3469d1`, following `color-primary-default`
+- `alert-outline-info-icon-color`: `#0095ff`, following `color-info-default`
+- `alert-outline-success-icon-color`: `#03ce86`, following `color-success-default`
+- `alert-outline-warning-icon-color`: `#ffaa00`, following `color-warning-default`
+- `alert-outline-danger-icon-color`: `#ff3d71`, following `color-danger-default`
+- `alert-outline-control-icon-color`: `#ffffff`, following `alert-outline-control-text-color`
 
 This page on the web: https://liquid-js.github.io/lyra/components/more/alert/
 
@@ -31556,6 +32077,240 @@ still when the user prefers reduced motion.
 - `skeleton-border-radius`: `0.25rem`, following `border-radius`
 
 This page on the web: https://liquid-js.github.io/lyra/components/more/skeleton/
+
+---
+
+# Empty State
+
+## NbEmptyStateComponent
+
+Stands in for content there's none of, e.g. a search with no results, an empty folder, or a list with nothing in it
+yet: an icon, a title, a description and actions, centred in the space it's given. Platforms have the same, e.g.
+GNOME's status page, KDE's placeholder message and Apple's content-unavailable view.
+
+```html
+<nb-empty-state icon="search-outline">
+  <nb-empty-state-title><h2>No results</h2></nb-empty-state-title>
+  <nb-empty-state-description>Nothing matches “quarterly report”.</nb-empty-state-description>
+  <nb-empty-state-actions>
+    <button nbButton status="primary">Search all folders</button>
+  </nb-empty-state-actions>
+</nb-empty-state>
+```
+
+### Example: No results
+
+`empty-state/empty-state-showcase.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbEmptyStateActionsComponent,
+    NbEmptyStateComponent,
+    NbEmptyStateDescriptionComponent,
+    NbEmptyStateTitleComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-empty-state-showcase',
+    templateUrl: './empty-state-showcase.component.html',
+    imports: [
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbButtonComponent,
+        NbEmptyStateComponent,
+        NbEmptyStateTitleComponent,
+        NbEmptyStateDescriptionComponent,
+        NbEmptyStateActionsComponent
+    ]
+})
+export class EmptyStateShowcaseComponent {}
+```
+
+`empty-state/empty-state-showcase.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body role="status">
+        <nb-empty-state icon="search-outline">
+            <nb-empty-state-title>No results</nb-empty-state-title>
+            <nb-empty-state-description>Nothing matches “quarterly report”. Try other words, or search all
+                folders.</nb-empty-state-description>
+            <nb-empty-state-actions>
+                <button nbButton
+                    type="button"
+                    status="primary">Search all folders</button>
+            </nb-empty-state-actions>
+        </nb-empty-state>
+    </nb-card-body>
+</nb-card>
+```
+
+Each part is optional, and the parts show in the markup's order. It fills its container, also as a flex item, and
+centres its parts both ways, with its text at most `empty-state-text-max-width` wide. In place of the icon, a
+picture before the title, e.g. an illustration, takes the icon's place and gap.
+
+### Example: Empty folder
+
+`empty-state/empty-state-folder.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbEmptyStateActionsComponent,
+    NbEmptyStateComponent,
+    NbEmptyStateDescriptionComponent,
+    NbEmptyStateTitleComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-empty-state-folder',
+    templateUrl: './empty-state-folder.component.html',
+    imports: [
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbButtonComponent,
+        NbEmptyStateComponent,
+        NbEmptyStateTitleComponent,
+        NbEmptyStateDescriptionComponent,
+        NbEmptyStateActionsComponent
+    ]
+})
+export class EmptyStateFolderComponent {}
+```
+
+`empty-state/empty-state-folder.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <nb-empty-state icon="folder-outline">
+            <nb-empty-state-title>
+                <h2>This folder is empty</h2>
+            </nb-empty-state-title>
+            <nb-empty-state-description>
+                <p>Files you add to “Projects” show here.</p>
+                <p>Drop files on this page, or upload them from your device.</p>
+            </nb-empty-state-description>
+            <nb-empty-state-actions>
+                <button nbButton
+                    type="button"
+                    status="primary">Upload files</button>
+                <button nbButton
+                    type="button"
+                    status="basic">New folder</button>
+            </nb-empty-state-actions>
+        </nb-empty-state>
+    </nb-card-body>
+</nb-card>
+```
+
+In a card or a pane, it fills the space the content would have:
+
+### Example: In a card
+
+`empty-state/empty-state-card.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbCardHeaderComponent,
+    NbEmptyStateActionsComponent,
+    NbEmptyStateComponent,
+    NbEmptyStateDescriptionComponent,
+    NbEmptyStateTitleComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-empty-state-card',
+    templateUrl: './empty-state-card.component.html',
+    imports: [
+        NbCardComponent,
+        NbCardHeaderComponent,
+        NbCardBodyComponent,
+        NbButtonComponent,
+        NbEmptyStateComponent,
+        NbEmptyStateTitleComponent,
+        NbEmptyStateDescriptionComponent,
+        NbEmptyStateActionsComponent
+    ]
+})
+export class EmptyStateCardComponent {}
+```
+
+`empty-state/empty-state-card.component.html`:
+
+```html
+<nb-card size="medium">
+    <nb-card-header>Invoices</nb-card-header>
+    <nb-card-body>
+        <nb-empty-state icon="file-text-outline">
+            <nb-empty-state-title>No invoices yet</nb-empty-state-title>
+            <nb-empty-state-description>Invoices you send to your customers show here.</nb-empty-state-description>
+            <nb-empty-state-actions>
+                <button nbButton
+                    type="button"
+                    size="small"
+                    status="primary">Create invoice</button>
+            </nb-empty-state-actions>
+        </nb-empty-state>
+    </nb-card-body>
+</nb-card>
+```
+
+The icon is decoration, hidden from screen readers. The title is a heading only with one in it, so that headings
+follow the page's outline. Where an empty state replaces results as the user types, e.g. in a search, put it in the
+element the results are in and give that element `role="status"`, so screen readers read it when it shows.
+
+### Inputs
+
+- `icon`: `string | NbIconConfig` — The icon over the title, e.g. `search-outline`: its name in the default pack, or an `NbIconConfig`.
+
+### Theme variables
+
+- `empty-state-padding`: `2.5rem 1.5rem`
+- `empty-state-text-max-width`: `22rem`
+- `empty-state-icon-size`: `4rem`
+- `empty-state-icon-color`: `#8f9bb3`, following `text-hint-color`
+- `empty-state-icon-gap`: `1rem`
+- `empty-state-title-text-color`: `#222b45`, following `text-basic-color`
+- `empty-state-title-font-family`: `Inter, sans-serif`, following `text-heading-5-font-family`
+- `empty-state-title-font-size`: `1.375rem`, following `text-heading-5-font-size`
+- `empty-state-title-font-weight`: `700`, following `text-heading-5-font-weight`
+- `empty-state-title-line-height`: `2rem`, following `text-heading-5-line-height`
+- `empty-state-text-gap`: `0.5rem`
+- `empty-state-description-text-color`: `#8f9bb3`, following `text-hint-color`
+- `empty-state-description-font-family`: `Inter, sans-serif`, following `text-paragraph-font-family`
+- `empty-state-description-font-size`: `0.9375rem`, following `text-paragraph-font-size`
+- `empty-state-description-font-weight`: `400`, following `text-paragraph-font-weight`
+- `empty-state-description-line-height`: `1.25rem`, following `text-paragraph-line-height`
+- `empty-state-actions-margin`: `1.25rem`
+- `empty-state-actions-gap`: `0.5rem`
+
+## NbEmptyStateTitleComponent
+
+The title of an `nb-empty-state`, e.g. "No results". It's text, not a heading: put a heading in it, at the level
+the page's outline needs, when the empty state stands for a page's or a pane's content; the heading takes the
+title's type whatever its level.
+
+## NbEmptyStateDescriptionComponent
+
+What an `nb-empty-state` means and what to do about it, under its title, e.g. "Try other words".
+
+## NbEmptyStateActionsComponent
+
+The buttons of an `nb-empty-state`, under its text, e.g. "Create a folder", centred and wrapping as they need.
+
+This page on the web: https://liquid-js.github.io/lyra/components/more/empty-state/
 
 ---
 
@@ -35249,6 +36004,20 @@ The row a `nbTable` shows while it has no rows to show, e.g. no data, or none th
 <tr *nbNoDataRow><td nbNoDataCell>No users match</td></tr>
 ```
 
+An `nb-empty-state` alone in the cell, e.g. for a table with no data yet, pads itself in place of the cell's
+`table-no-data-padding`:
+
+```html
+<tr *nbNoDataRow>
+  <td nbNoDataCell>
+    <nb-empty-state icon="people-outline">
+      <nb-empty-state-title>No users yet</nb-empty-state-title>
+      <nb-empty-state-actions><button nbButton status="primary">Invite users</button></nb-empty-state-actions>
+    </nb-empty-state>
+  </td>
+</tr>
+```
+
 This page on the web: https://liquid-js.github.io/lyra/components/data/table/
 
 ---
@@ -36753,6 +37522,9 @@ Its `nbTreeGridNoDataCell` spans the columns the grid shows.
   <td nbTreeGridNoDataCell>No files match</td>
 </tr>
 ```
+
+An `nb-empty-state` alone in the cell, e.g. for an empty folder, pads itself in place of the cell's
+`tree-grid-no-data-padding`: `<td nbTreeGridNoDataCell><nb-empty-state icon="folder-outline">…</nb-empty-state></td>`.
 
 ### Example: No data
 

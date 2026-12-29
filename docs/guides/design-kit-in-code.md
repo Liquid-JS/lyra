@@ -42,7 +42,10 @@ For each instance in a design:
 1.  Find its symbol in a component's `symbols`, or its starter in `starters`: that's the component and the inputs its
     layout stands for, e.g. `Field/Large/Required/Hint` a field whose `size` is `large`, which its `inputs` say is the
     `fieldSize`: `jq -c --arg s 'Field/Large/Required/Hint' '.components | to_entries[] | select(.value.symbols[$s]) |
-    {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`.
+    {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`. A starter's `inputs` have `size: medium`, but in a
+    design whose theme is made over a platform look, its `base`, e.g. `gnome`, the starters draw the look's own default
+    size instead, e.g. a GNOME button `Button/Small/…` in its `Button/Filled/Primary/Default` starter: leave `size`
+    unset there, as the look sets it.
 2.  Look up the layer styles in its overrides in `layerStyles`: their `usedBy` gives the inputs for its look, such as
     `appearance`, `status` and `state`. It lists every combination that looks alike, e.g. a plain card and an outline
     one: take the one its other styles share, else the one with the fewest inputs set. A part without a layer style, e.g. a text, has its look in its colour: the
@@ -186,7 +189,10 @@ theme gets these two alone, named after its file.
 With a dark copy of the design, or of the kit, themed dark under a name of its own, add `--dark` and its file, e.g.
 `node "…/theme-files.mjs" Design.sketch src/theme --dark "Design Dark.sketch"`: it writes `<id>-themes.scss` too, both
 themes in one file, each registered by its own ID, e.g. `drumroll` and `drumroll-dark`, for `provideNbTheme` to switch
-between.
+between. The dark file's own colours give the design's own colours of the same names their dark values, in
+`<id>-colours.css` under the dark theme's class, e.g. `.nb-theme-drumroll-dark`, and in the JSON's `darkColours`: keep
+a colour's dark value in the dark copy under the light one's name, e.g. `Drumroll/Ink` in both, as the kit's own colours
+are. The console names the design's colours the dark file has none of, which keep one value in both schemes.
 
 For an app on one of Lyra's [platform looks](docs/native/platform-looks), add `--look` and the look, e.g. `node
 "…/theme-files.mjs" Design.sketch src/theme --look gnome`: it writes `<id>-gnome-look.scss`, the look's theme from the

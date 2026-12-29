@@ -277,6 +277,12 @@ inset from the sidebar's edges with rounded corners, as a compact navigation pan
 variables, such as fonts and submenu backgrounds, are shared by every menu; set them on the sidebar's menu in CSS to
 change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-icon-end-margin: 0.75rem; }`.
 
+Its header is padded by `sidebar-header-padding`, the sidebar's padding unless a theme sets it, at least
+`sidebar-header-height` high, with a `sidebar-header-divider-*` line under it. Set them on the sidebar in CSS for a
+header of the app's own, e.g. one that fills it as the layout's header does:
+`nb-sidebar.drawer { --sidebar-header-padding: 0; --sidebar-header-divider-width: 0; }`. Its footer is padded by
+`sidebar-footer-padding`, the sidebar's padding too unless a theme sets it, at least `sidebar-footer-height` high.
+
 ### Inputs
 
 - `closeOnNavigation`: `boolean` — Closes the sidebar when the router navigates or a link in it is picked, while it's expanded over the content.
@@ -329,10 +335,12 @@ change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-icon-end-margin:
 - `sidebar-transition-duration`: `0.2s`
 - `sidebar-padding`: `1.25rem`
 - `sidebar-safe-area-overlap`: `1.25rem`
+- `sidebar-header-padding`: `1.25rem`, following `sidebar-padding`
 - `sidebar-header-height`: `3.5rem`
 - `sidebar-header-divider-color`: `#edf1f7`, following `divider-color`
 - `sidebar-header-divider-style`: `solid`, following `divider-style`
 - `sidebar-header-divider-width`: `1px`, following `divider-width`
+- `sidebar-footer-padding`: `1.25rem`, following `sidebar-padding`
 - `sidebar-footer-height`: `3.5rem`
 - `sidebar-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `shadow`
 - `sidebar-menu-item-highlight-color`: `#3469d1`, following `menu-item-selected-indicator-color`
@@ -361,7 +369,8 @@ The top of a sidebar, outside its scrolling content. It's a block, which an app'
 
 ## NbSidebarFooterComponent
 
-The bottom of a sidebar, outside its scrolling content.
+The bottom of a sidebar, outside its scrolling content. It's a block, which an app's CSS can make a row, e.g.
+`nb-sidebar-footer { display: flex; }`.
 
 ## NbSidebarService
 

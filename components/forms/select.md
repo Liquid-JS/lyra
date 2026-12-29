@@ -1247,7 +1247,7 @@ export class SelectIconComponent {}
 - `compareWith`: `NbSelectCompareFunction<T>` — Compares an option's value with the select's; strict equality (`===`) by default. `null` and `undefined` never reach it: they only match themselves.
 - `disabled`: `boolean` — Disables the select, until a form sets its disabled state; see `isDisabled`.
 - `filled`: `boolean` — `appearance="filled"` as an attribute.
-- `fullWidth`: `boolean` — Stretches the select to its container's width.
+- `fullWidth`: `boolean` — Stretches the select to its container's width. Otherwise it's at least the theme's `select-<size>-width` wide and at most its `select-<size>-max-width`: set those, e.g. `--select-medium-width: 10rem`, for a narrower or wider select, rather than its `width`.
 - `ghost`: `boolean` — `appearance="ghost"` as an attribute.
 - `hero`: `boolean` — `appearance="hero"` as an attribute.
 - `maxSelections`: `number` — In a multiple select, the most options the user can select; once reached, the others are disabled until one is deselected. A value written with more is kept as it is.

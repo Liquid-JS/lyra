@@ -121,6 +121,42 @@ lists, headers and dialogs after. Each look's page lists the variables apps most
 
 * * *
 
+## Restyling a look's parts
+
+A look's structure CSS is scoped by its themes' classes, so its rules are often more specific than an app's plain
+ones: a rule like `nb-tag.chip { background: none; }` can lose to the look's or Lyra's, and a longer selector that
+wins breaks when the look changes. Restyle a look's parts through the variables they're drawn with instead, as CSS custom properties:
+
+-   **On the theme**, for the whole app: merge them over the look's theme, as above, or set them on the theme's class,
+    e.g. `.nb-theme-android { --android-section-title-text-color: var(--text-hint-color); }`.
+-   **On an element**, for one part or one area: set them on the part, or on an element around it, e.g.
+    `app-filter-chips nb-tag { --tag-outline-basic-background-color: transparent; }`. The part reads the value
+    nearest to it, whatever the selectors, so a plain rule is enough. Where the look sets a variable on an element
+    of its own, e.g. the Android look's badge variables on the navigation bar, set it on the part itself or on that
+    element.
+
+Set the variable the part reads, not one it follows: a variable that follows another is worked out on the theme's
+class, so changing the other one lower down doesn't reach it (see [Override Component
+Styles](theme/customization/override-component-styles)).
+
+| Part                                        | Its variables                                                                                                                                             |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A list's rows                               | `list-item-padding`, and `list-item-padding-inline`, which wins over its inline part                                                                      |
+| Tags and chips                              | `tag-<appearance>-<status>-*`, e.g. `tag-outline-basic-background-color`, `-border-color`, `-text-color` and their `-hover-`, `-active-` and `-selected-` |
+| A segmented button group's thumb            | `button-group-segmented-thumb-background-color`, `button-group-segmented-thumb-shadow`; its track, `button-group-segmented-background-color`              |
+| A navigation bar's badges                   | the badge's own, e.g. `badge-padding` and `badge-border-radius`; where they sit on the icon, `route-tabset-bar-badge-horizontal-offset` and its kin       |
+| A page's title in the layout's header       | `page-header-title-text-*`, on the `nb-page-header-outlet` for every page, or on one page's title heading for that page                                   |
+| A sidebar's header and footer               | `sidebar-header-padding`, `sidebar-header-height`, `sidebar-header-divider-*`, `sidebar-footer-padding` and `sidebar-footer-height`, on the `nb-sidebar`  |
+| Parts a look draws that Lyra's themes don't | the look's own variables, named after it, e.g. `android-section-title-*`, `kde-dialog-title-*`; each look's page lists them                               |
+
+A rule of the app's own is still needed for what no variable says, e.g. a check mark before a selected chip, and for
+the app's own parts. Write it for the part's element with a class of the app's. Where the look
+pads a part itself, e.g. the Android look's dialogs, its rules are as weak as the component's own, so a plain rule
+wins; where a rule of the app's still loses, look for the part's variable on the look's page before writing a longer
+selector.
+
+* * *
+
 ## Setting up
 
 Register the themes of each look the app has, over Lyra's `default` theme for light and its `dark` theme for dark, and
