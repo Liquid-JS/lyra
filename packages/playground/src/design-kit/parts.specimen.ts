@@ -334,6 +334,79 @@ const MENU_KINDS: Record<string, string> = {
                     </nb-list-item>
                 </nb-list>
             </nb-card>
+            <!-- A title alone, without a description, a row of one line: in each place, with and without what's before and after it. -->
+            <nb-list style="width: 20rem">
+                @for (row of titleOnlyRows; track $index) {
+                <nb-list-item [attr.data-kit]="kit('list-item', { place: 'list', start: row.start, end: row.end, content: 'title-only' })">
+                    @if (row.start === 'start') {
+                    <nb-user name="Jane Doe"
+                        onlyPicture />
+                    }
+                    <nb-list-item-title>Jane Doe</nb-list-item-title>
+                    @if (row.end === 'actions') {
+                    <nb-list-item-actions>
+                        <nb-tag text="Tag"
+                            size="small"
+                            status="primary" />
+                    </nb-list-item-actions>
+                    } @else if (row.end === 'icon') {
+                    <nb-list-item-actions>
+                        <nb-icon icon="chevron-right-outline" />
+                    </nb-list-item-actions>
+                    }
+                </nb-list-item>
+                }
+            </nb-list>
+            <nb-card style="width: 20rem">
+                <nb-list>
+                    @for (row of titleOnlyRows; track $index) {
+                    <nb-list-item [attr.data-kit]="kit('list-item', { place: 'card', start: row.start, end: row.end, content: 'title-only' })">
+                        @if (row.start === 'start') {
+                        <nb-user name="Jane Doe"
+                            onlyPicture />
+                        }
+                        <nb-list-item-title>Jane Doe</nb-list-item-title>
+                        @if (row.end === 'actions') {
+                        <nb-list-item-actions>
+                            <nb-tag text="Tag"
+                                size="small"
+                                status="primary" />
+                        </nb-list-item-actions>
+                        } @else if (row.end === 'icon') {
+                        <nb-list-item-actions>
+                            <nb-icon icon="chevron-right-outline" />
+                        </nb-list-item-actions>
+                        }
+                    </nb-list-item>
+                    }
+                </nb-list>
+            </nb-card>
+            <nb-card style="width: 20rem">
+                <nb-card-body>
+                    <nb-list>
+                        @for (row of titleOnlyRows; track $index) {
+                        <nb-list-item [attr.data-kit]="kit('list-item', { place: 'body', start: row.start, end: row.end, content: 'title-only' })">
+                            @if (row.start === 'start') {
+                            <nb-user name="Jane Doe"
+                                onlyPicture />
+                            }
+                            <nb-list-item-title>Jane Doe</nb-list-item-title>
+                            @if (row.end === 'actions') {
+                            <nb-list-item-actions>
+                                <nb-tag text="Tag"
+                                    size="small"
+                                    status="primary" />
+                            </nb-list-item-actions>
+                            } @else if (row.end === 'icon') {
+                            <nb-list-item-actions>
+                                <nb-icon icon="chevron-right-outline" />
+                            </nb-list-item-actions>
+                            }
+                        </nb-list-item>
+                        }
+                    </nb-list>
+                </nb-card-body>
+            </nb-card>
             <!-- The item a list shows while more items load, in each place; tagged once rendered. -->
             <nb-list class="kit-loading"
                 data-place="list"
@@ -419,6 +492,8 @@ export class PartsSpecimenComponent {
     readonly kit = kit
     readonly json = JSON.stringify
     readonly menuStates = MENU_STATES
+    // A title alone, with and without what's before and after it.
+    readonly titleOnlyRows = combinations({ start: ['none', 'start'] as const, end: ['none', 'actions', 'icon'] as const })
     readonly tabs = combinations({ content: ['text', 'icon', 'badge'] as const, state: ['default', 'hover', 'selected', 'disabled'] as const })
     readonly cellColumns = ['name', 'role', 'status'] as const
     readonly cellTitles = { name: 'Name', role: 'Role', status: 'Status' }

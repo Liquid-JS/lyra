@@ -250,8 +250,8 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     another of the kit's symbols, e.g. a badge or a button; `List Item/Start/…` has a part before its title, a user's
     picture you swap for anything, e.g. an icon or a symbol of your own. In a card, `List Item/In Card/…`, as wide as the card, line up with its
     header and their dividers reach its edges, as a list straight in a card does in code; `List Item/In Card Body/…`, in
-    a frame padded as a `Card Body`, line up with its text, dividers too, as a list in a card's body does.
-    `List Item/Loading`, in each place, is the item a list that loads more as it scrolls shows while they load: last,
+    a frame padded as a `Card Body`, line up with its text, dividers too, as a list in a card's body does. Each has a
+    `…/Title Only` one, a row of one line without the description. `List Item/Loading`, in each place, is the item a list that loads more as it scrolls shows while they load: last,
     or first while earlier items load.
 -   **Cards**: a frame with a card's layer style, such as `Card/Outline`, holding a `Card Header` starter for its
     status, whose text is `Card Header Text/…`, the card header's own font, e.g. a serif the theme gives it through
