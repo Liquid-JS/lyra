@@ -600,90 +600,6 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
 
     lap('styles')
 
-    // ---- Starters' colours ----
-    progress('starters')
-
-    // A starter's texts and icons take the colour of the component's variable they come from, e.g. a success toast's
-    // text `toastr-success-text-color`, as do those of the components a symbol holds, e.g. a header's tabs'
-    // `route-tabset-tab-selected-text-color`: its colour variable, where the variable follows one with that colour, else
-    // the colour itself. Only those the theme gives another colour than the kit's change, and those a theme changed before,
-    // which the document records, so they go back with the theme.
-    // A symbol's own texts a component's colour sets, e.g. a chat message's, are coloured in the symbol itself.
-    const tintedBefore = new Set(readSetting<string[]>(doc, 'lyra-theme-tinted') ?? [])
-    const tinted = new Set<string>()
-    // The symbols the kit records colours for, by name, rather than every symbol of the kit's thousands.
-    for (const [name, { tints = {}, texts = {} }] of Object.entries(kit.symbols)) {
-        if (!Object.keys(tints).length && !Object.keys(texts).length) {
-            continue
-        }
-        const wantedOf = (colours: typeof tints) => {
-            const wants = new Map<string, { colour: string, swatch?: sketch.Swatch }>()
-            for (const [layer, { variable, swatch: kitSwatch }] of Object.entries(colours)) {
-                const colour = colourIn(themed(variable))
-                if (!colour) {
-                    continue
-                }
-                const swatch = swatchFor(variable, colour)
-                wants.set(layer, { colour, swatch })
-                if (swatch?.name !== kitSwatch) {
-                    tinted.add(name)
-                }
-            }
-            return wants
-        }
-        const wanted = wantedOf(tints)
-        const wantedTexts = wantedOf(texts)
-        const symbol = tinted.has(name) || tintedBefore.has(name) ? localByName().get(name) : undefined
-        if (!symbol) {
-            continue
-        }
-        await pace()
-        // A starter's base, whose tints are by layer, and the components a symbol holds, by their instance's name too.
-        const instances: sketch.SymbolInstance[] = []
-        const collect = (layer: sketch.Layer) => {
-            if (layer.type === 'SymbolInstance') {
-                instances.push(layer as sketch.SymbolInstance)
-            } else if (layer.type === 'Group' || layer.type === 'SymbolMaster') {
-                ;(layer as sketch.Group).layers.forEach(collect)
-            }
-        }
-        symbol.layers.forEach(collect)
-        for (const instance of instances) {
-            for (const override of instance.overrides) {
-                const want = wanted.get(`${instance.name}/${override.affectedLayer.name}`) ?? (instance.parent?.id === symbol.id ? wanted.get(override.affectedLayer.name) : undefined)
-                if (!want || override.path.includes('/') || (override.property !== 'textColor' && override.property !== 'fillColor')) {
-                    continue
-                }
-                if (want.swatch && override.swatchValue?.name !== want.swatch.name) {
-                    override.swatchValue = want.swatch
-                    changedSymbols.add(symbol.name)
-                } else if (!want.swatch && String(override.value ?? '').toLowerCase() !== want.colour) {
-                    override.value = want.colour
-                    changedSymbols.add(symbol.name)
-                }
-            }
-        }
-        const ownTexts = (layer: sketch.Layer): sketch.Text[] =>
-            layer.type === 'Text' ? [layer as sketch.Text] : layer.type === 'Group' || layer.type === 'SymbolMaster' ? (layer as sketch.Group).layers.flatMap(ownTexts) : []
-        for (const text of wantedTexts.size ? ownTexts(symbol) : []) {
-            const want = wantedTexts.get(text.name)
-            if (!want) {
-                continue
-            }
-            const style = text.style
-            if (want.swatch && style.textSwatch?.name !== want.swatch.name) {
-                style.textColor = want.colour
-                style.textSwatch = want.swatch
-                changedSymbols.add(symbol.name)
-            } else if (!want.swatch && String(style.textColor).toLowerCase() !== want.colour) {
-                style.textColor = want.colour
-                changedSymbols.add(symbol.name)
-            }
-        }
-    }
-    sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme-tinted', [...tinted])
-    lap('starters')
-
     /**
      * A typography's measure as its variables set it, e.g. `text-heading-1-font-size`; a size's font is its base's,
      * e.g. a tiny button's the button typography's.
@@ -907,6 +823,91 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     }
 
     lap('text styles')
+
+    // ---- Starters' colours ----
+    progress('starters')
+
+    // A starter's texts and icons take the colour of the component's variable they come from, e.g. a success toast's
+    // text `toastr-success-text-color`, as do those of the components a symbol holds, e.g. a header's tabs'
+    // `route-tabset-tab-selected-text-color`: its colour variable, where the variable follows one with that colour, else
+    // the colour itself. Only those the theme gives another colour than the kit's change, and those a theme changed before,
+    // which the document records, so they go back with the theme. After the text styles, as a text style synced again
+    // gives its texts the style's colour.
+    // A symbol's own texts a component's colour sets, e.g. a chat message's, are coloured in the symbol itself.
+    const tintedBefore = new Set(readSetting<string[]>(doc, 'lyra-theme-tinted') ?? [])
+    const tinted = new Set<string>()
+    // The symbols the kit records colours for, by name, rather than every symbol of the kit's thousands.
+    for (const [name, { tints = {}, texts = {} }] of Object.entries(kit.symbols)) {
+        if (!Object.keys(tints).length && !Object.keys(texts).length) {
+            continue
+        }
+        const wantedOf = (colours: typeof tints) => {
+            const wants = new Map<string, { colour: string, swatch?: sketch.Swatch }>()
+            for (const [layer, { variable, swatch: kitSwatch }] of Object.entries(colours)) {
+                const colour = colourIn(themed(variable))
+                if (!colour) {
+                    continue
+                }
+                const swatch = swatchFor(variable, colour)
+                wants.set(layer, { colour, swatch })
+                if (swatch?.name !== kitSwatch) {
+                    tinted.add(name)
+                }
+            }
+            return wants
+        }
+        const wanted = wantedOf(tints)
+        const wantedTexts = wantedOf(texts)
+        const symbol = tinted.has(name) || tintedBefore.has(name) ? localByName().get(name) : undefined
+        if (!symbol) {
+            continue
+        }
+        await pace()
+        // A starter's base, whose tints are by layer, and the components a symbol holds, by their instance's name too.
+        const instances: sketch.SymbolInstance[] = []
+        const collect = (layer: sketch.Layer) => {
+            if (layer.type === 'SymbolInstance') {
+                instances.push(layer as sketch.SymbolInstance)
+            } else if (layer.type === 'Group' || layer.type === 'SymbolMaster') {
+                ;(layer as sketch.Group).layers.forEach(collect)
+            }
+        }
+        symbol.layers.forEach(collect)
+        for (const instance of instances) {
+            for (const override of instance.overrides) {
+                const want = wanted.get(`${instance.name}/${override.affectedLayer.name}`) ?? (instance.parent?.id === symbol.id ? wanted.get(override.affectedLayer.name) : undefined)
+                if (!want || override.path.includes('/') || (override.property !== 'textColor' && override.property !== 'fillColor')) {
+                    continue
+                }
+                if (want.swatch && override.swatchValue?.name !== want.swatch.name) {
+                    override.swatchValue = want.swatch
+                    changedSymbols.add(symbol.name)
+                } else if (!want.swatch && String(override.value ?? '').toLowerCase() !== want.colour) {
+                    override.value = want.colour
+                    changedSymbols.add(symbol.name)
+                }
+            }
+        }
+        const ownTexts = (layer: sketch.Layer): sketch.Text[] =>
+            layer.type === 'Text' ? [layer as sketch.Text] : layer.type === 'Group' || layer.type === 'SymbolMaster' ? (layer as sketch.Group).layers.flatMap(ownTexts) : []
+        for (const text of wantedTexts.size ? ownTexts(symbol) : []) {
+            const want = wantedTexts.get(text.name)
+            if (!want) {
+                continue
+            }
+            const style = text.style
+            if (want.swatch && style.textSwatch?.name !== want.swatch.name) {
+                style.textColor = want.colour
+                style.textSwatch = want.swatch
+                changedSymbols.add(symbol.name)
+            } else if (!want.swatch && String(style.textColor).toLowerCase() !== want.colour) {
+                style.textColor = want.colour
+                changedSymbols.add(symbol.name)
+            }
+        }
+    }
+    sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme-tinted', [...tinted])
+    lap('starters')
 
     // ---- Symbols ----
     progress('symbols')
