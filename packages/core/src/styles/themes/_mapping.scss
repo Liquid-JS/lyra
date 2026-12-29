@@ -139,6 +139,12 @@ $nb-mapping: (
     page-header-title-text-font-size: text-heading-6-font-size,
     page-header-title-text-font-weight: text-heading-6-font-weight,
     page-header-title-text-line-height: text-heading-6-line-height,
+    // A second line under the title, e.g. a count or a status: the caption's type, the hint's colour.
+    page-header-subtitle-text-color: text-hint-color,
+    page-header-subtitle-text-font-family: text-caption-font-family,
+    page-header-subtitle-text-font-size: text-caption-font-size,
+    page-header-subtitle-text-font-weight: text-caption-font-weight,
+    page-header-subtitle-text-line-height: text-caption-line-height,
     sidebar-background-color: background-basic-color-1,
     sidebar-drawer-backdrop-color: overlay-backdrop-background-color,
     sidebar-text-color: text-basic-color,

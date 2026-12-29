@@ -17,7 +17,9 @@ A wrapper makes a Lyra app installable; it doesn't make it look or behave like t
 
 On iOS the app draws under the status bar and the home bar when its viewport has `viewport-fit=cover`, which
 `ng add @liquid-js/lyra` adds to `index.html`. A fixed header, a fixed footer, an open drawer and a sheet then keep their
-content clear of them, their own padding sharing the space; see [Layout](components/global/layout).
+content clear of them, their own padding sharing the space; see [Layout](components/global/layout). A page without a
+header starts below the status bar, and a header holding only an `nb-page-header-outlet` draws no bar on a page without
+an `nb-page-header`, e.g. a root page, so the page needs no spacer of its own.
 
 ### The back button
 

@@ -73,7 +73,9 @@ import { NbRestoreScrollTopHelper } from './restore-scroll-top.service'
  * them clear: the header's colour reaches the top of the screen with its bar below the notch, an open drawer and a
  * fixed footer reach its edges with their content clear of them, and the page and toasts stay inside them, also held
  * sideways. The browser gives the insets; a native shell that knows them otherwise sets `--nb-safe-area-top`,
- * `--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`.
+ * `--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`. Without a header, the page starts below
+ * the notch itself; a header that holds only an `nb-page-header-outlet` draws no bar on a page without an
+ * `nb-page-header`, e.g. a phone app's root page, only the notch's space in its colour.
  *
  * Their own padding shares the insets' space rather than adding to it, as far as the theme's overlaps say: the header's
  * bar's top padding by `header-safe-area-overlap`, a fixed footer's bottom padding by `footer-safe-area-overlap`, an

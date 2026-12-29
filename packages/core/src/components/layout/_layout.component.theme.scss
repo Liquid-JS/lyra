@@ -426,6 +426,30 @@ $footer-tab-bar-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-tab-bar-s
         }
     }
 
+    // A header whose bar holds nothing but the page header's outlet, on a page without a page header, e.g. a phone app's
+    // root page, draws no bar: only the notch's space in its colour, which the page starts below.
+    nb-layout-header:has(> nav > nb-page-header-outlet:empty:only-child) {
+        --header-safe-area-overlap: 0px; // stylelint-disable-line length-zero-no-unit
+
+        > nav {
+            display: none;
+        }
+    }
+
+    // A top header's height is the layout's, for what's placed below it, e.g. the page, the sidebar and toasts.
+    nb-layout:has(> .scrollable-container > .layout > nb-layout-header > nav > nb-page-header-outlet:empty:only-child) {
+        --header-height: 0px; // stylelint-disable-line length-zero-no-unit
+        --header-safe-area-overlap: 0px; // stylelint-disable-line length-zero-no-unit
+    }
+
+    // Without a header, the page starts below a phone's notch itself; as weak as can be, so a page that draws under it,
+    // e.g. a hero, sets its own padding.
+    $-headerless: ".layout:not(:has(> nb-layout-header)) > .layout-container > .content:not(:has(> nb-layout-header))";
+
+    :where(nb-layout:not(nb-layout nb-layout) > .scrollable-container > #{$-headerless} > .columns) {
+        padding-top: $safe-top;
+    }
+
     // The links in what the footer holds, as weak as the header's, so a component's links, e.g. a phone's tab bar, keep
     // their own colours.
     nb-layout-footer > nav a {
@@ -493,6 +517,25 @@ $footer-tab-bar-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-tab-bar-s
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
+            }
+        }
+
+        // The line under the title, aligned as it is, in its own type, and cut short on one line, as the title.
+        > .page-header-title > .page-header-subtitle {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: nb-theme(page-header-subtitle-text-color);
+            font-family: nb-theme(page-header-subtitle-text-font-family);
+            font-size: nb-theme(page-header-subtitle-text-font-size);
+            font-weight: nb-theme(page-header-subtitle-text-font-weight);
+            line-height: nb-theme(page-header-subtitle-text-line-height);
+
+            > :is(h1, h2, h3, h4, h5, h6, p) {
+                font: inherit;
+                margin: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
         }
     }

@@ -13,6 +13,15 @@ export class NbPageHeaderTitleDirective {
     readonly template = inject(TemplateRef)
 }
 
+/**
+ * A second line under a page's title in its header, e.g. a count or a status:
+ * `<p *nbPageHeaderSubtitle>12 unread</p>`.
+ */
+@Directive({ selector: '[nbPageHeaderSubtitle]' })
+export class NbPageHeaderSubtitleDirective {
+    readonly template = inject(TemplateRef)
+}
+
 /** What a page puts at the end of its header, e.g. its actions: `*nbPageHeaderEnd`. */
 @Directive({ selector: '[nbPageHeaderEnd]' })
 export class NbPageHeaderEndDirective {
@@ -23,6 +32,7 @@ export class NbPageHeaderEndDirective {
 export interface NbPageHeaderParts {
     readonly start: Signal<NbPageHeaderStartDirective | undefined>
     readonly title: Signal<NbPageHeaderTitleDirective | undefined>
+    readonly subtitle: Signal<NbPageHeaderSubtitleDirective | undefined>
     readonly end: Signal<NbPageHeaderEndDirective | undefined>
 }
 
@@ -82,6 +92,15 @@ export class NbPageHeaders {
  * `page-header-title-text-align: center` centres the title on the bar, in the outlet and in the page alike, with the
  * start and the end the same room either side of it.
  *
+ * A `*nbPageHeaderSubtitle` is a second line under the title, e.g. a count or a status, as a desktop app's toolbar
+ * or a phone's navigation bar shows one: aligned as the title is, in the caption's type and the hint's colour by the
+ * `page-header-subtitle-text-*` variables, and, like the title, cut short on one line.
+ *
+ * ```html
+ * <h1 *nbPageHeaderTitle>Inbox</h1>
+ * <p *nbPageHeaderSubtitle>12 unread</p>
+ * ```
+ *
  * @stacked-example(Page Header, layout/layout-page-header.component)
  * @styles
  *
@@ -92,6 +111,11 @@ export class NbPageHeaders {
  * page-header-title-text-font-size:
  * page-header-title-text-font-weight:
  * page-header-title-text-line-height:
+ * page-header-subtitle-text-color:
+ * page-header-subtitle-text-font-family:
+ * page-header-subtitle-text-font-size:
+ * page-header-subtitle-text-font-weight:
+ * page-header-subtitle-text-line-height:
  */
 @Component({
     selector: 'nb-page-header',
@@ -99,7 +123,12 @@ export class NbPageHeaders {
     template: `
         @if (!headers.outlet()) {
             <div class="page-header-start"><ng-container [ngTemplateOutlet]="start()?.template ?? null" /></div>
-            <div class="page-header-title"><ng-container [ngTemplateOutlet]="title()?.template ?? null" /></div>
+            <div class="page-header-title">
+                <ng-container [ngTemplateOutlet]="title()?.template ?? null" />
+                @if (subtitle(); as subtitle) {
+                    <div class="page-header-subtitle"><ng-container [ngTemplateOutlet]="subtitle.template" /></div>
+                }
+            </div>
             <div class="page-header-end"><ng-container [ngTemplateOutlet]="end()?.template ?? null" /></div>
         }
     `,
@@ -117,6 +146,9 @@ export class NbPageHeaderComponent implements NbPageHeaderParts {
     /** The page's title. */
     readonly title = contentChild(NbPageHeaderTitleDirective)
 
+    /** The line under the title. */
+    readonly subtitle = contentChild(NbPageHeaderSubtitleDirective)
+
     /** What goes at the header's end. */
     readonly end = contentChild(NbPageHeaderEndDirective)
 
@@ -126,9 +158,9 @@ export class NbPageHeaderComponent implements NbPageHeaderParts {
 }
 
 /**
- * Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title and end, in a bar
- * that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that runs to the
- * top makes it a desktop app's toolbar:
+ * Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle and end,
+ * in a bar that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that
+ * runs to the top makes it a desktop app's toolbar:
  *
  * ```html
  * <nb-layout-header subheader>
@@ -139,14 +171,25 @@ export class NbPageHeaderComponent implements NbPageHeaderParts {
  * The bar shows the page's title at its start, by `page-header-title-text-align`; `center` centres it on the bar, as a
  * phone's navigation bar does, also with something at only one end, e.g. a back button: the start and the end take as
  * much room either side, unless the title leaves them too little, when it's cut short between them.
+ *
+ * On a page without an `nb-page-header`, the outlet is empty; a header that holds nothing else then draws no bar, only
+ * a phone's notch above it.
  */
 @Component({
     selector: 'nb-page-header-outlet',
-    // The bar: the start, the title and the end, the current page header's templates.
+    // The bar: the start, the title and the end, the current page header's templates; nothing without one, so the
+    // layout's header can leave its bar out.
     template: `
-        <div class="page-header-start"><ng-container [ngTemplateOutlet]="parts?.start()?.template ?? null" /></div>
-        <div class="page-header-title"><ng-container [ngTemplateOutlet]="parts?.title()?.template ?? null" /></div>
-        <div class="page-header-end"><ng-container [ngTemplateOutlet]="parts?.end()?.template ?? null" /></div>
+        @if (parts; as parts) {
+            <div class="page-header-start"><ng-container [ngTemplateOutlet]="parts.start()?.template ?? null" /></div>
+            <div class="page-header-title">
+                <ng-container [ngTemplateOutlet]="parts.title()?.template ?? null" />
+                @if (parts.subtitle(); as subtitle) {
+                    <div class="page-header-subtitle"><ng-container [ngTemplateOutlet]="subtitle.template" /></div>
+                }
+            </div>
+            <div class="page-header-end"><ng-container [ngTemplateOutlet]="parts.end()?.template ?? null" /></div>
+        }
     `,
     imports: [NgTemplateOutlet]
 })

@@ -1,0 +1,10 @@
+// The default theme's base and layout, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "layout.component.theme" as layout;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include layout.nb-layout-theme;
+}
