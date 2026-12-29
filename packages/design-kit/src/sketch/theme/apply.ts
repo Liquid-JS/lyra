@@ -10,6 +10,9 @@ import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
 import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
 
+/** A contrast ratio as a warning gives it, rounded down, so one under the minimum never reads as the minimum, e.g. 2.97 as 2.9. */
+const ratioText = (ratio: number): string => (Math.floor(ratio * 10) / 10).toFixed(1)
+
 /**
  * Applies a theme to a Sketch document made with the Lyra design kit, the way the app applies it: the theme's
  * variables are worked out from Lyra's formulas, e.g. a semi-round button's radius from `border-radius`, with the
@@ -1473,7 +1476,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         const unhovered = text.endsWith('-hover-color') ? colourIn(themed(text.replace('-hover-color', '-color')))?.slice(0, 7) : undefined
         if (unhovered && back && (contrast(unhovered, back) ?? 0) < MINIMUM_CONTRAST) {
             if (ratio !== undefined && ratio < MINIMUM_CONTRAST) {
-                hoveredToo.set(text.replace('-hover-color', '-color'), `${text}, ${front}, is ${ratio.toFixed(1)}:1 too`)
+                hoveredToo.set(text.replace('-hover-color', '-color'), `${text}, ${front}, is ${ratioText(ratio)}:1 too`)
             }
             continue
         }
@@ -1497,7 +1500,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                     ? `; text-control-${status}-color sets the text on ${status} fills`
                     : `; ${texts[0]} or ${background}`
         const alsoHovered = texts.map((text) => hoveredToo.get(text)).filter(Boolean)
-        warnings.push(`Contrast: ${colours} is ${ratio.toFixed(1)}:1, under ${MINIMUM_CONTRAST}:1, for ${whats.join(', ')}${fix}${alsoHovered.length ? `; hovered, ${alsoHovered.join('; ')}` : ''}`)
+        warnings.push(`Contrast: ${colours} is ${ratioText(ratio)}:1, under ${MINIMUM_CONTRAST}:1, for ${whats.join(', ')}${fix}${alsoHovered.length ? `; hovered, ${alsoHovered.join('; ')}` : ''}`)
     }
 
     // A see-through card, e.g. glass over a picture, is a dialog's and a window's too, which then show the page
