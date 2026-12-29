@@ -792,6 +792,35 @@ function showCoveredBands(layer: Layer, looks: Draft['looks']) {
 }
 
 /**
+ * A design tool's stack draws its first layer on top, where the browser draws a later sibling over the one before it,
+ * unless that one is raised, e.g. a fixed header. A stack in which a later layer's shadow reaches back over the one
+ * before it, e.g. a footer's line over the column above it, draws its last on top, where none before is raised.
+ */
+function drawLastOnTop(layer: Layer, nodes: Map<Layer, CapturedNode>, looks: Draft['looks']) {
+    const layout = layer.layout
+    if (!layout) {
+        return
+    }
+    const row = layout.direction === 'row'
+    const raised = (node?: CapturedNode) => !!node && ((node.style.position ?? 'static') !== 'static' || Number(node.style.zIndex) > 0)
+    const inFlow = layer.children.filter((child) => !child.absolute)
+    const pairs = inFlow.slice(1).map((after, at) => [inFlow[at], after] as const)
+    const reachesBack = ([before, after]: readonly [Layer, Layer]) => {
+        const look = looks.get(after.name)
+        const shadows = look?.kind === 'layer' ? (look.look as LayerStyle).shadows : []
+        const backwards = row ? before.x < after.x : before.y < after.y
+        return shadows.some((shadow) => {
+            const offset = row ? shadow.x : shadow.y
+            const reach = shadow.blur + shadow.spread
+            return !shadow.inset && (backwards ? offset - reach < 0 : offset + reach > 0)
+        })
+    }
+    if (pairs.some(reachesBack) && !pairs.some(([before, after]) => raised(nodes.get(before)) && !raised(nodes.get(after)))) {
+        layout.lastOnTop = true
+    }
+}
+
+/**
  * Siblings in the flow that overlap, e.g. a form field's addons over its input, as the browser draws them: the smaller
  * is placed on its own, so a stack doesn't lay it out beside the other, and it keeps to the edge it's at.
  */
@@ -1882,6 +1911,7 @@ function draftOf(
             delete layer.layout
         }
         showCoveredBands(layer, looks)
+        drawLastOnTop(layer, new Map(drafted.map((entry) => [entry.layer, current.children[entry.index]])), looks)
         // In a stack the order is the layout; else children are reordered as they're stacked, e.g. a form field's
         // addons over its input.
         if (!layer.layout) {

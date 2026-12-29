@@ -677,7 +677,8 @@ class ComponentBuilder {
                 alignItems: ALIGN[layer.layout.align] ?? 0,
                 justifyContent: JUSTIFY[layer.layout.justify] ?? 0,
                 padding: { top, right, bottom, left },
-                gap: layer.layout.gap
+                gap: layer.layout.gap,
+                stackingOrder: layer.layout.lastOnTop ? sketch.StackLayout.StackingOrder.LastOnTop : sketch.StackLayout.StackingOrder.FirstOnTop
             } as sketch.StackLayout
             // A new stack resets the frame's sizing, e.g. an alert's fixed height to its content's.
             size(made, layer, parentLayer)

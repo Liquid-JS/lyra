@@ -134,6 +134,8 @@ declare module 'sketch' {
         /** A number where it's the same all round. */
         padding: number | { top: number, right: number, bottom: number, left: number }
         gap: number
+        /** Which of its layers is drawn on top where they overlap: the first's, by default, or the last's. */
+        stackingOrder: number
         /** Lays out the stack, by processing the document's pending changes: the whole document's, not this stack's. */
         apply(): void
     }
@@ -144,6 +146,7 @@ declare module 'sketch' {
         justifyContent?: number
         padding?: number | { top: number, right: number, bottom: number, left: number }
         gap?: number
+        stackingOrder?: number
     }
 
     export type LayerType = 'Page' | 'Artboard' | 'SymbolMaster' | 'SymbolInstance' | 'Group' | 'Text' | 'ShapePath' | 'Shape' | 'Image' | 'HotSpot' | 'Slice'
@@ -313,6 +316,7 @@ declare module 'sketch' {
         Direction: { Row: number, Column: number }
         AlignItems: { Start: number, Center: number, End: number, Stretch: number }
         JustifyContent: { Start: number, Center: number, End: number, Between: number }
+        StackingOrder: { FirstOnTop: number, LastOnTop: number }
     }
     export const FlexSizing: { Fixed: number, Fit: number, Fill: number, Relative: number }
     export const Pin: { None: number, Min: number, Max: number, All: number }

@@ -109,6 +109,11 @@ export interface Layer {
         fixed?: boolean
         /** A table cell's, as tall as its row, which centres its content: it doesn't size to its content down the page. */
         cell?: boolean
+        /**
+         * Draws its last layer on top where they overlap, as the browser does, rather than its first, as a design tool's
+         * stack does, e.g. a footer's line over the column above it.
+         */
+        lastOnTop?: boolean
     }
     /** An image the layer shows, by its key in the kit's images, stretched over it: a background or a picture. */
     image?: string
