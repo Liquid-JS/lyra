@@ -531,7 +531,10 @@ function textStyleOf(node: CapturedNode): TextStyle {
     const formControl = TEXT_MEASURES.some(([, measure]) => /^(input|select|option)-/.test(node.bindings?.[measure]?.variable ?? ''))
     // A calendar's weekdays too, which a theme sets apart with `calendar-weekday-text-*`, e.g. in capitals.
     const weekday = node.bindings?.fontFamily?.variable === 'calendar-weekday-text-font-family'
-    const category = matching && !cardHeader && !menu && !formControl && !weekday && followsTypography(node, matching) ? matching : undefined
+    // A checkbox's, radio's or toggle's label too, in each size, as a button's: a look sets them apart with
+    // `checkbox-medium-text-*` and the like, e.g. regular where the subtitle is semibold.
+    const choice = TEXT_MEASURES.some(([, measure]) => /^(checkbox|radio|toggle)-/.test(node.bindings?.[measure]?.variable ?? ''))
+    const category = matching && !cardHeader && !menu && !formControl && !weekday && !choice && followsTypography(node, matching) ? matching : undefined
     const colour = paint.variable ? TYPOGRAPHY_COLOURS[paint.variable] : undefined
     const shadows = shadowsOf(node.style.textShadow)
     return {
