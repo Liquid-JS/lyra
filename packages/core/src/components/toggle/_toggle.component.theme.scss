@@ -8,26 +8,17 @@
             border-radius: nb-theme(toggle-border-radius);
             cursor: nb-theme(toggle-cursor);
 
-            // The switcher moves along one edge in both states, so the position transitions between two lengths: as far
-            // from the track's ends, inside its border, as from its top and bottom.
-            @include nb-ltr {
-                .toggle-switcher {
-                    left: var(--nb-toggle-switcher-inset);
-                }
-
-                &.checked .toggle-switcher {
-                    left: calc(100% - var(--nb-toggle-switcher-size) - var(--nb-toggle-switcher-inset));
-                }
+            // The switcher moves along the start edge in both states, so the position transitions between two lengths: as
+            // far from the track's ends, inside its border, as from its top and bottom. Logical, so it follows the
+            // page's direction with or without a `dir` attribute.
+            .toggle-switcher {
+                inset-inline-start: var(--nb-toggle-switcher-inset);
             }
 
-            @include nb-rtl {
-                .toggle-switcher {
-                    right: var(--nb-toggle-switcher-inset);
-                }
+            &.checked .toggle-switcher {
+                $width: var(--nb-toggle-switcher-width, var(--nb-toggle-switcher-size));
 
-                &.checked .toggle-switcher {
-                    right: calc(100% - var(--nb-toggle-switcher-size) - var(--nb-toggle-switcher-inset));
-                }
+                inset-inline-start: calc(100% - #{$width} - var(--nb-toggle-switcher-inset));
             }
         }
 
@@ -39,9 +30,20 @@
             cursor: nb-theme(toggle-disabled-cursor);
         }
 
+        // A look can draw the switcher wider than tall, e.g. a pill, with `--nb-toggle-switcher-width`.
         .toggle-switcher {
-            width: var(--nb-toggle-switcher-size);
+            width: var(--nb-toggle-switcher-width, var(--nb-toggle-switcher-size));
             height: var(--nb-toggle-switcher-size);
+        }
+
+        // The check mark as large as the theme says, by whole pixels on each side, so it sits in the middle of the
+        // switcher exactly.
+        .toggle-switcher nb-icon {
+            $size: var(--nb-toggle-switcher-size);
+            $side: calc(#{$size} - 2 * round(calc((#{$size} - var(--nb-toggle-check-size)) / 2), 1px));
+
+            width: $side;
+            height: $side;
         }
 
         .text {
@@ -52,18 +54,24 @@
     @each $size in nb-get-sizes() {
         nb-toggle.size-#{$size} {
             // The switcher's position follows its size too, and the track's: its gap to the track's ends is its gap to the
-            // top and bottom, so it sits in the middle of a track of any height.
-            --nb-toggle-switcher-size: #{nb-theme(toggle-#{$size}-switcher-size)};
-            --nb-toggle-switcher-inset: calc((#{nb-theme(toggle-#{$size}-height)} - var(--nb-toggle-switcher-size)) / 2);
+            // top and bottom, so it sits in the middle of a track of any height. It's a pixel larger than the theme says
+            // when the two differ in odd and even, so the gap is whole pixels and it doesn't blur on one side.
+            $height: nb-theme(toggle-#{$size}-height);
+            $switcher: nb-theme(toggle-#{$size}-switcher-size);
+
+            --nb-toggle-switcher-size: calc(#{$switcher} + mod(#{$height} - #{$switcher}, 2px));
+            --nb-toggle-switcher-inset: calc((#{$height} - var(--nb-toggle-switcher-size)) / 2);
+            --nb-toggle-check-size: #{nb-theme(toggle-#{$size}-switcher-icon-size)};
 
             .toggle {
-                height: nb-theme(toggle-#{$size}-height);
+                height: $height;
                 width: nb-theme(toggle-#{$size}-width);
             }
 
-            .toggle-switcher nb-icon {
-                height: nb-theme(toggle-#{$size}-switcher-icon-size);
-                width: nb-theme(toggle-#{$size}-switcher-icon-size);
+            // Level with the label's middle on whole pixels: a pixel more room below when the track and the label's line
+            // differ in odd and even.
+            .toggle:has(~ .text:not(:empty)) {
+                margin-block-end: mod(#{nb-theme(toggle-#{$size}-text-line-height)} - #{$height}, 2px);
             }
 
             .text {

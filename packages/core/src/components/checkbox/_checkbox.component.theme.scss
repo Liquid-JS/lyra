@@ -36,8 +36,7 @@
             font-family: nb-theme(checkbox-text-font-family);
 
             &:not(:empty) {
-                @include nb-ltr(padding-left, nb-theme(checkbox-text-space));
-                @include nb-rtl(padding-right, nb-theme(checkbox-text-space));
+                padding-inline-start: nb-theme(checkbox-text-space);
             }
         }
     }
@@ -47,6 +46,14 @@
             .custom-checkbox {
                 width: nb-theme(checkbox-#{$size}-width);
                 height: nb-theme(checkbox-#{$size}-height);
+            }
+
+            // Level with the label's middle on whole pixels: a pixel more room below when the box and the label's line
+            // differ in odd and even.
+            .custom-checkbox:has(~ .text:not(:empty)) {
+                $line: nb-theme(checkbox-#{$size}-text-line-height);
+
+                margin-block-end: mod(#{$line} - #{nb-theme(checkbox-#{$size}-height)}, 2px);
             }
 
             .text {

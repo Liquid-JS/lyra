@@ -28,13 +28,13 @@
         border-radius: 50%;
     }
 
-    // The dot in the middle of the circle, whatever its border.
+    // The dot in the middle of the circle, whatever its border, by layout rather than 50% and a shift, which can land on a
+    // half pixel.
     .inner-circle {
         position: absolute;
-        top: 50%;
-        left: 50%;
+        inset: 0;
+        margin: auto;
         border-radius: 50%;
-        transform: translate(-50%, -50%) scale(0.6);
     }
 }
 

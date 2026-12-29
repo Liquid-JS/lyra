@@ -4,13 +4,11 @@
     nb-radio {
         > label {
             padding: nb-theme(radio-label-padding);
-            @include nb-ltr(padding-right, nb-theme(radio-label-end-padding));
-            @include nb-rtl(padding-left, nb-theme(radio-label-end-padding));
+            padding-inline-end: nb-theme(radio-label-end-padding);
         }
 
         > label > .text {
-            @include nb-ltr(padding-left, nb-theme(radio-text-padding));
-            @include nb-rtl(padding-right, nb-theme(radio-text-padding));
+            padding-inline-start: nb-theme(radio-text-padding);
         }
 
         .outer-circle {
@@ -121,10 +119,27 @@
 
         @each $size in nb-get-sizes() {
             &.size-#{$size} {
-                .outer-circle,
+                $height: nb-theme(radio-#{$size}-height);
+                $width: nb-theme(radio-#{$size}-width);
+
+                .outer-circle {
+                    height: $height;
+                    width: $width;
+                }
+
+                // Level with the label's middle on whole pixels: a pixel more room below when the circle and the label's
+                // line differ in odd and even.
+                .outer-circle:has(~ .text:not(:empty)) {
+                    margin-block-end: mod(#{nb-theme(radio-#{$size}-text-line-height)} - #{$height}, 2px);
+                }
+
+                // The dot `--nb-radio-dot-scale` of the circle, by whole pixels on each side, so it sits in the middle
+                // exactly; a look sets the scale, e.g. Material's half.
                 .inner-circle {
-                    height: nb-theme(radio-#{$size}-height);
-                    width: nb-theme(radio-#{$size}-width);
+                    $gap: calc((1 - var(--nb-radio-dot-scale, 0.6)) / 2);
+
+                    height: calc(#{$height} - 2 * round(calc(#{$height} * #{$gap}), 1px));
+                    width: calc(#{$width} - 2 * round(calc(#{$width} * #{$gap}), 1px));
                 }
 
                 .text {

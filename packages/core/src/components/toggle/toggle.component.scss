@@ -7,28 +7,33 @@
 
 :host(.toggle-label-left) .text:not(:empty) {
     padding-right: 0.6875rem;
-    @include nb-ltr(order, -1);
-    @include nb-rtl(order, 1);
+    order: -1;
 }
 
 :host(.toggle-label-right) .text:not(:empty) {
     padding-left: 0.6875rem;
-    @include nb-ltr(order, 1);
-    @include nb-rtl(order, -1);
+    order: 1;
+}
+
+// Left and right whatever the direction: a right-to-left row runs the other way.
+:host(.toggle-label-left:dir(rtl)) .text:not(:empty) {
+    order: 1;
+}
+
+:host(.toggle-label-right:dir(rtl)) .text:not(:empty) {
+    order: -1;
 }
 
 :host(.toggle-label-start) .toggle-label {
     flex-direction: row-reverse;
 
     .text:not(:empty) {
-        @include nb-ltr(padding-right, 0.6875rem);
-        @include nb-rtl(padding-left, 0.6875rem);
+        padding-inline-end: 0.6875rem;
     }
 }
 
 :host(.toggle-label-end) .text:not(:empty) {
-    @include nb-ltr(padding-left, 0.6875rem);
-    @include nb-rtl(padding-right, 0.6875rem);
+    padding-inline-start: 0.6875rem;
 }
 
 // Full width: the toggle and its label span the row, and the text the room beside the switch.
@@ -57,7 +62,7 @@
     }
 
     .toggle-switcher {
-        transition: left 0.15s linear, right 0.15s linear;
+        transition: inset-inline-start 0.15s linear;
 
         @media (prefers-reduced-motion: reduce) {
             transition: none;
@@ -86,11 +91,11 @@
     margin-block: auto;
     border-radius: 50%;
 
+    // In the middle by layout, not by 50% and a shift, which can land on a half pixel.
     nb-icon {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        inset: 0;
+        margin: auto;
     }
 }
 
