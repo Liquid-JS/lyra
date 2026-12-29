@@ -510,9 +510,14 @@ $footer-tab-bar-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-tab-bar-s
             font-weight: nb-theme(page-header-title-text-font-weight);
             line-height: nb-theme(page-header-title-text-line-height);
 
-            // A heading in it, e.g. the page's h1, is the bar's title, in its type.
+            // A heading in it, e.g. the page's h1, is the bar's title, in its type: the title's variables, which set on
+            // the heading change it alone, e.g. a larger title on one page.
             > :is(h1, h2, h3, h4, h5, h6, p) {
                 font: inherit;
+                font-family: nb-theme(page-header-title-text-font-family);
+                font-size: nb-theme(page-header-title-text-font-size);
+                font-weight: nb-theme(page-header-title-text-font-weight);
+                line-height: nb-theme(page-header-title-text-line-height);
                 margin: 0;
                 overflow: hidden;
                 text-overflow: ellipsis;

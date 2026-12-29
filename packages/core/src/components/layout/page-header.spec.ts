@@ -172,6 +172,22 @@ class SubtitleHostComponent {
     ].join('; ')
 }
 
+@Component({
+    template: `
+        <div class="nb-theme-default" style="width: 30rem; --page-header-title-text-font-size: 17px; --page-header-title-text-line-height: 22px">
+            <nb-page-header class="plain"><h1 *nbPageHeaderTitle>Inbox</h1></nb-page-header>
+            <nb-page-header class="own">
+                <h1 class="large" *nbPageHeaderTitle>Inbox</h1>
+            </nb-page-header>
+        </div>
+    `,
+    styles: '.large { --page-header-title-text-font-size: 30px; --page-header-title-text-font-weight: 300; --page-header-title-text-line-height: 36px; }',
+    styleUrl: './page-header.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbPageHeaderComponent, NbPageHeaderTitleDirective]
+})
+class HeadingHostComponent {}
+
 describe('NbPageHeaderComponent', () => {
     const text = (element: Element | null | undefined) => element?.textContent?.replace(/\s+/g, ' ').trim()
 
@@ -356,6 +372,23 @@ describe('NbPageHeaderComponent', () => {
         const centred = bar('centred')
         expect(textCentre(subtitle('centred'))).toBeCloseTo(barCentre(centred), 0)
         expect(textCentre(centred.querySelector('h1') as Element)).toBeCloseTo(barCentre(centred), 0)
+        fixture.destroy()
+    })
+
+    it('should give a heading in the title the title\'s type, and take the title\'s variables set on the heading', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
+        const fixture = TestBed.createComponent(HeadingHostComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const heading = (name: string) => getComputedStyle(fixture.nativeElement.querySelector(`nb-page-header.${name} h1`) as Element)
+
+        expect(heading('plain').fontSize).toBe('17px')
+        expect(heading('plain').lineHeight).toBe('22px')
+        expect(heading('plain').marginTop).toBe('0px')
+        expect(heading('own').fontSize).toBe('30px')
+        expect(heading('own').fontWeight).toBe('300')
+        expect(heading('own').lineHeight).toBe('36px')
         fixture.destroy()
     })
 

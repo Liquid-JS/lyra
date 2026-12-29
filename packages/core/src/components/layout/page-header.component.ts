@@ -92,6 +92,13 @@ export class NbPageHeaders {
  * `page-header-title-text-align: center` centres the title on the bar, in the outlet and in the page alike, with the
  * start and the end the same room either side of it.
  *
+ * A heading or paragraph as the title takes the `page-header-title-text-*` type, without its margins. Those variables
+ * set on the heading change that page's title alone, e.g. a larger one on a section's first page:
+ *
+ * ```html
+ * <h1 *nbPageHeaderTitle style="--page-header-title-text-font-size: 2rem">Projects</h1>
+ * ```
+ *
  * A `*nbPageHeaderSubtitle` is a second line under the title, e.g. a count or a status, as a desktop app's toolbar
  * or a phone's navigation bar shows one: aligned as the title is, in the caption's type and the hint's colour by the
  * `page-header-subtitle-text-*` variables, and, like the title, cut short on one line.
