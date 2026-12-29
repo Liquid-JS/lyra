@@ -145,8 +145,11 @@ one where every field is needed, draws them all `Optional` and says so in the ha
 marker out. Keep instances attached: a detached copy no
 longer maps to code.
 
-Use the colour variables and text styles for your own layers too, so they map to the theme's variables. Hover, focus
-and active looks show what a component looks like as people use it; in code they come with interaction.
+Use the colour variables and text styles for your own layers too, so they map to the theme's variables. A layer in a
+surface's colour, e.g. a panel the sidebar's grey, is `Surface/Sidebar`, and likewise `Surface/Layout`, `/Header`,
+`/Footer`, `/Card`, `/Window`, `/Popover` and `/Context Menu`: a theme, or a platform look, sets each apart from the
+backgrounds, so it follows the surface, not `Background/Basic/1`. Hover, focus and active looks show what a component
+looks like as people use it; in code they come with interaction.
 
 Type your design needs beyond the kit's, e.g. an eyebrow, a second display size or a serif for names, is best a text
 style of the design's own, its colour a colour variable: `theme-files.mjs` writes each as a class for the app, over the

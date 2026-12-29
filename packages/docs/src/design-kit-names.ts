@@ -16,6 +16,15 @@ const EFFECTS: Record<string, string> = {
     'overlay-backdrop-background-color': 'Effect/Backdrop'
 }
 
+/**
+ * The page's surfaces, each its own variable, which looks set apart, e.g. a sidebar darker than the page: a design's
+ * own layer in a surface's colour follows the theme as the component does.
+ */
+const SURFACES = ['layout', 'header', 'footer', 'sidebar', 'card', 'window', 'popover', 'context-menu']
+const SURFACE_NAMES: Record<string, string> = Object.fromEntries(
+    SURFACES.map((surface) => [`${surface}-background-color`, `Surface/${surface.split('-').map(title).join(' ')}`])
+)
+
 /** A word as it shows in a name: `primary` → `Primary`, `semi-round` → `Semi-round`. */
 export function title(word: string): string {
     return word.charAt(0).toUpperCase() + word.slice(1)
@@ -46,6 +55,9 @@ export function variableName(token: string): string | undefined {
     if (EFFECTS[token]) {
         return EFFECTS[token]
     }
+    if (SURFACE_NAMES[token]) {
+        return SURFACE_NAMES[token]
+    }
     for (const [pattern, name] of RULES) {
         const match = pattern.exec(token)
         if (match) {
@@ -63,9 +75,9 @@ const lower = (words: string) => words.toLowerCase().replace(/ /g, '-')
  * `color-primary-default`, or `Text/Hint` → `text-hint-color`.
  */
 export function themeVariableOf(name: string): string | undefined {
-    const effect = Object.entries(EFFECTS).find(([, value]) => value === name)
-    if (effect) {
-        return effect[0]
+    const named = Object.entries({ ...EFFECTS, ...SURFACE_NAMES }).find(([, value]) => value === name)
+    if (named) {
+        return named[0]
     }
     const [group, ...rest] = name.split('/')
     const [first = '', second = '', third = ''] = rest.map(lower)

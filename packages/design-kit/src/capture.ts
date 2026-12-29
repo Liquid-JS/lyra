@@ -52,8 +52,8 @@ interface RefReading {
     texts: boolean
 }
 
-/** The theme areas whose colours become the design tools' colour variables. */
-const VARIABLE_GROUPS = ['color', 'background', 'border', 'text', 'outline', 'divider', 'scrollbar']
+/** The theme areas whose colours become the design tools' colour variables, the page's surfaces' among them. */
+const VARIABLE_GROUPS = ['color', 'background', 'border', 'text', 'outline', 'divider', 'scrollbar', 'layout', 'header', 'footer', 'sidebar', 'card', 'window', 'popover', 'context-menu']
 
 interface TokenNode {
     $type?: string
