@@ -24,9 +24,9 @@
             nb-theme(alert-scrollbar-width)
         );
 
+        // Room for the close button at the end, on the side the page's direction puts it, whether or not a `dir` says so.
         &.closable {
-            @include nb-ltr(padding-right, nb-theme(alert-closable-start-padding));
-            @include nb-rtl(padding-left, nb-theme(alert-closable-start-padding));
+            padding-inline-end: nb-theme(alert-closable-start-padding);
         }
     }
 
