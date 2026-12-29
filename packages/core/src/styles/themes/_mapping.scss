@@ -169,6 +169,12 @@ $nb-mapping: (
     sidebar-menu-item-selected-text-color: menu-item-selected-text-color,
     sidebar-menu-item-divider-color: menu-item-divider-color,
     sidebar-menu-submenu-text-color: menu-submenu-text-color,
+    // The sidebar menu's rows: their padding and corners, the menu's unless a theme sets them, and the room around them
+    // and between them, e.g. rows inset from the sidebar's edges with gaps, as a compact navigation pane draws them.
+    sidebar-menu-item-padding: menu-item-padding,
+    sidebar-menu-item-border-radius: menu-item-border-radius,
+    sidebar-menu-items-padding: 0,
+    sidebar-menu-items-gap: 0,
     sidebar-scrollbar-background-color: scrollbar-background-color,
     sidebar-scrollbar-color: scrollbar-color,
     sidebar-scrollbar-width: scrollbar-width,

@@ -125,9 +125,13 @@ export class NbSidebarFooterComponent {}
  * of submenu items, `sidebar-menu-item-selected-text-color` the selected item's icon and submenu item colour,
  * `sidebar-menu-item-focus-background-color` the submenu items' focus background, `sidebar-menu-item-highlight-color`
  * the selected item's bar and `sidebar-menu-item-divider-color` the dividers' colour. In CSS, set them as the
- * sidebar's, e.g. `--sidebar-menu-text-color`, as the sidebar gives its menu's `--menu-*` colours from them. The other
- * `menu-*` variables, such as sizes, fonts and submenu backgrounds, are shared by every menu; set them on the
- * sidebar's menu in CSS to change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-padding: 0.5rem 1rem; }`.
+ * sidebar's, e.g. `--sidebar-menu-text-color`, as the sidebar gives its menu's `--menu-*` colours from them.
+ *
+ * Its rows are the menu's too, unless a theme sets `sidebar-menu-item-padding` and `sidebar-menu-item-border-radius`,
+ * and `sidebar-menu-items-padding` and `sidebar-menu-items-gap` put room around them and between them, e.g. for rows
+ * inset from the sidebar's edges with rounded corners, as a compact navigation pane draws them. The other `menu-*`
+ * variables, such as fonts and submenu backgrounds, are shared by every menu; set them on the sidebar's menu in CSS to
+ * change them there alone, e.g. `nb-sidebar nb-menu { --menu-item-icon-end-margin: 0.75rem; }`.
  * @additional-example(Right Sidebar, sidebar/sidebar-right.component)
  * @additional-example(Fixed Sidebar, sidebar/sidebar-fixed.component)
  * @playground
@@ -169,6 +173,10 @@ export class NbSidebarFooterComponent {}
  * sidebar-menu-item-selected-text-color:
  * sidebar-menu-item-divider-color:
  * sidebar-menu-submenu-text-color:
+ * sidebar-menu-item-padding:
+ * sidebar-menu-item-border-radius:
+ * sidebar-menu-items-padding:
+ * sidebar-menu-items-gap:
  * sidebar-scrollbar-background-color:
  * sidebar-scrollbar-color:
  * sidebar-scrollbar-width:

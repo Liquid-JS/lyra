@@ -253,9 +253,9 @@
         }
     }
 
-    // The sidebar's menu in the sidebar's own colours, which are the menu's unless a theme sets them, as a dark sidebar
-    // does; menus elsewhere, such as context menus, keep the menu's. The colours the mapping derives from these follow
-    // them here too.
+    // The sidebar's menu in the sidebar's own colours and rows, which are the menu's unless a theme sets them, as a dark
+    // sidebar does; menus elsewhere, such as context menus, keep the menu's. The colours the mapping derives from these
+    // follow them here too.
     nb-sidebar nb-menu {
         --menu-text-color: #{nb-theme(sidebar-menu-text-color)};
         --menu-group-text-color: #{nb-theme(sidebar-menu-group-text-color)};
@@ -278,5 +278,18 @@
         --menu-submenu-item-icon-selected-color: #{nb-theme(sidebar-menu-item-selected-text-color)};
         --menu-submenu-item-selected-hover-text-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
         --menu-submenu-item-icon-selected-hover-color: #{nb-theme(sidebar-menu-item-hover-text-color)};
+        --menu-item-padding: #{nb-theme(sidebar-menu-item-padding)};
+        --menu-item-border-radius: #{nb-theme(sidebar-menu-item-border-radius)};
+
+        // The rows' room around them and between them, also in an open submenu.
+        > ul.menu-items {
+            padding: nb-theme(sidebar-menu-items-padding);
+        }
+
+        ul.menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: nb-theme(sidebar-menu-items-gap);
+        }
     }
 }
