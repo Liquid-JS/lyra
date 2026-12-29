@@ -1,0 +1,14 @@
+// The default theme's table, tree grid and empty state styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "table.component.theme" as table;
+@use "../tree-grid/tree-grid.component.theme" as tree-grid;
+@use "../empty-state/empty-state.component.theme" as empty-state;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include table.nb-table-theme;
+    @include tree-grid.nb-tree-grid-theme;
+    @include empty-state.nb-empty-state-theme;
+}

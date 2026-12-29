@@ -87,6 +87,11 @@ $-in-card: "nb-card > .nb-table, nb-card > :not(nb-card-header, nb-card-body, nb
             text-align: center;
         }
 
+        // An empty state pads itself.
+        .nb-no-data-cell:has(> nb-empty-state:only-child) {
+            padding: 0;
+        }
+
         nb-sort-icon nb-icon {
             font-size: inherit;
             vertical-align: middle;

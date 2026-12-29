@@ -54,6 +54,7 @@
 @forward "../../components/pagination/pagination.component.theme";
 @forward "../../components/breadcrumbs/breadcrumbs.component.theme";
 @forward "../../components/toc/toc.component.theme";
+@forward "../../components/empty-state/empty-state.component.theme";
 @forward "../../components/timepicker/timepicker.component.theme";
 @use "sass:list";
 @use "sass:map";
@@ -113,6 +114,7 @@
 @use "../../components/pagination/pagination.component.theme" as pagination-theme;
 @use "../../components/breadcrumbs/breadcrumbs.component.theme" as breadcrumbs-theme;
 @use "../../components/toc/toc.component.theme" as toc-theme;
+@use "../../components/empty-state/empty-state.component.theme" as empty-state-theme;
 @use "../../components/timepicker/timepicker.component.theme" as timepicker-theme;
 
 /// The components whose styles `nb-theme-components()` writes, by name: the element or directive without its `nb`, and
@@ -170,6 +172,7 @@ $-components: (
     pagination,
     breadcrumbs,
     toc,
+    empty-state,
     tag,
     input-group,
     form-layout,
@@ -192,6 +195,7 @@ $-parts: (
     checkbox: (icon),
     context-menu: (menu, overlay),
     datepicker: (calendar, timepicker, overlay),
+    empty-state: (icon),
     file-drop: (icon),
     flip-card: (card),
     list: (spinner),
@@ -410,6 +414,12 @@ $-parts: (
     @if -has($themes, toc) {
         @include toc-theme.nb-toc-theme;
     }
+
+    // After the icon, whose size it sets.
+    @if -has($themes, empty-state) {
+        @include empty-state-theme.nb-empty-state-theme;
+    }
+
     @if -has($themes, tag) {
         @include tag-theme.nb-tags-theme;
     }

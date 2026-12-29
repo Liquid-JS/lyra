@@ -2473,6 +2473,29 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
         ]
     },
     {
+        path: 'empty-state',
+        children: [
+            {
+                path: 'empty-state-showcase.component',
+                link: '/empty-state/empty-state-showcase.component',
+                component: 'EmptyStateShowcaseComponent',
+                name: 'Empty State Showcase'
+            },
+            {
+                path: 'empty-state-folder.component',
+                link: '/empty-state/empty-state-folder.component',
+                component: 'EmptyStateFolderComponent',
+                name: 'Empty State Folder'
+            },
+            {
+                path: 'empty-state-card.component',
+                link: '/empty-state/empty-state-card.component',
+                component: 'EmptyStateCardComponent',
+                name: 'Empty State Card'
+            }
+        ]
+    },
+    {
         path: 'page-indicator',
         children: [
             {

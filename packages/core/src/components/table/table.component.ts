@@ -78,6 +78,20 @@ export class NbDetailRowDefDirective<T> extends CdkRowDef<T> {
  * ```html
  * <tr *nbNoDataRow><td nbNoDataCell>No users match</td></tr>
  * ```
+ *
+ * An `nb-empty-state` alone in the cell, e.g. for a table with no data yet, pads itself in place of the cell's
+ * `table-no-data-padding`:
+ *
+ * ```html
+ * <tr *nbNoDataRow>
+ *   <td nbNoDataCell>
+ *     <nb-empty-state icon="people-outline">
+ *       <nb-empty-state-title>No users yet</nb-empty-state-title>
+ *       <nb-empty-state-actions><button nbButton status="primary">Invite users</button></nb-empty-state-actions>
+ *     </nb-empty-state>
+ *   </td>
+ * </tr>
+ * ```
  */
 @Directive({
     selector: 'ng-template[nbNoDataRow]',

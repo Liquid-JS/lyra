@@ -119,6 +119,11 @@ $-in-card: "nb-card > .nb-tree-grid, nb-card > :not(nb-card-header, nb-card-body
         text-align: center;
     }
 
+    // An empty state pads itself.
+    .nb-tree-grid .nb-tree-grid-no-data-cell:has(> nb-empty-state:only-child) {
+        padding: 0;
+    }
+
     // On its own, the outer cells start their text as a list's items do, where a field's does; in a card, where the
     // card's does: tables, lists and cards in a page line up.
     .nb-tree-grid #{rows.$row} > :is(.nb-tree-grid-header-cell, .nb-tree-grid-cell, .nb-tree-grid-footer-cell) {

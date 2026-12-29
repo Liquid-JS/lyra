@@ -598,6 +598,17 @@ export const structure: NgdAreaEntry[] = [
                     },
                     {
                         type: 'tabs',
+                        name: 'Empty State',
+                        icon: 'empty-state.svg',
+                        source: [
+                            'NbEmptyStateComponent',
+                            'NbEmptyStateTitleComponent',
+                            'NbEmptyStateDescriptionComponent',
+                            'NbEmptyStateActionsComponent'
+                        ]
+                    },
+                    {
+                        type: 'tabs',
                         name: 'Page Indicator',
                         icon: 'page-indicator.svg',
                         source: ['NbPageIndicatorComponent']

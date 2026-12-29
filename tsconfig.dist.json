@@ -75,6 +75,9 @@
             "@liquid-js/lyr-core/divider": [
                 "./dist/core/divider"
             ],
+            "@liquid-js/lyr-core/empty-state": [
+                "./dist/core/empty-state"
+            ],
             "@liquid-js/lyr-core/file-drop": [
                 "./dist/core/file-drop"
             ],

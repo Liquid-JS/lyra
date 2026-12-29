@@ -1,0 +1,85 @@
+@use "../../styles/theming" as *;
+
+@mixin nb-empty-state-theme() {
+    // Fills the space it's given, also as a flex item, and centres its parts in it both ways.
+    nb-empty-state {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-block-size: 100%;
+        padding: nb-theme(empty-state-padding);
+        text-align: center;
+
+        // The icon, or a picture in its place: anything before the text.
+        > :not(nb-empty-state-title, nb-empty-state-description, nb-empty-state-actions) {
+            flex: none;
+            margin-block-end: nb-theme(empty-state-icon-gap);
+        }
+
+        > .empty-state-icon {
+            font-size: nb-theme(empty-state-icon-size);
+        }
+    }
+
+    // Weak, so an icon's status still colours it.
+    :where(nb-empty-state > .empty-state-icon) {
+        color: nb-theme(empty-state-icon-color);
+    }
+
+    nb-empty-state-title,
+    nb-empty-state-description {
+        display: block;
+        max-inline-size: nb-theme(empty-state-text-max-width);
+    }
+
+    nb-empty-state-title {
+        color: nb-theme(empty-state-title-text-color);
+        font-family: nb-theme(empty-state-title-font-family);
+        font-size: nb-theme(empty-state-title-font-size);
+        font-weight: nb-theme(empty-state-title-font-weight);
+        line-height: nb-theme(empty-state-title-line-height);
+
+        // A heading in it, at whatever level the page needs, is the title, in its type.
+        > :is(h1, h2, h3, h4, h5, h6, p) {
+            margin: 0;
+            color: inherit;
+            font: inherit;
+            letter-spacing: inherit;
+            text-transform: inherit;
+        }
+    }
+
+    nb-empty-state-description {
+        color: nb-theme(empty-state-description-text-color);
+        font-family: nb-theme(empty-state-description-font-family);
+        font-size: nb-theme(empty-state-description-font-size);
+        font-weight: nb-theme(empty-state-description-font-weight);
+        line-height: nb-theme(empty-state-description-line-height);
+
+        > p {
+            margin: 0;
+        }
+
+        > p + p {
+            margin-block-start: nb-theme(empty-state-text-gap);
+        }
+    }
+
+    nb-empty-state-title + nb-empty-state-description {
+        margin-block-start: nb-theme(empty-state-text-gap);
+    }
+
+    nb-empty-state-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: nb-theme(empty-state-actions-gap);
+    }
+
+    nb-empty-state > :is(nb-empty-state-title, nb-empty-state-description) + nb-empty-state-actions {
+        margin-block-start: nb-theme(empty-state-actions-margin);
+    }
+}

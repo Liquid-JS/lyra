@@ -70,6 +70,7 @@
         "./datepicker": "./src/components/datepicker/public-api.ts",
         "./dialog": "./src/components/dialog/public-api.ts",
         "./divider": "./src/components/divider/public-api.ts",
+        "./empty-state": "./src/components/empty-state/public-api.ts",
         "./file-drop": "./src/components/file-drop/public-api.ts",
         "./form-field": "./src/components/form-field/public-api.ts",
         "./form-layout": "./src/components/form-layout/public-api.ts",

@@ -121,6 +121,9 @@ import { NbColumnsService } from './tree-grid-columns.service'
  *   <td nbTreeGridNoDataCell>No files match</td>
  * </tr>
  * ```
+ *
+ * An `nb-empty-state` alone in the cell, e.g. for an empty folder, pads itself in place of the cell's
+ * `tree-grid-no-data-padding`: `<td nbTreeGridNoDataCell><nb-empty-state icon="folder-outline">…</nb-empty-state></td>`.
  * @stacked-example(No data, tree-grid/tree-grid-no-data.component)
  *
  * `compact` takes less padding in the cells, and `striped` gives every other row a background. A grid placed directly

@@ -92,6 +92,9 @@
             "@liquid-js/lyr-core/divider": [
                 "./packages/core/src/components/divider/public-api.ts"
             ],
+            "@liquid-js/lyr-core/empty-state": [
+                "./packages/core/src/components/empty-state/public-api.ts"
+            ],
             "@liquid-js/lyr-core/file-drop": [
                 "./packages/core/src/components/file-drop/public-api.ts"
             ],
