@@ -264,8 +264,9 @@ export class NbHintTriggerStrategy extends NbTriggerStrategyBase {
  */
 export class NbFocusTriggerStrategy extends NbTriggerStrategyBase {
     /**
-     * Whether the user is moving the focus, with Tab or a pointer, until the browser has moved it: a focus that
-     * follows neither came from a script.
+     * Whether the user is moving the focus, with Tab or a press on the host, until the browser has moved it: a focus
+     * that follows neither came from a script. A press elsewhere doesn't count, as a click handler that focuses the host,
+     * e.g. to show a field's error, may run before the browser is done with the press.
      */
     protected userMovesFocus = false
 
@@ -273,7 +274,9 @@ export class NbFocusTriggerStrategy extends NbTriggerStrategyBase {
         observableFromEvent<KeyboardEvent>(this.document, 'keydown', { capture: true }).pipe(
             filter((event) => event.key === 'Tab')
         ),
-        observableFromEvent<Event>(this.document, 'pointerdown', { capture: true })
+        observableFromEvent<Event>(this.document, 'pointerdown', { capture: true }).pipe(
+            filter((event) => event.target instanceof Node && this.host.contains(event.target))
+        )
     ).pipe(
         tap(() => {
             this.userMovesFocus = true

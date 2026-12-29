@@ -530,6 +530,34 @@ describe('focus-trigger-strategy', () => {
         expect(showSpy).not.toHaveBeenCalled()
     })
 
+    it('should not fire show$ when a click elsewhere focuses the host at once, as a form showing its error', async () => {
+        vi.useFakeTimers()
+        const showSpy = vi.fn()
+        const triggerStrategy = triggerStrategyBuilder.container(() => undefined).build()
+        const button = createElement()
+
+        triggerStrategy.show$.subscribe(showSpy)
+        // The button's click handler runs before the browser is done with the press.
+        button.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+        focus(host)
+        await vi.advanceTimersByTimeAsync(100)
+
+        expect(showSpy).not.toHaveBeenCalled()
+    })
+
+    it('should fire show$ when the user presses the host', async () => {
+        vi.useFakeTimers()
+        const showSpy = vi.fn()
+        const triggerStrategy = triggerStrategyBuilder.container(() => undefined).build()
+
+        triggerStrategy.show$.subscribe(showSpy)
+        host.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+        focus(host)
+        await vi.advanceTimersByTimeAsync(100)
+
+        expect(showSpy).toHaveBeenCalled()
+    })
+
     it('should fire show$ when clicked into host', async () => {
         vi.useFakeTimers()
         const showSpy = vi.fn()
