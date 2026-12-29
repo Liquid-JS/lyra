@@ -53,7 +53,10 @@ const MENU_KINDS: Record<string, string> = {
     // A menu without icons, e.g. a site's docs: an item, and parents closed and open.
     Overview: 'text',
     Guides: 'text-collapsed',
-    Library: 'text-expanded'
+    Library: 'text-expanded',
+    // In the danger status, e.g. an item that deletes.
+    Delete: 'icon',
+    Discard: 'text'
 }
 
 /**
@@ -475,7 +478,7 @@ export class PartsSpecimenComponent {
         setTimeout(() => this.tag(), 100)
     }
 
-    /** The items of a menu in a state: every kind, selected in the selected state; the group only at rest. */
+    /** The items of a menu in a state: every kind, and one in the danger status, selected in the selected state; the group only at rest. */
     menuItems(state: (typeof MENU_STATES)[number]): NbMenuItem[] {
         const selected = state === 'selected'
         return [
@@ -483,19 +486,21 @@ export class PartsSpecimenComponent {
             { title: 'Reports', icon: 'file-text-outline', expanded: false, children: [{ title: 'Monthly' }], selected },
             { title: 'Projects', icon: 'folder-outline', expanded: true, children: [{ title: 'Website', selected }] },
             { title: 'Messages', icon: 'email-outline', badge: { text: '3', status: 'danger' }, selected },
+            { title: 'Delete', icon: 'trash-2-outline', status: 'danger', selected },
             ...(state === 'default' ? [{ title: 'Settings', group: true }] : []),
             // Last, untagged: the last item has no divider below it, which the others have.
             { title: 'Account', icon: 'person-outline' }
         ]
     }
 
-    /** The items of a menu without icons in a state: an item and parents closed and open, selected in the selected state. */
+    /** The items of a menu without icons in a state: an item, a danger one and parents closed and open, selected in the selected state. */
     textMenuItems(state: (typeof MENU_STATES)[number]): NbMenuItem[] {
         const selected = state === 'selected'
         return [
             { title: 'Overview', selected },
             { title: 'Guides', expanded: false, children: [{ title: 'Install' }], selected },
             { title: 'Library', expanded: true, children: [{ title: 'Usage', selected }] },
+            { title: 'Discard', status: 'danger', selected },
             // Last, untagged, as in the menu with icons.
             { title: 'Help' }
         ]
@@ -516,7 +521,8 @@ export class PartsSpecimenComponent {
                 if (!part) {
                     continue
                 }
-                part.setAttribute('data-kit', kit('menu-item', { kind, state }))
+                const status = item.classList.contains('status-danger') ? 'danger' : 'basic'
+                part.setAttribute('data-kit', kit('menu-item', { kind, status, state }))
                 if (state === 'hover') {
                     part.setAttribute('data-kit-state', 'hover')
                     if (part !== item.querySelector(':scope > a')) {

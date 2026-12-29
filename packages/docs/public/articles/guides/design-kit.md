@@ -220,9 +220,10 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     symbols, and make a board taller by as much, with `helpers.js`'s `resizeLayer`. Its notes in `lyra-kit.json` show the
     markup and the gutter that lines the header and the footer up with the page.
 -   **Menus**: `Menu Item/…` for each item, by kind: `Icon`, `Collapsed` and `Expanded` for items with children,
-    `Child`, `Badge` and `Group`, each also `Selected`. Starters show them at rest, hovered and selected. A context
-    menu's rows, e.g. a phone's open menu's, are `Context Menu Item/Text/…` or `/Icon/…`, `Default`, `Hover` or
-    `Selected`, the last one `…/Last`, without a divider below it.
+    `Child`, `Badge` and `Group`, each also `Selected`; `Icon` and `Text` also `…/Danger`, an item in the `danger`
+    status, e.g. Delete. Starters show them at rest, hovered and selected. A context menu's rows, e.g. a phone's open
+    menu's, are `Context Menu Item/Text/…` or `/Icon/…`, plain or `…/Danger/…`, `Default`, `Hover` or `Selected`, the
+    last one `…/Last`, without a divider below it.
 -   **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
     code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
 -   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Selected` look; a `Tabset`'s tabs

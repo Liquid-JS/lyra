@@ -891,14 +891,15 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     // The parts of the larger components, for designs to compose their own, e.g. a menu of their items.
     'menu-item': {
         name: 'Menu Item',
-        code: { class: 'NbMenuComponent', inputs: { kind: 'An `NbMenuItem` in the menu\'s `items`: with an `icon` (`icon`), `children` and `expanded` (`collapsed`, `expanded`), in a parent\'s `children` (`child`), `group: true` (`group`) or a `badge` (`badge`); without an `icon`, a title alone (`text`) or with `children` (`text-collapsed`, `text-expanded`).', state: '`selected` is the item\'s `selected`; `hover` comes with interaction.' } },
+        code: { class: 'NbMenuComponent', inputs: { kind: 'An `NbMenuItem` in the menu\'s `items`: with an `icon` (`icon`), `children` and `expanded` (`collapsed`, `expanded`), in a parent\'s `children` (`child`), `group: true` (`group`) or a `badge` (`badge`); without an `icon`, a title alone (`text`) or with `children` (`text-collapsed`, `text-expanded`).', status: 'The item\'s `status`, e.g. `danger` for one that deletes; the kit draws an item and a title alone in it.', state: '`selected` is the item\'s `selected`; `hover` comes with interaction.' } },
         page: 'Navigation',
         board: 'Menu items',
         // A selected item has its indicator bar.
         // A kind without an icon reads as words, e.g. `text-collapsed` as `Text Collapsed`.
-        symbol: { kind: (value) => String(value).split('-').map(title).join(' '), state: (value) => (value === 'selected' ? 'Selected' : '') },
+        // A danger item reads its status after its kind, e.g. `Menu Item/Icon/Danger/Selected`.
+        symbol: { kind: (value) => String(value).split('-').map(title).join(' '), status: (value) => (value === 'danger' ? 'Danger' : ''), state: (value) => (value === 'selected' ? 'Selected' : '') },
         style: ['state'],
-        starter: { kind: 'icon', state: 'default' },
+        starter: { kind: 'icon', status: 'basic', state: 'default' },
         parts: {
             'root': 'Item',
             'a': 'Link',
@@ -916,6 +917,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             notes: ['An `NbMenuItem` of the `nbContextMenu`\'s items, which the menu draws for each, in its order.'],
             inputs: {
                 content: 'The item\'s `title`, with an `icon` (`icon`).',
+                status: 'The item\'s `status`, e.g. `danger` for one that deletes.',
                 state: '`selected` is the item whose `link` is the page\'s, or with `selected: true`; a page that is none of the items\', e.g. a site\'s home page in its sections\' menu, has none selected. `hover` comes with interaction.',
                 place: 'The last item, `last`, has no divider below it.'
             }
@@ -923,6 +925,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         selector: 'nb-context-menu .menu-item',
         refInputs: {
             content: { has: { ':scope > a nb-icon': 'icon' }, otherwise: 'text' },
+            status: { classes: { 'status-danger': 'danger' }, otherwise: 'basic' },
             state: { has: { ':scope > a.active': 'selected' }, otherwise: 'default' },
             place: { matches: { ':last-child': 'last' }, otherwise: 'middle' }
         },
@@ -930,9 +933,9 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         page: 'Navigation',
         board: 'Context menu items',
         // Each state is a symbol, as a step's is, so swapping a row for the selected one brings the selected look.
-        symbol: { content: size, state: size, place: (value) => (value === 'last' ? 'Last' : '') },
+        symbol: { content: size, status: (value) => (value === 'danger' ? 'Danger' : ''), state: size, place: (value) => (value === 'last' ? 'Last' : '') },
         style: [],
-        starter: { content: 'text', state: 'default', place: 'middle' },
+        starter: { content: 'text', status: 'basic', state: 'default', place: 'middle' },
         parts: { 'root': 'Item', 'a': 'Link', '.menu-title': 'Title', '.menu-icon': 'Icon' }
     },
     'context-menu': {

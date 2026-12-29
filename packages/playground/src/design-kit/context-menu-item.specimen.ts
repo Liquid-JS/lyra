@@ -5,11 +5,11 @@ import { combinations, kit } from './specimen'
 
 const ROUTE = '/design-kit/context-menu-item'
 // The last item has no divider below it.
-const ITEMS = combinations({ content: ['text', 'icon'] as const, state: ['default', 'hover', 'selected'] as const, place: ['middle', 'last'] as const })
+const ITEMS = combinations({ content: ['text', 'icon'] as const, status: ['basic', 'danger'] as const, state: ['default', 'hover', 'selected'] as const, place: ['middle', 'last'] as const })
 
 /**
- * A context menu's items, as its menu shows them, with a title alone or an icon, at rest, hovered or selected (the
- * page's link), and the last, without a divider below it: the item each menu shows them on is tagged once it's shown.
+ * A context menu's items, as its menu shows them, with a title alone or an icon, plain or danger, at rest, hovered or
+ * selected (the page's link), and the last, without a divider below it: the item each menu shows them on is tagged once it's shown.
  */
 @Component({
     template: `
@@ -44,8 +44,8 @@ export class ContextMenuItemSpecimenComponent {
     }
 }
 
-/** A menu whose first item, or last, shows the inputs: the page's link selects it. */
-function itemsOf({ content, state, place }: (typeof ITEMS)[number]): NbMenuItem[] {
+/** A menu whose first item, or last, shows the inputs: the page's link selects it, its status colours it. */
+function itemsOf({ content, status, state, place }: (typeof ITEMS)[number]): NbMenuItem[] {
     const titles = [
         { title: 'Edit', icon: 'edit-outline' },
         { title: 'Duplicate', icon: 'copy-outline' },
@@ -55,6 +55,7 @@ function itemsOf({ content, state, place }: (typeof ITEMS)[number]): NbMenuItem[
     return titles.map(({ title, icon }, index) => ({
         title,
         icon: content === 'icon' ? icon : undefined,
+        status: index === shown && status === 'danger' ? status : undefined,
         link: index === shown && state === 'selected' ? ROUTE : `${ROUTE}/${title.toLowerCase()}`
     }))
 }
