@@ -42,7 +42,10 @@ For each instance in a design:
 1.  Find its symbol in a component's `symbols`, or its starter in `starters`: that's the component and the inputs its
     layout stands for, e.g. `Field/Large/Required/Hint` a field whose `size` is `large`, which its `inputs` say is the
     `fieldSize`: `jq -c --arg s 'Field/Large/Required/Hint' '.components | to_entries[] | select(.value.symbols[$s]) |
-    {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`.
+    {component: .key, inputs: .value.symbols[$s]}' lyra-kit.json`. A starter's `inputs` have `size: medium`, but in a
+    design whose theme is made over a platform look, its `base`, e.g. `gnome`, the starters draw the look's own default
+    size instead, e.g. a GNOME button `Button/Small/…` in its `Button/Filled/Primary/Default` starter: leave `size`
+    unset there, as the look sets it.
 2.  Look up the layer styles in its overrides in `layerStyles`: their `usedBy` gives the inputs for its look, such as
     `appearance`, `status` and `state`. It lists every combination that looks alike, e.g. a plain card and an outline
     one: take the one its other styles share, else the one with the fewest inputs set. A part without a layer style, e.g. a text, has its look in its colour: the
