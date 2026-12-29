@@ -1036,7 +1036,8 @@ export function addTextStyleSize(options: TextStyleSizeOptions): string {
         existing.style = text.style
         existing.getAllInstancesLayers().forEach((layer) => layer.style.syncWithSharedStyle(existing))
     } else {
-        sketch.SharedStyle.fromStyle({ name: options.name, style: text.style, document: doc })
+        // Pushed by its name and style, as Sketch makes a shared style of them; `SharedStyle.fromStyle` is deprecated.
+        ;(doc.sharedTextStyles as Array<sketch.SharedStyle | { name: string, style: sketch.Style }>).push({ name: options.name, style: text.style })
     }
     text.remove()
     const made = own(options.name)

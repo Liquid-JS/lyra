@@ -188,8 +188,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     to see whether it's done, e.g. the layers it makes or the setting it keeps its result in.
 -   A stack lays out its top layer first, and a layer you add goes on top: add a stack's layers last to first, or set
     each one's `index`, else they come out in reverse.
--   Make a text style of your own with `sketch.SharedStyle.fromStyle({ name, style: text.style, document })`; pushing
-    one onto `document.sharedTextStyles` throws, yet can leave it made, or made twice.
+-   Make a text style of your own by pushing it onto the document's styles, `document.sharedTextStyles.push({ name,
+    style: text.style })`, and a layer style onto `document.sharedLayerStyles`; `sketch.SharedStyle.fromStyle` still
+    works, but Sketch logs that it's deprecated.
 -   A script that times out at a run-code tool still runs to its end, and what it logs can come with the next call's
     result.
 -   An instance doesn't resize to its overrides by itself: after changing a text in a tag or a button, call
