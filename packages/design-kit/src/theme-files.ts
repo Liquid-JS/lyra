@@ -14,6 +14,18 @@ declare const KIT_SWATCHES: Record<string, string>
 declare const KIT_FONTS: Record<string, string>
 /** Each look's theme's variables that differ from Lyra's theme of its scheme, by its base, e.g. `gnome-dark`, given when it's built. */
 declare const LOOK_OWN: Record<string, Record<string, string>>
+/**
+ * The kit's own text styles and colour variables, by name, given when it's built: a copy of the kit, e.g. a themed one,
+ * has them as its own, and they aren't a design's.
+ */
+declare const KIT_TEXT_STYLES: string[]
+declare const KIT_SWATCH_NAMES: string[]
+
+const kitTextStyles = new Set(KIT_TEXT_STYLES)
+const kitSwatchNames = new Set(KIT_SWATCH_NAMES)
+
+/** The design's own text styles, not the kit's, which a copy of the kit has too. */
+const ownTextStyles = (document: FileDocument): FileTextStyle[] => (document.layerTextStyles?.objects ?? []).filter((style) => !kitTextStyles.has(style.name))
 
 /** The theme as the theme script records it in the document, `lyra-theme`. */
 interface RecordedTheme {
@@ -41,7 +53,7 @@ function hexOf(colour: FileColour): string {
 /** The design's own colour variables, not the kit's, e.g. `Scoreboard/Chalk` → `scoreboard-chalk`, with their colours. */
 function ownColours(document: FileDocument): Array<{ id: string, name: string, property: string, value: string }> {
     return (document.sharedSwatches?.objects ?? [])
-        .filter((swatch) => swatch.value && !KIT_SWATCHES[swatch.name])
+        .filter((swatch) => swatch.value && !KIT_SWATCHES[swatch.name] && !kitSwatchNames.has(swatch.name))
         .map((swatch) => ({ id: swatch.do_objectID, name: swatch.name, property: cssNameOf(swatch.name), value: hexOf(swatch.value as FileColour) }))
 }
 
@@ -149,26 +161,39 @@ interface ThemeFont {
  * `HankenGrotesk-SemiBold` for 600.
  */
 function themeFonts(file: string, theme: RecordedTheme, document: FileDocument): ThemeFont[] {
-    const variables: Record<string, string> = { ...KIT_FONTS, ...theme.variables }
-    const resolve = (value: string, depth = 0): string => (depth > 5 ? value : value.replace(/var\(--([\w-]+)\)/g, (whole, name: string) => (variables[name] ? resolve(variables[name], depth + 1) : whole)))
+    // Over a look, its fonts, e.g. GNOME's Adwaita Sans, rather than Lyra's.
+    const lookFonts = Object.fromEntries(Object.entries(LOOK_OWN[theme.base] ?? {}).filter(([name]) => name.startsWith('font-family-')))
+    const base: Record<string, string> = { ...KIT_FONTS, ...lookFonts }
+    const variables: Record<string, string> = { ...base, ...theme.variables }
+    const firstOf = (key: string, values: Record<string, string>) => {
+        const resolve = (value: string, depth = 0): string => (depth > 5 ? value : value.replace(/var\(--([\w-]+)\)/g, (whole, name: string) => (values[name] ? resolve(values[name], depth + 1) : whole)))
+        return resolve(values[key] ?? '').split(',')[0]?.replace(/["']/g, '').trim() ?? ''
+    }
     const families = new Set<string>()
     for (const key of Object.keys(variables).filter((name) => /^font-family-(primary|secondary|mono)$/.test(name))) {
-        const first = resolve(variables[key]).split(',')[0]?.replace(/["']/g, '').trim() ?? ''
-        if (first && !/^(ui-|system-ui|-apple-system|blinkmacsystemfont|monospace|sans-serif|serif)/i.test(first)) {
+        const first = firstOf(key, variables)
+        // The look's own font, which the theme keeps, is the platform's, e.g. GNOME's Adwaita Sans: not one to load.
+        const platforms = Object.keys(lookFonts).length > 0 && first === firstOf(key, base)
+        if (first && !platforms && !/^(ui-|system-ui|-apple-system|blinkmacsystemfont|monospace|sans-serif|serif)/i.test(first)) {
             families.add(first)
         }
     }
     // The families of the design's own text styles that aren't the theme's, e.g. an italic serif for titles.
-    for (const style of document.layerTextStyles?.objects ?? []) {
+    for (const style of ownTextStyles(document)) {
         const face = style.value.textStyle?.encodedAttributes?.MSAttributedStringFontAttribute?.attributes?.name
         if (face && ![...families].some((family) => isOfFamily(face, family))) {
             families.add(familyOfFace(face))
         }
     }
-    // The faces the design's texts are in, from its document and pages.
+    // The faces the design's texts are in, from its document and pages, but the kit's Theme and Check pages, which show
+    // the kit's own.
     const faces = new Set<string>()
-    for (const data of readZipEntries(readFileSync(file), (name) => name === 'document.json' || name.startsWith('pages/')).values()) {
-        for (const match of data.toString('utf8').matchAll(/"MSAttributedStringFontAttribute":\{"_class":"fontDescriptor","attributes":\{"name":"([^"]+)"/g)) {
+    for (const [entry, data] of readZipEntries(readFileSync(file), (name) => name === 'document.json' || name.startsWith('pages/'))) {
+        const text = data.toString('utf8')
+        if (entry.startsWith('pages/') && ['Theme', 'Check'].includes((JSON.parse(text) as { name?: string }).name ?? '')) {
+            continue
+        }
+        for (const match of text.matchAll(/"MSAttributedStringFontAttribute":\{"_class":"fontDescriptor","attributes":\{"name":"([^"]+)"/g)) {
             faces.add(match[1])
         }
     }
@@ -204,7 +229,7 @@ const rem = (pixels: number) => `${Math.round((pixels / 16) * 10000) / 10000}rem
  * `acme` → `.acme-eyebrow-hint`.
  */
 function typographyCss(document: FileDocument, theme: RecordedTheme, colours: ReturnType<typeof ownColours>): { css: string, notes: string[] } | undefined {
-    const styles = document.layerTextStyles?.objects ?? []
+    const styles = ownTextStyles(document)
     // The kit's Display, which has no class of Lyra's as headings have, where the design uses it, and no style of its
     // own takes that class's name, e.g. `Display/Laptop`.
     const display =
@@ -360,9 +385,11 @@ function recordedTheme(file: string, document = readDocument(file)): RecordedThe
  * node theme-files.mjs "Design.sketch" src/theme
  * ```
  */
+const USAGE = 'Usage: node theme-files.mjs <design.sketch> [output folder] [--dark <dark copy.sketch>] [--look android|gnome|ios|kde|macos|windows [--keep | --keep=name,…]]'
+
 function main(file: string | undefined, outDir = '.', options: { look?: LookName, keep?: true | string[], dark?: string } = {}) {
     if (!file) {
-        console.error('Usage: node theme-files.mjs <design.sketch> [output folder] [--dark <dark copy.sketch>] [--look android|gnome|ios|kde|macos|windows [--keep | --keep=name,…]]')
+        console.error(USAGE)
         process.exit(1)
     }
     const document = readDocument(file)
@@ -514,6 +541,12 @@ function parseArguments(args: string[]): [string | undefined, string | undefined
             options.keep = true
         } else if (arg.startsWith('--keep=')) {
             options.keep = arg.slice('--keep='.length).split(',')
+        } else if (arg === '-h' || arg === '--help') {
+            console.log(USAGE)
+            process.exit(0)
+        } else if (arg.startsWith('-')) {
+            console.error(`No option ${arg}. ${USAGE}`)
+            process.exit(1)
         } else {
             positional.push(arg)
         }

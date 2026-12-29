@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { buildSync } from 'esbuild'
@@ -14,6 +14,7 @@ import { KIT_DIR, KIT_FILE, ROOT } from './paths.ts'
 import { builtThemes, themeFormulas } from './theme-formulas.ts'
 import type { Binding, Kit, KitCheck, KitTheme, Layer, Starter, ThemedSymbol, ThemeKnob, TypographyData } from './kit.ts'
 import { firstFamily, numberOf, valuesOf } from './sketch/theme/values.ts'
+import { readZipEntries } from './zip.ts'
 
 /**
  * Writes a Sketch script per component of the design kit's model: the component builder (sketch/component.ts) with
@@ -536,9 +537,17 @@ function writePlugin(themeScript: string, checkScript: string, mirrorScript: str
         const name = variableName(key)
         return name ? [[name, key]] : []
     }))
+    // The kit's own text styles and colour variables by name, which a copy of the kit has as its own too: the model's,
+    // and those of the kit's file, e.g. its typography's and Transparent, as its last build made it.
+    const kitFile = existsSync(KIT_FILE) ? readZipEntries(readFileSync(KIT_FILE), (name) => name === 'document.json').get('document.json') : undefined
+    const kitDocument = kitFile ? (JSON.parse(kitFile.toString('utf8')) as { layerTextStyles?: { objects?: Array<{ name: string }> }, sharedSwatches?: { objects?: Array<{ name: string }> } }) : {}
+    const kitTextStyles = [...new Set([...Object.keys(kit.styleBindings), ...(kitDocument.layerTextStyles?.objects ?? []).map((style) => style.name)])]
+    const kitSwatchNames = [...new Set([...Object.keys(kitSwatches), ...(kitDocument.sharedSwatches?.objects ?? []).map((swatch) => swatch.name)])]
     const themeFiles = buildSync({
         entryPoints: [join(import.meta.dirname, 'theme-files.ts')],
         define: {
+            KIT_TEXT_STYLES: JSON.stringify(kitTextStyles),
+            KIT_SWATCH_NAMES: JSON.stringify(kitSwatchNames),
             KIT_SWATCHES: JSON.stringify(kitSwatches),
             KIT_FONTS: JSON.stringify(Object.fromEntries(Object.entries(kitFormulas).filter(([key]) => key.startsWith('font-family-')))),
             LOOK_OWN: JSON.stringify(lookOwn)
