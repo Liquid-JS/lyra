@@ -1,5 +1,3 @@
-@use "../../styles/theming" as *;
-
 :host {
     position: absolute;
     text-align: center;
@@ -28,14 +26,13 @@
     transform: translateY(-50%);
 }
 
+// By the badge's own direction, so one in a part of the page in the other direction keeps to its side.
 :host(.position-start) {
-    @include nb-ltr(left, 0);
-    @include nb-rtl(right, 0);
+    inset-inline-start: 0;
 }
 
 :host(.position-end) {
-    @include nb-ltr(right, 0);
-    @include nb-rtl(left, 0);
+    inset-inline-end: 0;
 }
 
 :host(.position-inline) {
