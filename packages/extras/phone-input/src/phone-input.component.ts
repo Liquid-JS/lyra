@@ -310,6 +310,7 @@ export class NbPhoneInputComponent implements OnInit, ControlValueAccessor, Vali
 
     protected readonly numberField = viewChild.required<ElementRef<HTMLInputElement>>('number')
     protected readonly searchField = viewChild.required<ElementRef<HTMLInputElement>>('search')
+    protected readonly searchList = viewChild.required(NbAutocompleteDirective)
 
     /** The value last given to the form, `null` without one. */
     protected value: string | null = null
@@ -397,7 +398,16 @@ export class NbPhoneInputComponent implements OnInit, ControlValueAccessor, Vali
         search.value = ''
         this.query.set('')
         this.picking.set(true)
-        afterNextRender(() => search.focus(), { injector: this.injector })
+        afterNextRender(() => {
+            search.focus()
+            // The focus comes from a script, so the list doesn't open on it by itself; it opens once the search has its
+            // size, which the list takes.
+            setTimeout(() => {
+                if (this.picking()) {
+                    this.searchList().show()
+                }
+            })
+        }, { injector: this.injector })
     }
 
     protected searched(event: Event) {

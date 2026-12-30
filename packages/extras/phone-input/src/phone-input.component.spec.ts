@@ -223,6 +223,15 @@ describe('NbPhoneInputComponent', () => {
             await vi.waitFor(() => expect(document.activeElement).toBe(number()))
         })
 
+        it('should open the search and its list with the keyboard too', async () => {
+            countryButton().focus()
+            await userEvent.keyboard('{Enter}')
+            await render()
+            expect(shown(search())).toBe(true)
+            await vi.waitFor(() => expect(document.activeElement).toBe(search()))
+            await vi.waitFor(() => expect(options().length).toBeGreaterThan(200))
+        })
+
         it('should search by calling code and without accents, and pick with the pointer', async () => {
             await openSearch()
             await userEvent.type(search(), '+385')
