@@ -79,7 +79,8 @@ async function check(id: string) {
     page.on('console', (message) => message.type() === 'error' && errors.push(message.text().split('\n')[0]))
     page.on('pageerror', (error) => errors.push(error.message.split('\n')[0]))
     try {
-        await page.goto(`${docs}playground/story/${id}`, { waitUntil: 'networkidle' })
+        // Not until the network is idle: a story's video or audio may keep loading.
+        await page.goto(`${docs}playground/story/${id}`, { waitUntil: 'load' })
         // The canvas is a frame, which loads the story's code once the playground sends it.
         const shown = await page
             .waitForFunction(() => {
