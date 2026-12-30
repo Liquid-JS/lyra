@@ -2,18 +2,20 @@
 @use "../core/theming/register";
 @use "default";
 
+$problems: register.nb-theme-name-problems(
+    (
+        button-filled-primary-background-colour: red,
+        card-text-color: text-hint-colour,
+        card-border-color: text-hint-color,
+        color-accent: red,
+        app-header-logo-size: 2rem,
+        button-filled-brand-background-color: color-brand-500,
+        text-paragraph-font-family: "open-sans",
+        my-font-family: sans-serif,
+    ),
+    default.$theme
+);
+
 .names {
-    --problems: "#{register.nb-theme-name-problems(
-        (
-            button-filled-primary-background-colour: red,
-            card-text-color: text-hint-colour,
-            card-border-color: text-hint-color,
-            color-accent: red,
-            app-header-logo-size: 2rem,
-            button-filled-brand-background-color: color-brand-500,
-            text-paragraph-font-family: "open-sans",
-            my-font-family: sans-serif,
-        ),
-        default.$theme
-    )}";
+    --problems: "#{$problems}";
 }

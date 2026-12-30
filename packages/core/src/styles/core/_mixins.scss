@@ -162,7 +162,7 @@
 /// Styles for a selected `nb-list-item`, inside its rule: one with `selected`, or whose `nbListItemLink` is the current
 /// page, its `aria-current` set and not "false" (or empty), as `routerLinkActive` sets it.
 @mixin nb-list-item-selected {
-    &:is(.selected, :has(.list-item-link[aria-current]:not([aria-current=""], [aria-current="false"]))) {
+    &:is(.selected, :has(.list-item-link[aria-current]:not([aria-current=""], [aria-current=false]))) {
         @content;
     }
 }
