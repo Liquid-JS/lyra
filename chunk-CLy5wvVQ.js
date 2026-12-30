@@ -1,0 +1,1 @@
+import{t as l}from"./chunk-DZQ-yEGI.js";import"./chunk-BDIFB-Vr.js";import"./main-JXIVM3XD.js";export{l as MenuShortcutsComponent};

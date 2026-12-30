@@ -1,1 +1,0 @@
-var o=[{path:`pagination-showcase.component`,loadComponent:()=>import(`./chunk-DeM4Y4XQ.js`).then(n=>n.PaginationShowcaseComponent)},{path:`pagination-tree-grid.component`,loadComponent:()=>import(`./chunk-CNRYFjR9.js`).then(n=>n.PaginationTreeGridComponent)}];export{o as PAGINATION_ROUTES};

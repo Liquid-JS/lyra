@@ -1,1 +1,0 @@
-import{r as Go}from"./chunk-BY2K_Qx-.js";import{_s as r,vs as s}from"./main-GLHMM3XD.js";function e(i){let t=this;t.compiler=a;function a(s$1){return Go(s$1,s(r(r({},t.data(`settings`)),i),{extensions:t.data(`toMarkdownExtensions`)||[]}))}}export{e as t};

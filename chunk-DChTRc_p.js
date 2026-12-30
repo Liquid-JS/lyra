@@ -1,0 +1,1 @@
+import{t}from"./chunk-SLezNLG3.js";import"./main-JXIVM3XD.js";export{t as MENU_ROUTES};

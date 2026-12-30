@@ -1,1 +1,0 @@
-var e=[{path:`page-indicator-showcase.component`,loadComponent:()=>import(`./chunk-Dz1MlgZh.js`).then(o=>o.PageIndicatorShowcaseComponent)}];export{e as PAGE_INDICATOR_ROUTES};

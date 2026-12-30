@@ -1,1 +1,0 @@
-import{t as U}from"./chunk-BCpcIHWS.js";import"./main-GLHMM3XD.js";export{U as NbPageIndicatorComponent};

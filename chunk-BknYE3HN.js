@@ -1,0 +1,1 @@
+import{pt as rt}from"./main-JXIVM3XD.js";var i=[rt()];export{i as providers};
