@@ -5,7 +5,7 @@ import { contrast, MINIMUM_CONTRAST } from '../../../../docs/src/app/blocks/comp
 import { designOverLook, lookOfBase, lookScss, sassEntry } from '../../look-code.ts'
 import { cssNameOf } from '../../names.ts'
 import type { Binding, KitTheme, Layer, LayerBindings, StyleMeasure, ThemeOptions, ThemeOutcome } from '../../kit.ts'
-import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, overridesForSize, pacer, readSetting, REBUILT, restoreOverrides, savedOverrides, settingOf } from '../document.ts'
+import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, overridesForSize, pacer, readSetting, REBUILT, restoreOverrides, savedOverrides, settingOf, styleIndex } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
 import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
@@ -37,12 +37,14 @@ export async function applyTheme(kit: KitTheme, options: ThemeOptions): Promise<
     const recordResult = (result: object) => sketch.Settings.setDocumentSettingForKey(doc, 'lyra-theme-result', result)
     // Kept as an object, or read back as its JSON.
     const stored = sketch.Settings.documentSettingForKey(doc, 'lyra-theme-result') as unknown
-    const previous = (typeof stored === 'string' ? JSON.parse(stored) : stored) as (ThemeOutcome & { started?: string, finished?: string, error?: string }) | undefined
+    const previous = (typeof stored === 'string' ? JSON.parse(stored) : stored) as (ThemeOutcome & { started?: string, at?: string, finished?: string, error?: string }) | undefined
     // A run started and not yet done, e.g. the one a run-code tool timed out on before running the script again: this
     // one leaves it to finish, rather than run beside it and record nothing changed. One older than any run takes was
     // cut short, e.g. by Sketch quitting.
-    const running = previous?.started && !previous.finished && !previous.error ? Date.now() - Date.parse(previous.started) : undefined
-    if (running !== undefined && running < 20 * 60 * 1000) {
+    // A run records that it's going at least every few seconds, in every turn it gives Sketch, the only time another
+    // script runs: one silent for longer was cut short.
+    const lastSign = previous?.started && !previous.finished && !previous.error ? Date.parse(previous.at ?? previous.started) : undefined
+    if (lastSign !== undefined && Date.now() - lastSign < 2 * 60 * 1000) {
         return JSON.stringify({ alreadyRunning: previous?.started })
     }
     const started = new Date().toISOString()
@@ -61,12 +63,33 @@ export async function applyTheme(kit: KitTheme, options: ThemeOptions): Promise<
             seconds[phaseNow] = Math.round((Date.now() - phaseStart) / 100) / 10
             phaseStart = Date.now()
         }
-        const progress = (phase: string) => {
-            lap()
-            phaseNow = phase
-            recordResult({ started, phase, at: new Date().toISOString(), seconds })
-            showProgress({ phase, step: THEME_PHASES.indexOf(phase) + 1, of: THEME_PHASES.length, at: new Date().toISOString(), seconds })
+        // How far it is through the phase's items, e.g. the kit's symbols, and when it last said where it is.
+        let items: { done: number, of: number } | undefined
+        let saidAt = 0
+        const say = () => {
+            saidAt = Date.now()
+            const at = new Date().toISOString()
+            recordResult({ started, phase: phaseNow, at, seconds })
+            showProgress({ phase: phaseNow, step: THEME_PHASES.indexOf(phaseNow) + 1, of: THEME_PHASES.length, ...(items ? { items } : {}), at, seconds })
         }
+        const progress: Progress = Object.assign(
+            (phase: string) => {
+                lap()
+                phaseNow = phase
+                items = undefined
+                say()
+            },
+            {
+                beat: () => {
+                    if (Date.now() - saidAt > 5000) {
+                        say()
+                    }
+                },
+                item: (done: number, of: number) => {
+                    items = { done, of }
+                }
+            }
+        )
         const outcome = await apply(doc, kit, options, progress)
         lap()
         showProgress({ finished: new Date().toISOString(), seconds })
@@ -173,9 +196,27 @@ const variablesOf = (binding: Binding): string[] => (binding.variable ? [binding
 /** Whether two `#rrggbbaa` colours differ by more than the rounding of a channel. */
 const differentColours = (a: string, b: string | undefined) => !b || [1, 3, 5, 7].some((at) => Math.abs(parseInt(a.slice(at, at + 2), 16) - parseInt(b.slice(at, at + 2), 16)) > 1)
 
-async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions, progress: (phase: string) => void): Promise<ThemeOutcome> {
+/**
+ * Says which phase a run is in, `beat` that it's still going, as it gives Sketch a turn, and `item` how far it is
+ * through the phase's items.
+ */
+interface Progress {
+    (phase: string): void
+    beat: () => void
+    item: (done: number, of: number) => void
+}
+
+/** The items, saying how far the run is through them as it goes. */
+function* counted<T>(items: T[], progress: Progress): Generator<T> {
+    for (const [index, item] of items.entries()) {
+        progress.item(index, items.length)
+        yield item
+    }
+}
+
+async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions, progress: Progress): Promise<ThemeOutcome> {
     progress('variables')
-    const pace = pacer()
+    const pace = pacer(progress.beat)
     // How long each part took, in seconds, to see what a run spends its time on.
     const seconds: Record<string, number> = {}
     let lapStarted = Date.now()
@@ -463,7 +504,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const overflowsBefore = new Map<string, number>()
     // And a table cell's room around its content, which it keeps.
     const cellRoomBefore = new Map<string, number>()
-    for (const symbol of mayMove) {
+    for (const symbol of counted(mayMove, progress)) {
         const data = fileFormatOf(symbol)
         recordSizes(data)
         if (isStack(data)) {
@@ -546,7 +587,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         return true
     }
 
-    for (const shared of doc.sharedLayerStyles) {
+    for (const shared of counted(doc.sharedLayerStyles, progress)) {
         const binding = kit.styles[shared.name]
         if (!binding || !styleMoved(shared.name) || !isLocal(shared)) {
             continue
@@ -657,7 +698,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const typographyApart = new Map<string, Set<string>>()
     // And the typography each stands for, e.g. `subtitle-2`.
     const typographyOfApart = new Map<string, string>()
-    for (const shared of doc.sharedTextStyles) {
+    for (const shared of counted(doc.sharedTextStyles, progress)) {
         const binding = kit.styles[shared.name] ?? { at: {}, follows: {} }
         const category = typographyOf(shared.name)
         if ((!kit.styles[shared.name] && !category) || !styleMoved(shared.name) || !isLocal(shared)) {
@@ -840,7 +881,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const tintedBefore = new Set(readSetting<string[]>(doc, 'lyra-theme-tinted') ?? [])
     const tinted = new Set<string>()
     // The symbols the kit records colours for, by name, rather than every symbol of the kit's thousands.
-    for (const [name, { tints = {}, texts = {} }] of Object.entries(kit.symbols)) {
+    for (const [name, { tints = {}, texts = {} }] of counted(Object.entries(kit.symbols), progress)) {
         if (!Object.keys(tints).length && !Object.keys(texts).length) {
             continue
         }
@@ -1127,7 +1168,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     }
     // The symbols with frames that follow a variable that changed, as the kit recorded them; not their starters, which
     // hold them.
-    for (const [name, symbol] of Object.entries(kit.symbols)) {
+    for (const [name, symbol] of counted(Object.entries(kit.symbols), progress)) {
         const master = rebuiltSymbols.has(name) || symbol.layout?.some(moved) || symbol.corners?.some(moved) ? localByName().get(name) : undefined
         if (master) {
             const data = fileFormatOf(master)
@@ -1163,7 +1204,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const sizedFor = readSetting<string>(doc, 'lyra-theme-starter-size') ?? ''
     // The starters boards whose starters changed size, laid out again below.
     const resizedBoards = new Set<string>()
-    for (const [name, [type, medium]] of Object.entries(kit.starterSizes.starters)) {
+    const styleIndexed = styleIndex(doc)
+    for (const [name, [type, medium]] of counted(Object.entries(kit.starterSizes.starters), progress)) {
         if (sizedFor === sizingLook && !rebuiltSymbols.has(name)) {
             continue
         }
@@ -1177,7 +1219,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             continue
         }
         // Its choices, by the layers' names, which the other size's layers have too, its styles the new size's.
-        const saved = overridesForSize(doc, savedOverrides(doc, instance), instance.master?.name, symbol)
+        const saved = overridesForSize(doc, savedOverrides(doc, instance), instance.master?.name, symbol, styleIndexed)
         instance.symbolId = symbol.symbolId
         restoreOverrides(doc, instance, saved)
         starter.frame = { x: starter.frame.x, y: starter.frame.y, width: symbol.frame.width, height: symbol.frame.height }
@@ -1275,7 +1317,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         moving = counts.layers || counts.layerStyles || counts.textStyles || options.boards !== false ? mayMove : []
     }
     for (const each of [refresh, fitContent, fitCell, refresh] as Array<(symbol: sketch.SymbolMaster) => void>) {
-        for (const symbol of moving) {
+        for (const symbol of counted(moving, progress)) {
             each(symbol)
             await pace()
         }

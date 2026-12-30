@@ -40,12 +40,14 @@ export const documentName = (doc: sketch.Document): string => (doc.path ? decode
 /**
  * Gives Sketch a turn every quarter of a second, for a long script to await as it goes. Sketch frees what a script's
  * calls leave behind, such as the layouts a change works out, only between its turns: one long turn over the whole kit
- * holds gigabytes until it ends, enough to run a Mac out of memory.
+ * holds gigabytes until it ends, enough to run a Mac out of memory. `beforeTurn` runs before each, e.g. to record that
+ * the script is still going, which another script can read in that turn.
  */
-export function pacer(): () => Promise<void> {
+export function pacer(beforeTurn?: () => void): () => Promise<void> {
     let turnStarted = Date.now()
     return async () => {
         if (Date.now() - turnStarted > 250) {
+            beforeTurn?.()
             await new Promise<void>((resolve) => setTimeout(resolve, 0))
             turnStarted = Date.now()
         }
@@ -225,13 +227,61 @@ export function restoreOverrides(doc: sketch.Document, instance: sketch.SymbolIn
 const SIZES = ['Tiny', 'Small', 'Medium', 'Large', 'Giant']
 const sizeOf = (name: string | undefined) => name?.split('/').map((part) => part.trim()).find((part) => SIZES.includes(part))
 
+/** A style's name as overrides compare them, without the spaces around its parts, e.g. `Input/Small/Text`. */
+const styleName = (name: string) => name.split('/').map((part) => part.trim()).join('/')
+
+/**
+ * A document's text and layer styles by ID and by name, and its libraries' styles it can import, found once for many
+ * overrides: each list Sketch gives is new, and each of its styles' properties a call into Sketch.
+ */
+export interface StyleIndex {
+    styles(text: boolean): { byId: Map<string, sketch.SharedStyle>, byName: Map<string, sketch.SharedStyle[]> }
+    importable(library: sketch.Library, text: boolean): Array<{ readonly name: string, import(): sketch.SharedStyle }>
+    /** A style imported into the document, which it has now. */
+    add(style: sketch.SharedStyle, text: boolean): void
+}
+
+export function styleIndex(doc: sketch.Document): StyleIndex {
+    const found = new Map<boolean, { byId: Map<string, sketch.SharedStyle>, byName: Map<string, sketch.SharedStyle[]> }>()
+    const references = new Map<string, Array<{ readonly name: string, import(): sketch.SharedStyle }>>()
+    const index: StyleIndex = {
+        styles: (text) => {
+            let styles = found.get(text)
+            if (!styles) {
+                styles = { byId: new Map(), byName: new Map() }
+                found.set(text, styles)
+                for (const style of text ? doc.sharedTextStyles : doc.sharedLayerStyles) {
+                    index.add(style, text)
+                }
+            }
+            return styles
+        },
+        importable: (library, text) => {
+            const key = `${library.id}/${text}`
+            let list = references.get(key)
+            if (!list) {
+                list = text ? library.getImportableTextStyleReferencesForDocument(doc) : library.getImportableLayerStyleReferencesForDocument(doc)
+                references.set(key, list)
+            }
+            return list
+        },
+        add: (style, text) => {
+            const { byId, byName } = index.styles(text)
+            byId.set(style.id, style)
+            const name = styleName(style.name)
+            byName.set(name, [...(byName.get(name) ?? []), style])
+        }
+    }
+    return index
+}
+
 /**
  * Saved overrides for another size of their symbol, e.g. `Select/Tiny/…` for `Select/Medium/…`: a style override is the
  * style of the same name at the new size, e.g. `Input/Small/…` for `Input/Medium/…`, else the new symbol's own one,
  * rather than the old size's type in the new size's box. A text style that has no such style, e.g. a filled
  * select's value in `Basic 800`, which the kit draws in medium alone, leaves its colour as the text's own.
  */
-export function overridesForSize(doc: sketch.Document, saved: SavedOverride[], from: string | undefined, to: sketch.SymbolMaster): SavedOverride[] {
+export function overridesForSize(doc: sketch.Document, saved: SavedOverride[], from: string | undefined, to: sketch.SymbolMaster, index = styleIndex(doc)): SavedOverride[] {
     const [was, now] = [sizeOf(from), sizeOf(to.name)]
     if (!was || !now || was === now) {
         return saved
@@ -242,20 +292,23 @@ export function overridesForSize(doc: sketch.Document, saved: SavedOverride[], f
             return [override]
         }
         const text = override.property === 'textStyle'
-        const styles: sketch.SharedStyle[] = text ? doc.sharedTextStyles : doc.sharedLayerStyles
-        const style = styles.find((candidate) => candidate.id === String(override.value))
+        const { byId, byName } = index.styles(text)
+        const style = byId.get(String(override.value))
         const parts = style?.name.split('/').map((part) => part.trim())
         if (!style || !parts?.includes(was)) {
             return [override]
         }
         const name = parts.map((part) => (part === was ? now : part)).join('/')
         const library = style.getLibrary() ?? to.getLibrary()
-        const references = library ? (text ? library.getImportableTextStyleReferencesForDocument(doc) : library.getImportableLayerStyleReferencesForDocument(doc)) : []
-        const named = (candidate: { name: string }) => candidate.name.split('/').map((part) => part.trim()).join('/') === name
-        const resized =
-            styles.find((candidate) => named(candidate) && sameLibrary(candidate, library)) ??
-            references.find(named)?.import() ??
-            styles.find(named)
+        const sameNamed = byName.get(name) ?? []
+        const importOne = () => {
+            const imported = library ? index.importable(library, text).find((candidate) => styleName(candidate.name) === name)?.import() : undefined
+            if (imported) {
+                index.add(imported, text)
+            }
+            return imported
+        }
+        const resized = sameNamed.find((candidate) => sameLibrary(candidate, library)) ?? importOne() ?? sameNamed[0]
         if (resized) {
             return [{ ...override, value: resized.id }]
         }
