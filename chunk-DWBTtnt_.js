@@ -1,1 +1,0 @@
-import{t as g}from"./chunk-1VSEu86s.js";import"./chunk-BDIFB-Vr.js";import"./main-JXIVM3XD.js";export{g as MenuHorizontalComponent};

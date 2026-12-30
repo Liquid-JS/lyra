@@ -1,0 +1,1 @@
+import{t}from"./chunk-B2c6cIUq.js";import"./main-LJERPCEA.js";export{t as MENU_ROUTES};

@@ -1,0 +1,1 @@
+import{c as ku,i as Du}from"./chunk-D1xsioLA.js";import"./main-LJERPCEA.js";var e=[Du(...ku)];export{e as providers};

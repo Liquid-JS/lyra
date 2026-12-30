@@ -1,0 +1,1 @@
+import{pt as rt}from"./main-LJERPCEA.js";var i=[rt()];export{i as providers};

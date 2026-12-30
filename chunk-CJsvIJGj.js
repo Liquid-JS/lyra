@@ -1,1 +1,0 @@
-import{t as r}from"./chunk-B3I4lMY4.js";import"./chunk-BJ9-GeWm.js";import"./chunk-BDIFB-Vr.js";import"./main-JXIVM3XD.js";export{r as AlertAccentsComponent};

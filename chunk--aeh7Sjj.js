@@ -1,1 +1,0 @@
-import{r as Go}from"./chunk-v8-LCRz9.js";import{_s as r,vs as s}from"./main-JXIVM3XD.js";function e(i){let t=this;t.compiler=a;function a(s$1){return Go(s$1,s(r(r({},t.data(`settings`)),i),{extensions:t.data(`toMarkdownExtensions`)||[]}))}}export{e as t};

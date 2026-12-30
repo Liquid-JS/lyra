@@ -1,0 +1,1 @@
+var o=[{path:`divider-showcase.component`,loadComponent:()=>import(`./chunk-DE8-1Xnw.js`).then(e=>e.DividerShowcaseComponent)}];export{o as DIVIDER_ROUTES};

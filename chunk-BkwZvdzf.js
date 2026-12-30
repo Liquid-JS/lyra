@@ -1,0 +1,1 @@
+import{Ho as uM,On as h,Ur as Do,ds as ys}from"./main-LJERPCEA.js";var D=class t{enter(e){h(e.target,`nb-overlay-leave`)}static{this.ɵfac=function(i){return new(i||t)}}static{this.ɵdir=uM({type:t,selectors:[[``,`nbOverlayAnimation`,``]],hostBindings:function(i,o){i&1&&(Do(function(l){return o.enter(l)}),ys(`nb-overlay-leave`))}})}};export{D as t};

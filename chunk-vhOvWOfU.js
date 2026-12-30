@@ -1,0 +1,1 @@
+import{t as b}from"./chunk-DKfEBse4.js";import"./main-LJERPCEA.js";export{b as TemplateWindowComponent};

@@ -1,1 +1,0 @@
-import{t as b}from"./chunk-CMaDtruA.js";import"./main-JXIVM3XD.js";export{b as TemplateWindowComponent};

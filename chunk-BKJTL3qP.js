@@ -1,1 +1,0 @@
-import{t as u}from"./chunk-CkVryNOT.js";import"./chunk-CcazrK_c.js";import"./chunk-C_fZOx8i.js";import"./chunk-D8A_f3_H.js";import"./chunk-TlIWJHhc.js";import"./chunk-BDIFB-Vr.js";import"./main-JXIVM3XD.js";export{u as SpinnerTabsComponent};

@@ -1,0 +1,1 @@
+import{J as Ft}from"./main-LJERPCEA.js";var i=[Ft()];export{i as providers};

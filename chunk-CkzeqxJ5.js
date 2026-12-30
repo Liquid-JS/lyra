@@ -1,1 +1,0 @@
-import{it as hr,ji as Ov,so as iM}from"./main-JXIVM3XD.js";var r=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=iM({type:n,selectors:[[`nb-playground-auth`]],decls:1,vars:0,template:function(e,m){e&1&&Ov(0,`router-outlet`)},dependencies:[hr],encapsulation:2})}};export{r as AuthPlaygroundComponent};

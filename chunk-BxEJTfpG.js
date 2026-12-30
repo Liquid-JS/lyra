@@ -1,0 +1,1 @@
+import{t as k}from"./chunk-DOjDwxHf.js";import"./main-LJERPCEA.js";export{k as DialogAnchoredComponent};

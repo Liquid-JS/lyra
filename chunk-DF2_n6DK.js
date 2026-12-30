@@ -1,0 +1,1 @@
+import{G as Kt}from"./main-LJERPCEA.js";var i=[Kt()];export{i as providers};

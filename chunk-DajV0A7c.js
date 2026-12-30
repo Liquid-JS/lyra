@@ -1,0 +1,1 @@
+import{n as m}from"./chunk-CNlLLbev.js";import"./main-LJERPCEA.js";var r=m(`/icons/browse-icons`,[{path:`browse-icons`,loadComponent:()=>import(`./chunk-C_ErKxCK.js`)},{path:`register-icon-packs`,loadComponent:()=>import(`./chunk-UlH0wzu8.js`)}]);export{r as routes};

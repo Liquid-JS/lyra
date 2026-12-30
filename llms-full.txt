@@ -1324,12 +1324,18 @@ applies anything. Name the
 document by its path: copies of a file share its ID. The first theme applied to a document changes everything that follows it, which
 takes from a few minutes to a quarter of an hour for the whole kit; meanwhile, a terminal reads where it is, `defaults
 read com.bohemiancoding.sketch3 lyra-theme-progress`, its `phase`, e.g. `symbols`, as its `step` of the 9 it goes
-through, and the `seconds` each one before it took, then when it `finished`, as no script can while it runs; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
-changes everything again. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
+through, how far it is through the phase's `items`, e.g. `{ "done": 812, "of": 2890 }`, when it last said so, `at`,
+every few seconds, and the `seconds` each phase before it took, then when it `finished`, as no script can while it
+runs; after that, it changes only what follows the variables whose values changed, in seconds, and `full: true`
+changes everything again. macOS slows an app it doesn't show down many times over after a minute or two, with App Nap,
+e.g. Sketch behind other windows or with the display off overnight, which can stretch a first theme to hours: keep
+Sketch in sight while it runs, or turn App Nap off for Sketch, `defaults write com.bohemiancoding.sketch3
+NSAppSleepDisabled -bool YES`, and restart it. It works in Sketch's turns: it returns a promise, so a run-code tool may return, or time out,
 before it's done, and Sketch runs other scripts only after it, so they wait, or time out too. When it's done, the
 document's `lyra-theme-result` setting has what changed, as an object, which the call itself returns as JSON text, with `finished`, or the `error`, with the `phase` it was in,
 e.g. `symbols`; read it before running other scripts on the document. A run started while another is still going, e.g.
-one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`; a run that changes nothing
+one a tool runs again after it timed out, leaves it to finish and returns `alreadyRunning`, until the other has said
+nothing for two minutes, e.g. as Sketch quit; a run that changes nothing
 keeps the result before it, with `checkedAgain`. Its `check.js` is Lyra › Check design:
 `require('…/check.js')({ document: '<path>' })` lists what a design does beyond the kit and its theme, and puts it on
 the design's Check page, which `board: false` leaves out, and every finding in its `lyra-check` setting: first what may
