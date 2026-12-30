@@ -81,7 +81,8 @@ async function check(id: string) {
     try {
         // Not until the network is idle: a story's video or audio may keep loading.
         await page.goto(`${docs}playground/story/${id}`, { waitUntil: 'load' })
-        // The canvas is a frame, which loads the story's code once the playground sends it.
+        // The canvas is a frame, which loads the story's code once the playground sends it: on a busy machine, well after
+        // the page's load.
         const shown = await page
             .waitForFunction(() => {
                 const frame = [...document.querySelectorAll('iframe')].find((item) => item.src.includes('/example/story'))
@@ -98,7 +99,7 @@ async function check(id: string) {
                     const box = part.getBoundingClientRect()
                     return box.width > 0 && box.height > 0
                 })
-            }, undefined, { timeout: 15000 })
+            }, undefined, { timeout: 60000 })
             .then(() => true, () => false)
         // Errors a story logs as it settles, e.g. after its first data loads.
         await page.waitForTimeout(1000)
