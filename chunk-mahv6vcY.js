@@ -1,0 +1,1 @@
+import{c as ku,i as Du}from"./chunk-BITHg6U4.js";import"./main-GLHMM3XD.js";var e=[Du(...ku)];export{e as providers};

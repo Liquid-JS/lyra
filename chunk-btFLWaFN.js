@@ -1,0 +1,1 @@
+import{t as k}from"./chunk-Cpy-3ycr.js";import"./chunk-OrK7t085.js";import"./chunk-D9QM9H1w.js";import"./main-GLHMM3XD.js";export{k as ChatFloatingComponent};

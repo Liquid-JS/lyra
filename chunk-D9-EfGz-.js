@@ -1,0 +1,1 @@
+import{i as f}from"./main-GLHMM3XD.js";var n=[{path:``,providers:[f()],children:[{path:`split-button-showcase.component`,loadComponent:()=>import(`./chunk-CBQvT5JE.js`).then(t=>t.SplitButtonShowcaseComponent)},{path:`split-button-appearances.component`,loadComponent:()=>import(`./chunk-BCVjgJpG.js`).then(t=>t.SplitButtonAppearancesComponent)}]}];export{n as t};

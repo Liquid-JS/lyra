@@ -1,0 +1,1 @@
+import{Ao as qS,Sr as $S,so as iM}from"./main-GLHMM3XD.js";var m=class t{static{this.ɵfac=function(n){return new(n||t)}}static{this.ɵcmp=(function(){return iM({type:t,selectors:[[`nb-input-group`]],hostAttrs:[`role`,`group`],ngContentSelectors:[`*`],decls:1,vars:0,template:function(u,s){u&1&&($S(),qS(0))},encapsulation:2})})()}};export{m as t};

@@ -1,0 +1,1 @@
+import{t}from"./chunk-DRpI-AoA.js";import"./main-GLHMM3XD.js";export{t as MENU_ROUTES};

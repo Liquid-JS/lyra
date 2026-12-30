@@ -1,1 +1,0 @@
-import{i as f}from"./main-E4ET6HKP.js";var n=[{path:``,providers:[f()],children:[{path:`split-button-showcase.component`,loadComponent:()=>import(`./chunk-C1Ut1dph.js`).then(t=>t.SplitButtonShowcaseComponent)},{path:`split-button-appearances.component`,loadComponent:()=>import(`./chunk-DILUacDD.js`).then(t=>t.SplitButtonAppearancesComponent)}]}];export{n as t};
