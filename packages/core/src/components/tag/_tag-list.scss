@@ -42,9 +42,10 @@
         }
     }
 
-    // On one line that scrolls sideways, e.g. a phone's filters.
+    // On one line that scrolls sideways, e.g. a phone's filters: a row as wide as where it is, so negative margins take
+    // it to the screen's edges.
     nb-tag-list.nowrap {
-        max-width: 100%;
+        display: flex;
 
         .nb-tag-list-tags-wrapper {
             flex-wrap: nowrap;

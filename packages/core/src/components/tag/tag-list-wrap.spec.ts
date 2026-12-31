@@ -48,6 +48,14 @@ describe('nb-tag-list wrap', () => {
         expect(list().getBoundingClientRect().width).toBeLessThanOrEqual(192.5)
     })
 
+    it('reaches past its container by negative margins, e.g. to a phone screen\'s edges', () => {
+        const container = (list().parentElement as HTMLElement).getBoundingClientRect()
+        list().style.marginInline = '-16px'
+        const box = list().getBoundingClientRect()
+        expect(box.left).toBeCloseTo(container.left - 16, 0)
+        expect(box.right).toBeCloseTo(container.right + 16, 0)
+    })
+
     it('scrolls the active tag into view', async () => {
         list().focus()
         await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}')

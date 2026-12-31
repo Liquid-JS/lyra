@@ -182,7 +182,8 @@ export class NbTagListComponent implements ControlValueAccessor {
 
     /**
      * Whether its tags wrap onto more lines when they don't fit; without, they stay on one line that scrolls sideways,
-     * e.g. a phone's filters, and the active one scrolls into view.
+     * e.g. a phone's filters, and the active one scrolls into view. That line is a row as wide as its container, so
+     * negative margins take it to a phone screen's edges.
      */
     readonly wrap = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
 
