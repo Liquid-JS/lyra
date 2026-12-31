@@ -1,5 +1,6 @@
 import { computed, Directive, ElementRef, inject, input } from '@angular/core'
 
+import { NbKeysRef } from '../keys-ref'
 import { NbKeys } from './keys'
 import { bindNbKeys, injectNbKeys, NB_KEYS_SCOPE, NbKeysScope } from './keys.service'
 
@@ -7,7 +8,8 @@ import { bindNbKeys, injectNbKeys, NB_KEYS_SCOPE, NbKeysScope } from './keys.ser
  * Gives an element a keyboard shortcut, written once and shown and bound as each platform does: pressing it focuses a
  * field and selects its text, e.g. a search's, and clicks anything else, e.g. a button, unless the element is disabled.
  * The element's `aria-keyshortcuts` names the keys for assistive tech, and `nbKeysLabel` shows them, e.g. as a hint in
- * the field. It works in the closest `nbKeysScope` around it, or anywhere on the page outside any.
+ * the field. It works in the closest `nbKeysScope` around it, or anywhere on the page outside any. A text tooltip on
+ * the element (`nbTooltip`) ends with them, e.g. `Bold (⌘B)`.
  *
  * @stacked-example(Search by its shortcut, keys/keys-search.component)
  *
@@ -81,6 +83,38 @@ import { bindNbKeys, injectNbKeys, NB_KEYS_SCOPE, NbKeysScope } from './keys.ser
  * shortcut's keys as the platform does (`label`, e.g. `⇧⌘Z`) and for `aria-keyshortcuts` (`aria`), e.g. for a tooltip
  * of your own. `describeNbKeys(keys, platform)` does the same for a platform you name, e.g. on the server.
  *
+ * ### In a tooltip
+ *
+ * A text tooltip ends with its host's shortcut in parentheses, as Windows and KDE write it, where shortcuts show:
+ * `Bold (⌘B)` on a Mac and `Bold (Ctrl+B)` elsewhere. Assistive tech reads the tooltip without them, as it reads the
+ * host's `aria-keyshortcuts`. `nbTooltipKeys` shows a shortcut bound elsewhere, e.g. by `bindNbKeys`, on an element
+ * without `nbKeys`, and gives the element its `aria-keyshortcuts`; on one with `nbKeys`, it replaces them in the
+ * tooltip, or leaves them out as `null`. A template tooltip shows only what it says, e.g. a `kbd` with `nbKeysLabel`.
+ *
+ * ```html
+ * <button nbButton ghost size="small" aria-label="Bold" nbTooltip="Bold" nbKeys="Mod+B">
+ *   <nb-icon icon="bold-outline" />
+ * </button>
+ * <button nbButton ghost size="small" aria-label="Undo" nbTooltip="Undo" [nbTooltipKeys]="{ action: 'undo' }">
+ *   <nb-icon icon="undo-outline" />
+ * </button>
+ * ```
+ *
+ * The shortcut has the tooltip text's type and colour, in every status, unless the theme sets
+ * `tooltip-shortcut-text-color`, `tooltip-shortcut-text-font-size`, `tooltip-shortcut-text-font-weight` or
+ * `tooltip-shortcut-text-font-style`, as `menu-item-shortcut-text-*` do for a menu's items. A colour mixed from
+ * `currentcolor` dims it in every status; it has less contrast than the text, so check it on the statuses you use:
+ *
+ * ```scss
+ * $nb-themes: nb-register-theme(
+ *   (
+ *     tooltip-shortcut-text-color: color-mix(in srgb, currentcolor 70%, transparent),
+ *   ),
+ *   default,
+ *   default
+ * );
+ * ```
+ *
  * ### Keys the focus keeps
  *
  * The control with the focus keeps the keys it uses. A text field keeps the keys without Ctrl, ⌥ or ⌘, but the function
@@ -132,17 +166,32 @@ import { bindNbKeys, injectNbKeys, NB_KEYS_SCOPE, NbKeysScope } from './keys.ser
  * ```
  */
 @Directive({
-    selector: '[nbKeys]',
-    host: { '[attr.aria-keyshortcuts]': 'aria()' }
+    selector: '[nbKeys], [nbTooltipKeys]',
+    host: { '[attr.aria-keyshortcuts]': 'aria()' },
+    providers: [{ provide: NbKeysRef, useExisting: NbKeysDirective }]
 })
-export class NbKeysDirective {
+export class NbKeysDirective implements NbKeysRef {
     protected readonly host = inject<ElementRef<HTMLElement>>(ElementRef)
     protected readonly context = injectNbKeys()
 
     /** The shortcut. */
     readonly keys = input<NbKeys | null | undefined>(undefined, { alias: 'nbKeys' })
 
-    protected readonly aria = computed(() => this.context().describe(this.keys())?.aria ?? null)
+    /**
+     * The shortcut a text tooltip on the element ends with, where it's bound elsewhere, e.g. by `bindNbKeys`: it isn't
+     * bound here, and it's the element's `aria-keyshortcuts` without `nbKeys`. With `nbKeys`, `null` leaves the keys out
+     * of the tooltip.
+     */
+    readonly tooltipKeys = input<NbKeys | null | undefined>(undefined, { alias: 'nbTooltipKeys' })
+
+    protected readonly aria = computed(() => this.context().describe(this.keys() ?? this.tooltipKeys())?.aria ?? null)
+
+    /** @internal The keys a tooltip on the element ends with, where shortcuts show. */
+    readonly label = computed(() => {
+        const context = this.context()
+        const tooltipKeys = this.tooltipKeys()
+        return context.show ? context.describe(tooltipKeys === undefined ? this.keys() : tooltipKeys)?.label : undefined
+    })
 
     constructor() {
         bindNbKeys(this.keys, () => this.run(), { enabled: () => !this.disabled() })

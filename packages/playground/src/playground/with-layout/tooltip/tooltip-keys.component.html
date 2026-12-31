@@ -1,0 +1,45 @@
+<nb-card>
+    <nb-card-body class="example-items-rows">
+        <div class="toolbar"
+            role="toolbar"
+            aria-label="Format">
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Bold"
+                nbTooltip="Bold"
+                nbKeys="Mod+B"
+                (click)="last.set('Bold')">
+                <nb-icon icon="bold-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Italic"
+                nbTooltip="Italic"
+                nbKeys="Mod+I"
+                (click)="last.set('Italic')">
+                <nb-icon icon="italic-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Strikethrough"
+                nbTooltip="Strikethrough"
+                nbKeys="Mod+Shift+X"
+                (click)="last.set('Strikethrough')">
+                <nb-icon icon="strikethrough-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Undo"
+                nbTooltip="Undo"
+                [nbTooltipKeys]="{ action: 'undo' }"
+                (click)="undo()">
+                <nb-icon icon="undo-outline" />
+            </button>
+        </div>
+        <p aria-live="polite">Last: {{ last() }}</p>
+    </nb-card-body>
+</nb-card>

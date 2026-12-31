@@ -1875,6 +1875,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 name: 'Tooltip With Icon'
             },
             {
+                path: 'tooltip-keys.component',
+                link: '/tooltip/tooltip-keys.component',
+                component: 'TooltipKeysComponent',
+                name: 'Tooltip Keys'
+            },
+            {
                 path: 'tooltip-template.component',
                 link: '/tooltip/tooltip-template.component',
                 component: 'TooltipTemplateComponent',

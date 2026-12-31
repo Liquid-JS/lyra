@@ -2145,6 +2145,12 @@ $nb-mapping: (
     tooltip-text-font-size: text-caption-font-size,
     tooltip-text-font-weight: text-caption-font-weight,
     tooltip-text-line-height: text-caption-line-height,
+    // A text tooltip's keyboard shortcut, at its end: the text's own type and colour, in every status. A dimmed one
+    // follows the status too as a mix of `currentcolor`, e.g. `color-mix(in srgb, currentcolor 70%, transparent)`.
+    tooltip-shortcut-text-color: inherit,
+    tooltip-shortcut-text-font-size: inherit,
+    tooltip-shortcut-text-font-weight: inherit,
+    tooltip-shortcut-text-font-style: inherit,
     tooltip-icon-height: 1rem,
     tooltip-icon-width: 1rem,
     tooltip-max-width: 16rem,

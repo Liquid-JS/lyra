@@ -3,6 +3,7 @@ import {
     computed,
     DestroyRef,
     Directive,
+    effect,
     ElementRef,
     inject,
     input,
@@ -10,7 +11,8 @@ import {
     OnDestroy,
     OnInit,
     output,
-    TemplateRef
+    TemplateRef,
+    untracked
 } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { skip } from 'rxjs/operators'
@@ -18,6 +20,7 @@ import { skip } from 'rxjs/operators'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbValidationRef } from '../validation-ref'
+import { NbKeysRef } from '../keys-ref'
 import { NbAdjustment, NbPosition, NbPositionValues, NbAdjustmentValues } from '../cdk/overlay/overlay-position'
 import { NbTrigger, NbTriggerValues } from '../cdk/overlay/overlay-trigger'
 import { NbDynamicOverlay } from '../cdk/overlay/dynamic/dynamic-overlay'
@@ -51,13 +54,25 @@ let lastTooltipId = 0
  * `nbTooltipPlacement` places it on a side of the host, as a popover's does:
  * @stacked-example(Placements, tooltip/tooltip-placements.component)
  *
- * A template shows richer content, such as a few lines or a keyboard shortcut. `nbTooltipContext` is the template's
- * `$implicit` context. Keep it to text and icons: a tooltip can't be reached with the keyboard, so it must not hold
- * links or buttons (use a popover for those).
+ * A text tooltip on an element with a keyboard shortcut (`nbKeys`) ends with its keys in parentheses, as Windows and
+ * KDE write them, where shortcuts show (`NbComponentDefaults.keys.show`): `Bold (⌘B)` on a Mac, `Bold (Ctrl+B)`
+ * elsewhere. Assistive tech reads the description without them, as it reads the host's `aria-keyshortcuts`.
+ * `nbTooltipKeys` names the keys of a shortcut bound elsewhere, e.g. by `bindNbKeys`; both come with `NbKeysDirective`:
  *
  * ```html
- * <button nbButton [nbTooltip]="shortcut" [nbTooltipContext]="'S'">Save</button>
- * <ng-template #shortcut let-key>Save the draft <kbd>Ctrl+{{ key }}</kbd></ng-template>
+ * <button nbButton ghost size="small" aria-label="Bold" nbTooltip="Bold" nbKeys="Mod+B">
+ *   <nb-icon icon="bold-outline" />
+ * </button>
+ * ```
+ * @stacked-example(Keyboard shortcuts, tooltip/tooltip-keys.component)
+ *
+ * A template shows richer content, such as a few lines, with a shortcut where it says, e.g. in a `kbd` with
+ * `nbKeysLabel`. `nbTooltipContext` is the template's `$implicit` context. Keep it to text and icons: a tooltip can't
+ * be reached with the keyboard, so it must not hold links or buttons (use a popover for those).
+ *
+ * ```html
+ * <button nbButton [nbTooltip]="draft" [nbKeys]="{ action: 'save' }">Save</button>
+ * <ng-template #draft>Save the draft <kbd [nbKeysLabel]="{ action: 'save' }"></kbd></ng-template>
  * ```
  * @stacked-example(Template content, tooltip/tooltip-template.component)
  *
@@ -93,6 +108,8 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
     protected readonly tooltipId = `nb-tooltip-${lastTooltipId++}`
     // A host with `nbValidation` binds its own `aria-describedby`; the tooltip joins its descriptions.
     protected readonly validation = inject(NbValidationRef, { self: true, optional: true })
+    // A host with `nbKeys` or `nbTooltipKeys` has a shortcut, which a text tooltip ends with.
+    protected readonly keysRef = inject(NbKeysRef, { self: true, optional: true })
     protected describing = false
 
     /** The hint: text, or a template. Without text or an icon the tooltip doesn't show. */
@@ -156,11 +173,13 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
         const icon = this.icon()
         const status = this.status()
         const templateContext = this.templateContext()
+        const keys = this.keysRef?.label()
         return {
             id: this.tooltipId,
             ...(icon !== undefined && { icon }),
             ...(status !== undefined && { status }),
-            ...(templateContext !== undefined && { templateContext })
+            ...(templateContext !== undefined && { templateContext }),
+            ...(keys !== undefined && { keys })
         }
     })
 
@@ -174,6 +193,17 @@ export class NbTooltipDirective implements OnInit, OnChanges, AfterViewInit, OnD
 
     protected readonly dynamicOverlayHandler =
         inject(NbDynamicOverlayHandler, { optional: true, self: true }) ?? nbCreateDynamicOverlayHandler()
+
+    constructor() {
+        // The host's shortcut isn't an input, so its changes, e.g. as a mouse is plugged in, rebuild the tooltip here.
+        const keysRef = this.keysRef
+        if (keysRef) {
+            effect(() => {
+                keysRef.label()
+                untracked(() => this.dynamicOverlay && this.rebuild())
+            })
+        }
+    }
 
     ngOnInit() {
         this.dynamicOverlayHandler.host(this.hostRef).componentType(this.tooltipComponent).offset(this.offset())

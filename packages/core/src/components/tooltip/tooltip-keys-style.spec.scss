@@ -1,0 +1,18 @@
+// The default theme's tooltip styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "tooltip.component.theme" as tooltip;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include tooltip.nb-tooltip-theme;
+}
+
+// A shortcut dimmed, bold and italic, by the theme's variables alone.
+.nb-theme-default.styled-keys {
+    --tooltip-shortcut-text-color: color-mix(in srgb, currentcolor 50%, transparent);
+    --tooltip-shortcut-text-font-size: 10px;
+    --tooltip-shortcut-text-font-weight: 700;
+    --tooltip-shortcut-text-font-style: italic;
+}

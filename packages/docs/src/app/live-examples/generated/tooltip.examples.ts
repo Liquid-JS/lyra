@@ -4,6 +4,7 @@ import { TooltipColorsComponent } from '../../../../../playground/src/playground
 import { TooltipPlacementsComponent } from '../../../../../playground/src/playground/with-layout/tooltip/tooltip-placements.component'
 import { TooltipShowcaseComponent } from '../../../../../playground/src/playground/with-layout/tooltip/tooltip-showcase.component'
 import { TooltipWithIconComponent } from '../../../../../playground/src/playground/with-layout/tooltip/tooltip-with-icon.component'
+import { TooltipKeysComponent } from '../../../../../playground/src/playground/with-layout/tooltip/tooltip-keys.component'
 import { TooltipTemplateComponent } from '../../../../../playground/src/playground/with-layout/tooltip/tooltip-template.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
@@ -26,6 +27,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('tooltip/tooltip-with-icon.component') {
           <nb-tooltip-with-icon />
         }
+        @case ('tooltip/tooltip-keys.component') {
+          <nb-tooltip-keys />
+        }
         @case ('tooltip/tooltip-template.component') {
           <nb-tooltip-template />
         }
@@ -38,6 +42,7 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         TooltipPlacementsComponent,
         TooltipShowcaseComponent,
         TooltipWithIconComponent,
+        TooltipKeysComponent,
         TooltipTemplateComponent
     ]
 })

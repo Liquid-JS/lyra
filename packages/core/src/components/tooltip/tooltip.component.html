@@ -9,6 +9,9 @@
             [ngTemplateOutletContext]="{ $implicit: context()?.templateContext }" />
     </span>
     } @else if (text()) {
-    <span dir="auto">{{ text() }}</span>
+    <!-- The keys, as the platform writes them, are always left to right; assistive tech reads aria-keyshortcuts. -->
+    <span dir="auto">{{ text() }}@if (context()?.keys; as keys) {<span class="keys"
+            dir="ltr"
+            aria-hidden="true">&#32;({{ keys }})</span>}</span>
     }
 </div>

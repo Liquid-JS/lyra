@@ -15,7 +15,9 @@ const tooltipMotion = {
 }
 
 /**
- * The bubble `nbTooltip` opens, with the directive's text or template and an optional icon.
+ * The bubble `nbTooltip` opens, with the directive's text or template and an optional icon. A text ends with its host's
+ * keyboard shortcut in parentheses, hidden from assistive tech, which reads the host's `aria-keyshortcuts`. The
+ * shortcut has the text's type and colour, in every status, unless the `tooltip-shortcut-text-*` variables set others.
  *
  * @styles
  *
@@ -30,6 +32,10 @@ const tooltipMotion = {
  * tooltip-text-font-size:
  * tooltip-text-font-weight:
  * tooltip-text-line-height:
+ * tooltip-shortcut-text-color:
+ * tooltip-shortcut-text-font-size:
+ * tooltip-shortcut-text-font-weight:
+ * tooltip-shortcut-text-font-style:
  * tooltip-icon-height:
  * tooltip-icon-width:
  * tooltip-max-width:
@@ -98,11 +104,15 @@ export class NbTooltipComponent implements NbRenderableContainer {
     /** The side of the host the tooltip is on, which places its arrow. */
     readonly position = input<NbPosition>(NbPosition.TOP)
 
-    /** The directive's icon, status and template context, and the id its host is described by. */
+    /**
+     * The directive's icon, status and template context, its host's shortcut as the platform writes it, and the id its
+     * host is described by.
+     */
     readonly context = input<{
         icon?: string | NbIconConfig
         status?: NbComponentOrCustomStatus
         templateContext?: unknown
+        keys?: string
         id?: string
     }>({})
 

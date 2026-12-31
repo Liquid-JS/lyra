@@ -13,6 +13,11 @@ $side-offset: round(calc(-1 * #{$arrow-size} - #{$arrow-size} / 2.5), 1px);
         align-items: center;
     }
 
+    // A shortcut stays whole, on the label's last line.
+    .keys {
+        white-space: nowrap;
+    }
+
     &.right .content {
         flex-direction: row-reverse;
     }

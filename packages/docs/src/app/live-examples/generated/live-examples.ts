@@ -344,6 +344,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'tooltip/tooltip-placements.component',
     'tooltip/tooltip-showcase.component',
     'tooltip/tooltip-with-icon.component',
+    'tooltip/tooltip-keys.component',
     'tooltip/tooltip-template.component',
     'tree-grid/tree-grid-showcase.component',
     'tree-grid/tree-grid-sortable.component',

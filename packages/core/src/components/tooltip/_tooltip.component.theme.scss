@@ -51,6 +51,14 @@
             line-height: nb-theme(tooltip-text-line-height);
         }
 
+        // A text's keyboard shortcut, at its end.
+        .keys {
+            color: nb-theme(tooltip-shortcut-text-color);
+            font-size: nb-theme(tooltip-shortcut-text-font-size);
+            font-style: nb-theme(tooltip-shortcut-text-font-style);
+            font-weight: nb-theme(tooltip-shortcut-text-font-weight);
+        }
+
         .arrow {
             border-bottom: $arrow-size nb-theme(tooltip-border-style) nb-theme(tooltip-background-color);
         }
