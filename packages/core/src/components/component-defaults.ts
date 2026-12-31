@@ -96,8 +96,8 @@ export interface NbControlDefaults {
 /**
  * Defaults for the components' `shape`, `size` and `appearance`, which a component's own inputs override. `shape` and
  * `size` at the top apply to the controls (buttons, button groups, fields, selects, tags, checkboxes, radios, toggles,
- * sliders, file drops, swatches), `appearance` at the top to each component that has it, and each type's own defaults to that
- * type.
+ * sliders, file drops, swatches), `size` to progress bars too, `appearance` at the top to each component that has it,
+ * and each type's own defaults to that type.
  */
 export interface NbComponentDefaults extends NbControlDefaults {
     /**
@@ -163,8 +163,11 @@ export interface NbComponentDefaults extends NbControlDefaults {
      * icon with the end of the row (the default), see `NbPaginationComponent.edge`.
      */
     pagination?: { size?: NbComponentSize, edge?: boolean }
-    /** Progress bars: `shape` for those that set none, e.g. `line`, as each platform's linear progress is a thin line. */
-    progressBar?: { shape?: NbProgressBarShape }
+    /**
+     * Progress bars: `shape` for those that set none, e.g. `line`, as each platform's linear progress is a thin line,
+     * and `size`, over the controls' size, which they take too, as a platform look sets it.
+     */
+    progressBar?: { shape?: NbProgressBarShape, size?: NbComponentSize }
     /**
      * Breadcrumbs: `separatorIcon` between them instead of a `/`, by name or config, e.g. a chevron; mirrored in
      * right-to-left text. An `nbBreadcrumbSeparator` template wins.
@@ -202,6 +205,9 @@ const CONTROLS: ReadonlySet<NbComponentDefaultsType> = new Set([
     'fileDrop',
     'swatch'
 ])
+
+// The types only the controls' size applies to: their `shape` is another kind, or they have none.
+const SIZED: ReadonlySet<NbComponentDefaultsType> = new Set(['progressBar'])
 
 // The appearances each type has, which the appearance at the top reaches. Toggles outside a group take the buttons'.
 const APPEARANCES: Partial<Record<NbComponentDefaultsType, ReadonlyArray<NbComponentAppearance>>> = {
@@ -282,6 +288,7 @@ export function injectNbDefaults<K extends NbComponentDefaultsType>(
             const appearance = all.appearance && APPEARANCES[type]?.includes(all.appearance) ? all.appearance : undefined
             const merged = {
                 ...(CONTROLS.has(type) ? { shape: all.shape, size: all.size } : {}),
+                ...(SIZED.has(type) ? { size: all.size } : {}),
                 ...(appearance ? { appearance } : {}),
                 ...own
             }

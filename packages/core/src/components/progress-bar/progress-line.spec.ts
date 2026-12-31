@@ -1,4 +1,4 @@
-import { Component, signal, ViewEncapsulation } from '@angular/core'
+import { Component, computed, signal, ViewEncapsulation } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import { NbComponentSize, NbProgressBarComponent, provideNbComponentDefaults, provideNbTheme } from '@liquid-js/lyr-core'
@@ -149,5 +149,67 @@ describe('nb-progress-bar shape default', () => {
         const fixture = TestBed.createComponent(NbProgressBarComponent)
         fixture.detectChanges()
         expect((fixture.nativeElement as HTMLElement).classList).toContain('shape-bar')
+    })
+})
+
+@Component({
+    template: `
+    <nb-progress-bar class="unset" [value]="40" />
+    <nb-progress-bar class="set" size="large" [value]="40" />
+  `,
+    imports: [NbProgressBarComponent]
+})
+class ProgressSizeHostComponent {}
+
+describe('nb-progress-bar size default', () => {
+    const render = async (defaults: Parameters<typeof provideNbComponentDefaults>[0]) => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme(), provideNbComponentDefaults(defaults)] })
+        const fixture = TestBed.createComponent(ProgressSizeHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        return (selector: string) => (fixture.nativeElement as HTMLElement).querySelector(selector)?.classList
+    }
+
+    it('should take the controls\' size when it sets none, as a platform look sets it, and its own when it does', async () => {
+        const classes = await render({ size: 'small' })
+        expect(classes('.unset')).toContain('size-small')
+        expect(classes('.set')).toContain('size-large')
+        expect(classes('.set')).not.toContain('size-small')
+    })
+
+    it('should take the progress bars\' own default size over the controls\'', async () => {
+        const classes = await render({ size: 'small', progressBar: { size: 'tiny' } })
+        expect(classes('.unset')).toContain('size-tiny')
+        expect(classes('.set')).toContain('size-large')
+    })
+
+    it('should keep its shape when the controls have one', async () => {
+        const classes = await render({ shape: 'round', size: 'tiny' })
+        expect(classes('.unset')).toContain('shape-bar')
+        expect(classes('.unset')).toContain('size-tiny')
+    })
+
+    it('should be medium without a default', () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
+        const fixture = TestBed.createComponent(NbProgressBarComponent)
+        fixture.detectChanges()
+        expect((fixture.nativeElement as HTMLElement).classList).toContain('size-medium')
+    })
+
+    it('should follow a default size as it changes, without rendering again', async () => {
+        const size = signal<NbComponentSize>('small')
+        TestBed.configureTestingModule({
+            providers: [provideNbTheme(), provideNbComponentDefaults(computed(() => ({ size: size() })))]
+        })
+        const fixture = TestBed.createComponent(ProgressSizeHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const unset = (fixture.nativeElement as HTMLElement).querySelector('.unset') as HTMLElement
+        expect(unset.classList).toContain('size-small')
+        size.set('giant')
+        fixture.detectChanges()
+        await fixture.whenStable()
+        expect((fixture.nativeElement as HTMLElement).querySelector('.unset')).toBe(unset)
+        expect(unset.classList).toContain('size-giant')
     })
 })

@@ -47,7 +47,8 @@ declare const $localize: NbLocalize
  * `status` colours it:
  * @stacked-example(Progress bar status, progress-bar/progress-bar-status.component)
  *
- * `size` sets its height and font size:
+ * `size` sets its height and font size. Unset, it's the app's default size (`provideNbComponentDefaults`), as for the
+ * controls, so a progress bar sits with the buttons and fields beside it, e.g. `small` in the Windows look:
  * @stacked-example(Progress bar size, progress-bar/progress-bar-size.component)
  *
  * `displayValue` shows the value in the bar; content shows custom text instead:
@@ -176,8 +177,12 @@ export class NbProgressBarComponent {
     /** `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`. */
     readonly status = input<NbComponentOrCustomStatus>('basic')
 
-    /** `tiny`, `small`, `medium` (default), `large` or `giant`: the height, a line's thickness, and the font size. */
-    readonly size = input<NbComponentSize>('medium')
+    /**
+     * `tiny`, `small`, `medium`, `large` or `giant`: the height, a line's or a ring's thickness, a ring's size, and the
+     * font size. Unset, it follows the app's default for progress bars, then the controls' size, as a platform look sets
+     * it, or `medium`.
+     */
+    readonly sizeInput = input<NbComponentSize | undefined>(undefined, { alias: 'size' })
 
     /**
      * Shows the value, as a percentage, in the bar, after the line or in the ring's middle; on its own, `displayValue`
@@ -194,6 +199,9 @@ export class NbProgressBarComponent {
     readonly shapeInput = input<NbProgressBarShape | undefined>(undefined, { alias: 'shape' })
     /** The shape in use: the input's, the app's default, or 'bar'. */
     readonly shape = linkedSignal<NbProgressBarShape>(() => this.shapeInput() ?? this.nbDefaults().shape ?? 'bar')
+
+    /** The size in use: the input's, the app's default for progress bars, the controls' size, or 'medium'. */
+    readonly size = linkedSignal<NbComponentSize>(() => this.sizeInput() ?? this.nbDefaults().size ?? 'medium')
 
     /** The value for assistive technologies, within 0 and 100. */
     protected readonly shownValue = computed(() => Math.min(100, Math.max(0, Number(this.value()) || 0)))

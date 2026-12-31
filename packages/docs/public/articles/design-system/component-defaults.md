@@ -28,10 +28,11 @@ A component's own inputs still win: `<button nbButton size="small">` stays small
 ## What they apply to
 
 `shape` and `size` at the top apply to the controls: buttons, button groups, fields (`nbInput`, the phone input and
-the colour picker), selects, tags, checkboxes, radios, toggles, sliders and file drops. `appearance` at the top applies
-to each type that has that appearance, and the others keep their own: `outline` reaches buttons, button groups, selects,
-tags, alerts and the containers (cards, chats, accordions, tables and tree grids), `hero` only buttons, selects and
-tags, and `floating`, a shadow instead of a border, only the containers. Each type's own defaults apply over them:
+the colour picker), selects, tags, checkboxes, radios, toggles, sliders and file drops; `size` to progress bars too,
+as a platform look sets it. `appearance` at the top applies to each type that has that appearance, and the others keep
+their own: `outline` reaches buttons, button groups, selects, tags, alerts and the containers (cards, chats,
+accordions, tables and tree grids), `hero` only buttons, selects and tags, and `floating`, a shadow instead of a
+border, only the containers. Each type's own defaults apply over them:
 
 | Type          | Defaults                      |
 | ------------- | ----------------------------- |
@@ -53,6 +54,7 @@ tags, and `floating`, a shadow instead of a border, only the containers. Each ty
 | `treeGrid`    | `appearance`                  |
 | `user`        | `shape`, `size`               |
 | `pagination`  | `size`, `edge`                |
+| `progressBar` | `shape`, `size`               |
 
 Alerts, cards, avatars (`nb-user`) and pagination aren't controls, so the top-level `shape` and `size` leave them as
 they are; a card's or an alert's size is its height. Button toggles take the buttons' appearance, but `filled` for
