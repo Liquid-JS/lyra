@@ -244,6 +244,13 @@ export const routes: Routes = [
 ];
 ```
 
+### A banner
+
+GNOME's banners (`AdwBanner`), Material's banners and KDE's inline messages at a page's top say something about the
+whole app or page, e.g. that it's offline, with an action or two. That's an `nb-alert` across the page under its
+header, with its icon, title and actions: the [Alert's Banner section](components/more/alert/overview#banner) shows the
+markup and the few lines of CSS.
+
 ### A sheet's header bar
 
 iOS sheets, GNOME's dialogs and Material's full-screen dialogs put Cancel, the title and the action in one bar at the
@@ -290,7 +297,8 @@ Material's full-screen dialog keeps its title at the start, after the close butt
 ### A list beside its details
 
 Mail, Settings and Files show a list with the open item's details beside it, and on a phone the list, then the item as
-a page of its own. In Lyra, that's a list whose rows link to a child route, with the child's outlet beside the list. A
+a page of its own: a split view, SwiftUI's `NavigationSplitView`, GNOME's `AdwNavigationSplitView`, Material's
+list-detail layout or WinUI's list/details. In Lyra, that's a list whose rows link to a child route, with the child's outlet beside the list. A
 row's `nbListItemLink` with `aria-current` shows the row as selected, in each look's own way:
 
 ```ts
