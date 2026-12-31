@@ -47,6 +47,21 @@ describe('the theme values', () => {
         expect(colourIn('0 1px 0 color-mix(in srgb, #000000 50%, rgb(100%, 100%, 100%))')).toBe('#808080ff')
     })
 
+    it('mixes see-through colours as the browser does, a mix with transparent being the colour at that alpha', () => {
+        const value = valuesOf({ 'color-primary-500': '#c0392b', 'hover': 'color-mix(in srgb, var(--color-primary-500) 30%, transparent)' })
+        expect(value('hover')).toBe('#c0392b4d')
+        expect(colourIn('color-mix(in srgb, color-mix(in srgb, #000000 50%, #ffffff) 50%, transparent)')).toBe('#80808080')
+    })
+
+    it('makes a colour at an OKLCH lightness of another, as Sass does, e.g. the Windows look\'s accent text', () => {
+        // Sass's -at-lightness of Lyra's primary and a green, no lighter than 50%, and no darker than 76%.
+        expect(colourIn('oklch(from #3469d1 min(l, 0.5) c h)')).toBe('#285cc3ff')
+        expect(colourIn('oklch(from rgb(32, 192, 64) min(l, 0.5) c h)')).toBe('#007c00ff')
+        expect(colourIn('oklch(from #3469d1 max(l, 0.76) c h)')).toBe('#7eb0ffff')
+        const value = valuesOf({ 'color-primary-500': '#20c040', 'color-primary-default': 'oklch(from var(--color-primary-500) max(l, 0.76) c h)' })
+        expect(value('color-primary-default')).toBe('#3dd253ff')
+    })
+
     it('splits shadows into outer and inner ones', () => {
         const { outer, inner } = shadowsOf('0 0.5rem 1rem 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px #fff')
         expect(outer).toEqual([{ color: '#00000080', x: 0, y: 8, blur: 16, spread: 0, enabled: true }])
@@ -62,6 +77,17 @@ describe('the theme values', () => {
         expect(values['color-primary-transparent-100']).toBeDefined()
         expect(values['color-basic-1100']).toMatch(/^#[0-9a-f]{6}$/)
         expect(values['color-success-500']).toBeUndefined()
+    })
+
+    it('derives a status\'s shades where the base makes its 500 from a variable the theme sets, e.g. Windows\'s info', () => {
+        const base = { 'color-primary-500': '#3469d1', 'color-info-500': 'var(--color-primary-500)', 'color-success-500': '#00d68f' }
+        const values = derive({ 'color-primary-500': '#c0392b' }, base)
+        expect(values['color-info-100']).toBe(values['color-primary-100'])
+        expect(values['color-info-transparent-300']).toBe(values['color-primary-transparent-300'])
+        expect(values['color-info-500']).toBeUndefined()
+        expect(values['color-success-100']).toBeUndefined()
+        // Not where the theme leaves what it follows as it was.
+        expect(derive({}, base)['color-info-100']).toBeUndefined()
     })
 
     it('keeps a ramp in order around the shades a theme sets', () => {

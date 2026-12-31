@@ -9,7 +9,7 @@ import { componentData, fingerprintOf } from './component-data.ts'
 import { COMPONENTS } from './components.ts'
 import { drawnAsStarter } from './drawn-as.ts'
 import { lookOfBase } from './look-code.ts'
-import { lookThemes } from './look-themes.ts'
+import { lookThemesFollowingBrand } from './look-themes.ts'
 import { lookSizes, SIZE_DEFAULTS } from './look-sizes.ts'
 import { KIT_DIR, KIT_FILE, ROOT } from './paths.ts'
 import { builtThemes, themeFormulas } from './theme-formulas.ts'
@@ -319,7 +319,7 @@ function themedSymbols(): Record<string, ThemedSymbol> {
 if (!only.length || only.includes('theme')) {
     const { theme, formulas } = JSON.parse(readFileSync(join(kitDir, 'theme.json'), 'utf8')) as { theme: string, formulas: Record<string, string> }
     // Lyra's platform looks too, e.g. `gnome` and `gnome-dark`, as lyr-native's Sass gives their themes without a brand.
-    const looks = lookThemes()
+    const { themes: looks, unfollowed: brandBound } = lookThemesFollowingBrand()
     const bases = Object.fromEntries(
         [...builtThemes().map((base) => [base, themeFormulas(base)] as const), ...Object.entries(looks)]
             .filter(([base]) => base !== theme)
@@ -351,7 +351,7 @@ if (!only.length || only.includes('theme')) {
         })
     )
     const starterSizes = { starters: sizedStarters, looks: lookSizes() }
-    const contents: Omit<KitTheme, 'stamp'> = { version, theme, formulas, bases, swatches, styles: kit.styleBindings, typography, typographyColours: Object.values(TYPOGRAPHY_COLOURS), symbols: themedSymbols(), knobs: knobsOf(formulas), starterSizes }
+    const contents: Omit<KitTheme, 'stamp'> = { version, theme, formulas, bases, brandBound, swatches, styles: kit.styleBindings, typography, typographyColours: Object.values(TYPOGRAPHY_COLOURS), symbols: themedSymbols(), knobs: knobsOf(formulas), starterSizes }
     const data: KitTheme = { ...contents, stamp: createHash('sha256').update(JSON.stringify(contents)).digest('hex').slice(0, 12) }
     // The apply gives Sketch turns as it goes, so it returns a promise.
     const script = bundle(`const { applyTheme } = require('./theme/apply.ts')\nmodule.exports = (options) => applyTheme(${JSON.stringify(data)}, options)\n`)

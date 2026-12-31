@@ -1564,6 +1564,15 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         )
     }
 
+    // A brand's primary over a look whose code makes some colours from it in a way the kit can't, e.g. the Windows look's
+    // text on its accent, black or white by contrast: the kit keeps the look's own for Lyra's primary.
+    const brandBound = (kit.brandBound[baseTheme] ?? []).filter((variable) => given[variable] === undefined)
+    if (given['color-primary-500'] !== undefined && brandBound.length) {
+        warnings.push(
+            `Brand: over ${baseTheme}, the look's code makes ${brandBound.join(', ')} from the primary in a way the kit can't draw, so the kit keeps ${brandBound.length > 1 ? 'their' : 'its'} colour for Lyra's primary (${brandBound.map((variable) => `${variable} ${themed(variable) ?? ''}`).join(', ')}). Set ${brandBound.length > 1 ? 'them' : 'it'} to what the app shows with your primary${brandBound.includes('text-control-primary-color') ? ', e.g. text-control-primary-color #000000 on a light primary, #ffffff on a dark one' : ''}`
+        )
+    }
+
     // The page's padding by width: a theme that sets the widest alone leaves tablets and phones the base theme's, which
     // a design drawing them with its own padding wouldn't show.
     const narrower = (['layout-medium-padding', 'layout-small-padding'] as const).filter((variable) => given[variable] === undefined)

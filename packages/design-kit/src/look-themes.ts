@@ -2,8 +2,9 @@ import { join } from 'node:path'
 
 import * as sass from 'sass'
 
-import { lookBaseName, LOOKS } from './look-code.ts'
+import { lookBaseName, lookOfBase, LOOKS } from './look-code.ts'
 import { ROOT } from './paths.ts'
+import { atLightness, lightnessOf, oklchOf } from './sketch/theme/oklch.ts'
 
 /** Lyra's primary colour, which a look takes without a brand, and two others to see which colours follow it. */
 const LYRA_PRIMARY = [0x34, 0x69, 0xd1]
@@ -11,6 +12,30 @@ const PROBES = [
     [0x20, 0xc0, 0x40],
     [0xd0, 0x30, 0xb0]
 ]
+/**
+ * A dark and a light primary besides, to tell a colour made at a lightness of the primary's own, kept between bounds,
+ * e.g. the Windows look's accent text, no lighter than 50%, from one made at a lightness of its own.
+ */
+const LIGHTNESS_PROBES = [
+    [0x1e, 0x2c, 0x50],
+    [0xb8, 0xe0, 0xff]
+]
+
+/**
+ * A status's shades and transparent shades but its 500, which the theme script makes from its 500 shade, as the Theme
+ * Editor does, and the greys': a look's are left as they are.
+ */
+const DERIVED_SHADES = /^color-(primary|success|info|warning|danger|basic)-(transparent-\d+|(?!500$)\d+)$/
+
+/**
+ * Each look's light and dark theme, as {@link lookThemes} gives them, and by base the variables that follow the brand's
+ * primary in the look's code in a way the kit can't write, e.g. the Windows look's text on its accent, black or white
+ * by contrast: a theme over the look sets them itself.
+ */
+export interface LookThemes {
+    themes: Record<string, Record<string, string>>
+    unfollowed: Record<string, string[]>
+}
 
 /**
  * Every look's light and dark theme's variables as the compiled CSS defines them, e.g. `var(--color-primary-500)`, by
@@ -19,23 +44,69 @@ const PROBES = [
  * `color-primary-500`, as `color-mix()`, so it follows the brand a design sets as the look's own code does.
  */
 export function lookThemes(): Record<string, Record<string, string>> {
+    return lookThemesFollowingBrand().themes
+}
+
+/**
+ * Every look's themes, as {@link lookThemes}, with a colour the look makes at a lightness of the primary's, e.g. the
+ * Windows look's accent text, as OKLCH relative to `color-primary-500`, and the variables that follow the primary in a
+ * way the kit can't write.
+ */
+export function lookThemesFollowingBrand(): LookThemes {
     const lyra = compiled()
     const probes = PROBES.map((primary) => compiled(`(primary: ${hex(primary)})`))
-    return Object.fromEntries(
+    const lightnessProbes = LIGHTNESS_PROBES.map((primary) => compiled(`(primary: ${hex(primary)})`))
+    const unfollowed: Record<string, string[]> = {}
+    const themes = Object.fromEntries(
         Object.entries(lyra).map(([base, variables]) => [
             base,
             Object.fromEntries(
                 Object.entries(variables).map(([variable, value]) => {
                     const probed = probes.map((theme) => theme[base]?.[variable] ?? '')
-                    return [variable, probed.every((other) => other === value) ? value : (brandMix(value, probed) ?? value)]
+                    if (probed.every((other) => other === value)) {
+                        return [variable, value]
+                    }
+                    const formula = DERIVED_SHADES.test(variable) ? value : (brandMix(value, probed) ?? atBrandLightness(value, [...probed, ...lightnessProbes.map((theme) => theme[base]?.[variable] ?? '')]))
+                    // The Android look's colours are Material's roles, made from the primary: the kit keeps Lyra's,
+                    // as its guide says.
+                    if (formula === undefined && lookOfBase(base)?.look !== 'android') {
+                        unfollowed[base] = [...(unfollowed[base] ?? []), variable]
+                    }
+                    return [variable, formula ?? value]
                 })
             )
         ])
     )
+    return { themes, unfollowed }
+}
+
+/**
+ * A colour the look makes at an OKLCH lightness of the primary's, e.g. the Windows look's accent text, no lighter than
+ * 50%, from the colours it makes for Lyra's primary and each probe's, as a relative colour, e.g. `oklch(from
+ * var(--color-primary-500) min(l, 0.5) c h)`; undefined where none fits them all.
+ */
+export function atBrandLightness(value: string, probed: string[]): string | undefined {
+    const colours = [value, ...probed].map((text) => (/^(#[0-9a-f]{3,8}|rgba?\([^)]*\))$/i.test(text.trim()) ? rgbaOf(text.trim()) : undefined))
+    const primaries = [LYRA_PRIMARY, ...PROBES, ...LIGHTNESS_PROBES]
+    if (colours.length !== primaries.length || colours.some((colour) => !colour || colour[3] !== 1)) {
+        return undefined
+    }
+    // Bounds at the lightness of each colour made, e.g. 0.5 for a text kept no lighter than 50%.
+    const bounds = [...new Set(colours.map((colour) => Math.round(oklchOf(colour as [number, number, number])[0] * 100) / 100))]
+    const expressions = bounds.flatMap((bound) => [`min(l, ${bound})`, `max(l, ${bound})`, String(bound)])
+    const fits = (candidate: string) =>
+        primaries.every((primary, index) => {
+            const triple = primary as [number, number, number]
+            const lightness = lightnessOf(candidate, oklchOf(triple)[0])
+            const made = lightness === undefined ? undefined : atLightness(triple, lightness)
+            return !!made && made.every((channel, at) => Math.abs(channel - (colours[index]?.[at] ?? NaN)) <= 1)
+        })
+    const expression = expressions.find(fits)
+    return expression ? `oklch(from var(--color-primary-500) ${expression} c h)` : undefined
 }
 
 /** The looks' themes compiled with the brand given, as Sass's map, by base name. */
-function compiled(brand = '()'): Record<string, Record<string, string>> {
+export function compiled(brand = '()'): Record<string, Record<string, string>> {
     const bases = LOOKS.flatMap((look) => (['light', 'dark'] as const).map((scheme) => ({ look, scheme, name: lookBaseName(look, scheme) })))
     const source = [
         '@use "@liquid-js/lyr-core/styles/theming" as *;',
@@ -80,9 +151,10 @@ function compiled(brand = '()'): Record<string, Record<string, string>> {
 const COLOUR = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi
 
 /**
- * The value with each opaque colour that follows the brand written as its mix of `color-primary-500`, from the value
- * with Lyra's primary and with each probe's: a share of the primary and a colour of its own, the same in each, as
- * Sass's `color.mix` gives. Undefined where a colour follows the brand otherwise, e.g. a shade of its palette, or the
+ * The value with each colour that follows the brand written as its mix of `color-primary-500`, from the value with
+ * Lyra's primary and with each probe's: a share of the primary and a colour of its own, the same in each, as Sass's
+ * `color.mix` gives, and a see-through one's alpha, the same in each, e.g. KDE's hovered accent, the primary at 30%, as
+ * a mix with `transparent`. Undefined where a colour follows the brand otherwise, e.g. a shade of its palette, or the
  * rest of the value changes too.
  */
 export function brandMix(value: string, probed: string[]): string | undefined {
@@ -101,9 +173,12 @@ export function brandMix(value: string, probed: string[]): string | undefined {
         if (others.every((colour) => colour.every((channel, at) => Math.abs(channel - own[at]) < 0.5))) {
             return 'same'
         }
-        if (seen.some((colour) => (colour as number[])[3] !== 1)) {
+        // A see-through colour, e.g. KDE's hovered accent, the primary at 30%, keeps one alpha whatever the primary.
+        const alpha = own[3] ?? 1
+        if (seen.some((colour) => Math.abs((colour as number[])[3] - alpha) > 0.005)) {
             return undefined
         }
+        const translucent = (colour: string) => (alpha < 1 ? `color-mix(in srgb, ${colour} ${Math.round(alpha * 10000) / 100}%, transparent)` : colour)
         // The primary's share from the two probes, each channel's alike, and the colour it's mixed with.
         const [one, two] = others
         const shares = [0, 1, 2].map((at) => (one[at] - two[at]) / (PROBES[0][at] - PROBES[1][at]))
@@ -112,7 +187,7 @@ export function brandMix(value: string, probed: string[]): string | undefined {
             return undefined
         }
         if (share > 0.999) {
-            return 'var(--color-primary-500)'
+            return translucent('var(--color-primary-500)')
         }
         const base = [0, 1, 2].map((at) => (one[at] - share * PROBES[0][at]) / (1 - share))
         // Lyra's own primary must come out as the look gives it, too.
@@ -120,7 +195,7 @@ export function brandMix(value: string, probed: string[]): string | undefined {
         if (!fits || base.some((channel) => channel < -1 || channel > 256)) {
             return undefined
         }
-        return `color-mix(in srgb, var(--color-primary-500) ${Math.round(share * 10000) / 100}%, ${hex(base)})`
+        return translucent(`color-mix(in srgb, var(--color-primary-500) ${Math.round(share * 10000) / 100}%, ${hex(base)})`)
     })
     if (mixes.some((mix) => mix === undefined)) {
         return undefined

@@ -1,4 +1,5 @@
 import { BASIC_SHADES, basicShades, parseHex, SHADES, shades, TRANSPARENCIES, transparencies } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
+import { atLightness, lightnessOf, oklchOf } from './oklch.ts'
 
 /**
  * A theme's variables worked out as the browser and the Theme Editor work them out, without Sketch: the shades a
@@ -9,20 +10,34 @@ import { BASIC_SHADES, basicShades, parseHex, SHADES, shades, TRANSPARENCIES, tr
 export type Variables = Record<string, string>
 
 /**
- * The theme's values with the shades it doesn't set: a status's shades and transparent shades from its 500 shade, the
- * greys from basic 600 and the base theme's greys, as the Theme Editor makes them.
+ * The theme's values with the shades it doesn't set: a status's shades and transparent shades from its 500 shade, or
+ * from what a base's 500 shade that follows the theme's variables comes to, the greys from basic 600 and the base
+ * theme's greys, as the Theme Editor makes them.
  */
 export function derive(theme: Variables, base: Variables): Variables {
     const values = { ...theme }
+    // A status whose 500 shade the base makes from a variable the theme sets, e.g. the Windows look's info from its
+    // accent: its shades too, from the colour it comes to.
+    const withTheme = valuesOf({ ...base, ...theme })
+    const baseOnly = valuesOf(base)
+    const followed = (variable: string) => {
+        if (!/var\(/.test(base[variable] ?? '')) {
+            return undefined
+        }
+        const colour = colourIn(withTheme(variable))
+        return colour && colour !== colourIn(baseOnly(variable)) ? colour.slice(0, 7) : undefined
+    }
     for (const status of ['primary', 'success', 'info', 'warning', 'danger']) {
-        const colour = values[`color-${status}-500`]
+        const own = values[`color-${status}-500`]
+        const colour = own ?? followed(`color-${status}-500`)
         if (!colour) {
             continue
         }
         const palette = following(shades(colour), SHADES.map((shade) => values[`color-${status}-${shade}`]))
         const transparent = transparencies(colour)
         SHADES.forEach((shade, index) => {
-            if (palette[index] && values[`color-${status}-${shade}`] === undefined) {
+            // A 500 the base makes keeps following what it follows.
+            if (palette[index] && values[`color-${status}-${shade}`] === undefined && (own !== undefined || String(shade) !== '500')) {
                 values[`color-${status}-${shade}`] = palette[index]
             }
         })
@@ -251,11 +266,28 @@ export function valuesOf(values: Variables): (name: string) => string | undefine
 }
 
 /**
- * The value with each `color-mix(in srgb, A p%, B)` of two plain colours worked out, as `#rrggbbaa`, e.g. a look's colour
- * mixed from the brand's: the browser's mix, the first colour's share `p`, or half without one.
+ * The value with its colour functions of plain colours worked out, as `#rrggbbaa`, e.g. a look's colour mixed from the
+ * brand's or made at a lightness of it: each `color-mix(in srgb, A p%, B)`, as the browser mixes them, the first colour's
+ * share `p`, or half without one, through their alphas, so a mix with `transparent` is the colour at that alpha; and each
+ * `oklch(from A <lightness> c h)`, A at an OKLCH lightness, e.g. `min(l, 0.5)`, as Sass's colour functions make it. A
+ * function of another's result, e.g. a mix of a mix, is worked out after it.
  */
 export function mixed(value: string): string {
-    return value.replace(/color-mix\(\s*in srgb\s*,\s*([^,()]+(?:\([^()]*\))?[^,()]*)\s*,\s*([^,()]+(?:\([^()]*\))?[^,()]*)\s*\)/g, (whole, first: string, second: string) => {
+    let text = value
+    for (let pass = 0; pass < 4; pass++) {
+        const next = relativeColours(colourMixes(text))
+        if (next === text) {
+            break
+        }
+        text = next
+    }
+    return text
+}
+
+function colourMixes(value: string): string {
+    // Of plain colours alone: a mix of a mix waits for the inner one's colour.
+    const part = '((?:(?!color-mix\\()[^,()])+(?:\\([^()]*\\))?[^,()]*)'
+    return value.replace(new RegExp(`color-mix\\(\\s*in srgb\\s*,\\s*${part}\\s*,\\s*${part}\\s*\\)`, 'g'), (whole, first: string, second: string) => {
         const [a, share] = mixPart(first)
         const [b, rest] = mixPart(second)
         const one = sketchColour(a)
@@ -264,11 +296,28 @@ export function mixed(value: string): string {
             return whole
         }
         const weight = share ?? (rest === undefined ? 0.5 : 1 - rest)
-        const channels = [0, 1, 2, 3].map((at) => {
-            const channel = (colour: string) => parseInt(colour.slice(1 + at * 2, 3 + at * 2), 16)
-            return Math.round(channel(one) * weight + channel(two) * (1 - weight)).toString(16).padStart(2, '0')
-        })
-        return `#${channels.join('')}`
+        const channel = (colour: string, at: number) => parseInt(colour.slice(1 + at * 2, 3 + at * 2), 16)
+        const [alphaOne, alphaTwo] = [channel(one, 3) / 255, channel(two, 3) / 255]
+        const alpha = alphaOne * weight + alphaTwo * (1 - weight)
+        const byte = (number: number) => Math.round(Math.max(0, Math.min(255, number))).toString(16).padStart(2, '0')
+        const channels = [0, 1, 2].map((at) => byte(alpha ? (channel(one, at) * alphaOne * weight + channel(two, at) * alphaTwo * (1 - weight)) / alpha : 0))
+        return `#${channels.join('')}${byte(alpha * 255)}`
+    })
+}
+
+function relativeColours(value: string): string {
+    return value.replace(/oklch\(\s*from\s+(#[0-9a-f]{3,8}|rgba?\([^()]*\))\s+((?:min|max)\(\s*l\s*,\s*[\d.]+\s*\)|[\d.]+|l)\s+c\s+h\s*\)/gi, (whole, from: string, expression: string) => {
+        const colour = sketchColour(from)
+        if (!colour) {
+            return whole
+        }
+        const channel = (at: number) => parseInt(colour.slice(1 + at * 2, 3 + at * 2), 16)
+        const rgb: [number, number, number] = [channel(0), channel(1), channel(2)]
+        const lightness = lightnessOf(expression, oklchOf(rgb)[0])
+        if (lightness === undefined) {
+            return whole
+        }
+        return `#${atLightness(rgb, lightness).map((part) => part.toString(16).padStart(2, '0')).join('')}${colour.slice(7, 9)}`
     })
 }
 

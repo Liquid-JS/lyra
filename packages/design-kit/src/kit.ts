@@ -261,6 +261,12 @@ export interface KitTheme {
     formulas: Record<string, string>
     /** Lyra's other themes, which a theme can start from: their formulas where they differ from the kit's. */
     bases: Record<string, Record<string, string>>
+    /**
+     * The variables that follow the brand's primary in a look's code in a way the kit can't work out, by the look's
+     * base, e.g. the Windows look's text on its accent, black or white by contrast: a theme that sets the primary over
+     * that base sets them itself.
+     */
+    brandBound: Record<string, string[]>
     /** Each colour variable's theme variable, by the colour variable's name. */
     swatches: Record<string, string>
     /** How the styles follow theme variables, by the style's name. */
