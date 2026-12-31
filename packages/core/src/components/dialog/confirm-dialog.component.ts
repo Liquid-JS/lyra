@@ -62,6 +62,17 @@ export interface NbConfirmDialogOptions {
      */
     confirmAppearance?: NbButtonAppearance
     /**
+     * An icon before the confirm button's text, by name or config, e.g. `trash-2-outline` for "Delete"; without a
+     * `status`, it's in the button's text colour. Defaults to the `provideNbConfirmDialog` option `responseIcons` for its
+     * role, `confirm` or `destructive`; `''` for none.
+     */
+    confirmIcon?: string | NbIconConfig
+    /**
+     * An icon before the cancel button's text. Defaults to the `provideNbConfirmDialog` option `responseIcons.cancel`;
+     * `''` for none.
+     */
+    cancelIcon?: string | NbIconConfig
+    /**
      * The cancel button's status. Defaults to the `provideNbConfirmDialog` option, `basic` unless set.
      */
     cancelStatus?: NbComponentOrCustomStatus
@@ -142,6 +153,12 @@ export interface NbDialogResponse<T> {
      */
     appearance?: NbButtonAppearance
     /**
+     * An icon before the button's text, by name or config, e.g. `trash-2-outline` for "Delete"; without a `status`, it's
+     * in the button's text colour. Defaults to the `provideNbConfirmDialog` option `responseIcons` for its role; `''` for
+     * none.
+     */
+    icon?: string | NbIconConfig
+    /**
      * Runs when the response is chosen, as `confirm`'s `action` does: the dialog stays open until it completes, with
      * the button loading and the dialog not dismissable; if it fails, the dialog stays open and the error goes to
      * Angular's `ErrorHandler`.
@@ -185,7 +202,14 @@ export type NbConfirmDialogButtonOrder = 'cancel-first' | 'confirm-first'
 export type NbConfirmDialogButtonLayout = 'end' | 'fill' | 'stack'
 
 /** The defaults `provideNbConfirmDialog` sets, for `confirm` and `ask`. */
-export interface NbConfirmDialogDefaults extends Omit<NbConfirmDialogOptions, 'title' | 'message' | 'action' | 'destructive'> {
+export interface NbConfirmDialogDefaults
+    extends Omit<NbConfirmDialogOptions, 'title' | 'message' | 'action' | 'destructive' | 'confirmIcon' | 'cancelIcon'> {
+    /**
+     * An icon for each role's buttons, where a response sets none, e.g. KDE's standard buttons' icons: a check for
+     * `confirm`, a bin for `destructive`, a cross for `cancel`; a role left out, or set to `''`, has none. None unless
+     * set.
+     */
+    responseIcons?: Partial<Record<NbDialogResponseRole, string | NbIconConfig>>
     /**
      * The status of a `destructive` response's button, e.g. a `destructive` confirm button; `danger` unless set.
      */
@@ -271,6 +295,9 @@ export function nbConfirmDialogDefaults(injector: Injector): NbConfirmDialogDefa
             [disabled]="busy() && busyResponse() !== response"
             [attr.cdkFocusInitial]="response === focused() ? '' : null"
             (click)="respond(response)">
+            @if (responseIcon(response); as icon) {
+              <nb-icon [config]="icon" />
+            }
             {{ response.text }}
           </button>
         }
@@ -461,6 +488,11 @@ export class NbConfirmDialogComponent {
             default:
                 return response.status ?? defaults.cancelStatus ?? 'basic'
         }
+    }
+
+    // A response's own icon, or its role's from the defaults; '' for none.
+    protected responseIcon(response: NbDialogResponse<unknown>): string | NbIconConfig | undefined {
+        return (response.icon ?? this.defaults().responseIcons?.[response.role]) || undefined
     }
 
     // Unset, the confirming button follows the app's default appearance for buttons, as any button does.

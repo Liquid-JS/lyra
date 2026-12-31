@@ -14,6 +14,7 @@ import { DialogConfirmButtonsComponent } from '../../../../../playground/src/pla
 import { DialogAskComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-ask.component'
 import { DialogAnchoredComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-anchored.component'
 import { DialogPositionComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-position.component'
+import { DialogAskIconsComponent } from '../../../../../playground/src/playground/with-layout/dialog/dialog-ask-icons.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
 /** The dialog examples, by id, with the providers their routes give them. */
@@ -62,6 +63,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('dialog/dialog-position.component') {
           <nb-dialog-position />
         }
+        @case ('dialog/dialog-ask-icons.component') {
+          <nb-dialog-ask-icons />
+        }
       }
     </ng-container>
   `,
@@ -79,7 +83,8 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         DialogConfirmButtonsComponent,
         DialogAskComponent,
         DialogAnchoredComponent,
-        DialogPositionComponent
+        DialogPositionComponent,
+        DialogAskIconsComponent
     ]
 })
 export class NgdDialogExamplesComponent {
@@ -100,6 +105,7 @@ export class NgdDialogExamplesComponent {
         'dialog/dialog-confirm-buttons.component',
         'dialog/dialog-ask.component',
         'dialog/dialog-anchored.component',
-        'dialog/dialog-position.component'
+        'dialog/dialog-position.component',
+        'dialog/dialog-ask-icons.component'
     ])
 }

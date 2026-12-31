@@ -127,6 +127,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'dialog/dialog-ask.component',
     'dialog/dialog-anchored.component',
     'dialog/dialog-position.component',
+    'dialog/dialog-ask-icons.component',
     'divider/divider-showcase.component',
     'empty-state/empty-state-showcase.component',
     'empty-state/empty-state-folder.component',

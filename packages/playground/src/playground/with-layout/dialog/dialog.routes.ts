@@ -59,6 +59,10 @@ export const DIALOG_ROUTES: Routes = [
             {
                 path: 'dialog-position.component',
                 loadComponent: () => import('./dialog-position.component').then((m) => m.DialogPositionComponent)
+            },
+            {
+                path: 'dialog-ask-icons.component',
+                loadComponent: () => import('./dialog-ask-icons.component').then((m) => m.DialogAskIconsComponent)
             }
         ]
     }

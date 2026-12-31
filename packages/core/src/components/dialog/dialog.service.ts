@@ -200,6 +200,13 @@ declare const $localize: NbLocalize
  * confirming one on top, Cancel at the bottom, whatever `buttonOrder` says; with fewer, `buttonLayout` applies.
  * @stacked-example(Questions, dialog/dialog-ask.component)
  *
+ * A response's `icon` shows before its text, by name or config, as `confirm`'s `confirmIcon` and `cancelIcon` do on its
+ * buttons. Give it no `status`: it then takes the button's text colour, which reads on the button in every status and
+ * look, where e.g. a `danger` icon would vanish on a red button. `responseIcons` in `provideNbConfirmDialog` gives each
+ * role's buttons an icon where a response sets none, as the KDE look does with KDE's standard buttons' icons; `''`
+ * gives a response, or a role, none.
+ * @stacked-example(Question icons, dialog/dialog-ask-icons.component)
+ *
  * ### Anchored dialogs
  *
  * `anchor` is the element a dialog is about, usually the button that opened it. The dialog shows by it as a modal
@@ -348,7 +355,8 @@ export class NbDialogService {
                     text: options.cancelText ?? defaults.cancelText ?? texts.cancel,
                     role: 'cancel',
                     status: options.cancelStatus,
-                    appearance: options.cancelAppearance
+                    appearance: options.cancelAppearance,
+                    icon: options.cancelIcon
                 },
                 {
                     value: true,
@@ -356,6 +364,7 @@ export class NbDialogService {
                     role: options.destructive ? 'destructive' : 'confirm',
                     status: options.status,
                     appearance: options.confirmAppearance,
+                    icon: options.confirmIcon,
                     action: options.action
                 }
             ]

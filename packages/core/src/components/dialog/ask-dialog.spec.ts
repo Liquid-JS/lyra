@@ -4,7 +4,9 @@ import { TestBed } from '@angular/core/testing'
 import { Subject } from 'rxjs'
 
 import {
+    NbDialogResponse,
     NbDialogService,
+    NbIconLibraries,
     NbOverlayContainerAdapter,
     provideNbConfirmDialog,
     provideNbDialog,
@@ -433,6 +435,105 @@ describe('NbDialogService.ask', () => {
             void dialog.confirm({ title: 'Delete?', confirmText: 'Erase', destructive: true, status: 'warning' })
             await render()
             expect(button('Erase').classList).toContain('status-warning')
+        })
+    })
+
+    describe('icons', () => {
+        // Each icon's path names it, from a pack of the spec's own.
+        const icons = () => TestBed.inject(NbIconLibraries).registerSvgPack('test', {
+            bin: '<svg><path d="bin"/></svg>',
+            check: '<svg><path d="check"/></svg>',
+            cross: '<svg><path d="cross"/></svg>',
+            box: '<svg><path d="box"/></svg>'
+        })
+        const icon = (text: string) => button(text).querySelector('nb-icon path')?.getAttribute('d')
+        const withIcons = (providers = new Array<unknown>()) => {
+            setup(providers)
+            icons()
+        }
+        const respond = (responses: Array<NbDialogResponse<string>>) => ({ title: 'Delete the report?', responses })
+
+        it('should show a response\'s icon before its text', async () => {
+            withIcons()
+            void dialog.ask(respond([
+                { value: 'delete', text: 'Delete', role: 'destructive', icon: { icon: 'bin', pack: 'test' } },
+                { value: 'cancel', text: 'Cancel', role: 'cancel' }
+            ]))
+            await settle()
+
+            expect(icon('Delete')).toBe('bin')
+            const delete_ = button('Delete')
+            const iconElement = delete_.querySelector('nb-icon')
+            assert(iconElement)
+            // Before the text, in the reading order too.
+            expect(delete_.firstElementChild).toBe(iconElement)
+            expect(iconElement.getBoundingClientRect().right).toBeLessThanOrEqual(
+                [...delete_.childNodes].reduce((left, node) => {
+                    if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) {
+                        return left
+                    }
+                    const range = document.createRange()
+                    range.selectNodeContents(node)
+                    return Math.min(left, range.getBoundingClientRect().left)
+                }, Infinity) + 0.5
+            )
+            expect(button('Cancel').querySelector('nb-icon')).toBeNull()
+        })
+
+        it('should give confirm\'s buttons confirmIcon and cancelIcon', async () => {
+            withIcons()
+            void dialog.confirm({
+                title: 'Delete?',
+                confirmText: 'Delete',
+                destructive: true,
+                confirmIcon: { icon: 'bin', pack: 'test' },
+                cancelIcon: { icon: 'cross', pack: 'test' }
+            })
+            await settle()
+
+            expect(icon('Delete')).toBe('bin')
+            expect(icon('Cancel')).toBe('cross')
+        })
+
+        it('should give each role its responseIcons icon where a response sets none, and none for \'\'', async () => {
+            withIcons([provideNbConfirmDialog({
+                responseIcons: {
+                    confirm: { icon: 'check', pack: 'test' },
+                    destructive: { icon: 'bin', pack: 'test' },
+                    cancel: { icon: 'cross', pack: 'test' }
+                }
+            })])
+            void dialog.ask(respond([
+                { value: 'save', text: 'Save', role: 'confirm' },
+                { value: 'delete', text: 'Delete', role: 'destructive', icon: { icon: 'box', pack: 'test' } },
+                { value: 'archive', text: 'Archive', role: 'other' },
+                { value: 'cancel', text: 'Cancel', role: 'cancel', icon: '' }
+            ]))
+            await settle()
+
+            expect(icon('Save')).toBe('check')
+            // A response's own icon wins over its role's.
+            expect(icon('Delete')).toBe('box')
+            // A role left out has none, and '' removes the role's.
+            expect(button('Archive').querySelector('nb-icon')).toBeNull()
+            expect(button('Cancel').querySelector('nb-icon')).toBeNull()
+            await escape()
+
+            await settle()
+
+            void dialog.confirm({ title: 'Delete?', confirmText: 'Erase', cancelText: 'Keep', destructive: true, cancelIcon: '' })
+            await settle()
+            expect(icon('Erase')).toBe('bin')
+            expect(button('Keep').querySelector('nb-icon')).toBeNull()
+        })
+
+        it('should give a role no icon with \'\' in responseIcons', async () => {
+            withIcons([provideNbConfirmDialog({ responseIcons: { confirm: '', cancel: { icon: 'cross', pack: 'test' } } })])
+            void dialog.confirm({ title: 'Publish?', confirmText: 'Publish' })
+            await settle()
+
+            expect(button('Publish').querySelector('nb-icon')).toBeNull()
+            expect(icon('Cancel')).toBe('cross')
         })
     })
 

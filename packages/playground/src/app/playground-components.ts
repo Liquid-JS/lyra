@@ -833,6 +833,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/dialog/dialog-position.component',
                 component: 'DialogPositionComponent',
                 name: 'Dialog Position'
+            },
+            {
+                path: 'dialog-ask-icons.component',
+                link: '/dialog/dialog-ask-icons.component',
+                component: 'DialogAskIconsComponent',
+                name: 'Dialog Ask Icons'
             }
         ]
     },
