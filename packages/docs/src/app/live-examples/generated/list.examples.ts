@@ -4,6 +4,7 @@ import { SimpleListShowcaseComponent } from '../../../../../playground/src/playg
 import { UsersListShowcaseComponent } from '../../../../../playground/src/playground/with-layout/list/users-list-showcase.component'
 import { ListItemLayoutComponent } from '../../../../../playground/src/playground/with-layout/list/list-item-layout.component'
 import { ListSelectedComponent } from '../../../../../playground/src/playground/with-layout/list/list-selected.component'
+import { ListSectionHeadersComponent } from '../../../../../playground/src/playground/with-layout/list/list-section-headers.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
 /** The list examples, by id, with the providers their routes give them. */
@@ -25,6 +26,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('list/list-selected.component') {
           <nb-list-selected />
         }
+        @case ('list/list-section-headers.component') {
+          <nb-list-section-headers />
+        }
       }
     </ng-container>
   `,
@@ -33,7 +37,8 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         SimpleListShowcaseComponent,
         UsersListShowcaseComponent,
         ListItemLayoutComponent,
-        ListSelectedComponent
+        ListSelectedComponent,
+        ListSectionHeadersComponent
     ]
 })
 export class NgdListExamplesComponent {

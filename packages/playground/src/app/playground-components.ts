@@ -1015,6 +1015,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/list/list-selected.component',
                 component: 'ListSelectedComponent',
                 name: 'List Selected'
+            },
+            {
+                path: 'list-section-headers.component',
+                link: '/list/list-section-headers.component',
+                component: 'ListSectionHeadersComponent',
+                name: 'List Section Headers'
             }
         ]
     },

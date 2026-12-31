@@ -182,6 +182,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'list/users-list-showcase.component',
     'list/list-item-layout.component',
     'list/list-selected.component',
+    'list/list-section-headers.component',
     'markdown/markdown-editor-showcase.component',
     'markdown/markdown-editor-status.component',
     'markdown/markdown-viewer-showcase.component',

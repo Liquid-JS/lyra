@@ -292,7 +292,8 @@ export const structure: NgdAreaEntry[] = [
                             'NbListItemTitleComponent',
                             'NbListItemDescriptionComponent',
                             'NbListItemActionsComponent',
-                            'NbListItemLinkDirective'
+                            'NbListItemLinkDirective',
+                            'NbSectionHeaderDirective'
                         ]
                     },
                     {
