@@ -449,6 +449,16 @@ function editDistance(a: string, b: string): number {
     return row[b.length] ?? Infinity
 }
 
+/**
+ * A colour, `#rrggbbaa`, over another, `#rrggbb`, as it shows, e.g. a see-through header's over the page; an opaque one
+ * as itself.
+ */
+export function over(colour: string, under: string): string {
+    const alpha = colour.length >= 9 ? parseInt(colour.slice(7, 9), 16) / 255 : 1
+    const channel = (hex: string, at: number) => parseInt(hex.slice(1 + at * 2, 3 + at * 2), 16)
+    return `#${[0, 1, 2].map((at) => Math.round(channel(colour, at) * alpha + channel(under, at) * (1 - alpha)).toString(16).padStart(2, '0')).join('')}`
+}
+
 /** A colour as the Colors page captions it: `#3469D1`, with its alpha where it isn't opaque, e.g. `#3469D114`. */
 export function colourCaption(colour: string): string {
     const alpha = colour.slice(7, 9)

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseHex } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 
-import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, following, isUnnamedFont, namedFamilies, numberOf, partsOf, pixels, shadowsOf, sketchColour, typographyVariables, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
+import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, following, isUnnamedFont, namedFamilies, numberOf, over, partsOf, pixels, shadowsOf, sketchColour, typographyVariables, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
 
 describe('the theme values', () => {
     it('works out variables as the browser does, with fallbacks', () => {
@@ -135,6 +135,15 @@ describe('the theme values', () => {
             { name: 'border-raduis', suggestion: 'border-radius' },
             { name: 'shape', suggestion: undefined }
         ])
+    })
+})
+
+describe('a colour over another', () => {
+    it('shows a see-through colour mixed with what\'s under it, a transparent one as what\'s under it', () => {
+        expect(over('#00000000', '#f6f6f8')).toBe('#f6f6f8')
+        expect(over('#ffffff80', '#000000')).toBe('#808080')
+        expect(over('#1f2a26ff', '#ffffff')).toBe('#1f2a26')
+        expect(over('#1f2a26', '#ffffff')).toBe('#1f2a26')
     })
 })
 

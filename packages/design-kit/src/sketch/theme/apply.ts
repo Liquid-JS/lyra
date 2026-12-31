@@ -8,7 +8,7 @@ import type { Binding, KitTheme, Layer, LayerBindings, StyleMeasure, ThemeOption
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, overridesForSize, pacer, readSetting, REBUILT, restoreOverrides, savedOverrides, settingOf, styleIndex } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
-import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, typographyVariables, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
+import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, over, partsOf, shadowKey, shadowsOf, typographyVariables, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
 
 /** A contrast ratio as a warning gives it, rounded down, so one under the minimum never reads as the minimum, e.g. 2.97 as 2.9. */
 const ratioText = (ratio: number): string => (Math.floor(ratio * 10) / 10).toFixed(1)
@@ -1505,17 +1505,26 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
     const unreadable = new Map<string, { ratio: number, whats: string[], texts: string[], background: string }>()
     // Hovered text that's too light as well as its text, said with the text's warning, so one fix does both.
     const hoveredToo = new Map<string, string>()
+    // A see-through colour as it shows: a background over the page, e.g. a transparent header's, and the page over
+    // white; a text over its background.
+    const pageColour = colourIn(themed('layout-background-color'))
+    const pageShown = pageColour ? over(pageColour, '#ffffff') : '#ffffff'
     for (const [text, background, what] of CONTRASTS) {
         // Where the theme sets either colour: the base theme's own are its own.
         if (themed(text) === plain(text) && themed(background) === plain(background)) {
             continue
         }
-        const front = colourIn(themed(text))?.slice(0, 7)
-        const back = colourIn(themed(background))?.slice(0, 7)
+        const backColour = colourIn(themed(background))
+        const back = backColour && over(backColour, pageShown)
+        const textOf = (variable: string) => {
+            const colour = colourIn(themed(variable))
+            return colour && back ? over(colour, back) : undefined
+        }
+        const front = textOf(text)
         const ratio = front && back ? contrast(front, back) : undefined
         // Hovered text is told apart only where the text itself reads, e.g. a primary link turning a bright cyan; a
         // status's text that's already too light, e.g. warning's, is one warning.
-        const unhovered = text.endsWith('-hover-color') ? colourIn(themed(text.replace('-hover-color', '-color')))?.slice(0, 7) : undefined
+        const unhovered = text.endsWith('-hover-color') ? textOf(text.replace('-hover-color', '-color')) : undefined
         if (unhovered && back && (contrast(unhovered, back) ?? 0) < MINIMUM_CONTRAST) {
             if (ratio !== undefined && ratio < MINIMUM_CONTRAST) {
                 hoveredToo.set(text.replace('-hover-color', '-color'), `${text}, ${front}, is ${ratioText(ratio)}:1 too`)
