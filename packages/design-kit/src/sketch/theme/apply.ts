@@ -8,7 +8,7 @@ import type { Binding, KitTheme, Layer, LayerBindings, StyleMeasure, ThemeOption
 import { childrenOf, fileFormatOf, hexOf, isLocal, isStack, openDocument, overridesForSize, pacer, readSetting, REBUILT, restoreOverrides, savedOverrides, settingOf, styleIndex } from '../document.ts'
 import type { FileLayer } from '../file-format.ts'
 import { writeThemeBoard, writeThemeCode, type BoardValues } from './board.ts'
-import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
+import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, isUnnamedFont, namedFamilies, numberOf, partsOf, shadowKey, shadowsOf, typographyVariables, unknownVariables, valuesOf, weightOf, weightOfFace, type Variables } from './values.ts'
 
 /** A contrast ratio as a warning gives it, rounded down, so one under the minimum never reads as the minimum, e.g. 2.97 as 2.9. */
 const ratioText = (ratio: number): string => (Math.floor(ratio * 10) / 10).toFixed(1)
@@ -385,8 +385,7 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
         return (
             !!category &&
             [
-                ...['font-size', 'line-height', 'font-weight', 'font-family', 'text-transform', 'letter-spacing'].map((suffix) => `text-${category}-${suffix}`),
-                `text-${category.split('-')[0]}-font-family`,
+                ...['font-size', 'line-height', 'font-weight', 'font-family', 'text-transform', 'letter-spacing'].flatMap((suffix) => typographyVariables(category, suffix)),
                 ...(category.startsWith('button') ? ['button-filled-text-transform'] : [])
             ].some(moved)
         )
@@ -667,7 +666,8 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
             return /^(normal|inherit)$/.test(spacing.trim()) ? 0 : em && size !== undefined ? parseFloat(em[1]) * size : numberOf(spacing)
         }
         const suffix = TYPOGRAPHY_VARIABLES[measure]
-        const value = suffix ? themed(`text-${category}-${suffix}`) ?? (measure === 'family' ? themed(`text-${category.split('-')[0]}-font-family`) : undefined) : undefined
+        // A button size's font and weight are its category's, e.g. text-button-font-weight, where it has none of its own.
+        const value = suffix ? typographyVariables(category, suffix).map(themed).find((found) => found !== undefined) : undefined
         if (value === undefined || measure === 'family') {
             return value
         }

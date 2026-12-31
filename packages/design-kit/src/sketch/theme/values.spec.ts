@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseHex } from '../../../../docs/src/app/blocks/components/theme-editor-block/palette.ts'
 
-import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, following, isUnnamedFont, namedFamilies, numberOf, partsOf, pixels, shadowsOf, sketchColour, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
+import { colourCaption, colourIn, cssOf, cssValue, derive, display, firstFamily, following, isUnnamedFont, namedFamilies, numberOf, partsOf, pixels, shadowsOf, sketchColour, typographyVariables, unknownVariables, valuesOf, weightOf, weightOfFace } from './values.ts'
 
 describe('the theme values', () => {
     it('works out variables as the browser does, with fallbacks', () => {
@@ -83,6 +83,13 @@ describe('the theme values', () => {
         expect(values['color-primary-400']).toBe('#14a5a9')
         // The design system's own colours still give back their ramps.
         expect(derive({ 'color-primary-500': '#3469d1' }, {})['color-primary-400']).toBe('#5c89e4')
+    })
+
+    it('takes a button size\'s weight and font from the buttons\' own, as its size and line height from its own', () => {
+        expect(typographyVariables('button-tiny', 'font-weight')).toEqual(['text-button-tiny-font-weight', 'text-button-font-weight'])
+        expect(typographyVariables('button-giant', 'font-family')).toEqual(['text-button-giant-font-family', 'text-button-font-family'])
+        expect(typographyVariables('subtitle-2', 'font-family')).toEqual(['text-subtitle-2-font-family', 'text-subtitle-font-family'])
+        expect(typographyVariables('button-tiny', 'font-size')).toEqual(['text-button-tiny-font-size'])
     })
 
     it('maps CSS weights to Sketch\'s index', () => {

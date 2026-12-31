@@ -352,6 +352,18 @@ export function shadowsOf(value: string | undefined): { outer: SketchShadow[], i
 export const shadowKey = (list: ReadonlyArray<{ color: string, x: number, y: number, blur: number, spread: number, enabled?: boolean }>): string =>
     JSON.stringify(list.filter((shadow) => shadow.enabled !== false).map((shadow) => [String(shadow.color).toLowerCase(), shadow.x, shadow.y, shadow.blur, shadow.spread]))
 
+/**
+ * The variables a typography's measure takes, in order: its own, then, for its font and weight, its category's, e.g.
+ * `text-button-font-weight` for a tiny button's, which has none of its own, and a family's first word's.
+ */
+export function typographyVariables(category: string, suffix: string): string[] {
+    if (suffix !== 'font-family' && suffix !== 'font-weight') {
+        return [`text-${category}-${suffix}`]
+    }
+    const base = category.replace(/-(tiny|small|medium|large|giant)$/, '')
+    return [...new Set([`text-${category}-${suffix}`, `text-${base}-${suffix}`, ...(suffix === 'font-family' ? [`text-${category.split('-')[0]}-font-family`] : [])])]
+}
+
 /** Sketch's font weights are an index of its own, by CSS's weights. */
 export const WEIGHT_INDEX: Readonly<Record<number, number>> = { 100: 2, 200: 3, 300: 4, 400: 5, 500: 6, 600: 8, 700: 9, 800: 10, 900: 12 }
 /** A CSS weight as Sketch's index, the nearest hundred's. */
