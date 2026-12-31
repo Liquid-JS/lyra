@@ -210,7 +210,10 @@ nb-layout {
 
 Tabs in a tab bar or a sidebar switch at once, as on every platform; with reduced motion, pages change at once too.
 Where the next navigation starts before a transition plays, the browser skips it; in development, Angular's router
-logs that as an `AbortError`, which production builds don't show.
+logs that as an `AbortError`, which production builds don't show. On a phone, content that runs off the screen while
+a page comes in, e.g. an entrance animation from below, makes Chromium resize its viewport, which aborts the
+transition: the router logs an `InvalidStateError`, "Viewport size changed". Clip such an animation to its page,
+e.g. with `overflow: clip` on the element it moves in.
 
 A page's title and actions go where the platform has them, a phone's navigation bar or a desktop app's toolbar, with an
 `nb-page-header` in the page and an `nb-page-header-outlet` in the layout's header. A phone's bar centres its title,
