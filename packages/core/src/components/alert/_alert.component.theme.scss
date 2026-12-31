@@ -78,6 +78,37 @@
         flex-basis: 100%;
     }
 
+    // On their row under the text, clear of the close button, actions ending with a ghost one reach its column, so its
+    // label ends where the close button's glyph does; a filled or outline one's box stays clear of the column.
+    :where(nb-alert.closable > nb-alert-actions:has(> [nbButton].appearance-ghost:last-child)) {
+        $close-glyph-end: calc(0.5rem + (#{nb-theme(control-small-height)} - #{nb-theme(button-small-icon-size)}) / 2);
+
+        margin-inline-end: calc(#{$close-glyph-end} - #{nb-theme(alert-closable-start-padding)});
+    }
+
+    // Ghost actions sit into the alert's padding, as a toast's do and as Material's banners' text buttons do: each takes
+    // only its label's line, or its icon's, and the last one's label or icon ends where the text column does, as the
+    // button's `inline` and `edge="end"` place it. Filled and outline ones keep their box inside the padding.
+    @each $size in nb-get-sizes() {
+        :where(nb-alert-actions) > [nbButton].appearance-ghost.size-#{$size} {
+            $icon-edge: calc((#{nb-theme(button-#{$size}-icon-size)} - #{nb-theme(control-#{$size}-height)}) / 2);
+
+            margin-block: calc((#{nb-theme(button-#{$size}-text-line-height)} - #{nb-theme(control-#{$size}-height)}) / 2);
+
+            &:last-child {
+                margin-inline-end: calc(-1 * #{nb-theme(control-#{$size}-inset)});
+            }
+
+            &.icon-start.icon-end {
+                margin-block: $icon-edge;
+
+                &:last-child {
+                    margin-inline-end: $icon-edge;
+                }
+            }
+        }
+    }
+
     @each $size in nb-get-sizes() {
         nb-alert.size-#{$size} {
             height: nb-theme(alert-#{$size}-height);

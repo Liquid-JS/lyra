@@ -73,6 +73,18 @@
             @include nb-ltr(padding-right, 1.5rem);
             @include nb-rtl(padding-left, 1.5rem);
         }
+
+        // Actions on their row under the message (`toastr-actions-position: bottom`) are clear of the close button, so
+        // they take the room kept for it: a ghost action's label ends where the message would without a close button.
+        // Beside the message (`end`), they keep clear of it.
+        &.has-close-button .actions {
+            flex-grow: 1;
+            margin-inline-end: -1.5rem;
+
+            @container style(--toastr-actions-position: end) {
+                margin-inline-end: 0;
+            }
+        }
     }
 
     @each $status in nb-get-statuses() {
