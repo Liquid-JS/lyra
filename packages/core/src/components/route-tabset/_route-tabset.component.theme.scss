@@ -165,6 +165,11 @@
                 }
             }
 
+            // The selected tab's own background in a bar, e.g. iOS's pill, over the tabs' selected one.
+            .route-tab.selected .tab-link {
+                background-color: nb-theme(route-tabset-bar-tab-selected-background-color);
+            }
+
             // A badge on the icon: from its end at the icon's end and its top at the icon's top, moved toward the end
             // and down by the offsets, by default half its size, so it sits over the corner as an action's does and
             // covers only that corner.

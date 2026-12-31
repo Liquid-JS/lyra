@@ -415,6 +415,7 @@ $nb-mapping: (
     route-tabset-bar-tab-text-font-weight: text-caption-2-font-weight,
     route-tabset-bar-tab-text-line-height: text-caption-2-line-height,
     route-tabset-bar-tab-text-transform: none,
+    route-tabset-bar-tab-selected-background-color: route-tabset-tab-selected-background-color,
     // Where a badge sits on a tab's icon, as `translate` moves it from the icon's top end corner, toward the end and
     // down: percentages are of the badge's own size, so by default its middle is on the corner.
     route-tabset-bar-badge-horizontal-offset: 50%,

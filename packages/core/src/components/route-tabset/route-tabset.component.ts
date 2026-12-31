@@ -225,6 +225,7 @@ export type NbRouteTabsetAppearance = 'tabs' | 'bar'
  * route-tabset-bar-tab-text-font-weight:
  * route-tabset-bar-tab-text-line-height:
  * route-tabset-bar-tab-text-transform:
+ * route-tabset-bar-tab-selected-background-color:
  * route-tabset-bar-badge-horizontal-offset:
  * route-tabset-bar-badge-vertical-offset:
  * route-tabset-bar-badge-dot-mode-horizontal-offset:
