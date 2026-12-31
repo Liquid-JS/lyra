@@ -22,6 +22,15 @@ export class NbPageHeaderSubtitleDirective {
     readonly template = inject(TemplateRef)
 }
 
+/**
+ * What a page puts in the middle of its header, e.g. a view switcher: `*nbPageHeaderCenter`. It's centred on the bar,
+ * as a desktop toolbar's centred items are; where the look centres the title, it takes the title's place.
+ */
+@Directive({ selector: '[nbPageHeaderCenter]' })
+export class NbPageHeaderCenterDirective {
+    readonly template = inject(TemplateRef)
+}
+
 /** What a page puts at the end of its header, e.g. its actions: `*nbPageHeaderEnd`. */
 @Directive({ selector: '[nbPageHeaderEnd]' })
 export class NbPageHeaderEndDirective {
@@ -33,6 +42,7 @@ export interface NbPageHeaderParts {
     readonly start: Signal<NbPageHeaderStartDirective | undefined>
     readonly title: Signal<NbPageHeaderTitleDirective | undefined>
     readonly subtitle: Signal<NbPageHeaderSubtitleDirective | undefined>
+    readonly center: Signal<NbPageHeaderCenterDirective | undefined>
     readonly end: Signal<NbPageHeaderEndDirective | undefined>
 }
 
@@ -108,7 +118,42 @@ export class NbPageHeaders {
  * <p *nbPageHeaderSubtitle>12 unread</p>
  * ```
  *
+ * A `*nbPageHeaderCenter` goes in the middle of the bar, e.g. a view switcher, as macOS's toolbar and the title bar of
+ * a Windows app centre one. It's centred on the bar, the title's side and the end as wide either side of it unless the
+ * end needs more room; with too little room, the title is cut short first. A start, e.g. a back button, puts it half
+ * the start's width off the middle, so it suits a section's first page best. Where the look centres the title,
+ * `page-header-title-text-align: center`, e.g. a phone's navigation bar or GNOME's header bar, it takes the title's
+ * place, as their title view and view switcher do: the title, hidden from sight, stays the page's heading for
+ * assistive technologies.
+ *
+ * ```html
+ * <h1 *nbPageHeaderTitle>Album</h1>
+ * <nb-button-group *nbPageHeaderCenter segmented size="small" aria-label="Show" [(value)]="view">
+ *   <button nbButtonToggle value="photos">Photos</button>
+ *   <button nbButtonToggle value="albums">Albums</button>
+ * </nb-button-group>
+ * ```
+ *
  * @stacked-example(Page Header, layout/layout-page-header.component)
+ * @stacked-example(Centre of a Page Header, layout/layout-page-header-center.component)
+ * @playground Page header with a centre
+ * ```html
+ * <nb-layout>
+ *   <nb-layout-header><nb-page-header-outlet /></nb-layout-header>
+ *   <nb-layout-column>
+ *     <nb-page-header>
+ *       <h1 *nbPageHeaderTitle>Album</h1>
+ *       <p *nbPageHeaderSubtitle>48 photos</p>
+ *       <nb-button-group *nbPageHeaderCenter segmented size="small" aria-label="Show" value="photos">
+ *         <button nbButtonToggle value="photos">Photos</button>
+ *         <button nbButtonToggle value="albums">Albums</button>
+ *       </nb-button-group>
+ *       <button *nbPageHeaderEnd nbButton ghost aria-label="Search"><nb-icon icon="search-outline" /></button>
+ *     </nb-page-header>
+ *     The page's content.
+ *   </nb-layout-column>
+ * </nb-layout>
+ * ```
  * @styles
  *
  * page-header-gap:
@@ -126,7 +171,8 @@ export class NbPageHeaders {
  */
 @Component({
     selector: 'nb-page-header',
-    // The bar, in place where the layout's header has no outlet: the start, the title and the end, the page's templates.
+    // The bar, in place where the layout's header has no outlet: the start, the title, the centre and the end, the page's
+    // templates.
     template: `
         @if (!headers.outlet()) {
             <div class="page-header-start"><ng-container [ngTemplateOutlet]="start()?.template ?? null" /></div>
@@ -136,6 +182,9 @@ export class NbPageHeaders {
                     <div class="page-header-subtitle"><ng-container [ngTemplateOutlet]="subtitle.template" /></div>
                 }
             </div>
+            @if (center(); as center) {
+                <div class="page-header-center"><ng-container [ngTemplateOutlet]="center.template" /></div>
+            }
             <div class="page-header-end"><ng-container [ngTemplateOutlet]="end()?.template ?? null" /></div>
         }
     `,
@@ -156,6 +205,9 @@ export class NbPageHeaderComponent implements NbPageHeaderParts {
     /** The line under the title. */
     readonly subtitle = contentChild(NbPageHeaderSubtitleDirective)
 
+    /** What goes in the middle of the header. */
+    readonly center = contentChild(NbPageHeaderCenterDirective)
+
     /** What goes at the header's end. */
     readonly end = contentChild(NbPageHeaderEndDirective)
 
@@ -165,10 +217,10 @@ export class NbPageHeaderComponent implements NbPageHeaderParts {
 }
 
 /**
- * Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle and end,
- * in a bar that takes the room the header leaves it, e.g. beside the app's brand. In a `fixed` header it's a toolbar
- * that stays as the page scrolls, as a desktop app's, which the macOS look lays beside a sidebar that runs to the top;
- * in a `subheader`, beside the sidebar, it scrolls with the page, unless a look keeps it at the top:
+ * Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle, centre
+ * and end, in a bar that takes the room the header leaves it, e.g. beside the app's brand. In a `fixed` header it's a
+ * toolbar that stays as the page scrolls, as a desktop app's, which the macOS look lays beside a sidebar that runs to
+ * the top; in a `subheader`, beside the sidebar, it scrolls with the page, unless a look keeps it at the top:
  *
  * ```html
  * <nb-layout-header fixed>
@@ -185,8 +237,8 @@ export class NbPageHeaderComponent implements NbPageHeaderParts {
  */
 @Component({
     selector: 'nb-page-header-outlet',
-    // The bar: the start, the title and the end, the current page header's templates; nothing without one, so the
-    // layout's header can leave its bar out.
+    // The bar: the start, the title, the centre and the end, the current page header's templates; nothing without one,
+    // so the layout's header can leave its bar out.
     template: `
         @if (parts; as parts) {
             <div class="page-header-start"><ng-container [ngTemplateOutlet]="parts.start()?.template ?? null" /></div>
@@ -196,6 +248,9 @@ export class NbPageHeaderComponent implements NbPageHeaderParts {
                     <div class="page-header-subtitle"><ng-container [ngTemplateOutlet]="subtitle.template" /></div>
                 }
             </div>
+            @if (parts.center(); as center) {
+                <div class="page-header-center"><ng-container [ngTemplateOutlet]="center.template" /></div>
+            }
             <div class="page-header-end"><ng-container [ngTemplateOutlet]="parts.end()?.template ?? null" /></div>
         }
     `,

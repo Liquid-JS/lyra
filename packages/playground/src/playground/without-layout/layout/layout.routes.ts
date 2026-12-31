@@ -59,6 +59,10 @@ export const LAYOUT_ROUTES: Routes = [
             {
                 path: 'theme-change-test.component',
                 loadComponent: () => import('./theme-change-test.component').then((m) => m.ThemeChangeTestComponent)
+            },
+            {
+                path: 'layout-page-header-center.component',
+                loadComponent: () => import('./layout-page-header-center.component').then((m) => m.LayoutPageHeaderCenterComponent)
             }
         ]
     }

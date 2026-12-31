@@ -502,6 +502,63 @@ $footer-tab-bar-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-tab-bar-s
             }
         }
 
+        // A centre part, e.g. a view switcher, is centred on the bar, as a desktop toolbar's centred items are: the
+        // title's side and the end take as much room either side of it, unless the end needs more; the title is cut
+        // short first. A start, e.g. a back button, puts it half the start's width off the middle.
+        &:has(> .page-header-center) {
+            grid-template-columns: auto minmax(0, 1fr) auto minmax(max-content, 1fr);
+
+            > .page-header-title {
+                grid-column: 2;
+            }
+
+            > .page-header-center {
+                grid-column: 3;
+            }
+
+            > .page-header-end {
+                grid-column: 4;
+                justify-content: flex-end;
+            }
+        }
+
+        > .page-header-center {
+            display: flex;
+            align-items: center;
+            gap: nb-theme(page-header-gap);
+            min-width: 0;
+            margin-inline: nb-theme(page-header-gap);
+        }
+
+        // In a look whose title is centred, the centre part takes the title's place, as a phone's title view and GNOME's
+        // title widget do: the title, hidden from sight, stays the page's heading for assistive technologies.
+        @container style(--page-header-title-text-align: center) {
+            // As specific as the rules above, which it comes after.
+            &:has(> .page-header-center):has(> .page-header-title) {
+                grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+
+                > .page-header-title {
+                    position: absolute;
+                    width: 1px;
+                    height: 1px;
+                    margin: -1px;
+                    overflow: hidden;
+                    clip-path: inset(50%);
+                    white-space: nowrap;
+                }
+
+                > .page-header-center {
+                    grid-column: 2;
+                    justify-content: center;
+                    margin-inline: 0;
+                }
+
+                > .page-header-end {
+                    grid-column: 3;
+                }
+            }
+        }
+
         > .page-header-title {
             min-width: 0;
             text-align: nb-theme(page-header-title-text-align);

@@ -177,6 +177,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'layout/layout-sidebar-subheader.component',
     'layout/layout-subheader.component',
     'layout/layout-w-footer.component',
+    'layout/layout-page-header-center.component',
     'list/simple-list-showcase.component',
     'list/users-list-showcase.component',
     'list/list-item-layout.component',

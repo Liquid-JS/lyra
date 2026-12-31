@@ -1,0 +1,29 @@
+<nb-layout>
+    <nb-layout-header>
+        <nb-page-header-outlet />
+    </nb-layout-header>
+
+    <nb-layout-column class="colored-column-basic">
+        <!-- The switcher in the middle of the bar; in a look that centres the title, in the title's place. -->
+        <nb-page-header>
+            <h1 *nbPageHeaderTitle>Album</h1>
+            <p *nbPageHeaderSubtitle>{{ view() === 'photos' ? '48 photos' : '6 albums' }}</p>
+            <nb-button-group segmented
+                size="small"
+                aria-label="Show"
+                *nbPageHeaderCenter
+                [(value)]="view">
+                <button nbButtonToggle
+                    value="photos">Photos</button>
+                <button nbButtonToggle
+                    value="albums">Albums</button>
+            </nb-button-group>
+            <button nbButton
+                ghost
+                type="button"
+                aria-label="Search"
+                *nbPageHeaderEnd><nb-icon icon="search-outline" /></button>
+        </nb-page-header>
+        {{ view() === 'photos' ? 'All photos, newest first.' : 'Albums, by name.' }}
+    </nb-layout-column>
+</nb-layout>

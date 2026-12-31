@@ -1,4 +1,4 @@
-import { Component, signal, ViewEncapsulation } from '@angular/core'
+import { Component, signal, Type, ViewEncapsulation } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter, Router, RouterOutlet } from '@angular/router'
 
@@ -6,6 +6,7 @@ import {
     NbLayoutColumnComponent,
     NbLayoutComponent,
     NbLayoutHeaderComponent,
+    NbPageHeaderCenterDirective,
     NbPageHeaderComponent,
     NbPageHeaderEndDirective,
     NbPageHeaderOutletComponent,
@@ -187,6 +188,82 @@ class SubtitleHostComponent {
     imports: [NbPageHeaderComponent, NbPageHeaderTitleDirective]
 })
 class HeadingHostComponent {}
+
+@Component({
+    template: `
+        <div class="nb-theme-default" style="width: 40rem">
+            <nb-page-header class="at-start">
+                <h1 *nbPageHeaderTitle>Album</h1>
+                <p *nbPageHeaderSubtitle>48 photos</p>
+                <div style="width: 10rem; height: 2rem" *nbPageHeaderCenter>Photos | Albums</div>
+                <button type="button" style="width: 3rem" *nbPageHeaderEnd>Search</button>
+            </nb-page-header>
+            <nb-page-header class="long">
+                <h1 *nbPageHeaderTitle>A title much too long to fit beside the switcher in the middle, which is cut short</h1>
+                <div style="width: 10rem; height: 2rem" *nbPageHeaderCenter>Photos | Albums</div>
+                <button type="button" style="width: 3rem" *nbPageHeaderEnd>Search</button>
+            </nb-page-header>
+            <nb-page-header class="wide-end">
+                <h1 *nbPageHeaderTitle>Album</h1>
+                <div style="width: 10rem; height: 2rem" *nbPageHeaderCenter>Photos | Albums</div>
+                <div style="width: 16rem" *nbPageHeaderEnd>Search, share and more</div>
+            </nb-page-header>
+            <div style="--page-header-title-text-align: center">
+                <nb-page-header class="centred">
+                    <button type="button" style="width: 8rem" *nbPageHeaderStart>Back to projects</button>
+                    <h1 *nbPageHeaderTitle>Album</h1>
+                    <p *nbPageHeaderSubtitle>48 photos</p>
+                    <div style="width: 10rem; height: 2rem" *nbPageHeaderCenter>Photos | Albums</div>
+                </nb-page-header>
+            </div>
+        </div>
+    `,
+    styleUrl: './page-header.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [
+        NbPageHeaderComponent,
+        NbPageHeaderStartDirective,
+        NbPageHeaderTitleDirective,
+        NbPageHeaderSubtitleDirective,
+        NbPageHeaderCenterDirective,
+        NbPageHeaderEndDirective
+    ]
+})
+class CenterHostComponent {}
+
+@Component({
+    template: `
+        <div class="nb-theme-default" style="width: 40rem">
+            <nb-layout>
+                <nb-layout-header>
+                    <nb-page-header-outlet />
+                </nb-layout-header>
+                <nb-layout-column>
+                    <nb-page-header>
+                        <h1 *nbPageHeaderTitle>Album</h1>
+                        @if (center()) {
+                            <div class="switcher" style="width: 10rem; height: 2rem" *nbPageHeaderCenter>Photos | Albums</div>
+                        }
+                    </nb-page-header>
+                </nb-layout-column>
+            </nb-layout>
+        </div>
+    `,
+    styleUrl: './page-header.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [
+        NbLayoutComponent,
+        NbLayoutHeaderComponent,
+        NbLayoutColumnComponent,
+        NbPageHeaderOutletComponent,
+        NbPageHeaderComponent,
+        NbPageHeaderTitleDirective,
+        NbPageHeaderCenterDirective
+    ]
+})
+class CenterOutletHostComponent {
+    readonly center = signal(true)
+}
 
 describe('NbPageHeaderComponent', () => {
     const text = (element: Element | null | undefined) => element?.textContent?.replace(/\s+/g, ' ').trim()
@@ -399,5 +476,98 @@ describe('NbPageHeaderComponent', () => {
         await fixture.whenStable()
         expect(fixture.nativeElement.querySelector('.page-header-subtitle')).toBeNull()
         fixture.destroy()
+    })
+
+    describe('centre', () => {
+        async function create<T>(type: Type<T>) {
+            TestBed.configureTestingModule({ providers: [provideNbTheme(), provideRouter([])] })
+            const fixture = TestBed.createComponent(type)
+            document.body.appendChild(fixture.nativeElement)
+            fixture.detectChanges()
+            await fixture.whenStable()
+            fixture.detectChanges()
+            return fixture
+        }
+
+        const middle = (element: Element) => barCentre(element)
+
+        it('should centre the centre part on the bar, the title at the start and the end at the end', async () => {
+            const fixture = await create(CenterHostComponent)
+            const bar = fixture.nativeElement.querySelector('nb-page-header.at-start') as HTMLElement
+            const center = bar.querySelector('.page-header-center') as HTMLElement
+            const title = bar.querySelector('.page-header-title') as HTMLElement
+            const end = bar.querySelector('.page-header-end button') as HTMLElement
+
+            expect(Math.abs(middle(center) - middle(bar))).toBeLessThanOrEqual(1)
+            expect(title.getBoundingClientRect().left).toBeCloseTo(bar.getBoundingClientRect().left, 0)
+            expect(textCentre(title.querySelector('h1') as Element)).toBeLessThan(middle(center))
+            expect(end.getBoundingClientRect().right).toBeCloseTo(bar.getBoundingClientRect().right, 0)
+            // The gap either side of it.
+            expect(center.getBoundingClientRect().left - title.getBoundingClientRect().right).toBeGreaterThanOrEqual(8)
+            fixture.destroy()
+        })
+
+        it('should cut a long title short and keep the centre part in the middle', async () => {
+            const fixture = await create(CenterHostComponent)
+            const bar = fixture.nativeElement.querySelector('nb-page-header.long') as HTMLElement
+            const center = bar.querySelector('.page-header-center') as HTMLElement
+            const heading = bar.querySelector('h1') as HTMLElement
+
+            expect(heading.scrollWidth).toBeGreaterThan(heading.clientWidth)
+            expect(heading.getBoundingClientRect().right).toBeLessThanOrEqual(center.getBoundingClientRect().left)
+            expect(Math.abs(middle(center) - middle(bar))).toBeLessThanOrEqual(1)
+            fixture.destroy()
+        })
+
+        it('should give way to an end that needs more room than its half', async () => {
+            const fixture = await create(CenterHostComponent)
+            const bar = fixture.nativeElement.querySelector('nb-page-header.wide-end') as HTMLElement
+            const center = bar.querySelector('.page-header-center') as HTMLElement
+            const end = bar.querySelector('.page-header-end') as HTMLElement
+
+            expect(middle(center)).toBeLessThan(middle(bar))
+            expect(center.getBoundingClientRect().right).toBeLessThanOrEqual(end.getBoundingClientRect().left)
+            expect((end.firstElementChild as HTMLElement).getBoundingClientRect().right).toBeCloseTo(bar.getBoundingClientRect().right, 0)
+            fixture.destroy()
+        })
+
+        it('should take a centred title\'s place, the title hidden from sight but still the heading', async () => {
+            const fixture = await create(CenterHostComponent)
+            const bar = fixture.nativeElement.querySelector('nb-page-header.centred') as HTMLElement
+            const center = bar.querySelector('.page-header-center') as HTMLElement
+            const title = bar.querySelector('.page-header-title') as HTMLElement
+            const heading = title.querySelector('h1') as HTMLElement
+
+            // In the middle, a start at only one end as it is.
+            expect(Math.abs(middle(center) - middle(bar))).toBeLessThanOrEqual(1)
+            // The title, with its subtitle, takes no room and shows nothing, but stays in the page's outline.
+            expect(title.getBoundingClientRect().width).toBeLessThanOrEqual(1)
+            expect(getComputedStyle(title).clipPath).toBe('inset(50%)')
+            expect(getComputedStyle(title).position).toBe('absolute')
+            expect(getComputedStyle(heading).display).not.toBe('none')
+            expect(getComputedStyle(heading).visibility).toBe('visible')
+            expect(heading.textContent).toBe('Album')
+            expect(bar.querySelector('.page-header-subtitle')?.textContent).toBe('48 photos')
+            fixture.destroy()
+        })
+
+        it('should show in the layout header\'s outlet, centred, and go with the page\'s part', async () => {
+            const fixture = await create(CenterOutletHostComponent)
+            const outlet = fixture.nativeElement.querySelector('nb-page-header-outlet') as HTMLElement
+            const center = () => outlet.querySelector('.page-header-center')
+
+            expect(center()?.querySelector('.switcher')).not.toBeNull()
+            expect(Math.abs(middle(center() as Element) - middle(outlet))).toBeLessThanOrEqual(1)
+            expect(fixture.nativeElement.querySelector('nb-layout-column .page-header-center')).toBeNull()
+
+            fixture.componentInstance.center.set(false)
+            fixture.detectChanges()
+            await fixture.whenStable()
+            fixture.detectChanges()
+            expect(center()).toBeNull()
+            // The plain bar again: the title, then the end.
+            expect(getComputedStyle(outlet).gridTemplateColumns.split(' ').length).toBe(3)
+            fixture.destroy()
+        })
     })
 })

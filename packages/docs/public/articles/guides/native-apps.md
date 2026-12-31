@@ -219,6 +219,22 @@ A page's title and actions go where the platform has them, a phone's navigation 
 `nb-page-header` in the page and an `nb-page-header-outlet` in the layout's header. A phone's bar centres its title,
 `page-header-title-text-align: center`; a desktop toolbar keeps it at the start.
 
+A page's view switcher, e.g. a segmented control, goes in the middle of the bar with `*nbPageHeaderCenter`. A macOS
+toolbar centres it, as its centred items are, and so does a Windows title bar, as its content is. GNOME's header bar
+and an iOS navigation bar, which centre the title, show it in the title's place, as AdwViewSwitcher and a title view
+are; the title stays the page's heading for screen readers. GNOME's top-level sections stay a route tabset in the
+header, which the look draws as its view switcher.
+
+```html
+<nb-page-header>
+  <h1 *nbPageHeaderTitle>Album</h1>
+  <nb-button-group *nbPageHeaderCenter segmented size="small" aria-label="Show" [(value)]="view">
+    <button nbButtonToggle value="photos">Photos</button>
+    <button nbButtonToggle value="albums">Albums</button>
+  </nb-button-group>
+</nb-page-header>
+```
+
 ### A page's bottom toolbar
 
 iOS toolbars, Material's bottom app bar and GNOME's bottom bars hold a page's actions under its content. Lyra has no
