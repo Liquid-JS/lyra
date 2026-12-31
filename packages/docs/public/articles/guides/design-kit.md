@@ -18,7 +18,7 @@ to start:
 -   **Lyra design kit.sketch**: the kit, for Sketch 2026.3 or later. Save it where you keep your designs, open it, and
     add it as a library in Sketch's Settings › Libraries.
 -   **Lyra design kit.sketchplugin**: the kit's plugin, with **Lyra › Apply theme**, **Check design**, **Mirror for right
-    to left**, **Unwrap starters** and **Update from kit**. Double-click it to install it.
+    to left**, **Unwrap starters**, **Update from kit** and **Swap kit copy**. Double-click it to install it.
 -   **lyra-kit.json**: the map to code, for developers and agents.
 -   **tokens.json**: the default theme's variables as design tokens, in the W3C format, for other tools.
 -   **LICENSE.txt**: the licence.
@@ -405,9 +405,11 @@ libraries apart by their documents' IDs, so a copy made in Finder is the same li
 plugin's `kit-copy.mjs`, which gives the copy an ID of its own, `node "…/Contents/Sketch/kit-copy.mjs" "Lyra design
 kit.sketch" "Lyra design kit Dark.sketch"`, apply your dark theme to the copy over Dark, or a look's dark theme, under a
 name of its own, e.g. Drumroll Dark, and add it as a library too. Give your own colours, e.g. a brand ink, the same
-names in both copies, each copy its scheme's value, as the kit's colours have: a board then switches scheme with its
-library, and `theme-files.mjs --dark` writes both themes in one Sass file for the app, and your colours' dark values
-under the dark theme, as [Design kit in code](docs/guides/design-kit-in-code) shows.
+names in both copies, each copy its scheme's value, as the kit's colours have. Lyra › Swap kit copy then moves the
+selected boards to the other copy, by name: their symbols, the symbols, styles and colours their overrides choose,
+and their styles and colours, or Sketch's Swap Library moves the whole document. `theme-files.mjs --dark` writes both
+themes in one Sass file for the app, and your colours' dark values under the dark theme, as
+[Design kit in code](docs/guides/design-kit-in-code) shows.
 
 The variables a brand changes most:
 

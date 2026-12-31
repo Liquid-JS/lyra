@@ -90,7 +90,16 @@ label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to 
 the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
 Update from kit: `require('…/update.js')({ document: '<path>' })`; a big design's update can outlast the tool's
 timeout too, and `defaults read com.bohemiancoding.sketch3 lyra-update-progress` reads its `phase` meanwhile, then
-when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `helpers.js` has `placeSymbol`, which places a
+when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `swap-library.js` is Lyra ›
+Swap kit copy, which moves boards to another copy of the kit by name, e.g. to the one themed dark:
+`require('…/swap-library.js')({ document: '<path>', boards: ['Settings'], to: '<dark copy path>' })`, `from` for
+what comes from one copy alone, and `copy: '{name} · Dark'` to swap a copy of each board, beside it, instead. It moves
+the boards' symbols, the symbols, styles and colours their overrides choose, their styles, each text keeping its
+alignment, and their colours, the boards' own fill among them. It returns the counts of each, the names the copy
+lacks in `missing`, the design's own symbols and styles, which every board shares, in `ownSymbols` and `ownStyles`,
+and `rawColours`, those not linked to a colour variable, with a `note` on each and on copies built from different
+kit versions; the design's `lyra-swap-result` setting keeps it, and `lyra-swap-progress` says which board it's on.
+Its `helpers.js` has `placeSymbol`, which places a
 symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
 document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
 { 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet, and
