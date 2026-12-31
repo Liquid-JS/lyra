@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import { TYPOGRAPHY, TYPOGRAPHY_COLOURS, iconSymbol, title, typographyTransform, variableName } from '../../docs/src/design-kit-names.ts'
 import type { BoundMeasure, Captured, CapturedNode } from './capture.ts'
 import { COMPONENTS, type ComponentSpec, heldTall, isSized } from './components.ts'
+import { type Band, px, sizedBand, split } from './css-values.ts'
 import type { Binding, Gradient, Kit, KitComponent, KitSymbol, Layer, LayerBindings, LayerStyle, Paint, Shadow, Starter, StyleBinding, StyleBindings, StyleMeasure, TextStyle } from './kit.ts'
 
 /**
@@ -26,32 +27,6 @@ const chosen = Object.keys(COMPONENTS)
 // ---- Reading the captured styles ----
 
 const keyOf = (value: unknown) => JSON.stringify(value)
-
-const px = (value: string | undefined) => (value === undefined || value === 'normal' ? 0 : parseFloat(value))
-
-/** Splits a CSS value at its top-level commas, or spaces. */
-function split(value: string, separator: ',' | ' '): string[] {
-    const parts: string[] = []
-    let depth = 0
-    let current = ''
-    for (const char of value) {
-        if (char === '(') {
-            depth++
-        } else if (char === ')') {
-            depth--
-        }
-        if (char === separator && depth === 0) {
-            parts.push(current.trim())
-            current = ''
-        } else {
-            current += char
-        }
-    }
-    if (current.trim()) {
-        parts.push(current.trim())
-    }
-    return parts.filter(Boolean)
-}
 
 function hex(rgb: string): string | undefined {
     const match = /^rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\s*\)$/.exec(rgb)
@@ -105,13 +80,6 @@ function shadowsOf(value: string | undefined): Shadow[] {
         }
         return [{ x, y, blur, spread, paint, ...(parts.includes('inset') ? { inset: true } : {}) }]
     })
-}
-
-/** A hard-edged gradient band, e.g. a card's accent: a colour up to a length, then transparent. */
-interface Band {
-    side: 'top' | 'bottom' | 'left' | 'right'
-    size: number
-    paint: Paint
 }
 
 /** The captured colour variable of a band's side. */
@@ -298,8 +266,20 @@ function drawingOf(node: CapturedNode, bandSides: ReadonlySet<string> = new Set(
     }
     // Each gradient of a background image is a fill, over the background colour, the first one on top as in CSS;
     // images, e.g. an alpha slider's checkerboard, aren't drawn.
+    // One drawn at a size of its own, not repeated, e.g. a tabset's divider, is a band along its side, or nothing.
     const layers = node.style.backgroundImage && node.style.backgroundImage !== 'none' ? split(node.style.backgroundImage, ',') : []
-    for (const image of layers.map((layer) => backgroundImageOf(layer, node.width, node.height)).reverse()) {
+    const listed = (value: string | undefined, index: number) => {
+        const values = split(value ?? '', ',')
+        return values.length ? values[index % values.length] : undefined
+    }
+    const images = layers.map((layer, index) => {
+        const sized = sizedBand(listed(node.style.backgroundSize, index), listed(node.style.backgroundPosition, index), listed(node.style.backgroundRepeat, index), node.width, node.height)
+        const image = backgroundImageOf(layer, node.width, node.height)
+        // Its colour where it's one, e.g. `linear-gradient(divider 0 0)`: the first stop's.
+        const paint = image.gradient?.stops[0]?.paint ?? image.band?.paint
+        return !sized ? image : sized.band && paint ? { band: { ...sized.band, paint } } : {}
+    })
+    for (const image of images.reverse()) {
         if (image.gradient) {
             style.fills.push(image.gradient)
         }
@@ -1957,8 +1937,8 @@ function draftOf(
             bandLayers.push({
                 name: bandName,
                 kind: 'frame',
-                x: band.side === 'right' ? round(current.width - band.size) : 0,
-                y: band.side === 'bottom' ? round(current.height - band.size) : 0,
+                x: band.side === 'right' ? round(current.width - band.size - (band.offset ?? 0)) : band.side === 'left' ? (band.offset ?? 0) : 0,
+                y: band.side === 'bottom' ? round(current.height - band.size - (band.offset ?? 0)) : band.side === 'top' ? (band.offset ?? 0) : 0,
                 width: horizontal ? round(current.width) : band.size,
                 height: horizontal ? band.size : round(current.height),
                 ...(bandRadius.some(Boolean) ? { radius: bandRadius.map((corner) => Math.min(corner, band.size)) as Layer['radius'] } : {}),
