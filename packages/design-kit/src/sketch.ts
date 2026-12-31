@@ -7,6 +7,7 @@ import { buildSync } from 'esbuild'
 import { TYPOGRAPHY, TYPOGRAPHY_COLOURS, variableName } from '../../docs/src/design-kit-names.ts'
 import { componentData, fingerprintOf } from './component-data.ts'
 import { COMPONENTS } from './components.ts'
+import { drawnAsStarter } from './drawn-as.ts'
 import { lookOfBase } from './look-code.ts'
 import { lookThemes } from './look-themes.ts'
 import { lookSizes, SIZE_DEFAULTS } from './look-sizes.ts'
@@ -238,12 +239,20 @@ function themedSymbols(): Record<string, ThemedSymbol> {
                     }
                 }
             }
+            // The starter it's drawn as, e.g. a toast's primary one: the one whose styles are the symbol's own. Its texts
+            // whose colour is an override, e.g. a toast's title, take that starter's colour, e.g. `toastr-primary-text-color`,
+            // which their text style, e.g. `Toast Title Text/Control Primary`, stands for only at the kit's theme; a text
+            // variable, e.g. `text-basic-color`, is the text style's own.
+            const drawnAs = drawnAsStarter(symbol, component.starters)
             const visit = (layer: Layer) => {
                 if (layer.textStyle) {
                     textStyles.add(layer.textStyle)
                 }
+                const drawn = layer.kind === 'text' && layer.tinted ? drawnAs?.overrides[layer.name] : undefined
                 if (layer.colour) {
                     texts[layer.name] = layer.colour
+                } else if (drawn?.tint && drawn.follows && !/^text-/.test(drawn.follows)) {
+                    texts[layer.name] = { variable: drawn.follows, ...(drawn.tint.variable ? { swatch: drawn.tint.variable } : {}) }
                 }
                 if (layer.layerStyle) {
                     layerStyles.add(layer.layerStyle)
