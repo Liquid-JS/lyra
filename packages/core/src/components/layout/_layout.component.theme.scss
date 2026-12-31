@@ -315,9 +315,33 @@ $footer-tab-bar-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-tab-bar-s
                         }
                     }
 
-                    // A phone's navigation spans the footer.
+                    // A phone's navigation spans the footer. What shows above it on every tab, an `nbTabBarAccessory`,
+                    // stacks on it as a row as wide as it, which the footer's height then counts: the page scrolls
+                    // clear of both, and toasts show above them.
                     > nav:has(nb-route-tabset.appearance-bar) {
                         padding: 0;
+
+                        &:has(> [nbTabBarAccessory]) {
+                            flex-direction: column;
+                            align-items: stretch;
+                        }
+
+                        > [nbTabBarAccessory] {
+                            display: flex;
+                            align-items: center;
+                            gap: 0.75rem;
+                            box-sizing: border-box;
+                            min-height: nb-theme(tab-bar-accessory-min-height);
+                            margin: nb-theme(tab-bar-accessory-margin);
+                            padding: nb-theme(tab-bar-accessory-padding);
+                            border-radius: nb-theme(tab-bar-accessory-border-radius);
+                            border-bottom:
+                                nb-theme(tab-bar-accessory-divider-width) nb-theme(footer-divider-style)
+                                nb-theme(footer-divider-color);
+                            background-color: nb-theme(tab-bar-accessory-background-color);
+                            color: nb-theme(tab-bar-accessory-text-color);
+                            text-decoration: none;
+                        }
                     }
 
                     > nav {

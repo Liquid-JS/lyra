@@ -94,6 +94,15 @@ $nb-mapping: (
     footer-divider-style: divider-style,
     footer-divider-width: divider-width,
     footer-shadow: shadow,
+    // What a phone's fixed footer shows above its tab bar, `nbTabBarAccessory`: a row in the footer's colour, a divider
+    // between it and the bar.
+    tab-bar-accessory-background-color: footer-background-color,
+    tab-bar-accessory-text-color: footer-text-color,
+    tab-bar-accessory-min-height: 3rem,
+    tab-bar-accessory-padding: 0.5rem 1rem,
+    tab-bar-accessory-margin: 0,
+    tab-bar-accessory-border-radius: 0,
+    tab-bar-accessory-divider-width: footer-divider-width,
     layout-background-color: background-basic-color-3,
     layout-text-color: text-basic-color,
     layout-text-font-family: text-paragraph-font-family,

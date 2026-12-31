@@ -10,6 +10,7 @@ import { LayoutSidebarSubheaderComponent } from '../../../../../playground/src/p
 import { LayoutSubheaderComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-subheader.component'
 import { LayoutWFooterComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-w-footer.component'
 import { LayoutPageHeaderCenterComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-page-header-center.component'
+import { LayoutTabBarAccessoryComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-tab-bar-accessory.component'
 import { LayoutAdaptiveComponent } from '../../../../../playground/src/playground/without-layout/layout/layout-adaptive.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 import { provideExampleLayout } from '../example-layout'
@@ -49,6 +50,9 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         @case ('layout/layout-page-header-center.component') {
           <nb-layout-page-header-center />
         }
+        @case ('layout/layout-tab-bar-accessory.component') {
+          <nb-layout-tab-bar-accessory />
+        }
       }
     </ng-container>
   `,
@@ -63,7 +67,8 @@ import { NgdExampleRouterDirective, withComponents } from '../example-router'
         LayoutSidebarSubheaderComponent,
         LayoutSubheaderComponent,
         LayoutWFooterComponent,
-        LayoutPageHeaderCenterComponent
+        LayoutPageHeaderCenterComponent,
+        LayoutTabBarAccessoryComponent
     ]
 })
 export class NgdLayoutExamplesComponent {

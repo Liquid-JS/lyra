@@ -1,0 +1,31 @@
+<nb-layout>
+    <nb-layout-column class="colored-column-basic">
+        <button nbButton
+            size="small"
+            type="button"
+            (click)="walking.set(!walking())">{{ walking() ? 'End the walk' : 'Start a walk' }}</button>
+        <nb-list>
+            @for (place of places; track place) {
+            <nb-list-item>{{ place }}</nb-list-item>
+            }
+        </nb-list>
+    </nb-layout-column>
+
+    <nb-layout-footer fixed>
+        <!-- Shown above the tab bar on every tab while a walk is on. -->
+        @if (walking()) {
+        <a class="walk"
+            nbTabBarAccessory
+            routerLink="."
+            [queryParams]="{ tab: 'walk' }"
+            aria-label="Back to your walk">
+            <nb-icon icon="navigation-2-outline" />
+            <span class="text">Turn 4 · in 120 m<span class="cue">Left onto Park Lane</span></span>
+            <span class="eta">In by 10:40</span>
+        </a>
+        }
+        <nb-route-tabset appearance="bar"
+            outlet="false"
+            [tabs]="tabs" />
+    </nb-layout-footer>
+</nb-layout>

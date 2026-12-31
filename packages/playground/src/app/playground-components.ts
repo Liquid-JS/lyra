@@ -3250,6 +3250,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/layout/layout-page-header-center.component',
                 component: 'LayoutPageHeaderCenterComponent',
                 name: 'Layout Page Header Center'
+            },
+            {
+                path: 'layout-tab-bar-accessory.component',
+                link: '/layout/layout-tab-bar-accessory.component',
+                component: 'LayoutTabBarAccessoryComponent',
+                name: 'Layout Tab Bar Accessory'
             }
         ]
     },

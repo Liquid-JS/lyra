@@ -627,9 +627,12 @@ export class NbLayoutHeaderComponent {
  * </nb-layout-footer>
  * ```
  *
+ * A bar shown above a phone's tab bar on every tab, e.g. a song in progress, is an `nbTabBarAccessory` before the tab
+ * bar in the footer, which stacks the two.
+ *
  * A fixed footer's height is `--nb-layout-footer-height` on the layout, for what the page fixes above it, e.g. a
  * booking bar over a phone's tab bar: `bottom: var(--nb-layout-footer-height, 0px)`. It follows the footer's size, and
- * goes with the footer.
+ * goes with the footer. Toasts at the bottom of the screen show above it.
  *
  * @styles
  *

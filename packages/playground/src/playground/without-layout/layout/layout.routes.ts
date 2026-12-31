@@ -63,6 +63,10 @@ export const LAYOUT_ROUTES: Routes = [
             {
                 path: 'layout-page-header-center.component',
                 loadComponent: () => import('./layout-page-header-center.component').then((m) => m.LayoutPageHeaderCenterComponent)
+            },
+            {
+                path: 'layout-tab-bar-accessory.component',
+                loadComponent: () => import('./layout-tab-bar-accessory.component').then((m) => m.LayoutTabBarAccessoryComponent)
             }
         ]
     }
