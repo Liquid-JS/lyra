@@ -35,6 +35,10 @@ import {
       <textarea nbInput aria-label="Note"></textarea>
       <span nbSuffix class="icon-box"></span>
     </nb-form-field>
+    <nb-form-field class="hint">
+      <input nbInput />
+      <kbd nbSuffix [hidden]="hintHidden()">Ctrl+K</kbd>
+    </nb-form-field>
     </div>
   `,
     styleUrl: './form-field.component.spec.scss',
@@ -46,6 +50,7 @@ import {
 class FormFieldHostComponent {
     readonly unit = signal('deg')
     readonly showUnit = signal(true)
+    readonly hintHidden = signal(true)
 }
 
 describe('NbFormFieldComponent', () => {
@@ -123,6 +128,29 @@ describe('NbFormFieldComponent', () => {
         expect(field('text').style.getPropertyValue('--nb-form-field-suffix-width')).toBe('')
         expect(parseFloat(getComputedStyle(input('text')).paddingInlineEnd)).toBe(
             parseFloat(getComputedStyle(input('text')).paddingInlineStart)
+        )
+    })
+
+    // E.g. a shortcut hint where shortcuts don't show: the field kept its room, cutting the text off early.
+    it('should keep no room for an addon whose content is all hidden', () => {
+        expect(getComputedStyle(addon('hint')).display).toBe('none')
+        expect(parseFloat(getComputedStyle(input('hint')).paddingInlineEnd)).toBe(
+            parseFloat(getComputedStyle(input('hint')).paddingInlineStart)
+        )
+    })
+
+    it('should make room for the addon when its content shows, and drop it when hidden again', async () => {
+        fixture.componentInstance.hintHidden.set(false)
+        await render()
+
+        expect(width(addon('hint'))).toBeGreaterThan(0)
+        expect(parseFloat(getComputedStyle(input('hint')).paddingInlineEnd)).toBeCloseTo(width(addon('hint')), 1)
+
+        fixture.componentInstance.hintHidden.set(true)
+        await render()
+
+        expect(parseFloat(getComputedStyle(input('hint')).paddingInlineEnd)).toBe(
+            parseFloat(getComputedStyle(input('hint')).paddingInlineStart)
         )
     })
 })

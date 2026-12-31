@@ -16,6 +16,11 @@
         align-items: center;
         z-index: 1;
 
+        // Not drawn while all its content is hidden, e.g. a shortcut hint where shortcuts don't show.
+        &:not(:has(> :not([hidden]))) {
+            display: none;
+        }
+
         &-disabled {
             color: nb-theme(form-field-addon-disabled-text-color);
         }

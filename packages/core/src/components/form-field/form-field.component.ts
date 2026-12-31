@@ -10,7 +10,9 @@ import {
     inject,
     NgZone,
     Signal,
-    viewChild
+    signal,
+    viewChild,
+    WritableSignal
 } from '@angular/core'
 
 import { enableTransitionsAfterRender } from '../shared/transition'
@@ -132,6 +134,11 @@ export class NbFormFieldComponent implements AfterContentChecked {
     readonly shouldShowPrefix = computed(() => this.getFormControlConfig().supportsPrefix && !!this.prefix().length)
     readonly shouldShowSuffix = computed(() => this.getFormControlConfig().supportsSuffix && !!this.suffix().length)
 
+    // Whether the prefix's or suffix's content is all hidden, e.g. a shortcut hint where shortcuts don't show: the
+    // control then keeps no room for it.
+    protected readonly prefixEmpty = signal(false)
+    protected readonly suffixEmpty = signal(false)
+
     readonly prefixClasses = computed(() => this.getAddonClasses('prefix', this.formControlState()))
     readonly suffixClasses = computed(() => this.getAddonClasses('suffix', this.formControlState()))
 
@@ -139,12 +146,12 @@ export class NbFormFieldComponent implements AfterContentChecked {
     protected readonly suffixElement = viewChild<ElementRef<HTMLElement>>('suffixAddon')
     protected readonly zone = inject(NgZone)
     protected resizeObserver?: ResizeObserver
-    protected readonly addonProperties = new Map<Element, string>()
+    protected readonly addonProperties = new Map<Element, { property: string, empty: WritableSignal<boolean> }>()
 
     constructor() {
         enableTransitionsAfterRender(this.elementRef.nativeElement)
-        this.observeAddonWidth(this.prefixElement, '--nb-form-field-prefix-width')
-        this.observeAddonWidth(this.suffixElement, '--nb-form-field-suffix-width')
+        this.observeAddonWidth(this.prefixElement, '--nb-form-field-prefix-width', this.prefixEmpty)
+        this.observeAddonWidth(this.suffixElement, '--nb-form-field-suffix-width', this.suffixEmpty)
         inject(DestroyRef).onDestroy(() => this.resizeObserver?.disconnect())
     }
 
@@ -175,23 +182,30 @@ export class NbFormFieldComponent implements AfterContentChecked {
     }
 
     // The control is padded by the addon's width, which the theme uses as a fallback until it's measured.
-    protected observeAddonWidth(addon: Signal<ElementRef<HTMLElement> | undefined>, property: string) {
+    protected observeAddonWidth(addon: Signal<ElementRef<HTMLElement> | undefined>, property: string, empty: WritableSignal<boolean>) {
         afterRenderEffect((onCleanup) => {
             const element = addon()?.nativeElement
             if (!element || typeof ResizeObserver === 'undefined') {
                 return
             }
             const host: HTMLElement = this.elementRef.nativeElement
+            // An addon whose content is all hidden isn't drawn (see the theme), and a resize observer doesn't report an
+            // element that starts with no size.
+            empty.set(!element.getClientRects().length)
             this.zone.runOutsideAngular(() => {
                 this.resizeObserver ??= new ResizeObserver((entries) => {
                     for (const entry of entries) {
-                        const name = this.addonProperties.get(entry.target)
-                        if (name) {
-                            host.style.setProperty(name, `${entry.borderBoxSize[0].inlineSize}px`)
+                        const observed = this.addonProperties.get(entry.target)
+                        if (observed) {
+                            const width = entry.borderBoxSize[0].inlineSize
+                            if (width) {
+                                host.style.setProperty(observed.property, `${width}px`)
+                            }
+                            observed.empty.set(!width)
                         }
                     }
                 })
-                this.addonProperties.set(element, property)
+                this.addonProperties.set(element, { property, empty })
                 this.resizeObserver.observe(element)
             })
             onCleanup(() => {
