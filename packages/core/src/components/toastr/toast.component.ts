@@ -16,6 +16,7 @@ import { NbStatusService } from '../../services/status.service'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
+import { injectNbCloseIcon } from '../component-defaults'
 import { NbButtonComponent } from '../button/button.component'
 import type { NbToastRef } from './toastr.service'
 import { NbToast, NbToastAction } from './model'
@@ -133,6 +134,8 @@ declare const $localize: NbLocalize
     }
 })
 export class NbToastComponent implements OnInit, OnDestroy {
+    // A look's close icon, if it gives one.
+    protected readonly closeIcon = injectNbCloseIcon()
     protected readonly texts = injectNbTexts('toastr', () => ({
         close: $localize`:@@nb.toastr.close:Close`
     }))

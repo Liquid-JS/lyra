@@ -65,6 +65,11 @@ export interface NbComponentDefaults extends NbControlDefaults {
      * item's icon is drawn as the others are.
      */
     selectedIconStyle?: NbIconStyle
+    /**
+     * The icon of the close buttons an alert and a toast draw, e.g. a platform's own; Lyra's `close-outline` unless
+     * set.
+     */
+    closeIcon?: string | NbIconConfig
     /** `nbButton`, and `nbButtonToggle` outside a group (which has no `hero` appearance). */
     button?: NbControlDefaults & { appearance?: NbButtonAppearance }
     buttonGroup?: NbControlDefaults & { appearance?: NbButtonToggleAppearance }
@@ -110,7 +115,7 @@ export interface NbComponentDefaults extends NbControlDefaults {
 /** The types `NbComponentDefaults` has defaults for. */
 export type NbComponentDefaultsType = Exclude<
     keyof NbComponentDefaults,
-    keyof NbControlDefaults | 'appearance' | 'iconStyle' | 'selectedIconStyle'
+    keyof NbControlDefaults | 'appearance' | 'iconStyle' | 'selectedIconStyle' | 'closeIcon'
 >
 
 // The types the controls' shape and size apply to.
@@ -226,6 +231,12 @@ export function injectNbIconStyle(): Signal<NbIconStyle | undefined> {
 export function injectNbSelectedIconStyle(): Signal<NbIconStyle | undefined> {
     const defaults = injectDefaults()
     return computed(() => defaults().selectedIconStyle)
+}
+
+/** The icon of the close buttons Lyra draws: the defaults' `closeIcon`, or Lyra's own, as a signal. */
+export function injectNbCloseIcon(): Signal<string | NbIconConfig> {
+    const defaults = injectDefaults()
+    return computed(() => defaults().closeIcon ?? { icon: 'close-outline', pack: 'essentials' })
 }
 
 function mergeDefaults(parent: NbComponentDefaults, child: NbComponentDefaults): NbComponentDefaults {

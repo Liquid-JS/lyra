@@ -2,7 +2,7 @@ import { Component, computed, input, linkedSignal, output } from '@angular/core'
 import { NbButtonComponent } from '../button/button.component'
 import { NbIconComponent, NbIconConfig } from '../icon/icon.component'
 
-import { injectNbDefaults } from '../component-defaults'
+import { injectNbCloseIcon, injectNbDefaults } from '../component-defaults'
 import { NbComponentSize } from '../component-size'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
@@ -39,7 +39,8 @@ declare const $localize: NbLocalize
  *
  * ### Usage
  *
- * Alert could additionally have a `close` button when `closable` property is set:
+ * Alert could additionally have a `close` button when `closable` property is set, its icon the components' defaults'
+ * `closeIcon`, e.g. a platform look's:
  * ```html
  * <nb-alert status="success" closable (close)="onClose()">
  *   You have been successfully authenticated!
@@ -231,6 +232,8 @@ export class NbAlertComponent {
     // The app's defaults for this type, which the inputs below start from.
     protected readonly nbDefaults = injectNbDefaults('alert')
 
+    // A look's close icon, if it gives one.
+    protected readonly closeIcon = injectNbCloseIcon()
     protected readonly texts = injectNbTexts('alert', () => ({
         close: $localize`:@@nb.alert.close:Close`
     }))

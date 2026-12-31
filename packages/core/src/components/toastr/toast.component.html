@@ -37,7 +37,6 @@
     [status]="closeStatus()"
     [attr.aria-label]="toast().config.closeButtonLabel ?? texts().close"
     (click)="onCloseClick($event)">
-    <nb-icon icon="close-outline"
-        pack="essentials" />
+    <nb-icon [config]="closeIcon()" />
 </button>
 }

@@ -21,7 +21,6 @@
     [status]="closeStatus()"
     [attr.aria-label]="texts().close"
     (click)="onClose()">
-    <nb-icon icon="close-outline"
-        pack="essentials" />
+    <nb-icon [config]="closeIcon()" />
 </button>
 }

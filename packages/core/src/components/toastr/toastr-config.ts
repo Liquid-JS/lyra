@@ -42,8 +42,9 @@ export class NbToastrConfig {
      */
     destroyByClick = true
     /**
-     * Renders a close button in the top-end corner of the toast that destroys it.
-     * */
+     * Renders a close button in the top-end corner of the toast that destroys it, its icon the components' defaults'
+     * `closeIcon`, e.g. a platform look's.
+     */
     closeButton = false
     /**
      * Accessible label of the close button; the `toastr` text of `NbTextsService` by default.
