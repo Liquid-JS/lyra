@@ -214,7 +214,7 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     document ID, which each copy `kit-copy.mjs` makes has of its own. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
     few seconds later, as Sketch reads a changed library again after a moment: if nothing updated, run it again. It
     syncs the kit's symbols, whose layers carry its looks, and the colour variables your own layers use, e.g. a
-    backdrop's. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
+    backdrop's, in their fills, borders, texts and shadows, and in instances' colour overrides. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
     the active app, not behind a terminal, and the Mac's screen unlocked: it brings the design's window forward, gives
     a style it couldn't sync another copy of it that's up to date where the design has one, and counts those that still
     differ from the kit's in `stylesFromMenu`. Bring Sketch to the front, `osascript -e 'tell application "Sketch" to

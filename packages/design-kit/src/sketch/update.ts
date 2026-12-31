@@ -1,6 +1,7 @@
 import sketch = require('sketch')
 
 import type { UpdateOptions } from '../kit.ts'
+import { type ColourUse, refreshColourUses } from './colour-uses.ts'
 import { childrenOf, documentName, fileFormatOf, openDocument } from './document.ts'
 
 /**
@@ -260,11 +261,10 @@ function textLookOf(doc: sketch.Document, shared: sketch.SharedStyle): string {
 /**
  * The kit's colour variables the design's own layers use, e.g. a backdrop's `Effect/Backdrop`: Sketch brings a
  * library's new colours in through Library Updates only, and a layer keeps a variable's old colour until it's given
- * the variable again. Each takes its library's colour, and is given again where it changed. Returns how many layers
- * changed.
+ * the variable again. Each takes its library's colour, and is given again where it changed: in fills and borders,
+ * texts, shadows and inner shadows, and instances' colour overrides. Returns how many layers changed.
  */
 function updateColours(doc: sketch.Document): number {
-    const paintsOf = (layer: sketch.Layer) => (layer.style ? [...layer.style.fills, ...layer.style.borders] : [])
     const layers = new Array<sketch.Layer>()
     const collect = (layer: sketch.Layer) => {
         // A symbol from the kit has its colours with it.
@@ -275,25 +275,49 @@ function updateColours(doc: sketch.Document): number {
         childrenOf(layer).forEach(collect)
     }
     doc.pages.forEach((page) => childrenOf(page).forEach(collect))
+    // Each layer's uses of colour variables; shadows are given back to the style, which hands out copies.
+    const usesOf = (layer: sketch.Layer): Array<ColourUse<sketch.Swatch>> => {
+        const style = layer.style
+        const paints = style ? [...style.fills, ...style.borders].map((paint) => ({ swatch: paint.swatch, color: paint.color, give: (swatch: sketch.Swatch) => (paint.swatch = swatch) })) : []
+        const text =
+            style && layer.type === 'Text'
+                ? [{
+                    swatch: style.textSwatch,
+                    color: style.textColor,
+                    give: (swatch: sketch.Swatch) => {
+                        style.textColor = swatch.color
+                        style.textSwatch = swatch
+                    }
+                }]
+                : []
+        const shadows = (['shadows', 'innerShadows'] as const).flatMap((property) => {
+            const list = style?.[property] ?? []
+            return list.map((shadow) => ({
+                swatch: shadow.swatch,
+                color: shadow.color,
+                give: (swatch: sketch.Swatch) => {
+                    shadow.swatch = swatch
+                    if (style) {
+                        style[property] = list
+                    }
+                }
+            }))
+        })
+        const overrides =
+            layer.type === 'SymbolInstance'
+                ? (layer as sketch.SymbolInstance).overrides
+                    .filter((override) => !override.isDefault && override.swatchValue)
+                    .map((override) => ({ swatch: override.swatchValue, color: override.value, give: (swatch: sketch.Swatch) => (override.swatchValue = swatch) }))
+                : []
+        return [...paints, ...text, ...shadows, ...overrides]
+    }
+    const uses = layers.map((layer) => usesOf(layer))
     const synced = new Map<string, sketch.Swatch>()
-    for (const paint of layers.flatMap(paintsOf)) {
-        const swatch = paint.swatch
+    for (const swatch of uses.flat().map((use) => use.swatch)) {
         if (swatch && !synced.has(swatch.id) && swatch.getLibrary()) {
             synced.set(swatch.id, swatch)
             swatch.syncWithLibrary()
         }
     }
-    let changed = 0
-    for (const layer of layers) {
-        let given = false
-        for (const paint of paintsOf(layer)) {
-            const swatch = paint.swatch && synced.get(paint.swatch.id)
-            if (swatch && String(paint.color).toLowerCase() !== String(swatch.color).toLowerCase()) {
-                paint.swatch = swatch
-                given = true
-            }
-        }
-        changed += given ? 1 : 0
-    }
-    return changed
+    return uses.filter((each) => refreshColourUses(each, (swatch) => synced.get(swatch.id)) > 0).length
 }
