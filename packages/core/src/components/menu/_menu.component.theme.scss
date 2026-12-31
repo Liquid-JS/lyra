@@ -97,8 +97,9 @@ $-disabled-icon: (
                 }
             }
 
+            // The selected item keeps its colours under the pointer, so the pointer never hides which one it is.
             @include nb-hover {
-                a:hover {
+                a:not(.selected):hover {
                     color: nb-theme(menu-item-hover-text-color);
                     cursor: nb-theme(menu-item-hover-cursor);
 
@@ -115,7 +116,7 @@ $-disabled-icon: (
                 }
 
                 @include nb-hover {
-                    &:hover {
+                    &:not(.selected):hover {
                         background-color: nb-theme(menu-item-hover-background-color);
                     }
                 }

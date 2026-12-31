@@ -515,9 +515,10 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * With `autoCollapse`, opening a submenu closes the others:
  * @stacked-example(Autocollapse Menu, menu/menu-autocollapse.component)
  *
- * The parents of the selected item show as selected too. With `highlightParents` set to `false`, only the item does,
- * and a parent while its closed submenu hides the item. An item with `collapsible: false` always shows its children,
- * without a toggle, e.g. the sections of the page it links to:
+ * The selected item keeps its colours under the pointer; in a submenu, the `menu-submenu-item-selected-hover-*`
+ * variables can change them. The parents of the selected item show as selected too. With `highlightParents` set to
+ * `false`, only the item does, and a parent while its closed submenu hides the item. An item with `collapsible: false`
+ * always shows its children, without a toggle, e.g. the sections of the page it links to:
  * ```html
  * <nb-menu [items]="[{ title: 'Guide', link: '/guide', collapsible: false, children: sections }]"
  *          [highlightParents]="false" />

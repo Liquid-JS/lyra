@@ -1,0 +1,28 @@
+// The default theme's menu styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "menu.component.theme" as menu;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include menu.nb-menu-theme;
+}
+
+// Colours apart, on the theme's element, so the submenu's colours that follow them do too; and no transitions, so a
+// read shows the final colours.
+.nb-theme-default.selected-hover {
+    --menu-item-selected-background-color: rgb(0, 0, 255);
+    --menu-item-selected-text-color: rgb(255, 255, 255);
+    --menu-item-icon-selected-color: rgb(255, 255, 0);
+    --menu-item-hover-background-color: rgb(255, 0, 0);
+    --menu-item-hover-text-color: rgb(0, 128, 0);
+    --menu-item-icon-hover-color: rgb(0, 128, 0);
+
+    .menu-item a,
+    .menu-item a .menu-icon,
+    .menu-item .menu-items .menu-item a,
+    .menu-item .menu-items .menu-item a .menu-icon {
+        transition: none;
+    }
+}
