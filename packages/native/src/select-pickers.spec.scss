@@ -1,0 +1,13 @@
+// The iOS look's light theme with its structure CSS, over Lyra's default theme, for selects in list rows.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-native/styles/ios";
+
+$nb-themes: nb-register-theme(ios.nb-ios-theme(), ios, default);
+
+@include nb-install {
+    @include globals.nb-theme-global((list, select, icon));
+}
+
+@include ios.nb-ios-look;

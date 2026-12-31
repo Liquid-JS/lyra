@@ -1,0 +1,56 @@
+// Lyra's and every look's themes, light and dark, with the looks' structure CSS, for selects, tag lists and inputs.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-native/styles/android";
+@use "@liquid-js/lyr-native/styles/gnome";
+@use "@liquid-js/lyr-native/styles/ios";
+@use "@liquid-js/lyr-native/styles/kde";
+@use "@liquid-js/lyr-native/styles/macos";
+@use "@liquid-js/lyr-native/styles/windows";
+
+$nb-themes: nb-register-theme(android.nb-android-theme(), android, default);
+$nb-themes: nb-register-theme(android.nb-android-theme((), dark), android-dark, dark);
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme(), gnome, default);
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme((), dark), gnome-dark, dark);
+$nb-themes: nb-register-theme(ios.nb-ios-theme(), ios, default);
+$nb-themes: nb-register-theme(ios.nb-ios-theme((), dark), ios-dark, dark);
+$nb-themes: nb-register-theme(kde.nb-kde-theme(), kde, default);
+$nb-themes: nb-register-theme(kde.nb-kde-theme((), dark), kde-dark, dark);
+$nb-themes: nb-register-theme(macos.nb-macos-theme(), macos, default);
+$nb-themes: nb-register-theme(macos.nb-macos-theme((), dark), macos-dark, dark);
+$nb-themes: nb-register-theme(windows.nb-windows-theme(), windows, default);
+$nb-themes: nb-register-theme(windows.nb-windows-theme((), dark), windows-dark, dark);
+
+@include nb-install {
+    @include globals.nb-theme-global((tag, select, input));
+
+    // The theme's cards, under the fields and tags.
+    .surface {
+        background-color: nb-theme(background-basic-color-1);
+    }
+}
+
+@include android.nb-android-look;
+@include gnome.nb-gnome-look;
+@include ios.nb-ios-look;
+@include kde.nb-kde-look;
+@include macos.nb-macos-look;
+@include windows.nb-windows-look;
+
+// One width, room for two tags on a row.
+.surface nb-select,
+.surface nb-tag-list {
+    width: 24rem;
+    max-width: none;
+}
+
+.surface > * > * {
+    margin-block-end: 0.5rem;
+}
+
+// States show at once, so a style read right after the pointer moves is the state's.
+* {
+    transition: none !important;
+}

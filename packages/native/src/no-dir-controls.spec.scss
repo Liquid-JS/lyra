@@ -1,0 +1,12 @@
+// Lyra's default theme alone, for checkboxes, radios and switches on a page without a `dir` attribute.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+
+@include nb-install {
+    @include globals.nb-theme-global((checkbox, radio, toggle));
+}
+
+* {
+    transition: none !important;
+}

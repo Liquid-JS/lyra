@@ -1,0 +1,15 @@
+// The Android look's light and dark themes with its structure CSS, for a part of a page in the other scheme.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-core/styles/themes/dark";
+@use "@liquid-js/lyr-native/styles/android";
+
+$nb-themes: nb-register-theme(android.nb-android-theme(), android, default);
+$nb-themes: nb-register-theme(android.nb-android-theme((), dark), android-dark, dark);
+
+@include nb-install {
+    @include globals.nb-theme-global((card));
+}
+
+@include android.nb-android-look;

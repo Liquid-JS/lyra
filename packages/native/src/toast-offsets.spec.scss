@@ -1,0 +1,16 @@
+// The GNOME and KDE looks' light themes with their structure CSS, for the toasts at the bottom centre.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-native/styles/gnome";
+@use "@liquid-js/lyr-native/styles/kde";
+
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme(), gnome, default);
+$nb-themes: nb-register-theme(kde.nb-kde-theme(), kde, default);
+
+@include nb-install {
+    @include globals.nb-theme-global((toast, button, overlay));
+}
+
+@include gnome.nb-gnome-look;
+@include kde.nb-kde-look;

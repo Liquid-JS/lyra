@@ -1,0 +1,34 @@
+// Every look's light theme with its structure CSS, over Lyra's default theme, which has no look, for fields with prefixes, suffixes and spin buttons.
+@use "@liquid-js/lyr-core/styles/theming" as *;
+@use "@liquid-js/lyr-core/styles/globals" as globals;
+@use "@liquid-js/lyr-core/styles/themes/default";
+@use "@liquid-js/lyr-native/styles/android";
+@use "@liquid-js/lyr-native/styles/gnome";
+@use "@liquid-js/lyr-native/styles/ios";
+@use "@liquid-js/lyr-native/styles/kde";
+@use "@liquid-js/lyr-native/styles/macos";
+@use "@liquid-js/lyr-native/styles/windows";
+
+$nb-themes: nb-register-theme(android.nb-android-theme(), android, default);
+$nb-themes: nb-register-theme(gnome.nb-gnome-theme(), gnome, default);
+$nb-themes: nb-register-theme(ios.nb-ios-theme(), ios, default);
+$nb-themes: nb-register-theme(kde.nb-kde-theme(), kde, default);
+$nb-themes: nb-register-theme(macos.nb-macos-theme(), macos, default);
+$nb-themes: nb-register-theme(windows.nb-windows-theme(), windows, default);
+
+@include nb-install {
+    @include globals.nb-theme-global((input, form-field, spin-buttons, button));
+}
+
+@include android.nb-android-look;
+@include gnome.nb-gnome-look;
+@include ios.nb-ios-look;
+@include kde.nb-kde-look;
+@include macos.nb-macos-look;
+@include windows.nb-windows-look;
+
+// States show at once, so a style read right after the pointer moves is the state's.
+nb-form-field,
+nb-form-field * {
+    transition: none !important;
+}
