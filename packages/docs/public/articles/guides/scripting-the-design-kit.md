@@ -126,7 +126,9 @@ can be the end of the layers' way where one override alone ends so, e.g. `'Label
 starter's `Checkbox/Medium/Checked/Label Text`, whichever look it has. `text` sets the text of an instance with
 one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`; one with more,
 e.g. a current stepper step's index and label, takes the end of a path, `'Label Text stringValue'`. A component's
-layer names are its `parts` in `lyra-kit.json`. It lists what it couldn't find, and the
+layer names are its `parts` in `lyra-kit.json`. A part a design shows or hides takes `true` or `false`, e.g.
+`'Label isVisible': false` for a checkbox without a label, which code names with an `aria-label`, or
+`'Title Text isVisible': true` for an alert's title. It lists what it couldn't find, and the
 overrides there are. It lays the instance out as its new texts and symbols need and returns its `frame`, e.g. a
 button's width after a longer label, as `placeSymbol` does: place what's beside it from that. An override set
 through Sketch's API, `override.value = …`, leaves the frame as it was until Sketch lays it out later, so a size read

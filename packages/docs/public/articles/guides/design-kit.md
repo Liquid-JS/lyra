@@ -99,7 +99,9 @@ change it in its overrides:
     `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon placed on its own is drawn in
     `Text/Basic`: the colour of its one layer, `Icon`, is an override, any colour variable, e.g. `Text/Primary/Default`,
     as an `<nb-icon>` takes the colour of the text around it; in a script, `setOverrides`' `'Icon color:fill-0':
-    'Text/Primary/Default'`.
+    'Text/Primary/Default'`. A checkbox, radio or toggle without a label, e.g. one in a table's row, hides its `Label`
+    in its overrides, which takes the room around the label with it; code names it with an `aria-label`, which the
+    check asks for.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -138,8 +140,15 @@ of their sample content, for how they look: draw your own content in the kit's t
 for its toolbar, which code shows as `nb-markdown-editor` with a form control. An alert as tall as its text is `Alert/Auto/<Appearance>/Plain` or `/Closable`, as the starters,
 `Alert/<Appearance>/<Status>`, are, a file
 drop as wide as its container `File Drop/…/Full Width`, and a horizontal stepper on a phone `Stepper/Horizontal/Phone/Step <n>`,
-which shows the current step's label alone. An input with an icon before or after its text, e.g. a search's magnifier, is `Form Field/…/Prefix`, `/Suffix` or
-`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A field without a hint is `Field/…/Plain`, as code gives it no
+which shows the current step's label alone. An alert's `Icon`, `Title Text` and `Actions` are hidden in its symbols:
+show those you need in its overrides, as code shows its `icon`, `<nb-alert-title>` and `<nb-alert-actions>`. `Actions`
+holds a small ghost button to retitle or swap, and a closable alert puts it on a line of its own under its text. A
+tooltip's `Shortcut`, hidden until you show it, ends its text with its host's shortcut in parentheses, e.g. `Bold
+(⌘B)`, as code shows its host's `nbKeys` where shortcuts show: its `Shortcut Text` starts with the space before them. An input with an icon before or after its text is `Form Field/…/Prefix`, `/Suffix` or
+`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A search field in place, e.g. in a toolbar, is `Search/Field`,
+`nb-search type="field"` in code; the strip a search bar opens under the header is `Search/Bar`, its field in the
+middle as you widen it, or `Search/Bar/Phone`, whose field takes its width, placed under the `Layout Header`, and its
+button in the header a ghost `Icon Button` with `search-outline`. A field without a hint is `Field/…/Plain`, as code gives it no
 room for one, and a field with a textarea is `Field/…/Textarea`; a required field is
 `Field/…/Required` in every state, as the app marks its label throughout; a form that marks none of its fields, e.g.
 one where every field is needed, draws them all `Optional` and says so in the hand-over, as the app then leaves the
@@ -227,7 +236,12 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     `Child`, `Badge` and `Group`, each also `Selected`; `Icon` and `Text` also `…/Danger`, an item in the `danger`
     status, e.g. Delete. Starters show them at rest, hovered and selected. A context menu's rows, e.g. a phone's open
     menu's, are `Context Menu Item/Text/…` or `/Icon/…`, plain or `…/Danger/…`, `Default`, `Hover` or `Selected`, the
-    last one `…/Last`, without a divider below it.
+    last one `…/Last`, without a divider below it. A row's shortcut is its `Shortcut`, hidden until you show it, whose
+    `Shortcut Text` takes the keys, e.g. Ctrl+E, as code shows an item's `keys` or `shortcut`. Code makes a menu as wide
+    as its widest item, while the kit's rows keep the width they're drawn at, so widen the menu where a title and its
+    shortcut need more room. `Context Menu Item/Divider` is a line between groups of rows, the row above it `…/Last`. A
+    `Menu Item/Badge`'s badge is a `Badge`: give its `Body` another status's style, e.g. `Badge/Success`, and its `Text`
+    that status's colour, e.g. `Text/Control/Success`.
 -   **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
     code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
 -   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Selected` look; a `Tabset`'s tabs
@@ -303,7 +317,12 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     plugins, so draw what the data needs. The `Chart` symbol shows Lyra's charts as Chart.js draws them, in shapes and texts, in the kit's own theme.
 -   **Dialogs**: `Dialog` is the one `NbDialogService.confirm()` opens, with a title, a message and its two buttons. For
     other content, a card on a layer filled with `Effect/Backdrop`, over the screen: in code, a component of your own
-    that `open()` opens.
+    that `open()` opens. A sheet along a phone's bottom is `Sheet`, `sheet: true` in code: place it at the screen's
+    bottom, as wide as the screen and as tall as the height it rests at, its `sheetDetents`, and draw your content over
+    it, below its handle, as on a card, e.g. a `Card Header` and a frame padded as a `Card Body`. A sheet resizes to any
+    height, so draw one screen for each height it rests at. Its `Handle`, shown, is the one a sheet that rests at two or
+    more heights has, or `sheetHandle: true`: hide it for a sheet without. Under a sheet that dims the page, a layer
+    filled with `Effect/Backdrop` covers the screen.
 
 Each part maps to code as the components do: `lyra-kit.json` says what each part is in its component, e.g. a menu
 item's kind is an `NbMenuItem` with `children` or a `badge`, and the table header cell's sort is its column's
