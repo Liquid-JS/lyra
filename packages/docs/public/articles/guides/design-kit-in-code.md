@@ -201,7 +201,12 @@ place of `<id>-theme.scss`, and `<id>-gnome-look.json`, what went where. A value
 surfaces, paddings or corners, stays the look's, as the look's structure CSS is drawn with it: the console and the JSON's
 `dropped` list each with both values. `--keep` keeps them all, and `--keep=card-border-radius,…` those named, e.g. a
 corner that's part of the brand. A design that starts from the look's theme, as its `base`, keeps all its values. With
-`--dark` too, the file registers both schemes over the look.
+`--dark` too, the file registers both schemes over the look; give `nbPlatformThemes` their IDs, so the system's colour
+scheme picks between them:
+
+```ts
+provideNbTheme({ name: 'drumroll', themes: nbPlatformThemes('gnome', { light: 'drumroll', dark: 'drumroll-dark' }) });
+```
 
 ## One screen, step by step
 
