@@ -505,7 +505,8 @@ function textStyleOf(node: CapturedNode): TextStyle {
     const cardHeader = node.bindings?.fontFamily?.variable === 'card-header-text-font-family'
     // A menu's items too, wherever a menu is drawn, e.g. a layout's or a phone's folded tabs: a site often sets its
     // menus in its display font, or larger, with `menu-text-*`.
-    const menu = node.bindings?.fontFamily?.variable === 'menu-text-font-family'
+    // Not a shortcut, in a size and a line of its own, which has a style of its own.
+    const menu = node.bindings?.fontFamily?.variable === 'menu-text-font-family' && !node.bindings.fontSize?.terms?.some((term) => term.variable.startsWith('menu-item-shortcut-'))
     // A form control's text, e.g. an input's value or a select's option, has styles of its own too: a theme often sets
     // its controls apart, e.g. lighter, and the typography's style would change every text in it.
     const formControl = TEXT_MEASURES.some(([, measure]) => /^(input|select|option)-/.test(node.bindings?.[measure]?.variable ?? ''))
@@ -607,6 +608,18 @@ function oneGridRow(children: CapturedNode[]): boolean {
     return !!first && parts.every((part) => part.y < first.y + first.height && part.y + part.height > first.y)
 }
 
+/** Whether a flex row wraps its parts onto lines of their own, each a line, e.g. a closable alert's actions under its text. */
+function wrapsLines(node: CapturedNode, flowing: CapturedNode[]): boolean {
+    const parts = flowing.filter((child) => child.tag[0] !== ':' && child.tag !== '#text' && child.height > 0)
+    return (
+        ['flex', 'inline-flex'].includes(node.style.display ?? '') &&
+        !node.style.flexDirection?.startsWith('column') &&
+        !!node.style.flexWrap?.startsWith('wrap') &&
+        parts.length > 1 &&
+        parts.every((part, index) => index === 0 || part.y >= parts[index - 1].y + parts[index - 1].height - 0.5)
+    )
+}
+
 /**
  * Whether an element is laid out in its parent's flow: not positioned, and a pseudo-element only where it's a flex item,
  * e.g. a divider's lines either side of its label; another, e.g. an underline, is drawn on its own.
@@ -615,7 +628,7 @@ function flows(child: CapturedNode, parent: CapturedNode | undefined): boolean {
     return child.style.position !== 'absolute' && (child.tag[0] !== ':' || /flex/.test(parent?.style.display ?? ''))
 }
 
-function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout'] {
+function layoutOf(node: CapturedNode, children: CapturedNode[], lines = false): Layer['layout'] {
     // A field lays its value out as a row, centred across; so does a block of one line of text and inline elements,
     // e.g. a label and its required mark.
     const field = node.tag === 'input' || node.tag === 'textarea'
@@ -638,7 +651,9 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
         flowing.length > 1 &&
         flowing.every((child) => child.tag === '#text' || (child.style.display ?? '').startsWith('inline')) &&
         flowing.every((child) => Math.abs(child.y - flowing[0].y) < 4 && (child.lines ?? 1) === 1)
-    const direction = middled || inline ? 'row' : display === 'block' ? 'column' : node.style.flexDirection?.startsWith('column') ? 'column' : 'row'
+    // A row that wraps its parts onto lines of their own, e.g. a closable alert's actions under its text, is a column.
+    const wrapped = lines && wrapsLines(node, flowing)
+    const direction = wrapped || (!middled && !inline && display !== 'block' && node.style.flexDirection?.startsWith('column')) ? 'column' : middled || inline || display !== 'block' ? 'row' : 'column'
     const padding = (['Top', 'Right', 'Bottom', 'Left'] as const).map(
         (side) => px(node.style[`padding${side}`]) + ((node.style[`border${side}Style`] ?? 'none') === 'none' ? 0 : px(node.style[`border${side}Width`]))
     ) as [number, number, number, number]
@@ -666,29 +681,31 @@ function layoutOf(node: CapturedNode, children: CapturedNode[]): Layer['layout']
     // Inline elements of different heights line up on their middles, e.g. a sortable header's button and arrow.
     const middle = (child: CapturedNode) => child.y + child.height / 2
     const centredLine = inline && flowing.every((child) => Math.abs(middle(child) - middle(flowing[0])) < 1)
-    const align = middled
-        ? node.tag === 'textarea'
-            ? 'start'
-            : 'center'
-        : inline
-            ? centredLine ? 'center' : 'start'
-            : aligned
-                ? textAlign === 'center'
-                    ? 'center'
-                    : 'end'
-                : display === 'block'
-                    ? // A block lays inline boxes out on a line, at their own widths, e.g. a checkbox's label; inline text, e.g.
+    const align = wrapped
+        ? 'stretch'
+        : middled
+            ? node.tag === 'textarea'
+                ? 'start'
+                : 'center'
+            : inline
+                ? centredLine ? 'center' : 'start'
+                : aligned
+                    ? textAlign === 'center'
+                        ? 'center'
+                        : 'end'
+                    : display === 'block'
+                        ? // A block lays inline boxes out on a line, at their own widths, e.g. a checkbox's label; inline text, e.g.
                     // a title's, flows across it.
-                    flowing.every((child) => child.style.display === 'inline-flex' || child.style.display === 'inline-grid')
-                        ? 'start'
-                        : 'stretch'
-                    : flexValue(node.style.alignItems, 'stretch')
+                        flowing.every((child) => child.style.display === 'inline-flex' || child.style.display === 'inline-grid')
+                            ? 'start'
+                            : 'stretch'
+                        : flexValue(node.style.alignItems, 'stretch')
     return {
         direction,
         gap,
         padding,
         align,
-        justify: middled || inline ? 'start' : packed,
+        justify: middled || inline || wrapped ? 'start' : packed,
         hug: { width: false, height: false },
         ...(middled ? { fixed: true } : {}),
         ...(cellMiddle ? { cell: true } : {})
@@ -1119,7 +1136,8 @@ function spreadApart(layer: Layer) {
     const layout = layer.layout
     const inFlow = layer.children.filter((child) => !child.absolute)
     // Parts that both grow take the room themselves, e.g. a footer's columns, with the gap between them.
-    if (layout?.direction === 'row' && layer.fill && inFlow.length === 2 && layout.gap >= 24 && layout.justify === 'start' && !inFlow.every((child) => child.grow)) {
+    // Not where one is a part a design shows or hides, e.g. a menu item's shortcut: the other then has the row.
+    if (layout?.direction === 'row' && layer.fill && inFlow.length === 2 && layout.gap >= 24 && layout.justify === 'start' && !inFlow.every((child) => child.grow) && !inFlow.some((child) => isPartIn(child, drafting.shown))) {
         layout.justify = 'between'
         layout.gap = 0
         layout.hug.width = false
@@ -1242,6 +1260,24 @@ function stacks(layer: Layer, retried = false, bare = false): boolean {
         // Parts off the row's line across, e.g. a stepper's connectors level with its steps' numbers: each in a box as
         // tall as the row, where it keeps its place, so the row can stack the boxes.
         const crossAt = (child: Layer) => (row ? child.y : child.x)
+        // An icon lined up with a text's first line, e.g. an alert's, below the row's top: as tall as that line, its
+        // glyph in the middle of it, as a design tool draws an icon in a box of another shape.
+        const lowered = row && layout.align === 'start' ? inFlow.filter((child) => child.kind === 'icon' && crossAt(child) - startCross > 0.6) : []
+        if (!retried && lowered.length) {
+            const before = lowered.map((child) => ({ y: child.y, height: child.height, bindings: child.bindings }))
+            for (const child of lowered) {
+                child.height = round(child.height + 2 * (child.y - startCross))
+                child.y = startCross
+                if (child.bindings?.height) {
+                    const { height: _height, ...others } = child.bindings
+                    child.bindings = others
+                }
+            }
+            if (stacks(layer, false)) {
+                return true
+            }
+            lowered.forEach((child, index) => Object.assign(child, before[index]))
+        }
         const offLine = inFlow.filter((child) => child.kind !== 'text' && !child.fill && layout.align === 'start' && Math.abs(crossAt(child) - startCross) > 0.6)
         const within = offLine.every((child) => crossAt(child) > startCross && crossAt(child) + (row ? child.height : child.width) <= startCross + innerCross + 0.6)
         if (!retried && offLine.length && within && !layer.children.some((child) => child.name.endsWith(' Box'))) {
@@ -1318,7 +1354,8 @@ function stacks(layer: Layer, retried = false, bare = false): boolean {
                 if (space < 0.6) {
                     return
                 }
-                if (previous.layout) {
+                // Room before a part a design shows or hides, e.g. a menu item's shortcut's margin, goes with it.
+                if (previous.layout && !(next?.layout && isPartIn(next, drafting.shown))) {
                     previous.layout.padding[row ? 1 : 2] = round(previous.layout.padding[row ? 1 : 2] + space)
                     if (row) {
                         previous.width = round(previous.width + space)
@@ -1587,7 +1624,7 @@ function layerBindingsOf(node: CapturedNode, layer: Layer, sized: ReadonlyArray<
 }
 
 /** What the component being drafted is: a screen, whose frames take the screen's size rather than their content's. */
-const drafting = { screen: false }
+const drafting = { screen: false, shown: new Array<string>() }
 
 function draftOf(
     spec: ComponentSpec,
@@ -1597,6 +1634,7 @@ function draftOf(
     inlineParts: ReadonlySet<string> = new Set()
 ): Draft {
     drafting.screen = !!spec.fluid
+    drafting.shown = [...(spec.hideable ?? []), ...(spec.optional ?? [])]
     const looks: Draft['looks'] = new Map()
     const tints: Draft['tints'] = new Map()
     const sidesBanded = new Map<string, Set<string>>()
@@ -1762,7 +1800,8 @@ function draftOf(
             looks.set(name, { kind: 'layer', look: style, part, bindings: layerBindingsOfStyle(current, style) })
         }
         placeOverlaps(current)
-        layer.layout = layoutOf(current, current.children)
+        const inLines = !!spec.lines?.includes(part)
+        layer.layout = layoutOf(current, current.children, inLines)
         // Children are drawn in the order the browser stacks them: by z-index, then as they come.
         const z = (child: CapturedNode) => (child.style.zIndex === undefined ? 0 : Number(child.style.zIndex) || 0)
         if (current.style.position === 'fixed' && parent) {
@@ -1774,6 +1813,20 @@ function draftOf(
         // A positioned child's z-index, kept by the layer it became, which may not be the one its visit started with.
         drafted.forEach((entry, index) => ['fixed', 'absolute'].includes(current.children[index]?.style.position ?? '') && entry.z && fixedZ.set(entry.layer, entry.z))
         layer.children = drafted.map((entry) => entry.layer)
+        // Lines of a wrapping row, now a column's rows, across its width: a part an auto margin moved along its line,
+        // e.g. a closable alert's actions, at the end, spans the row, keeping its content where it was.
+        if (inLines && layer.layout?.direction === 'column' && wrapsLines(current, current.children.filter((child) => flows(child, current)))) {
+            const [, right, , left] = layer.layout.padding
+            const end = layer.width - right
+            for (const child of layer.children.filter((each) => !each.absolute && each.kind === 'frame')) {
+                if (child.x > left + 0.5 || Math.abs(child.x + child.width - end) > 0.5) {
+                    const shift = child.x - left
+                    child.children.forEach((grandchild) => (grandchild.x = round(grandchild.x + shift)))
+                    child.x = left
+                    child.width = round(end - left)
+                }
+            }
+        }
         // A block button's text takes its width, e.g. a select's value, whatever it says.
         const buttonLayout = current.tag === 'button' ? layer.layout : undefined
         if (buttonLayout?.fixed) {
@@ -2106,6 +2159,16 @@ function iconsOf(layer: Layer | undefined, icons = new Map<string, string>()): M
     return icons
 }
 
+/** The names of a layer tree's texts in parts drawn hidden, e.g. a menu item's shortcut. */
+function hiddenTexts(layer: Layer, hidden = false, found = new Set<string>()): Set<string> {
+    const inHidden = hidden || !!layer.hidden
+    if (inHidden && layer.kind === 'text') {
+        found.add(layer.name)
+    }
+    layer.children.forEach((child) => hiddenTexts(child, inHidden, found))
+    return found
+}
+
 /** A layer tree's texts, by their layers' names. */
 function textsOf(layer: Layer | undefined, texts = new Map<string, string>()): Map<string, string> {
     if (layer?.kind === 'text' && layer.text !== undefined) {
@@ -2118,12 +2181,17 @@ function textsOf(layer: Layer | undefined, texts = new Map<string, string>()): M
 /** Differences in layout between two drafts of one symbol, as paths, or none. */
 function layoutDifferences(a: Layer, b: Layer, path = a.name, resized = false, reflowed = false, centred = false, parent?: Layer): string[] {
     const differences: string[] = []
-    if (a.kind !== b.kind || a.children.length !== b.children.length) {
-        return [`${path}: ${a.kind}/${a.children.length} vs ${b.kind}/${b.children.length}`]
+    // A part drawn hidden that the other hasn't, e.g. a menu item's shortcut where a menu's item shows none, is as though
+    // it weren't there.
+    const children = a.children.filter((child) => !child.hidden || b.children.some((other) => other.name === child.name))
+    if (a.kind !== b.kind || children.length !== b.children.length) {
+        return [`${path}: ${a.kind}/${children.length} vs ${b.kind}/${b.children.length}`]
     }
     // An instance with another text, in a row that sizes to its content, e.g. a button's label, lays its row out again:
     // the row's width and its children's places along it follow the text.
-    const reflows = resized && path === a.name && a.layout?.direction === 'row' && !!a.layout.hug.width
+    // So does a column that sizes to its one line of text, e.g. a badge's count.
+    const textColumn = a.layout?.direction === 'column' && a.children.filter((child) => !child.absolute).every((child) => child.kind === 'text' && child.textSizing === 'auto')
+    const reflows = resized && path === a.name && (a.layout?.direction === 'row' || textColumn) && !!a.layout?.hug.width
     for (const property of ['x', 'y', 'width', 'height'] as const) {
         // An instance drawn larger or smaller than its symbol, where the symbol doesn't hug its content, e.g. a
         // full-width input, lays out alike if its text starts where it did: a text that sizes to its words needn't match.
@@ -2134,7 +2202,9 @@ function layoutDifferences(a: Layer, b: Layer, path = a.name, resized = false, r
         const spans = !!a.absolute && !!parent && a[property] >= (property === 'width' ? parent.width : parent.height) / 2 - 0.5
         // A text that sizes to its words, or one that takes the room it's given, e.g. a textarea's value, needn't either.
         const textSizes = a.kind === 'text' && (a.textSizing === 'auto' || !!a.grow || !!a.fill)
-        const stretched = resized && sized && (path === a.name ? !a.layout?.hug?.[property] : textSizes || !!a.layout?.hug?.[property] || spans)
+        // Nor a part that takes the room its row leaves, e.g. a menu item's title beside a shortcut drawn hidden.
+        const grows = !!a.grow && (parent?.layout?.direction === 'row' ? property === 'width' : property === 'height')
+        const stretched = resized && sized && (path === a.name ? !a.layout?.hug?.[property] : textSizes || !!a.layout?.hug?.[property] || spans || grows)
         // A text centred across its row, e.g. a calendar cell's day, starts where its words' width puts it.
         const centredText = centred && property === 'x' && ((a.kind === 'text' && a.textSizing === 'auto') || !!a.layout?.hug?.width)
         const followsText = (reflows && property === 'width') || (reflowed && property === 'x') || centredText
@@ -2143,7 +2213,7 @@ function layoutDifferences(a: Layer, b: Layer, path = a.name, resized = false, r
         }
     }
     // Children by their names, as their order can change with how they're stacked, e.g. a raised toggle's.
-    a.children.forEach((child, index) => {
+    children.forEach((child, index) => {
         const other = b.children.find((candidate) => candidate.name === child.name) ?? b.children[index]
         const centres = !!a.layout && (a.layout.direction === 'row' ? a.layout.justify === 'center' : a.layout.align === 'center')
         differences.push(...layoutDifferences(child, other, `${path}/${child.name}`, resized, reflows, centres, a))
@@ -2152,13 +2222,27 @@ function layoutDifferences(a: Layer, b: Layer, path = a.name, resized = false, r
 }
 
 /**
- * Marks the parts a design shows or hides, `hideable`; a part code drops its row's end padding with, `endRoom`, takes
- * that padding, with what it follows, so hiding it drops it too, e.g. a radio's room after its text.
+ * Marks the parts a design shows or hides, `hideable` and `optional`, the optional ones hidden; a part code drops its row's
+ * end padding with, `endRoom`, takes that padding, with what it follows, so hiding it drops it too, e.g. a radio's room
+ * after its text.
  */
-function markShown(spec: ComponentSpec, layer: Layer) {
+function markShown(spec: ComponentSpec, layer: Layer, looks: Draft['looks']) {
+    const hideable = [...(spec.hideable ?? []), ...(spec.optional ?? [])]
+    // A text that is the part, in a box that draws nothing and only holds it, e.g. an alert's title in its element, is
+    // the part alone, in the box's place, so hiding it leaves nothing behind.
+    layer.children = layer.children.map((child) => {
+        const [text] = child.children
+        const bare = child.kind === 'frame' && child.children.length === 1 && !looks.has(child.name) && !child.bindings && (child.layout?.padding ?? [0, 0, 0, 0]).every((side) => side === 0)
+        return bare && text.kind === 'text' && isPartIn(text, hideable)
+            ? { ...text, x: child.x, y: round(child.y + text.y), width: child.width, textSizing: 'fixed', fill: child.fill, grow: child.grow }
+            : child
+    })
     for (const child of layer.children) {
-        if (isPartIn(child, spec.hideable ?? [])) {
+        if (isPartIn(child, hideable)) {
             child.hideable = true
+            if (isPartIn(child, spec.optional ?? [])) {
+                child.hidden = true
+            }
         }
         const inFlow = layer.children.filter((each) => !each.absolute)
         const row = layer.layout
@@ -2173,7 +2257,53 @@ function markShown(spec: ComponentSpec, layer: Layer) {
                 delete layer.bindings.padding[1]
             }
         }
-        markShown(spec, child)
+        overhangEnd(spec, layer, child)
+        markShown(spec, child, looks)
+    }
+}
+
+/**
+ * A part drawn hidden at a row's end whose one component runs past it into the row's end padding, e.g. a plain alert's
+ * ghost action, its label lined up with the text's edge: a row of its own that grows with its component, as wide as it,
+ * with the row's end padding less what it runs past, and the part before it as much more room at its end, so the text
+ * keeps its edge while the part is hidden. That room stands for the gap between them, as near as it can, which is what
+ * a design tool's stack can't make smaller than none.
+ */
+function overhangEnd(spec: ComponentSpec, row: Layer, part: Layer) {
+    const layout = row.layout
+    const inFlow = row.children.filter((each) => !each.absolute)
+    const [inside] = part.children
+    const before = inFlow.at(-2)
+    if (!isPartIn(part, spec.optional ?? []) || layout?.direction !== 'row' || inFlow.at(-1) !== part || part.layout || part.children.length !== 1 || !before?.layout) {
+        return
+    }
+    const overhang = round(inside.x + inside.width - part.width)
+    if (Math.abs(inside.x) > 0.5 || overhang < 0.5 || overhang > layout.padding[1]) {
+        return
+    }
+    part.layout = { direction: 'row', gap: 0, padding: [0, 0, 0, 0], align: 'center', justify: 'start', hug: { width: true, height: false } }
+    part.width = inside.width
+    part.x = round(part.x)
+    layout.padding[1] = round(layout.padding[1] - overhang)
+    delete row.bindings?.padding?.[1]
+    before.layout.padding[1] = round(before.layout.padding[1] + overhang)
+    // The gap the room before it stands for, where they're the row's only parts.
+    const gap = inFlow.length === 2 ? Math.min(layout.gap, overhang) : 0
+    layout.gap = round(layout.gap - gap)
+    if (gap) {
+        delete row.bindings?.gap
+    }
+    before.width = round(before.width + gap)
+    narrow(before, overhang - gap, before.layout.direction)
+}
+
+/** A layer's parts that take its width, e.g. a column's texts, made narrower by as much as it gave its padding. */
+function narrow(layer: Layer, by: number, direction: 'row' | 'column') {
+    for (const child of layer.children.filter((each) => !each.absolute && (direction === 'row' ? each.grow : each.fill))) {
+        child.width = round(child.width - by)
+        if (child.layout) {
+            narrow(child, by, child.layout.direction)
+        }
     }
 }
 
@@ -2210,7 +2340,7 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
         }
         return captured.map((capture) => {
             const draft = draftOf(spec, capture.node, bandSides, drawingParts, inlineParts(capture))
-            markShown(spec, draft.layer)
+            markShown(spec, draft.layer, draft.looks)
             return { capture, draft }
         })
     }
@@ -2571,7 +2701,9 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
             return undefined
         }
         const overrides = overridesOf(look.capture, look.draft)
-        const textLayers = [...textsOf(shape.draft.layer)]
+        // Those it shows: a part drawn hidden, e.g. a menu item's shortcut, isn't among the texts code shows.
+        const hiddenNames = hiddenTexts(shape.draft.layer)
+        const textLayers = [...textsOf(shape.draft.layer)].filter(([name]) => !hiddenNames.has(name))
         const textLayer = textLayers[0]?.[0]
         if (text !== undefined && textLayer) {
             overrides[textLayer] = { ...overrides[textLayer], text }

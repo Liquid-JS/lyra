@@ -77,6 +77,8 @@ export interface Layer {
     recolour?: boolean
     /** Whether a design shows or hides the layer, e.g. a toggle's label: an override. */
     hideable?: boolean
+    /** Drawn hidden, for a design to show, e.g. an alert's title; it's `hideable` too. */
+    hidden?: boolean
     text?: string
     /** A text's sizing: `fixed` wraps at its width, `auto` grows with its text. */
     textSizing?: 'fixed' | 'auto'
@@ -373,6 +375,8 @@ export interface KitCheck {
     typography: string[]
     /** Those colours, e.g. `Hint` in `Heading/H4/Hint`: a design's own style of another name, e.g. `Display/Laptop`, is its own. */
     typographyColours: string[]
+    /** What a part a design shows is in code, by component and layer, e.g. an alert's `Title Text`, `<nb-alert-title>`. */
+    code: Record<string, Record<string, string>>
 }
 
 export interface CheckOptions {

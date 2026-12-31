@@ -86,6 +86,11 @@ export interface ComponentSpec {
      */
     endRoom?: string[]
     /**
+     * Parts drawn hidden, which a design shows, e.g. an alert's title: as `hideable`, but hidden in the symbols, so a
+     * design that doesn't show them is as it was without them.
+     */
+    optional?: string[]
+    /**
      * Parts whose look a design chooses from the component's styles, e.g. a stepper's connectors, or whose text a design
      * sets in another typography, e.g. a table cell's: their style is an override.
      */
@@ -142,6 +147,11 @@ export interface ComponentSpec {
     /** Rows whose parts share their width alike, as it's drawn narrower or wider, e.g. a calendar's weeks. */
     shares?: string[]
     /**
+     * Rows that wrap their parts onto lines of their own, by part, e.g. a closable alert's text and its actions under it:
+     * drawn as columns, each line across them, as a design tool's stack doesn't wrap.
+     */
+    lines?: string[]
+    /**
      * Rows of symbols as tall as their content, which the row stretches across it, e.g. a bar's tabs: drawn at the
      * symbols' own height, so the row grows with them, as in the browser, when a theme makes them taller.
      */
@@ -169,6 +179,8 @@ export interface ComponentSpec {
         inputs?: Record<string, string>
         /** What the kit's drawings take for granted that code does otherwise, unless it's set, e.g. a badge's place. */
         notes?: string[]
+        /** What a part a design shows is in code, by its layer's name, e.g. an alert's `Title Text`, `<nb-alert-title>`. */
+        parts?: Record<string, string>
     }
 }
 
@@ -522,7 +534,10 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'alert': {
         name: 'Alert',
-        code: { notes: ['`Alert/Auto/…`, as tall as its text, as the starters are, is one without a `size`; a `size` gives it a fixed height, e.g. `alert-medium-height`, as `Alert/Medium/…` is drawn.'] },
+        code: {
+            parts: { 'Icon': 'its `icon`, e.g. `icon="info-outline"`', 'Title Text': '`<nb-alert-title>`', 'Actions': '`<nb-alert-actions>`, holding its buttons' },
+            notes: ['`Alert/Auto/…`, as tall as its text, as the starters are, is one without a `size`; a `size` gives it a fixed height, e.g. `alert-medium-height`, as `Alert/Medium/…` is drawn.']
+        },
         page: 'Feedback',
         board: 'Alerts',
         // Outline alerts have a border the filled ones don't, which moves their content.
@@ -531,14 +546,23 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         style: ['appearance', 'status'],
         // As code's default, without a size: as tall as its text.
         starter: { size: '', closable: false, appearance: 'filled', status: 'primary' },
-        wraps: ['Text']
+        wraps: ['Text'],
+        // A closable alert's actions on a line of their own, under its text.
+        lines: ['Body'],
+        // Its icon, `nb-alert-title` and `nb-alert-actions`, drawn hidden, for a design to show.
+        optional: ['Icon', 'Title Text', 'Actions']
     },
     'badge': {
         name: 'Badge',
         code: { notes: ['The kit draws a badge where it is, as `position="inline"` places it; without a `position`, a badge sits at its container\'s top right corner.'] },
         page: 'Feedback',
         board: 'Badges',
-        symbol: { dotMode: (value) => (value ? 'Dot' : 'Text') },
+        // A menu item's badge is a badge of the kit, which a design swaps for another status; elsewhere a badge is drawn
+        // in place, its components' `inline`.
+        selector: 'nb-badge',
+        refInputs: { dotMode: { classes: { 'dot-mode': 'true' }, otherwise: 'false' } },
+        refTexts: true,
+        symbol: { dotMode: (value) => (value === true || value === 'true' ? 'Dot' : 'Text') },
         style: ['status'],
         starter: { dotMode: false, status: 'primary' }
     },
@@ -790,6 +814,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'tab': {
         name: 'Tab',
+        inline: ['badge'],
         code: {
             class: 'NbTabComponent',
             inputs: { content: 'A `tabTitle`, with a `tabIcon` (`icon`) or a `badgeText` (`badge`), whose colour is `badgeStatus`, or `badgeDot` for a dot alone.', state: '`selected` is the tab\'s `selected`, `disabled` its `disabled`; `hover` comes with interaction.' },
@@ -814,6 +839,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'actions': {
         name: 'Actions',
+        inline: ['badge'],
         code: { notes: ['Each action after the first has a divider before it (`actions-divider-*`).'] },
         page: 'Navigation',
         board: 'Actions',
@@ -825,6 +851,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     // An action, to compose a design's own actions with.
     'action': {
         name: 'Action',
+        // Its badges are drawn in place, as the kit's menu items' aren't.
+        inline: ['badge'],
         code: {
             class: 'NbActionComponent',
             notes: ['In an `<nb-actions>`, each action after the first has a divider before it, as the Actions symbols show; for actions side by side without one, as these parts are drawn, set `--actions-divider-width: 0` on the `<nb-actions>` (or the theme\'s `actions-divider-width`).'],
@@ -886,6 +914,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'menu': {
         name: 'Menu',
+        inline: ['badge'],
         page: 'Navigation',
         board: 'Menus',
         symbol: { orientation: size },
@@ -907,7 +936,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     // The parts of the larger components, for designs to compose their own, e.g. a menu of their items.
     'menu-item': {
         name: 'Menu Item',
-        code: { class: 'NbMenuComponent', inputs: { kind: 'An `NbMenuItem` in the menu\'s `items`: with an `icon` (`icon`), `children` and `expanded` (`collapsed`, `expanded`), in a parent\'s `children` (`child`), `group: true` (`group`) or a `badge` (`badge`); without an `icon`, a title alone (`text`) or with `children` (`text-collapsed`, `text-expanded`).', status: 'The item\'s `status`, e.g. `danger` for one that deletes; the kit draws an item and a title alone in it.', state: '`selected` is the item\'s `selected`; `hover` comes with interaction.' } },
+        code: { class: 'NbMenuComponent', notes: ['A badge, `Menu Item/Badge`\'s `Badge`, is the kit\'s: give its `Body` another status\'s style, e.g. `Badge/Success`, and its `Text` that status\'s colour, e.g. `Text/Control/Success`, the item\'s `badge: { text, status }` in code.'], inputs: { kind: 'An `NbMenuItem` in the menu\'s `items`: with an `icon` (`icon`), `children` and `expanded` (`collapsed`, `expanded`), in a parent\'s `children` (`child`), `group: true` (`group`) or a `badge` (`badge`); without an `icon`, a title alone (`text`) or with `children` (`text-collapsed`, `text-expanded`).', status: 'The item\'s `status`, e.g. `danger` for one that deletes; the kit draws an item and a title alone in it.', state: '`selected` is the item\'s `selected`; `hover` comes with interaction.' } },
         page: 'Navigation',
         board: 'Menu items',
         // A selected item has its indicator bar.
@@ -930,29 +959,37 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         name: 'Context Menu Item',
         code: {
             class: 'NbContextMenuDirective',
-            notes: ['An `NbMenuItem` of the `nbContextMenu`\'s items, which the menu draws for each, in its order.'],
+            parts: { 'Shortcut': 'the item\'s `keys` or `shortcut`', 'Shortcut Text': 'the item\'s `keys` or `shortcut`' },
+            notes: [
+                'An `NbMenuItem` of the `nbContextMenu`\'s items, which the menu draws for each, in its order.',
+                'A shortcut, its `Shortcut` shown, is the item\'s `keys`, e.g. `Mod+E`, which code writes as the platform does (`⌘E`, `Ctrl+E`) and binds, or its `shortcut`, the text as you wrote it, which code only shows.',
+                'A menu is as wide as its widest item, `context-menu-min-width` at least, in code; the kit\'s items keep the width they\'re drawn at, so widen the menu where a title and its shortcut need more room.'
+            ],
             inputs: {
-                content: 'The item\'s `title`, with an `icon` (`icon`).',
+                content: 'The item\'s `title`, with an `icon` (`icon`); `divider` is `NbMenuItem.divider()`, a line between groups of items.',
                 status: 'The item\'s `status`, e.g. `danger` for one that deletes.',
                 state: '`selected` is the item whose `link` is the page\'s, or with `selected: true`; a page that is none of the items\', e.g. a site\'s home page in its sections\' menu, has none selected. `hover` comes with interaction.',
-                place: 'The last item, `last`, has no divider below it.'
+                place: 'The last item, `last`, has no divider below it, nor does the last of a group before a `divider`.'
             }
         },
-        selector: 'nb-context-menu .menu-item',
+        selector: 'nb-context-menu .menu-item, nb-context-menu .menu-divider',
         refInputs: {
-            content: { has: { ':scope > a nb-icon': 'icon' }, otherwise: 'text' },
+            content: { classes: { 'menu-divider': 'divider' }, has: { ':scope > a nb-icon': 'icon' }, otherwise: 'text' },
             status: { classes: { 'status-danger': 'danger' }, otherwise: 'basic' },
-            state: { has: { ':scope > a.active': 'selected' }, otherwise: 'default' },
-            place: { matches: { ':last-child': 'last' }, otherwise: 'middle' }
+            state: { classes: { 'menu-divider': '' }, has: { ':scope > a.active': 'selected' }, otherwise: 'default' },
+            place: { matches: { ':last-child': 'last', ':has(+ .menu-divider)': 'last' }, otherwise: 'middle' }
         },
         refTexts: true,
         page: 'Navigation',
         board: 'Context menu items',
-        // Each state is a symbol, as a step's is, so swapping a row for the selected one brings the selected look.
-        symbol: { content: size, status: (value) => (value === 'danger' ? 'Danger' : ''), state: size, place: (value) => (value === 'last' ? 'Last' : '') },
+        // Each state is a symbol, as a step's is, so swapping a row for the selected one brings the selected look. A
+        // divider has no state.
+        symbol: { content: size, status: (value) => (value === 'danger' ? 'Danger' : ''), state: (value) => (value ? size(value) : ''), place: (value) => (value === 'last' ? 'Last' : '') },
         style: [],
         starter: { content: 'text', status: 'basic', state: 'default', place: 'middle' },
-        parts: { 'root': 'Item', 'a': 'Link', '.menu-title': 'Title', '.menu-icon': 'Icon' }
+        parts: { 'root': 'Item', 'a': 'Link', '.menu-title': 'Title', '.menu-icon': 'Icon', '.menu-shortcut': 'Shortcut', 'hr': 'Line' },
+        // The item's shortcut, drawn hidden, for a design to show, with the room before it.
+        optional: ['Shortcut']
     },
     'context-menu': {
         name: 'Context Menu',
@@ -979,6 +1016,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'layout': {
         name: 'Layout',
+        inline: ['badge'],
         code: {
             inputs: { sidebar: 'The `<nb-sidebar>`\'s `state`.' },
             notes: [
@@ -1088,6 +1126,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     // selected by their looks.
     'route-tab': {
         name: 'Route Tab',
+        inline: ['badge'],
         code: {
             class: 'NbRouteTabsetComponent',
             notes: ['A tab of an `<nb-route-tabset [tabs]>`, which it draws for each of its `tabs`: an `NbRouteTab`.', 'A tab\'s badge is drawn `danger`: another colour is a `Badge/<Status>` style on its `Badge`, e.g. `Badge/Primary`, its `badgeStatus` in code.'],
@@ -1126,6 +1165,7 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     // along the bottom. One layout's markup at every size.
     'adaptive-layout': {
         name: 'Adaptive Layout',
+        inline: ['badge'],
         code: {
             class: 'NbLayoutComponent',
             inputs: {

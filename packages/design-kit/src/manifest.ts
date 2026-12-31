@@ -155,7 +155,7 @@ const STATES: Record<string, string> = {
 /**
  * The layers a design changes in a component's symbols, by the names its overrides have, with what it changes: its
  * `text`, its look's `style`, its text's or icon's `colour`, its `icon` (the `… Glyph` layer), its `image`, another
- * of the kit's `symbol`s in its place, or its `visibility`, e.g. a toggle's label hidden.
+ * of the kit's `symbol`s in its place, or its `visibility`, e.g. a toggle's label hidden or an alert's title shown.
  */
 function partsOf(layers: Layer[]): Record<string, string[]> {
     const parts: Record<string, Set<string>> = {}
@@ -268,6 +268,8 @@ for (const built of kit.components) {
         // Inputs a symbol's name gives, e.g. a toggle's on or off, are its own.
         ...(spec.style.length ? { look: Object.fromEntries(spec.style.filter((input) => spec.starter[input] !== undefined && !(input in spec.symbol)).map((input) => [input, spec.starter[input]])) } : {}),
         parts: partsOf(built.symbols.map((symbol) => symbol.layer)),
+        // The parts drawn hidden, which a design shows, e.g. an alert's title.
+        ...(hiddenOf(built.symbols).length ? { hidden: hiddenOf(built.symbols) } : {}),
         symbols: Object.fromEntries(built.symbols.map((symbol) => [symbol.name, symbol.inputs])),
         // Each starter's look on each of its layers: its style, and a text's or icon's colour, e.g. a filled warning tag's
         // label in `Text/Control/Warning`, so a look a design gives a layer by hand goes with its colours.
@@ -410,7 +412,7 @@ const icons = {
 
 const manifest = {
     $comment:
-        'The Lyra design kit\'s map to code. A symbol is a component, named by its layout inputs; a starter is a symbol with a look chosen: layer styles, and text and icon colours. A style, or a colour on a layer, stands for the inputs in usedBy; styles use the theme\'s CSS variables, and a colour variable is a CSS variable. A typography text style\'s class gives a text its typography and colour, e.g. h4 text-hint; one without a class, e.g. Display, is its css variables. follows lists the theme variables a component\'s own parts, or a style, follow: corners, padding, gaps, sizes, borders, fonts and colours. A component\'s import is what an Angular component imports to use it in its template, and from where; one a service opens, e.g. a dialog, has its source and provide, what the app\'s providers take for it. A component\'s notes say what its drawings take for granted that code does otherwise unless it\'s set, e.g. a badge\'s position. A component\'s look is the inputs a symbol\'s look stands for as it\'s placed, before an override chooses another style; its parts are the layers a design changes, by the names its overrides have, with what it changes there; a part whose visibility it changes is shown or hidden by its isVisible override, e.g. Label isVisible false for a toggle without its label, which then needs an aria-label in code. A starter\'s looks are the style and colour it gives each layer, e.g. a filled warning tag\'s label in Text/Control/Warning: a look given by hand goes with those colours. A starter\'s size is medium, but in a design whose theme is made over a platform look, e.g. gnome, the starters draw the look\'s own default size: leave size unset there, as the look sets it.',
+        'The Lyra design kit\'s map to code. A symbol is a component, named by its layout inputs; a starter is a symbol with a look chosen: layer styles, and text and icon colours. A style, or a colour on a layer, stands for the inputs in usedBy; styles use the theme\'s CSS variables, and a colour variable is a CSS variable. A typography text style\'s class gives a text its typography and colour, e.g. h4 text-hint; one without a class, e.g. Display, is its css variables. follows lists the theme variables a component\'s own parts, or a style, follow: corners, padding, gaps, sizes, borders, fonts and colours. A component\'s import is what an Angular component imports to use it in its template, and from where; one a service opens, e.g. a dialog, has its source and provide, what the app\'s providers take for it. A component\'s notes say what its drawings take for granted that code does otherwise unless it\'s set, e.g. a badge\'s position. A component\'s look is the inputs a symbol\'s look stands for as it\'s placed, before an override chooses another style; its parts are the layers a design changes, by the names its overrides have, with what it changes there; a part whose visibility it changes is shown or hidden by its isVisible override, e.g. Label isVisible false for a toggle without its label, which then needs an aria-label in code, and its hidden parts are drawn hidden, for a design to show, e.g. an alert\'s Title Text. A starter\'s looks are the style and colour it gives each layer, e.g. a filled warning tag\'s label in Text/Control/Warning: a look given by hand goes with those colours. A starter\'s size is medium, but in a design whose theme is made over a platform look, e.g. gnome, the starters draw the look\'s own default size: leave size unset there, as the look sets it.',
     kit: 'Lyra design kit',
     version,
     theme: kit.theme,
@@ -428,6 +430,19 @@ writeFileSync(file, `${JSON.stringify(manifest, null, 1)}\n`)
 console.log(
     `${Object.keys(components).length} components, ${Object.keys(variables).length} variables, ${Object.keys(layerStyles).length + Object.keys(textStyles).length} styles, ${icons.outline.length + icons.fill.length} icons → ${file}`
 )
+
+/** The names of the parts a component's symbols draw hidden, e.g. an alert's `Title`. */
+function hiddenOf(symbols: Array<{ layer: Layer }>): string[] {
+    const found = new Set<string>()
+    const visit = (layer: Layer) => {
+        if (layer.hidden) {
+            found.add(layer.name)
+        }
+        layer.children.forEach(visit)
+    }
+    symbols.forEach((symbol) => visit(symbol.layer))
+    return [...found]
+}
 
 /** A starter's look on each layer it changes: its style, its text style, and its colour's variable, with what it follows. */
 function looksOf(overrides: Starter['overrides']): Record<string, Record<string, string>> {

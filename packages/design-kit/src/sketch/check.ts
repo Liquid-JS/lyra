@@ -190,6 +190,11 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
         return covers ? 'the whole board' : `${Math.round(layer.frame.width)} × ${Math.round(layer.frame.height)}`
     }
 
+    /** A component's part as code has it, where a design shows it, e.g. an alert's `Title Text`, `<nb-alert-title>`. */
+    const partIn = (component: string, part: string) => {
+        const code = kit.code[component]?.[part]
+        return code ? `the ${component}'s ${part}, ${code}` : `the ${component}'s ${part}`
+    }
     const add = (kind: string, layer: sketch.Layer, detail: string, app: string) => findings.push({ kind, layer: layer.name, id: layer.id, place: placeOf(layer), detail, app })
 
     /**
@@ -488,7 +493,7 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
                     'Other look',
                     layer,
                     `${master.name}'s ${override.affectedLayer.name} has ${shared.name}, ${owner ? `a look of ${owner}` : 'a style of the design\'s own'}`,
-                    own ? `The class theme-files.mjs writes for ${shared.name}, ${own}, on the ${component}'s ${override.affectedLayer.name}.` : `Custom CSS for the ${component}'s ${override.affectedLayer.name}.`
+                    own ? `The class theme-files.mjs writes for ${shared.name}, ${own}, on ${partIn(component, override.affectedLayer.name)}.` : `Custom CSS for ${partIn(component, override.affectedLayer.name)}.`
                 )
             }
         }
@@ -502,7 +507,7 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             if (!swatches.some((swatch) => swatch.color === colour) && !sameColour(colour, ownColourOf(override.affectedLayer, override.property))) {
                 const close = nearest(colour, override.property === 'textColor' ? 'text' : 'fill')
                 const variable = close && cssVariable(close.name)
-                add('Colour', layer, `${master.name}'s ${override.affectedLayer.name} in ${colour}${close ? `, nearest ${close.name} (${close.color})` : ''}`, `Custom CSS for the ${component}'s ${override.affectedLayer.name}, e.g. its colour${variable ? ` or ${variable}` : ''}.`)
+                add('Colour', layer, `${master.name}'s ${override.affectedLayer.name} in ${colour}${close ? `, nearest ${close.name} (${close.color})` : ''}`, `Custom CSS for ${partIn(component, override.affectedLayer.name)}, e.g. its colour${variable ? ` or ${variable}` : ''}.`)
             }
         }
         // A symbol of the design's own swapped into the component, e.g. its logo in a layout's brand: the design's own
@@ -513,7 +518,7 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             }
             const swapped = override.value ? doc.getSymbolMasterWithID(String(override.value)) : undefined
             if (swapped && !kitSymbols[unmirrored(swapped.name)] && !swapped.name.startsWith('Icon/') && !swapped.name.startsWith('Flag/')) {
-                add('Own component', layer, `${swapped.name} as ${master.name}'s ${override.affectedLayer.name}, which isn't the kit's`, `The design's own element in the ${component}'s ${override.affectedLayer.name}, e.g. a logo as an SVG in the header's markup.`)
+                add('Own component', layer, `${swapped.name} as ${master.name}'s ${override.affectedLayer.name}, which isn't the kit's`, `The design's own element in ${partIn(component, override.affectedLayer.name)}, e.g. a logo as an SVG in the header's markup.`)
             }
         }
         const style = layer.style

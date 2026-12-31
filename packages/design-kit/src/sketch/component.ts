@@ -579,10 +579,13 @@ class ComponentBuilder {
         } else {
             made = this.placeFrame(layer, parent, parentLayer, frame)
         }
-        // A part a design shows or hides, e.g. a toggle's label: the theme lays it out all the same, and leaves whether it
-        // shows to the design.
+        // A part a design shows or hides, e.g. an alert's title, drawn hidden: the theme lays it out all the same, and
+        // leaves whether it shows to the design.
         if (layer.hideable) {
             sketch.Settings.setLayerSettingForKey(made, 'lyra-hideable', true)
+        }
+        if (layer.hidden) {
+            made.hidden = true
         }
         // How its corners, padding and gap follow the theme, with what they are now, for the kit's theme script.
         // An icon's box too, e.g. a checkbox's mark, a share of its box, which the theme resizes with its glyph.

@@ -476,7 +476,8 @@ function checkData(swatches: Record<string, string>): KitCheck {
     // A design's symbols mirrored for right to left are on a page of their own, as the kit's.
     const pages = [...new Set(['Cover', 'Colors', 'Typography', 'Effects', 'Icons', 'Symbols', 'Theme', 'Check', 'Right to left', ...Object.values(COMPONENTS).map((spec) => spec.page)])]
     const parts = Object.fromEntries(kit.components.flatMap((component) => component.symbols.map((symbol) => [symbol.name, symbol.layer.children.map((child) => child.name)])))
-    return { symbols, styles, usedBy, swatches, pages, parts, typography: prefixes, typographyColours: Object.values(TYPOGRAPHY_COLOURS) }
+    const code = Object.fromEntries(Object.values(COMPONENTS).flatMap((spec) => (spec.code?.parts ? [[spec.name, spec.code.parts]] : [])))
+    return { symbols, styles, usedBy, swatches, pages, parts, typography: prefixes, typographyColours: Object.values(TYPOGRAPHY_COLOURS), code }
 }
 
 /**
