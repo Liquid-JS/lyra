@@ -32,7 +32,24 @@
         }
     }
 
+    nb-progress-bar.shape-line .progress-line-text {
+        font-family: nb-theme(progress-bar-text-font-family);
+        color: nb-theme(progress-bar-ring-text-color);
+    }
+
     @each $size in nb-get-sizes() {
+        nb-progress-bar.shape-line.size-#{$size} {
+            .progress-container {
+                height: nb-theme(progress-bar-#{$size}-line-thickness);
+            }
+
+            .progress-line-text {
+                font-size: nb-theme(progress-bar-#{$size}-text-font-size);
+                font-weight: nb-theme(progress-bar-#{$size}-text-font-weight);
+                line-height: nb-theme(progress-bar-#{$size}-text-line-height);
+            }
+        }
+
         nb-progress-bar.size-#{$size} {
             .progress-container {
                 height: nb-theme(progress-bar-#{$size}-height);
@@ -75,8 +92,9 @@
         }
     }
 
-    // A control ring sits on a status colour's fill, like the card it's in, so its value reads in the controls' text.
-    nb-progress-bar.status-control .progress-ring {
+    // A control ring or line sits on a status colour's fill, like the card it's in, so its value reads in the controls'
+    // text.
+    nb-progress-bar.status-control :is(.progress-ring, .progress-line-text) {
         color: nb-theme(progress-bar-control-ring-text-color);
     }
 }

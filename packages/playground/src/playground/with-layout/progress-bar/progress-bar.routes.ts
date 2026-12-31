@@ -24,5 +24,9 @@ export const PROGRESS_BAR_ROUTES: Routes = [
     {
         path: 'progress-bar-value.component',
         loadComponent: () => import('./progress-bar-value.component').then((m) => m.ProgressBarValueComponent)
+    },
+    {
+        path: 'progress-bar-line.component',
+        loadComponent: () => import('./progress-bar-line.component').then((m) => m.ProgressBarLineComponent)
     }
 ]

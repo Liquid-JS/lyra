@@ -5,6 +5,7 @@ import type { NbComponentShape } from './component-shape'
 import type { NbComponentSize } from './component-size'
 import type { NbComponentStatus } from './component-status'
 import type { NbIconConfig } from './icon/icon.component'
+import type { NbProgressBarShape } from './progress-bar/progress-bar.component'
 
 /** Outline or filled icons, as icon packs like Lyra's have most icons in both (`star-outline` and `star`). */
 export type NbIconStyle = 'outline' | 'filled'
@@ -110,6 +111,8 @@ export interface NbComponentDefaults extends NbControlDefaults {
      * icon with the end of the row (the default), see `NbPaginationComponent.edge`.
      */
     pagination?: { size?: NbComponentSize, edge?: boolean }
+    /** Progress bars: `shape` for those that set none, e.g. `line`, as each platform's linear progress is a thin line. */
+    progressBar?: { shape?: NbProgressBarShape }
 }
 
 /** The types `NbComponentDefaults` has defaults for. */

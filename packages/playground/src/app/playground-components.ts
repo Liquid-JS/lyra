@@ -1293,6 +1293,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/progress-bar/progress-bar-value.component',
                 component: 'ProgressBarValueComponent',
                 name: 'Progress Bar Value'
+            },
+            {
+                path: 'progress-bar-line.component',
+                link: '/progress-bar/progress-bar-line.component',
+                component: 'ProgressBarLineComponent',
+                name: 'Progress Bar Line'
             }
         ]
     },

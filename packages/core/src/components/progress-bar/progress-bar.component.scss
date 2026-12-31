@@ -6,6 +6,37 @@
     display: inline-block;
 }
 
+// A thin line, the value or custom text after it, at its end, as Breeze draws a bar's percentage: in figures of one
+// width, with room for "100%", so the line keeps its length as the value changes.
+:host(.shape-line) {
+    display: flex;
+    align-items: center;
+
+    .progress-container {
+        flex: 1 1 auto;
+    }
+}
+
+.progress-line-text {
+    flex: none;
+    margin-inline-start: 0.5em;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+
+    &:empty {
+        display: none;
+    }
+
+    // As wide as "100%" at least, unseen.
+    &:after {
+        content: "100%";
+        display: block;
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+    }
+}
+
 // The ring's fill, in percent: registered so it transitions between values, and inherited by the ring's drawing.
 @property --nb-progress {
     syntax: "<number>";

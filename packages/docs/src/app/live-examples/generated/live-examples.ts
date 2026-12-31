@@ -219,6 +219,7 @@ export const LIVE_EXAMPLES: ReadonlySet<string> = new Set([
     'progress-bar/progress-bar-size.component',
     'progress-bar/progress-bar-status.component',
     'progress-bar/progress-bar-value.component',
+    'progress-bar/progress-bar-line.component',
     'qr-code/qr-code-showcase.component',
     'qr-code/qr-code-download.component',
     'radio/radio-disabled.component',

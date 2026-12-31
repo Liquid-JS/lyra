@@ -1,16 +1,23 @@
 import { NgTemplateOutlet } from '@angular/common'
-import { Component, input, computed } from '@angular/core'
+import { Component, input, computed, linkedSignal } from '@angular/core'
 
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbComponentSize } from '../component-size'
 import { NbComponentOrCustomStatus } from '../component-status'
+import { injectNbDefaults } from '../component-defaults'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+
+/**
+ * A progress bar's shape: `bar`, a bar its value or text fits in; `line`, a thin line with its value or text after it;
+ * or `ring`, a circle that fills clockwise from the top, its value or text in the middle.
+ */
+export type NbProgressBarShape = 'bar' | 'line' | 'ring'
 
 /** @internal */
 declare const $localize: NbLocalize
 
 /**
- * Shows how far something has progressed, as a bar or a ring.
+ * Shows how far something has progressed, as a bar, a thin line or a ring.
  *
  * ```html
  * <nb-progress-bar [value]="50"></nb-progress-bar>
@@ -54,11 +61,21 @@ declare const $localize: NbLocalize
  * platforms draw their rings; at 0 the ring shows no ends. In CSS, set it on the rings it's for, e.g.
  * `nb-progress-bar { --progress-bar-ring-line-cap: round; }`.
  *
+ * `shape="line"` draws a thin line, as each platform's linear progress indicator is, `progress-bar-<size>-line-thickness`
+ * thick. The value or custom text goes after it, at its end, in the size's type and `progress-bar-ring-text-color`,
+ * with figures of one width and room for "100%", so the line keeps its length as the value changes. Unset, `shape` is
+ * the app's `progressBar.shape` default (`provideNbComponentDefaults`), which each platform look sets to `line`:
+ * @stacked-example(Progress line, progress-bar/progress-bar-line.component)
+ *
  * The filled part animates as the value and the status change:
  * @stacked-example(Progress bar interactive, progress-bar/progress-bar-interactive.component)
  * @playground
  * ```html
  * <nb-progress-bar value="40" />
+ * ```
+ * @playground Line
+ * ```html
+ * <nb-progress-bar shape="line" value="40" displayValue />
  * ```
  * @styles
  *
@@ -124,6 +141,11 @@ declare const $localize: NbLocalize
  * progress-bar-giant-ring-size:
  * progress-bar-giant-ring-thickness:
  * progress-bar-giant-ring-text-font-size:
+ * progress-bar-tiny-line-thickness:
+ * progress-bar-small-line-thickness:
+ * progress-bar-medium-line-thickness:
+ * progress-bar-large-line-thickness:
+ * progress-bar-giant-line-thickness:
  */
 @Component({
     selector: 'nb-progress-bar',
@@ -154,14 +176,24 @@ export class NbProgressBarComponent {
     /** `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`. */
     readonly status = input<NbComponentOrCustomStatus>('basic')
 
-    /** `tiny`, `small`, `medium` (default), `large` or `giant`: the height and the font size. */
+    /** `tiny`, `small`, `medium` (default), `large` or `giant`: the height, a line's thickness, and the font size. */
     readonly size = input<NbComponentSize>('medium')
 
-    /** Shows the value, as a percentage, in the bar or the ring's middle; on its own, `displayValue` does. */
+    /**
+     * Shows the value, as a percentage, in the bar, after the line or in the ring's middle; on its own, `displayValue`
+     * does.
+     */
     readonly displayValue = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
-    /** The progress bar's shape: `bar` (default), or `ring`, a circle that fills clockwise from the top. */
-    readonly shape = input<'bar' | 'ring'>('bar')
+    protected readonly nbDefaults = injectNbDefaults('progressBar')
+
+    /**
+     * The progress bar's shape: `bar`, a bar the value fits in; `line`, a thin line with the value after it; or `ring`,
+     * a circle that fills clockwise from the top. Unset, it follows the app's default for progress bars, or `bar`.
+     */
+    readonly shapeInput = input<NbProgressBarShape | undefined>(undefined, { alias: 'shape' })
+    /** The shape in use: the input's, the app's default, or 'bar'. */
+    readonly shape = linkedSignal<NbProgressBarShape>(() => this.shapeInput() ?? this.nbDefaults().shape ?? 'bar')
 
     /** The value for assistive technologies, within 0 and 100. */
     protected readonly shownValue = computed(() => Math.min(100, Math.max(0, Number(this.value()) || 0)))
