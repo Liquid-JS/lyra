@@ -9,7 +9,8 @@ import {
     OnDestroy,
     forwardRef,
     inject,
-    input
+    input,
+    Renderer2
 } from '@angular/core'
 
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
@@ -402,7 +403,9 @@ export class NbListItemActionsComponent {}
 /**
  * Makes a link or button in a `nb-list-item`, usually its title, cover the whole item: a click anywhere on the item
  * follows it, and the item shows its hover, active and focus states. Its actions stay clickable on their own. It looks
- * like the text it's in, e.g. the title, not a link or a button; a class on it gives it a look of its own.
+ * like the text it's in, e.g. the title, not a link or a button; a class on it gives it a look of its own. A
+ * `<button>` without a `tabindex` gets `tabindex="0"`, so a click focuses it in Safari too, as a look whose list shows
+ * its selection while the list has the focus needs.
  *
  * ```html
  * <nb-list-item>
@@ -414,4 +417,13 @@ export class NbListItemActionsComponent {}
     selector: '[nbListItemLink]',
     host: { class: 'list-item-link' }
 })
-export class NbListItemLinkDirective {}
+export class NbListItemLinkDirective {
+    constructor() {
+        // A button without a tabindex is a Tab stop anyway, but WebKit, e.g. Safari and macOS web views, focuses one on a
+        // click only with a tabindex, which a list whose selection shows while it has the focus needs.
+        const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+        if (host.tagName === 'BUTTON' && !host.hasAttribute('tabindex')) {
+            inject(Renderer2).setAttribute(host, 'tabindex', '0')
+        }
+    }
+}
