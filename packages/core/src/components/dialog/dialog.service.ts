@@ -29,6 +29,7 @@ import {
 } from './confirm-dialog.component'
 import { NbDialogContainerComponent } from './dialog-container'
 import { NbDialogRef } from './dialog-ref'
+import { NbSheetDetents } from './sheet-detents'
 import { NB_BASE_DIALOG_CONFIG, NB_DIALOG_CONFIG, NbDialogConfig, nbDialogAnchor, nbDialogShowsAnchored, nbWarnDialogAnchor } from './dialog-config'
 
 /** @internal */
@@ -146,6 +147,16 @@ declare const $localize: NbLocalize
  * this.dialogService.open(DetailsComponent, { sheet: true, closeOnBackdropClick: true })
  * ```
  *
+ * `sheetDetents` - the heights a sheet rests at, e.g. `['8rem', '50%', '100%']`: lengths, percentages of the most a
+ * sheet can be, or `content`. Its handle, a button, cycles through them and its arrow keys step them; dragging the
+ * handle, or the content where it can't scroll that way, moves the sheet between them. `sheetInitialDetent` is the one
+ * it opens at, `sheetBackdropFrom` the smallest at which it dims the page and is modal, and `NbDialogRef.sheetDetent`
+ * the one it's at. While it's open, `--nb-sheet-height` on the document's root is how much of the screen it covers,
+ * e.g. for a map's buttons to stay above it; at its tallest it has the `full-height` class.
+ * ```ts
+ * this.dialogService.open(PlacesComponent, { sheet: true, hasBackdrop: false, sheetDetents: ['7.5rem', '50%', '100%'] })
+ * ```
+ *
  * `fullScreen` - the dialog over the whole window, e.g. a step that takes a phone's whole attention, its content
  * filling it with square corners. The content keeps clear of a phone's notch and home bar itself, e.g. with
  * `padding-top: env(safe-area-inset-top)`, or `fullScreenSafeArea` pads it clear of them, its colour reaching the
@@ -246,6 +257,7 @@ declare const $localize: NbLocalize
  * dialog-sheet-handle-height:
  * dialog-sheet-handle-border-radius:
  * dialog-sheet-handle-margin:
+ * dialog-sheet-top-margin:
  * dialog-anchored-backdrop-background-color:
  * dialog-anchored-offset:
  * dialog-anchored-arrow-size:
@@ -310,6 +322,8 @@ export class NbDialogService {
         this.createContent(config, content, container, dialogRef)
         // Rendered before the browser paints, rather than with the next change detection, which can come a frame later.
         container.detectChanges()
+        container.closeSheet = () => dialogRef.close()
+        const detents = this.createSheetDetents(config, overlayRef, dialogRef, container)
         if (anchored) {
             // Once it's placed by its anchor, hidden until then, so the overlay measures it at its size, not as it grows.
             afterNextRender({ read: () => void animateDialog(overlayRef.overlayElement, true) }, { injector: this.injector })
@@ -317,9 +331,35 @@ export class NbDialogService {
             void animateDialog(overlayRef.overlayElement, true, !!config.sheet)
         }
 
-        this.registerCloseListeners(config, overlayRef, dialogRef)
+        this.registerCloseListeners(config, overlayRef, dialogRef, !!detents)
 
         return dialogRef
+    }
+
+    /** A sheet's detents, once its content is rendered and can be measured: sized to its first before it slides up. */
+    protected createSheetDetents<T, R>(config: NbDialogConfig,
+        overlayRef: NbOverlayRef,
+        dialogRef: NbDialogRef<T, R>,
+        container: NbDialogContainerComponent): NbSheetDetents | undefined {
+        const element = overlayRef.overlayElement.querySelector<HTMLElement>('nb-dialog-container')
+        if (!config.sheet || !config.sheetDetents?.length || !element) {
+            return undefined
+        }
+        const detents = new NbSheetDetents({
+            pane: overlayRef.overlayElement,
+            container: element,
+            backdrop: overlayRef.backdropElement,
+            detents: config.sheetDetents,
+            initial: config.sheetInitialDetent,
+            backdropFrom: config.hasBackdrop ? config.sheetBackdropFrom : undefined,
+            expandsOnScroll: config.sheetExpandsOnScroll,
+            dismissible: config.closeOnBackdropClick,
+            close: () => dialogRef.close(),
+            modal: (modal) => container.setModal(modal)
+        })
+        container.attachDetents(detents)
+        dialogRef.attachSheetDetents(detents)
+        return detents
     }
 
     /**
@@ -546,12 +586,14 @@ export class NbDialogService {
 
     protected registerCloseListeners<T, R>(config: NbDialogConfig,
         overlayRef: NbOverlayRef,
-        dialogRef: NbDialogRef<T, R>) {
+        dialogRef: NbDialogRef<T, R>,
+        detents = false) {
         if (config.closeOnBackdropClick) {
             overlayRef.backdropClick().subscribe(() => dialogRef.close())
 
-            // A sheet that its backdrop closes is swiped down to close too, its backdrop fading as it goes.
-            if (config.sheet) {
+            // A sheet that its backdrop closes is swiped down to close too, its backdrop fading as it goes; one with
+            // detents is swiped below its smallest.
+            if (config.sheet && !detents) {
                 const stop = nbSwipeToDismiss(overlayRef.overlayElement, {
                     edge: 'bottom',
                     progress: (fraction) => overlayRef.backdropElement?.style.setProperty('opacity', fraction ? String(1 - fraction) : ''),

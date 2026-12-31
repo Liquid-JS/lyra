@@ -117,6 +117,14 @@ export interface NbTexts {
         /** The button that cancels. */
         cancel: string
     }
+    sheet: {
+    /** Label of a sheet's handle while it grows the sheet to its next detent. */
+        expand: string
+        /** Label of a sheet's handle while it shrinks the sheet back to its smallest detent. */
+        collapse: string
+        /** Label of the handle of a sheet without detents, which closes it. */
+        close: string
+    }
     chat: {
     /** Shown while there are no messages. */
         noMessages: string

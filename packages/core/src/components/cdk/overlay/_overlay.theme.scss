@@ -82,30 +82,72 @@
         }
     }
 
-    // A sheet's drag handle, over room at the top of the content: the card a component's template is, if it is one.
+    // A sheet's drag handle, over room at the top of the content: the card a component's template is, if it is one. It
+    // stays at the top as the content scrolls. Where it's a button, it's as wide as a finger and the room is tall.
     nb-dialog-container.sheet-handle {
         $height: nb-theme(dialog-sheet-handle-height);
         $margin: nb-theme(dialog-sheet-handle-margin);
+        $room: calc(2 * #{$margin} + #{$height});
 
-        &:before {
-            content: "";
+        > .nb-sheet-handle {
             display: block;
             position: sticky;
-            top: $margin;
+            top: 0;
             z-index: 1;
-            width: nb-theme(dialog-sheet-handle-width);
-            height: $height;
-            margin: $margin auto calc(-1 * (#{$margin} + #{$height}));
-            border-radius: nb-theme(dialog-sheet-handle-border-radius);
-            background: nb-theme(dialog-sheet-handle-color);
+            flex: none;
+            align-self: center;
+            width: calc(#{nb-theme(dialog-sheet-handle-width)} + 1rem);
+            min-width: 3rem;
+            height: $room;
+            margin: 0 auto calc(-1 * #{$room});
+            padding: 0;
+            border: 0;
+            background: none;
+            appearance: none;
             pointer-events: none;
+
+            &:before {
+                content: "";
+                display: block;
+                width: nb-theme(dialog-sheet-handle-width);
+                height: $height;
+                margin: $margin auto 0;
+                border-radius: nb-theme(dialog-sheet-handle-border-radius);
+                background: nb-theme(dialog-sheet-handle-color);
+            }
         }
 
-        > :not(:has(> nb-card:only-child)),
+        > button.nb-sheet-handle {
+            cursor: grab;
+            touch-action: none;
+            pointer-events: auto;
+
+            &:focus {
+                outline: none;
+            }
+
+            &:focus-visible:before {
+                @include nb-outline(nb-theme(outline-width), nb-theme(outline-color));
+            }
+        }
+
+        &.dragging > button.nb-sheet-handle {
+            cursor: grabbing;
+        }
+
+        > :not(.nb-sheet-handle, :has(> nb-card:only-child)),
         > nb-card,
         > :not(nb-card) > nb-card:only-child {
-            padding-top: calc(2 * #{$margin} + #{$height});
+            padding-top: $room;
         }
+    }
+
+    // A sheet keeps clear of a phone's status bar, and the theme's space above that: its tallest is its full height.
+    .cdk-overlay-pane > nb-dialog-container.sheet {
+        max-height:
+            calc(
+                100dvh - var(--nb-safe-area-top, env(safe-area-inset-top, 0px)) - #{nb-theme(dialog-sheet-top-margin)}
+            );
     }
 
     // Above the fixed layout header (1040), so overlays opened from it aren't covered by it.

@@ -2111,6 +2111,8 @@ $nb-mapping: (
     dialog-sheet-handle-border-radius: 0.125rem,
     // The space above the handle and below it, before the content.
     dialog-sheet-handle-margin: 0.75rem,
+    // The least space above a sheet, below a phone's status bar, at its full height, e.g. a detent of `100%`.
+    dialog-sheet-top-margin: 0rem,
     // An anchored dialog: what dims the page under it (nothing, as under a popover), the space between it and its
     // anchor, and the size of the arrow that points at the anchor (none).
     dialog-anchored-backdrop-background-color: transparent,

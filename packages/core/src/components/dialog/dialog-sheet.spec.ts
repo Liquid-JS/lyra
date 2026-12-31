@@ -325,8 +325,9 @@ describe('A sheet\'s options', () => {
 
     it('should show a handle at the top with sheetHandle, the content below it', async () => {
         const { ref, container, box } = await open({ sheetHandle: true })
-        const handle = getComputedStyle(container, '::before')
-        expect(handle.content).toBe('""')
+        const element = container.querySelector<HTMLElement>(':scope > .nb-sheet-handle')
+        expect(element).toBeTruthy()
+        const handle = getComputedStyle(element as HTMLElement, '::before')
         expect([handle.width, handle.height]).toEqual(['32px', '4px'])
         // The handle's 0.75rem above and below it, then the header's own padding.
         expect(box('nb-card-header').top - box('nb-card').top).toBeCloseTo(1 + 12 + 4 + 12, 0)
@@ -336,7 +337,7 @@ describe('A sheet\'s options', () => {
 
     it('should not show a handle on a dialog that isn\'t a sheet', async () => {
         const { ref, container } = await open({ sheet: false, sheetHandle: true, sheetOffset: '0.5rem' })
-        expect(getComputedStyle(container, '::before').content).toBe('none')
+        expect(container.querySelector('.nb-sheet-handle')).toBeNull()
         expect(container.classList).not.toContain('floating')
         ref.close()
         await wait(300)

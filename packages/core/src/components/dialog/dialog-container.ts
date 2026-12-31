@@ -4,6 +4,7 @@ import {
     ChangeDetectorRef,
     Component,
     ComponentRef,
+    computed,
     DestroyRef,
     ElementRef,
     EmbeddedViewRef,
@@ -19,7 +20,12 @@ import { fromEvent, merge, Observable, Subscription } from 'rxjs'
 
 import { NbComponentPortal, NbPortalOutletDirective, NbTemplatePortal } from '../cdk/overlay/mapping'
 import { NbFocusTrap, NbFocusTrapFactoryService } from '../cdk/a11y/focus-trap'
+import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { NbDialogConfig, nbDialogAnchor, nbDialogShowsAnchored } from './dialog-config'
+import { NbSheetDetents } from './sheet-detents'
+
+/** @internal */
+declare const $localize: NbLocalize
 
 /** The side of an anchored dialog that faces its anchor, where its arrow is. */
 type NbArrowSide = 'top' | 'bottom' | 'left' | 'right'
@@ -48,7 +54,20 @@ function isZeroLength(length: string) {
  */
 @Component({
     selector: 'nb-dialog-container',
-    template: '<ng-template nbPortalOutlet />',
+    // A sheet's handle comes first, over the room the content's top padding makes for it: a button where it resizes or
+    // closes the sheet, as iOS's grabber and Android's drag handle are.
+    template: `
+        @if (handle === 'button') {
+            <button type="button" class="nb-sheet-handle" #handleButton
+                [attr.aria-label]="handleLabel()"
+                (pointerdown)="detents()?.dragFrom($event)"
+                (click)="cycle()"
+                (keydown)="onHandleKey($event)"></button>
+        } @else if (handle === 'drawn') {
+            <span class="nb-sheet-handle" aria-hidden="true"></span>
+        }
+        <ng-template nbPortalOutlet />
+    `,
     // The overlay pane is capped to the viewport, and a dialog keeps 1rem from its edges, e.g. on a phone; dialogs taller
     // or wider than that scroll instead of overflowing it.
     // A sheet spans the screen up to 36rem, its content flush with the bottom and clear of a phone's home bar, sharing
@@ -66,10 +85,10 @@ function isZeroLength(length: string) {
         :host:focus { outline: none; }
         :host(:not(.sheet):not(.full-screen)) { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
         :host(.full-screen) { display: flex; flex-direction: column; width: 100vw; height: 100dvh; }
-        :host(.full-screen) ::ng-deep > *,
+        :host(.full-screen) ::ng-deep > :not(.nb-sheet-handle),
         :host(.full-screen) ::ng-deep > :not(nb-card) > nb-card:only-child { flex: 1 0 auto; margin: 0; border-radius: 0; }
         :host(.full-screen) ::ng-deep > :has(> nb-card:only-child):not(nb-card) { display: flex; flex-direction: column; }
-        :host(.full-screen.safe-area) ::ng-deep > :not(:has(> nb-card:only-child)),
+        :host(.full-screen.safe-area) ::ng-deep > :not(.nb-sheet-handle):not(:has(> nb-card:only-child)),
         :host(.full-screen.safe-area) ::ng-deep > nb-card,
         :host(.full-screen.safe-area) ::ng-deep > :not(nb-card) > nb-card:only-child {
             padding: max(0px, calc(
@@ -78,7 +97,7 @@ function isZeroLength(length: string) {
                 var(--nb-safe-area-bottom, env(safe-area-inset-bottom, 0px)) - var(--nb-sheet-safe-area-overlap, 0px)
             )) var(--nb-safe-area-left, env(safe-area-inset-left, 0px));
         }
-        :host(:not(.full-screen):has(> nb-card:only-child, > :not(nb-card) > nb-card:only-child)) {
+        :host(:not(.full-screen):has(> nb-card:only-of-type, > :not(nb-card) > nb-card:only-child)) {
             display: flex; flex-direction: column; overflow: visible;
         }
         :host(:not(.full-screen)) ::ng-deep > :not(nb-card):has(> nb-card:only-child) {
@@ -87,19 +106,24 @@ function isZeroLength(length: string) {
         :host(:not(.full-screen)) ::ng-deep > nb-card:only-child,
         :host(:not(.full-screen)) ::ng-deep > :not(nb-card) > nb-card:only-child { min-height: 0; }
         :host(.sheet) { width: 100vw; max-width: 36rem; }
+        /* At a detent, the content fills the sheet's height, a card's body scrolling. */
+        :host(.detents) { display: flex; flex-direction: column; }
+        :host(.detents) ::ng-deep > :not(.nb-sheet-handle),
+        :host(.detents) ::ng-deep > :not(nb-card) > nb-card:only-child { flex: 1 1 auto; min-height: 0; }
+        :host(.detents) ::ng-deep > :not(nb-card):not(.nb-sheet-handle):not(:has(> nb-card:only-child)) { overflow: auto; }
         :host(.sheet.floating) {
             width: calc(100vw - 2 * var(--nb-sheet-offset));
             margin: 0 var(--nb-sheet-offset) var(--nb-sheet-offset);
         }
-        :host(.sheet) ::ng-deep > *,
+        :host(.sheet) ::ng-deep > :not(.nb-sheet-handle),
         :host(.sheet) ::ng-deep > :not(nb-card) > nb-card:only-child { margin: 0; }
-        :host(.sheet) ::ng-deep > :not(:has(> nb-card:only-child)) { padding-bottom: ${SHEET_PADDING_BOTTOM}; }
+        :host(.sheet) ::ng-deep > :not(.nb-sheet-handle):not(:has(> nb-card:only-child)) { padding-bottom: ${SHEET_PADDING_BOTTOM}; }
         /* A card's is weak, so an app's own styles on its card win. Each in a rule of its own, as Angular scopes them. */
         :where(:host(.sheet)) ::ng-deep > :where(nb-card) { padding-bottom: ${SHEET_PADDING_BOTTOM}; }
         :where(:host(.sheet)) ::ng-deep > :where(:not(nb-card)) > :where(nb-card:only-child) {
             padding-bottom: ${SHEET_PADDING_BOTTOM};
         }
-        :host(.sheet:not(.floating)) ::ng-deep > :not(:has(> nb-card:only-child)),
+        :host(.sheet:not(.floating)) ::ng-deep > :not(.nb-sheet-handle):not(:has(> nb-card:only-child)),
         :host(.sheet:not(.floating)) ::ng-deep > nb-card,
         :host(.sheet:not(.floating)) ::ng-deep > :not(nb-card) > nb-card:only-child {
             border-end-start-radius: 0;
@@ -112,12 +136,12 @@ function isZeroLength(length: string) {
         '[class.safe-area]': 'config.fullScreenSafeArea',
         '[class.floating]': '!!sheetOffset',
         '[style.--nb-sheet-offset]': 'sheetOffset || null',
-        '[class.sheet-handle]': 'config.sheet && config.sheetHandle',
+        '[class.sheet-handle]': '!!handle',
         '[class.anchored]': 'anchored',
         '[class]': 'arrowSide() ? "arrow-" + arrowSide() : ""',
         '[style.--nb-dialog-arrow-offset.px]': 'arrowOffset()',
         // Without a backdrop the page stays usable, so the dialog isn't modal.
-        '[attr.aria-modal]': 'config.hasBackdrop',
+        '[attr.aria-modal]': 'modal()',
         '[attr.role]': 'config.role',
         '[attr.aria-labelledby]': 'config.ariaLabelledBy ?? titleId()',
         '[attr.aria-describedby]': 'config.ariaDescribedBy',
@@ -136,6 +160,37 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
     protected readonly inputModality = inject(InputModalityDetector)
 
     readonly portalOutlet = viewChild.required(NbPortalOutletDirective)
+    protected readonly handleButton = viewChild<ElementRef<HTMLButtonElement>>('handleButton')
+
+    protected readonly texts = injectNbTexts('sheet', () => ({
+        expand: $localize`:@@nb.sheet.expand:Expand sheet`,
+        collapse: $localize`:@@nb.sheet.collapse:Collapse sheet`,
+        close: $localize`:@@nb.sheet.close:Close sheet`
+    }))
+
+    /**
+     * A sheet's handle: a `button` where it has detents to cycle through, or closes it as a swipe would, `drawn` where
+     * it only shows, or none.
+     */
+    protected readonly handle: 'button' | 'drawn' | undefined = !this.config.sheet
+        ? undefined
+        : (this.config.sheetDetents?.length ?? 0) > 1
+            ? 'button'
+            : this.config.sheetHandle ? (this.config.closeOnBackdropClick ? 'button' : 'drawn') : undefined
+
+    /** The sheet's detents, once the service has given them. */
+    readonly detents = signal<NbSheetDetents | undefined>(undefined)
+
+    /** Whether the dialog is modal: with its backdrop, at a detent from `sheetBackdropFrom` up for a sheet with one. */
+    readonly modal = signal(this.config.hasBackdrop)
+
+    /** Whether the handle grows the sheet, or takes it back to its smallest detent. */
+    protected readonly expands = computed(() => this.detents()?.cycleExpands() ?? true)
+    protected readonly handleLabel = () => {
+        const texts = this.texts()
+        const detents = this.detents()
+        return !detents ? texts.close : this.expands() ? texts.expand : texts.collapse
+    }
 
     /** A sheet's offset from the screen's edges, if it floats: none for a zero length, e.g. `0px`, which is flush. */
     protected readonly sheetOffset =
@@ -186,7 +241,12 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
         // browser shows it for focus from code once the keyboard has been used, e.g. in a field before the click.
         afterNextRender(() => {
             const pointer = ['mouse', 'touch'].includes(this.inputModality.mostRecentModality ?? '')
-            if (!this.config.autoFocus || !focusTrap.focusInitialElement(pointer ? { focusVisible: false } : undefined)) {
+            // The handle is first in the sheet, but the focus goes to the content: Tab back reaches the handle.
+            const handle = this.handleButton()?.nativeElement
+            handle?.setAttribute('tabindex', '-1')
+            const focused = this.config.autoFocus && focusTrap.focusInitialElement(pointer ? { focusVisible: false } : undefined)
+            handle?.removeAttribute('tabindex')
+            if (!focused) {
                 element.focus({ preventScroll: true })
             }
         }, { injector: this.injector })
@@ -248,6 +308,44 @@ export class NbDialogContainerComponent implements OnInit, OnDestroy {
         const offset = vertical ? x - rect.left : y - rect.top
         this.arrowSide.set(side)
         this.arrowOffset.set(Math.round(Math.min(Math.max(offset, 0), vertical ? rect.width : rect.height)))
+    }
+
+    /** Gives the sheet its detents, which its handle then drives. */
+    attachDetents(detents: NbSheetDetents) {
+        this.detents.set(detents)
+    }
+
+    /** Sets whether the dialog is modal, e.g. a sheet below its `sheetBackdropFrom`; the focus stays in it only while it is. */
+    setModal(modal: boolean) {
+        this.modal.set(modal)
+        if (this.focusTrap) {
+            this.focusTrap.enabled = modal
+        }
+    }
+
+    /** The handle's action: the next detent, or closing a sheet without detents, as a swipe down does. */
+    protected cycle() {
+        const detents = this.detents()
+        if (detents) {
+            detents.cycle()
+        } else {
+            this.closeSheet?.()
+        }
+    }
+
+    /** Closes the dialog, for the handle of a sheet without detents. */
+    closeSheet?: () => void
+
+    /** Arrow keys step the detents one at a time, Home and End go to the smallest and the largest. */
+    protected onHandleKey(event: KeyboardEvent) {
+        const detents = this.detents()
+        const steps: Record<string, number> = { ArrowUp: 1, ArrowDown: -1, PageUp: 1, PageDown: -1, Home: -Infinity, End: Infinity }
+        const by = steps[event.key]
+        if (!detents || by === undefined) {
+            return
+        }
+        event.preventDefault()
+        detents.step(by)
     }
 
     attachComponentPortal<T>(portal: NbComponentPortal<T>): ComponentRef<T> {

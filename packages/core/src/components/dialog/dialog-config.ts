@@ -10,6 +10,12 @@ import { NbGlobalPosition } from '../cdk/overlay/position-helper'
  */
 export type NbDialogPosition = 'center' | 'top' | 'bottom' | `${NbGlobalPosition}`
 
+/**
+ * A height a sheet rests at: a length, e.g. `8rem`, a percentage of the most a sheet can be, e.g. `50%`, or `content`,
+ * its content's own height.
+ */
+export type NbSheetDetent = 'content' | `${number}%` | (string & {})
+
 export const NB_DIALOG_CONFIG = new InjectionToken<NbDialogConfig>('Default dialog options')
 
 /**
@@ -115,6 +121,30 @@ export class NbDialogConfig<D = unknown> {
      * shows a grabber only on a sheet that resizes.
      */
     sheetHandle = false
+
+    /**
+     * The heights a sheet rests at, which it's dragged between by its handle and by its content, e.g.
+     * `['8rem', '50%', '100%']`: a length, a percentage of the most a sheet can be (the window, less a phone's status
+     * bar and the theme's `dialog-sheet-top-margin`), or `content`, its content's own height. With two or more, the
+     * sheet has its handle, which cycles through them, and `NbDialogRef.sheetDetent` says which it's at. Without, it's
+     * as tall as its content.
+     */
+    sheetDetents?: ReadonlyArray<NbSheetDetent>
+
+    /** The detent a sheet opens at, one of `sheetDetents`; the smallest unless set. */
+    sheetInitialDetent?: NbSheetDetent
+
+    /**
+     * The smallest of `sheetDetents` at which a sheet dims the page and is modal; below it, the page stays usable, as
+     * with no backdrop, e.g. a map under a list that peeks. Unset, the backdrop is there at every detent.
+     */
+    sheetBackdropFrom?: NbSheetDetent
+
+    /**
+     * Dragging a sheet's content up grows the sheet to its next detent before the content scrolls, and dragging it down
+     * at its top shrinks it, as on iOS and Android; `true` by default. Without, only the handle resizes it.
+     */
+    sheetExpandsOnScroll = true
 
     /**
      * Shows the dialog over the whole window, e.g. a task that takes a phone's whole attention, its content (as for

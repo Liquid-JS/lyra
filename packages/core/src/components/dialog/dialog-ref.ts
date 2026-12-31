@@ -1,9 +1,11 @@
-import { ComponentRef } from '@angular/core'
+import { ComponentRef, computed, Signal, signal } from '@angular/core'
 import { Observable, Subject } from 'rxjs'
 
 import { disposeAfterBackdrop } from '../cdk/overlay/overlay-backdrop'
 import { NbOverlayRef } from '../cdk/overlay/mapping'
 import { animateDialog } from './dialog-animation'
+import { NbSheetDetent } from './dialog-config'
+import { NbSheetDetents } from './sheet-detents'
 
 /**
  * A dialog `NbDialogService.open` opened: `close` closes it with a result, which `onClose` emits, `componentRef` is
@@ -34,6 +36,24 @@ export class NbDialogRef<T, R = unknown> {
         this.onBackdropClick = this.overlayRef.backdropClick()
     }
 
+    protected readonly detents = signal<NbSheetDetents | undefined>(undefined)
+
+    /**
+     * The detent a sheet with `sheetDetents` is at, as they give it, e.g. `50%`, following drags as they settle;
+     * `undefined` for a dialog without detents.
+     */
+    readonly sheetDetent: Signal<NbSheetDetent | undefined> = computed(() => this.detents()?.detent())
+
+    /** Moves a sheet with `sheetDetents` to one of them, e.g. to `100%` as a search in it starts. */
+    setSheetDetent(detent: NbSheetDetent) {
+        this.detents()?.moveTo(detent)
+    }
+
+    /** @internal */
+    attachSheetDetents(detents: NbSheetDetents) {
+        this.detents.set(detents)
+    }
+
     protected closing = false
 
     /**
@@ -47,7 +67,12 @@ export class NbDialogRef<T, R = unknown> {
         this.closing = true
         // The backdrop fades out along with the pane, and the overlay goes once both have.
         this.overlayRef.detachBackdrop()
-        void animateDialog(this.overlayRef.overlayElement, false, this.sheet).then(() => {
+        const detents = this.detents()
+        const closed = animateDialog(this.overlayRef.overlayElement, false, this.sheet)
+        // The page follows the sheet down as it goes.
+        detents?.track()
+        void closed.then(() => {
+            detents?.destroy()
             this.overlayRef.detach()
             disposeAfterBackdrop(this.overlayRef)
             this.onClose$.next(res)
