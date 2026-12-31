@@ -2,6 +2,7 @@ import sketch = require('sketch')
 
 import { CHECK_KIND_ORDER as KIND_ORDER, type CheckFinding, type CheckOptions, type CheckRow, type KitCheck, type StoredCheck } from '../kit.ts'
 import { cssNameOf, ownClassOf } from '../names.ts'
+import { hasOwnLook } from './check-values.ts'
 import { childrenOf, fileFormatOf, hexOf, isLocal, isLogo, isMirroredBoard, openDocument, readSetting, shownText, unmirrored } from './document.ts'
 import type { FileLayer } from './file-format.ts'
 
@@ -507,7 +508,7 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             }
         }
         const style = layer.style
-        if ((style.opacity !== undefined && style.opacity < 1) || style.shadows.some((shadow) => shadow.enabled !== false) || style.blur?.enabled) {
+        if (hasOwnLook(style)) {
             add('Instance style', layer, `${master.name} with its own opacity, shadow or blur`, `Custom CSS for this ${component}.`)
         }
     }

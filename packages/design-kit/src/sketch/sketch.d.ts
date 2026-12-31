@@ -84,6 +84,13 @@ declare module 'sketch' {
         swatch?: Swatch
     }
 
+    export interface Blur {
+        /** `Gaussian`, `Motion`, `Zoom`, `Background` or `Glass`. */
+        blurType?: string
+        radius?: number
+        enabled?: boolean
+    }
+
     export interface Style {
         fills: Fill[]
         borders: Border[]
@@ -93,6 +100,9 @@ declare module 'sketch' {
         opacity: number
         /** How the layer blends with what's under it, e.g. `Normal` or `Multiply`. */
         blendingMode?: string
+        /** Its blurs, e.g. a background blur: Sketch's API takes several, and `blur` does nothing. */
+        blurs?: Blur[]
+        /** Its one blur, as Sketch's API had it before `blurs`. */
         blur?: { enabled: boolean }
         corners: { radii: number[] }
         /** An icon's colour: a colour variable, or a colour. */
