@@ -174,7 +174,8 @@ design tool's MCP server or plugin API reads the rest: the design's theme, in it
 id })`, or its CSS over the base theme. To have them as files, run the plugin's `theme-files.mjs` with Node on the saved
 design, `node "…/Contents/Sketch/theme-files.mjs" Design.sketch src/theme`, without Sketch: it writes
 `<id>-theme.css`, `<id>-theme.scss` and `<id>-theme.json`; `<id>-colours.css`, the design's own colour variables as
-custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, and `.<id>-display` where it uses the kit's
+custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, those it uses from a kit copy
+it keeps them in too, and `.<id>-display` where it uses the kit's
 `Display`, each starting with the theme's ID: list it in the app's `styles` in `angular.json`, or load it from a Sass
 file with `@use '<id>-typography'`, without the `.css`, which Sass then reads as CSS. A class sets the case and letter spacing its style draws, none included, so a heading's own, e.g.
 capitals a theme gives headings, don't change it; a text typed in capitals keeps them, as the app types them so too. A style

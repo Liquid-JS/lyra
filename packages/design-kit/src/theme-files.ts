@@ -4,7 +4,8 @@ import { basename, join } from 'node:path'
 import { changedBoards, checkJson, checkMarkdown } from './check-report.ts'
 import { bothSchemes, designOverLook, lookBaseName, lookOfBase, LOOKS, lookScss, LOOK_TITLES, type LookName } from './look-code.ts'
 import type { StoredCheck } from './kit.ts'
-import { cssNameOf, ownClassOf } from './names.ts'
+import { type FileColour, type FileDocument, type FileTextStyle, type KitNames, ownColours as designColours, ownTextStyles as designTextStyles, type OwnColour, swatchNamesOf, textAlignOf } from './design-document.ts'
+import { ownClassOf } from './names.ts'
 import { readZipEntries } from './zip.ts'
 import { weightOfFace } from './sketch/theme/values.ts'
 
@@ -21,11 +22,16 @@ declare const LOOK_OWN: Record<string, Record<string, string>>
 declare const KIT_TEXT_STYLES: string[]
 declare const KIT_SWATCH_NAMES: string[]
 
-const kitTextStyles = new Set(KIT_TEXT_STYLES)
-const kitSwatchNames = new Set(KIT_SWATCH_NAMES)
+const kitNames: KitNames = { swatches: new Set([...KIT_SWATCH_NAMES, ...Object.keys(KIT_SWATCHES)]), textStyles: new Set(KIT_TEXT_STYLES) }
 
-/** The design's own text styles, not the kit's, which a copy of the kit has too. */
-const ownTextStyles = (document: FileDocument): FileTextStyle[] => (document.layerTextStyles?.objects ?? []).filter((style) => !kitTextStyles.has(style.name))
+/**
+ * The design's own text styles, not the kit's, which a copy of the kit has too: its document's, and those of the
+ * libraries it uses, e.g. a themed kit copy, but those to avoid, e.g. the dark copy's.
+ */
+const ownTextStyles = (document: FileDocument, avoid?: ReadonlySet<string>): FileTextStyle[] => designTextStyles(document, kitNames, avoid)
+
+/** The design's own colour variables, not the kit's, e.g. `Scoreboard/Chalk` → `scoreboard-chalk`, with their colours. */
+const ownColours = (document: FileDocument, avoid?: ReadonlySet<string>): OwnColour[] => designColours(document, kitNames, avoid)
 
 /** The theme as the theme script records it in the document, `lyra-theme`. */
 interface RecordedTheme {
@@ -37,31 +43,11 @@ interface RecordedTheme {
     scss: string
 }
 
-interface FileColour {
-    red: number
-    green: number
-    blue: number
-    alpha: number
-}
-
-/** A colour as CSS has it, e.g. `#fff7e6`, or `#fff7e6a8` with its alpha. */
-function hexOf(colour: FileColour): string {
-    const channel = (value: number) => Math.round(value * 255).toString(16).padStart(2, '0')
-    return `#${channel(colour.red)}${channel(colour.green)}${channel(colour.blue)}${colour.alpha < 1 ? channel(colour.alpha) : ''}`
-}
-
-/** The design's own colour variables, not the kit's, e.g. `Scoreboard/Chalk` → `scoreboard-chalk`, with their colours. */
-function ownColours(document: FileDocument): Array<{ id: string, name: string, property: string, value: string }> {
-    return (document.sharedSwatches?.objects ?? [])
-        .filter((swatch) => swatch.value && !KIT_SWATCHES[swatch.name] && !kitSwatchNames.has(swatch.name))
-        .map((swatch) => ({ id: swatch.do_objectID, name: swatch.name, property: cssNameOf(swatch.name), value: hexOf(swatch.value as FileColour) }))
-}
-
 /**
  * The design's own colour variables as custom properties, for its own CSS and typography classes; with a dark copy's
  * theme, the dark copy's own colours of the same names under that theme's class, where their colours differ.
  */
-function coloursCss(theme: RecordedTheme, colours: ReturnType<typeof ownColours>, dark?: { theme: RecordedTheme, colours: ReturnType<typeof ownColours> }): string {
+function coloursCss(theme: RecordedTheme, colours: OwnColour[], dark?: { theme: RecordedTheme, colours: OwnColour[] }): string {
     const darkByName = new Map(dark?.colours.map((colour) => [colour.name, colour]))
     const darker = colours.flatMap((colour) => {
         const other = darkByName.get(colour.name)
@@ -75,34 +61,6 @@ function coloursCss(theme: RecordedTheme, colours: ReturnType<typeof ownColours>
         ...dark && darker.length ? [`.nb-theme-${dark.theme.id} {`, ...darker.map((colour) => `  --${colour.property}: ${colour.value}; /* ${colour.name} */`), '}'] : [],
         ''
     ].join('\n')
-}
-
-/** A text style as the file has it, the part of it a class needs. */
-interface FileTextStyle {
-    name: string
-    value: {
-        textStyle?: {
-            encodedAttributes?: {
-                MSAttributedStringFontAttribute?: { attributes?: { name?: string, size?: number } }
-                MSAttributedStringColorAttribute?: { red: number, green: number, blue: number, alpha: number, swatchID?: string }
-                MSAttributedStringTextTransformAttribute?: number
-                kerning?: number
-                paragraphStyle?: { maximumLineHeight?: number, alignment?: number }
-            }
-        }
-        /** Its shadows, inner ones too, e.g. a letterpress's light edge under the letters. */
-        shadows?: Array<{ isEnabled?: boolean, isInnerShadow?: boolean, offsetX: number, offsetY: number, blurRadius: number, color: FileColour & { swatchID?: string } }>
-    }
-}
-
-interface FileDocument {
-    userInfo?: Record<string, Record<string, unknown>>
-    layerTextStyles?: { objects?: FileTextStyle[] }
-    sharedSwatches?: { objects?: Array<{ do_objectID: string, name: string, value?: FileColour }> }
-    // A library's, e.g. the kit's, with the design's copy of it.
-    foreignSwatches?: Array<{ localSwatch?: { do_objectID: string, name: string } }>
-    // The kit's text styles the design uses.
-    foreignTextStyles?: Array<{ localSharedStyle?: { name: string } }>
 }
 
 function readDocument(file: string): FileDocument {
@@ -169,7 +127,7 @@ interface ThemeFont {
  * styles, each with the weights and italics the design's texts use it in, by their faces' names, e.g.
  * `HankenGrotesk-SemiBold` for 600.
  */
-function themeFonts(file: string, theme: RecordedTheme, document: FileDocument): ThemeFont[] {
+function themeFonts(file: string, theme: RecordedTheme, document: FileDocument, avoid?: ReadonlySet<string>): ThemeFont[] {
     // Over a look, its fonts, e.g. GNOME's Adwaita Sans, rather than Lyra's.
     const lookFonts = Object.fromEntries(Object.entries(LOOK_OWN[theme.base] ?? {}).filter(([name]) => name.startsWith('font-family-')))
     const base: Record<string, string> = { ...KIT_FONTS, ...lookFonts }
@@ -188,7 +146,7 @@ function themeFonts(file: string, theme: RecordedTheme, document: FileDocument):
         }
     }
     // The families of the design's own text styles that aren't the theme's, e.g. an italic serif for titles.
-    for (const style of ownTextStyles(document)) {
+    for (const style of ownTextStyles(document, avoid)) {
         const face = style.value.textStyle?.encodedAttributes?.MSAttributedStringFontAttribute?.attributes?.name
         if (face && ![...families].some((family) => isOfFamily(face, family))) {
             families.add(familyOfFace(face))
@@ -237,8 +195,8 @@ const rem = (pixels: number) => `${Math.round((pixels / 16) * 10000) / 10000}rem
  * properties of the colours file, sizes in rem. A class is the theme's ID and the style's name, e.g. `Eyebrow/Hint` in
  * `acme` → `.acme-eyebrow-hint`.
  */
-function typographyCss(document: FileDocument, theme: RecordedTheme, colours: ReturnType<typeof ownColours>): { css: string, notes: string[] } | undefined {
-    const styles = ownTextStyles(document)
+function typographyCss(document: FileDocument, theme: RecordedTheme, colours: OwnColour[], avoid?: ReadonlySet<string>): { css: string, notes: string[] } | undefined {
+    const styles = ownTextStyles(document, avoid)
     // The kit's Display, which has no class of Lyra's as headings have, where the design uses it, and no style of its
     // own takes that class's name, e.g. `Display/Laptop`.
     const display =
@@ -247,10 +205,7 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
     if (!styles.length && !display) {
         return undefined
     }
-    const swatchNames = new Map<string, string>([
-        ...(document.sharedSwatches?.objects ?? []).map((swatch) => [swatch.do_objectID, swatch.name] as const),
-        ...(document.foreignSwatches ?? []).flatMap((foreign) => (foreign.localSwatch ? [[foreign.localSwatch.do_objectID, foreign.localSwatch.name] as const] : []))
-    ])
+    const swatchNames = swatchNamesOf(document)
     // The theme's typefaces, by their first family's name without spaces, as a face's PostScript name starts.
     const families = Object.entries(theme.variables)
         .filter(([key]) => key.startsWith('font-family-'))
@@ -295,9 +250,14 @@ function typographyCss(document: FileDocument, theme: RecordedTheme, colours: Re
         declarations.push(`letter-spacing: ${attributes?.kerning ? rem(attributes.kerning) : '0'};`)
         const transform = attributes?.MSAttributedStringTextTransformAttribute
         declarations.push(`text-transform: ${transform === 1 ? 'uppercase' : transform === 2 ? 'lowercase' : 'none'};`)
+        // Its alignment where it isn't the start, e.g. a label aligned right, at the end in either direction.
+        const align = textAlignOf(attributes?.paragraphStyle?.alignment)
+        if (align) {
+            declarations.push(`text-align: ${align};`)
+        }
         const cssColour = (paint: FileColour & { swatchID?: string }) => {
             const variable = paint.swatchID
-                ? (KIT_SWATCHES[swatchNames.get(paint.swatchID) ?? ''] ?? colours.find((own) => own.id === paint.swatchID)?.property)
+                ? (KIT_SWATCHES[swatchNames.get(paint.swatchID) ?? ''] ?? colours.find((own) => own.name === swatchNames.get(paint.swatchID ?? ''))?.property)
                 : undefined
             const channel = (value: number) => Math.round(value * 255)
             return variable ? `var(--${variable})` : `rgba(${channel(paint.red)}, ${channel(paint.green)}, ${channel(paint.blue)}, ${Math.round(paint.alpha * 100) / 100})`
@@ -423,14 +383,18 @@ function main(file: string | undefined, outDir = '.', options: { look?: LookName
         css: join(outDir, `${theme.id}-theme.css`),
         scss: join(outDir, `${theme.id}-theme.scss`)
     }
-    const fonts = themeFonts(file, theme, document)
-    const { line, googleFonts } = fontsText(fonts)
-    const colours = ownColours(document)
-    const ownVariables = Object.fromEntries(colours.map((colour) => [colour.property, colour.value]))
     // A dark copy's theme, e.g. the kit copied with kit-copy.mjs and themed over Dark, and its own colours, which give
-    // the design's own colours of the same names their dark values.
+    // the design's own colours of the same names their dark values. A design that uses both copies as libraries takes
+    // its own colours and text styles from the other.
     const darkDocument = options.dark ? readDocument(options.dark) : undefined
-    const dark = options.dark && darkDocument ? { theme: recordedTheme(options.dark, darkDocument), colours: ownColours(darkDocument) } : undefined
+    const avoid = new Set(darkDocument?.do_objectID ? [darkDocument.do_objectID] : [])
+    const fonts = themeFonts(file, theme, document, avoid)
+    const { line, googleFonts } = fontsText(fonts)
+    const colours = ownColours(document, avoid)
+    const ownVariables = Object.fromEntries(colours.map((colour) => [colour.property, colour.value]))
+    // A dark design that uses both copies as libraries takes them from the one the light design's aren't from.
+    const lightLibraries = new Set(colours.flatMap((colour) => (colour.library && !avoid.has(colour.library) ? [colour.library] : [])))
+    const dark = options.dark && darkDocument ? { theme: recordedTheme(options.dark, darkDocument), colours: ownColours(darkDocument, lightLibraries) } : undefined
     const darkVariables = Object.fromEntries((dark?.colours ?? []).filter((colour) => ownVariables[colour.property] !== undefined && ownVariables[colour.property] !== colour.value).map((colour) => [colour.property, colour.value]))
     writeFileSync(written.json, `${JSON.stringify({ name: theme.name, id: theme.id, base: theme.base, variables: theme.variables, ...(colours.length ? { colours: ownVariables } : {}), ...(Object.keys(darkVariables).length ? { darkColours: darkVariables } : {}), fonts }, null, 2)}\n`)
     // Lyra ships no fonts: the app loads the theme's, e.g. from Google Fonts where they're there.
@@ -443,7 +407,7 @@ function main(file: string | undefined, outDir = '.', options: { look?: LookName
         writeFileSync(written.colours, coloursCss(theme, colours, dark))
     }
     // The design's own text styles, if it has any, as classes for its texts.
-    const typography = typographyCss(document, theme, colours)
+    const typography = typographyCss(document, theme, colours, avoid)
     if (typography) {
         written.typography = join(outDir, `${theme.id}-typography.css`)
         writeFileSync(written.typography, typography.css)
