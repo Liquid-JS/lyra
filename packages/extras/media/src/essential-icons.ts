@@ -1,7 +1,7 @@
 // Written by scripts/essential-icons.ts from packages/icons/svg and the icons components use; run `yarn icons` after
 // changing either, don't edit this.
 
-import { NbIcons } from '@liquid-js/lyr-core/icon'
+import type { NbIcons } from '@liquid-js/lyr-core/icon'
 
 /**
  * The icons of the `essentials` pack that this entry's components show and core's don't, which they add to it

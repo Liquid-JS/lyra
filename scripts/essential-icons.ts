@@ -275,7 +275,7 @@ outputs.set(
     output,
     [
         ...HEADER,
-        "import { NbIcons } from './icon-pack'",
+        "import type { NbIcons } from './icon-pack'",
         '',
         '/**',
         ' * The name of the pack with the icons Lyra\'s components use themselves, such as the select\'s chevron and the',
@@ -299,7 +299,7 @@ for (const [entry, names] of [...entryNames].sort(([a], [b]) => a.localeCompare(
         join(root, entry, 'essential-icons.ts'),
         [
             ...HEADER,
-            "import { NbIcons } from '@liquid-js/lyr-core/icon'",
+            "import type { NbIcons } from '@liquid-js/lyr-core/icon'",
             '',
             '/**',
             ' * The icons of the `essentials` pack that this entry\'s components show and core\'s don\'t, which they add to it',

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { registerHooks } from 'node:module'
 import { join } from 'node:path'
 
 import { buildSync } from 'esbuild'
@@ -10,12 +11,20 @@ import { COMPONENTS } from './components.ts'
 import { drawnAsStarter } from './drawn-as.ts'
 import { lookOfBase } from './look-code.ts'
 import { lookThemesFollowingBrand } from './look-themes.ts'
-import { lookSizes, SIZE_DEFAULTS } from './look-sizes.ts'
 import { KIT_DIR, KIT_FILE, ROOT } from './paths.ts'
 import { builtThemes, themeFormulas } from './theme-formulas.ts'
 import type { Binding, Kit, KitCheck, KitTheme, Layer, Starter, ThemedSymbol, ThemeKnob, TypographyData } from './kit.ts'
 import { firstFamily, numberOf, valuesOf } from './sketch/theme/values.ts'
 import { readZipEntries } from './zip.ts'
+
+// The looks' sizes come from their code in packages/native, whose own imports name no extension, as Angular's build
+// expects: Node finds those files once this tells it their `.ts`, so the looks load after it.
+registerHooks({
+    resolve: (specifier, context, next) => /^\.\.?\//.test(specifier) && !/\.[cm]?[jt]s$/.test(specifier) && context.parentURL?.includes('/packages/native/')
+        ? next(`${specifier}.ts`, context)
+        : next(specifier, context)
+})
+const { lookSizes, SIZE_DEFAULTS } = await import('./look-sizes.ts')
 
 /**
  * Writes a Sketch script per component of the design kit's model: the component builder (sketch/component.ts) with

@@ -1,7 +1,7 @@
 // Written by scripts/essential-icons.ts from packages/icons/svg and the icons components use; run `yarn icons` after
 // changing either, don't edit this.
 
-import { NbIcons } from './icon-pack'
+import type { NbIcons } from './icon-pack'
 
 /**
  * The name of the pack with the icons Lyra's components use themselves, such as the select's chevron and the
