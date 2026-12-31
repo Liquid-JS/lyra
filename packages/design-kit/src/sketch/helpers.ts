@@ -2,7 +2,7 @@ import sketch = require('sketch')
 
 import { themeVariableOf } from '../../../docs/src/design-kit-names.ts'
 import type { ActiveTabOptions, CalendarMonthOptions, LogoOptions, OverridesOptions, PictureOptions, PlaceManyOptions, PlaceOptions, PressedOptions, ProgressOptions, ResizeOptions, TextStyleSizeOptions, WeightOptions } from '../kit.ts'
-import { childrenOf, fileFormatOf, LOGO, namedOverrides, openDocument, overrideText, sameLibrary, samePath, shownText, unmirrored } from './document.ts'
+import { childrenOf, fileFormatOf, kitLibrary, LOGO, namedOverrides, openDocument, overrideText, sameLibrary, shownText, unmirrored } from './document.ts'
 import { weightOf, weightOfFace } from './theme/values.ts'
 
 /**
@@ -429,23 +429,6 @@ export function setPressed(options: PressedOptions): string {
         }
     }
     return JSON.stringify({ from: current.title, pressed: target.title, changed })
-}
-
-/**
- * The kit's library by its file's path: added to the libraries if it isn't one yet, else the one already added, which
- * Sketch names after the file, as it won't add a library twice.
- */
-function kitLibrary(path: string): sketch.Library {
-    try {
-        return sketch.Library.getLibraryForDocumentAtPath(path)
-    } catch (error) {
-        const name = samePath(path).replace(/^.*\//, '').replace(/\.sketch$/, '')
-        const added = sketch.getLibraries().find((library) => library.name.normalize('NFC') === name)
-        if (!added) {
-            throw error
-        }
-        return added
-    }
 }
 
 /** A kind of item a library has, by the reference list it gives a document. */

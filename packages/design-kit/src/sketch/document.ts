@@ -26,6 +26,23 @@ export function openDocument(pathOrId: string): sketch.Document {
 }
 
 /**
+ * The kit's library by its file's path: added to the libraries if it isn't one yet, else the one already added, which
+ * Sketch names after the file, as it won't add a library twice.
+ */
+export function kitLibrary(path: string): sketch.Library {
+    try {
+        return sketch.Library.getLibraryForDocumentAtPath(path)
+    } catch (error) {
+        const name = samePath(path).replace(/^.*\//, '').replace(/\.sketch$/, '')
+        const added = sketch.getLibraries().find((library) => library.name.normalize('NFC') === name)
+        if (!added) {
+            throw error
+        }
+        return added
+    }
+}
+
+/**
  * A text override's text as Sketch keeps it: Sketch reads an override as Markdown, its emphasis with `*` and `_` and
  * its links with `[` and `]`, e.g. a transcription's `CHOL[ERA]`, which a backslash before them keeps as they are.
  */

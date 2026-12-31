@@ -66,7 +66,7 @@ function bundle(entry: string): string {
         target: 'es2020',
         // Sketch's API, and the theme script, the design check and the mirror that the plugin's commands load from beside
         // them.
-        external: ['sketch', './theme.js', './check.js', './mirror.js', './unwrap.js', './update.js'],
+        external: ['sketch', './theme.js', './check.js', './mirror.js', './unwrap.js', './update.js', './swap-library.js'],
         legalComments: 'none',
         logLevel: 'warning'
     })
@@ -379,6 +379,9 @@ if (!only.length || only.includes('theme')) {
     const unwrapScript = bundle(`const { unwrapStarters } = require('./unwrap.ts')\nmodule.exports = (options) => unwrapStarters(${components}, options)\n`)
     const unwrapFile = writeModule('unwrap', unwrapScript)
     console.log(`Unwrap (${Math.round(unwrapScript.length / 1024)} kB): require(${JSON.stringify(unwrapFile)})({ document: '<path>', layers: ['<starter ID>'], symbol: '<symbol>' })`)
+    const swapScript = bundle('const { swapLibrary } = require(\'./swap-library.ts\')\nmodule.exports = (options) => swapLibrary(options)\n')
+    const swapFile = writeModule('swap-library', swapScript)
+    console.log(`Swap library (${Math.round(swapScript.length / 1024)} kB): require(${JSON.stringify(swapFile)})({ document: '<path>', boards: ['<board>'], to: '<kit copy path>' })`)
     // The kit's typography text styles and Typography page, for typographies the theme adds, e.g. a display size.
     const value = valuesOf(formulas)
     const typographyData: TypographyData = {
@@ -416,7 +419,7 @@ if (!only.length || only.includes('theme')) {
     const helpersScript = bundle('module.exports = require(\'./helpers.ts\')\n')
     const helpersFile = writeModule('helpers', helpersScript)
     console.log(`Helpers (${Math.round(helpersScript.length / 1024)} kB): require(${JSON.stringify(helpersFile)}).resizeLayer({ document: '<path>', layer: '<ID>', height: 1800 })`)
-    writePlugin(script, checkScript, mirrorScript, unwrapScript, updateScript, inspectScript, helpersScript, lookOwn)
+    writePlugin(script, checkScript, mirrorScript, unwrapScript, updateScript, swapScript, inspectScript, helpersScript, lookOwn)
     // What `yarn design-kit:build` runs in Sketch: the components' builds, then the theme over them, with its plugin.
     writeFileSync(join(kitDir, 'builds.json'), `${JSON.stringify({ document: documentId, builds, theme: file }, null, 4)}\n`)
     writeBuildPlugin()
@@ -480,13 +483,14 @@ function checkData(swatches: Record<string, string>): KitCheck {
  * The kit's Sketch plugin, for designers: Lyra › Apply theme applies the theme on the front document's Theme board,
  * or the one it recorded, to the document, Lyra › Check design lists what the design does beyond the kit and its
  * theme, Lyra › Mirror for right to left makes right-to-left copies of the selected screens, and Lyra › Unwrap
- * starters turns the selected starters into their symbols with their looks, to swap for another size, and Lyra ›
- * Update from kit brings a design's symbols and styles up to date with the kit; double-click the
+ * starters turns the selected starters into their symbols with their looks, to swap for another size, Lyra ›
+ * Update from kit brings a design's symbols and styles up to date with the kit, and Lyra › Swap kit copy moves the
+ * selected boards to another copy of the kit, e.g. the one themed dark; double-click the
  * bundle to install it. Beside them, `helpers.js` has `placeSymbol`, `placeSymbols`, `resizeLayer`, `setCalendarMonth`, `setSelectedTab`, `setPressed`, `setProgress`, `setOverrides`, `makeLogo` and `setFontWeight` for scripts that make a
  * design, `inspect.js` reads a design's screens as JSON, for whoever builds them, and
  * `theme-files.mjs`, run with Node, writes the theme a saved design records to CSS, Sass and JSON files.
  */
-function writePlugin(themeScript: string, checkScript: string, mirrorScript: string, unwrapScript: string, updateScript: string, inspectScript: string, helpersScript: string, lookOwn: Record<string, Record<string, string>>) {
+function writePlugin(themeScript: string, checkScript: string, mirrorScript: string, unwrapScript: string, updateScript: string, swapScript: string, inspectScript: string, helpersScript: string, lookOwn: Record<string, Record<string, string>>) {
     const plugin = join(kitDir, 'Lyra design kit.sketchplugin')
     const scripts = join(plugin, 'Contents', 'Sketch')
     rmSync(plugin, { recursive: true, force: true })
@@ -535,9 +539,16 @@ function writePlugin(themeScript: string, checkScript: string, mirrorScript: str
                 description: 'Brings the design\'s symbols and styles up to date with the kit it uses as a library.',
                 script: 'commands.js',
                 handler: 'updateFromKit'
+            },
+            {
+                name: 'Swap kit copy',
+                identifier: 'swap-kit-copy',
+                description: 'Moves the selected boards to another copy of the kit, e.g. the one themed dark, by name.',
+                script: 'commands.js',
+                handler: 'swapKitCopy'
             }
         ],
-        menu: { title: 'Lyra', items: ['apply-theme', 'check-design', 'mirror-design', 'unwrap-starters', 'update-from-kit'] }
+        menu: { title: 'Lyra', items: ['apply-theme', 'check-design', 'mirror-design', 'unwrap-starters', 'update-from-kit', 'swap-kit-copy'] }
     }
     writeFileSync(join(scripts, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
     writeFileSync(join(scripts, 'theme.js'), themeScript)
@@ -545,6 +556,7 @@ function writePlugin(themeScript: string, checkScript: string, mirrorScript: str
     writeFileSync(join(scripts, 'mirror.js'), mirrorScript)
     writeFileSync(join(scripts, 'unwrap.js'), unwrapScript)
     writeFileSync(join(scripts, 'update.js'), updateScript)
+    writeFileSync(join(scripts, 'swap-library.js'), swapScript)
     // For whoever builds the design, e.g. an agent: the screens as JSON, and, with Node, the theme it records as files.
     writeFileSync(join(scripts, 'inspect.js'), inspectScript)
     // For scripts that make a design: resizing a board without scaling it, and setting a calendar's month.

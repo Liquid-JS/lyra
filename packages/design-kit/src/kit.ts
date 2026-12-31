@@ -482,6 +482,42 @@ export interface MirrorOptions {
     boards?: string[]
 }
 
+export interface SwapOptions {
+    document: string
+    /** The boards to swap, by name or ID: the selected ones by default. */
+    boards?: string[]
+    /** The kit copy to swap to, e.g. the kit themed dark: its file's path, or its library's ID. */
+    to: string
+    /** The kit copy to swap from, by path or library's ID: what comes from it alone. Any library but `to` by default. */
+    from?: string
+    /**
+     * Swaps a copy of each board instead, beside it, by this name: `{name}` is the board's own, e.g. `{name} · Dark`.
+     * A copy an earlier run made of the board is replaced where it is.
+     */
+    copy?: string
+}
+
+/** What `swap-library.js` changed, by kind, and what it couldn't. */
+export interface SwapOutcome {
+    symbols: number
+    overrides: number
+    layerStyles: number
+    textStyles: number
+    colours: number
+    /** Names the copy swapped to lacks, by name, with their kind: those layers keep what they had. */
+    missing?: Record<string, 'symbols' | 'layerStyles' | 'textStyles' | 'swatches'>
+    /** The design's own symbols on the boards, which every board shares: make a twin for the other scheme. */
+    ownSymbols?: string[]
+    /** The design's own text and layer styles on the boards, left as they are for the same reason. */
+    ownStyles?: string[]
+    /** Colours not linked to a colour variable, e.g. an unwrapped starter's: unwrap it again after the swap. */
+    rawColours: number
+    /** The copies made with `copy`: each board's, its copy's name and ID, and whether it replaced an earlier one. */
+    copies?: Array<{ from: string, to: string, id: string, replaced: boolean }>
+    /** What to do about the above, e.g. copies built from different kit versions. */
+    note?: string
+}
+
 export interface UnwrapOptions {
     document: string
     /** The starters to unwrap, or the frames and groups that hold them, by ID: the selected ones by default. */

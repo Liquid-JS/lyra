@@ -29,7 +29,8 @@ All in `dist/design-kit`:
 -   `sketch/<component>.<hash>.js`: a script per component that builds it in a Sketch document.
 -   `sketch/theme.<hash>.js`, `sketch/check.<hash>.js`, `sketch/mirror.<hash>.js`, `sketch/unwrap.<hash>.js` and
     `sketch/inspect.<hash>.js`: the theme script, the design check, the right-to-left mirror, the starters' unwrap and
-    the design's reader, and the plugin with all of them, `update.js`, which updates a design from the kit, and
+    the design's reader, and the plugin with all of them, `update.js`, which updates a design from the kit,
+    `swap-library.js`, which moves boards to another copy of the kit, e.g. the one themed dark, and
     `theme-files.mjs`, which writes the theme and the last check a saved design records to files with Node, and
     `kit-copy.mjs`, which copies the kit as a document of its own, e.g. for a dark library, `Lyra design
     kit.sketchplugin`.

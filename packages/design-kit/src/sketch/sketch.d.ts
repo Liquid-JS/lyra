@@ -32,6 +32,10 @@ declare module 'sketch' {
     export interface Library {
         readonly id: string
         readonly name: string
+        /** Whether it's on in Sketch's settings: an app's library may be added and off. */
+        readonly enabled: boolean
+        /** Where it comes from: `Internal`, Sketch's own, `LocalUser`, a file on the Mac, or one of the `Remote…` kinds. */
+        readonly libraryType: string
         getImportableSymbolReferencesForDocument(document: Document): Array<{ readonly name: string, import(): SymbolMaster }>
         getImportableLayerStyleReferencesForDocument(document: Document): Array<{ readonly name: string, import(): SharedStyle }>
         getImportableTextStyleReferencesForDocument(document: Document): Array<{ readonly name: string, import(): SharedStyle }>
@@ -343,5 +347,8 @@ declare module 'sketch' {
     export const UI: {
         message(text: string): void
         alert(title: string, text: string): void
+        /** Asks for a value, e.g. one of `possibleValues` with `type: INPUT_TYPE.selection`; the callback has an error where it's cancelled. */
+        getInputFromUser(message: string, options: { type: string, possibleValues?: string[], initialValue?: string }, callback: (error: unknown, value?: string) => void): void
+        INPUT_TYPE: { string: string, selection: string }
     }
 }

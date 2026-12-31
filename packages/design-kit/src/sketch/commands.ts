@@ -1,6 +1,6 @@
 import sketch = require('sketch')
 
-import type { CheckOptions, MirrorOptions, ThemeOptions, ThemeOutcome, UnwrapOptions, UpdateOptions } from '../kit.ts'
+import type { CheckOptions, MirrorOptions, SwapOptions, SwapOutcome, ThemeOptions, ThemeOutcome, UnwrapOptions, UpdateOptions } from '../kit.ts'
 import { documentName } from './document.ts'
 
 /**
@@ -13,6 +13,7 @@ const checkKitDesign = require('./check.js') as (options: CheckOptions) => strin
 const mirrorKitDesign = require('./mirror.js') as (options: MirrorOptions) => string
 const unwrapKitStarters = require('./unwrap.js') as (options: UnwrapOptions) => string
 const updateDesignFromKit = require('./update.js') as (options: UpdateOptions) => Promise<string>
+const swapKitLibrary = require('./swap-library.js') as (options: SwapOptions) => string
 
 /** Applies the theme on the document's Theme board, or the one it recorded, and says what changed. */
 function applyTheme() {
@@ -114,6 +115,42 @@ function updateFromKit() {
         .catch((error: unknown) => sketch.UI.alert('Lyra update', `The design couldn't be updated: ${String(error)}`))
 }
 
+/** Moves the selected boards to the kit copy chosen, e.g. the one themed dark, and says how much changed. */
+function swapKitCopy() {
+    const doc = sketch.getSelectedDocument()
+    if (!doc) {
+        sketch.UI.message('Open a design made with the Lyra design kit first.')
+        return
+    }
+    const boards = doc.selectedLayers.layers.filter((layer) => layer.type === 'Artboard')
+    if (!boards.length) {
+        sketch.UI.message('Select the boards to swap to another kit copy first.')
+        return
+    }
+    // The libraries a kit copy can be: those on, but Sketch's own.
+    const libraries = sketch.getLibraries().filter((library) => library.enabled && library.libraryType !== 'Internal')
+    if (!libraries.length) {
+        sketch.UI.message('Add the kit copy to swap to as a library first, e.g. the kit themed dark.')
+        return
+    }
+    const names = libraries.map((library) => library.name)
+    sketch.UI.getInputFromUser('Swap the selected boards to which kit copy?', { type: sketch.UI.INPUT_TYPE.selection, possibleValues: names }, (cancelled, chosen) => {
+        const library = libraries[names.indexOf(chosen ?? '')]
+        if (cancelled || !library) {
+            return
+        }
+        try {
+            const outcome = JSON.parse(swapKitLibrary({ document: documentName(doc), boards: boards.map((board) => board.id), to: library.id })) as SwapOutcome
+            sketch.UI.message(`Swapped to ${library.name}: ${outcome.symbols} symbols, ${outcome.overrides} overrides, ${outcome.layerStyles + outcome.textStyles} styles and ${outcome.colours} colours.`)
+            if (outcome.note) {
+                sketch.UI.alert('Lyra swap', outcome.note)
+            }
+        } catch (error) {
+            sketch.UI.alert('Lyra swap', `The boards couldn't be swapped: ${String(error)}`)
+        }
+    })
+}
+
 // Sketch finds a command's handler among the script's globals, or its exports.
-Object.assign(globalThis, { applyTheme, checkDesign, mirrorDesign, unwrapStarters, updateFromKit })
-export { applyTheme, checkDesign, mirrorDesign, unwrapStarters, updateFromKit }
+Object.assign(globalThis, { applyTheme, checkDesign, mirrorDesign, unwrapStarters, updateFromKit, swapKitCopy })
+export { applyTheme, checkDesign, mirrorDesign, swapKitCopy, unwrapStarters, updateFromKit }
