@@ -13,7 +13,7 @@ export class MenuShortcutsComponent {
         { title: 'New document', shortcut: 'Ctrl+N', keyShortcuts: 'Control+N' },
         { title: 'Open…', shortcut: 'Ctrl+O', keyShortcuts: 'Control+O' },
         { title: 'Save', shortcut: 'Ctrl+S', keyShortcuts: 'Control+S' },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Print…', shortcut: 'Ctrl+P', keyShortcuts: 'Control+P' },
         { title: 'Close', shortcut: 'Ctrl+W', keyShortcuts: 'Control+W' }
     ]

@@ -154,7 +154,8 @@ export class NbMenuItem<D = unknown> {
      */
     ariaRole?: string
     /**
-     * A line between groups of items rather than an item: its other fields don't apply.
+     * A line between groups of items rather than an item: its other fields don't apply, so `NbMenuItem.divider()` makes
+     * one without a title.
      */
     divider?: boolean
     /**
@@ -180,6 +181,14 @@ export class NbMenuItem<D = unknown> {
      * menu doesn't bind them. With them, `shortcut` is only shown, so it isn't read twice.
      */
     keyShortcuts?: string
+
+    /**
+     * A line between groups of items, e.g. `[{ title: 'Open' }, NbMenuItem.divider(), { title: 'Delete' }]`; a new one
+     * each time, as the menu sets its `parent`.
+     */
+    static divider<D = unknown>(): NbMenuItem<D> {
+        return { title: '', divider: true }
+    }
 
     /**
      * The item's parents, from the top down.

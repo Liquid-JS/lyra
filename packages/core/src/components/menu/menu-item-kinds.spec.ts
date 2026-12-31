@@ -22,7 +22,7 @@ class MenuHostComponent {
         { title: 'Name', ariaRole: 'radio', checked: true },
         { title: 'Date modified', ariaRole: 'radio', checked: false },
         { title: 'Show archived', checked: false },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Newest first', ariaRole: 'radio', checked: true },
         { title: 'Oldest first', ariaRole: 'radio', checked: false },
         { title: '', divider: true },
@@ -73,6 +73,12 @@ describe('NbMenuItem kinds', () => {
         fixture = TestBed.createComponent(MenuHostComponent)
         host = fixture.componentInstance
         await render()
+    })
+
+    it('should make a new divider item each time, without a title', () => {
+        const [first, second] = [NbMenuItem.divider(), NbMenuItem.divider()]
+        expect(first).toEqual({ title: '', divider: true })
+        expect(first).not.toBe(second)
     })
 
     it('should draw a divider item as a separator line between the groups, not as an item', () => {

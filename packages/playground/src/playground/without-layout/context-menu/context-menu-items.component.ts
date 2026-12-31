@@ -23,11 +23,11 @@ export class ContextMenuItemsComponent {
     readonly items: NbMenuItem[] = [
         { title: 'Open' },
         { title: 'Paste', disabled: true },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Sort by', group: true },
         { title: 'Name', ariaRole: 'radio', checked: true },
         { title: 'Date modified', ariaRole: 'radio', checked: false },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Show hidden files', checked: false },
         {
             title: 'Move to',
@@ -37,7 +37,7 @@ export class ContextMenuItemsComponent {
                 { title: 'Archive', children: [{ title: '2025' }, { title: '2026' }] }
             ]
         },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
     ]
 }

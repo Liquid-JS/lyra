@@ -537,7 +537,7 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  *   { title: 'Name', ariaRole: 'radio', checked: true },
  *   { title: 'Date modified', ariaRole: 'radio', checked: false },
  *   { title: 'Show archived', checked: false },
- *   { divider: true, title: '' },
+ *   NbMenuItem.divider(),
  *   { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
  * ]
  * ```
