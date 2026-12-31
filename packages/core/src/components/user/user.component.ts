@@ -187,7 +187,9 @@ export class NbUserComponent {
 
     /**
      * Colours the initials' area with a status: `basic`, `primary`, `success`, `info`, `warning`, `danger` or
-     * `control`. Unset by default, which shows the area's border; `color` takes precedence.
+     * `control`, by its `user-initials-<status>-*` variables. Unset by default: the initials then sit on
+     * `user-picture-box-background-color` inside the area's `user-picture-box-border-*`, in `user-initials-text-color`.
+     * `color` takes precedence.
      */
     readonly status = input<NbComponentOrCustomStatus>()
 

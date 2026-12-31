@@ -166,11 +166,12 @@ export class NbPageHeaderComponent implements NbPageHeaderParts {
 
 /**
  * Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle and end,
- * in a bar that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that
- * runs to the top makes it a desktop app's toolbar:
+ * in a bar that takes the room the header leaves it, e.g. beside the app's brand. In a `fixed` header it's a toolbar
+ * that stays as the page scrolls, as a desktop app's, which the macOS look lays beside a sidebar that runs to the top;
+ * in a `subheader`, beside the sidebar, it scrolls with the page, unless a look keeps it at the top:
  *
  * ```html
- * <nb-layout-header subheader>
+ * <nb-layout-header fixed>
  *   <nb-page-header-outlet />
  * </nb-layout-header>
  * ```

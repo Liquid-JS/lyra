@@ -547,8 +547,13 @@ export class NbLayoutColumnComponent {
  * A layout can have both, a fixed header and a subheader:
  * @stacked-example(Header and subheader, layout/layout-subheader.component)
  *
+ * A header in a dark colour or the brand's, by `header-background-color` and `header-text-color`, needs its controls
+ * drawn light: `status="control"` on its buttons, route tabs and other controls, as on any coloured surface.
+ *
  * A routed page puts its title and actions into the header with an `nb-page-header`, where the header has an
- * `nb-page-header-outlet`, e.g. a desktop app's toolbar in a subheader, or a phone's navigation bar in a fixed header.
+ * `nb-page-header-outlet`, e.g. a desktop app's toolbar or a phone's navigation bar, in a `fixed` header, which stays
+ * as the page scrolls, and which the macOS look lays beside a sidebar that runs to the top. A subheader scrolls with
+ * the page, unless a look keeps it at the top, as the GNOME look does.
  *
  * In a desktop app that draws its page over its title bar, e.g. Electron's `titleBarOverlay` or an installed web app's
  * window controls overlay, a top header's bar starts beside the window controls, and moves the window as a title bar
