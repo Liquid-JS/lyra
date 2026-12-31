@@ -2,7 +2,7 @@ import sketch = require('sketch')
 
 import { CHECK_KIND_ORDER as KIND_ORDER, type CheckFinding, type CheckOptions, type CheckRow, type KitCheck, type StoredCheck } from '../kit.ts'
 import { cssNameOf, ownClassOf } from '../names.ts'
-import { hasOwnLook } from './check-values.ts'
+import { ColourVariables, type ColourRole, hasOwnLook, nearestColour, themeIdOf } from './check-values.ts'
 import { childrenOf, fileFormatOf, hexOf, isLocal, isLogo, isMirroredBoard, openDocument, readSetting, shownText, unmirrored } from './document.ts'
 import type { FileLayer } from './file-format.ts'
 
@@ -23,12 +23,6 @@ function hexColour(value: unknown): string | undefined {
     }
     return undefined
 }
-
-/** What a colour is on: a text, a fill or a border. */
-type ColourRole = 'text' | 'fill' | 'border'
-
-/** The colour variables' group for each role, e.g. a text's are `Text/…`. */
-const ROLE_GROUPS: Record<ColourRole, string> = { text: 'Text', fill: 'Background', border: 'Border' }
 
 /** A screen's layout, which makes a board a screen: an app's or a website's. */
 const SCREEN_LAYOUT = /^(Adaptive|Site) Layout\//
@@ -87,12 +81,14 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
 
     // The colour variables the design can use, its own and the kit's, by their colours, for the nearest to a colour.
     // A design that uses the kit as a library has the kit's as those its styles and symbols use, in the kit's theme,
-    // besides its own.
-    const swatchColours = new Map(doc.swatches.map((swatch) => [swatch.name, String(swatch.color).toLowerCase()]))
+    // besides its own; each with its library, as a light and a dark kit copy each have a colour of one name.
+    const variables = new ColourVariables()
+    const libraryOf = (swatch: sketch.Swatch) => swatch.getLibrary()?.id
+    doc.swatches.forEach((swatch) => variables.add(swatch.name, String(swatch.color).toLowerCase(), libraryOf(swatch)))
     const collect = (style: sketch.Style) => {
         for (const paint of [...style.fills, ...style.borders]) {
-            if (paint.swatch && !swatchColours.has(paint.swatch.name)) {
-                swatchColours.set(paint.swatch.name, String(paint.swatch.color).toLowerCase())
+            if (paint.swatch && !variables.has(paint.swatch.name)) {
+                variables.add(paint.swatch.name, String(paint.swatch.color).toLowerCase(), libraryOf(paint.swatch))
             }
         }
     }
@@ -107,63 +103,72 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
     // And every colour variable of the kit, in the theme the design last applied, e.g. `Text/Hint`, which it may not
     // have imported.
     const applied = readSetting<{ values?: Record<string, unknown> }>(doc, 'lyra-theme-applied')
-    // The theme's ID, which starts the classes of the design's own text styles, as theme-files.mjs writes them.
-    const themeId = readSetting<{ id?: string }>(doc, 'lyra-theme')?.id || 'custom'
     for (const [name, variable] of Object.entries(kit.swatches)) {
         const colour = hexColour(applied?.values?.[variable])
-        if (colour && !swatchColours.has(name)) {
-            swatchColours.set(name, colour)
+        if (colour && !variables.has(name)) {
+            variables.add(name, colour)
         }
     }
     // A design no theme was applied to takes the rest from the libraries it uses, e.g. a themed copy of the kit's
     // `Palette/Basic/700`, which it may not have used yet.
     const libraries = new Map<string, sketch.Library>()
+    const libraryUses = new Map<string, number>()
     for (const item of [...doc.swatches, ...doc.sharedLayerStyles, ...doc.sharedTextStyles, ...doc.getSymbols()]) {
         const library = item.getLibrary()
         if (library) {
             libraries.set(library.id, library)
+            libraryUses.set(library.id, (libraryUses.get(library.id) ?? 0) + 1)
         }
     }
-    // Each library's colour for a variable counts, e.g. a light and a dark copy of the kit's, so a board in either
-    // scheme matches its own.
-    const libraryColours = new Array<{ name: string, color: string }>()
+    // The theme's ID, which starts the classes of the design's own text styles, as theme-files.mjs writes them: the
+    // design's, or where it wasn't themed, that of the themed kit copy it takes most from.
+    const themeId = themeIdOf(readSetting<{ id?: string }>(doc, 'lyra-theme')?.id, [...libraries.values()].map((library) => ({
+        uses: libraryUses.get(library.id) ?? 0,
+        id: () => {
+            try {
+                return readSetting<{ id?: string }>(library.getDocument(), 'lyra-theme')?.id
+            } catch {
+                // A library Sketch can't read, e.g. one moved away, records none.
+                return undefined
+            }
+        }
+    })))
+    // Each library's colours count, the kit's and the design's own it keeps there, e.g. a light and a dark copy of the
+    // kit's, so a board in either scheme matches its own.
     for (const library of libraries.values()) {
         try {
             for (const swatch of library.getDocument().swatches) {
-                if (!kit.swatches[swatch.name]) {
-                    continue
-                }
-                const color = String(swatch.color).toLowerCase()
-                if (!swatchColours.has(swatch.name)) {
-                    swatchColours.set(swatch.name, color)
-                } else if (swatchColours.get(swatch.name) !== color) {
-                    libraryColours.push({ name: swatch.name, color })
-                }
+                variables.add(swatch.name, String(swatch.color).toLowerCase(), library.id)
             }
         } catch {
             // A library Sketch can't read, e.g. one moved away, has nothing to add.
         }
     }
-    const swatches = [...[...swatchColours].map(([name, color]) => ({ name, color })), ...libraryColours]
+    const swatches = variables.list
     const channels = (hex: string) => [1, 3, 5, 7].map((at) => parseInt(hex.slice(at, at + 2) || 'ff', 16))
+    // The library the board being checked takes its symbols from, where the design uses several, e.g. a light and a
+    // dark kit copy: its colours are the nearest's first.
+    let boardLibrary: string | undefined
+    const symbolLibraries = new Map<string, string | undefined>()
+    const libraryOfBoard = (board: sketch.Layer): string | undefined => {
+        if (libraries.size < 2) {
+            return undefined
+        }
+        const uses = new Map<string, number>()
+        for (const instance of sketch.find('SymbolInstance', board) as sketch.SymbolInstance[]) {
+            if (!symbolLibraries.has(instance.symbolId)) {
+                symbolLibraries.set(instance.symbolId, instance.master?.getLibrary()?.id)
+            }
+            const library = symbolLibraries.get(instance.symbolId)
+            if (library) {
+                uses.set(library, (uses.get(library) ?? 0) + 1)
+            }
+        }
+        return [...uses].sort((a, b) => b[1] - a[1])[0]?.[0]
+    }
     // The nearest colour variable, where one is close enough to be what was meant: a colour far from all of them, e.g.
     // an ink of the design's own, is a colour of its own, not a variable's.
-    const CLOSE = 24
-    // Of colour variables with the same colour, the one for what the colour is on: a text's `Text/…`, a fill's
-    // `Background/…`, a border's `Border/…`; then the palette's, and a component state's last.
-    const rank = (name: string, role: ColourRole) => (name.startsWith(`${ROLE_GROUPS[role]}/`) ? 0 : name.startsWith('Palette/') ? 1 : name.startsWith('State/') ? 3 : 2)
-    const nearest = (hex: string, role: ColourRole = 'fill') => {
-        const [r = 0, g = 0, b = 0, a = 0] = channels(hex)
-        const measured = swatches.map((swatch) => {
-            const [sr = 0, sg = 0, sb = 0, sa = 0] = channels(swatch.color)
-            // Weighted as the eye weighs the channels, roughly.
-            return { swatch, distance: 2 * (r - sr) ** 2 + 4 * (g - sg) ** 2 + 3 * (b - sb) ** 2 + 3 * (a - sa) ** 2 }
-        })
-        const distance = Math.min(...measured.map((entry) => entry.distance))
-        // As near as the nearest but for a channel's rounding.
-        const best = measured.filter((entry) => entry.distance <= distance + 4).sort((x, y) => rank(x.swatch.name, role) - rank(y.swatch.name, role) || x.distance - y.distance)[0]
-        return best && Math.sqrt(distance / 3) <= CLOSE ? best.swatch : undefined
-    }
+    const nearest = (hex: string, role: ColourRole = 'fill') => nearestColour(swatches, hex, role, boardLibrary)
     const cssVariable = (name: string) => (kit.swatches[name] ? `var(--${kit.swatches[name]})` : undefined)
 
     /** Where a layer is, by its board and the groups it's in. */
@@ -1484,8 +1489,10 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
         .flatMap((page) => page.layers.filter((layer) => layer.name !== 'Theme' && layer.name !== 'Check' && !isMirroredBoard(layer)))
     boards.forEach((board, index) => {
         showProgress({ phase: 'boards', board: board.name, step: index + 1, of: boards.length })
+        boardLibrary = libraryOfBoard(board)
         visit(board)
     })
+    boardLibrary = undefined
     boards.filter((board) => board.type === 'Artboard').forEach(checkPagePadding)
     showProgress({ phase: 'design' })
 
