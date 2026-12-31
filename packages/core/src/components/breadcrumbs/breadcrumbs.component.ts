@@ -12,6 +12,8 @@ import {
     TemplateRef
 } from '@angular/core'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { injectNbDefaults } from '../component-defaults'
+import { NbIconComponent } from '../icon/icon.component'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -40,6 +42,8 @@ export class NbBreadcrumbSeparatorDirective {
       <span class="separator" aria-hidden="true">
         @if (breadcrumbs.separatorTemplate(); as separator) {
           <ng-container [ngTemplateOutlet]="separator" />
+        } @else if (breadcrumbs.separatorIcon(); as icon) {
+          <nb-icon class="separator-icon" [config]="icon" />
         } @else {
           /
         }
@@ -47,7 +51,7 @@ export class NbBreadcrumbSeparatorDirective {
     }
     <ng-content />
   `,
-    imports: [NgTemplateOutlet],
+    imports: [NgTemplateOutlet, NbIconComponent],
     host: {
         'role': 'listitem',
         '[class.current]': 'current()',
@@ -92,8 +96,10 @@ export class NbBreadcrumbComponent {
  * is marked as the current page, and the separators are hidden from screen readers. Long trails wrap onto more
  * lines.
  *
- * The separator is a `/`; an `ng-template` with `nbBreadcrumbSeparator` replaces it, e.g. with an icon. Mirror
- * an arrow for right-to-left text yourself, as icons aren't mirrored:
+ * The separator is a `/`, or the icon of the app's `breadcrumbs.separatorIcon` default (`provideNbComponentDefaults`),
+ * e.g. a chevron, as the Windows look gives: `breadcrumbs-separator-icon-size` tall, and mirrored in right-to-left
+ * text. An `ng-template` with `nbBreadcrumbSeparator` replaces either, e.g. with an icon of the trail's own; mirror an
+ * arrow in it for right-to-left text yourself, as icons aren't mirrored:
  * @stacked-example(Custom separator, breadcrumbs/breadcrumbs-separator.component)
  * @playground
  * ```html
@@ -119,6 +125,7 @@ export class NbBreadcrumbComponent {
  * breadcrumbs-link-border-radius:
  * breadcrumbs-current-text-color:
  * breadcrumbs-separator-text-color:
+ * breadcrumbs-separator-icon-size:
  */
 @Component({
     selector: 'nb-breadcrumbs',
@@ -149,6 +156,11 @@ export class NbBreadcrumbsComponent {
 
     /** @internal */
     readonly separatorTemplate = computed(() => this.separator()?.template)
+
+    protected readonly nbDefaults = injectNbDefaults('breadcrumbs')
+
+    /** @internal */
+    readonly separatorIcon = computed(() => this.nbDefaults().separatorIcon)
 
     /** @internal */
     readonly last = computed(() => this.breadcrumbs().at(-1))

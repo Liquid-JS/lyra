@@ -5,6 +5,8 @@ import {
     NbBreadcrumbsComponent,
     NbBreadcrumbComponent,
     NbBreadcrumbSeparatorDirective,
+    NbIconLibraries,
+    provideNbComponentDefaults,
     provideNbTheme
 } from '@liquid-js/lyr-core'
 
@@ -38,6 +40,82 @@ class BreadcrumbsHostComponent {
     readonly customSeparator = signal(false)
     readonly width = signal('40rem')
 }
+
+@Component({
+    template: `
+    <div class="nb-theme-default">
+      @for (dir of ['ltr', 'rtl']; track dir) {
+        <nb-breadcrumbs [attr.dir]="dir" [class]="dir">
+          <nb-breadcrumb><a href="#">Home</a></nb-breadcrumb>
+          <nb-breadcrumb>Orders</nb-breadcrumb>
+        </nb-breadcrumbs>
+      }
+      <nb-breadcrumbs class="small" style="--breadcrumbs-separator-icon-size: 12px">
+        <nb-breadcrumb><a href="#">Home</a></nb-breadcrumb>
+        <nb-breadcrumb>Orders</nb-breadcrumb>
+      </nb-breadcrumbs>
+      <nb-breadcrumbs class="custom">
+        <ng-template nbBreadcrumbSeparator><i class="arrow">›</i></ng-template>
+        <nb-breadcrumb><a href="#">Home</a></nb-breadcrumb>
+        <nb-breadcrumb>Orders</nb-breadcrumb>
+      </nb-breadcrumbs>
+    </div>
+  `,
+    styleUrl: './breadcrumbs.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbBreadcrumbsComponent, NbBreadcrumbComponent, NbBreadcrumbSeparatorDirective]
+})
+class SeparatorIconHostComponent {}
+
+describe('NbBreadcrumbsComponent with a separatorIcon default', () => {
+    let element: HTMLElement
+
+    beforeEach(async () => {
+        TestBed.configureTestingModule({
+            providers: [
+                provideNbTheme(),
+                provideNbComponentDefaults({ breadcrumbs: { separatorIcon: { icon: 'chevron', pack: 'test' } } })
+            ]
+        })
+        TestBed.inject(NbIconLibraries).registerSvgPack('test', { chevron: '<svg viewBox="0 0 10 10"><path d="chevron"/></svg>' })
+        const fixture = TestBed.createComponent(SeparatorIconHostComponent)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        element = fixture.nativeElement as HTMLElement
+    })
+
+    const separators = (selector: string) => [...element.querySelectorAll<HTMLElement>(`${selector} .separator`)]
+
+    it('should separate the breadcrumbs with the icon, as big as the text, hidden from screen readers', () => {
+        const [separator] = separators('.ltr')
+        expect(separators('.ltr').length).toBe(1)
+        expect(separator?.getAttribute('aria-hidden')).toBe('true')
+        expect(separator?.textContent?.trim()).toBe('')
+        const icon = separator?.querySelector('nb-icon.separator-icon')
+        expect(icon?.querySelector('path')?.getAttribute('d')).toBe('chevron')
+        const fontSize = parseFloat(getComputedStyle(element.querySelector('nb-breadcrumbs.ltr') as HTMLElement).fontSize)
+        expect(icon?.getBoundingClientRect().width).toBeCloseTo(fontSize, 0)
+        // In the separator's colour.
+        expect(getComputedStyle(icon as Element).color).toBe(getComputedStyle(separator as Element).color)
+    })
+
+    it('should size the icon by breadcrumbs-separator-icon-size', () => {
+        const icon = separators('.small')[0]?.querySelector('nb-icon')
+        expect(icon?.getBoundingClientRect().width).toBeCloseTo(12, 0)
+    })
+
+    it('should mirror the icon in right-to-left text, and only there', () => {
+        const transform = (selector: string) => getComputedStyle(separators(selector)[0]?.querySelector('nb-icon') as Element).transform
+        expect(transform('.ltr')).toBe('none')
+        expect(transform('.rtl')).toBe('matrix(-1, 0, 0, 1, 0, 0)')
+    })
+
+    it('should take an nbBreadcrumbSeparator template over the icon', () => {
+        const [separator] = separators('.custom')
+        expect(separator?.textContent?.trim()).toBe('›')
+        expect(separator?.querySelector('nb-icon')).toBeNull()
+    })
+})
 
 describe('NbBreadcrumbsComponent', () => {
     let fixture: ComponentFixture<BreadcrumbsHostComponent>

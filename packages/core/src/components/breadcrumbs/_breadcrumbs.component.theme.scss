@@ -53,5 +53,14 @@
             display: inline-flex;
             color: nb-theme(breadcrumbs-separator-text-color);
         }
+
+        // The defaults' icon points the way the text goes.
+        .separator-icon {
+            font-size: nb-theme(breadcrumbs-separator-icon-size);
+
+            &:dir(rtl) {
+                transform: scaleX(-1);
+            }
+        }
     }
 }

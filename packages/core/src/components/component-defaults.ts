@@ -113,6 +113,11 @@ export interface NbComponentDefaults extends NbControlDefaults {
     pagination?: { size?: NbComponentSize, edge?: boolean }
     /** Progress bars: `shape` for those that set none, e.g. `line`, as each platform's linear progress is a thin line. */
     progressBar?: { shape?: NbProgressBarShape }
+    /**
+     * Breadcrumbs: `separatorIcon` between them instead of a `/`, by name or config, e.g. a chevron; mirrored in
+     * right-to-left text. An `nbBreadcrumbSeparator` template wins.
+     */
+    breadcrumbs?: { separatorIcon?: string | NbIconConfig }
 }
 
 /** The types `NbComponentDefaults` has defaults for. */

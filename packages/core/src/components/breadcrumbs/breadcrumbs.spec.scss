@@ -1,6 +1,7 @@
-// The default theme's breadcrumbs styles and the page's typography, which specs don't load otherwise.
+// The default theme's breadcrumbs and icon styles and the page's typography, which specs don't load otherwise.
 @use "@liquid-js/lyr-core/styles/all" as *;
 @use "breadcrumbs.component.theme" as breadcrumbs;
+@use "../icon/icon.component.theme" as icon;
 @use "../../styles/global/overrides";
 
 $nb-enabled-themes: (default);
@@ -11,4 +12,5 @@ $nb-enabled-themes: (default);
     // The page's typography, whose lists' font the component's own list doesn't take.
     @include overrides.nb-theme-overrides;
     @include breadcrumbs.nb-breadcrumbs-theme;
+    @include icon.nb-icon-theme;
 }
