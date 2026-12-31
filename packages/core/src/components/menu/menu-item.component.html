@@ -21,7 +21,7 @@
     [attr.target]="menuItem().target"
     [attr.title]="menuItem().title"
     [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
-    [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
+    [attr.aria-keyshortcuts]="ariaKeys()"
     [attr.role]="role('link')"
     [class.selected]="isActive()"
     [class.active]="isActive()"
@@ -47,7 +47,7 @@
     [attr.target]="menuItem().target"
     [attr.title]="menuItem().title"
     [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
-    [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
+    [attr.aria-keyshortcuts]="ariaKeys()"
     [attr.role]="role('link')"
     [class.selected]="isActive()"
     [class.active]="isActive()"
@@ -73,7 +73,7 @@
     [attr.tabindex]="tabIndex()"
     [attr.title]="menuItem().title"
     [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
-    [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
+    [attr.aria-keyshortcuts]="ariaKeys()"
     [attr.role]="role('action')"
     [attr.aria-checked]="isChoice() ? !!menuItem().checked : null"
     [class.selected]="isActive()"
@@ -118,7 +118,7 @@
         [attr.target]="menuItem().target"
         [attr.title]="menuItem().title"
         [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
-        [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
+        [attr.aria-keyshortcuts]="ariaKeys()"
         [attr.role]="role('link')"
         [attr.aria-haspopup]="menuMode() ? 'menu' : null"
         [attr.aria-expanded]="menuMode() ? (menuItem().expanded ?? false) : null"
@@ -135,7 +135,7 @@
         [attr.target]="menuItem().target"
         [attr.title]="menuItem().title"
         [attr.aria-disabled]="menuItem().disabled ? 'true' : null"
-        [attr.aria-keyshortcuts]="menuItem().keyShortcuts"
+        [attr.aria-keyshortcuts]="ariaKeys()"
         [attr.role]="role('link')"
         [attr.aria-haspopup]="menuMode() ? 'menu' : null"
         [attr.aria-expanded]="menuMode() ? (menuItem().expanded ?? false) : null"
@@ -273,11 +273,11 @@
     <ng-container [ngTemplateOutlet]="shortcutTemplate" />
 </ng-template>
 
-<!-- Display text: assistive tech reads keyShortcuts as aria-keyshortcuts instead, where the item has them. -->
+<!-- Display text: assistive tech reads the item's aria-keyshortcuts instead, where it has them. -->
 <ng-template #shortcutTemplate>
-    @if (menuItem().shortcut) {
+    @if (shortcutText(); as shortcut) {
     <span class="menu-shortcut"
-        [attr.aria-hidden]="menuItem().keyShortcuts ? 'true' : null"><span dir="auto">{{ menuItem().shortcut }}</span></span>
+        [attr.aria-hidden]="ariaKeys() ? 'true' : null"><span dir="auto">{{ shortcut }}</span></span>
     }
 </ng-template>
 

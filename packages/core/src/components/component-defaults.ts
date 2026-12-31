@@ -35,6 +35,57 @@ export type NbCardAppearance = NbContainerAppearance | 'filled'
  */
 export type NbSpinButtonsLayout = 'stacked' | 'inline'
 
+/**
+ * The keyboard conventions keyboard shortcuts follow: `apple`'s (macOS, iPadOS and iOS), with ⌘ for `Mod` and symbols
+ * in Apple's order (⌃⌥⇧⌘K); `windows`', with Ctrl for `Mod`, written `Ctrl+Shift+K`; or `linux`', as Windows' but for
+ * the actions whose keys differ there, also for ChromeOS, Android and any other platform.
+ */
+export type NbKeysPlatform = 'apple' | 'windows' | 'linux'
+
+/**
+ * The actions with established keys on each platform, which `NB_STANDARD_KEYS` names, from Apple's, Microsoft's,
+ * GNOME's and KDE's guidelines.
+ */
+export type NbKeysAction =
+    | 'new'
+    | 'open'
+    | 'save'
+    | 'saveAs'
+    | 'print'
+    | 'close'
+    | 'undo'
+    | 'redo'
+    | 'cut'
+    | 'copy'
+    | 'paste'
+    | 'selectAll'
+    | 'delete'
+    | 'rename'
+    | 'find'
+    | 'findNext'
+    | 'findPrevious'
+    | 'refresh'
+    | 'back'
+    | 'forward'
+    | 'preferences'
+    | 'help'
+
+/** Keys for each platform, as `NbKeys` writes them; `null` for none on that platform. */
+export type NbPlatformKeys = Record<NbKeysPlatform, string | null>
+
+/** How keyboard shortcuts show and which keys an action has, see `NbKeys`. */
+export interface NbKeysDefaults {
+    /** The platform whose keys apply, over the one the browser runs on, e.g. for an Electron app to say. */
+    platform?: NbKeysPlatform
+    /**
+     * Whether shortcuts show, e.g. at a menu item's end; they work either way. Unset, they show where there's a mouse
+     * or a trackpad (`any-pointer: fine`), and not on a touch screen alone, nor on the server.
+     */
+    show?: boolean
+    /** The app's keys for standard actions, on the platforms it names, over `NB_STANDARD_KEYS`. */
+    actions?: Partial<Record<NbKeysAction, Partial<NbPlatformKeys>>>
+}
+
 /** The shape and size of a control. */
 export interface NbControlDefaults {
     shape?: NbComponentShape
@@ -118,6 +169,11 @@ export interface NbComponentDefaults extends NbControlDefaults {
      * right-to-left text. An `nbBreadcrumbSeparator` template wins.
      */
     breadcrumbs?: { separatorIcon?: string | NbIconConfig }
+    /**
+     * Keyboard shortcuts (`NbKeys`): the platform whose keys apply, whether they show, and the app's own keys for
+     * standard actions, e.g. `{ actions: { find: { windows: 'Mod+F F3' } } }`.
+     */
+    keys?: NbKeysDefaults
 }
 
 /** The types `NbComponentDefaults` has defaults for. */

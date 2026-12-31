@@ -1,0 +1,38 @@
+.editors {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+
+    nb-card {
+        margin: 0;
+    }
+}
+
+.toolbar {
+    display: flex;
+    gap: 0.5rem;
+    margin-block-end: 0.75rem;
+}
+
+kbd {
+    margin-inline-start: 0.5rem;
+    font-family: inherit;
+    font-weight: normal;
+    opacity: 0.7;
+    text-transform: none;
+}
+
+// The field's own weight, so that bold shows.
+textarea {
+    --input-medium-text-font-weight: var(--text-paragraph-font-weight);
+
+    resize: vertical;
+
+    &.bold {
+        --input-medium-text-font-weight: bold;
+    }
+
+    &.italic {
+        font-style: italic;
+    }
+}

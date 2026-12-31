@@ -22,7 +22,10 @@ import { NbOverlayConfig } from '../cdk/overlay/mapping'
 import { NbAdjustment, NbAdjustmentValues, NbPosition, NbPositionValues } from '../cdk/overlay/overlay-position'
 import { isContextMenuKey, NbTrigger, NbTriggerValues } from '../cdk/overlay/overlay-trigger'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
-import { NbMenuItem, NbMenuService } from '../menu/menu.service'
+import { NbMenuInternalService, NbMenuItem, NbMenuService } from '../menu/menu.service'
+import { nbCheckMenuItem } from '../menu/menu.component'
+import { bindNbMenuItemKeys } from '../menu/menu-keys'
+import { NB_KEYS_SCOPE, NbKeysScope } from '../keys/keys.service'
 import { NbContextMenuComponent } from './context-menu.component'
 
 export interface NbContextMenuContext {
@@ -86,11 +89,13 @@ const FIRST_ITEM = ':is([role="menuitem"], [role="menuitemcheckbox"], [role="men
  * Disabled items, checkable ones, radios in a group and submenus:
  * @stacked-example(Kinds of items, context-menu/context-menu-items.component)
  *
- * Items are `NbMenuItem`s, as in `nb-menu`: e.g. a `shortcut` shows an item's keyboard shortcut at its end, which the
- * app binds, with `keyShortcuts` for assistive tech:
+ * Items are `NbMenuItem`s, as in `nb-menu`: e.g. `keys` gives an item a keyboard shortcut, shown at its end as the
+ * platform writes it, which works while the menu is closed too: for a menu a right click opens, while the host has the
+ * focus or the menu is open; for one a click opens, in the `nbKeysScope` the host is in, or anywhere on the page. See
+ * [Keyboard Shortcuts](components/navigation/keyboard-shortcuts):
  *
  * ```ts
- * items = [{ title: 'Copy', shortcut: 'Ctrl+C', keyShortcuts: 'Control+C' }, { title: 'Paste', shortcut: 'Ctrl+V' }];
+ * items = [{ title: 'Copy', keys: { action: 'copy' } }, { title: 'Rename', keys: { action: 'rename' } }];
  * ```
  *
  * `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
@@ -177,6 +182,30 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
     private readonly menuService = inject(NbMenuService)
     private readonly destroyRef = inject(DestroyRef)
     private readonly injector = inject(Injector)
+    private readonly menuInternalService = inject(NbMenuInternalService)
+
+    // The scope of shortcuts the host is in, if any, and the host's own, for a menu a right click opens on it.
+    private readonly enclosingScope = inject(NB_KEYS_SCOPE, { optional: true }) ?? undefined
+    private readonly hostScope = new NbKeysScope(this.hostRef.nativeElement as Element, this.enclosingScope)
+    private readonly keysScope = computed(() => (this.trigger() === NbTrigger.CONTEXT_MENU ? this.hostScope : this.enclosingScope))
+    private detachMenu?: () => void
+
+    constructor() {
+        // The items' shortcuts work while the host has the focus, for a menu a right click opens on it, or in the scope
+        // the host is in, or anywhere on the page, for a menu a click opens, as a menu bar's would; not while it's
+        // disabled.
+        bindNbMenuItemKeys(
+            () => (this.disabled() ? [] : this.items()),
+            (item) => {
+                if (item.checked !== undefined && !item.link && !item.url) {
+                    nbCheckMenuItem(item, this.items())
+                }
+                this.menuInternalService.itemClick(item, this.tag())
+            },
+            () => this.keysScope()
+        )
+        this.destroyRef.onDestroy(() => this.detachMenu?.())
+    }
 
     /**
      * Where the menu opens, relative to the host: `bottom` (default), `top`, `start`, `end`, `left`, `right`, or a
@@ -291,6 +320,9 @@ export class NbContextMenuDirective implements NbDynamicOverlayController, OnCha
         overlay.isShown.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((shown) => {
             this.expanded.set(shown)
             overlay.containerElement?.setAttribute('id', this.containerId)
+            // While it's open, the menu is in the host's scope of shortcuts, so the focus in it is too.
+            this.detachMenu?.()
+            this.detachMenu = shown && overlay.containerElement ? this.keysScope()?.attach(overlay.containerElement) : undefined
         })
         this.subscribeOnItemClick()
         // A menu the keyboard opens takes the focus to its first item, as a menu button's does, so the keyboard can go on

@@ -323,6 +323,22 @@ export const structure: NgdAreaEntry[] = [
                     },
                     {
                         type: 'tabs',
+                        name: 'Keyboard Shortcuts',
+                        icon: 'keyboard-shortcuts.svg',
+                        source: [
+                            'NbKeysDirective',
+                            'NbKeysLabelDirective',
+                            'NbKeysScopeDirective',
+                            'NbKeysBinding',
+                            'NbKeysDefaults',
+                            'NbBindKeysOptions',
+                            'NbKeysContext',
+                            'NbKeysLabel',
+                            'NbKeysScope'
+                        ]
+                    },
+                    {
+                        type: 'tabs',
                         name: 'Tabs',
                         icon: 'tab.svg',
                         source: [

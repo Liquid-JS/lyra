@@ -6,6 +6,7 @@ import { NbPositionedContainerComponent, NbRenderableContainer } from '../cdk/ov
 import { NbOverlayAnimationDirective } from '../cdk/overlay/overlay-animation'
 import { NB_MENU_PARENT, NbMenuParent } from '../menu-parent'
 import { NB_BASE_MENU_CONFIG, nbContextMenuBaseConfig } from '../menu/menu-config'
+import { NB_MENU_KEYS_ELSEWHERE } from '../menu/menu-keys'
 
 /**
  * The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
@@ -38,7 +39,9 @@ import { NB_BASE_MENU_CONFIG, nbContextMenuBaseConfig } from '../menu/menu-confi
     providers: [
         { provide: NB_MENU_PARENT, useExisting: forwardRef(() => NbContextMenuComponent) },
         // The menu takes the base defaults for context menus, e.g. a look's submenus that drill in.
-        { provide: NB_BASE_MENU_CONFIG, useFactory: nbContextMenuBaseConfig }
+        { provide: NB_BASE_MENU_CONFIG, useFactory: nbContextMenuBaseConfig },
+        // The directive runs the items' shortcuts, while the menu is closed too.
+        { provide: NB_MENU_KEYS_ELSEWHERE, useValue: true }
     ]
 })
 export class NbContextMenuComponent extends NbPositionedContainerComponent implements NbRenderableContainer, NbMenuParent {

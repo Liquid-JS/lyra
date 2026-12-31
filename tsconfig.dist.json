@@ -96,6 +96,9 @@
             "@liquid-js/lyr-core/input-group": [
                 "./dist/core/input-group"
             ],
+            "@liquid-js/lyr-core/keys": [
+                "./dist/core/keys"
+            ],
             "@liquid-js/lyr-core/layout": [
                 "./dist/core/layout"
             ],

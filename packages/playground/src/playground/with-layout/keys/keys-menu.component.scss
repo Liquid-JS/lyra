@@ -1,0 +1,25 @@
+nb-card {
+    max-width: 28rem;
+}
+
+.document {
+    padding: 1rem;
+    border: 1px dashed var(--border-basic-color-4);
+    border-radius: var(--border-radius);
+
+    h3 {
+        margin: 0 0 0.5rem;
+        font-size: var(--text-subtitle-font-size);
+        line-height: var(--text-subtitle-line-height);
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.last {
+    margin: 0.75rem 0 0;
+    color: var(--text-hint-color);
+    font-size: var(--text-paragraph-2-font-size);
+}

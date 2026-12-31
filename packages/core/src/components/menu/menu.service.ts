@@ -6,6 +6,7 @@ import { share } from 'rxjs/operators'
 import { NbIconConfig } from '../icon/icon.component'
 import { NbBadge } from '../badge/badge.component'
 import type { NbComponentOrCustomStatus } from '../component-status'
+import type { NbKeys } from '../keys/keys'
 import {
     isFragmentContain,
     isFragmentEqual,
@@ -172,13 +173,24 @@ export class NbMenuItem<D = unknown> {
      */
     checked?: boolean
     /**
-     * The keyboard shortcut shown at the item's end, as display text, e.g. `⌘N` or `Ctrl+N`. The menu doesn't bind the
-     * keys: the app does. Without `keyShortcuts`, assistive tech reads it with the title.
+     * The item's keyboard shortcut (`NbKeys`), e.g. `Mod+N` or `{ action: 'redo' }`: it shows at the item's end as the
+     * platform writes it (`⇧⌘Z`, `Ctrl+Y`) where shortcuts show (`NbComponentDefaults.keys.show`), assistive tech reads
+     * it as `aria-keyshortcuts`, and pressing it does what a click on the item does: in an `nb-menu`, while it's on the
+     * page, in the `nbKeysScope` it's in; in a context menu a right click opens, while its host has the focus or the
+     * menu is open; in one a click opens, in the scope its host is in, or anywhere on the page. A disabled or hidden
+     * item's doesn't work. `shortcut` and `keyShortcuts` win over what it shows and what assistive tech reads. See
+     * [Keyboard Shortcuts](components/navigation/keyboard-shortcuts).
+     */
+    keys?: NbKeys
+    /**
+     * The keyboard shortcut shown at the item's end, as display text, e.g. `⌘N` or `Ctrl+N`, over `keys`'. It shows
+     * wherever the item does; the menu binds only `keys`. Without `keyShortcuts` or `keys`, assistive tech reads it with
+     * the title.
      */
     shortcut?: string
     /**
-     * The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`. The
-     * menu doesn't bind them. With them, `shortcut` is only shown, so it isn't read twice.
+     * The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`, over
+     * `keys`'. The menu binds only `keys`. With them, `shortcut` is only shown, so it isn't read twice.
      */
     keyShortcuts?: string
 

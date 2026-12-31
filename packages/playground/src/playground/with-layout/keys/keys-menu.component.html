@@ -1,0 +1,16 @@
+<nb-card>
+    <nb-card-body>
+        <div class="document"
+            tabindex="0"
+            role="group"
+            aria-label="Quarterly report"
+            [nbContextMenu]="items"
+            nbContextMenuTrigger="contextmenu"
+            nbContextMenuTag="keys-document">
+            <h3>Quarterly report</h3>
+            <p>Right-click here, or press the ContextMenu key, for the menu. Its shortcuts work while this has the focus.</p>
+        </div>
+        <p class="last"
+            aria-live="polite">Last action: {{ lastAction() }}</p>
+    </nb-card-body>
+</nb-card>

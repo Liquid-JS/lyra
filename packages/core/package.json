@@ -77,6 +77,7 @@
         "./icon": "./src/components/icon/public-api.ts",
         "./input": "./src/components/input/public-api.ts",
         "./input-group": "./src/components/input-group/public-api.ts",
+        "./keys": "./src/components/keys/public-api.ts",
         "./layout": "./src/components/layout/public-api.ts",
         "./list": "./src/components/list/public-api.ts",
         "./menu": "./src/components/menu/public-api.ts",

@@ -114,6 +114,20 @@ with its parameters, so both styles find its icons (see [Register Icon Packs](ic
 
 * * *
 
+## Keyboard shortcuts
+
+`keys` sets how keyboard shortcuts show and which keys they have: `platform` over the device's, e.g. in an Electron
+app, `show` over showing them where there's a mouse or a trackpad, and `actions`, the app's keys for standard actions,
+over each platform's established ones:
+
+```ts
+provideNbComponentDefaults({ keys: { actions: { redo: { windows: 'Mod+Shift+Z' } } } });
+```
+
+See [Keyboard Shortcuts](components/navigation/keyboard-shortcuts).
+
+* * *
+
 ## Part of an app
 
 Defaults provided by a component apply inside it, over the app's, type by type. For example, a dense data screen:

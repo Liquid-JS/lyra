@@ -38,8 +38,10 @@ import { injectNbSelectedIconStyle, NbIconStyle } from '../component-defaults'
 import { NbBadgeComponent } from '../badge/badge.component'
 import { NbStatusService } from '../../services/status.service'
 import { prefersReducedMotion } from '../shared/theme-motion'
+import { injectNbKeys } from '../keys/keys.service'
 import { NbMenuInternalService, NbMenuItem, NbMenuBag, NbMenuService, NbMenuBadgeConfig } from './menu.service'
 import { injectNbMenuConfig, NbMenuSubmenus } from './menu-config'
+import { bindNbMenuItemKeys, NB_MENU_KEYS_ELSEWHERE } from './menu-keys'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -144,6 +146,33 @@ function hasChoices(items?: NbMenuItem[]): boolean {
     return !!items?.some((item) => !item.hidden && isChoiceItem(item))
 }
 
+/**
+ * @internal Turns a checkbox on or off, or checks a radio and unchecks the radios beside it, up to a divider or a group
+ * heading; `items` are the menu's top-level items.
+ */
+export function nbCheckMenuItem(item: NbMenuItem, items: ReadonlyArray<NbMenuItem>) {
+    if (!isRadio(item)) {
+        item.checked = !item.checked
+        return
+    }
+    const siblings = item.parent?.children ?? items
+    const index = siblings.indexOf(item)
+    // The runs of items between dividers and group headings; the item's run is its set.
+    let run = new Array<NbMenuItem>()
+    for (const sibling of siblings.slice(0, index)) {
+        run = sibling.divider || sibling.group ? [] : [...run, sibling]
+    }
+    for (const sibling of siblings.slice(index)) {
+        if (sibling.divider || sibling.group) {
+            break
+        }
+        run.push(sibling)
+    }
+    for (const sibling of run.filter(isRadio)) {
+        sibling.checked = sibling === item
+    }
+}
+
 /** Whether a choice is one of a set, which a click checks rather than turns on or off. */
 function isRadio(item: NbMenuItem): boolean {
     return item.checked !== undefined && (item.ariaRole === 'radio' || item.ariaRole === 'menuitemradio')
@@ -227,9 +256,23 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
 
     /** @internal */
     readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef)
+    protected readonly keys = injectNbKeys()
 
     constructor() {
         this.menu?.registerItem(this.elementRef.nativeElement, this)
+    }
+
+    /** The shortcut shown at the item's end: its `shortcut`, or its `keys` where shortcuts show. */
+    protected shortcutText(): string | undefined {
+        const item = this.menuItem()
+        const keys = this.keys()
+        return item.shortcut ?? (keys.show ? keys.describe(item.keys)?.label : undefined)
+    }
+
+    /** The item's `aria-keyshortcuts`: its `keyShortcuts`, or its `keys`'. */
+    protected ariaKeys(): string | null {
+        const item = this.menuItem()
+        return item.keyShortcuts ?? this.keys().describe(item.keys)?.aria ?? null
     }
 
     toggleState = NbToggleStates.Collapsed
@@ -542,11 +585,16 @@ export class NbMenuItemComponent implements DoCheck, AfterViewInit, AfterViewChe
  * ]
  * ```
  *
- * An item's `shortcut` shows its keyboard shortcut at its end, muted, e.g. `⌘N` or `Ctrl+N`, in a menu and in a
- * context menu alike. The menu doesn't bind the keys: the app does. `keyShortcuts` gives them to assistive tech in
- * `aria-keyshortcuts` syntax, e.g. `Control+N`, which then reads them rather than the shown text, so they aren't
- * read twice:
+ * An item's `keys` give it a keyboard shortcut, e.g. `Mod+O` or a standard action's, `{ action: 'save' }`: it shows at
+ * the item's end, muted, as the platform writes it, e.g. `⌘S` on a Mac and `Ctrl+S` elsewhere, in a menu and in a
+ * context menu alike, assistive tech reads it as the item's `aria-keyshortcuts`, and pressing it does what a click on
+ * the item does, while the menu is on the page, in the `nbKeysScope` it's in. Here they work while the focus is in the
+ * card, its scope. See [Keyboard Shortcuts](components/navigation/keyboard-shortcuts) for how to write them, where they
+ * show and where they work:
  * @stacked-example(Shortcuts, menu/menu-shortcuts.component)
+ *
+ * An item's `shortcut` shows text of the app's own there instead, the same on every platform, and `keyShortcuts` names
+ * its keys for assistive tech in `aria-keyshortcuts` syntax, e.g. `Control+N`; the menu binds neither.
  *
  * The `menu-*` theme variables apply to every menu: in the sidebar, in the header and in context menus. A sidebar's
  * menu takes its colours from the `sidebar-menu-*` ones (see the sidebar). To size one kind of menu apart, set a
@@ -909,6 +957,10 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
     }
 
     constructor() {
+        // Its items' shortcuts work while it's on the page, unless something else runs them, e.g. a context menu's host.
+        if (!inject(NB_MENU_KEYS_ELSEWHERE, { optional: true })) {
+            bindNbMenuItemKeys(() => this.items(), (item) => this.onItemClick(item))
+        }
         // A menu that goes while drilled in, e.g. a context menu that closes, opens at its top next time: its items
         // shouldn't stay `expanded` meanwhile.
         this.destroyRef.onDestroy(() => {
@@ -1213,26 +1265,7 @@ export class NbMenuComponent implements OnInit, OnChanges, AfterViewInit {
      * heading.
      */
     protected check(item: NbMenuItem) {
-        if (!isRadio(item)) {
-            item.checked = !item.checked
-            return
-        }
-        const siblings = item.parent?.children ?? this.items()
-        const index = siblings.indexOf(item)
-        // The runs of items between dividers and group headings; the item's run is its set.
-        let run = new Array<NbMenuItem>()
-        for (const sibling of siblings.slice(0, index)) {
-            run = sibling.divider || sibling.group ? [] : [...run, sibling]
-        }
-        for (const sibling of siblings.slice(index)) {
-            if (sibling.divider || sibling.group) {
-                break
-            }
-            run.push(sibling)
-        }
-        for (const sibling of run.filter(isRadio)) {
-            sibling.checked = sibling === item
-        }
+        nbCheckMenuItem(item, this.items())
     }
 
     /** The item component of an element in the menu: the item it's in. */

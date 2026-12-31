@@ -1198,6 +1198,29 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
         ]
     },
     {
+        path: 'keys',
+        children: [
+            {
+                path: 'keys-search.component',
+                link: '/keys/keys-search.component',
+                component: 'KeysSearchComponent',
+                name: 'Keys Search'
+            },
+            {
+                path: 'keys-menu.component',
+                link: '/keys/keys-menu.component',
+                component: 'KeysMenuComponent',
+                name: 'Keys Menu'
+            },
+            {
+                path: 'keys-scopes.component',
+                link: '/keys/keys-scopes.component',
+                component: 'KeysScopesComponent',
+                name: 'Keys Scopes'
+            }
+        ]
+    },
+    {
         path: 'overlay',
         children: [
             {

@@ -1,0 +1,35 @@
+<div class="editors">
+    @for (editor of editors; track editor.name) {
+    <nb-card nbKeysScope>
+        <nb-card-header>{{ editor.name }}</nb-card-header>
+        <nb-card-body>
+            <div class="toolbar">
+                <button nbButton
+                    type="button"
+                    size="small"
+                    [status]="editor.bold() ? 'primary' : 'basic'"
+                    [attr.aria-pressed]="editor.bold()"
+                    nbKeys="Mod+B"
+                    (click)="editor.bold.set(!editor.bold())">
+                    Bold <kbd nbKeysLabel="Mod+B"></kbd>
+                </button>
+                <button nbButton
+                    type="button"
+                    size="small"
+                    [status]="editor.italic() ? 'primary' : 'basic'"
+                    [attr.aria-pressed]="editor.italic()"
+                    nbKeys="Mod+I"
+                    (click)="editor.italic.set(!editor.italic())">
+                    Italic <kbd nbKeysLabel="Mod+I"></kbd>
+                </button>
+            </div>
+            <textarea nbInput
+                fullWidth
+                rows="3"
+                [attr.aria-label]="editor.name"
+                [class.bold]="editor.bold()"
+                [class.italic]="editor.italic()">{{ editor.text }}</textarea>
+        </nb-card-body>
+    </nb-card>
+    }
+</div>
