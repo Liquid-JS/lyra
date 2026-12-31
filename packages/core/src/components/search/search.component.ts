@@ -2,11 +2,13 @@ import { DOCUMENT } from '@angular/common'
 import {
     afterNextRender,
     AfterViewInit,
+    ApplicationRef,
     ChangeDetectorRef,
     Component,
     computed,
     DestroyRef,
     ElementRef,
+    EmbeddedViewRef,
     inject,
     Injector,
     input,
@@ -16,7 +18,9 @@ import {
     output,
     signal,
     SimpleChanges,
-    viewChild
+    TemplateRef,
+    viewChild,
+    ViewContainerRef
 } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NavigationEnd, Router } from '@angular/router'
@@ -25,6 +29,11 @@ import { of as observableOf } from 'rxjs'
 import { filter, delay } from 'rxjs/operators'
 
 import { FormsModule } from '@angular/forms'
+import { DomPortalOutlet, TemplatePortal } from '@angular/cdk/portal'
+import { injectNbDefaults } from '../component-defaults'
+import { NbFormFieldComponent } from '../form-field/form-field.component'
+import { NbPrefixDirective } from '../form-field/prefix.directive'
+import { NbInputDirective } from '../input/input.directive'
 import { NbThemeService } from '../../services/theme.service'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
@@ -33,6 +42,7 @@ import { NbOverlayRef, NbPortalDirective } from '../cdk/overlay/mapping'
 import { NbButtonComponent } from '../button/button.component'
 import { NbIconComponent } from '../icon/icon.component'
 import { NbSearchService } from './search.service'
+import { NbSearchType } from './search-type'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -142,9 +152,6 @@ export class NbSearchFieldComponent implements OnChanges, AfterViewInit {
     }
 }
 
-export type NbSearchType = 'modal-zoomin' | 'rotate-layout' | 'modal-move'
-    | 'curtain' | 'column-curtain' | 'modal-drop' | 'modal-half'
-
 const searchTypes: NbSearchType[] = [
     'modal-zoomin', 'rotate-layout', 'modal-move', 'curtain', 'column-curtain', 'modal-drop', 'modal-half'
 ]
@@ -177,6 +184,13 @@ const searchTypes: NbSearchType[] = [
  * `onSearchInput()` emits as the user types, e.g. to suggest results before they submit:
  * @stacked-example(Search Input Event, search/search-with-input-event.component)
  *
+ * `type="field"` is a search field in place, always there, e.g. in a toolbar or at the bottom of a phone's screen;
+ * what the search holds, e.g. a list of suggestions, shows under it while it's in use, and its back button leaves
+ * it. `type="bar"` is a toggle button that opens a strip under the layout's header with the field, as GNOME's search
+ * bar; Escape closes it. `findShortcut` opens either with Ctrl+F (⌘F on Apple's platforms), and `typeToSearch` opens
+ * a bar as the user types anywhere on the page. A platform look may make either the default, through
+ * `NbComponentDefaults.search`.
+ *
  * A search opened from elsewhere, e.g. an action in `nb-actions` that folds into its menu on a phone, draws no button of
  * its own, `[button]="false"`, and opens with `NbSearchService.activateSearch(undefined, tag)`; closing it returns the
  * focus to what opened it.
@@ -198,12 +212,25 @@ const searchTypes: NbSearchType[] = [
  * search-info-text-font-size:
  * search-info-text-font-weight:
  * search-info-text-line-height:
+ * search-bar-background-color:
+ * search-bar-padding:
+ * search-bar-max-width:
+ * search-bar-divider-color:
+ * search-bar-divider-width:
+ * search-results-background-color:
+ * search-results-shadow:
+ * search-results-border-radius:
  */
 @Component({
     selector: 'nb-search',
     styleUrls: ['styles/search.component.scss'],
     templateUrl: './search.component.html',
-    imports: [NbButtonComponent, NbIconComponent, NbPortalDirective, NbSearchFieldComponent]
+    imports: [NbButtonComponent, NbIconComponent, NbPortalDirective, NbSearchFieldComponent, NbFormFieldComponent, NbPrefixDirective, NbInputDirective],
+    host: {
+        '[class]': '"type-" + (typeValue() ?? "none")',
+        '[class.active]': 'active()',
+        '(document:keydown)': 'onDocumentKey($event)'
+    }
 })
 export class NbSearchComponent implements OnInit, OnDestroy {
     protected readonly texts = injectNbTexts('search', () => ({
@@ -213,7 +240,7 @@ export class NbSearchComponent implements OnInit, OnDestroy {
         close: $localize`:@@nb.search.close:Close search`
     }))
 
-    private readonly searchService = inject(NbSearchService)
+    protected readonly searchService = inject(NbSearchService)
     private readonly themeService = inject(NbThemeService)
     private readonly router = inject(Router)
     private readonly overlayService = inject(NbOverlayService)
@@ -241,6 +268,37 @@ export class NbSearchComponent implements OnInit, OnDestroy {
      * @sample rotate-layout
      */
     readonly type = input<NbSearchType>()
+
+    /** The type the search shows as: its own `type`, or the app's or the platform look's default. */
+    protected readonly nbDefaults = injectNbDefaults('search')
+    readonly typeValue = computed(() => this.type() ?? this.nbDefaults().type)
+
+    /**
+     * Ctrl+F, or ⌘F on Apple's platforms, opens the search and focuses its field, as on desktop apps; off unless set,
+     * or a platform look's default.
+     */
+    readonly findShortcut = input<boolean | undefined, NbBooleanInput>(undefined, { transform: convertToBoolProperty })
+
+    /**
+     * Typing anywhere on the page, outside a field, opens a `bar` with what's typed, as GNOME's search bars do; off
+     * unless set, or a platform look's default.
+     */
+    readonly typeToSearch = input<boolean | undefined, NbBooleanInput>(undefined, { transform: convertToBoolProperty })
+
+    /** Whether a `field` is in use: focused, with what the search projects, e.g. suggestions, shown under it. */
+    readonly active = signal(false)
+
+    protected readonly barId = `nb-search-bar-${lastSearchHintId++}`
+    protected readonly barTemplate = viewChild<TemplateRef<unknown>>('barTemplate')
+    protected readonly barInput = viewChild<ElementRef<HTMLInputElement>>('barInput')
+    protected readonly fieldInput = viewChild<ElementRef<HTMLInputElement>>('fieldInput')
+    private readonly viewContainerRef = inject(ViewContainerRef)
+    private readonly appRef = inject(ApplicationRef)
+    private readonly injector = inject(Injector)
+    private readonly host = inject(ElementRef<HTMLElement>)
+    private barOutlet?: DomPortalOutlet
+    private barView?: EmbeddedViewRef<unknown>
+    private barObserver?: ResizeObserver
 
     /** Its own button, which opens it; without one, something else opens it, with `NbSearchService.activateSearch()`. */
     readonly button = input<boolean, NbBooleanInput>(true, { transform: convertToBoolProperty })
@@ -276,6 +334,9 @@ export class NbSearchComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
+        this.barObserver?.disconnect()
+        this.barOutlet?.dispose()
+        this.layoutElement()?.style.removeProperty('--nb-search-bar-height')
         if (this.overlayRef && this.overlayRef.hasAttached()) {
             this.removeLayoutClasses()
             this.overlayRef.detach()
@@ -283,13 +344,21 @@ export class NbSearchComponent implements OnInit, OnDestroy {
     }
 
     openSearch() {
+        if (this.typeValue() === 'field') {
+            this.fieldInput()?.nativeElement.focus()
+            return
+        }
+        if (this.typeValue() === 'bar') {
+            this.openBar()
+            return
+        }
         this.opener = this.focused()
         if (!this.overlayRef) {
             this.overlayRef = this.overlayService.create()
             this.overlayRef.attach(this.searchFieldPortal())
         }
 
-        const type = this.type()
+        const type = this.typeValue()
         if (type) {
             this.themeService.appendLayoutClass(type)
         }
@@ -305,6 +374,10 @@ export class NbSearchComponent implements OnInit, OnDestroy {
     hideSearch() {
         // A closed search, e.g. as the router shows another page, leaves the focus where it is.
         if (!this.showSearchField()) {
+            return
+        }
+        if (this.typeValue() === 'bar') {
+            this.closeBar()
             return
         }
         this.removeLayoutClasses()
@@ -336,18 +409,135 @@ export class NbSearchComponent implements OnInit, OnDestroy {
     }
 
     emitActivate() {
-        this.searchService.activateSearch(this.type(), this.tag())
+        this.searchService.activateSearch(this.typeValue(), this.tag())
     }
 
     emitDeactivate() {
-        this.searchService.deactivateSearch(this.type(), this.tag())
+        this.searchService.deactivateSearch(this.typeValue(), this.tag())
+    }
+
+    // ---- bar: a strip under the layout's header ----
+
+    /** The layout the search is in, or the page's. */
+    private layoutElement(): HTMLElement | null {
+        return (this.host.nativeElement as HTMLElement).closest('nb-layout') ?? this.document.querySelector('nb-layout')
+    }
+
+    /** Opens the strip under the layout's header, rendering it there the first time, and focuses its field. */
+    private openBar() {
+        const header = this.layoutElement()?.querySelector<HTMLElement>('nb-layout-header:not([subheader])')
+        const template = this.barTemplate()
+        if (!this.barOutlet && header && template) {
+            this.barOutlet = new DomPortalOutlet(header, this.appRef, this.injector)
+            this.barView = this.barOutlet.attachTemplatePortal(new TemplatePortal(template, this.viewContainerRef))
+            // Its height, on the layout, for the page under a fixed header to start below it.
+            const strip = header.querySelector<HTMLElement>(':scope > .nb-search-bar')
+            const layout = this.layoutElement()
+            if (strip && layout && typeof ResizeObserver !== 'undefined') {
+                this.barObserver = new ResizeObserver(() => layout.style.setProperty('--nb-search-bar-height', `${strip.offsetHeight}px`))
+                this.barObserver.observe(strip)
+            }
+            // Laid out closed first, so the first opening slides like the rest.
+            strip?.getBoundingClientRect()
+        }
+        this.showSearchField.set(true)
+        this.changeDetector.detectChanges()
+        // The strip is rendered elsewhere, so it's checked on its own.
+        this.barView?.detectChanges()
+        this.barInput()?.nativeElement.focus()
+    }
+
+    /** Closes the strip, clearing its field, and returns the focus to the search button if it was in the strip. */
+    private closeBar() {
+        const field = this.barInput()?.nativeElement
+        const hadFocus = !!field && this.document.activeElement === field
+        this.showSearchField.set(false)
+        this.changeDetector.detectChanges()
+        this.barView?.detectChanges()
+        if (field?.value) {
+            field.value = ''
+            this.emitInput('')
+        }
+        if (hadFocus) {
+            this.searchButton()?.nativeElement.focus()
+        }
+    }
+
+    /** The search button of a `bar` opens and closes it, as a toggle. */
+    protected toggleBar() {
+        if (this.showSearchField()) {
+            this.emitDeactivate()
+        } else {
+            this.emitActivate()
+        }
+    }
+
+    // ---- field: in place ----
+
+    /** Escape in a field: clears it, or with nothing in it, leaves it. */
+    protected onFieldEscape(event: Event, field: HTMLInputElement) {
+        event.preventDefault()
+        if (field.value) {
+            field.value = ''
+            this.emitInput('')
+        } else {
+            field.blur()
+            this.active.set(false)
+        }
+    }
+
+    /** A field is no longer in use once the focus leaves it and what it shows. */
+    protected onFieldFocusOut(event: FocusEvent) {
+        const next = event.relatedTarget
+        if (!(next instanceof Node) || !(event.currentTarget as HTMLElement).contains(next)) {
+            this.active.set(false)
+        }
+    }
+
+    /** Leaves a field in use, e.g. with its back button. */
+    protected leaveField(field: HTMLInputElement) {
+        field.value = ''
+        this.emitInput('')
+        field.blur()
+        this.active.set(false)
+    }
+
+    // ---- keys ----
+
+    /** Ctrl+F or ⌘F, and typing outside a field, open the search, where its options say. */
+    protected onDocumentKey(event: KeyboardEvent) {
+        const type = this.typeValue()
+        if (event.defaultPrevented || (type !== 'bar' && type !== 'field')) {
+            return
+        }
+        const apple = /Mac|iPhone|iPad|iPod/.test(this.document.defaultView?.navigator.platform ?? '')
+        const find = event.key.toLowerCase() === 'f' && !event.altKey && !event.shiftKey && (apple ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)
+        if (find && (this.findShortcut() ?? this.nbDefaults().findShortcut)) {
+            event.preventDefault()
+            this.openSearch()
+            if (type === 'bar') {
+                this.barInput()?.nativeElement.select()
+            }
+            return
+        }
+        const typed = event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey
+        if (type === 'bar' && typed && !this.showSearchField() && (this.typeToSearch() ?? this.nbDefaults().typeToSearch) && !this.editing(event.target)) {
+            // The key goes on to the field, which has the focus by then, as the first letter of the search.
+            this.openBar()
+        }
+    }
+
+    /** Whether a key is for something else: a field, or anything open over the page, e.g. a dialog or a menu. */
+    private editing(target: EventTarget | null): boolean {
+        const element = target instanceof HTMLElement ? target : null
+        return !!element?.closest('input, textarea, select, [contenteditable]:not([contenteditable=false]), .cdk-overlay-container')
     }
 
     private removeLayoutClasses() {
         this.themeService.removeLayoutClass('with-search')
         // Once the layout's closing transition is over.
         observableOf(null).pipe(delay(300)).subscribe(() => {
-            const type = this.type()
+            const type = this.typeValue()
             if (type) {
                 this.themeService.removeLayoutClass(type)
             }

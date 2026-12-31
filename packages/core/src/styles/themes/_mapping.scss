@@ -559,6 +559,16 @@ $nb-mapping: (
     search-info-text-font-size: text-subtitle-font-size,
     search-info-text-font-weight: text-subtitle-font-weight,
     search-info-text-line-height: text-subtitle-line-height,
+    // A `bar` search's strip under the header: the header's colour, its field centred up to a width, a divider below.
+    search-bar-background-color: header-background-color,
+    search-bar-padding: 0.5rem 1rem,
+    search-bar-max-width: 30rem,
+    search-bar-divider-color: divider-color,
+    search-bar-divider-width: divider-width,
+    // What a `field` search shows under its field while it's in use, e.g. suggestions: a popover's colours.
+    search-results-background-color: popover-background-color,
+    search-results-shadow: popover-shadow,
+    search-results-border-radius: border-radius,
     toastr-offset: 0,
     // A toast's width (e.g. `fit-content`, as wide as its text), within its least (a length) and most; its margin, from
     // the other toasts and the screen's edges besides `toastr-offset`.

@@ -6,6 +6,7 @@ import type { NbComponentSize } from './component-size'
 import type { NbComponentStatus } from './component-status'
 import type { NbIconConfig } from './icon/icon.component'
 import type { NbProgressBarShape } from './progress-bar/progress-bar.component'
+import type { NbSearchType } from './search/search-type'
 
 /** Outline or filled icons, as icon packs like Lyra's have most icons in both (`star-outline` and `star`). */
 export type NbIconStyle = 'outline' | 'filled'
@@ -174,6 +175,11 @@ export interface NbComponentDefaults extends NbControlDefaults {
      * standard actions, e.g. `{ actions: { find: { windows: 'Mod+F F3' } } }`.
      */
     keys?: NbKeysDefaults
+    /**
+     * `nb-search`: its `type`, e.g. a platform's search bar or field, whether Ctrl+F (⌘F on Apple's platforms) opens
+     * it, `findShortcut`, and whether typing anywhere on the page does, `typeToSearch`.
+     */
+    search?: { type?: NbSearchType, findShortcut?: boolean, typeToSearch?: boolean }
 }
 
 /** The types `NbComponentDefaults` has defaults for. */

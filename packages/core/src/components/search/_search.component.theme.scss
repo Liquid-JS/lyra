@@ -1,6 +1,71 @@
 @use "../../styles/theming" as *;
 
 @mixin nb-search-theme() {
+    // `field`: in place, filling the room it has; what it projects shows under it while it's in use.
+    nb-search.type-field {
+        display: block;
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+
+        // While it's in use, a back button over its search icon leaves it.
+        .leave-search {
+            position: absolute;
+            inset-inline-start: 0;
+            top: 50%;
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        &.active:has(.leave-search) nb-form-field [nbPrefix] {
+            visibility: hidden;
+        }
+
+        .search-results {
+            position: absolute;
+            inset-inline: 0;
+            top: calc(100% + 0.25rem);
+            z-index: 1041;
+            max-height: 60dvh;
+            overflow: auto;
+            border-radius: nb-theme(search-results-border-radius);
+            background: nb-theme(search-results-background-color);
+            box-shadow: nb-theme(search-results-shadow);
+
+            &:empty {
+                display: none;
+            }
+        }
+    }
+
+    // `bar`: a strip under the layout's header that slides open, its field centred, as GTK's search bar.
+    .nb-search-bar {
+        display: grid;
+        grid-template-rows: 0fr;
+        background: nb-theme(search-bar-background-color);
+        transition: grid-template-rows 200ms ease-out;
+
+        &.show {
+            grid-template-rows: 1fr;
+            border-bottom: nb-theme(search-bar-divider-width) solid nb-theme(search-bar-divider-color);
+        }
+
+        > .nb-search-bar-content {
+            min-height: 0;
+            overflow: hidden;
+
+            > nb-form-field {
+                max-width: nb-theme(search-bar-max-width);
+                margin: 0 auto;
+                padding: nb-theme(search-bar-padding);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
     nb-search-field {
         .close-button {
             z-index: 1;

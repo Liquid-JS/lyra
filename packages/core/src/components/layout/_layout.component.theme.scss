@@ -439,8 +439,9 @@ $footer-tab-bar-safe-bottom: safe-beyond($safe-bottom, nb-theme(footer-tab-bar-s
             }
         }
 
+        // Below a search's open strip too, `--nb-search-bar-height`.
         &.fixed ~ .layout-container {
-            padding-top: calc(#{nb-theme(header-height)} + #{$header-safe-top});
+            padding-top: calc(#{nb-theme(header-height)} + #{$header-safe-top} + var(--nb-search-bar-height, 0px));
             min-height: nb-theme(layout-min-height);
         }
 

@@ -1,3 +1,85 @@
+@switch (typeValue()) {
+@case ('field') {
+<!-- In place: a search field, its back button leaving it while it's in use with what the search projects. -->
+<div class="search-field"
+    role="search"
+    (focusout)="onFieldFocusOut($event)">
+    @if (active()) {
+    <button type="button"
+        nbButton
+        ghost
+        class="leave-search"
+        [attr.aria-label]="texts().close"
+        (mousedown)="$event.preventDefault()"
+        (click)="leaveField(fieldInput)">
+        <nb-icon icon="chevron-left-outline"
+            pack="essentials" />
+    </button>
+    }
+    <nb-form-field>
+        <nb-icon nbPrefix
+            icon="search-outline"
+            pack="essentials" />
+        <input #fieldInput
+            nbInput
+            type="search"
+            fullWidth
+            autocomplete="off"
+            [attr.placeholder]="placeholder() ?? texts().placeholder"
+            [attr.aria-label]="placeholder() ?? texts().placeholder"
+            (focus)="active.set(true)"
+            (input)="emitInput(fieldInput.value)"
+            (keydown.enter)="searchService.submitSearch(fieldInput.value, tag())"
+            (keydown.escape)="onFieldEscape($event, fieldInput)" />
+    </nb-form-field>
+    <div class="search-results"
+        [hidden]="!active()">
+        <ng-content />
+    </div>
+</div>
+}
+@case ('bar') {
+<button type="button"
+    #searchButton
+    class="start-search"
+    (click)="toggleBar()"
+    nbButton
+    ghost
+    size="medium"
+    [attr.aria-label]="texts().open"
+    [attr.aria-expanded]="showSearchField()"
+    [attr.aria-controls]="barId">
+    <nb-icon icon="search-outline"
+        pack="essentials" />
+</button>
+<!-- The strip, rendered under the layout's header. -->
+<ng-template #barTemplate>
+    <div class="nb-search-bar"
+        role="search"
+        [id]="barId"
+        [class.show]="showSearchField()"
+        [inert]="!showSearchField()">
+        <div class="nb-search-bar-content">
+            <nb-form-field>
+                <nb-icon nbPrefix
+                    icon="search-outline"
+                    pack="essentials" />
+                <input #barInput
+                    nbInput
+                    type="search"
+                    fullWidth
+                    autocomplete="off"
+                    [attr.placeholder]="placeholder() ?? texts().placeholder"
+                    [attr.aria-label]="placeholder() ?? texts().placeholder"
+                    (input)="emitInput(barInput.value)"
+                    (keydown.enter)="searchService.submitSearch(barInput.value, tag())"
+                    (keydown.escape)="$event.preventDefault(); emitDeactivate()" />
+            </nb-form-field>
+        </div>
+    </div>
+</ng-template>
+}
+@default {
 @if (button()) {
 <button type="button"
     #searchButton
@@ -11,9 +93,11 @@
         pack="essentials" />
 </button>
 }
+}
+}
 <nb-search-field *nbPortal
     [show]="showSearchField()"
-    [type]="type()"
+    [type]="typeValue()"
     [placeholder]="placeholder() ?? texts().placeholder"
     [hint]="hint() ?? texts().hint"
     (search)="search($event)"
