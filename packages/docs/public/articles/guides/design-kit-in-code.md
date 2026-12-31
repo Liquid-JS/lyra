@@ -177,7 +177,7 @@ design, `node "…/Contents/Sketch/theme-files.mjs" Design.sketch src/theme`, wi
 custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, those it uses from a kit copy
 it keeps them in too, and `.<id>-display` where it uses the kit's
 `Display`, each starting with the theme's ID: list it in the app's `styles` in `angular.json`, or load it from a Sass
-file with `@use '<id>-typography'`, without the `.css`, which Sass then reads as CSS. A class sets the case and letter spacing its style draws, none included, so a heading's own, e.g.
+file with `@use '<id>-typography'`, without the `.css`, which Sass then reads as CSS. A class sets the case and letter spacing its style draws, none included, and its alignment where it isn't the start, e.g. `text-align: end` for one aligned right, so a heading's own, e.g.
 capitals a theme gives headings, don't change it; a text typed in capitals keeps them, as the app types them so too. A style
 named for a size, e.g. `Greeting/Phone`, is one class that changes at Lyra's breakpoints, `.<id>-greeting`, and a class
 per size that doesn't, `.<id>-greeting-phone`, for a text that keeps that size's look on another size's screen. Lyra ships no fonts: it names the families the theme uses, with the weights and italics the

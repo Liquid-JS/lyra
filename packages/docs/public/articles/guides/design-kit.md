@@ -98,7 +98,8 @@ change it in its overrides:
     button's `Icon Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a phone input's flag its `Flag`, any
     `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon placed on its own is drawn in
     `Text/Basic`: the colour of its one layer, `Icon`, is an override, any colour variable, e.g. `Text/Primary/Default`,
-    as an `<nb-icon>` takes the colour of the text around it.
+    as an `<nb-icon>` takes the colour of the text around it; in a script, `setOverrides`' `'Icon color:fill-0':
+    'Text/Primary/Default'`.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -386,6 +387,15 @@ A design for one of Lyra's [platform looks](docs/native/platform-looks) can star
 over them, with Sass for the app that registers the look's theme from your brand. The kit's symbols stay Lyra's: the
 look's own drawing, e.g. GNOME's boxed lists or iOS's glass bars, is its structure CSS in the app, which the kit
 doesn't have, and the Android look's colours, which Material makes from the primary, are only near the app's.
+A look's base sets its own neutrals, surfaces and type, not from `color-basic-*`: e.g. the Windows base's greys are
+WinUI's own colours, which `color-basic-600` doesn't move. Each look's page lists the variables apps change most, with
+the look's values, e.g. [Windows](docs/native/look-windows)' `windows-content-layer-background-color`; a kit copy
+themed over the base shows every colour variable's value on its Colors page, and the look's Sass in lyr-native,
+`styles/_<look>.scss` and its `styles/<look>/` folder, has them all. Where the look's code makes a colour from your
+primary in a way the kit can't, e.g. the Windows look's text on the accent, black or white, **Apply theme** names the
+variables for you to set. Over the macOS, iOS and Windows bases, popovers, menus and glass surfaces, e.g.
+`Surface/Popover` and `Surface/Context Menu`, are see-through colours, which the look's code blurs what's behind:
+the kit doesn't, so give your layers over content a background blur, as the app shows them.
 The starters draw the controls in the size the look gives them where an app sets none, as the Theme page says: tiny
 on macOS, small on Windows, GNOME and KDE, large fields and selects on Android. In code, leave their `size` to the
 look; the sized symbols, e.g. `Button/Medium/…`, are still each size.
@@ -436,6 +446,14 @@ Newsreader, install the static files named after the family alone, its default s
 theme files give asks for weights only, so the app draws that default size too, at every size, as Sketch does.
 Install them for every script your content is written in, e.g. a family with Greek or Arabic letters where a text
 has them: where a font lacks one, Sketch draws it in a font of the Mac's own, which the app doesn't have.
+
+Over the iOS, macOS and Windows bases, the kit draws text in the first font of the look's stack that Sketch has and
+can name: the platforms' own, SF Pro behind `-apple-system` and Segoe UI Variable, aren't, so it shows e.g. Helvetica
+Neue, and the theme script warns of a font Sketch doesn't have. Install SF Pro and SF Mono from Apple's developer site
+where their licence allows your use, and name them after the system's names in `font-family-primary`, e.g.
+`-apple-system, "SF Pro Text", sans-serif`, or name a stand-in there, e.g. Inter for SF Pro, Noto Sans or Selawik for
+Segoe UI Variable: on its platform, the app still shows the system's font first. Don't name `.SF NS`, the Mac's hidden
+system face: Sketch has no weights of it, and a design that imports its styles shows Times New Roman.
 
 ### Kit changes in your designs
 
