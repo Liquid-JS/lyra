@@ -557,6 +557,38 @@ describe('NbDialogService.ask', () => {
             expect(container().classList).not.toContain('anchored')
         })
 
+        it('should warn in dev mode of an anchor that isn\'t an element, and show the dialog without one', async () => {
+            const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+            setup()
+            // As a `viewChild` finds a component, without `read: ElementRef`.
+            class NbButtonComponent2 {}
+            void dialog.confirm({ title: 'Empty the cart?' }, { anchor: new NbButtonComponent2() as unknown as Element })
+            await settle()
+
+            expect(container().classList).not.toContain('anchored')
+            expect(container().textContent).toContain('Empty the cart?')
+            expect(errorHandler.handleError).not.toHaveBeenCalled()
+            expect(warn).toHaveBeenCalledWith(
+                'NbDialogService: a dialog\'s anchor is an element or an ElementRef, not a NbButtonComponent, so the dialog shows '
+                + 'as one without an anchor. For a component\'s element, read it from the query: '
+                + '`viewChild(\'saveButton\', { read: ElementRef })`.'
+            )
+            await escape()
+            await settle()
+
+            void dialog.confirm({ title: 'Empty the cart?' }, { anchor: 'cart' as unknown as Element })
+            await settle()
+            expect(warn).toHaveBeenLastCalledWith(expect.stringContaining('not a string, so'))
+            await escape()
+            await settle()
+
+            // An element or an ElementRef of one is no warning.
+            warn.mockClear()
+            void dialog.confirm({ title: 'Empty the cart?' }, { anchor: new ElementRef(anchor) })
+            await settle()
+            expect(warn).not.toHaveBeenCalled()
+        })
+
         describe('by default', () => {
             beforeEach(() => setup())
 

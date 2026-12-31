@@ -164,6 +164,9 @@ export class NbIconLibraries {
         const icon = this.getIconFromPack(name, iconsPack)
 
         if (!icon) {
+            if ((typeof ngDevMode === 'undefined' || ngDevMode) && name) {
+                this.warnMissing(name, iconsPack)
+            }
             return undefined
         }
 
@@ -228,6 +231,32 @@ export class NbIconLibraries {
             return outline ? name.slice(0, -'-outline'.length) : name
         }
         return outline ? name : `${name}-outline`
+    }
+
+    // The icons a dev-mode warning was given for, so each is named once: by pack, then name.
+    protected readonly warned = new Set<string>()
+
+    // In dev mode, names an icon its pack doesn't have, once, unless it arrives meanwhile, e.g. an app's own registered
+    // a moment later; and the packs that do have it.
+    protected warnMissing(name: string, pack: NbIconPack) {
+        const key = `${pack.name}\u0000${name}`
+        if (this.warned.has(key)) {
+            return
+        }
+        this.warned.add(key)
+        setTimeout(() => {
+            if (this.packs.get(pack.name)?.icons.has(name)) {
+                return
+            }
+            const others = [...this.packs.values()].filter((other) => other.name !== pack.name && other.icons.has(name))
+            const elsewhere = others.length
+                ? ` The ${others.map((other) => `'${other.name}'`).join(', ')} pack${others.length > 1 ? 's have' : ' has'} it: set \`pack\` to take it from there.`
+                : ''
+            console.warn(
+                `nb-icon: the '${pack.name}' icon pack has no icon '${name}', so it shows nothing. Check the name, or `
+                + `register the icon with NbIconLibraries.registerSvgIcons('${pack.name}', { '${name}': … }).${elsewhere}`
+            )
+        })
     }
 
     // A pack's icon is markup, which the pack may make icons of itself, or an icon of its own.

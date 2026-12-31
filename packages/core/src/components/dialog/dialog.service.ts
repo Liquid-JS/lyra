@@ -29,7 +29,7 @@ import {
 } from './confirm-dialog.component'
 import { NbDialogContainerComponent } from './dialog-container'
 import { NbDialogRef } from './dialog-ref'
-import { NB_BASE_DIALOG_CONFIG, NB_DIALOG_CONFIG, NbDialogConfig, nbDialogAnchor, nbDialogShowsAnchored } from './dialog-config'
+import { NB_BASE_DIALOG_CONFIG, NB_DIALOG_CONFIG, NbDialogConfig, nbDialogAnchor, nbDialogShowsAnchored, nbWarnDialogAnchor } from './dialog-config'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -215,7 +215,9 @@ declare const $localize: NbLocalize
  * e.g. in `provideNbDialog`, shows it as any other dialog, and a `sheet` or `fullScreen` dialog shows as such all the
  * same, e.g. on a phone. Either way the focus returns to the anchor as the dialog closes, and the dialog grows from it
  * as it opens. The theme's `dialog-anchored-*` variables set the space between them, the arrow that points at the
- * anchor (none unless set) and the backdrop (see-through unless set).
+ * anchor (none unless set) and the backdrop (see-through unless set). An `anchor` is an element or an `ElementRef` of
+ * one: a dialog given anything else, e.g. a component a `viewChild` found, shows as one without an anchor, and in dev
+ * mode the console says so; read the element from the query with `{ read: ElementRef }`.
  * ```ts
  * this.dialogService.confirm({ title: 'Empty the cart?', confirmText: 'Empty cart', destructive: true }, { anchor: button })
  * ```
@@ -288,6 +290,7 @@ export class NbDialogService {
     open<T, R = unknown>(content: Type<T> | TemplateRef<T>,
         userConfig: Partial<NbDialogConfig<Partial<T> | string>> = {}): NbDialogRef<T, R> {
         const config = this.resolveConfig(userConfig)
+        nbWarnDialogAnchor(config)
         const overlayRef = this.createOverlay(config)
         const dialogRef = new NbDialogRef<T, R>(overlayRef, !!config.sheet)
         // The dialog takes Escape while it's on top, before its content adds what it opens, e.g. a popover, above it. One

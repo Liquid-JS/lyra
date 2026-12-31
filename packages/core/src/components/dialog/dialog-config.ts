@@ -185,20 +185,42 @@ export class NbDialogConfig<D = unknown> {
 }
 
 /**
- * The element a dialog's `anchor` is.
+ * The element a dialog's `anchor` is; none when it's neither an element nor an `ElementRef` of one.
  *
  * @internal
  */
 export function nbDialogAnchor(config: Partial<NbDialogConfig<unknown>>): Element | undefined {
-    const anchor = config.anchor
-    return anchor instanceof ElementRef ? anchor.nativeElement : anchor
+    const anchor: unknown = config.anchor instanceof ElementRef ? config.anchor.nativeElement : config.anchor
+    return anchor instanceof Element ? anchor : undefined
 }
 
 /**
- * Whether a dialog shows by its anchor: it has one and is `anchored`, and isn't a sheet or full-screen.
+ * Whether a dialog shows by its anchor: it has one, an element, and is `anchored`, and isn't a sheet or full-screen.
  *
  * @internal
  */
 export function nbDialogShowsAnchored(config: Partial<NbDialogConfig<unknown>>): boolean {
-    return !!config.anchor && !!config.anchored && !config.sheet && !config.fullScreen
+    return !!nbDialogAnchor(config) && !!config.anchored && !config.sheet && !config.fullScreen
+}
+
+/**
+ * In dev mode, warns of an `anchor` that's neither an element nor an `ElementRef` of one, e.g. a component a
+ * `viewChild` found: the dialog shows as one without an anchor.
+ *
+ * @internal
+ */
+export function nbWarnDialogAnchor(config: Partial<NbDialogConfig<unknown>>) {
+    const anchor: unknown = config.anchor
+    if ((typeof ngDevMode === 'undefined' || ngDevMode) && anchor && !nbDialogAnchor(config)) {
+        // A class's name, without a bundler's renaming, e.g. `_NbButtonComponent` or `NbButtonComponent2`; or the type.
+        const className = typeof anchor === 'object'
+            ? (anchor.constructor as { name?: string } | undefined)?.name?.replace(/^_+|\d+$/g, '')
+            : undefined
+        const kind = anchor instanceof ElementRef ? 'ElementRef of no element' : className || typeof anchor
+        console.warn(
+            `NbDialogService: a dialog's anchor is an element or an ElementRef, not ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} `
+            + `${kind}, so the dialog shows as one without an anchor. For a component's element, read it from the `
+            + 'query: `viewChild(\'saveButton\', { read: ElementRef })`.'
+        )
+    }
 }

@@ -1,4 +1,4 @@
-import { assert } from 'vitest'
+import { assert, type MockInstance } from 'vitest'
 import { ApplicationRef, ErrorHandler, makeStateKey, PLATFORM_ID, TransferState } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { NbIconLibraries, NbSvgIcon, provideNbSvgIcons, ɵaddNbEssentialIcons } from '@liquid-js/lyr-core'
@@ -240,6 +240,75 @@ describe('icons-library', () => {
         iconsLibrary.registerSvgPack('super-pack', { home: '<svg>new</svg>' })
 
         expect(iconsLibrary.getSvgIcon('home')?.icon.getContent()).toEqual('<svg width="100%" height="100%" fill="currentColor">new</svg>')
+    })
+
+    describe('a missing icon in dev mode', () => {
+        // The warnings wait for a task.
+        const task = () => new Promise((resolve) => setTimeout(resolve))
+        let warn: MockInstance<typeof console.warn>
+        // The warnings of an icon, not of those earlier tests looked up.
+        const warnings = (name: string) => warn.mock.calls.map(([text]) => String(text)).filter((text) => text.includes(`'${name}'`))
+
+        beforeEach(() => {
+            warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+            iconsLibrary.registerSvgPack('icons', { 'search-outline': '<svg></svg>' })
+            iconsLibrary.setDefaultPack('icons')
+        })
+
+        it('should name it and its pack once, and how to register it', async () => {
+            expect(iconsLibrary.getSvgIcon('serach-outline')).toBeUndefined()
+            iconsLibrary.getSvgIcon('serach-outline')
+            iconsLibrary.getSvgIcon('serach-outline', 'icons')
+            await task()
+            iconsLibrary.getSvgIcon('serach-outline')
+            await task()
+
+            expect(warnings('serach-outline')).toEqual([
+                'nb-icon: the \'icons\' icon pack has no icon \'serach-outline\', so it shows nothing. Check the name, or register '
+                + 'the icon with NbIconLibraries.registerSvgIcons(\'icons\', { \'serach-outline\': … }).'
+            ])
+            // Another pack's is another warning.
+            iconsLibrary.registerSvgPack('brand', {})
+            iconsLibrary.getSvgIcon('serach-outline', 'brand')
+            await task()
+            expect(warnings('serach-outline').length).toBe(2)
+        })
+
+        it('should name the packs that have it', async () => {
+            iconsLibrary.registerSvgPack('brand', { logo: '<svg></svg>' })
+            iconsLibrary.registerSvgPack('marks', { logo: '<svg></svg>' })
+            iconsLibrary.getSvgIcon('logo')
+            await task()
+
+            expect(warnings('logo')[0]).toContain('… }). The \'brand\', \'marks\' packs have it: set `pack` to take it from there.')
+        })
+
+        it('should say nothing of an icon registered before the warning, e.g. later in startup', async () => {
+            iconsLibrary.getSvgIcon('logo')
+            iconsLibrary.registerSvgIcons('icons', { logo: '<svg></svg>' })
+            await task()
+
+            expect(warnings('logo')).toEqual([])
+        })
+
+        it('should say nothing of an icon its loader is loading, or of no name', async () => {
+            iconsLibrary.registerSvgPack('lazy-pack', { home: () => Promise.resolve('<svg></svg>') })
+            expect(iconsLibrary.getSvgIcon('home', 'lazy-pack')).toBeUndefined()
+            iconsLibrary.getSvgIcon('')
+            await TestBed.inject(ApplicationRef).whenStable()
+            await task()
+
+            expect(warnings('home')).toEqual([])
+            expect(warnings('')).toEqual([])
+        })
+
+        it('should say nothing of a font pack\'s, which holds no icons', async () => {
+            iconsLibrary.registerFontPack('font-pack')
+            iconsLibrary.getIcon('anything', 'font-pack')
+            await task()
+
+            expect(warnings('anything')).toEqual([])
+        })
     })
 
     describe('loaders', () => {
