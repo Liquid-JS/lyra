@@ -614,7 +614,12 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
     // whose names can be alike.
     const master = instance.master?.getLibrary()
     const from = master ? [master] : undefined
-    const valueOf = (property: string, value: string): { value?: unknown, swatch?: sketch.Swatch, unknown?: true } => {
+    const valueOf = (property: string, given: string | boolean): { value?: unknown, swatch?: sketch.Swatch, unknown?: true } => {
+        // A part shown or hidden, e.g. `'Label isVisible': false`.
+        if (property === 'isVisible') {
+            return { value: given === true || given === 'true' }
+        }
+        const value = String(given)
         // A fill's or a border's colour, e.g. `color:fill-0`, is a colour variable, as a text's is.
         if (property.startsWith('color:')) {
             property = 'fillColor'
@@ -699,7 +704,7 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
         }
         const resolved = valueOf(property, value)
         if (resolved.unknown) {
-            unknown[key] = value
+            unknown[key] = String(value)
             continue
         }
         // What the swapped layer shows inside it, e.g. a layout's ghost `Second Action` and its label, which Sketch
@@ -720,7 +725,7 @@ function overridesOf(doc: sketch.Document, instance: sketch.SymbolInstance, opti
             if (resolved.swatch) {
                 target.swatchValue = resolved.swatch
             } else {
-                target.value = resolved.value as string
+                target.value = resolved.value
             }
         }
         set.push(key)

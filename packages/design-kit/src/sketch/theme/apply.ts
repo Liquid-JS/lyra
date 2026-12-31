@@ -1059,7 +1059,9 @@ async function apply(doc: sketch.Document, kit: KitTheme, options: ThemeOptions,
                 const resizesHeld = (held && ((!!binding.width && keeps.width) || (!!binding.height && keeps.height))) || tall !== layer
                 if (width !== undefined && height !== undefined) {
                     const hidden = (!!binding.width && at.width > 0 && width <= 0) || (!!binding.height && at.height > 0 && height <= 0)
-                    if (layer.hidden !== hidden) {
+                    // A part a design shows or hides, e.g. an alert's icon, keeps the visibility it's drawn with: it's
+                    // sized all the same, so it has the theme's size where a design shows it.
+                    if (!settingOf<boolean>(data, 'lyra-hideable') && layer.hidden !== hidden) {
                         layer.hidden = hidden
                         changed = true
                         laidOut.add(master.name)

@@ -579,6 +579,11 @@ class ComponentBuilder {
         } else {
             made = this.placeFrame(layer, parent, parentLayer, frame)
         }
+        // A part a design shows or hides, e.g. a toggle's label: the theme lays it out all the same, and leaves whether it
+        // shows to the design.
+        if (layer.hideable) {
+            sketch.Settings.setLayerSettingForKey(made, 'lyra-hideable', true)
+        }
         // How its corners, padding and gap follow the theme, with what they are now, for the kit's theme script.
         // An icon's box too, e.g. a checkbox's mark, a share of its box, which the theme resizes with its glyph.
         if (layer.bindings && (layer.kind === 'frame' || layer.kind === 'icon')) {
@@ -1027,7 +1032,9 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer, recolour: string[
                 // symbol's size.
                 (override.property === 'textColor' && layer.kind === 'text' && (!!layer.tinted || !!layer.recolour)) ||
                 // A component of the kit inside this one can be swapped, e.g. for another size or shape.
-                (override.property === 'symbolID' && layer.kind === 'ref' && !!layer.ref?.symbol)
+                (override.property === 'symbolID' && layer.kind === 'ref' && !!layer.ref?.symbol) ||
+                // A part a design shows or hides, e.g. a toggle's label or an alert's title.
+                (override.property === 'isVisible' && !!layer.hideable)
         }
         // An icon's glyph can be swapped for another icon, and a flag for another country's.
         if (depth === 1 && override.property === 'symbolID' && (override.affectedLayer.name.endsWith(' Glyph') || layer?.kind === 'flag')) {
@@ -1049,6 +1056,9 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer, recolour: string[
                 (['stringValue', 'layerStyle', 'textStyle', 'fillColor', 'textColor', 'image'].includes(override.property) ||
                     (override.property === 'symbolID' && (override.affectedLayer.name.endsWith(' Glyph') || override.affectedLayer.name === 'Flag')) ||
                     (override.property === 'symbolID' && swappableInside(made, override)) ||
+                    // A part its own symbol lets a design show or hide, e.g. a context menu's item's shortcut; not an
+                    // icon's paths, which an icon's own symbol leaves open.
+                    (override.property === 'isVisible' && !!sketch.Settings.layerSettingForKey(override.affectedLayer, 'lyra-hideable') && swappableInside(made, override)) ||
                     // A fill its own symbol lets a design colour, e.g. a header's user's picture.
                     (override.property.startsWith('color:fill') && recolour.includes(override.affectedLayer.name)))
         }
@@ -1056,14 +1066,17 @@ function lockOverrides(made: sketch.SymbolMaster, root: Layer, recolour: string[
     }
 }
 
-/** Whether the symbol a nested override goes through lets its own users swap that layer's symbol, e.g. a bar's tab. */
+/**
+ * Whether the symbol a nested override goes through lets its own users set it, e.g. swap a bar's tab's symbol or show a
+ * menu item's shortcut.
+ */
 function swappableInside(made: sketch.SymbolMaster, override: sketch.Override): boolean {
     const [outer, ...rest] = override.path.split('/')
     const find = (layer: sketch.Layer): sketch.Layer | undefined =>
         layer.id === outer ? layer : ((layer as sketch.Group).layers ?? []).map(find).find(Boolean)
     const instance = made.layers.map(find).find(Boolean)
     const inner = instance?.type === 'SymbolInstance' ? (instance as sketch.SymbolInstance).master : undefined
-    return !!inner?.overrides.some((candidate) => candidate.property === 'symbolID' && candidate.path === rest.join('/') && candidate.editable)
+    return !!inner?.overrides.some((candidate) => candidate.property === override.property && candidate.path === rest.join('/') && candidate.editable)
 }
 
 function idsOf(made: sketch.SymbolMaster): Record<string, string> {

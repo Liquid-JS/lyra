@@ -75,6 +75,8 @@ export interface Layer {
     colour?: { variable: string, swatch?: string }
     /** Whether a design sets the layer's fill colour, e.g. a swatch's: an override. */
     recolour?: boolean
+    /** Whether a design shows or hides the layer, e.g. a toggle's label: an override. */
+    hideable?: boolean
     text?: string
     /** A text's sizing: `fixed` wraps at its width, `auto` grows with its text. */
     textSizing?: 'fixed' | 'auto'
@@ -631,11 +633,12 @@ export interface OverridesOptions {
      * ends so, e.g. `Label Text stringValue` for a starter's `Checkbox/Medium/Checked/Label Text`; one that names the
      * end of several is left, in the result's `ambiguous`, with theirs. A style, a symbol or a colour variable is given
      * by its name, e.g. `Tag/Filled/Warning/Default`, `Button/Large/Round` or `Text/Control/Warning`, and an image by
-     * its file's path, e.g. `{ 'Image image': '/path/to/photo.jpg' }`. `text` sets the text of an instance with one,
-     * e.g. a button's, a tag's or a starter's label, whatever its layer's name; for one with several, it's left in
-     * `ambiguous` with their names.
+     * its file's path, e.g. `{ 'Image image': '/path/to/photo.jpg' }`, and a part a design shows or hides by `true` or
+     * `false`, e.g. `{ 'Label isVisible': false }`. `text` sets the text of an instance with one, e.g. a button's, a
+     * tag's or a starter's label, whatever its layer's name; for one with several, it's left in `ambiguous` with their
+     * names.
      */
-    overrides?: Record<string, string>
+    overrides?: Record<string, string | boolean>
     /** Return the instance's overrides as they're named, with their values, e.g. to see what it has before setting any. */
     list?: boolean
     /**
@@ -654,7 +657,7 @@ export interface PlaceOptions {
     /** Where it goes in its parent, and its size: the symbol's own, without one. */
     frame: { x: number, y: number, width?: number, height?: number }
     /** Its overrides, as `setOverrides` takes them, e.g. `{ 'Label stringValue': 'Join' }`. */
-    overrides?: Record<string, string>
+    overrides?: Record<string, string | boolean>
     /** Keeps texts' Markdown, as `setOverrides`'s `markdown` does. */
     markdown?: boolean
     /** The kit's path, for a symbol the design doesn't use yet: found in the kit as a library. */

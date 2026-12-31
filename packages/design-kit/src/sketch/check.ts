@@ -24,6 +24,9 @@ function hexColour(value: unknown): string | undefined {
     return undefined
 }
 
+/** Whether a visibility override's value shows its layer: Sketch gives it as a boolean, or as a number or text. */
+const shownValue = (value: unknown) => value !== false && value !== 0 && value !== '0' && value !== 'false'
+
 /** A screen's layout, which makes a board a screen: an app's or a website's. */
 const SCREEN_LAYOUT = /^(Adaptive|Site) Layout\//
 
@@ -443,10 +446,11 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
         // Read once: reading an instance's overrides makes new objects each time.
         const overrides = layer.overrides
         // A control drawn without its label, e.g. a toggle in a table's row, has no name for screen readers in code
-        // unless it's given one.
+        // unless it's given one: its label's text emptied, or its label hidden.
         if (['Toggle', 'Checkbox', 'Radio'].includes(component)) {
             const label = overrides.find((override) => override.property === 'stringValue' && override.editable && override.affectedLayer.name === 'Label Text')
-            if (label && !String(label.value ?? '').trim()) {
+            const hidden = overrides.some((override) => override.property === 'isVisible' && override.affectedLayer.name === 'Label' && !override.isDefault && !shownValue(override.value))
+            if (hidden || (label && !String(label.value ?? '').trim())) {
                 add('No name', layer, `A ${component.toLowerCase()} without its label`, `aria-label on the nb-${component.toLowerCase()}, e.g. aria-label="Extra bag", or aria-labelledby with the ID of the text that names it: screen readers read its name.`)
             }
         }

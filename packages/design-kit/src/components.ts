@@ -76,6 +76,16 @@ export interface ComponentSpec {
     /** Parts whose fill colour a design sets, e.g. a swatch's: their fill's colour is an override. */
     recolour?: string[]
     /**
+     * Parts a design hides, e.g. a toggle's label, for one whose row names it: their visibility is an override, and the
+     * room code leaves for them goes with them, e.g. a radio's room after its text.
+     */
+    hideable?: string[]
+    /**
+     * Hideable parts whose row's end padding code drops with them, e.g. a radio's room after its text: the part holds
+     * that room, with what it follows, so hiding it takes the room away too.
+     */
+    endRoom?: string[]
+    /**
      * Parts whose look a design chooses from the component's styles, e.g. a stepper's connectors, or whose text a design
      * sets in another typography, e.g. a table cell's: their style is an override.
      */
@@ -228,7 +238,9 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         main: 'Box',
         // The box and its mark, `checkbox-<size>-width` and -height and a share of them.
         sized: ['.custom-checkbox', '.custom-checkbox-icon'],
-        parts: { 'root': 'Checkbox', '.checkbox-label': 'Row', '.custom-checkbox': 'Box', '.custom-checkbox-icon': 'Mark', '.text': 'Label' }
+        parts: { 'root': 'Checkbox', '.checkbox-label': 'Row', '.custom-checkbox': 'Box', '.custom-checkbox-icon': 'Mark', '.text': 'Label' },
+        // Without its text, e.g. a checkbox at a row's end, as code draws one with an empty label.
+        hideable: ['Label']
     },
     'radio': {
         name: 'Radio',
@@ -245,7 +257,10 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         main: 'Circle',
         // The circle and its dot, `radio-<size>-width` and -height and `radio-<size>-inner-circle-*`.
         sized: ['.outer-circle', '.inner-circle'],
-        parts: { 'root': 'Radio', 'label': 'Row', '.outer-circle': 'Circle', '.inner-circle': 'Dot', '.text': 'Label' }
+        parts: { 'root': 'Radio', 'label': 'Row', '.outer-circle': 'Circle', '.inner-circle': 'Dot', '.text': 'Label' },
+        hideable: ['Label'],
+        // Code drops `radio-label-end-padding` with the text.
+        endRoom: ['Label']
     },
     'toggle': {
         name: 'Toggle',
@@ -260,7 +275,8 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
         main: 'Track',
         // The track and its knob, `toggle-<size>-width` and -height and the knob's size.
         sized: ['.toggle', '.toggle-switcher'],
-        parts: { 'root': 'Toggle', '.toggle-label': 'Row', '.toggle': 'Track', '.toggle-switcher': 'Knob', 'nb-icon': 'Check', '.text': 'Label' }
+        parts: { 'root': 'Toggle', '.toggle-label': 'Row', '.toggle': 'Track', '.toggle-switcher': 'Knob', 'nb-icon': 'Check', '.text': 'Label' },
+        hideable: ['Label']
     },
     // A day of a calendar, in each state, for designs to show the days they need: today, selected, a range.
     'calendar-cell': {

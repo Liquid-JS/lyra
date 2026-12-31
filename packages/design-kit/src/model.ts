@@ -1149,6 +1149,9 @@ function stretchToField(top: Layer) {
     }
 }
 
+/** Whether a layer is a part of the spec's list, or another of its kind, e.g. `Label 2`. */
+const isPartIn = (layer: Layer, parts: ReadonlyArray<string>) => parts.some((part) => layer.name === part || new RegExp(`^${part} \\d+$`).test(layer.name))
+
 /** The side of a frame's padding a child reaches into, e.g. a removable tag's button, which follows no variable alone. */
 const reachedInto = new WeakMap<Layer, number>()
 
@@ -1970,10 +1973,18 @@ function draftOf(
     // content then, and grows with it. Not after text, where it's a minimum height, e.g. an alert's.
     const flowing = top.children.filter((child) => !child.absolute)
     const last = flowing[flowing.length - 1]
+    // Below a box on a line of its own, e.g. a checkbox's label in its host, the room is the line's, under the box's
+    // baseline, which an inline host doesn't have: it's as tall as the box, as code lays it out.
+    const flowingNodes = node.children.filter((child) => flows(child, node))
+    const onLine = node.style.display === 'block' && flowing.length === 1 && flowingNodes.length === 1 && (flowingNodes[0].style.display ?? '').startsWith('inline-')
     if (top.layout && top.layout.direction === 'column' && top.layout.justify === 'start' && !top.layout.fixed && !top.layout.hug.height && last && last.kind !== 'text') {
         const room = top.height - top.layout.padding[2] - (last.y + last.height)
         if (room > 0.5 && Math.abs(flowing[0].y - top.layout.padding[0]) < 0.6) {
-            top.layout.padding[2] = round(top.layout.padding[2] + room)
+            if (onLine) {
+                top.height = round(top.height - room)
+            } else {
+                top.layout.padding[2] = round(top.layout.padding[2] + room)
+            }
             top.layout.hug.height = true
         }
     }
@@ -2140,6 +2151,32 @@ function layoutDifferences(a: Layer, b: Layer, path = a.name, resized = false, r
     return differences
 }
 
+/**
+ * Marks the parts a design shows or hides, `hideable`; a part code drops its row's end padding with, `endRoom`, takes
+ * that padding, with what it follows, so hiding it drops it too, e.g. a radio's room after its text.
+ */
+function markShown(spec: ComponentSpec, layer: Layer) {
+    for (const child of layer.children) {
+        if (isPartIn(child, spec.hideable ?? [])) {
+            child.hideable = true
+        }
+        const inFlow = layer.children.filter((each) => !each.absolute)
+        const row = layer.layout
+        if (isPartIn(child, spec.endRoom ?? []) && row?.direction === 'row' && child.layout && inFlow.at(-1) === child && row.padding[1] > 0) {
+            const room = row.padding[1]
+            child.layout.padding[1] = round(child.layout.padding[1] + room)
+            child.width = round(child.width + room)
+            row.padding[1] = 0
+            const binding = layer.bindings?.padding?.[1]
+            if (binding && layer.bindings?.padding) {
+                child.bindings = { ...child.bindings, padding: { ...child.bindings?.padding, 1: binding } }
+                delete layer.bindings.padding[1]
+            }
+        }
+        markShown(spec, child)
+    }
+}
+
 /** How a component of the kit inside another is placed: its symbol and the overrides that give it its look. */
 type Resolver = (inputs: Record<string, string>, text?: string, icon?: string, texts?: string[]) => { symbol: string, overrides: Starter['overrides'], layer: Layer } | undefined
 
@@ -2171,7 +2208,11 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
             }
             first.looks.forEach(({ kind, part }) => kind === 'layer' && drawingParts.add(part))
         }
-        return captured.map((capture) => ({ capture, draft: draftOf(spec, capture.node, bandSides, drawingParts, inlineParts(capture)) }))
+        return captured.map((capture) => {
+            const draft = draftOf(spec, capture.node, bandSides, drawingParts, inlineParts(capture))
+            markShown(spec, draft.layer)
+            return { capture, draft }
+        })
     }
     // Components of the kit inside this one are instances of their symbols, with the look they had, where the symbol
     // lays out as the component did; else they're drawn in place, e.g. an input a form field pads for its icons.
