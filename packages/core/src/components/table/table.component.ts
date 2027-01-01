@@ -137,6 +137,9 @@ export class NbNoDataRowDirective extends CdkNoDataRow {
  *   sortValue: (swim, column) => (column === 'date' ? swim.date.getTime() : swim[column]),
  * });
  * ```
+ *
+ * `source.loading()` is true while a page loads. Keep the rows shown meanwhile, with an `indeterminate` progress bar
+ * along the table's top, so the page doesn't jump:
  * @stacked-example(Rows from a server, table/table-server.component)
  *
  * With `infinite`, the data source shows more rows after the ones shown, in place of a pagination: `loadMore()` loads

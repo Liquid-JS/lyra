@@ -22,6 +22,20 @@ import { NbSpinnerComponent } from './spinner.component'
  *
  * @stacked-example(Spinner Showcase, spinner/spinner-card.component)
  *
+ * ### When to use a spinner
+ *
+ * A spinner says something is happening, but not what's coming or how long it takes, so other indicators usually say
+ * more:
+ * - a button's, a button toggle's, a split button's or an action's own `loading`, while the action it started runs;
+ * - a [skeleton](components/more/skeleton) while content whose shape is known loads, e.g. a card's text, a table's
+ * rows or a list's items;
+ * - a [progress bar](components/more/progress-bar) for work that can say how far it is, and an `indeterminate` one
+ * along content that refreshes in place, which keeps the content shown.
+ *
+ * A spinner suits a short wait for content whose shape isn't known yet, e.g. search results, in the place they'll
+ * show, and lists, tables and tree grids show one as their last row while more loads. Show nothing for a wait under a
+ * second: a spinner that flashes is worse than none.
+ *
  * ```html
  * <nb-card [nbSpinner]="loading" nbSpinnerStatus="danger">
  *   <nb-card-body>Card Content</nb-card-body>
@@ -48,10 +62,7 @@ import { NbSpinnerComponent } from './spinner.component'
  * platform look sets it:
  * @stacked-example(Spinner Sizes, spinner/spinner-sizes.component)
  *
- * On a button:
- * @stacked-example(Buttons with spinner, spinner/spinner-button.component)
- *
- * Or in tabs:
+ * In a tab whose content loads when it's opened:
  * @stacked-example(Spinner in tabs, spinner/spinner-tabs.component)
  * @playground
  * ```html

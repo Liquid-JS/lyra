@@ -1,6 +1,5 @@
 // Written by scripts/docs/live-examples.ts from the playground's routes; run it after adding an example.
 import { Component, input } from '@angular/core'
-import { SpinnerButtonComponent } from '../../../../../playground/src/playground/with-layout/spinner/spinner-button.component'
 import { SpinnerCardComponent } from '../../../../../playground/src/playground/with-layout/spinner/spinner-card.component'
 import { SpinnerColorsComponent } from '../../../../../playground/src/playground/with-layout/spinner/spinner-colors.component'
 import { SpinnerSizesComponent } from '../../../../../playground/src/playground/with-layout/spinner/spinner-sizes.component'
@@ -14,9 +13,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
     template: `
     <ng-container *ngdExampleEnvironment="providers; host: host()">
       @switch (id()) {
-        @case ('spinner/spinner-button.component') {
-          <nb-app-spinner-button />
-        }
         @case ('spinner/spinner-card.component') {
           <nb-app-spinner-card />
         }
@@ -34,7 +30,6 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
   `,
     imports: [
         NgdExampleEnvironmentDirective,
-        SpinnerButtonComponent,
         SpinnerCardComponent,
         SpinnerColorsComponent,
         SpinnerSizesComponent,

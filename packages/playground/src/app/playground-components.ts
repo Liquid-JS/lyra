@@ -74,6 +74,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/action/action-dot-mode.component',
                 component: 'ActionDotModeComponent',
                 name: 'Action Dot Mode'
+            },
+            {
+                path: 'action-loading.component',
+                link: '/action/action-loading.component',
+                component: 'ActionLoadingComponent',
+                name: 'Action Loading'
             }
         ]
     },
@@ -1334,6 +1340,12 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
                 link: '/progress-bar/progress-bar-line.component',
                 component: 'ProgressBarLineComponent',
                 name: 'Progress Bar Line'
+            },
+            {
+                path: 'progress-bar-indeterminate.component',
+                link: '/progress-bar/progress-bar-indeterminate.component',
+                component: 'ProgressBarIndeterminateComponent',
+                name: 'Progress Bar Indeterminate'
             }
         ]
     },
@@ -1553,12 +1565,6 @@ export const PLAYGROUND_COMPONENTS: ComponentLink[] = [
     {
         path: 'spinner',
         children: [
-            {
-                path: 'spinner-button.component',
-                link: '/spinner/spinner-button.component',
-                component: 'SpinnerButtonComponent',
-                name: 'Spinner Button'
-            },
             {
                 path: 'spinner-card.component',
                 link: '/spinner/spinner-card.component',

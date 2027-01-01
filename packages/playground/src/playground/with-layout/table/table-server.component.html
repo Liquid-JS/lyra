@@ -1,4 +1,4 @@
-<nb-card [nbSpinner]="source.loading()">
+<nb-card>
     <nb-card-header>
         <nb-select placeholder="All cities"
             size="small"
@@ -17,6 +17,14 @@
             aria-label="Search names"
             (input)="source.setFilter('search', $any($event.target).value)" />
     </nb-card-header>
+    <!-- Along the table's top while a page loads; it keeps its room, so the rows don't move. -->
+    <nb-progress-bar class="loading"
+        shape="line"
+        size="tiny"
+        status="primary"
+        indeterminate
+        aria-label="Loading users"
+        [class.shown]="source.loading()" />
     <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
     <div class="table">
         <table nbTable
