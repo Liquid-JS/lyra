@@ -60,7 +60,7 @@ function resources(siteUrl: string): string[] {
  * the tag in its pages' heads, and the section llms.txt has after its resources, llms-full.txt after its title and each
  * page's Markdown at its end.
  */
-export const CONTEXT7_ASK = 'ask_796be5ffa84b122f12ae5169'
+export const CONTEXT7_ASK = 'ask_07396f525468877340e2e259'
 const SEARCH = [
     '## Search',
     '',
