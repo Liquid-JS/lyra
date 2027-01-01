@@ -80,6 +80,7 @@ export const DESIGN_KIT_ROUTES: Routes = [
                 providers: [provideNbToastr(), provideNbDialog(), provideNbWindow()],
                 loadComponent: () => import('./notification.specimen').then((m) => m.NotificationSpecimenComponent)
             })),
+            { path: 'sheet', providers: [provideNbDialog()], loadComponent: () => import('./sheet.specimen').then((m) => m.SheetSpecimenComponent) },
             ...['table', 'tree-grid', 'chat'].map((path) => ({ path, loadComponent: () => import('./data.specimen').then((m) => m.DataSpecimenComponent) })),
             { path: 'chat-message', loadComponent: () => import('./chat-message.specimen').then((m) => m.ChatMessageSpecimenComponent) },
             { path: 'chat-form', loadComponent: () => import('./chat-form.specimen').then((m) => m.ChatFormSpecimenComponent) },

@@ -1590,6 +1590,32 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             '.status-danger': 'Confirm Button'
         }
     },
+    // A sheet, to place on a phone's screen with a design's own content over it: a dialog `sheet: true` opens.
+    'sheet': {
+        name: 'Sheet',
+        code: {
+            class: 'NbDialogService',
+            parts: { Handle: '`sheetHandle: true`, or the handle a sheet with two or more `sheetDetents` has' },
+            notes: [
+                'A dialog `open()` opens with `sheet: true`, whose content is a component of your own with a card, e.g. `<nb-card>` with a `<nb-card-header>` and a `<nb-card-body>`, as the design\'s content over the sheet is. It\'s along the bottom of the screen, as wide as it up to 36rem, its bottom corners square, clear of a phone\'s home bar.',
+                'Its height is its content\'s, or the detent it\'s at: `sheetDetents`, e.g. `[\'50%\', \'100%\']`, the heights it rests at, which its handle cycles through and a drag moves it between; `sheetInitialDetent` is the one it opens at. Draw a sheet as tall as the detent it\'s at, one screen for each.',
+                'The handle is `sheetHandle: true`; a sheet with two or more detents has one whatever it says, and one without either has none, its `Handle` hidden. With `closeOnBackdropClick`, it\'s swiped down to close.',
+                'The page under it dims by `dialog-sheet-backdrop-background-color`, the dialogs\' backdrop unless a theme sets it apart, as `Effect/Backdrop` draws it; `sheetBackdropFrom` leaves the page usable, undimmed, below a detent, e.g. a map under a list that peeks, and `hasBackdrop: false` at every detent.'
+            ]
+        },
+        page: 'Feedback',
+        board: 'Sheets',
+        viewport: { width: 390, height: 844 },
+        symbol: {},
+        style: [],
+        starter: {},
+        container: true,
+        parts: { 'root': 'Sheet', '.nb-sheet-handle': 'Handle Box', '::before': 'Handle', 'nb-card': 'Card' },
+        // Its handle stays in the middle of its top as it's drawn wider.
+        floats: ['Handle Box'],
+        // Shown, as a sheet with detents has it, for a design to hide.
+        hideable: ['Handle']
+    },
     'window': {
         name: 'Window',
         code: { class: 'NbWindowService' },

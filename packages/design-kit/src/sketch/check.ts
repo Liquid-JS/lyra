@@ -1425,11 +1425,18 @@ function checkBoards(kit: KitCheck, options: CheckOptions, doc: sketch.Document,
             // What's over a backdrop, e.g. a sheet, is a dialog's or a drawer's, which the page's padding doesn't inset.
             const children = childrenOf(container)
             const backdrop = children.findIndex(isBackdrop)
+            // So is what's on a sheet, e.g. its content, which the sheet's card pads, over a page it leaves undimmed.
+            const sheets = children.filter((child) => child.type === 'SymbolInstance' && kitSymbols[unmirrored((child as sketch.SymbolInstance).master?.name ?? '')] === 'Sheet')
+            const within = (layer: sketch.Layer, sheet: sketch.Layer) =>
+                layer.frame.x >= sheet.frame.x - 0.5 &&
+                layer.frame.y >= sheet.frame.y - 0.5 &&
+                layer.frame.x + layer.frame.width <= sheet.frame.x + sheet.frame.width + 0.5 &&
+                layer.frame.y + layer.frame.height <= sheet.frame.y + sheet.frame.height + 0.5
             for (const layer of backdrop < 0 ? children : children.slice(0, backdrop)) {
                 const fromLeft = offset + layer.frame.x
                 const fromRight = width - fromLeft - layer.frame.width
                 const fromTop = offsetTop + layer.frame.y
-                if (layer.id === layout.id || layer.hidden === true) {
+                if (layer.id === layout.id || layer.hidden === true || sheets.some((sheet) => within(layer, sheet))) {
                     continue
                 }
                 if (fromLeft > 0.5 && fromRight > 0.5) {
