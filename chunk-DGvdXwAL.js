@@ -1,0 +1,1 @@
+import{t as n}from"./chunk-BJJSXvuB.js";import"./main-WMIVNJSZ.js";export{n as SIDEBAR_ROUTES};

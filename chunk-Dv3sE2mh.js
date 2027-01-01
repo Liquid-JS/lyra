@@ -1,0 +1,1 @@
+import{s as Zo}from"./chunk-C19KN1QY.js";import{As as s,ks as r}from"./main-WMIVNJSZ.js";function e(i){let t=this;t.compiler=a;function a(s$1){return Zo(s$1,s(r(r({},t.data(`settings`)),i),{extensions:t.data(`toMarkdownExtensions`)||[]}))}}export{e as t};

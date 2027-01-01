@@ -1,0 +1,1 @@
+var o=[{path:``,loadComponent:()=>import(`./chunk-CqvCb5ic.js`).then(e=>e.NgdHomeComponent)}];export{o as HOME_ROUTES};

@@ -1,0 +1,1 @@
+import{t as p}from"./chunk-DuksRUFQ.js";import"./chunk-xkk75DOA.js";import"./chunk-87EDrA8T.js";import"./main-WMIVNJSZ.js";export{p as SidebarRightComponent};

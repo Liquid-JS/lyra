@@ -1,0 +1,1 @@
+var o=[{path:`video-showcase.component`,loadComponent:()=>import(`./chunk-CEyro5Uq.js`).then(e=>e.VideoShowcaseComponent)},{path:`video-stream.component`,loadComponent:()=>import(`./chunk-DyCTRkXJ.js`).then(e=>e.VideoStreamComponent)},{path:`audio-showcase.component`,loadComponent:()=>import(`./chunk-Cg8RLrmy.js`).then(e=>e.AudioShowcaseComponent)}];export{o as MEDIA_ROUTES};

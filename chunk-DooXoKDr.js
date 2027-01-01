@@ -1,0 +1,1 @@
+import{t}from"./chunk-DAGIy2ms.js";export{t as TABSET_ROUTES};

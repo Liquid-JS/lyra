@@ -1,0 +1,1 @@
+import{t as U}from"./chunk-BcsAH36U.js";import"./main-WMIVNJSZ.js";export{U as NbPageIndicatorComponent};

@@ -1,0 +1,1 @@
+import{xt as rt}from"./main-WMIVNJSZ.js";var i=[rt()];export{i as providers};

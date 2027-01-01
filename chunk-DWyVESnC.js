@@ -1,1 +1,0 @@
-import{xt as rt}from"./main-XFVKVA54.js";var i=[rt()];export{i as providers};
