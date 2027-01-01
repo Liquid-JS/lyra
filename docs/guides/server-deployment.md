@@ -12,9 +12,9 @@ The server has to send `index.html` for every route the app handles; see Angular
 
 ## Related Articles
 
--   [Backend configuration](https://liquid-js.github.io/lyra/docs/guides/backend-integration.md)
+-   [Backend configuration](https://lyra.liquid-js.io/docs/guides/backend-integration.md)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/server-deployment/
+This page on the web: https://lyra.liquid-js.io/docs/guides/server-deployment/
 
 ## Search
 

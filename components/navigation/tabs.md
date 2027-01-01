@@ -965,7 +965,7 @@ the app's repository beside its pages.
 - `title`: `string` — The tab's title; without one, its icon alone, which then needs a name in its `icon` config's `options`.
 - `url`: `string` — A plain `href` in place of `route`, e.g. a page outside the app. The tab opens it as any link does, in the tab row and in the menu the tabs fold into, and is never the active tab; the `routerLink` options don't apply to it.
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/tabs/
+This page on the web: https://lyra.liquid-js.io/components/navigation/tabs/
 
 ## Search
 

@@ -96,7 +96,7 @@ It's a `separator` for assistive technologies, which skip its content. A plain `
 - `divider-content-text-font-weight`: `400`, following `text-caption-font-weight`
 - `divider-content-text-line-height`: `1rem`, following `text-caption-line-height`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/divider/
+This page on the web: https://lyra.liquid-js.io/components/more/divider/
 
 ## Search
 

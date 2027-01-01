@@ -8,7 +8,7 @@ The `nb-theme` Sass function gives a theme variable as its CSS custom property: 
 ## Import Theme
 
 In your `*.component.scss`, use Lyra's theming by its package name, which works from any folder. The themes your
-`themes.scss` registers in [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md) aren't needed here:
+`themes.scss` registers in [Enable Customizable Theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md) aren't needed here:
 `nb-theme()` only names the variable, and each theme sets its values.
 
 ```scss
@@ -27,7 +27,7 @@ In your `*.component.scss`, use Lyra's theming by its package name, which works 
 }
 ```
 
-The variables are listed under [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md).
+The variables are listed under [Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md).
 
 * * *
 
@@ -47,8 +47,8 @@ body {
 
 ## Multiple Runtime Themes
 
-The styles read [CSS custom properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md), so with
-[Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md) they follow whichever theme is active,
+The styles read [CSS custom properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md), so with
+[Multiple Runtime Themes](https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes.md) they follow whichever theme is active,
 with nothing more to do. `nb-install-component` puts its content in the component's `:host`:
 
 ```scss
@@ -61,12 +61,12 @@ with nothing more to do. `nb-install-component` puts its content in the componen
 
 ## Related Articles
 
--   [Style Other Elements](https://liquid-js.github.io/lyra/theme/customization/style-other-elements.md)
--   [Design System Theme](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md)
--   [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Style Other Elements](https://lyra.liquid-js.io/theme/customization/style-other-elements.md)
+-   [Design System Theme](https://lyra.liquid-js.io/theme/design-system/design-system-theme.md)
+-   [Enable Customizable Theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/use-theme-variables/
+This page on the web: https://lyra.liquid-js.io/theme/customization/use-theme-variables/
 
 ## Search
 

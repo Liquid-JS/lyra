@@ -132,7 +132,7 @@ export class NbPasswordAuthStrategyOptions extends NbAuthStrategyOptions {
 - `setOptions(options: NbAuthDeepPartial<NbPasswordAuthStrategyOptions>): void` — Sets the options the strategy works with, over its defaults; they can be partial.
 - `static setup(options: NbPasswordAuthStrategyOptions): [NbAuthStrategyClass, NbPasswordAuthStrategyOptions]`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbpasswordauthstrategy/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbpasswordauthstrategy/
 
 ## Search
 

@@ -60,8 +60,8 @@ import { provideNbIcons } from '@liquid-js/lyr-icons/all';
 
 bootstrapApplication(AppComponent, { providers: [provideNbTheme(), provideNbIcons()] });
 ```
-All the icons are in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md); an app's own icons can join the pack, see
-[Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md).
+All the icons are in the [icon browser](https://lyra.liquid-js.io/icons/browse-icons.md); an app's own icons can join the pack, see
+[Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md).
 
 ### Usage
 
@@ -200,7 +200,7 @@ icons it shows, and hands them to the browser with the page, so they show there 
 - `registerSvgPack(name: string, icons: NbIcons, params: NbIconPackParams): void` — Registers an SVG pack, or replaces the one of that name; `icons` maps names to `NbIcon`s or markup. Icons that `registerSvgIcons` (or `provideNbSvgIcons`) gave the name before the pack was registered stay in it, over the pack's own of the same name.
 - `setDefaultPack(name: string): void` — Makes a registered pack the one icons are taken from when no pack is named; throws when it isn't registered.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/icon/
+This page on the web: https://lyra.liquid-js.io/components/more/icon/
 
 ## Search
 

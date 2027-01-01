@@ -495,7 +495,7 @@ shortcut has the text's type and colour, in every status, unless the `tooltip-sh
 - `tooltip-leave-animation-timing-function`: `linear`
 - `tooltip-hidden-transform`: `none`
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/tooltip/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/tooltip/
 
 ## Search
 

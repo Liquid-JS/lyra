@@ -126,7 +126,7 @@ restored; `nb-theme-select` and `nb-content-size-switcher` offer them.
 - `setThemePreference(preference: string): void` — Shows a theme by the user's choice, or with `system` the one that fits the system's preferences, and keeps it.
 - `systemTheme(): string` — The declared theme that fits the system's colour scheme and contrast: a high-contrast theme only when more contrast is asked for; the starting theme without declared themes.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/theme-select/
+This page on the web: https://lyra.liquid-js.io/components/more/theme-select/
 
 ## Search
 

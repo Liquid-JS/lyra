@@ -2,9 +2,9 @@
 
 The Windows look makes a Lyra app read as a current Windows 11 app, one built with WinUI, while it keeps the product's
 colour and display face. Its themes come from `@liquid-js/lyr-native/styles/windows`, its defaults and icons from
-`nbWindowsLook` in `@liquid-js/lyr-native/windows`. See [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up.
+`nbWindowsLook` in `@liquid-js/lyr-native/windows`. See [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up.
 
-It draws Lyra's components in Windows's style; it doesn't replace WinUI. The components keep Lyra's behaviour, some Windows patterns have no Lyra component, and an app needs design work of its own to feel right on Windows: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in Windows's style; it doesn't replace WinUI. The components keep Lyra's behaviour, some Windows patterns have no Lyra component, and an app needs design work of its own to feel right on Windows: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 ```scss
 @use '@liquid-js/lyr-native/styles/windows';
@@ -301,7 +301,7 @@ providers: [
 
 Lyra fits registered SVG icons to the icon's box and draws those without a fill of their own in the text colour, so
 the Fluent icons take the size and colour of Lyra's own with no CSS of the app's. Under `ng serve`, leave the package
-out of the dev server's prebundling, as [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md) shows: otherwise the dev
+out of the dev server's prebundling, as [Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md) shows: otherwise the dev
 server gives each icon as a URL, not its SVG.
 
 * * *
@@ -370,9 +370,9 @@ zoom`), as a Windows app's pages do; switches between sections cross-fade over 8
 -   A confirm dialog called with `status: 'danger'` stays red.
 -   A destructive response that isn't the action, e.g. Don't save in `ask()`, takes the accent's outline, where
     ContentDialog's secondary button is plain; give it `status: 'basic'` for that.
--   The look draws no title bar or window controls; see [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md).
+-   The look draws no title bar or window controls; see [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md).
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/windows-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/windows-look/
 
 ## Search
 

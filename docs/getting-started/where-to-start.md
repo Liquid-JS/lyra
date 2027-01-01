@@ -6,8 +6,8 @@ Lyra is a set of modules for [Angular](https://angular.dev/). If Angular is new 
 
 ## Quickstart tutorials
 
--   [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md) sets Lyra up in a new or an existing Angular application.
--   [Create Lyra Page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md) builds a first page with a header and a sidebar.
+-   [Install Lyra](https://lyra.liquid-js.io/docs/guides/install-lyra.md) sets Lyra up in a new or an existing Angular application.
+-   [Create Lyra Page](https://lyra.liquid-js.io/docs/guides/create-lyra-page.md) builds a first page with a header and a sidebar.
 
 If your use case isn't covered, look through the documentation and the existing issues, then open one on GitHub.
 
@@ -23,17 +23,17 @@ If your use case isn't covered, look through the documentation and the existing 
     masks.
 -   **Source**, issues and releases: [github.com/Liquid-JS/lyra](https://github.com/Liquid-JS/lyra), under the MIT
     License.
--   **[Design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md)**: the components as Sketch symbols, with a plugin that applies your theme,
-    and a map from the kit to code. [Get the kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#get-the-kit) has the downloads.
--   **[Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md)**: make a theme, see it on the components and the example apps, and copy it as
+-   **[Design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md)**: the components as Sketch symbols, with a plugin that applies your theme,
+    and a map from the kit to code. [Get the kit](https://lyra.liquid-js.io/docs/guides/design-kit.md#get-the-kit) has the downloads.
+-   **[Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md)**: make a theme, see it on the components and the example apps, and copy it as
     Sass, CSS variables or for the design kit.
 -   **[Example apps](examples)** and the **[playground](playground)**: whole screens built with Lyra, and every
     component's options to try.
--   **For agents and other tools**: [llms.txt](https://liquid-js.github.io/lyra/llms.txt) lists every page as Markdown,
-    and [llms-full.txt](https://liquid-js.github.io/lyra/llms-full.txt) has them all in one file. Each page names its own
+-   **For agents and other tools**: [llms.txt](https://lyra.liquid-js.io/llms.txt) lists every page as Markdown,
+    and [llms-full.txt](https://lyra.liquid-js.io/llms-full.txt) has them all in one file. Each page names its own
     Markdown in its head.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/getting-started/where-to-start/
+This page on the web: https://lyra.liquid-js.io/docs/getting-started/where-to-start/
 
 ## Search
 

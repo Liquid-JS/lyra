@@ -1,0 +1,1 @@
+import{t as c}from"./chunk-C7V1AY1K.js";import"./chunk-D5MI1JuB.js";import"./main-XFVKVA54.js";export{c as MenuChildrenComponent};

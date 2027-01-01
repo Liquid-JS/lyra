@@ -130,7 +130,7 @@ page, and the focus with it.
 - `page-indicator-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `page-indicator-animation-duration`: `0.2s`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/page-indicator/
+This page on the web: https://lyra.liquid-js.io/components/more/page-indicator/
 
 ## Search
 

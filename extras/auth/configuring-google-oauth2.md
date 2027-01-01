@@ -193,12 +193,12 @@ placeholder.
 
 ## Related Articles
 
--   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
--   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
--   [NbOAuth2AuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md)
+-   [NbAuthService](https://lyra.liquid-js.io/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://lyra.liquid-js.io/extras/auth/nbtokenservice.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
+-   [NbOAuth2AuthStrategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-google-oauth2/
+This page on the web: https://lyra.liquid-js.io/extras/auth/configuring-google-oauth2/
 
 ## Search
 

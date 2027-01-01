@@ -53,10 +53,10 @@ provideNbAuth({
 
 ## Related Articles
 
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
--   [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
+-   [Custom Auth Components](https://lyra.liquid-js.io/extras/auth/custom-auth-components.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/redirect-after-login/
+This page on the web: https://lyra.liquid-js.io/extras/auth/redirect-after-login/
 
 ## Search
 

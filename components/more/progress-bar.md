@@ -598,7 +598,7 @@ export class ProgressBarIndeterminateComponent {
 - `progress-bar-large-line-thickness`: `0.5rem`
 - `progress-bar-giant-line-thickness`: `0.625rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/progress-bar/
+This page on the web: https://lyra.liquid-js.io/components/more/progress-bar/
 
 ## Search
 

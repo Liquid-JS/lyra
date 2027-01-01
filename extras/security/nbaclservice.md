@@ -13,7 +13,7 @@ permission on every resource.
 - `register(role: string, parent: string, abilities: {[permission: string]: string | string[] | undefined}): void` — Registers a role, replacing one of the same name, with its parent and the resources of each permission.
 - `setAccessControl(list: NbAccessControl): void` — Registers the roles of the list with their parents and abilities, replacing those of the same names.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/nbaclservice/
+This page on the web: https://lyra.liquid-js.io/extras/security/nbaclservice/
 
 ## Search
 

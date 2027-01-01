@@ -428,7 +428,7 @@ own, named by its `label`. See `NbSwatchGroupComponent`.
 - `focus(): void` — Moves the keyboard focus to the swatch.
 - `ngOnInit(): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/swatch/
+This page on the web: https://lyra.liquid-js.io/components/forms/swatch/
 
 ## Search
 

@@ -336,7 +336,7 @@ Shows the files of a `nb-file-drop` in place of its default list, e.g. as image 
 
 - `static ngTemplateContextGuard(_dir: NbFileDropPreviewDirective, _ctx: unknown): _ctx is NbFileDropPreviewContext`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/file-drop/
+This page on the web: https://lyra.liquid-js.io/components/forms/file-drop/
 
 ## Search
 

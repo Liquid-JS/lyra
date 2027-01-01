@@ -184,7 +184,7 @@ nb-list-item {
 - `badge-control-background-color`: `#ffffff`, following `color-control-default`
 - `badge-control-text-color`: `#222b45`, following `color-basic-800`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/badge/
+This page on the web: https://lyra.liquid-js.io/components/more/badge/
 
 ## Search
 

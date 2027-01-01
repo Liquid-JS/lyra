@@ -725,7 +725,7 @@ p {
 - `setDisabledState(isDisabled: boolean): void`
 - `writeValue(value: T | null): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/radio/
+This page on the web: https://lyra.liquid-js.io/components/forms/radio/
 
 ## Search
 

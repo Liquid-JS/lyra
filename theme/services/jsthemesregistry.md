@@ -13,7 +13,7 @@ merged over the built-in one.
 - `has(themeName: string): boolean`
 - `register(config: NbJSThemeOptions, themeName: string, baseTheme: string): void` — Registers a theme's variables over its base theme's, when the base is registered, replacing a theme of the same name.
 
-This page on the web: https://liquid-js.github.io/lyra/theme/services/jsthemesregistry/
+This page on the web: https://lyra.liquid-js.io/theme/services/jsthemesregistry/
 
 ## Search
 

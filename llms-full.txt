@@ -13,7 +13,7 @@ This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_79
 Lyra is an Angular UI library with a design system of its own: 54 UI components, 6 visual themes, a theme editor, and Auth and Security packages.
 
 Lyra is a maintained fork of [Nebular](https://github.com/akveo/nebular) by Akveo. Components, selectors and theme variables keep their `nb-` prefix,
-so an existing Nebular application migrates by switching package names; see [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular.md).
+so an existing Nebular application migrates by switching package names; see [Migrating from Nebular](https://lyra.liquid-js.io/docs/migration/migrating-from-nebular.md).
 
 * * *
 
@@ -51,7 +51,7 @@ Lyra supports the browsers [Angular supports](https://angular.dev/reference/vers
 
 Look through the [issues](https://github.com/Liquid-JS/lyra/issues) or open a new one.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/getting-started/what-is-lyra/
+This page on the web: https://lyra.liquid-js.io/docs/getting-started/what-is-lyra/
 
 ---
 
@@ -63,8 +63,8 @@ Lyra is a set of modules for [Angular](https://angular.dev/). If Angular is new 
 
 ## Quickstart tutorials
 
--   [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md) sets Lyra up in a new or an existing Angular application.
--   [Create Lyra Page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md) builds a first page with a header and a sidebar.
+-   [Install Lyra](https://lyra.liquid-js.io/docs/guides/install-lyra.md) sets Lyra up in a new or an existing Angular application.
+-   [Create Lyra Page](https://lyra.liquid-js.io/docs/guides/create-lyra-page.md) builds a first page with a header and a sidebar.
 
 If your use case isn't covered, look through the documentation and the existing issues, then open one on GitHub.
 
@@ -80,17 +80,17 @@ If your use case isn't covered, look through the documentation and the existing 
     masks.
 -   **Source**, issues and releases: [github.com/Liquid-JS/lyra](https://github.com/Liquid-JS/lyra), under the MIT
     License.
--   **[Design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md)**: the components as Sketch symbols, with a plugin that applies your theme,
-    and a map from the kit to code. [Get the kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#get-the-kit) has the downloads.
--   **[Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md)**: make a theme, see it on the components and the example apps, and copy it as
+-   **[Design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md)**: the components as Sketch symbols, with a plugin that applies your theme,
+    and a map from the kit to code. [Get the kit](https://lyra.liquid-js.io/docs/guides/design-kit.md#get-the-kit) has the downloads.
+-   **[Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md)**: make a theme, see it on the components and the example apps, and copy it as
     Sass, CSS variables or for the design kit.
 -   **[Example apps](examples)** and the **[playground](playground)**: whole screens built with Lyra, and every
     component's options to try.
--   **For agents and other tools**: [llms.txt](https://liquid-js.github.io/lyra/llms.txt) lists every page as Markdown,
-    and [llms-full.txt](https://liquid-js.github.io/lyra/llms-full.txt) has them all in one file. Each page names its own
+-   **For agents and other tools**: [llms.txt](https://lyra.liquid-js.io/llms.txt) lists every page as Markdown,
+    and [llms-full.txt](https://lyra.liquid-js.io/llms-full.txt) has them all in one file. Each page names its own
     Markdown in its head.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/getting-started/where-to-start/
+This page on the web: https://lyra.liquid-js.io/docs/getting-started/where-to-start/
 
 ---
 
@@ -128,7 +128,7 @@ Something to know before your first build:
 -   Lyra ships no fonts. The default theme uses Inter: load it in your `index.html`, e.g. from Google Fonts, or set your
     own in your theme.
 -   `@angular/localize` is an optional peer dependency: without it, Lyra shows its texts in English. To translate them,
-    add it with `ng add @angular/localize`, as [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md) shows.
+    add it with `ng add @angular/localize`, as [Localization](https://lyra.liquid-js.io/docs/guides/localization.md) shows.
 
 * * *
 
@@ -146,7 +146,7 @@ Lyra's icons are a package of their own:
 npm install --save @liquid-js/lyr-icons
 ```
 
-See [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md), and the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md) for all the icons.
+See [Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md), and the [icon browser](https://lyra.liquid-js.io/icons/browse-icons.md) for all the icons.
 
 Auth and Security are `@liquid-js/lyr-auth` and `@liquid-js/lyr-security`.
 
@@ -211,7 +211,7 @@ with `provideFlagsPath()` from `nxt-flags`, e.g. a CDN's. The markdown viewer's 
 An app bootstrapped with an NgModule adds the same providers to its root module's `providers`, and imports the
 components, directives and pipes it uses into its modules or components, as a standalone component does.
 
-In the same way, `provideNbAuth()` sets up Auth, see [Auth Module](https://liquid-js.github.io/lyra/extras/auth/introduction.md) and its [installation](https://liquid-js.github.io/lyra/extras/auth/installation.md).
+In the same way, `provideNbAuth()` sets up Auth, see [Auth Module](https://lyra.liquid-js.io/extras/auth/introduction.md) and its [installation](https://lyra.liquid-js.io/extras/auth/installation.md).
 
 ### Install Styles
 
@@ -235,20 +235,20 @@ its width with `calc()` instead, or set `box-sizing: border-box` again on what i
 <div class="note note-info">
   <div class="note-title">Customizable Theme Configuration</div>
   <div class="note-body">
-    To change theme variables or switch between several themes at run time, see <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Enabling Customizable Theme</a> and <a href="https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md">Multiple Runtime Themes</a>.
+    To change theme variables or switch between several themes at run time, see <a href="https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md">Enabling Customizable Theme</a> and <a href="https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes.md">Multiple Runtime Themes</a>.
   </div>
 </div>
 
-Now you can [create a Lyra page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md).
+Now you can [create a Lyra page](https://lyra.liquid-js.io/docs/guides/create-lyra-page.md).
 
 * * *
 
 ## Related Articles
 
--   [Create Lyra Page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md)
--   [Lyra UI Components](https://liquid-js.github.io/lyra/components/all-components.md)
+-   [Create Lyra Page](https://lyra.liquid-js.io/docs/guides/create-lyra-page.md)
+-   [Lyra UI Components](https://lyra.liquid-js.io/components/all-components.md)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/install-lyra/
+This page on the web: https://lyra.liquid-js.io/docs/guides/install-lyra/
 
 ---
 
@@ -301,19 +301,19 @@ names inside them, e.g. `title`, `header` or `page`, so a global class of the ap
 `styles.scss`, reaches into them too: give the app's global classes a prefix of its own, e.g. `app-page`.
 
 For a page that adapts from a laptop to a phone, with tabs in the header and a tab bar along the bottom, see the
-[Layout](https://liquid-js.github.io/lyra/components/global/layout.md) component's Adaptive example.
+[Layout](https://lyra.liquid-js.io/components/global/layout.md) component's Adaptive example.
 
 * * *
 
 ## Related Articles
 
--   [NbLayout, NbLayoutColumn, NbLayoutHeader, NbLayoutFooter](https://liquid-js.github.io/lyra/components/global/layout.md)
--   [Design System Intro](https://liquid-js.github.io/lyra/theme/design-system/design-system-intro.md)
--   [Design System Rules](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md)
--   [Enabling Customizable Themes](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Deploying to production server](https://liquid-js.github.io/lyra/docs/guides/server-deployment.md)
+-   [NbLayout, NbLayoutColumn, NbLayoutHeader, NbLayoutFooter](https://lyra.liquid-js.io/components/global/layout.md)
+-   [Design System Intro](https://lyra.liquid-js.io/theme/design-system/design-system-intro.md)
+-   [Design System Rules](https://lyra.liquid-js.io/theme/design-system/design-system-theme.md)
+-   [Enabling Customizable Themes](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Deploying to production server](https://lyra.liquid-js.io/docs/guides/server-deployment.md)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/create-lyra-page/
+This page on the web: https://lyra.liquid-js.io/docs/guides/create-lyra-page/
 
 ---
 
@@ -379,7 +379,7 @@ server {
 }
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/backend-integration/
+This page on the web: https://lyra.liquid-js.io/docs/guides/backend-integration/
 
 ---
 
@@ -497,7 +497,7 @@ await store.set('lastSearch', 'shoes');
 new BroadcastChannel('nb-storage-app-state').postMessage({ key: 'lastSearch', value: 'shoes' });
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/stored-state/
+This page on the web: https://lyra.liquid-js.io/docs/guides/stored-state/
 
 ---
 
@@ -554,7 +554,7 @@ Inputs that set a text, such as the `label` of `nb-breadcrumbs`, and options suc
 The texts, by component, are listed in `NbTexts`; `@liquid-js/lyr-auth` adds `auth` for its pages and
 `authStrategy` for the messages of its strategies.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/localization/
+This page on the web: https://lyra.liquid-js.io/docs/guides/localization/
 
 ---
 
@@ -606,8 +606,8 @@ notices for Eva Icons and Nebular, which the kit's icons and components come fro
 Read the sections below as you need them. Note how each screen is reached, e.g. from which tab or button, where the
 design doesn't show it: the app's flows need it.
 
-Developers and agents that build a design find how in [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md), and
-agents that design through Sketch's plugin API the kit's scripts in [Scripting the design kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit.md).
+Developers and agents that build a design find how in [Design kit in code](https://lyra.liquid-js.io/docs/guides/design-kit-in-code.md), and
+agents that design through Sketch's plugin API the kit's scripts in [Scripting the design kit](https://lyra.liquid-js.io/docs/guides/scripting-the-design-kit.md).
 
 * * *
 
@@ -925,7 +925,7 @@ select them and choose **Lyra › Mirror for right to left**.
 -   Texts align to the right and keep their own direction, as Sketch draws them. On the page, English sample text in a
     right-to-left layout reads that way only where its element has `dir="auto"`, as the texts Lyra's components show
     do, e.g. a menu's or a tab's titles, a chat's messages and a toast's; in the app's own markup, without it, its
-    punctuation moves to the start of the line. [Right to left](https://liquid-js.github.io/lyra/docs/usability/right-to-left-rtl.md) has a rule that marks the app's text
+    punctuation moves to the start of the line. [Right to left](https://lyra.liquid-js.io/docs/usability/right-to-left-rtl.md) has a rule that marks the app's text
     elements all at once. Right-to-left text needs nothing.
 
 The copies are for checking, not for handing over as a second design: the app takes one design and lays it out both
@@ -946,8 +946,8 @@ variables, and the kit's plugin, **Lyra design kit.sketchplugin**, applies them.
     colour's chip, then choose **Lyra › Apply theme**: everything that follows it changes with it, e.g. every button's
     corners with `border-radius`, and every danger shade and state with `color-danger-500`. Clear a value to follow the
     base theme again. Any other variable in `tokens.json` works too: give it to the theme script, as [Scripting the design
-    kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit.md) shows, and the theme keeps it.
--   **From the [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md)**, its **Design kit** tab gives a script that applies the theme you
+    kit](https://lyra.liquid-js.io/docs/guides/scripting-the-design-kit.md) shows, and the theme keeps it.
+-   **From the [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md)**, its **Design kit** tab gives a script that applies the theme you
     made there in the same way: run it in the kit from Plugins › Run Script. From a script runner, set its
     `documentPath` and, if the plugin isn't installed, its `themeScript`, in its first lines.
 -   **In each design file you hand over**, apply the theme too. The design's symbols and styles come from the kit, as a
@@ -988,7 +988,7 @@ names in both copies, each copy its scheme's value, as the kit's colours have. L
 selected boards to the other copy, by name: their symbols, the symbols, styles and colours their overrides choose,
 and their styles and colours, or Sketch's Swap Library moves the whole document. `theme-files.mjs --dark` writes both
 themes in one Sass file for the app, and your colours' dark values under the dark theme, as
-[Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
+[Design kit in code](https://lyra.liquid-js.io/docs/guides/design-kit-in-code.md) shows.
 
 The variables a brand changes most:
 
@@ -1048,16 +1048,16 @@ again to update it, as that adds another copy. Apply the theme in the design aga
 
 * * *
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/design-kit/
+This page on the web: https://lyra.liquid-js.io/docs/guides/design-kit/
 
 ---
 
 # Design kit in code
 
-How a design made with Lyra's [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md) becomes an Angular app: its theme as files, each
+How a design made with Lyra's [design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md) becomes an Angular app: its theme as files, each
 screen's outline, and `lyra-kit.json`, the map from the kit's symbols and styles to Lyra's components, inputs and CSS
 variables. The designer hands over the design file; `lyra-kit.json` and the plugin are on the kit's release, as [Get
-the kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#get-the-kit) lists.
+the kit](https://lyra.liquid-js.io/docs/guides/design-kit.md#get-the-kit) lists.
 
 **From a design to code, in short:**
 
@@ -1175,7 +1175,7 @@ shadows. It lists the
 design's own colour variables with their colours, its own symbols, also one swapped into a kit symbol, e.g. a logo in
 a layout's brand, and its drawings' gradients and blend modes, e.g. a picture in multiply, and a screen whose content is inset from
 its sides other than the theme's `layout-padding` gives at its width, `layout-medium-padding` from 768 px and
-`layout-small-padding` below, which the theme can take. A frame with a component's style, e.g. a card composed from its parts, as the [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#compose-your-screens) guide shows, is that
+`layout-small-padding` below, which the theme can take. A frame with a component's style, e.g. a card composed from its parts, as the [design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md#compose-your-screens) guide shows, is that
 component, with your content, and a layer with `Effect/Backdrop` is the backdrop Lyra draws under a dialog. Its Check page puts alike things together, e.g. a logo's shapes as one drawing, texts
 that look alike as one style to make, and drawings in numbered groups, e.g. a chart's bars in `Station 01` to `Station 12`, as one; the design's `lyra-check` setting has every finding, and the page's `rows`. The
 kit's document settings, e.g. `lyra-check` and `lyra-theme`, are objects, which Sketch can give a script back as their
@@ -1191,8 +1191,8 @@ case, are in their group's `$extensions`, under `io.github.liquid-js.lyra` › `
 ## Reading a design
 
 Lyra's docs are there as Markdown too: each page at its address with `.md`, e.g.
-`https://liquid-js.github.io/lyra/components/forms/button.md`, a component's description, examples' code, API and
-theme variables in one file, and `https://liquid-js.github.io/lyra/llms.txt` lists them all.
+`https://lyra.liquid-js.io/components/forms/button.md`, a component's description, examples' code, API and
+theme variables in one file, and `https://lyra.liquid-js.io/llms.txt` lists them all.
 
 Read the design with the plugin's `inspect.js`, `Contents/Sketch/inspect.js` in the plugin: `require('…/inspect.js')({
 document: '<path>' })` returns each screen as a JSON string, or those named in `boards`, which can name the design's
@@ -1309,16 +1309,16 @@ With the design read and `lyra-kit.json` at hand:
     ordered with CSS, e.g. grid areas in a media query at the breakpoint; blocks that differ too are each an
     `<ng-template>`, written once, which each size's markup places with `ngTemplateOutlet`.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code/
+This page on the web: https://lyra.liquid-js.io/docs/guides/design-kit-in-code/
 
 ---
 
 # Scripting the design kit
 
-Lyra's [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md) comes with a Sketch plugin whose scripts an agent, or a script runner, uses
+Lyra's [design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md) comes with a Sketch plugin whose scripts an agent, or a script runner, uses
 to design through Sketch's plugin API: apply a theme, check a design, place and change the kit's symbols. A run-code
 tool, e.g. a design tool's MCP server, runs them with `require()`, from `Contents/Sketch/` in the plugin. The kit, its
-plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#get-the-kit) lists.
+plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](https://lyra.liquid-js.io/docs/guides/design-kit.md#get-the-kit) lists.
 
 **Before you start**, what costs scripts the most time:
 
@@ -1582,7 +1582,7 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
 -   The kit has thousands of layers: read what you need into plain objects in one script, rather than the whole
     document, and save as you go.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit/
+This page on the web: https://lyra.liquid-js.io/docs/guides/scripting-the-design-kit/
 
 ---
 
@@ -1600,9 +1600,9 @@ The server has to send `index.html` for every route the app handles; see Angular
 
 ## Related Articles
 
--   [Backend configuration](https://liquid-js.github.io/lyra/docs/guides/backend-integration.md)
+-   [Backend configuration](https://lyra.liquid-js.io/docs/guides/backend-integration.md)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/server-deployment/
+This page on the web: https://lyra.liquid-js.io/docs/guides/server-deployment/
 
 ---
 
@@ -1614,8 +1614,8 @@ on desktops. Build it with `ng build` and point the wrapper at the build's `brow
 of them needs beyond that.
 
 A wrapper makes a Lyra app installable; it doesn't make it look or behave like the platform's own apps.
-[Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) draw Lyra's components in each platform's style, and say
-[what they aren't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+[Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) draw Lyra's components in each platform's style, and say
+[what they aren't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 * * *
 
@@ -1625,7 +1625,7 @@ A wrapper makes a Lyra app installable; it doesn't make it look or behave like t
 
 On iOS the app draws under the status bar and the home bar when its viewport has `viewport-fit=cover`, which
 `ng add @liquid-js/lyra` adds to `index.html`. A fixed header, a fixed footer, an open drawer and a sheet then keep their
-content clear of them, their own padding sharing the space; see [Layout](https://liquid-js.github.io/lyra/components/global/layout.md). A page without a
+content clear of them, their own padding sharing the space; see [Layout](https://lyra.liquid-js.io/components/global/layout.md). A page without a
 header starts below the status bar, and a header holding only an `nb-page-header-outlet` draws no bar on a page without
 an `nb-page-header`, e.g. a root page, so the page needs no spacer of its own.
 
@@ -1680,13 +1680,13 @@ it once the touch has lasted long enough not to start a scroll, or as a quick ta
 ### Signing in
 
 An OAuth2 provider's sign-in page opens in the system browser, and comes back through a link that opens the app; see
-[the OAuth2 strategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md) and its `authorize.open` option. `window.open` returns `null` in an iOS app, so a sign-in in a
+[the OAuth2 strategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md) and its `authorize.open` option. `window.open` returns `null` in an iOS app, so a sign-in in a
 popup doesn't work there.
 
 ### Storage, fonts and offline
 
 The app's pages come from a scheme of the wrapper's own, e.g. `capacitor://localhost` on iOS, and cookies don't last
-there; keep state in [stored state](https://liquid-js.github.io/lyra/docs/guides/stored-state.md) or `localStorage`.
+there; keep state in [stored state](https://lyra.liquid-js.io/docs/guides/stored-state.md) or `localStorage`.
 
 Lyra ships no fonts, and the default theme's Inter usually loads from Google Fonts. An app that works offline bundles it
 instead, e.g. with [`@fontsource-variable/inter`](https://fontsource.org/fonts/inter).
@@ -1872,7 +1872,7 @@ export const routes: Routes = [
 
 GNOME's banners (`AdwBanner`), Material's banners and KDE's inline messages at a page's top say something about the
 whole app or page, e.g. that it's offline, with an action or two. That's an `nb-alert` across the page under its
-header, with its icon, title and actions: the [Alert's Banner section](https://liquid-js.github.io/lyra/components/more/alert.md#banner) shows the
+header, with its icon, title and actions: the [Alert's Banner section](https://lyra.liquid-js.io/components/more/alert.md#banner) shows the
 markup and the few lines of CSS.
 
 ### A sheet's header bar
@@ -1972,11 +1972,11 @@ On a narrow screen, the list shows until an item is open, then the item alone:
 
 ## Related Articles
 
--   [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md)
--   [Server deployment](https://liquid-js.github.io/lyra/docs/guides/server-deployment.md)
--   [The OAuth2 strategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md)
+-   [Install Lyra](https://lyra.liquid-js.io/docs/guides/install-lyra.md)
+-   [Server deployment](https://lyra.liquid-js.io/docs/guides/server-deployment.md)
+-   [The OAuth2 strategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/native-apps/
+This page on the web: https://lyra.liquid-js.io/docs/guides/native-apps/
 
 ---
 
@@ -2015,9 +2015,9 @@ for each platform you ship on:
 
 -   **Design each platform's screens.** Decide what follows the platform (navigation, dialogs, controls, wording, its
     conventions for buttons and menus) and what stays the product's own (its colour, type and signature parts). The
-    [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md) is the place to work this out: a design can start from a look's theme, and
+    [design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md) is the place to work this out: a design can start from a look's theme, and
     `theme-files.mjs --look` writes a design's theme over a look, as [Design kit in
-    code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
+    code](https://lyra.liquid-js.io/docs/guides/design-kit-in-code.md) shows.
 -   **Fill the gaps on purpose.** Where the look leaves something out, decide what the app shows instead, and build it
     to match the platform, rather than leaving a web default in a native-looking screen.
 -   **Check on the platform.** Look at the app on a real device, or in the platform's own browser engine, next to the
@@ -2125,7 +2125,7 @@ wins breaks when the look changes. Restyle a look's parts through the variables 
 
 Set the variable the part reads, not one it follows: a variable that follows another is worked out on the theme's
 class, so changing the other one lower down doesn't reach it (see [Override Component
-Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-styles.md)).
+Styles](https://lyra.liquid-js.io/theme/customization/override-component-styles.md)).
 
 | Part                                        | Its variables                                                                                                                                             |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2252,18 +2252,18 @@ A look adapts how the app looks and behaves, not what it does. The app still dec
 -   its navigation: e.g. a tab bar on phones and a sidebar on desktops, with the markup the look's page describes;
 -   which surfaces carry the brand, and its content and wording;
 -   native features, e.g. haptics, the share sheet or the app's menu bar, which need the wrapper's plugins;
--   window chrome: a look draws no title bar or window controls; see [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md).
+-   window chrome: a look draws no title bar or window controls; see [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md).
 
 * * *
 
 ## The looks
 
--   [iOS](https://liquid-js.github.io/lyra/docs/guides/ios-look.md)
--   [Android](https://liquid-js.github.io/lyra/docs/guides/android-look.md)
--   [macOS](https://liquid-js.github.io/lyra/docs/guides/macos-look.md)
--   [Windows](https://liquid-js.github.io/lyra/docs/guides/windows-look.md)
--   [GNOME](https://liquid-js.github.io/lyra/docs/guides/gnome-look.md)
--   [KDE](https://liquid-js.github.io/lyra/docs/guides/kde-look.md)
+-   [iOS](https://lyra.liquid-js.io/docs/guides/ios-look.md)
+-   [Android](https://lyra.liquid-js.io/docs/guides/android-look.md)
+-   [macOS](https://lyra.liquid-js.io/docs/guides/macos-look.md)
+-   [Windows](https://lyra.liquid-js.io/docs/guides/windows-look.md)
+-   [GNOME](https://lyra.liquid-js.io/docs/guides/gnome-look.md)
+-   [KDE](https://lyra.liquid-js.io/docs/guides/kde-look.md)
 
 ## NbPlatformLookService
 
@@ -2307,7 +2307,7 @@ default pack with icons of the same names). The `nb-icon`'s `status` and `option
 
 - `icon`: `Signal<string | NbIconConfig>` — The icon the look gives the role, or Lyra's own.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/platform-looks/
+This page on the web: https://lyra.liquid-js.io/docs/guides/platform-looks/
 
 ---
 
@@ -2316,10 +2316,10 @@ This page on the web: https://liquid-js.github.io/lyra/docs/guides/platform-look
 The iOS look makes a Lyra app read as a current iOS app, iOS 26 and 27 with Liquid Glass, while it keeps the
 product's colour and type: grouped backgrounds and inset cards with large corners, capsule controls, controls that
 float over the content as glass, iOS's alert and action sheet, sheets on phones, and its motion. See
-[Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up; this page says what the look does and what it asks of
+[Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up; this page says what the look does and what it asks of
 the app's markup.
 
-It draws Lyra's components in iOS's style; it doesn't replace SwiftUI or UIKit. The components keep Lyra's behaviour, some iOS patterns have no Lyra component, and an app needs design work of its own to feel right on iOS: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in iOS's style; it doesn't replace SwiftUI or UIKit. The components keep Lyra's behaviour, some iOS patterns have no Lyra component, and an app needs design work of its own to feel right on iOS: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 * * *
 
@@ -2391,7 +2391,7 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
 
 -   **The header**: a fixed `nb-layout-header` holding an `nb-page-header-outlet`, and in each page an
     `nb-page-header` with the page's title in an `h1` and, on a pushed page, a back button at its start (see
-    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md) and the [Layout](https://liquid-js.github.io/lyra/components/global/layout.md) page). The title is centred on
+    [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md) and the [Layout](https://lyra.liquid-js.io/components/global/layout.md) page). The title is centred on
     the screen in the Headline style (17 pt semibold, the text font), also when only the start has a button; ghost and
     outline buttons in the header are glass circles (an icon) or capsules (a label), and the buttons of an
     `nb-button-group` there share one capsule, as iOS's grouped bar buttons do; give the group an `aria-label`. A
@@ -2450,7 +2450,7 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
 -   **Forms**: an `nb-form-layout` keeps its labels above their fields, as section headers above a SwiftUI form's
     cards: the labels line up with the fields' text, half a line above them, with a header's height and a half between
     one field and the next label. For rows of settings, values at their end, use the grouped list pattern above (see
-    [Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md)).
+    [Form Layout](https://lyra.liquid-js.io/components/forms/form-layout.md)).
 
 -   **Empty states**: an `nb-empty-state` is laid out as ContentUnavailableView: a 48pt icon in the secondary colour, a
     bold Title 2 and the description in Subheadline, secondary.
@@ -2632,7 +2632,7 @@ The other roles' names are `xmark` (close), `line_horizontal_3` (menu), `plus`, 
 `gear`, `chevron_right` (disclosure, forward), `checkmark`, `chevron_down`, `chevron_up`, `info_circle`,
 `exclamationmark_triangle`, `exclamationmark_circle`, `calendar`, `person`, `line_horizontal_3_decrease` (filter) and
 `arrow_up_arrow_down` (sort). Under `ng serve`, leave the package out of the dev server's prebundling, as
-[Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md) shows.
+[Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md) shows.
 
 Framework7 names a filled icon with `_fill`, e.g. `house_fill` for `house`. Give the pack `nbFramework7StyledName` as
 its `styledName`, so the selected tab's icon finds its filled one, registering both:
@@ -2680,7 +2680,7 @@ Lyra's handling of reduced motion applies as with any theme. With Reduce Transpa
     iOS's compact chips or wheels.
 -   **Inline pickers**: radios stay radios; iOS lists the choices with a checkmark on the chosen one.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/ios-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/ios-look/
 
 ---
 
@@ -2689,10 +2689,10 @@ This page on the web: https://liquid-js.github.io/lyra/docs/guides/ios-look/
 The Android look makes a Lyra app feel at home on current Android (Material 3 Expressive, Android 16 and later): its
 colour scheme from the brand's colour, its type scale and densities, segmented lists with accent section titles, the
 navigation bar's pill, pill buttons, outlined fields, Material's dialogs, bottom sheets and snackbars, and Android's
-motion. It keeps the product's colour, display face and content. See [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for
+motion. It keeps the product's colour, display face and content. See [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for
 setting it up.
 
-It draws Lyra's components in Android's style; it doesn't replace Jetpack Compose. The components keep Lyra's behaviour, some Android patterns have no Lyra component, and an app needs design work of its own to feel right on Android: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in Android's style; it doesn't replace Jetpack Compose. The components keep Lyra's behaviour, some Android patterns have no Lyra component, and an app needs design work of its own to feel right on Android: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 * * *
 
@@ -2893,7 +2893,7 @@ properties at runtime:
 
 To change them for one part of a page rather than the whole app, set them on an element around it, e.g.
 `app-filter-chips nb-tag { --tag-outline-basic-background-color: transparent; }`, and the badge variables on a bar, a
-tabset or a badge: see [Restyling a look's parts](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#restyling-a-look-s-parts).
+tabset or a badge: see [Restyling a look's parts](https://lyra.liquid-js.io/docs/guides/platform-looks.md#restyling-a-look-s-parts).
 
 Colours are easier to change as roles, through `$roles`, than one variable at a time. As in Material, one role colours
 several parts: the secondary container fills the navigation bar's pill, tonal buttons, a progress track and the
@@ -2984,7 +2984,7 @@ a preview on a desktop; an app that shows the look off Android can bundle Roboto
 -   **No filled fields or floating labels**: fields are outlined, with their label above.
 -   **Springs**: Material's spring motion is approximated with cubic curves.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/android-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/android-look/
 
 ---
 
@@ -2993,9 +2993,9 @@ This page on the web: https://liquid-js.github.io/lyra/docs/guides/android-look/
 The macOS look makes a Lyra app read as a current Mac app, the way Finder, System Settings, Notes and Photos look on
 macOS 27, while the product keeps its colour and its display face. It has two themes, light and dark, the structure
 CSS for what no theme variable says, and `nbMacosLook`, the defaults for components, dialogs, toasts and icons. See
-[Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up.
+[Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up.
 
-It draws Lyra's components in macOS's style; it doesn't replace AppKit or SwiftUI. The components keep Lyra's behaviour, some macOS patterns have no Lyra component, and an app needs design work of its own to feel right on macOS: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in macOS's style; it doesn't replace AppKit or SwiftUI. The components keep Lyra's behaviour, some macOS patterns have no Lyra component, and an app needs design work of its own to feel right on macOS: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 ```scss
 @use '@liquid-js/lyr-core/styles/theming' as *;
@@ -3083,7 +3083,7 @@ bootstrapApplication(AppComponent, {
 
 ## The brand
 
-`nb-macos-theme($brand, $scheme)` takes the `$brand` every look takes (see [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md)):
+`nb-macos-theme($brand, $scheme)` takes the `$brand` every look takes (see [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md)):
 
 -   `primary` is the accent, as a Mac app's own accent colour: the default button, the selection in the sidebar and
     menus, switches, checkboxes and radios, focus rings, links and the sidebar's icons. Lyra's blue without it.
@@ -3134,7 +3134,7 @@ The look styles the markup a Lyra app writes anyway. These patterns get the most
     ```
 
 -   **The toolbar**: each page's `nb-page-header`, shown in the header's `nb-page-header-outlet` (see
-    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md)): its title in 15px bold at the start, with a `*nbPageHeaderSubtitle` under
+    [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md)): its title in 15px bold at the start, with a `*nbPageHeaderSubtitle` under
     it in 11px grey, a back button in its start and its actions in its end, as ghost or outline buttons; an icon alone
     gets a round button. Name icons by role, e.g. `<nb-icon nbLookIcon="back" />`.
 
@@ -3298,7 +3298,7 @@ With reduced motion, Lyra's own reductions apply, e.g. overlays close without fa
 -   **The confirm dialog** always focuses a button; macOS can show an alert where no button is the default.
 -   **Materials** blur only where the browser supports `backdrop-filter`; elsewhere they're nearly opaque.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/macos-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/macos-look/
 
 ---
 
@@ -3306,9 +3306,9 @@ This page on the web: https://liquid-js.github.io/lyra/docs/guides/macos-look/
 
 The Windows look makes a Lyra app read as a current Windows 11 app, one built with WinUI, while it keeps the product's
 colour and display face. Its themes come from `@liquid-js/lyr-native/styles/windows`, its defaults and icons from
-`nbWindowsLook` in `@liquid-js/lyr-native/windows`. See [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up.
+`nbWindowsLook` in `@liquid-js/lyr-native/windows`. See [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up.
 
-It draws Lyra's components in Windows's style; it doesn't replace WinUI. The components keep Lyra's behaviour, some Windows patterns have no Lyra component, and an app needs design work of its own to feel right on Windows: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in Windows's style; it doesn't replace WinUI. The components keep Lyra's behaviour, some Windows patterns have no Lyra component, and an app needs design work of its own to feel right on Windows: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 ```scss
 @use '@liquid-js/lyr-native/styles/windows';
@@ -3605,7 +3605,7 @@ providers: [
 
 Lyra fits registered SVG icons to the icon's box and draws those without a fill of their own in the text colour, so
 the Fluent icons take the size and colour of Lyra's own with no CSS of the app's. Under `ng serve`, leave the package
-out of the dev server's prebundling, as [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md) shows: otherwise the dev
+out of the dev server's prebundling, as [Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md) shows: otherwise the dev
 server gives each icon as a URL, not its SVG.
 
 * * *
@@ -3674,9 +3674,9 @@ zoom`), as a Windows app's pages do; switches between sections cross-fade over 8
 -   A confirm dialog called with `status: 'danger'` stays red.
 -   A destructive response that isn't the action, e.g. Don't save in `ask()`, takes the accent's outline, where
     ContentDialog's secondary button is plain; give it `status: 'basic'` for that.
--   The look draws no title bar or window controls; see [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md).
+-   The look draws no title bar or window controls; see [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md).
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/windows-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/windows-look/
 
 ---
 
@@ -3685,9 +3685,9 @@ This page on the web: https://liquid-js.github.io/lyra/docs/guides/windows-look/
 The GNOME look makes a Lyra app read as a current GNOME app, one built with libadwaita: flat header bars, a grey
 sidebar beside a lighter page, lists drawn as boxed lists of rows, toggle groups, switches, centred alerts and dark
 toasts at the bottom of the window. The brand's colour is GNOME's accent, so the product keeps its colour where GNOME
-shows its own. See [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up.
+shows its own. See [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up.
 
-It draws Lyra's components in GNOME's style; it doesn't replace GTK with libadwaita. The components keep Lyra's behaviour, some GNOME patterns have no Lyra component, and an app needs design work of its own to feel right on GNOME: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in GNOME's style; it doesn't replace GTK with libadwaita. The components keep Lyra's behaviour, some GNOME patterns have no Lyra component, and an app needs design work of its own to feel right on GNOME: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 ```scss
 @use '@liquid-js/lyr-core/styles/theming' as *;
@@ -3928,8 +3928,8 @@ With reduced motion, everything is instant; GNOME crossfades instead.
 ## Known gaps
 
 -   A dialog's header has no start, title and end slots, so its title can't be centred between its buttons as in a
-    GNOME dialog's header bar by itself; [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-sheet-s-header-bar) lays one out.
--   Banners, split views and bottom bars are no parts of their own: [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-banner)
+    GNOME dialog's header bar by itself; [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md#a-sheet-s-header-bar) lays one out.
+-   Banners, split views and bottom bars are no parts of their own: [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md#a-banner)
     shows each with Lyra's parts.
 -   A `segmented` button group can't be the default; the look draws the plain button group of toggles as GNOME's
     toggle group instead.
@@ -3939,9 +3939,9 @@ With reduced motion, everything is instant; GNOME crossfades instead.
     its own; an app that wants one can use a `subheader` header, which sits beside the sidebar and stays at the top
     as the page scrolls, and put its own header in the `nb-sidebar-header`. An app with one header bar over its
     sidebar includes `nb-gnome-look($split-header: false)`.
--   Lyra draws no window controls; see [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md).
+-   Lyra draws no window controls; see [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md).
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/gnome-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/gnome-look/
 
 ---
 
@@ -3950,9 +3950,9 @@ This page on the web: https://liquid-js.github.io/lyra/docs/guides/gnome-look/
 The KDE look makes a Lyra app feel at home on the Plasma desktop: Breeze's colours, 5 px corners, 32 px controls,
 Noto Sans at 10 pt, tinted highlights with the accent's 1 px line, Kirigami's section headers, dialogs and passive
 notifications. The product keeps its own colour as the accent, where Plasma puts the user's accent colour, and its
-display face for headings. See [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up.
+display face for headings. See [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up.
 
-It draws Lyra's components in KDE's style; it doesn't replace Qt with Kirigami. The components keep Lyra's behaviour, some KDE patterns have no Lyra component, and an app needs design work of its own to feel right on KDE: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in KDE's style; it doesn't replace Qt with Kirigami. The components keep Lyra's behaviour, some KDE patterns have no Lyra component, and an app needs design work of its own to feel right on KDE: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 ```scss
 @use '@liquid-js/lyr-native/styles/kde';
@@ -4087,7 +4087,7 @@ Set them on an element to change one part rather than the whole app, e.g. a side
 the toolbar band, `nb-sidebar { --sidebar-header-padding: 0; --sidebar-header-divider-width: 0; }`, or pushed pages'
 titles in smaller type on the outlet that shows them,
 `nb-page-header-outlet:has(> .page-header-start:not(:empty)) { --page-header-title-text-font-size: 0.833125rem; }`: see
-[Restyling a look's parts](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#restyling-a-look-s-parts).
+[Restyling a look's parts](https://lyra.liquid-js.io/docs/guides/platform-looks.md#restyling-a-look-s-parts).
 
 Parts the table doesn't name, and what draws them:
 
@@ -4162,9 +4162,9 @@ With reduced motion, Lyra's own reduced-motion rules apply.
     The look doesn't follow the user's own Plasma font or accent colour, which a browser can't read.
 -   **Scrollbars**, **submenus** and **window chrome** stay the browser's and Lyra's own.
 -   **Inline messages at a page's top**, **lists beside their details** and **bottom toolbars** are no parts of their own:
-    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-banner) shows each with Lyra's parts.
+    [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md#a-banner) shows each with Lyra's parts.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/kde-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/kde-look/
 
 ---
 
@@ -4187,10 +4187,10 @@ Lyra follows [semantic versioning](https://semver.org/), and its major version t
 
 ## Related Articles
 
--   [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular.md)
+-   [Migrating from Nebular](https://lyra.liquid-js.io/docs/migration/migrating-from-nebular.md)
 -   [Angular release process](https://angular.dev/reference/releases)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/migration/general-instructions/
+This page on the web: https://lyra.liquid-js.io/docs/migration/general-instructions/
 
 ---
 
@@ -4220,7 +4220,7 @@ npm install @liquid-js/lyr-core @liquid-js/lyr-icons @liquid-js/lyr-auth
 
 `@liquid-js/lyr-icons` ships its icons itself, so `eva-icons` is no longer needed. An app that added icons to
 Nebular's `eva` pack through its `NbEvaSvgIcon` class can pass them to `provideNbIcons({ extra })` instead, as markup or
-whole SVG files; see [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md). The pack and its names are renamed too, see
+whole SVG files; see [Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md). The pack and its names are renamed too, see
 [Icon pack names](#icon-pack-names).
 
 The pack's icons load the first time they're shown, so `NbIconLibraries.getSvgIcon()` finds one only once it has
@@ -4453,7 +4453,7 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
     like dropped ones. Styles for `nb-chat-form input` now need `nb-chat-form textarea`.
 -   Component texts, such as button labels, placeholders, validation messages and the authentication pages, are
     translatable with Angular i18n, as `$localize` messages with ids like `nb.pagination.next`, and can be set with
-    `provideNbTexts`; see [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md). Inputs and options that set texts keep working
+    `provideNbTexts`; see [Localization](https://lyra.liquid-js.io/docs/guides/localization.md). Inputs and options that set texts keep working
     over them. The auth pages' messages read the same everywhere now, e.g. "Password should contain from 6 to 50
     characters".
 -   Controls of one size share a height, `control-{size}-height` (24, 32, 40, 48 and 56px), made from a field's line
@@ -4543,7 +4543,7 @@ their outline name: `<nb-icon icon="menu" />` becomes `<nb-icon icon="menu-outli
 versions drawn for Lyra.
 
 A few icons are named for what they show, as both styles: `car` → `truck`, `maximize` → `zoom-in`, `minimize` → `zoom-out`, `arrow-up` → `caret-up`, `arrow-down` → `caret-down`, `arrow-left` → `caret-left`, `arrow-right` → `caret-right`, `recording` → `voicemail`, `radio` → `broadcast`. The old names are search keywords of the new ones
-in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md).
+in the [icon browser](https://lyra.liquid-js.io/icons/browse-icons.md).
 
 ## Breaking changes
 
@@ -4866,7 +4866,7 @@ in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md).
     `{ close: false }` becomes `closeButton: false`. The docked state is `NbWindowState.DOCKED` (`'docked'`) instead of
     `MAXIMIZED` (`'maximized'`), `NbWindowRef.maximize()` is `dock()`, and the window's host class is `docked`.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular/
+This page on the web: https://lyra.liquid-js.io/docs/migration/migrating-from-nebular/
 
 ---
 
@@ -4977,7 +4977,7 @@ It starts as `NB_LAYOUT_DIRECTION` gives it; `setDirection` changes it at run ti
 - `onDirectionChange(): Observable<NbLayoutDirection>` — Emits the direction when it changes, starting with the current one.
 - `setDirection(direction: NbLayoutDirection): void`
 
-This page on the web: https://liquid-js.github.io/lyra/docs/usability/right-to-left-rtl/
+This page on the web: https://lyra.liquid-js.io/docs/usability/right-to-left-rtl/
 
 ---
 
@@ -4987,84 +4987,84 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 
 ## Global
 
-- [Layout](https://liquid-js.github.io/lyra/components/global/layout.md): The page's frame:
-- [Card](https://liquid-js.github.io/lyra/components/global/card.md): Basic content container component.
-- [Flip Card](https://liquid-js.github.io/lyra/components/global/flip-card.md): A card with two sides, which flips over to show its back.
-- [Reveal Card](https://liquid-js.github.io/lyra/components/global/reveal-card.md): A card with a back that slides up over its front.
-- [Stepper](https://liquid-js.github.io/lyra/components/global/stepper.md): Steps through a process one `nb-step` at a time:
-- [Accordion](https://liquid-js.github.io/lyra/components/global/accordion.md): An accordion allows to toggle the display of sections of content
-- [List](https://liquid-js.github.io/lyra/components/global/list.md): A list of `nb-list-item`s, each holding any content, with dividers between them.
-- [Infinite List](https://liquid-js.github.io/lyra/components/global/infinite-list.md): Tells when a list is scrolled near its top or bottom, e.g. to load more items.
+- [Layout](https://lyra.liquid-js.io/components/global/layout.md): The page's frame:
+- [Card](https://lyra.liquid-js.io/components/global/card.md): Basic content container component.
+- [Flip Card](https://lyra.liquid-js.io/components/global/flip-card.md): A card with two sides, which flips over to show its back.
+- [Reveal Card](https://lyra.liquid-js.io/components/global/reveal-card.md): A card with a back that slides up over its front.
+- [Stepper](https://lyra.liquid-js.io/components/global/stepper.md): Steps through a process one `nb-step` at a time:
+- [Accordion](https://lyra.liquid-js.io/components/global/accordion.md): An accordion allows to toggle the display of sections of content
+- [List](https://lyra.liquid-js.io/components/global/list.md): A list of `nb-list-item`s, each holding any content, with dividers between them.
+- [Infinite List](https://lyra.liquid-js.io/components/global/infinite-list.md): Tells when a list is scrolled near its top or bottom, e.g. to load more items.
 
 ## Navigation
 
-- [Sidebar](https://liquid-js.github.io/lyra/components/navigation/sidebar.md): A sidebar of the layout, e.g. for a menu, that expands, compacts or collapses.
-- [Menu](https://liquid-js.github.io/lyra/components/navigation/menu.md): A navigation menu of `NbMenuItem`s, with submenus of any depth, in a column or in a row.
-- [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md): Gives an element a keyboard shortcut, written once and shown and bound as each platform does:
-- [Tabs](https://liquid-js.github.io/lyra/components/navigation/tabs.md): Tabs that each show their content when selected.
-- [Actions](https://liquid-js.github.io/lyra/components/navigation/actions.md): Shows a row of actions, vertically centred, in several sizes.
-- [Breadcrumbs](https://liquid-js.github.io/lyra/components/navigation/breadcrumbs.md): Shows the pages leading to the current one, e.g. above its title.
-- [Table of Contents](https://liquid-js.github.io/lyra/components/navigation/table-of-contents.md): Lists the headings of a page and shows which section is in view (scroll-spy).
+- [Sidebar](https://lyra.liquid-js.io/components/navigation/sidebar.md): A sidebar of the layout, e.g. for a menu, that expands, compacts or collapses.
+- [Menu](https://lyra.liquid-js.io/components/navigation/menu.md): A navigation menu of `NbMenuItem`s, with submenus of any depth, in a column or in a row.
+- [Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md): Gives an element a keyboard shortcut, written once and shown and bound as each platform does:
+- [Tabs](https://lyra.liquid-js.io/components/navigation/tabs.md): Tabs that each show their content when selected.
+- [Actions](https://lyra.liquid-js.io/components/navigation/actions.md): Shows a row of actions, vertically centred, in several sizes.
+- [Breadcrumbs](https://lyra.liquid-js.io/components/navigation/breadcrumbs.md): Shows the pages leading to the current one, e.g. above its title.
+- [Table of Contents](https://lyra.liquid-js.io/components/navigation/table-of-contents.md): Lists the headings of a page and shows which section is in view (scroll-spy).
 
 ## Forms
 
-- [Input](https://liquid-js.github.io/lyra/components/forms/input.md): Styles an `<input>` or `<textarea>` as a field of the design system.
-- [Input Group](https://liquid-js.github.io/lyra/components/forms/input-group.md): Joins adjacent controls into one, as `nb-button-group` does for buttons.
-- [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md): Shows the errors of a control with `nbValidation` once they should show, and describes the control with them (`aria-describedby`).
-- [Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md): Lays out a form's rows:
-- [File Drop](https://liquid-js.github.io/lyra/components/forms/file-drop.md): A form control for choosing files by dropping them, pasting them, or picking them in the browser's file dialog.
-- [Button](https://liquid-js.github.io/lyra/components/forms/button.md): Basic button component.
-- [Button Group](https://liquid-js.github.io/lyra/components/forms/button-group.md): Groups buttons into one strip, and sets their appearance, size, shape, status and disabled state as a group.
-- [Checkbox](https://liquid-js.github.io/lyra/components/forms/checkbox.md): A checkbox with a label, coloured by its status.
-- [Toggle](https://liquid-js.github.io/lyra/components/forms/toggle.md): A switch between on and off, with a label; a native checkbox with the `switch` role underneath.
-- [Radio](https://liquid-js.github.io/lyra/components/forms/radio.md): A radio button, styled like the design system's; a native `<input type="radio">` underneath.
-- [Swatch](https://liquid-js.github.io/lyra/components/forms/swatch.md): Options shown as swatches:
-- [Select](https://liquid-js.github.io/lyra/components/forms/select.md): A dropdown that selects one of its `nb-option`s, or several with `multiple`.
-- [Autocomplete](https://liquid-js.github.io/lyra/components/forms/autocomplete.md): Attaches an `nb-autocomplete` to an input:
-- [Datepicker](https://liquid-js.github.io/lyra/components/forms/datepicker.md): A form control that picks a date, a range or a date with a time in a calendar, which opens under the input when the user focuses or clicks it; a focus from a script, such as a dialog's autofocus, does
-- [Timepicker](https://liquid-js.github.io/lyra/components/forms/timepicker.md): A form control on an input that picks a time:
-- [Tag](https://liquid-js.github.io/lyra/components/forms/tag.md): A list of `nb-tag`s, placed in it or managed from a value, with an optional `nbTagInput` to add more.
+- [Input](https://lyra.liquid-js.io/components/forms/input.md): Styles an `<input>` or `<textarea>` as a field of the design system.
+- [Input Group](https://lyra.liquid-js.io/components/forms/input-group.md): Joins adjacent controls into one, as `nb-button-group` does for buttons.
+- [Validation](https://lyra.liquid-js.io/components/forms/validation.md): Shows the errors of a control with `nbValidation` once they should show, and describes the control with them (`aria-describedby`).
+- [Form Layout](https://lyra.liquid-js.io/components/forms/form-layout.md): Lays out a form's rows:
+- [File Drop](https://lyra.liquid-js.io/components/forms/file-drop.md): A form control for choosing files by dropping them, pasting them, or picking them in the browser's file dialog.
+- [Button](https://lyra.liquid-js.io/components/forms/button.md): Basic button component.
+- [Button Group](https://lyra.liquid-js.io/components/forms/button-group.md): Groups buttons into one strip, and sets their appearance, size, shape, status and disabled state as a group.
+- [Checkbox](https://lyra.liquid-js.io/components/forms/checkbox.md): A checkbox with a label, coloured by its status.
+- [Toggle](https://lyra.liquid-js.io/components/forms/toggle.md): A switch between on and off, with a label; a native checkbox with the `switch` role underneath.
+- [Radio](https://lyra.liquid-js.io/components/forms/radio.md): A radio button, styled like the design system's; a native `<input type="radio">` underneath.
+- [Swatch](https://lyra.liquid-js.io/components/forms/swatch.md): Options shown as swatches:
+- [Select](https://lyra.liquid-js.io/components/forms/select.md): A dropdown that selects one of its `nb-option`s, or several with `multiple`.
+- [Autocomplete](https://lyra.liquid-js.io/components/forms/autocomplete.md): Attaches an `nb-autocomplete` to an input:
+- [Datepicker](https://lyra.liquid-js.io/components/forms/datepicker.md): A form control that picks a date, a range or a date with a time in a calendar, which opens under the input when the user focuses or clicks it; a focus from a script, such as a dialog's autofocus, does
+- [Timepicker](https://lyra.liquid-js.io/components/forms/timepicker.md): A form control on an input that picks a time:
+- [Tag](https://lyra.liquid-js.io/components/forms/tag.md): A list of `nb-tag`s, placed in it or managed from a value, with an optional `nbTagInput` to add more.
 
 ## Modals & Overlays
 
-- [Popover](https://liquid-js.github.io/lyra/components/modals-overlays/popover.md): Opens a popover with a template, a component or a text beside its host element.
-- [Context Menu](https://liquid-js.github.io/lyra/components/modals-overlays/context-menu.md): Opens a menu of items from an element, e.g. a profile button, in an overlay beside it.
-- [Dialog](https://liquid-js.github.io/lyra/components/modals-overlays/dialog.md): Opens dialogs:
-- [Toastr](https://liquid-js.github.io/lyra/components/modals-overlays/toastr.md): Shows toast notifications.
-- [Tooltip](https://liquid-js.github.io/lyra/components/modals-overlays/tooltip.md): Shows a short hint, text and/or an icon, beside its host element.
-- [Window](https://liquid-js.github.io/lyra/components/modals-overlays/window.md): Opens windows:
-- [Overlay Host](https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host.md): Shows the overlays of the components inside it, such as select options, autocompletes, datepickers, popovers and tooltips, in its own element instead of the layout or the document body.
+- [Popover](https://lyra.liquid-js.io/components/modals-overlays/popover.md): Opens a popover with a template, a component or a text beside its host element.
+- [Context Menu](https://lyra.liquid-js.io/components/modals-overlays/context-menu.md): Opens a menu of items from an element, e.g. a profile button, in an overlay beside it.
+- [Dialog](https://lyra.liquid-js.io/components/modals-overlays/dialog.md): Opens dialogs:
+- [Toastr](https://lyra.liquid-js.io/components/modals-overlays/toastr.md): Shows toast notifications.
+- [Tooltip](https://lyra.liquid-js.io/components/modals-overlays/tooltip.md): Shows a short hint, text and/or an icon, beside its host element.
+- [Window](https://lyra.liquid-js.io/components/modals-overlays/window.md): Opens windows:
+- [Overlay Host](https://lyra.liquid-js.io/components/modals-overlays/overlay-host.md): Shows the overlays of the components inside it, such as select options, autocompletes, datepickers, popovers and tooltips, in its own element instead of the layout or the document body.
 
 ## More
 
-- [Global Search](https://liquid-js.github.io/lyra/components/more/global-search.md): A search button that opens a search field over the whole page, with an animation of the chosen `type`.
-- [User (Avatar)](https://liquid-js.github.io/lyra/components/more/user-avatar.md): A user's avatar with their name and title beside it.
-- [Theme Select](https://liquid-js.github.io/lyra/components/more/theme-select.md): A select of the app's themes, which the user's choice changes and, with `preferences`, keeps:
-- [Alert](https://liquid-js.github.io/lyra/components/more/alert.md): A message that stands out from the page, coloured by its status.
-- [Icon](https://liquid-js.github.io/lyra/components/more/icon.md): Renders an SVG or font icon from a registered icon pack.
-- [Spinner](https://liquid-js.github.io/lyra/components/more/spinner.md): Covers its host with a spinner while something loads; the host is `aria-busy` meanwhile.
-- [Progress Bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md): Shows how far something has progressed, as a bar, a thin line or a ring.
-- [Badge](https://liquid-js.github.io/lyra/components/more/badge.md): Badge is a simple labeling component.
-- [Divider](https://liquid-js.github.io/lyra/components/more/divider.md): A line that separates content:
-- [Slider](https://liquid-js.github.io/lyra/components/more/slider.md): A slider picks a number, or a range with `range`, by dragging a thumb along a track, or with the keyboard.
-- [Skeleton](https://liquid-js.github.io/lyra/components/more/skeleton.md): Shows an element as a placeholder while its content loads:
-- [Empty State](https://liquid-js.github.io/lyra/components/more/empty-state.md): Stands in for content there's none of, e.g. a search with no results, an empty folder, or a list with nothing in it yet:
-- [Page Indicator](https://liquid-js.github.io/lyra/components/more/page-indicator.md): A row of dots for the pages of a pager, such as slides, onboarding screens or the steps of a form, with the current page's dot drawn long.
-- [Chat UI](https://liquid-js.github.io/lyra/components/more/chat-ui.md): A chat:
-- [Calendar](https://liquid-js.github.io/lyra/components/more/calendar.md): Picks a date from a grid of days, months or years.
-- [Calendar Range](https://liquid-js.github.io/lyra/components/more/calendar-range.md): Picks a range of dates:
+- [Global Search](https://lyra.liquid-js.io/components/more/global-search.md): A search button that opens a search field over the whole page, with an animation of the chosen `type`.
+- [User (Avatar)](https://lyra.liquid-js.io/components/more/user-avatar.md): A user's avatar with their name and title beside it.
+- [Theme Select](https://lyra.liquid-js.io/components/more/theme-select.md): A select of the app's themes, which the user's choice changes and, with `preferences`, keeps:
+- [Alert](https://lyra.liquid-js.io/components/more/alert.md): A message that stands out from the page, coloured by its status.
+- [Icon](https://lyra.liquid-js.io/components/more/icon.md): Renders an SVG or font icon from a registered icon pack.
+- [Spinner](https://lyra.liquid-js.io/components/more/spinner.md): Covers its host with a spinner while something loads; the host is `aria-busy` meanwhile.
+- [Progress Bar](https://lyra.liquid-js.io/components/more/progress-bar.md): Shows how far something has progressed, as a bar, a thin line or a ring.
+- [Badge](https://lyra.liquid-js.io/components/more/badge.md): Badge is a simple labeling component.
+- [Divider](https://lyra.liquid-js.io/components/more/divider.md): A line that separates content:
+- [Slider](https://lyra.liquid-js.io/components/more/slider.md): A slider picks a number, or a range with `range`, by dragging a thumb along a track, or with the keyboard.
+- [Skeleton](https://lyra.liquid-js.io/components/more/skeleton.md): Shows an element as a placeholder while its content loads:
+- [Empty State](https://lyra.liquid-js.io/components/more/empty-state.md): Stands in for content there's none of, e.g. a search with no results, an empty folder, or a list with nothing in it yet:
+- [Page Indicator](https://lyra.liquid-js.io/components/more/page-indicator.md): A row of dots for the pages of a pager, such as slides, onboarding screens or the steps of a form, with the current page's dot drawn long.
+- [Chat UI](https://lyra.liquid-js.io/components/more/chat-ui.md): A chat:
+- [Calendar](https://lyra.liquid-js.io/components/more/calendar.md): Picks a date from a grid of days, months or years.
+- [Calendar Range](https://lyra.liquid-js.io/components/more/calendar-range.md): Picks a range of dates:
 
 ## CDK
 
-- [Calendar Kit](https://liquid-js.github.io/lyra/components/cdk/calendar-kit.md): A month of days to pick from:
+- [Calendar Kit](https://lyra.liquid-js.io/components/cdk/calendar-kit.md): A month of days to pick from:
 
 ## Data
 
-- [Table](https://liquid-js.github.io/lyra/components/data/table.md): A table of rows from a data source, typically `nbTableDataSource()`, in columns described with templates:
-- [Tree Grid](https://liquid-js.github.io/lyra/components/data/tree-grid.md): A table of nested rows, which open and close, with sorting and filtering.
-- [Pagination](https://liquid-js.github.io/lyra/components/data/pagination.md): Moves through the pages of a list or table:
+- [Table](https://lyra.liquid-js.io/components/data/table.md): A table of rows from a data source, typically `nbTableDataSource()`, in columns described with templates:
+- [Tree Grid](https://lyra.liquid-js.io/components/data/tree-grid.md): A table of nested rows, which open and close, with sorting and filtering.
+- [Pagination](https://lyra.liquid-js.io/components/data/pagination.md): Moves through the pages of a list or table:
 
-This page on the web: https://liquid-js.github.io/lyra/components/all-components/
+This page on the web: https://lyra.liquid-js.io/components/all-components/
 
 ---
 
@@ -5133,7 +5133,7 @@ page has a single main landmark, so the layout leaves the choice of column to th
 
 Overlays, e.g. dialogs, popovers and toasts, are attached to the layout, so they lie over everything in it. The
 layout also applies the theme: on a theme change it puts the theme's `nb-theme-<name>` class on the body, which
-the theme's styles are scoped to. See [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md).
+the theme's styles are scoped to. See [Enable Customizable Theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md).
 
 ### Example: Layout With Footer
 
@@ -6202,7 +6202,7 @@ Shows its content only while the layout's direction is right to left; see `NbLay
 <div *nbRtl>Shown in a right to left page</div>
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/layout/
+This page on the web: https://lyra.liquid-js.io/components/global/layout/
 
 ---
 
@@ -7099,7 +7099,7 @@ it a look of its own.
 </nb-card>
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/card/
+This page on the web: https://lyra.liquid-js.io/components/global/card/
 
 ---
 
@@ -7393,7 +7393,7 @@ Holds the front `nb-card` of an `nb-flip-card` or `nb-reveal-card`.
 
 Holds the back `nb-card` of an `nb-flip-card` or `nb-reveal-card`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/flip-card/
+This page on the web: https://lyra.liquid-js.io/components/global/flip-card/
 
 ---
 
@@ -7726,7 +7726,7 @@ Holds the front `nb-card` of an `nb-flip-card` or `nb-reveal-card`.
 
 Holds the back `nb-card` of an `nb-flip-card` or `nb-reveal-card`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/reveal-card/
+This page on the web: https://lyra.liquid-js.io/components/global/reveal-card/
 
 ---
 
@@ -8621,7 +8621,7 @@ Moves its stepper to the previous step when clicked.
 
 - `onClick(): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/stepper/
+This page on the web: https://lyra.liquid-js.io/components/global/stepper/
 
 ---
 
@@ -8984,7 +8984,7 @@ template is created when the item is first expanded, and kept from then on; on t
 
 - `init`: `WritableSignal<boolean>` — Whether the `nbAccordionItemBodyContent` is rendered: since the item was first expanded, or on the server with the accordion's `renderOnServer`, which the browser's first render leaves out again until it's expanded.
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/accordion/
+This page on the web: https://lyra.liquid-js.io/components/global/accordion/
 
 ---
 
@@ -9558,7 +9558,7 @@ nb-card {
 }
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/list/
+This page on the web: https://lyra.liquid-js.io/components/global/list/
 
 ---
 
@@ -9950,7 +9950,7 @@ export class InfiniteListLoadingComponent {
 ```
 
 It works around any content that scrolls, e.g. a table's rows: an `infinite` table data source shows more rows with
-its own `loadMore()` (see the [table](https://liquid-js.github.io/lyra/components/data/table.md)), and a tree grid's `loading` shows a spinner row.
+its own `loadMore()` (see the [table](https://lyra.liquid-js.io/components/data/table.md)), and a tree grid's `loading` shows a spinner row.
 
 As content is added or removed above what's in view, e.g. earlier items loaded, what's in view stays in place, in
 every browser. `nbInfiniteItems({ startPage })` starts from a later page, e.g. the one the user left, and
@@ -10288,7 +10288,7 @@ list, from `startPage`; the list's loading items aren't counted.
 
 - `pageChange`: `number` — Emits the page in view when it changes.
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/infinite-list/
+This page on the web: https://lyra.liquid-js.io/components/global/infinite-list/
 
 ---
 
@@ -10773,7 +10773,7 @@ export class SidebarToggleComponent {
 - `onToggle(): Observable<{compact: boolean, tag: string}>` — The `toggle` calls, for the sidebars.
 - `toggle(compact: , tag: string): void` — Expands a collapsed or compacted sidebar; otherwise collapses it, or with `compact` compacts it. See `NbSidebarComponent.toggle`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/sidebar/
+This page on the web: https://lyra.liquid-js.io/components/navigation/sidebar/
 
 ---
 
@@ -11102,7 +11102,7 @@ An item's `keys` give it a keyboard shortcut, e.g. `Mod+O` or a standard action'
 the item's end, muted, as the platform writes it, e.g. `⌘S` on a Mac and `Ctrl+S` elsewhere, in a menu and in a
 context menu alike, assistive tech reads it as the item's `aria-keyshortcuts`, and pressing it does what a click on
 the item does, while the menu is on the page, in the `nbKeysScope` it's in. Here they work while the focus is in the
-card, its scope. See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md) for how to write them, where they
+card, its scope. See [Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md) for how to write them, where they
 show and where they work:
 
 ### Example: Shortcuts
@@ -11470,7 +11470,7 @@ export class MenuLinkParamsComponent {
 - `hidden`: `boolean` — Leaves the item out of the menu; a parent whose children are all hidden shows as a plain item.
 - `home`: `boolean` — The item `NbMenuService.navigateHome()` goes to.
 - `icon`: `string | NbIconConfig` — Icon name, or an icon config.
-- `keys`: `NbKeys` — The item's keyboard shortcut (`NbKeys`), e.g. `Mod+N` or `{ action: 'redo' }`: it shows at the item's end as the platform writes it (`⇧⌘Z`, `Ctrl+Y`) where shortcuts show (`NbComponentDefaults.keys.show`), assistive tech reads it as `aria-keyshortcuts`, and pressing it does what a click on the item does: in an `nb-menu`, while it's on the page, in the `nbKeysScope` it's in; in a context menu a right click opens, while its host has the focus or the menu is open; in one a click opens, in the scope its host is in, or anywhere on the page. A disabled or hidden item's doesn't work. `shortcut` and `keyShortcuts` win over what it shows and what assistive tech reads. See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md).
+- `keys`: `NbKeys` — The item's keyboard shortcut (`NbKeys`), e.g. `Mod+N` or `{ action: 'redo' }`: it shows at the item's end as the platform writes it (`⇧⌘Z`, `Ctrl+Y`) where shortcuts show (`NbComponentDefaults.keys.show`), assistive tech reads it as `aria-keyshortcuts`, and pressing it does what a click on the item does: in an `nb-menu`, while it's on the page, in the `nbKeysScope` it's in; in a context menu a right click opens, while its host has the focus or the menu is open; in one a click opens, in the scope its host is in, or anywhere on the page. A disabled or hidden item's doesn't work. `shortcut` and `keyShortcuts` win over what it shows and what assistive tech reads. See [Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md).
 - `keyShortcuts`: `string` — The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`, over `keys`'. The menu binds only `keys`. With them, `shortcut` is only shown, so it isn't read twice.
 - `link`: `string` — Link for the router (`routerLink`).
 - `pathMatch`: `'full' | 'prefix'` — How the URL must match `link` for the item to be selected: wholly (`full`, the default), or as a prefix ending at a path segment (`prefix`). `queryParams` and `fragment` are matched the same way.
@@ -11672,7 +11672,7 @@ export function menuServiceItems(base: string): NbMenuItem[] {
 - `onItemSelect(): Observable<NbMenuBag>`
 - `onSubmenuToggle(): Observable<NbMenuBag>`
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/menu/
+This page on the web: https://lyra.liquid-js.io/components/navigation/menu/
 
 ---
 
@@ -12304,7 +12304,7 @@ belong to it.
 - `attach(element: Element): () => void` — Counts an element outside the scope's, e.g. an overlay it opened, as in it, and in the scopes it's in, until the returned function is called.
 - `contains(node: Node): boolean` — Whether a node is in the scope: in its element, or in an element attached to it or to a scope in it.
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts/
+This page on the web: https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts/
 
 ---
 
@@ -13275,7 +13275,7 @@ the app's repository beside its pages.
 - `title`: `string` — The tab's title; without one, its icon alone, which then needs a name in its `icon` config's `options`.
 - `url`: `string` — A plain `href` in place of `route`, e.g. a page outside the app. The tab opens it as any link does, in the tab row and in the menu the tabs fold into, and is never the active tab; the `routerLink` options don't apply to it.
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/tabs/
+This page on the web: https://lyra.liquid-js.io/components/navigation/tabs/
 
 ---
 
@@ -13666,7 +13666,7 @@ An action in `nb-actions`: a link with an icon, or any content given instead of 
 - `foldable`: `Signal<boolean>` — Whether it's an icon with a title, which `nb-actions` can fold into its menu.
 - `folded`: `Signal<boolean>` — Whether it's in its `nb-actions`' menu now, rather than in the row.
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/actions/
+This page on the web: https://lyra.liquid-js.io/components/navigation/actions/
 
 ---
 
@@ -13903,7 +13903,7 @@ Replaces the `/` between breadcrumbs, e.g. with an icon.
 <ng-template nbBreadcrumbSeparator><nb-icon icon="chevron-right-outline" /></ng-template>
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/breadcrumbs/
+This page on the web: https://lyra.liquid-js.io/components/navigation/breadcrumbs/
 
 ---
 
@@ -14047,7 +14047,7 @@ above it. Before any heading's turn the first section is current. Its link has `
 - `toc-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `toc-border-radius`: `0.25rem`, following `border-radius`
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/table-of-contents/
+This page on the web: https://lyra.liquid-js.io/components/navigation/table-of-contents/
 
 ---
 
@@ -14522,7 +14522,7 @@ export class InputFormComponent {
 
 Add `nbValidation` to show the control's validation errors and status, and label the field with `label[nbLabel]`,
 whose `for` takes the control's `nbValidation`, with `NbValidationDirective`, `NbLabelComponent` and
-`NbValidationErrorsComponent`, see [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md):
+`NbValidationErrorsComponent`, see [Validation](https://lyra.liquid-js.io/components/forms/validation.md):
 
 ```html
 <label nbLabel [for]="email">Email</label>
@@ -14532,7 +14532,7 @@ whose `for` takes the control's `nbValidation`, with `NbValidationDirective`, `N
 
 A field without `nbValidation` takes a plain label by its id, in the same text style: `<label class="label" for="email">`.
 `nb-form-layout` lays out a form's labels, fields and errors in rows, see
-[Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md).
+[Form Layout](https://lyra.liquid-js.io/components/forms/form-layout.md).
 
 `<nb-form-field>` adds content before (`nbPrefix`) or after (`nbSuffix`) the field, such as an icon or a button.
 
@@ -15420,7 +15420,7 @@ Marks content of an `nb-form-field` to show before its control, e.g. an icon.
 
 Marks content of an `nb-form-field` to show after its control, e.g. a button that shows a password.
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/input/
+This page on the web: https://lyra.liquid-js.io/components/forms/input/
 
 ---
 
@@ -15590,7 +15590,7 @@ export class InputGroupFullWidthComponent {}
 
 The group has the `group` role; label it with `aria-label` or `aria-labelledby`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/input-group/
+This page on the web: https://lyra.liquid-js.io/components/forms/input-group/
 
 ---
 
@@ -16219,7 +16219,7 @@ app changes them.
 
 - `transform(error: NbValidationError | null): string`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/validation/
+This page on the web: https://lyra.liquid-js.io/components/forms/validation/
 
 ---
 
@@ -16588,7 +16588,7 @@ export class FormLayoutListComponent {
 - `form-layout-column-gap`: `1rem`
 - `form-layout-stack-width`: `30rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/form-layout/
+This page on the web: https://lyra.liquid-js.io/components/forms/form-layout/
 
 ---
 
@@ -16930,7 +16930,7 @@ Shows the files of a `nb-file-drop` in place of its default list, e.g. as image 
 
 - `static ngTemplateContextGuard(_dir: NbFileDropPreviewDirective, _ctx: unknown): _ctx is NbFileDropPreviewContext`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/file-drop/
+This page on the web: https://lyra.liquid-js.io/components/forms/file-drop/
 
 ---
 
@@ -17823,7 +17823,7 @@ export class ButtonLoadingComponent {
 - `button-hero-control-disabled-background-color`: `rgba(143, 155, 179, 0.24)`, following `color-basic-transparent-300`
 - `button-hero-control-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/button/
+This page on the web: https://lyra.liquid-js.io/components/forms/button/
 
 ---
 
@@ -18765,7 +18765,7 @@ Import `NbSplitButtonComponent` from `@liquid-js/lyr-core/split-button`, beside 
 - `shape`: `WritableSignal<NbComponentShape>` — The shape in use: the input's, the app's default, or 'rectangle'.
 - `size`: `WritableSignal<NbComponentSize>` — The size in use: the input's, the app's default, or 'medium'.
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/button-group/
+This page on the web: https://lyra.liquid-js.io/components/forms/button-group/
 
 ---
 
@@ -19259,7 +19259,7 @@ row, e.g. a price at its end, the whole row checking it:
 - `checkbox-control-disabled-checked-background-color`: `rgba(143, 155, 179, 0.48)`, following `color-basic-transparent-600`
 - `checkbox-control-disabled-checked-border-color`: `rgba(143, 155, 179, 0.48)`, following `color-basic-transparent-600`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/checkbox/
+This page on the web: https://lyra.liquid-js.io/components/forms/checkbox/
 
 ---
 
@@ -19743,7 +19743,7 @@ border, takes 2px more each way.
 - `toggle-control-disabled-checked-switcher-checkmark-color`: `#ffffff`, following `color-basic-100`
 - `toggle-control-disabled-text-color`: `#ffffff`, following `text-control-color`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/toggle/
+This page on the web: https://lyra.liquid-js.io/components/forms/toggle/
 
 ---
 
@@ -20474,7 +20474,7 @@ p {
 - `setDisabledState(isDisabled: boolean): void`
 - `writeValue(value: T | null): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/radio/
+This page on the web: https://lyra.liquid-js.io/components/forms/radio/
 
 ---
 
@@ -20908,7 +20908,7 @@ own, named by its `label`. See `NbSwatchGroupComponent`.
 - `focus(): void` — Moves the keyboard focus to the swatch.
 - `ngOnInit(): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/swatch/
+This page on the web: https://lyra.liquid-js.io/components/forms/swatch/
 
 ---
 
@@ -22860,7 +22860,7 @@ list opens. A search shows the matching options with the nested options they're 
 - `option-nested-large-indent`: `1.25rem`
 - `option-nested-giant-indent`: `1.5rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/select/
+This page on the web: https://lyra.liquid-js.io/components/forms/select/
 
 ---
 
@@ -23665,7 +23665,7 @@ hides while a search leaves out all its options.
 - `option-group-large-start-padding`: `2.375rem`, following `option-large-padding-inline`
 - `option-group-giant-start-padding`: `2.625rem`, following `option-giant-padding-inline`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/autocomplete/
+This page on the web: https://lyra.liquid-js.io/components/forms/autocomplete/
 
 ---
 
@@ -24395,7 +24395,7 @@ options. The value is applied with the OK button, or set to now with the current
 - `shouldHide(): boolean`
 - `show(): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/datepicker/
+This page on the web: https://lyra.liquid-js.io/components/forms/datepicker/
 
 ---
 
@@ -24484,7 +24484,7 @@ The native date service, the default, reads a typed time in the picker's format:
 and `2:30 PM` in a 12-hour one, `hh:mm a`, which needs its AM or PM. Text in another format, e.g. `14.30`, doesn't
 parse. For other formats, `provideNbDateFnsDate()` or `provideNbMomentDate()` read times with date-fns or moment;
 see "Formatting Issue" at
-<a href="https://liquid-js.github.io/lyra/components/forms/datepicker/overview#formatting-issue">Date picker docs</a>
+<a href="https://lyra.liquid-js.io/components/forms/datepicker/overview#formatting-issue">Date picker docs</a>
 for installation instructions.
 </div>
 </div>
@@ -24983,7 +24983,7 @@ format, limits and texts. An input with `nbTimepicker` opens it.
 - `trackByTimeValues(index: number, item: NbTimePartOption): number`
 - `updateValue(date: D): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/timepicker/
+This page on the web: https://lyra.liquid-js.io/components/forms/timepicker/
 
 ---
 
@@ -25979,7 +25979,7 @@ export class TagStatusComponent {
 - `tag-hero-control-selected-left-background-color`: `#f7f9fc`, following `button-hero-control-active-left-background-color`
 - `tag-hero-control-selected-right-background-color`: `#edf1f7`, following `button-hero-control-active-right-background-color`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/tag/
+This page on the web: https://lyra.liquid-js.io/components/forms/tag/
 
 ---
 
@@ -26557,7 +26557,7 @@ string.
 - `overlay-leave-animation-timing-function`: `ease-out`
 - `overlay-hidden-transform`: `translateY(-0.25rem)`
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/popover/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/popover/
 
 ---
 
@@ -26793,7 +26793,7 @@ export class ContextMenuItemsComponent {
 Items are `NbMenuItem`s, as in `nb-menu`: e.g. `keys` gives an item a keyboard shortcut, shown at its end as the
 platform writes it, which works while the menu is closed too: for a menu a right click opens, while the host has the
 focus or the menu is open; for one a click opens, in the `nbKeysScope` the host is in, or anywhere on the page. See
-[Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md):
+[Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md):
 
 ```ts
 items = [{ title: 'Copy', keys: { action: 'copy' } }, { title: 'Rename', keys: { action: 'rename' } }];
@@ -27092,7 +27092,7 @@ The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
 - `overlay-leave-animation-timing-function`: `ease-out`
 - `overlay-hidden-transform`: `translateY(-0.25rem)`
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/context-menu/
 
 ---
 
@@ -28488,7 +28488,7 @@ What `NbDialogService.confirm` asks, and its buttons.
 - `status`: `NbComponentOrCustomStatus` — The confirm button's status, e.g. `danger` for a destructive action. Defaults to the `provideNbConfirmDialog` option, `primary` unless set; with `destructive`, its `destructiveStatus`.
 - `title`: `string` — The question, e.g. "Delete the invoice?".
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/dialog/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/dialog/
 
 ---
 
@@ -29169,7 +29169,7 @@ A toast's options: the app's defaults from `provideNbToastr()`, which `NbToastrS
 - `statusIcons`: `Partial<Record<NbComponentStatus, string | NbIconConfig>>` — Replaces the built-in status icons for the statuses it lists, unless a toast sets its own `icon`.
 - `toastClass`: `string` — A class added to the toast's element.
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/toastr/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/toastr/
 
 ---
 
@@ -29670,7 +29670,7 @@ shortcut has the text's type and colour, in every status, unless the `tooltip-sh
 - `tooltip-leave-animation-timing-function`: `linear`
 - `tooltip-hidden-transform`: `none`
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/tooltip/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/tooltip/
 
 ---
 
@@ -29974,7 +29974,7 @@ export class VisitorsFormComponent {
 
 ### Configuration
 
-`open` takes a window's options; the app's defaults go to `provideNbWindow({ ... })`. The [API tab](https://liquid-js.github.io/lyra/components/modals-overlays/window.md#nbwindowconfig) lists them.
+`open` takes a window's options; the app's defaults go to `provideNbWindow({ ... })`. The [API tab](https://lyra.liquid-js.io/components/modals-overlays/window.md#nbwindowconfig) lists them.
 
 ### Example: Configuration
 
@@ -30167,7 +30167,7 @@ A window's options: the app's defaults from `provideNbWindow()`, which `NbWindow
 - `viewContainerRef`: `ViewContainerRef` — Where the attached component should live in Angular's *logical* component tree. This affects what is available for injection and the change detection order for the component instantiated inside of the window. This does not affect where the window content will be rendered.
 - `windowClass`: `string` — A class added to the window's element.
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/window/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/window/
 
 ---
 
@@ -30276,7 +30276,7 @@ nb-card-body {
 
 Dialogs, windows and toasts opened from inside it still show in the layout.
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/overlay-host/
 
 ---
 
@@ -30571,7 +30571,7 @@ the searches without one, and the events carry the tag of the search they come f
 - `searchInput(term: string, tag: string): void` — Reports the term as it's typed, as the field does.
 - `submitSearch(term: string, tag: string): void` — Submits a term, as Enter in the field does.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/global-search/
+This page on the web: https://lyra.liquid-js.io/components/more/global-search/
 
 ---
 
@@ -31026,7 +31026,7 @@ nb-user.dome {
 - `user-giant-title-text-font-size`: `0.9375rem`, following `text-paragraph-font-size`
 - `user-giant-title-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/user-avatar/
+This page on the web: https://lyra.liquid-js.io/components/more/user-avatar/
 
 ---
 
@@ -31158,7 +31158,7 @@ restored; `nb-theme-select` and `nb-content-size-switcher` offer them.
 - `setThemePreference(preference: string): void` — Shows a theme by the user's choice, or with `system` the one that fits the system's preferences, and keeps it.
 - `systemTheme(): string` — The declared theme that fits the system's colour scheme and contrast: a high-contrast theme only when more contrast is asked for; the starting theme without declared themes.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/theme-select/
+This page on the web: https://lyra.liquid-js.io/components/more/theme-select/
 
 ---
 
@@ -31588,7 +31588,7 @@ export class AlertOutlineComponent {
 - `alert-outline-danger-icon-color`: `#ff3d71`, following `color-danger-default`
 - `alert-outline-control-icon-color`: `#ffffff`, following `alert-outline-control-text-color`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/alert/
+This page on the web: https://lyra.liquid-js.io/components/more/alert/
 
 ---
 
@@ -31654,8 +31654,8 @@ import { provideNbIcons } from '@liquid-js/lyr-icons/all';
 
 bootstrapApplication(AppComponent, { providers: [provideNbTheme(), provideNbIcons()] });
 ```
-All the icons are in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md); an app's own icons can join the pack, see
-[Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md).
+All the icons are in the [icon browser](https://lyra.liquid-js.io/icons/browse-icons.md); an app's own icons can join the pack, see
+[Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md).
 
 ### Usage
 
@@ -31794,7 +31794,7 @@ icons it shows, and hands them to the browser with the page, so they show there 
 - `registerSvgPack(name: string, icons: NbIcons, params: NbIconPackParams): void` — Registers an SVG pack, or replaces the one of that name; `icons` maps names to `NbIcon`s or markup. Icons that `registerSvgIcons` (or `provideNbSvgIcons`) gave the name before the pack was registered stay in it, over the pack's own of the same name.
 - `setDefaultPack(name: string): void` — Makes a registered pack the one icons are taken from when no pack is named; throws when it isn't registered.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/icon/
+This page on the web: https://lyra.liquid-js.io/components/more/icon/
 
 ---
 
@@ -31903,9 +31903,9 @@ export class SpinnerCardComponent {
 A spinner says something is happening, but not what's coming or how long it takes, so other indicators usually say
 more:
 - a button's, a button toggle's, a split button's or an action's own `loading`, while the action it started runs;
-- a [skeleton](https://liquid-js.github.io/lyra/components/more/skeleton.md) while content whose shape is known loads, e.g. a card's text, a table's
+- a [skeleton](https://lyra.liquid-js.io/components/more/skeleton.md) while content whose shape is known loads, e.g. a card's text, a table's
 rows or a list's items;
-- a [progress bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md) for work that can say how far it is, and an `indeterminate` one
+- a [progress bar](https://lyra.liquid-js.io/components/more/progress-bar.md) for work that can say how far it is, and an `indeterminate` one
 along content that refreshes in place, which keeps the content shown.
 
 A spinner suits a short wait for content whose shape isn't known yet, e.g. search results, in the place they'll
@@ -32208,7 +32208,7 @@ platform look sets it, or `medium`.
 - `spinner-height-large`: `1.75rem`
 - `spinner-height-giant`: `2rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/spinner/
+This page on the web: https://lyra.liquid-js.io/components/more/spinner/
 
 ---
 
@@ -32812,7 +32812,7 @@ export class ProgressBarIndeterminateComponent {
 - `progress-bar-large-line-thickness`: `0.5rem`
 - `progress-bar-giant-line-thickness`: `0.625rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/progress-bar/
+This page on the web: https://lyra.liquid-js.io/components/more/progress-bar/
 
 ---
 
@@ -33002,7 +33002,7 @@ nb-list-item {
 - `badge-control-background-color`: `#ffffff`, following `color-control-default`
 - `badge-control-text-color`: `#222b45`, following `color-basic-800`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/badge/
+This page on the web: https://lyra.liquid-js.io/components/more/badge/
 
 ---
 
@@ -33104,7 +33104,7 @@ It's a `separator` for assistive technologies, which skip its content. A plain `
 - `divider-content-text-font-weight`: `400`, following `text-caption-font-weight`
 - `divider-content-text-line-height`: `1rem`, following `text-caption-line-height`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/divider/
+This page on the web: https://lyra.liquid-js.io/components/more/divider/
 
 ---
 
@@ -33539,7 +33539,7 @@ or `max` error, and a range whose start is after its end `nbSliderOrder`.
 - `slider-value-margin`: `0.5rem`
 - `slider-vertical-height`: `10rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/slider/
+This page on the web: https://lyra.liquid-js.io/components/more/slider/
 
 ---
 
@@ -33684,7 +33684,7 @@ still when the user prefers reduced motion.
 - `skeleton-highlight-color`: `rgba(255, 255, 255, 0.75)`
 - `skeleton-border-radius`: `0.25rem`, following `border-radius`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/skeleton/
+This page on the web: https://lyra.liquid-js.io/components/more/skeleton/
 
 ---
 
@@ -33918,7 +33918,7 @@ What an `nb-empty-state` means and what to do about it, under its title, e.g. "T
 
 The buttons of an `nb-empty-state`, under its text, e.g. "Create a folder", centred and wrapping as they need.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/empty-state/
+This page on the web: https://lyra.liquid-js.io/components/more/empty-state/
 
 ---
 
@@ -34054,7 +34054,7 @@ page, and the focus with it.
 - `page-indicator-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `page-indicator-animation-duration`: `0.2s`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/page-indicator/
+This page on the web: https://lyra.liquid-js.io/components/more/page-indicator/
 
 ---
 
@@ -34926,7 +34926,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 type: 'link',
                 text: 'Now you able to use links!',
                 customMessageData: {
-                    href: 'https://liquid-js.github.io/lyra/',
+                    href: 'https://lyra.liquid-js.io/',
                     text: 'Go to Lyra'
                 },
                 reply: false,
@@ -35528,7 +35528,7 @@ in an `nb-chat`, which renders it with `context` as `$implicit`.
 
 - `context`: `object` — The value the template gets as `$implicit`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/chat-ui/
+This page on the web: https://lyra.liquid-js.io/components/more/chat-ui/
 
 ---
 
@@ -36462,7 +36462,7 @@ export class CalendarCustomDayCellComponent extends NbCalendarDayCellComponent<D
 - `calendar-year-cell-large-width`: `5.25rem`, following `calendar-month-cell-large-width`
 - `calendar-year-cell-large-height`: `3rem`, following `calendar-month-cell-large-height`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/calendar/
+This page on the web: https://lyra.liquid-js.io/components/more/calendar/
 
 ---
 
@@ -36555,7 +36555,7 @@ export class PageComponent { }
 
 ### Usage
 
-It has the calendar's inputs; see the [Calendar component docs](https://liquid-js.github.io/lyra/components/more/calendar.md).
+It has the calendar's inputs; see the [Calendar component docs](https://lyra.liquid-js.io/components/more/calendar.md).
 
 ### Inputs
 
@@ -36712,7 +36712,7 @@ It has the calendar's inputs; see the [Calendar component docs](https://liquid-j
 - `calendar-year-cell-large-width`: `5.25rem`, following `calendar-month-cell-large-width`
 - `calendar-year-cell-large-height`: `3rem`, following `calendar-month-cell-large-height`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/calendar-range/
+This page on the web: https://lyra.liquid-js.io/components/more/calendar-range/
 
 ---
 
@@ -36847,7 +36847,7 @@ export class CalendarKitMonthCellComponent
 
 - `onSelect(day: D): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/cdk/calendar-kit/
+This page on the web: https://lyra.liquid-js.io/components/cdk/calendar-kit/
 
 ---
 
@@ -37645,7 +37645,7 @@ An `nb-empty-state` alone in the cell, e.g. for a table with no data yet, pads i
 </tr>
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/data/table/
+This page on the web: https://lyra.liquid-js.io/components/data/table/
 
 ---
 
@@ -37949,9 +37949,9 @@ Sorting and filtering add `NbSortDirective` and `NbSortHeaderComponent`, and `Nb
 
 ### Usage
 
-At the least, define the row with [nbTreeGridRowDef](https://liquid-js.github.io/lyra/components/data/tree-grid.md#nbtreegridrowdefdirective),
+At the least, define the row with [nbTreeGridRowDef](https://lyra.liquid-js.io/components/data/tree-grid.md#nbtreegridrowdefdirective),
 which lists the columns to show, and a
-[nbTreeGridColumnDef](https://liquid-js.github.io/lyra/components/data/tree-grid.md#nbtreegridcolumndefdirective) for each of those columns, with
+[nbTreeGridColumnDef](https://lyra.liquid-js.io/components/data/tree-grid.md#nbtreegridcolumndefdirective) for each of those columns, with
 its cell definitions.
 
 ### Example: Basic
@@ -38649,7 +38649,7 @@ export class TreeGridFilterableComponent {
 ```
 
 The `hideOn` and `showOn` inputs of
-[nbTreeGridColumnDef](https://liquid-js.github.io/lyra/components/data/tree-grid.md#nbtreegridcolumndefdirective) hide or show a column by the
+[nbTreeGridColumnDef](https://lyra.liquid-js.io/components/data/tree-grid.md#nbtreegridcolumndefdirective) hide or show a column by the
 window's width, which the grid follows as the window is resized.
 
 ### Example: Responsive columns
@@ -39645,7 +39645,7 @@ click; it's in the Tab order in every browser, Safari included.
 
 - `toggleRow($event: Event): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/data/tree-grid/
+This page on the web: https://lyra.liquid-js.io/components/data/tree-grid/
 
 ---
 
@@ -39880,7 +39880,7 @@ export class PaginationTreeGridComponent {
 - `pagination-page-size-width`: `5.5rem`
 - `pagination-loading-opacity`: `0.5`
 
-This page on the web: https://liquid-js.github.io/lyra/components/data/pagination/
+This page on the web: https://lyra.liquid-js.io/components/data/pagination/
 
 ---
 
@@ -39913,7 +39913,7 @@ How far the layout is scrolled, in pixels.
 - `x`: `number` — From the left.
 - `y`: `number` — From the top.
 
-This page on the web: https://liquid-js.github.io/lyra/components/services/layoutscrollservice/
+This page on the web: https://lyra.liquid-js.io/components/services/layoutscrollservice/
 
 ---
 
@@ -39936,7 +39936,7 @@ The `nb-layout` on the page answers the requests, so there's nothing to measure 
 The client and scroll size of the layout's scroll container: `documentElement`, or the layout's own
 `.scrollable-container` with `withScroll`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/services/layoutrulerservice/
+This page on the web: https://lyra.liquid-js.io/components/services/layoutrulerservice/
 
 ---
 
@@ -39967,7 +39967,7 @@ Apps made with Lyra, each with its screens, its code and the theme it looks best
 - **Wallet**: Personal finance: the balance first, accounts and a spending chart, a transactions table with filters, budgets with their rings, and a transfer in steps.
 - **Stay**: Places to stay, warm and photographic: a search with filters, a listing with its gallery and a sticky booking card, paying for a trip, and your trips.
 
-This page on the web: https://liquid-js.github.io/lyra/examples/example-apps/
+This page on the web: https://lyra.liquid-js.io/examples/example-apps/
 
 ---
 
@@ -40029,7 +40029,7 @@ Lyra comes with 284 icons. Each is `<nb-icon icon="name" />` filled and `<nb-ico
 
 `behance`, `facebook`, `github`, `google`, `linkedin`, `npm`, `twitter`
 
-This page on the web: https://liquid-js.github.io/lyra/icons/browse-icons/
+This page on the web: https://lyra.liquid-js.io/icons/browse-icons/
 
 ---
 
@@ -40060,7 +40060,7 @@ providers: [provideNbSvgIcons('essentials', { 'close-outline': close })];
 
 `@liquid-js/lyr-icons` provides Lyra's icon pack, `icons`: 465 SVG icons. Most come in a fill and an outline style
 (`star`, `star-outline`); line icons with nothing to fill have only their outline name (`menu-outline`), and a few solid
-ones only their fill name (`qr-code`). All of them are in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md).
+ones only their fill name (`qr-code`). All of them are in the [icon browser](https://lyra.liquid-js.io/icons/browse-icons.md).
 
 ```sh
 npm i @liquid-js/lyr-icons
@@ -40222,7 +40222,7 @@ registerSvgPack('social-networks', {
 A pack's `createIcon` parameter makes icons of its markup some other way, e.g. wrapping it in an `<svg>` of the pack's
 own, as Lyra's pack does; `registerSvgIcons` then adds markup the same way.
 
-`iconStyle` and `selectedIconStyle` (see [Component Defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md)), and an
+`iconStyle` and `selectedIconStyle` (see [Component Defaults](https://lyra.liquid-js.io/theme/customization/component-defaults.md)), and an
 `nb-icon`'s own `iconStyle` input for one icon, find an icon's other style by Lyra's names, `star` and `star-outline`.
 A pack that names its styles otherwise gives its own `styledName`, to `provideNbSvgIcons` or `registerSvgPack`,
 `registerFontPack` too; an SVG pack's icon changes style where the pack has the name, a font pack's always:
@@ -40272,10 +40272,10 @@ iconLibraries.registerFontPack('material-icons', { ligature: true });
 
 ## Related Articles
 
--   [Icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md)
--   [NbIconComponent](https://liquid-js.github.io/lyra/components/more/icon.md)
+-   [Icon browser](https://lyra.liquid-js.io/icons/browse-icons.md)
+-   [NbIconComponent](https://lyra.liquid-js.io/components/more/icon.md)
 
-This page on the web: https://liquid-js.github.io/lyra/icons/register-icon-packs/
+This page on the web: https://lyra.liquid-js.io/icons/register-icon-packs/
 
 ---
 
@@ -40287,9 +40287,9 @@ The editor starts from one of Lyra's themes and changes its colours (the primary
 
 It gives the theme as a Sass theme to register and as plain CSS, the component defaults it uses as TypeScript, a Google Fonts link for its fonts, and a script that gives it to the design kit in Sketch.
 
-To write a theme by hand instead, see [Create custom theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md), [Enable customizable theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md) and [Component defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md).
+To write a theme by hand instead, see [Create custom theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md), [Enable customizable theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md) and [Component defaults](https://lyra.liquid-js.io/theme/customization/component-defaults.md).
 
-This page on the web: https://liquid-js.github.io/lyra/theme/theme-editor/
+This page on the web: https://lyra.liquid-js.io/theme/theme-editor/
 
 ---
 
@@ -40326,17 +40326,17 @@ Themes inherit from one another: `cosmic` and `material-dark` are built on `dark
 
 ## Your own theme
 
-The [theme editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) builds a theme from a few choices, such as status colours, fonts, corners and
+The [theme editor](https://lyra.liquid-js.io/theme/theme-editor.md) builds a theme from a few choices, such as status colours, fonts, corners and
 component defaults, previews it on real screens, and gives it back as Sass, CSS variables or component defaults.
 
 * * *
 
 ## Related Articles
 
--   [Design System Rules](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Design System Rules](https://lyra.liquid-js.io/theme/design-system/design-system-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/design-system/design-system-intro/
+This page on the web: https://lyra.liquid-js.io/theme/design-system/design-system-intro/
 
 ---
 
@@ -40345,7 +40345,7 @@ This page on the web: https://liquid-js.github.io/lyra/theme/design-system/desig
 In Lyra's design system a **theme** is a set of semantic variables, and the connections between them, that describe
 the application's look & feel. Components read the variables, not fixed values, so a theme changes the look without
 changing the components' styles, a new theme is a short list of differences from its parent, and themes switch at run
-time without a page reload, as [CSS custom properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md).
+time without a page reload, as [CSS custom properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md).
 
 * * *
 
@@ -40442,7 +40442,7 @@ accordions, menu, etc), the alternative ones by a few (tooltips), and the status
 components.
 
 In your own styles, use them as CSS properties, e.g. `background-color: var(--background-basic-color-2)` or
-`border-color: var(--border-danger-color-1)`; see [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md).
+`border-color: var(--border-danger-color-1)`; see [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md).
 
 Basic backgrounds and borders:
 
@@ -40549,8 +40549,8 @@ text line height, its padding and its border, which is 24, 32, 40, 48 and 56px f
 themes. Each control is at least that tall, with its content in the middle, so controls of one size line up beside each
 other. Bigger text, from the text styles or the browser's text size, makes them all taller together, and a line height
 set on single elements, e.g. by a reading tool, doesn't pull them apart. The heights and the insets below are listed
-with the theme variables of [Button](https://liquid-js.github.io/lyra/components/forms/button.md),
-[Input](https://liquid-js.github.io/lyra/components/forms/input.md) and [Select](https://liquid-js.github.io/lyra/components/forms/select.md). To make the controls taller or
+with the theme variables of [Button](https://lyra.liquid-js.io/components/forms/button.md),
+[Input](https://lyra.liquid-js.io/components/forms/input.md) and [Select](https://lyra.liquid-js.io/components/forms/select.md). To make the controls taller or
 shorter, set the heights:
 
 ```scss
@@ -40639,18 +40639,18 @@ Set the new names: an old name set as a CSS variable in a part of the page, e.g.
 `$nb-renamed-variables` in `@liquid-js/lyr-core/styles/theming`.
 
 The current items' `active` class and `nb-tab`'s `active` input are `selected` too, the old ones deprecated alike; see
-[Override Component Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-styles.md).
+[Override Component Styles](https://lyra.liquid-js.io/theme/customization/override-component-styles.md).
 
 * * *
 
 ## Related Articles
 
--   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md)
--   [Dark Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme.md)
+-   [Enable Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md)
+-   [Dark Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/dark-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/design-system/design-system-theme/
+This page on the web: https://lyra.liquid-js.io/theme/design-system/design-system-theme/
 
 ---
 
@@ -40737,7 +40737,7 @@ In CSS, read them as custom properties, e.g. the display style:
 
 ## Customize Typography styles
 
-Every text style and colour is a [theme](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md) variable, so a custom theme changes
+Every text style and colour is a [theme](https://lyra.liquid-js.io/theme/design-system/design-system-theme.md) variable, so a custom theme changes
 them, e.g. the caption style:
 
 ```scss
@@ -40747,7 +40747,7 @@ text-caption-font-weight: 400,
 text-caption-line-height: 1rem,
 ```
 
-The typography variables are listed on the [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md) page.
+The typography variables are listed on the [Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md) page.
 
 ### Which components use which style
 
@@ -40781,12 +40781,12 @@ whole interface smaller or larger, spacing too, change the root font size, as Ly
 
 ## Related Articles
 
--   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md)
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
+-   [Enable Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/design-system/typography/
+This page on the web: https://lyra.liquid-js.io/theme/design-system/typography/
 
 ---
 
@@ -40838,8 +40838,8 @@ $nb-themes: nb-register-theme(
 );
 ```
 
-A status colour is its nine shades. The [theme editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) makes them from a brand colour, as
-`nb-status-palette` does in Sass (see [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)), or set them
+A status colour is its nine shades. The [theme editor](https://lyra.liquid-js.io/theme/theme-editor.md) makes them from a brand colour, as
+`nb-status-palette` does in Sass (see [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)), or set them
 yourself, e.g. a violet primary:
 
 ```scss
@@ -40923,11 +40923,11 @@ To write the base rules apart from the components' styles, e.g. in another file,
 
 ## Related Articles
 
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Multiple Runtime Themes](https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme/
+This page on the web: https://lyra.liquid-js.io/theme/customization/enable-customizable-theme/
 
 ---
 
@@ -40941,7 +40941,7 @@ The `nb-theme` Sass function gives a theme variable as its CSS custom property: 
 ## Import Theme
 
 In your `*.component.scss`, use Lyra's theming by its package name, which works from any folder. The themes your
-`themes.scss` registers in [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md) aren't needed here:
+`themes.scss` registers in [Enable Customizable Theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md) aren't needed here:
 `nb-theme()` only names the variable, and each theme sets its values.
 
 ```scss
@@ -40960,7 +40960,7 @@ In your `*.component.scss`, use Lyra's theming by its package name, which works 
 }
 ```
 
-The variables are listed under [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md).
+The variables are listed under [Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md).
 
 * * *
 
@@ -40980,8 +40980,8 @@ body {
 
 ## Multiple Runtime Themes
 
-The styles read [CSS custom properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md), so with
-[Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md) they follow whichever theme is active,
+The styles read [CSS custom properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md), so with
+[Multiple Runtime Themes](https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes.md) they follow whichever theme is active,
 with nothing more to do. `nb-install-component` puts its content in the component's `:host`:
 
 ```scss
@@ -40994,12 +40994,12 @@ with nothing more to do. `nb-install-component` puts its content in the componen
 
 ## Related Articles
 
--   [Style Other Elements](https://liquid-js.github.io/lyra/theme/customization/style-other-elements.md)
--   [Design System Theme](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md)
--   [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Style Other Elements](https://lyra.liquid-js.io/theme/customization/style-other-elements.md)
+-   [Design System Theme](https://lyra.liquid-js.io/theme/design-system/design-system-theme.md)
+-   [Enable Customizable Theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/use-theme-variables/
+This page on the web: https://lyra.liquid-js.io/theme/customization/use-theme-variables/
 
 ---
 
@@ -41007,13 +41007,13 @@ This page on the web: https://liquid-js.github.io/lyra/theme/customization/use-t
 
 A third-party component, or markup of your own, can look like the Lyra components around it: `nb-button()`,
 `nb-input()` and `nb-panel()` give any element the look of a Lyra button, field or panel. Like Lyra's components,
-they read the theme's [CSS custom properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md), so the element follows
-the active theme, also when it [changes at run time](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md).
+they read the theme's [CSS custom properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md), so the element follows
+the active theme, also when it [changes at run time](https://lyra.liquid-js.io/theme/customization/changing-theme.md).
 
 <div class="note note-info section-end">
   <div class="note-title">Setup Required</div>
   <div class="note-body">
-    This guide assumes you already enabled <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Theme Customization</a>.
+    This guide assumes you already enabled <a href="https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md">Theme Customization</a>.
   </div>
 </div>
 
@@ -41104,28 +41104,28 @@ marks it another way, name that with `$disabled`, a selector appended to the ele
 
 ## Related Articles
 
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
--   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
--   [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
+-   [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md)
+-   [Enable Customizable Theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/style-other-elements/
+This page on the web: https://lyra.liquid-js.io/theme/customization/style-other-elements/
 
 ---
 
 # Create Custom Theme
 
-A custom theme is registered like the changes in [Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md),
+A custom theme is registered like the changes in [Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md),
 under a name of its own and on top of a parent theme, so it only lists what differs.
 
 <div class="note note-info section-end">
   <div class="note-title">Setup Required</div>
   <div class="note-body">
-    This guide assumes you already enabled <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
-    and reviewed <a href="https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
+    This guide assumes you already enabled <a href="https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
+    and reviewed <a href="https://lyra.liquid-js.io/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
   </div>
 </div>
 
-The [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) builds one interactively: pick a base theme, colours, fonts, corner radius
+The [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md) builds one interactively: pick a base theme, colours, fonts, corner radius
 and text size, see them on components, and copy the result. This guide does the same by hand, for an `aquamarine`
 theme with a violet primary colour.
 
@@ -41241,7 +41241,7 @@ text-disabled-color: color-basic-600,
 
 Lastly, replace the primary blue with violet. `nb-status-palette` makes the shades from the 500 shade:
 `color-primary-100` to `-900`, and the transparent `color-primary-transparent-100` to `-600` (the
-[theme editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) does the same from a brand colour). Merge them into the theme:
+[theme editor](https://lyra.liquid-js.io/theme/theme-editor.md) does the same from a brand colour). Merge them into the theme:
 
 ```scss
 @use 'sass:map';
@@ -41299,7 +41299,7 @@ color-primary-900: #29157a,
 ```
 
 A status's text, `text-primary-color` and the others, is the status's own colour, so a light colour may read poorly
-on the backgrounds. The [theme editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) says by each colour how its text reads and offers the shade
+on the backgrounds. The [theme editor](https://lyra.liquid-js.io/theme/theme-editor.md) says by each colour how its text reads and offers the shade
 that reaches a 3:1 contrast on backgrounds 1 to 3, or 4.5:1 (WCAG AA for small text) when you tick that; taking it sets
 `text-<status>-color` and its hovered, focused and pressed variants, and nothing else. The same goes for the hint text
 and the basic colour. It also notes a status colour on which the control text, as a filled button's, reads under the
@@ -41310,7 +41310,7 @@ The result:
 ![image](assets/images/articles/design-system/aquamarine-theme.png)
 
 The rest of the theme variables change the same way; they are listed under
-[Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md).
+[Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md).
 
 A theme can add variables of its own, for an app's own styles. The build warns of a variable the parent theme doesn't
 have, or a value naming one, where Lyra's variables start the same way, as `button-filled-primary-background-colour`,
@@ -41321,11 +41321,11 @@ map stops the build with Sass's `Duplicate key.` error, whose excerpt shows both
 
 ## Related Articles
 
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
--   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
+-   [Enable Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/create-custom-theme/
+This page on the web: https://lyra.liquid-js.io/theme/customization/create-custom-theme/
 
 ---
 
@@ -41445,7 +41445,7 @@ Icons with one drawing, like the chevrons, stay as they are. Without an `iconSty
 draw the item that's selected. An item's own `selectedIcon` shows as named instead.
 
 A pack that names its styles otherwise, e.g. Fluent's `home_20_regular` and `home_20_filled`, gives a `styledName`
-with its parameters, so both styles find its icons (see [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md)).
+with its parameters, so both styles find its icons (see [Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md)).
 
 * * *
 
@@ -41459,7 +41459,7 @@ over each platform's established ones:
 provideNbComponentDefaults({ keys: { actions: { redo: { windows: 'Mod+Shift+Z' } } } });
 ```
 
-See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md).
+See [Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md).
 
 * * *
 
@@ -41476,9 +41476,9 @@ Defaults provided by a component apply inside it, over the app's, type by type. 
 export class OrdersComponent {}
 ```
 
-The [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) previews the defaults with your theme.
+The [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md) previews the defaults with your theme.
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/component-defaults/
+This page on the web: https://lyra.liquid-js.io/theme/customization/component-defaults/
 
 ---
 
@@ -41487,10 +41487,10 @@ This page on the web: https://liquid-js.github.io/lyra/theme/customization/compo
 Most changes to a component's look need no CSS of your own. Reach for them in this order:
 
 1.  **Inputs and defaults**: `appearance`, `status`, `size`, `shape`, `fullWidth` and the like on the component, or for
-    the whole app with [Component Defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md).
+    the whole app with [Component Defaults](https://lyra.liquid-js.io/theme/customization/component-defaults.md).
 2.  **Theme variables**: every colour, size, padding, corner and font a component draws with is a variable, listed on
     its page's Theme tab with its default and what it follows. Set them in your
-    [theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md) for the whole app.
+    [theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md) for the whole app.
 3.  **CSS custom properties on an element**: the same variables, set in CSS on a part of the page, change the
     components inside it alone, with no selector to win against:
 
@@ -41504,7 +41504,7 @@ Most changes to a component's look need no CSS of your own. Reach for them in th
     Set the variable the component reads, e.g. `--menu-item-padding`, not one it follows, e.g. `--border-radius`: a
     variable that follows another is worked out where the theme sets it, on the `body`, so changing the other one
     lower down doesn't reach it. Change the one it follows on the theme's class, as
-    [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md) does, to change both everywhere.
+    [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md) does, to change both everywhere.
 4.  **CSS rules**, for what no variable covers, as below.
 
 * * *
@@ -41724,12 +41724,12 @@ div.main-container
 
 ## Related Articles
 
--   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Component Defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md)
--   [Style Other Elements](https://liquid-js.github.io/lyra/theme/customization/style-other-elements.md)
+-   [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Component Defaults](https://lyra.liquid-js.io/theme/customization/component-defaults.md)
+-   [Style Other Elements](https://lyra.liquid-js.io/theme/customization/style-other-elements.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/override-component-styles/
+This page on the web: https://lyra.liquid-js.io/theme/customization/override-component-styles/
 
 ---
 
@@ -41783,7 +41783,7 @@ A variable can be set anywhere CSS can, and everything that refers to it follows
 ```
 
 Variables that refer to other ones follow them too: the semi-round shapes above are three times `--border-radius`, so
-they round off with it. The [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) works this way, and exports a theme's changes as CSS.
+they round off with it. The [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md) works this way, and exports a theme's changes as CSS.
 
 Give a length its unit, even a zero: `--toggle-border-width: 0px`, not `0`. Components work out sizes from these
 variables in `calc()`, where a bare `0` is a number rather than a length, so the whole rule stops applying, e.g. a
@@ -41828,12 +41828,12 @@ without sliding; colour changes stay. The app's own animations follow the user's
 
 ## Related Articles
 
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
--   [Override Component Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-styles.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
+-   [Override Component Styles](https://lyra.liquid-js.io/theme/customization/override-component-styles.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Multiple Runtime Themes](https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/css-custom-properties/
+This page on the web: https://lyra.liquid-js.io/theme/customization/css-custom-properties/
 
 ---
 
@@ -41844,8 +41844,8 @@ Several themes in one app, switched at run time.
 <div class="note note-info section-end">
   <div class="note-title">Setup Required</div>
   <div class="note-body">
-    This guide assumes you already enabled <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
-    and reviewed <a href="https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
+    This guide assumes you already enabled <a href="https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
+    and reviewed <a href="https://lyra.liquid-js.io/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
   </div>
 </div>
 
@@ -41881,18 +41881,18 @@ $nb-themes: nb-register-theme(
 );
 ```
 
-Each theme's variables are written on its `.nb-theme-<name>` class, and [Change Theme in Runtime](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md)
+Each theme's variables are written on its `.nb-theme-<name>` class, and [Change Theme in Runtime](https://lyra.liquid-js.io/theme/customization/changing-theme.md)
 switches between them.
 
 * * *
 
 ## Related Articles
 
--   [Change Theme in Runtime](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md)
--   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Change Theme in Runtime](https://lyra.liquid-js.io/theme/customization/changing-theme.md)
+-   [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes/
+This page on the web: https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes/
 
 ---
 
@@ -41981,10 +41981,10 @@ The current theme is also a signal, `themeService.theme()`, which templates, `co
 
 ## Related Articles
 
--   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Enable Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/changing-theme/
+This page on the web: https://lyra.liquid-js.io/theme/customization/changing-theme/
 
 ---
 
@@ -42446,7 +42446,7 @@ This page on the web: https://liquid-js.github.io/lyra/theme/customization/chang
 - `divider-style`: `solid`
 - `divider-width`: `1px`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/default-theme/
 
 ---
 
@@ -42917,7 +42917,7 @@ This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/def
 - `button-group-filled-button-basic-text-color`: `#2e3a59`, following `color-basic-700`
 - `skeleton-highlight-color`: `rgba(255, 255, 255, 0.09)`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/dark-theme/
 
 ---
 
@@ -43388,7 +43388,7 @@ This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/dar
 - `button-group-filled-button-basic-text-color`: `#6a6a94`, following `color-basic-700`
 - `skeleton-highlight-color`: `rgba(255, 255, 255, 0.09)`, following `skeleton-highlight-color`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/cosmic-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/cosmic-theme/
 
 ---
 
@@ -43865,7 +43865,7 @@ This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/cos
 - `alert-shadow`: `none`
 - `accordion-shadow`: `none`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/corporate-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/corporate-theme/
 
 ---
 
@@ -44415,7 +44415,7 @@ This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/cor
 - `select-outline-control-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
 - `select-outline-control-disabled-background-color`: `rgba(0, 0, 0, 0)`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/material-light-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/material-light-theme/
 
 ---
 
@@ -44974,7 +44974,7 @@ This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/mat
 - `select-outline-control-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
 - `select-outline-control-disabled-background-color`: `rgba(0, 0, 0, 0)`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/material-dark-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/material-dark-theme/
 
 ---
 
@@ -45013,7 +45013,7 @@ restored; `nb-theme-select` and `nb-content-size-switcher` offer them.
 - `setThemePreference(preference: string): void` — Shows a theme by the user's choice, or with `system` the one that fits the system's preferences, and keeps it.
 - `systemTheme(): string` — The declared theme that fits the system's colour scheme and contrast: a high-contrast theme only when more contrast is asked for; the starting theme without declared themes.
 
-This page on the web: https://liquid-js.github.io/lyra/theme/services/themeservice/
+This page on the web: https://lyra.liquid-js.io/theme/services/themeservice/
 
 ---
 
@@ -45033,7 +45033,7 @@ otherwise.
 - `getByName(name: string): NbMediaBreakpoint` — The breakpoint with the name; `unknown`, with width `NaN`, when there's none.
 - `getByWidth(width: number): NbMediaBreakpoint` — The breakpoint the width falls in; `unknown`, keeping the width, when none does or there's no width.
 
-This page on the web: https://liquid-js.github.io/lyra/theme/services/mediabreakpoints/
+This page on the web: https://lyra.liquid-js.io/theme/services/mediabreakpoints/
 
 ---
 
@@ -45052,7 +45052,7 @@ merged over the built-in one.
 - `has(themeName: string): boolean`
 - `register(config: NbJSThemeOptions, themeName: string, baseTheme: string): void` — Registers a theme's variables over its base theme's, when the base is registered, replacing a theme of the same name.
 
-This page on the web: https://liquid-js.github.io/lyra/theme/services/jsthemesregistry/
+This page on the web: https://lyra.liquid-js.io/theme/services/jsthemesregistry/
 
 ---
 
@@ -45286,7 +45286,7 @@ when the options, the toolbar, the texts or `autoDirection` change, keeping the 
 - `setDisabledState(disabled: boolean): void`
 - `writeValue(value: string | null): void`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/markdown-editor/
+This page on the web: https://lyra.liquid-js.io/extras/components/markdown-editor/
 
 ---
 
@@ -45318,7 +45318,7 @@ export class MarkdownViewerShowcaseComponent {
     readonly markdown = [
         '## Getting started',
         '',
-        'Install the packages, then import the components you use. Links like https://liquid-js.github.io/lyra/ and',
+        'Install the packages, then import the components you use. Links like https://lyra.liquid-js.io/ and',
         '`inline code` take the theme\'s colours.',
         '',
         '> The markdown renders on the server too.[^server]',
@@ -45649,7 +45649,7 @@ readonly processor = unified().use(remarkParse).use(remarkGfm).freeze();
 
 - `tree`: `Signal<Root>` — The markdown's syntax tree, as its templates render it.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/markdown-viewer/
+This page on the web: https://lyra.liquid-js.io/extras/components/markdown-viewer/
 
 ---
 
@@ -46048,7 +46048,7 @@ Validates a phone number in template-driven forms, as `nbPhoneNumberValidator` d
 - `registerOnValidatorChange(fn: () => void): void`
 - `validate(control: AbstractControl): ValidationErrors | null`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/phone-input/
+This page on the web: https://lyra.liquid-js.io/extras/components/phone-input/
 
 ---
 
@@ -46321,7 +46321,7 @@ It works on text, search, URL, phone and password inputs.
 - `validate(): ValidationErrors | null` — The parse error of text that doesn't fill the mask.
 - `writeValue(value: string | number | null): void`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/input-mask/
+This page on the web: https://lyra.liquid-js.io/extras/components/input-mask/
 
 ---
 
@@ -46652,7 +46652,7 @@ provideNbTexts({ colorPicker: { clear: 'Remove the color', ok: 'Apply' } })
 - `color-picker-divider-color`: `#edf1f7`, following `divider-color`
 - `color-picker-format-arrow-color`: `#8f9bb3`, following `text-hint-color`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/color-picker/
+This page on the web: https://lyra.liquid-js.io/extras/components/color-picker/
 
 ---
 
@@ -46663,7 +46663,7 @@ This page on the web: https://liquid-js.github.io/lyra/extras/components/color-p
 Shows `data` as a QR code, e.g. a link to open on a phone:
 
 ```html
-<nb-qr-code data="https://liquid-js.github.io/lyra/" />
+<nb-qr-code data="https://lyra.liquid-js.io/" />
 ```
 
 ### Example: Showcase
@@ -46689,7 +46689,7 @@ export class QrCodeShowcaseComponent {}
 ```html
 <nb-card>
     <nb-card-body class="scan">
-        <nb-qr-code data="https://liquid-js.github.io/lyra/"
+        <nb-qr-code data="https://lyra.liquid-js.io/"
             aria-label="Lyra documentation" />
         <p>Scan the code to open the documentation on your phone.</p>
     </nb-card-body>
@@ -46818,7 +46818,7 @@ drawn again when its size or the theme changes.
 
 - `download({ name = 'qr-code', extension = 'svg' }: NbQrCodeDownload): Promise<void>` — Saves the code as a file, in the colours it shows with.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/qr-code/
+This page on the web: https://lyra.liquid-js.io/extras/components/qr-code/
 
 ---
 
@@ -47118,7 +47118,7 @@ their controls take Lyra's texts.
 - `toggleMuted(): void` — Mutes, or unmutes and brings the volume back when it was all the way down.
 - `togglePlay(): void` — Plays, or pauses when it's playing.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/video-audio/
+This page on the web: https://lyra.liquid-js.io/extras/components/video-audio/
 
 ---
 
@@ -47547,7 +47547,7 @@ too.
 - `plugins`: `Plugin<"pie" | "doughnut", AnyObject>[]` — chart.js plugins of this chart only, e.g. one that writes the total in a doughnut's middle.
 - `slices`: `ReadonlyArray<NbChartSlice>` — The slices: each a label and a value.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/chart/
+This page on the web: https://lyra.liquid-js.io/extras/components/chart/
 
 ---
 
@@ -47573,7 +47573,7 @@ The Auth module is a pluggable authentication layer: UI components (login, regis
 -   Password Recover
 -   Password Reset
 
-Use the built-in components or [create your own](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md).
+Use the built-in components or [create your own](https://lyra.liquid-js.io/extras/auth/custom-auth-components.md).
 
 * * *
 
@@ -47597,9 +47597,9 @@ Use the built-in components or [create your own](https://liquid-js.github.io/lyr
 
 ## Related Articles
 
--   Auth Module [Installation](https://liquid-js.github.io/lyra/extras/auth/installation.md)
+-   Auth Module [Installation](https://lyra.liquid-js.io/extras/auth/installation.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/introduction/
+This page on the web: https://lyra.liquid-js.io/extras/auth/introduction/
 
 ---
 
@@ -47607,7 +47607,7 @@ This page on the web: https://liquid-js.github.io/lyra/extras/auth/introduction/
 
 ## Install the module
 
-The built-in Auth components need [Lyra Core](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md); the strategies and services alone don't.
+The built-in Auth components need [Lyra Core](https://lyra.liquid-js.io/docs/guides/install-lyra.md); the strategies and services alone don't.
 
 ```bash
 npm i @liquid-js/lyr-auth
@@ -47660,7 +47660,7 @@ bootstrapApplication(AppComponent, {
 
 An app bootstrapped with an NgModule adds `provideNbAuth()` to its root module's `providers`.
 
-`forms` configures the Auth components; it's empty here and covered in [Configuring UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md).
+`forms` configures the Auth components; it's empty here and covered in [Configuring UI](https://lyra.liquid-js.io/extras/auth/configuring-ui.md).
 
 * * *
 
@@ -47727,7 +47727,7 @@ With a prebuilt theme, add the matching prebuilt Auth styles after it in `angula
 ],
 ```
 
-With a [customizable theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md), include the Auth styles in your `styles.scss`:
+With a [customizable theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md), include the Auth styles in your `styles.scss`:
 
 ```scss
 // ...
@@ -47745,11 +47745,11 @@ Now <http://localhost:4200/auth/login> shows the login form.
 
 ## Related Articles
 
--   [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md)
--   Adjusting [Auth Components UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
--   [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md)
+-   [Configuring a Strategy](https://lyra.liquid-js.io/extras/auth/configuring-a-strategy.md)
+-   Adjusting [Auth Components UI](https://lyra.liquid-js.io/extras/auth/configuring-ui.md)
+-   [Custom Auth Components](https://lyra.liquid-js.io/extras/auth/custom-auth-components.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/installation/
+This page on the web: https://lyra.liquid-js.io/extras/auth/installation/
 
 ---
 
@@ -47759,8 +47759,8 @@ An `Auth Strategy` holds the logic of one authentication flow (email/password, O
 talks to the backend and hands the result back to the UI layer. Three come out of the box:
 
 -   `NbDummyAuthStrategy` - simulates backend responses, for testing and while the API is in development;
--   `NbPasswordAuthStrategy` - email/password authentication, see [NbPasswordAuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nbpasswordauthstrategy.md);
--   `NbOAuth2AuthStrategy` - sign-in with an OAuth2 provider, see [NbOAuth2AuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md).
+-   `NbPasswordAuthStrategy` - email/password authentication, see [NbPasswordAuthStrategy](https://lyra.liquid-js.io/extras/auth/nbpasswordauthstrategy.md);
+-   `NbOAuth2AuthStrategy` - sign-in with an OAuth2 provider, see [NbOAuth2AuthStrategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md).
 
 Each has defaults for every option; what you pass to `setup` is merged over them.
 
@@ -47875,10 +47875,10 @@ By default `resetPass` is a `PUT` and `logout` a `DELETE`; an API that accepts o
 
 ## Related Articles
 
--   Adjusting [Auth Components UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
+-   Adjusting [Auth Components UI](https://lyra.liquid-js.io/extras/auth/configuring-ui.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy/
+This page on the web: https://lyra.liquid-js.io/extras/auth/configuring-a-strategy/
 
 ---
 
@@ -48066,23 +48066,23 @@ The settings are merged over the defaults, so only the changed keys are needed.
 
 ## Where to next
 
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
--   [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
+-   [Custom Auth Components](https://lyra.liquid-js.io/extras/auth/custom-auth-components.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-ui/
+This page on the web: https://lyra.liquid-js.io/extras/auth/configuring-ui/
 
 ---
 
 # Custom Auth Components
 
-When the [settings of the Auth components](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md) aren't enough, make components of your own.
+When the [settings of the Auth components](https://lyra.liquid-js.io/extras/auth/configuring-ui.md) aren't enough, make components of your own.
 The UI is decoupled from the Auth logic, so a custom component keeps the strategies and services and changes only
 the look.
 
 <div class="note note-info">
   <div class="note-title">Note</div>
   <div class="note-body">
-    This article assumes an app set up as in the <a href="https://liquid-js.github.io/lyra/extras/auth/installation.md">Auth Installation guide</a>: a strategy in <code>app.config.ts</code> and routes to the built-in components in <code>app.routes.ts</code>.
+    This article assumes an app set up as in the <a href="https://lyra.liquid-js.io/extras/auth/installation.md">Auth Installation guide</a>: a strategy in <code>app.config.ts</code> and routes to the built-in components in <code>app.routes.ts</code>.
   </div>
 </div>
 
@@ -48225,10 +48225,10 @@ and in the playground: [custom auth components example](/example/smart-home).
 
 ## Related Articles
 
--   [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md)
--   Configuring [Auth Components](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
+-   [Configuring a Strategy](https://lyra.liquid-js.io/extras/auth/configuring-a-strategy.md)
+-   Configuring [Auth Components](https://lyra.liquid-js.io/extras/auth/configuring-ui.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/custom-auth-components/
+This page on the web: https://lyra.liquid-js.io/extras/auth/custom-auth-components/
 
 ---
 
@@ -48287,10 +48287,10 @@ provideNbAuth({
 
 ## Related Articles
 
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
--   [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
+-   [Custom Auth Components](https://lyra.liquid-js.io/extras/auth/custom-auth-components.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/redirect-after-login/
+This page on the web: https://lyra.liquid-js.io/extras/auth/redirect-after-login/
 
 ---
 
@@ -48422,10 +48422,10 @@ export class HeaderComponent {
 
 ## Related Articles
 
--   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
--   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
+-   [NbAuthService](https://lyra.liquid-js.io/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://lyra.liquid-js.io/extras/auth/nbtokenservice.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/getting-user-token/
+This page on the web: https://lyra.liquid-js.io/extras/auth/getting-user-token/
 
 ---
 
@@ -48533,10 +48533,10 @@ export const authGuard: CanActivateFn = () => {
 
 ## Related Articles
 
--   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
--   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
+-   [NbAuthService](https://lyra.liquid-js.io/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://lyra.liquid-js.io/extras/auth/nbtokenservice.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/protecting-application-routes/
+This page on the web: https://lyra.liquid-js.io/extras/auth/protecting-application-routes/
 
 ---
 
@@ -48735,19 +48735,19 @@ placeholder.
 
 ## Related Articles
 
--   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
--   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
--   [NbOAuth2AuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md)
+-   [NbAuthService](https://lyra.liquid-js.io/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://lyra.liquid-js.io/extras/auth/nbtokenservice.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
+-   [NbOAuth2AuthStrategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-google-oauth2/
+This page on the web: https://lyra.liquid-js.io/extras/auth/configuring-google-oauth2/
 
 ---
 
 # Configuring Azure OAuth2 with Lyra Auth
 
 `NbOAuth2AuthStrategy` signs in with OAuth2 providers such as Azure, with no backend of your own: see
-[Configuring Google OAuth2](https://liquid-js.github.io/lyra/extras/auth/configuring-google-oauth2.md) for the steps, which are the same.
+[Configuring Google OAuth2](https://lyra.liquid-js.io/extras/auth/configuring-google-oauth2.md) for the steps, which are the same.
 
 ## Complete example
 
@@ -48759,19 +48759,19 @@ policy in place of the placeholders.
 
 ## Related Articles
 
--   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
--   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
--   [NbOAuth2AuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md)
+-   [NbAuthService](https://lyra.liquid-js.io/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://lyra.liquid-js.io/extras/auth/nbtokenservice.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
+-   [NbOAuth2AuthStrategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-azure-oauth2/
+This page on the web: https://lyra.liquid-js.io/extras/auth/configuring-azure-oauth2/
 
 ---
 
 # Backend Auth Endpoints
 
 The endpoints `NbPasswordAuthStrategy` calls by default, under its `baseEndpoint` of `/api/auth/`. Each action's
-endpoint, HTTP method and the keys of the response are [settings of the strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md),
+endpoint, HTTP method and the keys of the response are [settings of the strategy](https://lyra.liquid-js.io/extras/auth/configuring-a-strategy.md),
 so an existing API can be matched instead.
 
 The token is read from the `data.token` key of a response, messages from `data.messages` and errors from
@@ -48882,7 +48882,7 @@ More on backend implementation:
 -   <https://github.com/jaredhanson/passport>
 -   <https://docs.nestjs.com/techniques/authentication>
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/backend-api-endpoints/
+This page on the web: https://lyra.liquid-js.io/extras/auth/backend-api-endpoints/
 
 ---
 
@@ -49077,7 +49077,7 @@ and in the playground:
 -   [Firebase password example](/example/firebase/password-showcase)
 -   [Firebase social authentication providers example](/example/firebase/social-auth-showcase)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/firebase-authentication/
+This page on the web: https://lyra.liquid-js.io/extras/auth/firebase-authentication/
 
 ---
 
@@ -49103,7 +49103,7 @@ go through it rather than a strategy.
 - `requestPassword(strategyName: string, data: unknown): Observable<NbAuthResult>` — Asks the strategy to send the password reset instructions, e.g. to the email in `data`.
 - `resetPassword(strategyName: string, data: unknown): Observable<NbAuthResult>` — Sets a new password with the strategy, from `data`, e.g. the reset password form's.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbauthservice/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbauthservice/
 
 ---
 
@@ -49241,7 +49241,7 @@ export class NbPasswordAuthStrategyOptions extends NbAuthStrategyOptions {
 - `setOptions(options: NbAuthDeepPartial<NbPasswordAuthStrategyOptions>): void` — Sets the options the strategy works with, over its defaults; they can be partial.
 - `static setup(options: NbPasswordAuthStrategyOptions): [NbAuthStrategyClass, NbPasswordAuthStrategyOptions]`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbpasswordauthstrategy/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbpasswordauthstrategy/
 
 ---
 
@@ -49371,7 +49371,7 @@ App.addListener('appUrlOpen', ({ url }) => {
 - `setOptions(options: NbAuthDeepPartial<NbOAuth2AuthStrategyOptions>): void` — Sets the options the strategy works with, over its defaults; they can be partial.
 - `static setup(options: NbOAuth2AuthStrategyOptions): [NbAuthStrategyClass, NbOAuth2AuthStrategyOptions]`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy/
 
 ---
 
@@ -49409,7 +49409,7 @@ export class NbDummyAuthStrategyOptions extends NbAuthStrategyOptions {
 - `setOptions(options: NbAuthDeepPartial<NbDummyAuthStrategyOptions>): void` — Sets the options the strategy works with, over its defaults; they can be partial.
 - `static setup(options: NbDummyAuthStrategyOptions): [NbAuthStrategyClass, NbDummyAuthStrategyOptions]`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbdummyauthstrategy/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbdummyauthstrategy/
 
 ---
 
@@ -49455,7 +49455,7 @@ A JWT: its payload is decoded, it's created at its `iat` claim, and it's valid u
 - `isValid(): boolean` — Whether the token isn't empty and hasn't expired.
 - `toString(): string` — The token as text, for the storage; empty without one.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbtokenservice/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbtokenservice/
 
 ---
 
@@ -49473,7 +49473,7 @@ new, refreshed or cleared token reaches them all.
 - `get(): NbAuthToken` — The stored token, the session's over the remembered one; an empty token of the fallback class without one.
 - `set(token: NbAuthToken, options: NbTokenStorageOptions): void` — Keeps the token: in `localStorage` when it's remembered, in `sessionStorage`, shared with the other tabs, when it isn't.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbtokenlocalstorage/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbtokenlocalstorage/
 
 ---
 
@@ -49502,9 +49502,9 @@ resources, and lets the app show and hide accordingly.
 
 ## Related Articles
 
--   Security Module [Installation](https://liquid-js.github.io/lyra/extras/security/installation.md)
+-   Security Module [Installation](https://lyra.liquid-js.io/extras/security/installation.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/introduction/
+This page on the web: https://lyra.liquid-js.io/extras/security/introduction/
 
 ---
 
@@ -49540,9 +49540,9 @@ Components that use the `*nbIsGranted` directive import `NbIsGrantedDirective`.
 
 ## Related Articles
 
--   Roles & Permissions [Configuration & Usage](https://liquid-js.github.io/lyra/extras/security/acl-configuration-usage.md)
+-   Roles & Permissions [Configuration & Usage](https://lyra.liquid-js.io/extras/security/acl-configuration-usage.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/installation/
+This page on the web: https://lyra.liquid-js.io/extras/security/installation/
 
 ---
 
@@ -49586,7 +49586,7 @@ Each role lists its permissions with the resources they allow, a string or an ar
 ## Role Configuration
 
 Next, Lyra Security needs the current user's role, from an `NbRoleProvider` whose `getRole` returns an
-`Observable<string>` (or of `string[]`, see [multiple roles](https://liquid-js.github.io/lyra/extras/security/multiple-user-roles.md)). The simplest
+`Observable<string>` (or of `string[]`, see [multiple roles](https://lyra.liquid-js.io/extras/security/multiple-user-roles.md)). The simplest
 provider is a value in the application providers:
 
 ```ts
@@ -49714,7 +49714,7 @@ export class CommentFormComponent {
 `isGranted` follows the role, so the button hides when the authentication changes while the app is in use. It can be
 called from anywhere, including router guards and services.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/acl-configuration-usage/
+This page on the web: https://lyra.liquid-js.io/extras/security/acl-configuration-usage/
 
 ---
 
@@ -49753,7 +49753,7 @@ export const appConfig: ApplicationConfig = {
 
 `isGranted` then returns `true` when at least one of the roles can access the resource.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/multiple-user-roles/
+This page on the web: https://lyra.liquid-js.io/extras/security/multiple-user-roles/
 
 ---
 
@@ -49772,7 +49772,7 @@ permission on every resource.
 - `register(role: string, parent: string, abilities: {[permission: string]: string | string[] | undefined}): void` — Registers a role, replacing one of the same name, with its parent and the resources of each permission.
 - `setAccessControl(list: NbAccessControl): void` — Registers the roles of the list with their parents and abilities, replacing those of the same names.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/nbaclservice/
+This page on the web: https://lyra.liquid-js.io/extras/security/nbaclservice/
 
 ---
 
@@ -49787,4 +49787,4 @@ Checks what the current user may do: their roles, from the `NbRoleProvider` the 
 
 - `isGranted(permission: string, resource: string): Observable<boolean>` — Whether any of the user's roles has the permission on the resource, now and as the roles change.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/nbaccesschecker/
+This page on the web: https://lyra.liquid-js.io/extras/security/nbaccesschecker/

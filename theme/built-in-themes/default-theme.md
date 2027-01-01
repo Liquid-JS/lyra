@@ -456,7 +456,7 @@
 - `divider-style`: `solid`
 - `divider-width`: `1px`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/default-theme/
 
 ## Search
 

@@ -289,7 +289,7 @@ the searches without one, and the events carry the tag of the search they come f
 - `searchInput(term: string, tag: string): void` — Reports the term as it's typed, as the field does.
 - `submitSearch(term: string, tag: string): void` — Submits a term, as Enter in the field does.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/global-search/
+This page on the web: https://lyra.liquid-js.io/components/more/global-search/
 
 ## Search
 

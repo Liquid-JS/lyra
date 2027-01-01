@@ -471,7 +471,7 @@
 - `alert-shadow`: `none`
 - `accordion-shadow`: `none`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/corporate-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/corporate-theme/
 
 ## Search
 

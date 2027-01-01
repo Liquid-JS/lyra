@@ -799,7 +799,7 @@ hides while a search leaves out all its options.
 - `option-group-large-start-padding`: `2.375rem`, following `option-large-padding-inline`
 - `option-group-giant-start-padding`: `2.625rem`, following `option-giant-padding-inline`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/autocomplete/
+This page on the web: https://lyra.liquid-js.io/components/forms/autocomplete/
 
 ## Search
 

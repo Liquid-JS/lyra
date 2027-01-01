@@ -230,7 +230,7 @@ export class ContextMenuItemsComponent {
 Items are `NbMenuItem`s, as in `nb-menu`: e.g. `keys` gives an item a keyboard shortcut, shown at its end as the
 platform writes it, which works while the menu is closed too: for a menu a right click opens, while the host has the
 focus or the menu is open; for one a click opens, in the `nbKeysScope` the host is in, or anywhere on the page. See
-[Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md):
+[Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md):
 
 ```ts
 items = [{ title: 'Copy', keys: { action: 'copy' } }, { title: 'Rename', keys: { action: 'rename' } }];
@@ -529,7 +529,7 @@ The overlay `NbContextMenuDirective` opens: an `nb-menu` of its items.
 - `overlay-leave-animation-timing-function`: `ease-out`
 - `overlay-hidden-transform`: `translateY(-0.25rem)`
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/context-menu/
 
 ## Search
 

@@ -51,7 +51,7 @@ Inputs that set a text, such as the `label` of `nb-breadcrumbs`, and options suc
 The texts, by component, are listed in `NbTexts`; `@liquid-js/lyr-auth` adds `auth` for its pages and
 `authStrategy` for the messages of its strategies.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/localization/
+This page on the web: https://lyra.liquid-js.io/docs/guides/localization/
 
 ## Search
 

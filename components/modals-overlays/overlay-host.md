@@ -103,7 +103,7 @@ nb-card-body {
 
 Dialogs, windows and toasts opened from inside it still show in the layout.
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/overlay-host/
 
 ## Search
 

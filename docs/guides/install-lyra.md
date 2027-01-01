@@ -32,7 +32,7 @@ Something to know before your first build:
 -   Lyra ships no fonts. The default theme uses Inter: load it in your `index.html`, e.g. from Google Fonts, or set your
     own in your theme.
 -   `@angular/localize` is an optional peer dependency: without it, Lyra shows its texts in English. To translate them,
-    add it with `ng add @angular/localize`, as [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md) shows.
+    add it with `ng add @angular/localize`, as [Localization](https://lyra.liquid-js.io/docs/guides/localization.md) shows.
 
 * * *
 
@@ -50,7 +50,7 @@ Lyra's icons are a package of their own:
 npm install --save @liquid-js/lyr-icons
 ```
 
-See [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md), and the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md) for all the icons.
+See [Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md), and the [icon browser](https://lyra.liquid-js.io/icons/browse-icons.md) for all the icons.
 
 Auth and Security are `@liquid-js/lyr-auth` and `@liquid-js/lyr-security`.
 
@@ -115,7 +115,7 @@ with `provideFlagsPath()` from `nxt-flags`, e.g. a CDN's. The markdown viewer's 
 An app bootstrapped with an NgModule adds the same providers to its root module's `providers`, and imports the
 components, directives and pipes it uses into its modules or components, as a standalone component does.
 
-In the same way, `provideNbAuth()` sets up Auth, see [Auth Module](https://liquid-js.github.io/lyra/extras/auth/introduction.md) and its [installation](https://liquid-js.github.io/lyra/extras/auth/installation.md).
+In the same way, `provideNbAuth()` sets up Auth, see [Auth Module](https://lyra.liquid-js.io/extras/auth/introduction.md) and its [installation](https://lyra.liquid-js.io/extras/auth/installation.md).
 
 ### Install Styles
 
@@ -139,20 +139,20 @@ its width with `calc()` instead, or set `box-sizing: border-box` again on what i
 <div class="note note-info">
   <div class="note-title">Customizable Theme Configuration</div>
   <div class="note-body">
-    To change theme variables or switch between several themes at run time, see <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Enabling Customizable Theme</a> and <a href="https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md">Multiple Runtime Themes</a>.
+    To change theme variables or switch between several themes at run time, see <a href="https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md">Enabling Customizable Theme</a> and <a href="https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes.md">Multiple Runtime Themes</a>.
   </div>
 </div>
 
-Now you can [create a Lyra page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md).
+Now you can [create a Lyra page](https://lyra.liquid-js.io/docs/guides/create-lyra-page.md).
 
 * * *
 
 ## Related Articles
 
--   [Create Lyra Page](https://liquid-js.github.io/lyra/docs/guides/create-lyra-page.md)
--   [Lyra UI Components](https://liquid-js.github.io/lyra/components/all-components.md)
+-   [Create Lyra Page](https://lyra.liquid-js.io/docs/guides/create-lyra-page.md)
+-   [Lyra UI Components](https://lyra.liquid-js.io/components/all-components.md)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/install-lyra/
+This page on the web: https://lyra.liquid-js.io/docs/guides/install-lyra/
 
 ## Search
 

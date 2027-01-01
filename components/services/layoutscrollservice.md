@@ -27,7 +27,7 @@ How far the layout is scrolled, in pixels.
 - `x`: `number` — From the left.
 - `y`: `number` — From the top.
 
-This page on the web: https://liquid-js.github.io/lyra/components/services/layoutscrollservice/
+This page on the web: https://lyra.liquid-js.io/components/services/layoutscrollservice/
 
 ## Search
 

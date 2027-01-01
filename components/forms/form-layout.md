@@ -363,7 +363,7 @@ export class FormLayoutListComponent {
 - `form-layout-column-gap`: `1rem`
 - `form-layout-stack-width`: `30rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/form-layout/
+This page on the web: https://lyra.liquid-js.io/components/forms/form-layout/
 
 ## Search
 

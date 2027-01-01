@@ -14,7 +14,7 @@ otherwise.
 - `getByName(name: string): NbMediaBreakpoint` — The breakpoint with the name; `unknown`, with width `NaN`, when there's none.
 - `getByWidth(width: number): NbMediaBreakpoint` — The breakpoint the width falls in; `unknown`, keeping the width, when none does or there's no width.
 
-This page on the web: https://liquid-js.github.io/lyra/theme/services/mediabreakpoints/
+This page on the web: https://lyra.liquid-js.io/theme/services/mediabreakpoints/
 
 ## Search
 

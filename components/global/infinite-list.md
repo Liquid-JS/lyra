@@ -386,7 +386,7 @@ export class InfiniteListLoadingComponent {
 ```
 
 It works around any content that scrolls, e.g. a table's rows: an `infinite` table data source shows more rows with
-its own `loadMore()` (see the [table](https://liquid-js.github.io/lyra/components/data/table.md)), and a tree grid's `loading` shows a spinner row.
+its own `loadMore()` (see the [table](https://lyra.liquid-js.io/components/data/table.md)), and a tree grid's `loading` shows a spinner row.
 
 As content is added or removed above what's in view, e.g. earlier items loaded, what's in view stays in place, in
 every browser. `nbInfiniteItems({ startPage })` starts from a later page, e.g. the one the user left, and
@@ -724,7 +724,7 @@ list, from `startPage`; the list's loading items aren't counted.
 
 - `pageChange`: `number` — Emits the page in view when it changes.
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/infinite-list/
+This page on the web: https://lyra.liquid-js.io/components/global/infinite-list/
 
 ## Search
 

@@ -887,7 +887,7 @@ export class ButtonLoadingComponent {
 - `button-hero-control-disabled-background-color`: `rgba(143, 155, 179, 0.24)`, following `color-basic-transparent-300`
 - `button-hero-control-disabled-text-color`: `rgba(143, 155, 179, 0.48)`, following `text-disabled-color`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/button/
+This page on the web: https://lyra.liquid-js.io/components/forms/button/
 
 ## Search
 

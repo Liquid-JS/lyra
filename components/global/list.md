@@ -568,7 +568,7 @@ nb-card {
 }
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/list/
+This page on the web: https://lyra.liquid-js.io/components/global/list/
 
 ## Search
 

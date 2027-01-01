@@ -544,7 +544,7 @@
 - `select-outline-control-focus-and-hover-background-color`: `rgba(0, 0, 0, 0)`
 - `select-outline-control-disabled-background-color`: `rgba(0, 0, 0, 0)`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/material-light-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/material-light-theme/
 
 ## Search
 

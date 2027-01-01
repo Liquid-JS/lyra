@@ -20,7 +20,7 @@ go through it rather than a strategy.
 - `requestPassword(strategyName: string, data: unknown): Observable<NbAuthResult>` — Asks the strategy to send the password reset instructions, e.g. to the email in `data`.
 - `resetPassword(strategyName: string, data: unknown): Observable<NbAuthResult>` — Sets a new password with the strategy, from `data`, e.g. the reset password form's.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbauthservice/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbauthservice/
 
 ## Search
 

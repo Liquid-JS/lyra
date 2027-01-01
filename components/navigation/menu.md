@@ -323,7 +323,7 @@ An item's `keys` give it a keyboard shortcut, e.g. `Mod+O` or a standard action'
 the item's end, muted, as the platform writes it, e.g. `⌘S` on a Mac and `Ctrl+S` elsewhere, in a menu and in a
 context menu alike, assistive tech reads it as the item's `aria-keyshortcuts`, and pressing it does what a click on
 the item does, while the menu is on the page, in the `nbKeysScope` it's in. Here they work while the focus is in the
-card, its scope. See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md) for how to write them, where they
+card, its scope. See [Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md) for how to write them, where they
 show and where they work:
 
 ### Example: Shortcuts
@@ -691,7 +691,7 @@ export class MenuLinkParamsComponent {
 - `hidden`: `boolean` — Leaves the item out of the menu; a parent whose children are all hidden shows as a plain item.
 - `home`: `boolean` — The item `NbMenuService.navigateHome()` goes to.
 - `icon`: `string | NbIconConfig` — Icon name, or an icon config.
-- `keys`: `NbKeys` — The item's keyboard shortcut (`NbKeys`), e.g. `Mod+N` or `{ action: 'redo' }`: it shows at the item's end as the platform writes it (`⇧⌘Z`, `Ctrl+Y`) where shortcuts show (`NbComponentDefaults.keys.show`), assistive tech reads it as `aria-keyshortcuts`, and pressing it does what a click on the item does: in an `nb-menu`, while it's on the page, in the `nbKeysScope` it's in; in a context menu a right click opens, while its host has the focus or the menu is open; in one a click opens, in the scope its host is in, or anywhere on the page. A disabled or hidden item's doesn't work. `shortcut` and `keyShortcuts` win over what it shows and what assistive tech reads. See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md).
+- `keys`: `NbKeys` — The item's keyboard shortcut (`NbKeys`), e.g. `Mod+N` or `{ action: 'redo' }`: it shows at the item's end as the platform writes it (`⇧⌘Z`, `Ctrl+Y`) where shortcuts show (`NbComponentDefaults.keys.show`), assistive tech reads it as `aria-keyshortcuts`, and pressing it does what a click on the item does: in an `nb-menu`, while it's on the page, in the `nbKeysScope` it's in; in a context menu a right click opens, while its host has the focus or the menu is open; in one a click opens, in the scope its host is in, or anywhere on the page. A disabled or hidden item's doesn't work. `shortcut` and `keyShortcuts` win over what it shows and what assistive tech reads. See [Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md).
 - `keyShortcuts`: `string` — The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`, over `keys`'. The menu binds only `keys`. With them, `shortcut` is only shown, so it isn't read twice.
 - `link`: `string` — Link for the router (`routerLink`).
 - `pathMatch`: `'full' | 'prefix'` — How the URL must match `link` for the item to be selected: wholly (`full`, the default), or as a prefix ending at a path segment (`prefix`). `queryParams` and `fragment` are matched the same way.
@@ -893,7 +893,7 @@ export function menuServiceItems(base: string): NbMenuItem[] {
 - `onItemSelect(): Observable<NbMenuBag>`
 - `onSubmenuToggle(): Observable<NbMenuBag>`
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/menu/
+This page on the web: https://lyra.liquid-js.io/components/navigation/menu/
 
 ## Search
 

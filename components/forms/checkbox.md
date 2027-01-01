@@ -488,7 +488,7 @@ row, e.g. a price at its end, the whole row checking it:
 - `checkbox-control-disabled-checked-background-color`: `rgba(143, 155, 179, 0.48)`, following `color-basic-transparent-600`
 - `checkbox-control-disabled-checked-border-color`: `rgba(143, 155, 179, 0.48)`, following `color-basic-transparent-600`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/checkbox/
+This page on the web: https://lyra.liquid-js.io/components/forms/checkbox/
 
 ## Search
 

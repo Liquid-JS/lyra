@@ -12,7 +12,7 @@ new, refreshed or cleared token reaches them all.
 - `get(): NbAuthToken` — The stored token, the session's over the remembered one; an empty token of the fallback class without one.
 - `set(token: NbAuthToken, options: NbTokenStorageOptions): void` — Keeps the token: in `localStorage` when it's remembered, in `sessionStorage`, shared with the other tabs, when it isn't.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbtokenlocalstorage/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbtokenlocalstorage/
 
 ## Search
 

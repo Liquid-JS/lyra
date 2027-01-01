@@ -1,7 +1,7 @@
 # Backend Auth Endpoints
 
 The endpoints `NbPasswordAuthStrategy` calls by default, under its `baseEndpoint` of `/api/auth/`. Each action's
-endpoint, HTTP method and the keys of the response are [settings of the strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md),
+endpoint, HTTP method and the keys of the response are [settings of the strategy](https://lyra.liquid-js.io/extras/auth/configuring-a-strategy.md),
 so an existing API can be matched instead.
 
 The token is read from the `data.token` key of a response, messages from `data.messages` and errors from
@@ -112,7 +112,7 @@ More on backend implementation:
 -   <https://github.com/jaredhanson/passport>
 -   <https://docs.nestjs.com/techniques/authentication>
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/backend-api-endpoints/
+This page on the web: https://lyra.liquid-js.io/extras/auth/backend-api-endpoints/
 
 ## Search
 

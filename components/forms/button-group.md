@@ -936,7 +936,7 @@ Import `NbSplitButtonComponent` from `@liquid-js/lyr-core/split-button`, beside 
 - `shape`: `WritableSignal<NbComponentShape>` — The shape in use: the input's, the app's default, or 'rectangle'.
 - `size`: `WritableSignal<NbComponentSize>` — The size in use: the input's, the app's default, or 'medium'.
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/button-group/
+This page on the web: https://lyra.liquid-js.io/components/forms/button-group/
 
 ## Search
 

@@ -385,7 +385,7 @@ An action in `nb-actions`: a link with an icon, or any content given instead of 
 - `foldable`: `Signal<boolean>` — Whether it's an icon with a title, which `nb-actions` can fold into its menu.
 - `folded`: `Signal<boolean>` — Whether it's in its `nb-actions`' menu now, rather than in the row.
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/actions/
+This page on the web: https://lyra.liquid-js.io/components/navigation/actions/
 
 ## Search
 

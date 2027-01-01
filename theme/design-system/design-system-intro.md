@@ -31,17 +31,17 @@ Themes inherit from one another: `cosmic` and `material-dark` are built on `dark
 
 ## Your own theme
 
-The [theme editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) builds a theme from a few choices, such as status colours, fonts, corners and
+The [theme editor](https://lyra.liquid-js.io/theme/theme-editor.md) builds a theme from a few choices, such as status colours, fonts, corners and
 component defaults, previews it on real screens, and gives it back as Sass, CSS variables or component defaults.
 
 * * *
 
 ## Related Articles
 
--   [Design System Rules](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Design System Rules](https://lyra.liquid-js.io/theme/design-system/design-system-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/design-system/design-system-intro/
+This page on the web: https://lyra.liquid-js.io/theme/design-system/design-system-intro/
 
 ## Search
 

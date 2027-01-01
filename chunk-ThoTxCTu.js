@@ -1,1 +1,0 @@
-import{Cs as ys,es as uM,ti as Do,zn as h}from"./main-K4ZLAPHU.js";var D=class t{enter(e){h(e.target,`nb-overlay-leave`)}static{this.ɵfac=function(i){return new(i||t)}}static{this.ɵdir=uM({type:t,selectors:[[``,`nbOverlayAnimation`,``]],hostBindings:function(i,o){i&1&&(Do(function(l){return o.enter(l)}),ys(`nb-overlay-leave`))}})}};export{D as t};

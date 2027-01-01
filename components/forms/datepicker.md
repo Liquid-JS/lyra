@@ -724,7 +724,7 @@ options. The value is applied with the OK button, or set to now with the current
 - `shouldHide(): boolean`
 - `show(): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/datepicker/
+This page on the web: https://lyra.liquid-js.io/components/forms/datepicker/
 
 ## Search
 

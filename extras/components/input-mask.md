@@ -267,7 +267,7 @@ It works on text, search, URL, phone and password inputs.
 - `validate(): ValidationErrors | null` — The parse error of text that doesn't fill the mask.
 - `writeValue(value: string | number | null): void`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/input-mask/
+This page on the web: https://lyra.liquid-js.io/extras/components/input-mask/
 
 ## Search
 

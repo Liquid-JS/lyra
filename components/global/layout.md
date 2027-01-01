@@ -63,7 +63,7 @@ page has a single main landmark, so the layout leaves the choice of column to th
 
 Overlays, e.g. dialogs, popovers and toasts, are attached to the layout, so they lie over everything in it. The
 layout also applies the theme: on a theme change it puts the theme's `nb-theme-<name>` class on the body, which
-the theme's styles are scoped to. See [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md).
+the theme's styles are scoped to. See [Enable Customizable Theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md).
 
 ### Example: Layout With Footer
 
@@ -1132,7 +1132,7 @@ Shows its content only while the layout's direction is right to left; see `NbLay
 <div *nbRtl>Shown in a right to left page</div>
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/layout/
+This page on the web: https://lyra.liquid-js.io/components/global/layout/
 
 ## Search
 

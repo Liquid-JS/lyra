@@ -1,9 +1,9 @@
 # Design kit in code
 
-How a design made with Lyra's [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md) becomes an Angular app: its theme as files, each
+How a design made with Lyra's [design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md) becomes an Angular app: its theme as files, each
 screen's outline, and `lyra-kit.json`, the map from the kit's symbols and styles to Lyra's components, inputs and CSS
 variables. The designer hands over the design file; `lyra-kit.json` and the plugin are on the kit's release, as [Get
-the kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#get-the-kit) lists.
+the kit](https://lyra.liquid-js.io/docs/guides/design-kit.md#get-the-kit) lists.
 
 **From a design to code, in short:**
 
@@ -121,7 +121,7 @@ shadows. It lists the
 design's own colour variables with their colours, its own symbols, also one swapped into a kit symbol, e.g. a logo in
 a layout's brand, and its drawings' gradients and blend modes, e.g. a picture in multiply, and a screen whose content is inset from
 its sides other than the theme's `layout-padding` gives at its width, `layout-medium-padding` from 768 px and
-`layout-small-padding` below, which the theme can take. A frame with a component's style, e.g. a card composed from its parts, as the [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#compose-your-screens) guide shows, is that
+`layout-small-padding` below, which the theme can take. A frame with a component's style, e.g. a card composed from its parts, as the [design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md#compose-your-screens) guide shows, is that
 component, with your content, and a layer with `Effect/Backdrop` is the backdrop Lyra draws under a dialog. Its Check page puts alike things together, e.g. a logo's shapes as one drawing, texts
 that look alike as one style to make, and drawings in numbered groups, e.g. a chart's bars in `Station 01` to `Station 12`, as one; the design's `lyra-check` setting has every finding, and the page's `rows`. The
 kit's document settings, e.g. `lyra-check` and `lyra-theme`, are objects, which Sketch can give a script back as their
@@ -137,8 +137,8 @@ case, are in their group's `$extensions`, under `io.github.liquid-js.lyra` › `
 ## Reading a design
 
 Lyra's docs are there as Markdown too: each page at its address with `.md`, e.g.
-`https://liquid-js.github.io/lyra/components/forms/button.md`, a component's description, examples' code, API and
-theme variables in one file, and `https://liquid-js.github.io/lyra/llms.txt` lists them all.
+`https://lyra.liquid-js.io/components/forms/button.md`, a component's description, examples' code, API and
+theme variables in one file, and `https://lyra.liquid-js.io/llms.txt` lists them all.
 
 Read the design with the plugin's `inspect.js`, `Contents/Sketch/inspect.js` in the plugin: `require('…/inspect.js')({
 document: '<path>' })` returns each screen as a JSON string, or those named in `boards`, which can name the design's
@@ -255,7 +255,7 @@ With the design read and `lyra-kit.json` at hand:
     ordered with CSS, e.g. grid areas in a media query at the breakpoint; blocks that differ too are each an
     `<ng-template>`, written once, which each size's markup places with `ngTemplateOutlet`.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code/
+This page on the web: https://lyra.liquid-js.io/docs/guides/design-kit-in-code/
 
 ## Search
 

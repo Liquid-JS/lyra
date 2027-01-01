@@ -25,7 +25,7 @@ Apps made with Lyra, each with its screens, its code and the theme it looks best
 - **Wallet**: Personal finance: the balance first, accounts and a spending chart, a transactions table with filters, budgets with their rings, and a transfer in steps.
 - **Stay**: Places to stay, warm and photographic: a search with filters, a listing with its gallery and a sticky booking card, paying for a trip, and your trips.
 
-This page on the web: https://liquid-js.github.io/lyra/examples/example-apps/
+This page on the web: https://lyra.liquid-js.io/examples/example-apps/
 
 ## Search
 

@@ -298,9 +298,9 @@ Sorting and filtering add `NbSortDirective` and `NbSortHeaderComponent`, and `Nb
 
 ### Usage
 
-At the least, define the row with [nbTreeGridRowDef](https://liquid-js.github.io/lyra/components/data/tree-grid.md#nbtreegridrowdefdirective),
+At the least, define the row with [nbTreeGridRowDef](https://lyra.liquid-js.io/components/data/tree-grid.md#nbtreegridrowdefdirective),
 which lists the columns to show, and a
-[nbTreeGridColumnDef](https://liquid-js.github.io/lyra/components/data/tree-grid.md#nbtreegridcolumndefdirective) for each of those columns, with
+[nbTreeGridColumnDef](https://lyra.liquid-js.io/components/data/tree-grid.md#nbtreegridcolumndefdirective) for each of those columns, with
 its cell definitions.
 
 ### Example: Basic
@@ -998,7 +998,7 @@ export class TreeGridFilterableComponent {
 ```
 
 The `hideOn` and `showOn` inputs of
-[nbTreeGridColumnDef](https://liquid-js.github.io/lyra/components/data/tree-grid.md#nbtreegridcolumndefdirective) hide or show a column by the
+[nbTreeGridColumnDef](https://lyra.liquid-js.io/components/data/tree-grid.md#nbtreegridcolumndefdirective) hide or show a column by the
 window's width, which the grid follows as the window is resized.
 
 ### Example: Responsive columns
@@ -1994,7 +1994,7 @@ click; it's in the Tab order in every browser, Safari included.
 
 - `toggleRow($event: Event): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/data/tree-grid/
+This page on the web: https://lyra.liquid-js.io/components/data/tree-grid/
 
 ## Search
 

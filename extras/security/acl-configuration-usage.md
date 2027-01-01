@@ -38,7 +38,7 @@ Each role lists its permissions with the resources they allow, a string or an ar
 ## Role Configuration
 
 Next, Lyra Security needs the current user's role, from an `NbRoleProvider` whose `getRole` returns an
-`Observable<string>` (or of `string[]`, see [multiple roles](https://liquid-js.github.io/lyra/extras/security/multiple-user-roles.md)). The simplest
+`Observable<string>` (or of `string[]`, see [multiple roles](https://lyra.liquid-js.io/extras/security/multiple-user-roles.md)). The simplest
 provider is a value in the application providers:
 
 ```ts
@@ -166,7 +166,7 @@ export class CommentFormComponent {
 `isGranted` follows the role, so the button hides when the authentication changes while the app is in use. It can be
 called from anywhere, including router guards and services.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/acl-configuration-usage/
+This page on the web: https://lyra.liquid-js.io/extras/security/acl-configuration-usage/
 
 ## Search
 

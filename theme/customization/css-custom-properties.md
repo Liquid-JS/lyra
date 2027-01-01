@@ -48,7 +48,7 @@ A variable can be set anywhere CSS can, and everything that refers to it follows
 ```
 
 Variables that refer to other ones follow them too: the semi-round shapes above are three times `--border-radius`, so
-they round off with it. The [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) works this way, and exports a theme's changes as CSS.
+they round off with it. The [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md) works this way, and exports a theme's changes as CSS.
 
 Give a length its unit, even a zero: `--toggle-border-width: 0px`, not `0`. Components work out sizes from these
 variables in `calc()`, where a bare `0` is a number rather than a length, so the whole rule stops applying, e.g. a
@@ -93,12 +93,12 @@ without sliding; colour changes stay. The app's own animations follow the user's
 
 ## Related Articles
 
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
--   [Override Component Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-styles.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
+-   [Override Component Styles](https://lyra.liquid-js.io/theme/customization/override-component-styles.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Multiple Runtime Themes](https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/css-custom-properties/
+This page on the web: https://lyra.liquid-js.io/theme/customization/css-custom-properties/
 
 ## Search
 

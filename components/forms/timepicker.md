@@ -83,7 +83,7 @@ The native date service, the default, reads a typed time in the picker's format:
 and `2:30 PM` in a 12-hour one, `hh:mm a`, which needs its AM or PM. Text in another format, e.g. `14.30`, doesn't
 parse. For other formats, `provideNbDateFnsDate()` or `provideNbMomentDate()` read times with date-fns or moment;
 see "Formatting Issue" at
-<a href="https://liquid-js.github.io/lyra/components/forms/datepicker/overview#formatting-issue">Date picker docs</a>
+<a href="https://lyra.liquid-js.io/components/forms/datepicker/overview#formatting-issue">Date picker docs</a>
 for installation instructions.
 </div>
 </div>
@@ -582,7 +582,7 @@ format, limits and texts. An input with `nbTimepicker` opens it.
 - `trackByTimeValues(index: number, item: NbTimePartOption): number`
 - `updateValue(date: D): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/timepicker/
+This page on the web: https://lyra.liquid-js.io/components/forms/timepicker/
 
 ## Search
 

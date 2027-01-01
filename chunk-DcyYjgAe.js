@@ -1,0 +1,1 @@
+import{t as m}from"./chunk-C3rvxb6S.js";import"./chunk-_t-oA0gh.js";import"./main-XFVKVA54.js";export{m as AccordionMultiComponent};

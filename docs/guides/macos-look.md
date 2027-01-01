@@ -3,9 +3,9 @@
 The macOS look makes a Lyra app read as a current Mac app, the way Finder, System Settings, Notes and Photos look on
 macOS 27, while the product keeps its colour and its display face. It has two themes, light and dark, the structure
 CSS for what no theme variable says, and `nbMacosLook`, the defaults for components, dialogs, toasts and icons. See
-[Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up.
+[Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up.
 
-It draws Lyra's components in macOS's style; it doesn't replace AppKit or SwiftUI. The components keep Lyra's behaviour, some macOS patterns have no Lyra component, and an app needs design work of its own to feel right on macOS: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in macOS's style; it doesn't replace AppKit or SwiftUI. The components keep Lyra's behaviour, some macOS patterns have no Lyra component, and an app needs design work of its own to feel right on macOS: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 ```scss
 @use '@liquid-js/lyr-core/styles/theming' as *;
@@ -93,7 +93,7 @@ bootstrapApplication(AppComponent, {
 
 ## The brand
 
-`nb-macos-theme($brand, $scheme)` takes the `$brand` every look takes (see [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md)):
+`nb-macos-theme($brand, $scheme)` takes the `$brand` every look takes (see [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md)):
 
 -   `primary` is the accent, as a Mac app's own accent colour: the default button, the selection in the sidebar and
     menus, switches, checkboxes and radios, focus rings, links and the sidebar's icons. Lyra's blue without it.
@@ -144,7 +144,7 @@ The look styles the markup a Lyra app writes anyway. These patterns get the most
     ```
 
 -   **The toolbar**: each page's `nb-page-header`, shown in the header's `nb-page-header-outlet` (see
-    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md)): its title in 15px bold at the start, with a `*nbPageHeaderSubtitle` under
+    [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md)): its title in 15px bold at the start, with a `*nbPageHeaderSubtitle` under
     it in 11px grey, a back button in its start and its actions in its end, as ghost or outline buttons; an icon alone
     gets a round button. Name icons by role, e.g. `<nb-icon nbLookIcon="back" />`.
 
@@ -308,7 +308,7 @@ With reduced motion, Lyra's own reductions apply, e.g. overlays close without fa
 -   **The confirm dialog** always focuses a button; macOS can show an alert where no button is the default.
 -   **Materials** blur only where the browser supports `backdrop-filter`; elsewhere they're nearly opaque.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/macos-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/macos-look/
 
 ## Search
 

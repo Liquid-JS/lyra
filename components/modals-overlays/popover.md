@@ -572,7 +572,7 @@ string.
 - `overlay-leave-animation-timing-function`: `ease-out`
 - `overlay-hidden-transform`: `translateY(-0.25rem)`
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/popover/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/popover/
 
 ## Search
 

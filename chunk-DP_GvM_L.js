@@ -1,0 +1,1 @@
+import{i as E}from"./chunk-C4v16TQV.js";import{As as s,Ko as rt,bo as ie,ks as r}from"./main-XFVKVA54.js";var m=class e{constructor(){this.files=rt(E);this.next=1e3}add(...a){this.files.update(t=>[...a.map(d=>s(r({},d),{id:this.next++})),...t])}static{this.ɵfac=function(t){return new(t||e)}}static{this.ɵprov=ie({token:e,factory:e.ɵfac,providedIn:`root`})}};export{m as t};

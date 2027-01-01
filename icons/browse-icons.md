@@ -56,7 +56,7 @@ Lyra comes with 284 icons. Each is `<nb-icon icon="name" />` filled and `<nb-ico
 
 `behance`, `facebook`, `github`, `google`, `linkedin`, `npm`, `twitter`
 
-This page on the web: https://liquid-js.github.io/lyra/icons/browse-icons/
+This page on the web: https://lyra.liquid-js.io/icons/browse-icons/
 
 ## Search
 

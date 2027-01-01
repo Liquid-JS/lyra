@@ -393,7 +393,7 @@ Validates a phone number in template-driven forms, as `nbPhoneNumberValidator` d
 - `registerOnValidatorChange(fn: () => void): void`
 - `validate(control: AbstractControl): ValidationErrors | null`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/phone-input/
+This page on the web: https://lyra.liquid-js.io/extras/components/phone-input/
 
 ## Search
 

@@ -449,7 +449,7 @@ nb-user.dome {
 - `user-giant-title-text-font-size`: `0.9375rem`, following `text-paragraph-font-size`
 - `user-giant-title-text-line-height`: `1.25rem`, following `text-paragraph-line-height`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/user-avatar/
+This page on the web: https://lyra.liquid-js.io/components/more/user-avatar/
 
 ## Search
 

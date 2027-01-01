@@ -3,10 +3,10 @@
 The iOS look makes a Lyra app read as a current iOS app, iOS 26 and 27 with Liquid Glass, while it keeps the
 product's colour and type: grouped backgrounds and inset cards with large corners, capsule controls, controls that
 float over the content as glass, iOS's alert and action sheet, sheets on phones, and its motion. See
-[Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up; this page says what the look does and what it asks of
+[Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up; this page says what the look does and what it asks of
 the app's markup.
 
-It draws Lyra's components in iOS's style; it doesn't replace SwiftUI or UIKit. The components keep Lyra's behaviour, some iOS patterns have no Lyra component, and an app needs design work of its own to feel right on iOS: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in iOS's style; it doesn't replace SwiftUI or UIKit. The components keep Lyra's behaviour, some iOS patterns have no Lyra component, and an app needs design work of its own to feel right on iOS: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 * * *
 
@@ -78,7 +78,7 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
 
 -   **The header**: a fixed `nb-layout-header` holding an `nb-page-header-outlet`, and in each page an
     `nb-page-header` with the page's title in an `h1` and, on a pushed page, a back button at its start (see
-    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md) and the [Layout](https://liquid-js.github.io/lyra/components/global/layout.md) page). The title is centred on
+    [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md) and the [Layout](https://lyra.liquid-js.io/components/global/layout.md) page). The title is centred on
     the screen in the Headline style (17 pt semibold, the text font), also when only the start has a button; ghost and
     outline buttons in the header are glass circles (an icon) or capsules (a label), and the buttons of an
     `nb-button-group` there share one capsule, as iOS's grouped bar buttons do; give the group an `aria-label`. A
@@ -137,7 +137,7 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
 -   **Forms**: an `nb-form-layout` keeps its labels above their fields, as section headers above a SwiftUI form's
     cards: the labels line up with the fields' text, half a line above them, with a header's height and a half between
     one field and the next label. For rows of settings, values at their end, use the grouped list pattern above (see
-    [Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md)).
+    [Form Layout](https://lyra.liquid-js.io/components/forms/form-layout.md)).
 
 -   **Empty states**: an `nb-empty-state` is laid out as ContentUnavailableView: a 48pt icon in the secondary colour, a
     bold Title 2 and the description in Subheadline, secondary.
@@ -319,7 +319,7 @@ The other roles' names are `xmark` (close), `line_horizontal_3` (menu), `plus`, 
 `gear`, `chevron_right` (disclosure, forward), `checkmark`, `chevron_down`, `chevron_up`, `info_circle`,
 `exclamationmark_triangle`, `exclamationmark_circle`, `calendar`, `person`, `line_horizontal_3_decrease` (filter) and
 `arrow_up_arrow_down` (sort). Under `ng serve`, leave the package out of the dev server's prebundling, as
-[Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md) shows.
+[Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md) shows.
 
 Framework7 names a filled icon with `_fill`, e.g. `house_fill` for `house`. Give the pack `nbFramework7StyledName` as
 its `styledName`, so the selected tab's icon finds its filled one, registering both:
@@ -367,7 +367,7 @@ Lyra's handling of reduced motion applies as with any theme. With Reduce Transpa
     iOS's compact chips or wheels.
 -   **Inline pickers**: radios stay radios; iOS lists the choices with a checkmark on the chosen one.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/ios-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/ios-look/
 
 ## Search
 

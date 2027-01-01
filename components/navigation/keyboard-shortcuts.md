@@ -626,7 +626,7 @@ belong to it.
 - `attach(element: Element): () => void` — Counts an element outside the scope's, e.g. an overlay it opened, as in it, and in the scopes it's in, until the returned function is called.
 - `contains(node: Node): boolean` — Whether a node is in the scope: in its element, or in an element attached to it or to a scope in it.
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts/
+This page on the web: https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts/
 
 ## Search
 

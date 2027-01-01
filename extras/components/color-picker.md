@@ -325,7 +325,7 @@ provideNbTexts({ colorPicker: { clear: 'Remove the color', ok: 'Apply' } })
 - `color-picker-divider-color`: `#edf1f7`, following `divider-color`
 - `color-picker-format-arrow-color`: `#8f9bb3`, following `text-hint-color`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/color-picker/
+This page on the web: https://lyra.liquid-js.io/extras/components/color-picker/
 
 ## Search
 

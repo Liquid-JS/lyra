@@ -1,9 +1,9 @@
 # Scripting the design kit
 
-Lyra's [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md) comes with a Sketch plugin whose scripts an agent, or a script runner, uses
+Lyra's [design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md) comes with a Sketch plugin whose scripts an agent, or a script runner, uses
 to design through Sketch's plugin API: apply a theme, check a design, place and change the kit's symbols. A run-code
 tool, e.g. a design tool's MCP server, runs them with `require()`, from `Contents/Sketch/` in the plugin. The kit, its
-plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md#get-the-kit) lists.
+plugin and `lyra-kit.json` are on the kit's release, as [Get the kit](https://lyra.liquid-js.io/docs/guides/design-kit.md#get-the-kit) lists.
 
 **Before you start**, what costs scripts the most time:
 
@@ -267,7 +267,7 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
 -   The kit has thousands of layers: read what you need into plain objects in one script, rather than the whole
     document, and save as you go.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit/
+This page on the web: https://lyra.liquid-js.io/docs/guides/scripting-the-design-kit/
 
 ## Search
 

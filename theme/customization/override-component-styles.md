@@ -3,10 +3,10 @@
 Most changes to a component's look need no CSS of your own. Reach for them in this order:
 
 1.  **Inputs and defaults**: `appearance`, `status`, `size`, `shape`, `fullWidth` and the like on the component, or for
-    the whole app with [Component Defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md).
+    the whole app with [Component Defaults](https://lyra.liquid-js.io/theme/customization/component-defaults.md).
 2.  **Theme variables**: every colour, size, padding, corner and font a component draws with is a variable, listed on
     its page's Theme tab with its default and what it follows. Set them in your
-    [theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md) for the whole app.
+    [theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md) for the whole app.
 3.  **CSS custom properties on an element**: the same variables, set in CSS on a part of the page, change the
     components inside it alone, with no selector to win against:
 
@@ -20,7 +20,7 @@ Most changes to a component's look need no CSS of your own. Reach for them in th
     Set the variable the component reads, e.g. `--menu-item-padding`, not one it follows, e.g. `--border-radius`: a
     variable that follows another is worked out where the theme sets it, on the `body`, so changing the other one
     lower down doesn't reach it. Change the one it follows on the theme's class, as
-    [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md) does, to change both everywhere.
+    [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md) does, to change both everywhere.
 4.  **CSS rules**, for what no variable covers, as below.
 
 * * *
@@ -240,12 +240,12 @@ div.main-container
 
 ## Related Articles
 
--   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Component Defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md)
--   [Style Other Elements](https://liquid-js.github.io/lyra/theme/customization/style-other-elements.md)
+-   [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Component Defaults](https://lyra.liquid-js.io/theme/customization/component-defaults.md)
+-   [Style Other Elements](https://lyra.liquid-js.io/theme/customization/style-other-elements.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/override-component-styles/
+This page on the web: https://lyra.liquid-js.io/theme/customization/override-component-styles/
 
 ## Search
 

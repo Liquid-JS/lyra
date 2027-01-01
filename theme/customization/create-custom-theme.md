@@ -1,17 +1,17 @@
 # Create Custom Theme
 
-A custom theme is registered like the changes in [Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md),
+A custom theme is registered like the changes in [Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md),
 under a name of its own and on top of a parent theme, so it only lists what differs.
 
 <div class="note note-info section-end">
   <div class="note-title">Setup Required</div>
   <div class="note-body">
-    This guide assumes you already enabled <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
-    and reviewed <a href="https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
+    This guide assumes you already enabled <a href="https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
+    and reviewed <a href="https://lyra.liquid-js.io/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
   </div>
 </div>
 
-The [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) builds one interactively: pick a base theme, colours, fonts, corner radius
+The [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md) builds one interactively: pick a base theme, colours, fonts, corner radius
 and text size, see them on components, and copy the result. This guide does the same by hand, for an `aquamarine`
 theme with a violet primary colour.
 
@@ -127,7 +127,7 @@ text-disabled-color: color-basic-600,
 
 Lastly, replace the primary blue with violet. `nb-status-palette` makes the shades from the 500 shade:
 `color-primary-100` to `-900`, and the transparent `color-primary-transparent-100` to `-600` (the
-[theme editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) does the same from a brand colour). Merge them into the theme:
+[theme editor](https://lyra.liquid-js.io/theme/theme-editor.md) does the same from a brand colour). Merge them into the theme:
 
 ```scss
 @use 'sass:map';
@@ -185,7 +185,7 @@ color-primary-900: #29157a,
 ```
 
 A status's text, `text-primary-color` and the others, is the status's own colour, so a light colour may read poorly
-on the backgrounds. The [theme editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) says by each colour how its text reads and offers the shade
+on the backgrounds. The [theme editor](https://lyra.liquid-js.io/theme/theme-editor.md) says by each colour how its text reads and offers the shade
 that reaches a 3:1 contrast on backgrounds 1 to 3, or 4.5:1 (WCAG AA for small text) when you tick that; taking it sets
 `text-<status>-color` and its hovered, focused and pressed variants, and nothing else. The same goes for the hint text
 and the basic colour. It also notes a status colour on which the control text, as a filled button's, reads under the
@@ -196,7 +196,7 @@ The result:
 ![image](assets/images/articles/design-system/aquamarine-theme.png)
 
 The rest of the theme variables change the same way; they are listed under
-[Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md).
+[Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md).
 
 A theme can add variables of its own, for an app's own styles. The build warns of a variable the parent theme doesn't
 have, or a value naming one, where Lyra's variables start the same way, as `button-filled-primary-background-colour`,
@@ -207,11 +207,11 @@ map stops the build with Sass's `Duplicate key.` error, whose excerpt shows both
 
 ## Related Articles
 
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
--   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
+-   [Enable Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/create-custom-theme/
+This page on the web: https://lyra.liquid-js.io/theme/customization/create-custom-theme/
 
 ## Search
 

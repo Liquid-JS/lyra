@@ -889,7 +889,7 @@ Moves its stepper to the previous step when clicked.
 
 - `onClick(): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/stepper/
+This page on the web: https://lyra.liquid-js.io/components/global/stepper/
 
 ## Search
 

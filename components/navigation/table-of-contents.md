@@ -138,7 +138,7 @@ above it. Before any heading's turn the first section is current. Its link has `
 - `toc-outline-color`: `rgba(143, 155, 179, 0.16)`, following `outline-color`
 - `toc-border-radius`: `0.25rem`, following `border-radius`
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/table-of-contents/
+This page on the web: https://lyra.liquid-js.io/components/navigation/table-of-contents/
 
 ## Search
 

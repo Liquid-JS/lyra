@@ -327,7 +327,7 @@ Holds the front `nb-card` of an `nb-flip-card` or `nb-reveal-card`.
 
 Holds the back `nb-card` of an `nb-flip-card` or `nb-reveal-card`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/reveal-card/
+This page on the web: https://lyra.liquid-js.io/components/global/reveal-card/
 
 ## Search
 

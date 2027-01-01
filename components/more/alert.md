@@ -424,7 +424,7 @@ export class AlertOutlineComponent {
 - `alert-outline-danger-icon-color`: `#ff3d71`, following `color-danger-default`
 - `alert-outline-control-icon-color`: `#ffffff`, following `alert-outline-control-text-color`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/alert/
+This page on the web: https://lyra.liquid-js.io/components/more/alert/
 
 ## Search
 

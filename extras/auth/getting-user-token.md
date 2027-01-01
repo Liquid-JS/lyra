@@ -126,10 +126,10 @@ export class HeaderComponent {
 
 ## Related Articles
 
--   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
--   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
+-   [NbAuthService](https://lyra.liquid-js.io/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://lyra.liquid-js.io/extras/auth/nbtokenservice.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/getting-user-token/
+This page on the web: https://lyra.liquid-js.io/extras/auth/getting-user-token/
 
 ## Search
 

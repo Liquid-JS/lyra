@@ -17,7 +17,7 @@ The `nb-layout` on the page answers the requests, so there's nothing to measure 
 The client and scroll size of the layout's scroll container: `documentElement`, or the layout's own
 `.scrollable-container` with `withScroll`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/services/layoutrulerservice/
+This page on the web: https://lyra.liquid-js.io/components/services/layoutrulerservice/
 
 ## Search
 

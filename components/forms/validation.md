@@ -623,7 +623,7 @@ app changes them.
 
 - `transform(error: NbValidationError | null): string`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/validation/
+This page on the web: https://lyra.liquid-js.io/components/forms/validation/
 
 ## Search
 

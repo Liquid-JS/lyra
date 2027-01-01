@@ -5,7 +5,7 @@
 Shows `data` as a QR code, e.g. a link to open on a phone:
 
 ```html
-<nb-qr-code data="https://liquid-js.github.io/lyra/" />
+<nb-qr-code data="https://lyra.liquid-js.io/" />
 ```
 
 ### Example: Showcase
@@ -31,7 +31,7 @@ export class QrCodeShowcaseComponent {}
 ```html
 <nb-card>
     <nb-card-body class="scan">
-        <nb-qr-code data="https://liquid-js.github.io/lyra/"
+        <nb-qr-code data="https://lyra.liquid-js.io/"
             aria-label="Lyra documentation" />
         <p>Scan the code to open the documentation on your phone.</p>
     </nb-card-body>
@@ -160,7 +160,7 @@ drawn again when its size or the theme changes.
 
 - `download({ name = 'qr-code', extension = 'svg' }: NbQrCodeDownload): Promise<void>` — Saves the code as a file, in the colours it shows with.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/qr-code/
+This page on the web: https://lyra.liquid-js.io/extras/components/qr-code/
 
 ## Search
 

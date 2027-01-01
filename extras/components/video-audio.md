@@ -294,7 +294,7 @@ their controls take Lyra's texts.
 - `toggleMuted(): void` — Mutes, or unmutes and brings the volume back when it was all the way down.
 - `togglePlay(): void` — Plays, or pauses when it's playing.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/video-audio/
+This page on the web: https://lyra.liquid-js.io/extras/components/video-audio/
 
 ## Search
 

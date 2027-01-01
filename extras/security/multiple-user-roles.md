@@ -33,7 +33,7 @@ export const appConfig: ApplicationConfig = {
 
 `isGranted` then returns `true` when at least one of the roles can access the resource.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/multiple-user-roles/
+This page on the web: https://lyra.liquid-js.io/extras/security/multiple-user-roles/
 
 ## Search
 

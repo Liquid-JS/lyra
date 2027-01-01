@@ -46,8 +46,8 @@ $nb-themes: nb-register-theme(
 );
 ```
 
-A status colour is its nine shades. The [theme editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) makes them from a brand colour, as
-`nb-status-palette` does in Sass (see [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)), or set them
+A status colour is its nine shades. The [theme editor](https://lyra.liquid-js.io/theme/theme-editor.md) makes them from a brand colour, as
+`nb-status-palette` does in Sass (see [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)), or set them
 yourself, e.g. a violet primary:
 
 ```scss
@@ -131,11 +131,11 @@ To write the base rules apart from the components' styles, e.g. in another file,
 
 ## Related Articles
 
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Multiple Runtime Themes](https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Multiple Runtime Themes](https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme/
+This page on the web: https://lyra.liquid-js.io/theme/customization/enable-customizable-theme/
 
 ## Search
 

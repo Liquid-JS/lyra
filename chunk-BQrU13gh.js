@@ -1,0 +1,1 @@
+import{t as y}from"./chunk-BQrK69Bc.js";import"./chunk-CuY5kbbD.js";import"./chunk-BPXteOCN.js";import"./main-XFVKVA54.js";export{y as SidebarFixedComponent};

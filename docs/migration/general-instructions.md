@@ -17,10 +17,10 @@ Lyra follows [semantic versioning](https://semver.org/), and its major version t
 
 ## Related Articles
 
--   [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular.md)
+-   [Migrating from Nebular](https://lyra.liquid-js.io/docs/migration/migrating-from-nebular.md)
 -   [Angular release process](https://angular.dev/reference/releases)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/migration/general-instructions/
+This page on the web: https://lyra.liquid-js.io/docs/migration/general-instructions/
 
 ## Search
 

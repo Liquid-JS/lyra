@@ -479,7 +479,7 @@ export class SidebarToggleComponent {
 - `onToggle(): Observable<{compact: boolean, tag: string}>` — The `toggle` calls, for the sidebars.
 - `toggle(compact: , tag: string): void` — Expands a collapsed or compacted sidebar; otherwise collapses it, or with `compact` compacts it. See `NbSidebarComponent.toggle`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/sidebar/
+This page on the web: https://lyra.liquid-js.io/components/navigation/sidebar/
 
 ## Search
 

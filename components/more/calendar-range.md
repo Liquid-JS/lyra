@@ -87,7 +87,7 @@ export class PageComponent { }
 
 ### Usage
 
-It has the calendar's inputs; see the [Calendar component docs](https://liquid-js.github.io/lyra/components/more/calendar.md).
+It has the calendar's inputs; see the [Calendar component docs](https://lyra.liquid-js.io/components/more/calendar.md).
 
 ### Inputs
 
@@ -244,7 +244,7 @@ It has the calendar's inputs; see the [Calendar component docs](https://liquid-j
 - `calendar-year-cell-large-width`: `5.25rem`, following `calendar-month-cell-large-width`
 - `calendar-year-cell-large-height`: `3rem`, following `calendar-month-cell-large-height`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/calendar-range/
+This page on the web: https://lyra.liquid-js.io/components/more/calendar-range/
 
 ## Search
 

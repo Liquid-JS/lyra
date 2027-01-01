@@ -1,1 +1,0 @@
-import{Ui as Ov,ft as hr,yo as iM}from"./main-K4ZLAPHU.js";var r=class n{static{this.ɵfac=function(e){return new(e||n)}}static{this.ɵcmp=iM({type:n,selectors:[[`nb-firebase-playground`]],decls:1,vars:0,template:function(e,s){e&1&&Ov(0,`router-outlet`)},dependencies:[hr],encapsulation:2})}};export{r as FirebasePlaygroundComponent};

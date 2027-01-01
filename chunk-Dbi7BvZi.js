@@ -1,0 +1,1 @@
+import{t as x}from"./chunk-C0FIEh7X.js";import"./main-XFVKVA54.js";export{x as DialogConfirmComponent};

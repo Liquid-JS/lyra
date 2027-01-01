@@ -1390,7 +1390,7 @@ What `NbDialogService.confirm` asks, and its buttons.
 - `status`: `NbComponentOrCustomStatus` — The confirm button's status, e.g. `danger` for a destructive action. Defaults to the `provideNbConfirmDialog` option, `primary` unless set; with `destructive`, its `destructiveStatus`.
 - `title`: `string` — The question, e.g. "Delete the invoice?".
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/dialog/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/dialog/
 
 ## Search
 

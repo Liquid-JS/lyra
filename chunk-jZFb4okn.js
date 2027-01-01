@@ -1,0 +1,1 @@
+import{t as v}from"./chunk-DzQUmbos.js";import"./main-XFVKVA54.js";export{v as WindowTemplateTitleComponent};

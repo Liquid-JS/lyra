@@ -229,7 +229,7 @@ export class PaginationTreeGridComponent {
 - `pagination-page-size-width`: `5.5rem`
 - `pagination-loading-opacity`: `0.5`
 
-This page on the web: https://liquid-js.github.io/lyra/components/data/pagination/
+This page on the web: https://lyra.liquid-js.io/components/data/pagination/
 
 ## Search
 

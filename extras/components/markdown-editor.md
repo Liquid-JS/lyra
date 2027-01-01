@@ -228,7 +228,7 @@ when the options, the toolbar, the texts or `autoDirection` change, keeping the 
 - `setDisabledState(disabled: boolean): void`
 - `writeValue(value: string | null): void`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/markdown-editor/
+This page on the web: https://lyra.liquid-js.io/extras/components/markdown-editor/
 
 ## Search
 

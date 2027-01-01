@@ -1,0 +1,1 @@
+import{I as F,R as O,ni as E,zi as Nt}from"./main-XFVKVA54.js";function d(s){let c=E(O),m=E(F);return Nt(()=>{let i=s(),t=m.breakpoint();if(!i||!t||isNaN(t.width))return!1;let n=c.getByName(i).width;return!isNaN(n)&&t.width<n})}export{d as t};

@@ -3,7 +3,7 @@
 Lyra is an Angular UI library with a design system of its own: 54 UI components, 6 visual themes, a theme editor, and Auth and Security packages.
 
 Lyra is a maintained fork of [Nebular](https://github.com/akveo/nebular) by Akveo. Components, selectors and theme variables keep their `nb-` prefix,
-so an existing Nebular application migrates by switching package names; see [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular.md).
+so an existing Nebular application migrates by switching package names; see [Migrating from Nebular](https://lyra.liquid-js.io/docs/migration/migrating-from-nebular.md).
 
 * * *
 
@@ -41,7 +41,7 @@ Lyra supports the browsers [Angular supports](https://angular.dev/reference/vers
 
 Look through the [issues](https://github.com/Liquid-JS/lyra/issues) or open a new one.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/getting-started/what-is-lyra/
+This page on the web: https://lyra.liquid-js.io/docs/getting-started/what-is-lyra/
 
 ## Search
 

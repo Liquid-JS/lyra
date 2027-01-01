@@ -1,7 +1,7 @@
 # Configuring Azure OAuth2 with Lyra Auth
 
 `NbOAuth2AuthStrategy` signs in with OAuth2 providers such as Azure, with no backend of your own: see
-[Configuring Google OAuth2](https://liquid-js.github.io/lyra/extras/auth/configuring-google-oauth2.md) for the steps, which are the same.
+[Configuring Google OAuth2](https://lyra.liquid-js.io/extras/auth/configuring-google-oauth2.md) for the steps, which are the same.
 
 ## Complete example
 
@@ -13,12 +13,12 @@ policy in place of the placeholders.
 
 ## Related Articles
 
--   [NbAuthService](https://liquid-js.github.io/lyra/extras/auth/nbauthservice.md)
--   [NbTokenService](https://liquid-js.github.io/lyra/extras/auth/nbtokenservice.md)
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
--   [NbOAuth2AuthStrategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md)
+-   [NbAuthService](https://lyra.liquid-js.io/extras/auth/nbauthservice.md)
+-   [NbTokenService](https://lyra.liquid-js.io/extras/auth/nbtokenservice.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
+-   [NbOAuth2AuthStrategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-azure-oauth2/
+This page on the web: https://lyra.liquid-js.io/extras/auth/configuring-azure-oauth2/
 
 ## Search
 

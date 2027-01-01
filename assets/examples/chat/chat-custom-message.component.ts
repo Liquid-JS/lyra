@@ -56,7 +56,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 type: 'link',
                 text: 'Now you able to use links!',
                 customMessageData: {
-                    href: 'https://liquid-js.github.io/lyra/',
+                    href: 'https://lyra.liquid-js.io/',
                     text: 'Go to Lyra'
                 },
                 reply: false,

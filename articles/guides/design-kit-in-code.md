@@ -137,8 +137,8 @@ case, are in their group's `$extensions`, under `io.github.liquid-js.lyra` › `
 ## Reading a design
 
 Lyra's docs are there as Markdown too: each page at its address with `.md`, e.g.
-`https://liquid-js.github.io/lyra/components/forms/button.md`, a component's description, examples' code, API and
-theme variables in one file, and `https://liquid-js.github.io/lyra/llms.txt` lists them all.
+`https://lyra.liquid-js.io/components/forms/button.md`, a component's description, examples' code, API and
+theme variables in one file, and `https://lyra.liquid-js.io/llms.txt` lists them all.
 
 Read the design with the plugin's `inspect.js`, `Contents/Sketch/inspect.js` in the plugin: `require('…/inspect.js')({
 document: '<path>' })` returns each screen as a JSON string, or those named in `boards`, which can name the design's

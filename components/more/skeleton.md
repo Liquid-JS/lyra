@@ -139,7 +139,7 @@ still when the user prefers reduced motion.
 - `skeleton-highlight-color`: `rgba(255, 255, 255, 0.75)`
 - `skeleton-border-radius`: `0.25rem`, following `border-radius`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/skeleton/
+This page on the web: https://lyra.liquid-js.io/components/more/skeleton/
 
 ## Search
 

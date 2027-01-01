@@ -33,9 +33,9 @@ for each platform you ship on:
 
 -   **Design each platform's screens.** Decide what follows the platform (navigation, dialogs, controls, wording, its
     conventions for buttons and menus) and what stays the product's own (its colour, type and signature parts). The
-    [design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit.md) is the place to work this out: a design can start from a look's theme, and
+    [design kit](https://lyra.liquid-js.io/docs/guides/design-kit.md) is the place to work this out: a design can start from a look's theme, and
     `theme-files.mjs --look` writes a design's theme over a look, as [Design kit in
-    code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
+    code](https://lyra.liquid-js.io/docs/guides/design-kit-in-code.md) shows.
 -   **Fill the gaps on purpose.** Where the look leaves something out, decide what the app shows instead, and build it
     to match the platform, rather than leaving a web default in a native-looking screen.
 -   **Check on the platform.** Look at the app on a real device, or in the platform's own browser engine, next to the
@@ -143,7 +143,7 @@ wins breaks when the look changes. Restyle a look's parts through the variables 
 
 Set the variable the part reads, not one it follows: a variable that follows another is worked out on the theme's
 class, so changing the other one lower down doesn't reach it (see [Override Component
-Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-styles.md)).
+Styles](https://lyra.liquid-js.io/theme/customization/override-component-styles.md)).
 
 | Part                                        | Its variables                                                                                                                                             |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -270,18 +270,18 @@ A look adapts how the app looks and behaves, not what it does. The app still dec
 -   its navigation: e.g. a tab bar on phones and a sidebar on desktops, with the markup the look's page describes;
 -   which surfaces carry the brand, and its content and wording;
 -   native features, e.g. haptics, the share sheet or the app's menu bar, which need the wrapper's plugins;
--   window chrome: a look draws no title bar or window controls; see [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md).
+-   window chrome: a look draws no title bar or window controls; see [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md).
 
 * * *
 
 ## The looks
 
--   [iOS](https://liquid-js.github.io/lyra/docs/guides/ios-look.md)
--   [Android](https://liquid-js.github.io/lyra/docs/guides/android-look.md)
--   [macOS](https://liquid-js.github.io/lyra/docs/guides/macos-look.md)
--   [Windows](https://liquid-js.github.io/lyra/docs/guides/windows-look.md)
--   [GNOME](https://liquid-js.github.io/lyra/docs/guides/gnome-look.md)
--   [KDE](https://liquid-js.github.io/lyra/docs/guides/kde-look.md)
+-   [iOS](https://lyra.liquid-js.io/docs/guides/ios-look.md)
+-   [Android](https://lyra.liquid-js.io/docs/guides/android-look.md)
+-   [macOS](https://lyra.liquid-js.io/docs/guides/macos-look.md)
+-   [Windows](https://lyra.liquid-js.io/docs/guides/windows-look.md)
+-   [GNOME](https://lyra.liquid-js.io/docs/guides/gnome-look.md)
+-   [KDE](https://lyra.liquid-js.io/docs/guides/kde-look.md)
 
 ## NbPlatformLookService
 
@@ -325,7 +325,7 @@ default pack with icons of the same names). The `nb-icon`'s `status` and `option
 
 - `icon`: `Signal<string | NbIconConfig>` — The icon the look gives the role, or Lyra's own.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/platform-looks/
+This page on the web: https://lyra.liquid-js.io/docs/guides/platform-looks/
 
 ## Search
 

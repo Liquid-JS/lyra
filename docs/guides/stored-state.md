@@ -112,7 +112,7 @@ await store.set('lastSearch', 'shoes');
 new BroadcastChannel('nb-storage-app-state').postMessage({ key: 'lastSearch', value: 'shoes' });
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/stored-state/
+This page on the web: https://lyra.liquid-js.io/docs/guides/stored-state/
 
 ## Search
 

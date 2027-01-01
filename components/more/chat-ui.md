@@ -866,7 +866,7 @@ export class ChatCustomMessageComponent implements OnInit {
                 type: 'link',
                 text: 'Now you able to use links!',
                 customMessageData: {
-                    href: 'https://liquid-js.github.io/lyra/',
+                    href: 'https://lyra.liquid-js.io/',
                     text: 'Go to Lyra'
                 },
                 reply: false,
@@ -1468,7 +1468,7 @@ in an `nb-chat`, which renders it with `context` as `$implicit`.
 
 - `context`: `object` — The value the template gets as `$implicit`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/chat-ui/
+This page on the web: https://lyra.liquid-js.io/components/more/chat-ui/
 
 ## Search
 

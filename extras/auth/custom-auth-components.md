@@ -1,13 +1,13 @@
 # Custom Auth Components
 
-When the [settings of the Auth components](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md) aren't enough, make components of your own.
+When the [settings of the Auth components](https://lyra.liquid-js.io/extras/auth/configuring-ui.md) aren't enough, make components of your own.
 The UI is decoupled from the Auth logic, so a custom component keeps the strategies and services and changes only
 the look.
 
 <div class="note note-info">
   <div class="note-title">Note</div>
   <div class="note-body">
-    This article assumes an app set up as in the <a href="https://liquid-js.github.io/lyra/extras/auth/installation.md">Auth Installation guide</a>: a strategy in <code>app.config.ts</code> and routes to the built-in components in <code>app.routes.ts</code>.
+    This article assumes an app set up as in the <a href="https://lyra.liquid-js.io/extras/auth/installation.md">Auth Installation guide</a>: a strategy in <code>app.config.ts</code> and routes to the built-in components in <code>app.routes.ts</code>.
   </div>
 </div>
 
@@ -150,10 +150,10 @@ and in the playground: [custom auth components example](/example/smart-home).
 
 ## Related Articles
 
--   [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md)
--   Configuring [Auth Components](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
+-   [Configuring a Strategy](https://lyra.liquid-js.io/extras/auth/configuring-a-strategy.md)
+-   Configuring [Auth Components](https://lyra.liquid-js.io/extras/auth/configuring-ui.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/custom-auth-components/
+This page on the web: https://lyra.liquid-js.io/extras/auth/custom-auth-components/
 
 ## Search
 

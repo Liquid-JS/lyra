@@ -182,10 +182,10 @@ The settings are merged over the defaults, so only the changed keys are needed.
 
 ## Where to next
 
--   Receiving [user token after authentication](https://liquid-js.github.io/lyra/extras/auth/getting-user-token.md)
--   [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md)
+-   Receiving [user token after authentication](https://lyra.liquid-js.io/extras/auth/getting-user-token.md)
+-   [Custom Auth Components](https://lyra.liquid-js.io/extras/auth/custom-auth-components.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/configuring-ui/
+This page on the web: https://lyra.liquid-js.io/extras/auth/configuring-ui/
 
 ## Search
 

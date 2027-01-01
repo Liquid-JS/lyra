@@ -24,7 +24,7 @@ npm install @liquid-js/lyr-core @liquid-js/lyr-icons @liquid-js/lyr-auth
 
 `@liquid-js/lyr-icons` ships its icons itself, so `eva-icons` is no longer needed. An app that added icons to
 Nebular's `eva` pack through its `NbEvaSvgIcon` class can pass them to `provideNbIcons({ extra })` instead, as markup or
-whole SVG files; see [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md). The pack and its names are renamed too, see
+whole SVG files; see [Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md). The pack and its names are renamed too, see
 [Icon pack names](#icon-pack-names).
 
 The pack's icons load the first time they're shown, so `NbIconLibraries.getSvgIcon()` finds one only once it has
@@ -257,7 +257,7 @@ models, so they support two-way binding (`[(flipped)]`) and can be set with `.se
     like dropped ones. Styles for `nb-chat-form input` now need `nb-chat-form textarea`.
 -   Component texts, such as button labels, placeholders, validation messages and the authentication pages, are
     translatable with Angular i18n, as `$localize` messages with ids like `nb.pagination.next`, and can be set with
-    `provideNbTexts`; see [Localization](https://liquid-js.github.io/lyra/docs/guides/localization.md). Inputs and options that set texts keep working
+    `provideNbTexts`; see [Localization](https://lyra.liquid-js.io/docs/guides/localization.md). Inputs and options that set texts keep working
     over them. The auth pages' messages read the same everywhere now, e.g. "Password should contain from 6 to 50
     characters".
 -   Controls of one size share a height, `control-{size}-height` (24, 32, 40, 48 and 56px), made from a field's line
@@ -347,7 +347,7 @@ their outline name: `<nb-icon icon="menu" />` becomes `<nb-icon icon="menu-outli
 versions drawn for Lyra.
 
 A few icons are named for what they show, as both styles: `car` → `truck`, `maximize` → `zoom-in`, `minimize` → `zoom-out`, `arrow-up` → `caret-up`, `arrow-down` → `caret-down`, `arrow-left` → `caret-left`, `arrow-right` → `caret-right`, `recording` → `voicemail`, `radio` → `broadcast`. The old names are search keywords of the new ones
-in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md).
+in the [icon browser](https://lyra.liquid-js.io/icons/browse-icons.md).
 
 ## Breaking changes
 
@@ -670,7 +670,7 @@ in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md).
     `{ close: false }` becomes `closeButton: false`. The docked state is `NbWindowState.DOCKED` (`'docked'`) instead of
     `MAXIMIZED` (`'maximized'`), `NbWindowRef.maximize()` is `dock()`, and the window's host class is `docked`.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular/
+This page on the web: https://lyra.liquid-js.io/docs/migration/migrating-from-nebular/
 
 ## Search
 

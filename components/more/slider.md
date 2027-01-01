@@ -429,7 +429,7 @@ or `max` error, and a range whose start is after its end `nbSliderOrder`.
 - `slider-value-margin`: `0.5rem`
 - `slider-vertical-height`: `10rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/slider/
+This page on the web: https://lyra.liquid-js.io/components/more/slider/
 
 ## Search
 

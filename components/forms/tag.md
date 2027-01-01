@@ -990,7 +990,7 @@ export class TagStatusComponent {
 - `tag-hero-control-selected-left-background-color`: `#f7f9fc`, following `button-hero-control-active-left-background-color`
 - `tag-hero-control-selected-right-background-color`: `#edf1f7`, following `button-hero-control-active-right-background-color`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/tag/
+This page on the web: https://lyra.liquid-js.io/components/forms/tag/
 
 ## Search
 

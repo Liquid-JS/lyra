@@ -105,7 +105,7 @@ It starts as `NB_LAYOUT_DIRECTION` gives it; `setDirection` changes it at run ti
 - `onDirectionChange(): Observable<NbLayoutDirection>` — Emits the direction when it changes, starting with the current one.
 - `setDirection(direction: NbLayoutDirection): void`
 
-This page on the web: https://liquid-js.github.io/lyra/docs/usability/right-to-left-rtl/
+This page on the web: https://lyra.liquid-js.io/docs/usability/right-to-left-rtl/
 
 ## Search
 

@@ -26,7 +26,7 @@ export class MarkdownViewerShowcaseComponent {
     readonly markdown = [
         '## Getting started',
         '',
-        'Install the packages, then import the components you use. Links like https://liquid-js.github.io/lyra/ and',
+        'Install the packages, then import the components you use. Links like https://lyra.liquid-js.io/ and',
         '`inline code` take the theme\'s colours.',
         '',
         '> The markdown renders on the server too.[^server]',
@@ -357,7 +357,7 @@ readonly processor = unified().use(remarkParse).use(remarkGfm).freeze();
 
 - `tree`: `Signal<Root>` — The markdown's syntax tree, as its templates render it.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/markdown-viewer/
+This page on the web: https://lyra.liquid-js.io/extras/components/markdown-viewer/
 
 ## Search
 

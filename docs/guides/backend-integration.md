@@ -60,7 +60,7 @@ server {
 }
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/backend-integration/
+This page on the web: https://lyra.liquid-js.io/docs/guides/backend-integration/
 
 ## Search
 

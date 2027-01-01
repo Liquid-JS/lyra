@@ -20,7 +20,7 @@ The Auth module is a pluggable authentication layer: UI components (login, regis
 -   Password Recover
 -   Password Reset
 
-Use the built-in components or [create your own](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md).
+Use the built-in components or [create your own](https://lyra.liquid-js.io/extras/auth/custom-auth-components.md).
 
 * * *
 
@@ -44,9 +44,9 @@ Use the built-in components or [create your own](https://liquid-js.github.io/lyr
 
 ## Related Articles
 
--   Auth Module [Installation](https://liquid-js.github.io/lyra/extras/auth/installation.md)
+-   Auth Module [Installation](https://lyra.liquid-js.io/extras/auth/installation.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/introduction/
+This page on the web: https://lyra.liquid-js.io/extras/auth/introduction/
 
 ## Search
 

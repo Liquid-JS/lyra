@@ -675,7 +675,7 @@ A toast's options: the app's defaults from `provideNbToastr()`, which `NbToastrS
 - `statusIcons`: `Partial<Record<NbComponentStatus, string | NbIconConfig>>` — Replaces the built-in status icons for the statuses it lists, unless a toast sets its own `icon`.
 - `toastClass`: `string` — A class added to the toast's element.
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/toastr/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/toastr/
 
 ## Search
 

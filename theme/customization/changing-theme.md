@@ -83,10 +83,10 @@ The current theme is also a signal, `themeService.theme()`, which templates, `co
 
 ## Related Articles
 
--   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Enable Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/changing-theme/
+This page on the web: https://lyra.liquid-js.io/theme/customization/changing-theme/
 
 ## Search
 

@@ -23,9 +23,9 @@ resources, and lets the app show and hide accordingly.
 
 ## Related Articles
 
--   Security Module [Installation](https://liquid-js.github.io/lyra/extras/security/installation.md)
+-   Security Module [Installation](https://lyra.liquid-js.io/extras/security/installation.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/introduction/
+This page on the web: https://lyra.liquid-js.io/extras/security/introduction/
 
 ## Search
 

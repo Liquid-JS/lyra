@@ -792,7 +792,7 @@ An `nb-empty-state` alone in the cell, e.g. for a table with no data yet, pads i
 </tr>
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/data/table/
+This page on the web: https://lyra.liquid-js.io/components/data/table/
 
 ## Search
 

@@ -46,8 +46,8 @@ notices for Eva Icons and Nebular, which the kit's icons and components come fro
 Read the sections below as you need them. Note how each screen is reached, e.g. from which tab or button, where the
 design doesn't show it: the app's flows need it.
 
-Developers and agents that build a design find how in [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md), and
-agents that design through Sketch's plugin API the kit's scripts in [Scripting the design kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit.md).
+Developers and agents that build a design find how in [Design kit in code](https://lyra.liquid-js.io/docs/guides/design-kit-in-code.md), and
+agents that design through Sketch's plugin API the kit's scripts in [Scripting the design kit](https://lyra.liquid-js.io/docs/guides/scripting-the-design-kit.md).
 
 * * *
 
@@ -365,7 +365,7 @@ select them and choose **Lyra › Mirror for right to left**.
 -   Texts align to the right and keep their own direction, as Sketch draws them. On the page, English sample text in a
     right-to-left layout reads that way only where its element has `dir="auto"`, as the texts Lyra's components show
     do, e.g. a menu's or a tab's titles, a chat's messages and a toast's; in the app's own markup, without it, its
-    punctuation moves to the start of the line. [Right to left](https://liquid-js.github.io/lyra/docs/usability/right-to-left-rtl.md) has a rule that marks the app's text
+    punctuation moves to the start of the line. [Right to left](https://lyra.liquid-js.io/docs/usability/right-to-left-rtl.md) has a rule that marks the app's text
     elements all at once. Right-to-left text needs nothing.
 
 The copies are for checking, not for handing over as a second design: the app takes one design and lays it out both
@@ -386,8 +386,8 @@ variables, and the kit's plugin, **Lyra design kit.sketchplugin**, applies them.
     colour's chip, then choose **Lyra › Apply theme**: everything that follows it changes with it, e.g. every button's
     corners with `border-radius`, and every danger shade and state with `color-danger-500`. Clear a value to follow the
     base theme again. Any other variable in `tokens.json` works too: give it to the theme script, as [Scripting the design
-    kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit.md) shows, and the theme keeps it.
--   **From the [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md)**, its **Design kit** tab gives a script that applies the theme you
+    kit](https://lyra.liquid-js.io/docs/guides/scripting-the-design-kit.md) shows, and the theme keeps it.
+-   **From the [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md)**, its **Design kit** tab gives a script that applies the theme you
     made there in the same way: run it in the kit from Plugins › Run Script. From a script runner, set its
     `documentPath` and, if the plugin isn't installed, its `themeScript`, in its first lines.
 -   **In each design file you hand over**, apply the theme too. The design's symbols and styles come from the kit, as a
@@ -428,7 +428,7 @@ names in both copies, each copy its scheme's value, as the kit's colours have. L
 selected boards to the other copy, by name: their symbols, the symbols, styles and colours their overrides choose,
 and their styles and colours, or Sketch's Swap Library moves the whole document. `theme-files.mjs --dark` writes both
 themes in one Sass file for the app, and your colours' dark values under the dark theme, as
-[Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
+[Design kit in code](https://lyra.liquid-js.io/docs/guides/design-kit-in-code.md) shows.
 
 The variables a brand changes most:
 
@@ -488,7 +488,7 @@ again to update it, as that adds another copy. Apply the theme in the design aga
 
 * * *
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/design-kit/
+This page on the web: https://lyra.liquid-js.io/docs/guides/design-kit/
 
 ## Search
 

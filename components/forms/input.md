@@ -469,7 +469,7 @@ export class InputFormComponent {
 
 Add `nbValidation` to show the control's validation errors and status, and label the field with `label[nbLabel]`,
 whose `for` takes the control's `nbValidation`, with `NbValidationDirective`, `NbLabelComponent` and
-`NbValidationErrorsComponent`, see [Validation](https://liquid-js.github.io/lyra/components/forms/validation.md):
+`NbValidationErrorsComponent`, see [Validation](https://lyra.liquid-js.io/components/forms/validation.md):
 
 ```html
 <label nbLabel [for]="email">Email</label>
@@ -479,7 +479,7 @@ whose `for` takes the control's `nbValidation`, with `NbValidationDirective`, `N
 
 A field without `nbValidation` takes a plain label by its id, in the same text style: `<label class="label" for="email">`.
 `nb-form-layout` lays out a form's labels, fields and errors in rows, see
-[Form Layout](https://liquid-js.github.io/lyra/components/forms/form-layout.md).
+[Form Layout](https://lyra.liquid-js.io/components/forms/form-layout.md).
 
 `<nb-form-field>` adds content before (`nbPrefix`) or after (`nbSuffix`) the field, such as an icon or a button.
 
@@ -1367,7 +1367,7 @@ Marks content of an `nb-form-field` to show before its control, e.g. an icon.
 
 Marks content of an `nb-form-field` to show after its control, e.g. a button that shows a password.
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/input/
+This page on the web: https://lyra.liquid-js.io/components/forms/input/
 
 ## Search
 

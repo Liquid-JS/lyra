@@ -5,8 +5,8 @@ Several themes in one app, switched at run time.
 <div class="note note-info section-end">
   <div class="note-title">Setup Required</div>
   <div class="note-body">
-    This guide assumes you already enabled <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
-    and reviewed <a href="https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
+    This guide assumes you already enabled <a href="https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md">Theme Customization</a> 
+    and reviewed <a href="https://lyra.liquid-js.io/theme/design-system/design-system-theme.md">Design System Theme</a> rules.
   </div>
 </div>
 
@@ -42,18 +42,18 @@ $nb-themes: nb-register-theme(
 );
 ```
 
-Each theme's variables are written on its `.nb-theme-<name>` class, and [Change Theme in Runtime](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md)
+Each theme's variables are written on its `.nb-theme-<name>` class, and [Change Theme in Runtime](https://lyra.liquid-js.io/theme/customization/changing-theme.md)
 switches between them.
 
 * * *
 
 ## Related Articles
 
--   [Change Theme in Runtime](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md)
--   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
+-   [Change Theme in Runtime](https://lyra.liquid-js.io/theme/customization/changing-theme.md)
+-   [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes/
+This page on the web: https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes/
 
 ## Search
 

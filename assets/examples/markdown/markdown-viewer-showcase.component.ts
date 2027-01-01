@@ -11,7 +11,7 @@ export class MarkdownViewerShowcaseComponent {
     readonly markdown = [
         '## Getting started',
         '',
-        'Install the packages, then import the components you use. Links like https://liquid-js.github.io/lyra/ and',
+        'Install the packages, then import the components you use. Links like https://lyra.liquid-js.io/ and',
         '`inline code` take the theme\'s colours.',
         '',
         '> The markdown renders on the server too.[^server]',

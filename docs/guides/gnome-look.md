@@ -3,9 +3,9 @@
 The GNOME look makes a Lyra app read as a current GNOME app, one built with libadwaita: flat header bars, a grey
 sidebar beside a lighter page, lists drawn as boxed lists of rows, toggle groups, switches, centred alerts and dark
 toasts at the bottom of the window. The brand's colour is GNOME's accent, so the product keeps its colour where GNOME
-shows its own. See [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up.
+shows its own. See [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up.
 
-It draws Lyra's components in GNOME's style; it doesn't replace GTK with libadwaita. The components keep Lyra's behaviour, some GNOME patterns have no Lyra component, and an app needs design work of its own to feel right on GNOME: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in GNOME's style; it doesn't replace GTK with libadwaita. The components keep Lyra's behaviour, some GNOME patterns have no Lyra component, and an app needs design work of its own to feel right on GNOME: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 ```scss
 @use '@liquid-js/lyr-core/styles/theming' as *;
@@ -246,8 +246,8 @@ With reduced motion, everything is instant; GNOME crossfades instead.
 ## Known gaps
 
 -   A dialog's header has no start, title and end slots, so its title can't be centred between its buttons as in a
-    GNOME dialog's header bar by itself; [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-sheet-s-header-bar) lays one out.
--   Banners, split views and bottom bars are no parts of their own: [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-banner)
+    GNOME dialog's header bar by itself; [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md#a-sheet-s-header-bar) lays one out.
+-   Banners, split views and bottom bars are no parts of their own: [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md#a-banner)
     shows each with Lyra's parts.
 -   A `segmented` button group can't be the default; the look draws the plain button group of toggles as GNOME's
     toggle group instead.
@@ -257,9 +257,9 @@ With reduced motion, everything is instant; GNOME crossfades instead.
     its own; an app that wants one can use a `subheader` header, which sits beside the sidebar and stays at the top
     as the page scrolls, and put its own header in the `nb-sidebar-header`. An app with one header bar over its
     sidebar includes `nb-gnome-look($split-header: false)`.
--   Lyra draws no window controls; see [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md).
+-   Lyra draws no window controls; see [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md).
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/gnome-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/gnome-look/
 
 ## Search
 

@@ -2,13 +2,13 @@
 
 A third-party component, or markup of your own, can look like the Lyra components around it: `nb-button()`,
 `nb-input()` and `nb-panel()` give any element the look of a Lyra button, field or panel. Like Lyra's components,
-they read the theme's [CSS custom properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md), so the element follows
-the active theme, also when it [changes at run time](https://liquid-js.github.io/lyra/theme/customization/changing-theme.md).
+they read the theme's [CSS custom properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md), so the element follows
+the active theme, also when it [changes at run time](https://lyra.liquid-js.io/theme/customization/changing-theme.md).
 
 <div class="note note-info section-end">
   <div class="note-title">Setup Required</div>
   <div class="note-body">
-    This guide assumes you already enabled <a href="https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md">Theme Customization</a>.
+    This guide assumes you already enabled <a href="https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md">Theme Customization</a>.
   </div>
 </div>
 
@@ -99,11 +99,11 @@ marks it another way, name that with `$disabled`, a selector appended to the ele
 
 ## Related Articles
 
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
--   [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md)
--   [Enable Customizable Theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
+-   [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md)
+-   [Enable Customizable Theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/style-other-elements/
+This page on the web: https://lyra.liquid-js.io/theme/customization/style-other-elements/
 
 ## Search
 

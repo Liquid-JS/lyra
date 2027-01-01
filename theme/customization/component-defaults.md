@@ -114,7 +114,7 @@ Icons with one drawing, like the chevrons, stay as they are. Without an `iconSty
 draw the item that's selected. An item's own `selectedIcon` shows as named instead.
 
 A pack that names its styles otherwise, e.g. Fluent's `home_20_regular` and `home_20_filled`, gives a `styledName`
-with its parameters, so both styles find its icons (see [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md)).
+with its parameters, so both styles find its icons (see [Register Icon Packs](https://lyra.liquid-js.io/icons/register-icon-packs.md)).
 
 * * *
 
@@ -128,7 +128,7 @@ over each platform's established ones:
 provideNbComponentDefaults({ keys: { actions: { redo: { windows: 'Mod+Shift+Z' } } } });
 ```
 
-See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md).
+See [Keyboard Shortcuts](https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts.md).
 
 * * *
 
@@ -145,9 +145,9 @@ Defaults provided by a component apply inside it, over the app's, type by type. 
 export class OrdersComponent {}
 ```
 
-The [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor.md) previews the defaults with your theme.
+The [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor.md) previews the defaults with your theme.
 
-This page on the web: https://liquid-js.github.io/lyra/theme/customization/component-defaults/
+This page on the web: https://lyra.liquid-js.io/theme/customization/component-defaults/
 
 ## Search
 

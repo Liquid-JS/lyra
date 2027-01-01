@@ -478,7 +478,7 @@ border, takes 2px more each way.
 - `toggle-control-disabled-checked-switcher-checkmark-color`: `#ffffff`, following `color-basic-100`
 - `toggle-control-disabled-text-color`: `#ffffff`, following `text-control-color`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/toggle/
+This page on the web: https://lyra.liquid-js.io/components/forms/toggle/
 
 ## Search
 

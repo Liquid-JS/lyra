@@ -18,7 +18,7 @@ export const AZURE_ROUTES: Routes = [
                             endpoint: 'https://login.microsoftonline.com/YOUR_TENANT_ID/oauth2/authorize',
                             responseType: 'id_token',
                             scope: 'openid',
-                            redirectUri: 'https://liquid-js.github.io/lyra/example/azure/callback',
+                            redirectUri: 'https://lyra.liquid-js.io/example/azure/callback',
                             params: {
                                 p: 'B2C_1_YOUR_POLICY'
                             }

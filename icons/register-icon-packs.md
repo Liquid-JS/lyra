@@ -25,7 +25,7 @@ providers: [provideNbSvgIcons('essentials', { 'close-outline': close })];
 
 `@liquid-js/lyr-icons` provides Lyra's icon pack, `icons`: 465 SVG icons. Most come in a fill and an outline style
 (`star`, `star-outline`); line icons with nothing to fill have only their outline name (`menu-outline`), and a few solid
-ones only their fill name (`qr-code`). All of them are in the [icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md).
+ones only their fill name (`qr-code`). All of them are in the [icon browser](https://lyra.liquid-js.io/icons/browse-icons.md).
 
 ```sh
 npm i @liquid-js/lyr-icons
@@ -187,7 +187,7 @@ registerSvgPack('social-networks', {
 A pack's `createIcon` parameter makes icons of its markup some other way, e.g. wrapping it in an `<svg>` of the pack's
 own, as Lyra's pack does; `registerSvgIcons` then adds markup the same way.
 
-`iconStyle` and `selectedIconStyle` (see [Component Defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md)), and an
+`iconStyle` and `selectedIconStyle` (see [Component Defaults](https://lyra.liquid-js.io/theme/customization/component-defaults.md)), and an
 `nb-icon`'s own `iconStyle` input for one icon, find an icon's other style by Lyra's names, `star` and `star-outline`.
 A pack that names its styles otherwise gives its own `styledName`, to `provideNbSvgIcons` or `registerSvgPack`,
 `registerFontPack` too; an SVG pack's icon changes style where the pack has the name, a font pack's always:
@@ -237,10 +237,10 @@ iconLibraries.registerFontPack('material-icons', { ligature: true });
 
 ## Related Articles
 
--   [Icon browser](https://liquid-js.github.io/lyra/icons/browse-icons.md)
--   [NbIconComponent](https://liquid-js.github.io/lyra/components/more/icon.md)
+-   [Icon browser](https://lyra.liquid-js.io/icons/browse-icons.md)
+-   [NbIconComponent](https://lyra.liquid-js.io/components/more/icon.md)
 
-This page on the web: https://liquid-js.github.io/lyra/icons/register-icon-packs/
+This page on the web: https://lyra.liquid-js.io/icons/register-icon-packs/
 
 ## Search
 

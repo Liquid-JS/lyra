@@ -81,7 +81,7 @@ In CSS, read them as custom properties, e.g. the display style:
 
 ## Customize Typography styles
 
-Every text style and colour is a [theme](https://liquid-js.github.io/lyra/theme/design-system/design-system-theme.md) variable, so a custom theme changes
+Every text style and colour is a [theme](https://lyra.liquid-js.io/theme/design-system/design-system-theme.md) variable, so a custom theme changes
 them, e.g. the caption style:
 
 ```scss
@@ -91,7 +91,7 @@ text-caption-font-weight: 400,
 text-caption-line-height: 1rem,
 ```
 
-The typography variables are listed on the [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md) page.
+The typography variables are listed on the [Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md) page.
 
 ### Which components use which style
 
@@ -125,12 +125,12 @@ whole interface smaller or larger, spacing too, change the root font size, as Ly
 
 ## Related Articles
 
--   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md)
--   [Use Theme Variables](https://liquid-js.github.io/lyra/theme/customization/use-theme-variables.md)
+-   [Enable Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md)
+-   [Use Theme Variables](https://lyra.liquid-js.io/theme/customization/use-theme-variables.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/design-system/typography/
+This page on the web: https://lyra.liquid-js.io/theme/design-system/typography/
 
 ## Search
 

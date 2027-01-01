@@ -6,9 +6,9 @@ The editor starts from one of Lyra's themes and changes its colours (the primary
 
 It gives the theme as a Sass theme to register and as plain CSS, the component defaults it uses as TypeScript, a Google Fonts link for its fonts, and a script that gives it to the design kit in Sketch.
 
-To write a theme by hand instead, see [Create custom theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md), [Enable customizable theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md) and [Component defaults](https://liquid-js.github.io/lyra/theme/customization/component-defaults.md).
+To write a theme by hand instead, see [Create custom theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md), [Enable customizable theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md) and [Component defaults](https://lyra.liquid-js.io/theme/customization/component-defaults.md).
 
-This page on the web: https://liquid-js.github.io/lyra/theme/theme-editor/
+This page on the web: https://lyra.liquid-js.io/theme/theme-editor/
 
 ## Search
 

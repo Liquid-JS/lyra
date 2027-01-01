@@ -465,7 +465,7 @@
 - `button-group-filled-button-basic-text-color`: `#2e3a59`, following `color-basic-700`
 - `skeleton-highlight-color`: `rgba(255, 255, 255, 0.09)`
 
-This page on the web: https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme/
+This page on the web: https://lyra.liquid-js.io/theme/built-in-themes/dark-theme/
 
 ## Search
 

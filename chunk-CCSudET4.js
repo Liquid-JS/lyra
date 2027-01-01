@@ -1,0 +1,1 @@
+import{t as y}from"./chunk-D62NIHgP.js";import"./chunk-BCLsSr1B.js";import"./chunk-D5MI1JuB.js";import"./main-XFVKVA54.js";export{y as MenuShortcutsComponent};

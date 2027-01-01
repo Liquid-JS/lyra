@@ -189,7 +189,7 @@ and in the playground:
 -   [Firebase password example](/example/firebase/password-showcase)
 -   [Firebase social authentication providers example](/example/firebase/social-auth-showcase)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/firebase-authentication/
+This page on the web: https://lyra.liquid-js.io/extras/auth/firebase-authentication/
 
 ## Search
 

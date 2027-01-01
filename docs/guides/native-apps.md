@@ -6,8 +6,8 @@ on desktops. Build it with `ng build` and point the wrapper at the build's `brow
 of them needs beyond that.
 
 A wrapper makes a Lyra app installable; it doesn't make it look or behave like the platform's own apps.
-[Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) draw Lyra's components in each platform's style, and say
-[what they aren't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+[Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) draw Lyra's components in each platform's style, and say
+[what they aren't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 * * *
 
@@ -17,7 +17,7 @@ A wrapper makes a Lyra app installable; it doesn't make it look or behave like t
 
 On iOS the app draws under the status bar and the home bar when its viewport has `viewport-fit=cover`, which
 `ng add @liquid-js/lyra` adds to `index.html`. A fixed header, a fixed footer, an open drawer and a sheet then keep their
-content clear of them, their own padding sharing the space; see [Layout](https://liquid-js.github.io/lyra/components/global/layout.md). A page without a
+content clear of them, their own padding sharing the space; see [Layout](https://lyra.liquid-js.io/components/global/layout.md). A page without a
 header starts below the status bar, and a header holding only an `nb-page-header-outlet` draws no bar on a page without
 an `nb-page-header`, e.g. a root page, so the page needs no spacer of its own.
 
@@ -72,13 +72,13 @@ it once the touch has lasted long enough not to start a scroll, or as a quick ta
 ### Signing in
 
 An OAuth2 provider's sign-in page opens in the system browser, and comes back through a link that opens the app; see
-[the OAuth2 strategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md) and its `authorize.open` option. `window.open` returns `null` in an iOS app, so a sign-in in a
+[the OAuth2 strategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md) and its `authorize.open` option. `window.open` returns `null` in an iOS app, so a sign-in in a
 popup doesn't work there.
 
 ### Storage, fonts and offline
 
 The app's pages come from a scheme of the wrapper's own, e.g. `capacitor://localhost` on iOS, and cookies don't last
-there; keep state in [stored state](https://liquid-js.github.io/lyra/docs/guides/stored-state.md) or `localStorage`.
+there; keep state in [stored state](https://lyra.liquid-js.io/docs/guides/stored-state.md) or `localStorage`.
 
 Lyra ships no fonts, and the default theme's Inter usually loads from Google Fonts. An app that works offline bundles it
 instead, e.g. with [`@fontsource-variable/inter`](https://fontsource.org/fonts/inter).
@@ -264,7 +264,7 @@ export const routes: Routes = [
 
 GNOME's banners (`AdwBanner`), Material's banners and KDE's inline messages at a page's top say something about the
 whole app or page, e.g. that it's offline, with an action or two. That's an `nb-alert` across the page under its
-header, with its icon, title and actions: the [Alert's Banner section](https://liquid-js.github.io/lyra/components/more/alert.md#banner) shows the
+header, with its icon, title and actions: the [Alert's Banner section](https://lyra.liquid-js.io/components/more/alert.md#banner) shows the
 markup and the few lines of CSS.
 
 ### A sheet's header bar
@@ -364,11 +364,11 @@ On a narrow screen, the list shows until an item is open, then the item alone:
 
 ## Related Articles
 
--   [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md)
--   [Server deployment](https://liquid-js.github.io/lyra/docs/guides/server-deployment.md)
--   [The OAuth2 strategy](https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy.md)
+-   [Install Lyra](https://lyra.liquid-js.io/docs/guides/install-lyra.md)
+-   [Server deployment](https://lyra.liquid-js.io/docs/guides/server-deployment.md)
+-   [The OAuth2 strategy](https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy.md)
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/native-apps/
+This page on the web: https://lyra.liquid-js.io/docs/guides/native-apps/
 
 ## Search
 

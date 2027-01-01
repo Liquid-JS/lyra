@@ -891,7 +891,7 @@ it a look of its own.
 </nb-card>
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/global/card/
+This page on the web: https://lyra.liquid-js.io/components/global/card/
 
 ## Search
 

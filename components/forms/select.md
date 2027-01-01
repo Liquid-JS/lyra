@@ -1946,7 +1946,7 @@ list opens. A search shows the matching options with the nested options they're 
 - `option-nested-large-indent`: `1.25rem`
 - `option-nested-giant-indent`: `1.5rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/select/
+This page on the web: https://lyra.liquid-js.io/components/forms/select/
 
 ## Search
 

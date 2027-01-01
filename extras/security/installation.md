@@ -30,9 +30,9 @@ Components that use the `*nbIsGranted` directive import `NbIsGrantedDirective`.
 
 ## Related Articles
 
--   Roles & Permissions [Configuration & Usage](https://liquid-js.github.io/lyra/extras/security/acl-configuration-usage.md)
+-   Roles & Permissions [Configuration & Usage](https://lyra.liquid-js.io/extras/security/acl-configuration-usage.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/installation/
+This page on the web: https://lyra.liquid-js.io/extras/security/installation/
 
 ## Search
 

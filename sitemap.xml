@@ -1,969 +1,969 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://liquid-js.github.io/lyra/</loc>
+    <loc>https://lyra.liquid-js.io/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/getting-started/what-is-lyra/</loc>
+    <loc>https://lyra.liquid-js.io/docs/getting-started/what-is-lyra/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/getting-started/where-to-start/</loc>
+    <loc>https://lyra.liquid-js.io/docs/getting-started/where-to-start/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/install-lyra/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/install-lyra/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/create-lyra-page/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/create-lyra-page/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/backend-integration/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/backend-integration/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/stored-state/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/stored-state/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/localization/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/localization/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/design-kit/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/design-kit/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/design-kit-in-code/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/scripting-the-design-kit/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/server-deployment/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/server-deployment/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/native-apps/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/native-apps/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/platform-looks/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/platform-looks/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/ios-look/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/ios-look/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/android-look/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/android-look/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/macos-look/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/macos-look/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/windows-look/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/windows-look/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/gnome-look/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/gnome-look/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/guides/kde-look/</loc>
+    <loc>https://lyra.liquid-js.io/docs/guides/kde-look/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/migration/general-instructions/</loc>
+    <loc>https://lyra.liquid-js.io/docs/migration/general-instructions/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular/</loc>
+    <loc>https://lyra.liquid-js.io/docs/migration/migrating-from-nebular/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/docs/usability/right-to-left-rtl/</loc>
+    <loc>https://lyra.liquid-js.io/docs/usability/right-to-left-rtl/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/all-components/</loc>
+    <loc>https://lyra.liquid-js.io/components/all-components/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/layout/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/layout/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/layout/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/layout/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/layout/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/layout/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/layout/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/layout/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/card/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/card/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/card/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/card/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/card/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/card/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/card/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/card/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/flip-card/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/flip-card/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/flip-card/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/flip-card/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/flip-card/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/flip-card/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/reveal-card/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/reveal-card/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/reveal-card/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/reveal-card/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/reveal-card/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/reveal-card/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/stepper/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/stepper/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/stepper/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/stepper/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/stepper/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/stepper/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/stepper/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/stepper/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/accordion/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/accordion/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/accordion/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/accordion/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/accordion/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/accordion/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/accordion/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/accordion/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/list/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/list/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/list/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/list/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/list/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/list/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/list/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/list/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/infinite-list/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/infinite-list/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/infinite-list/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/infinite-list/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/global/infinite-list/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/global/infinite-list/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/sidebar/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/sidebar/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/sidebar/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/sidebar/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/sidebar/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/sidebar/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/sidebar/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/sidebar/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/menu/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/menu/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/menu/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/menu/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/menu/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/menu/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/menu/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/menu/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/keyboard-shortcuts/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/tabs/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/tabs/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/tabs/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/tabs/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/tabs/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/tabs/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/tabs/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/tabs/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/actions/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/actions/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/actions/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/actions/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/actions/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/actions/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/actions/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/actions/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/breadcrumbs/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/breadcrumbs/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/breadcrumbs/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/breadcrumbs/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/breadcrumbs/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/breadcrumbs/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/breadcrumbs/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/breadcrumbs/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/table-of-contents/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/table-of-contents/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/table-of-contents/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/table-of-contents/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/table-of-contents/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/table-of-contents/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/navigation/table-of-contents/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/navigation/table-of-contents/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/input/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/input/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/input/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/input/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/input/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/input/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/input/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/input/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/input-group/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/input-group/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/input-group/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/input-group/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/validation/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/validation/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/validation/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/validation/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/validation/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/validation/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/validation/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/validation/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/form-layout/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/form-layout/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/form-layout/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/form-layout/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/form-layout/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/form-layout/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/file-drop/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/file-drop/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/file-drop/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/file-drop/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/file-drop/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/file-drop/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/file-drop/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/file-drop/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/button/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/button/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/button/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/button/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/button/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/button/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/button/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/button/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/button-group/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/button-group/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/button-group/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/button-group/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/button-group/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/button-group/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/button-group/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/button-group/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/checkbox/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/checkbox/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/checkbox/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/checkbox/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/checkbox/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/checkbox/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/checkbox/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/checkbox/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/toggle/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/toggle/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/toggle/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/toggle/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/toggle/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/toggle/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/toggle/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/toggle/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/radio/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/radio/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/radio/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/radio/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/radio/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/radio/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/radio/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/radio/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/swatch/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/swatch/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/swatch/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/swatch/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/swatch/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/swatch/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/swatch/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/swatch/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/select/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/select/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/select/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/select/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/select/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/select/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/select/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/select/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/autocomplete/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/autocomplete/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/autocomplete/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/autocomplete/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/autocomplete/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/autocomplete/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/autocomplete/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/autocomplete/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/datepicker/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/datepicker/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/datepicker/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/datepicker/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/datepicker/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/datepicker/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/datepicker/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/datepicker/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/timepicker/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/timepicker/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/timepicker/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/timepicker/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/timepicker/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/timepicker/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/timepicker/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/timepicker/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/tag/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/tag/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/tag/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/tag/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/tag/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/tag/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/forms/tag/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/forms/tag/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/popover/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/popover/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/popover/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/popover/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/popover/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/popover/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/popover/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/popover/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/context-menu/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/context-menu/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/context-menu/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/context-menu/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/context-menu/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/dialog/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/dialog/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/dialog/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/dialog/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/dialog/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/dialog/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/dialog/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/dialog/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/toastr/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/toastr/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/toastr/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/toastr/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/toastr/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/toastr/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/toastr/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/toastr/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/tooltip/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/tooltip/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/tooltip/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/tooltip/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/tooltip/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/tooltip/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/tooltip/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/tooltip/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/window/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/window/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/window/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/window/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/window/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/window/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/window/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/window/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/overlay-host/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/modals-overlays/overlay-host/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/modals-overlays/overlay-host/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/global-search/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/global-search/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/global-search/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/global-search/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/global-search/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/global-search/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/global-search/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/global-search/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/user-avatar/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/user-avatar/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/user-avatar/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/user-avatar/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/user-avatar/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/user-avatar/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/user-avatar/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/user-avatar/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/theme-select/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/theme-select/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/theme-select/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/theme-select/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/theme-select/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/theme-select/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/alert/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/alert/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/alert/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/alert/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/alert/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/alert/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/alert/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/alert/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/icon/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/icon/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/icon/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/icon/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/icon/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/icon/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/icon/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/icon/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/spinner/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/spinner/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/spinner/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/spinner/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/spinner/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/spinner/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/spinner/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/spinner/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/progress-bar/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/progress-bar/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/progress-bar/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/progress-bar/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/progress-bar/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/progress-bar/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/progress-bar/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/progress-bar/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/badge/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/badge/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/badge/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/badge/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/badge/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/badge/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/badge/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/badge/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/divider/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/divider/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/divider/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/divider/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/divider/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/divider/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/divider/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/divider/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/slider/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/slider/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/slider/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/slider/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/slider/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/slider/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/slider/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/slider/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/skeleton/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/skeleton/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/skeleton/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/skeleton/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/skeleton/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/skeleton/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/skeleton/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/skeleton/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/empty-state/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/empty-state/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/empty-state/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/empty-state/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/empty-state/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/empty-state/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/empty-state/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/empty-state/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/page-indicator/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/page-indicator/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/page-indicator/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/page-indicator/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/page-indicator/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/page-indicator/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/page-indicator/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/page-indicator/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/chat-ui/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/chat-ui/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/chat-ui/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/chat-ui/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/chat-ui/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/chat-ui/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/chat-ui/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/chat-ui/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/calendar/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/calendar/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/calendar/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/calendar/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/calendar/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/calendar/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/calendar/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/calendar/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/calendar-range/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/calendar-range/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/calendar-range/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/calendar-range/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/calendar-range/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/calendar-range/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/more/calendar-range/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/more/calendar-range/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/cdk/calendar-kit/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/cdk/calendar-kit/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/cdk/calendar-kit/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/cdk/calendar-kit/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/cdk/calendar-kit/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/cdk/calendar-kit/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/table/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/table/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/table/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/table/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/table/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/table/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/table/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/table/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/tree-grid/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/tree-grid/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/tree-grid/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/tree-grid/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/tree-grid/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/tree-grid/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/tree-grid/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/tree-grid/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/pagination/overview/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/pagination/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/pagination/api/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/pagination/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/pagination/theme/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/pagination/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/data/pagination/examples/</loc>
+    <loc>https://lyra.liquid-js.io/components/data/pagination/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/services/layoutscrollservice/</loc>
+    <loc>https://lyra.liquid-js.io/components/services/layoutscrollservice/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/components/services/layoutrulerservice/</loc>
+    <loc>https://lyra.liquid-js.io/components/services/layoutrulerservice/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/examples/example-apps/</loc>
+    <loc>https://lyra.liquid-js.io/examples/example-apps/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/icons/browse-icons/</loc>
+    <loc>https://lyra.liquid-js.io/icons/browse-icons/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/icons/register-icon-packs/</loc>
+    <loc>https://lyra.liquid-js.io/icons/register-icon-packs/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/theme-editor/</loc>
+    <loc>https://lyra.liquid-js.io/theme/theme-editor/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/design-system/design-system-intro/</loc>
+    <loc>https://lyra.liquid-js.io/theme/design-system/design-system-intro/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/design-system/design-system-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/design-system/design-system-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/design-system/typography/</loc>
+    <loc>https://lyra.liquid-js.io/theme/design-system/typography/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/enable-customizable-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/use-theme-variables/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/use-theme-variables/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/style-other-elements/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/style-other-elements/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/create-custom-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/create-custom-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/component-defaults/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/component-defaults/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/override-component-styles/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/override-component-styles/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/css-custom-properties/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/css-custom-properties/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/enable-multiple-runtime-themes/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/enable-multiple-runtime-themes/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/customization/changing-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/customization/changing-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/built-in-themes/default-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/built-in-themes/dark-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/built-in-themes/cosmic-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/built-in-themes/cosmic-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/built-in-themes/corporate-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/built-in-themes/corporate-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/built-in-themes/material-light-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/built-in-themes/material-light-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/built-in-themes/material-dark-theme/</loc>
+    <loc>https://lyra.liquid-js.io/theme/built-in-themes/material-dark-theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/services/themeservice/</loc>
+    <loc>https://lyra.liquid-js.io/theme/services/themeservice/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/services/mediabreakpoints/</loc>
+    <loc>https://lyra.liquid-js.io/theme/services/mediabreakpoints/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/theme/services/jsthemesregistry/</loc>
+    <loc>https://lyra.liquid-js.io/theme/services/jsthemesregistry/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/markdown-editor/overview/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/markdown-editor/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/markdown-editor/api/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/markdown-editor/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/markdown-editor/examples/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/markdown-editor/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/markdown-viewer/overview/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/markdown-viewer/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/markdown-viewer/api/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/markdown-viewer/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/markdown-viewer/examples/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/markdown-viewer/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/phone-input/overview/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/phone-input/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/phone-input/api/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/phone-input/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/phone-input/examples/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/phone-input/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/input-mask/overview/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/input-mask/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/input-mask/api/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/input-mask/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/input-mask/examples/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/input-mask/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/color-picker/overview/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/color-picker/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/color-picker/api/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/color-picker/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/color-picker/theme/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/color-picker/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/color-picker/examples/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/color-picker/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/qr-code/overview/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/qr-code/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/qr-code/api/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/qr-code/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/qr-code/examples/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/qr-code/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/video-audio/overview/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/video-audio/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/video-audio/api/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/video-audio/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/video-audio/examples/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/video-audio/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/chart/overview/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/chart/overview/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/chart/api/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/chart/api/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/chart/theme/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/chart/theme/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/components/chart/examples/</loc>
+    <loc>https://lyra.liquid-js.io/extras/components/chart/examples/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/introduction/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/introduction/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/installation/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/installation/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/configuring-a-strategy/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/configuring-ui/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/configuring-ui/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/custom-auth-components/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/custom-auth-components/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/redirect-after-login/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/redirect-after-login/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/getting-user-token/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/getting-user-token/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/protecting-application-routes/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/protecting-application-routes/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/configuring-google-oauth2/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/configuring-google-oauth2/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/configuring-azure-oauth2/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/configuring-azure-oauth2/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/backend-api-endpoints/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/backend-api-endpoints/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/firebase-authentication/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/firebase-authentication/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/nbauthservice/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/nbauthservice/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/nbpasswordauthstrategy/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/nbpasswordauthstrategy/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/nbdummyauthstrategy/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/nbdummyauthstrategy/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/nbtokenservice/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/nbtokenservice/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/auth/nbtokenlocalstorage/</loc>
+    <loc>https://lyra.liquid-js.io/extras/auth/nbtokenlocalstorage/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/security/introduction/</loc>
+    <loc>https://lyra.liquid-js.io/extras/security/introduction/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/security/installation/</loc>
+    <loc>https://lyra.liquid-js.io/extras/security/installation/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/security/acl-configuration-usage/</loc>
+    <loc>https://lyra.liquid-js.io/extras/security/acl-configuration-usage/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/security/multiple-user-roles/</loc>
+    <loc>https://lyra.liquid-js.io/extras/security/multiple-user-roles/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/security/nbaclservice/</loc>
+    <loc>https://lyra.liquid-js.io/extras/security/nbaclservice/</loc>
   </url>
   <url>
-    <loc>https://liquid-js.github.io/lyra/extras/security/nbaccesschecker/</loc>
+    <loc>https://lyra.liquid-js.io/extras/security/nbaccesschecker/</loc>
   </url>
 </urlset>

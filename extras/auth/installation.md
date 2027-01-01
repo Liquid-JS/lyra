@@ -2,7 +2,7 @@
 
 ## Install the module
 
-The built-in Auth components need [Lyra Core](https://liquid-js.github.io/lyra/docs/guides/install-lyra.md); the strategies and services alone don't.
+The built-in Auth components need [Lyra Core](https://lyra.liquid-js.io/docs/guides/install-lyra.md); the strategies and services alone don't.
 
 ```bash
 npm i @liquid-js/lyr-auth
@@ -55,7 +55,7 @@ bootstrapApplication(AppComponent, {
 
 An app bootstrapped with an NgModule adds `provideNbAuth()` to its root module's `providers`.
 
-`forms` configures the Auth components; it's empty here and covered in [Configuring UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md).
+`forms` configures the Auth components; it's empty here and covered in [Configuring UI](https://lyra.liquid-js.io/extras/auth/configuring-ui.md).
 
 * * *
 
@@ -122,7 +122,7 @@ With a prebuilt theme, add the matching prebuilt Auth styles after it in `angula
 ],
 ```
 
-With a [customizable theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md), include the Auth styles in your `styles.scss`:
+With a [customizable theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md), include the Auth styles in your `styles.scss`:
 
 ```scss
 // ...
@@ -140,11 +140,11 @@ Now <http://localhost:4200/auth/login> shows the login form.
 
 ## Related Articles
 
--   [Configuring a Strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy.md)
--   Adjusting [Auth Components UI](https://liquid-js.github.io/lyra/extras/auth/configuring-ui.md)
--   [Custom Auth Components](https://liquid-js.github.io/lyra/extras/auth/custom-auth-components.md)
+-   [Configuring a Strategy](https://lyra.liquid-js.io/extras/auth/configuring-a-strategy.md)
+-   Adjusting [Auth Components UI](https://lyra.liquid-js.io/extras/auth/configuring-ui.md)
+-   [Custom Auth Components](https://lyra.liquid-js.io/extras/auth/custom-auth-components.md)
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/installation/
+This page on the web: https://lyra.liquid-js.io/extras/auth/installation/
 
 ## Search
 

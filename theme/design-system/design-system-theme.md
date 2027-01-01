@@ -3,7 +3,7 @@
 In Lyra's design system a **theme** is a set of semantic variables, and the connections between them, that describe
 the application's look & feel. Components read the variables, not fixed values, so a theme changes the look without
 changing the components' styles, a new theme is a short list of differences from its parent, and themes switch at run
-time without a page reload, as [CSS custom properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md).
+time without a page reload, as [CSS custom properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md).
 
 * * *
 
@@ -100,7 +100,7 @@ accordions, menu, etc), the alternative ones by a few (tooltips), and the status
 components.
 
 In your own styles, use them as CSS properties, e.g. `background-color: var(--background-basic-color-2)` or
-`border-color: var(--border-danger-color-1)`; see [CSS Custom Properties](https://liquid-js.github.io/lyra/theme/customization/css-custom-properties.md).
+`border-color: var(--border-danger-color-1)`; see [CSS Custom Properties](https://lyra.liquid-js.io/theme/customization/css-custom-properties.md).
 
 Basic backgrounds and borders:
 
@@ -207,8 +207,8 @@ text line height, its padding and its border, which is 24, 32, 40, 48 and 56px f
 themes. Each control is at least that tall, with its content in the middle, so controls of one size line up beside each
 other. Bigger text, from the text styles or the browser's text size, makes them all taller together, and a line height
 set on single elements, e.g. by a reading tool, doesn't pull them apart. The heights and the insets below are listed
-with the theme variables of [Button](https://liquid-js.github.io/lyra/components/forms/button.md),
-[Input](https://liquid-js.github.io/lyra/components/forms/input.md) and [Select](https://liquid-js.github.io/lyra/components/forms/select.md). To make the controls taller or
+with the theme variables of [Button](https://lyra.liquid-js.io/components/forms/button.md),
+[Input](https://lyra.liquid-js.io/components/forms/input.md) and [Select](https://lyra.liquid-js.io/components/forms/select.md). To make the controls taller or
 shorter, set the heights:
 
 ```scss
@@ -297,18 +297,18 @@ Set the new names: an old name set as a CSS variable in a part of the page, e.g.
 `$nb-renamed-variables` in `@liquid-js/lyr-core/styles/theming`.
 
 The current items' `active` class and `nb-tab`'s `active` input are `selected` too, the old ones deprecated alike; see
-[Override Component Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-styles.md).
+[Override Component Styles](https://lyra.liquid-js.io/theme/customization/override-component-styles.md).
 
 * * *
 
 ## Related Articles
 
--   [Enable Theme Customization](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme.md)
--   [Create Custom Theme](https://liquid-js.github.io/lyra/theme/customization/create-custom-theme.md)
--   [Default Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/default-theme.md)
--   [Dark Theme Variables](https://liquid-js.github.io/lyra/theme/built-in-themes/dark-theme.md)
+-   [Enable Theme Customization](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme.md)
+-   [Create Custom Theme](https://lyra.liquid-js.io/theme/customization/create-custom-theme.md)
+-   [Default Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/default-theme.md)
+-   [Dark Theme Variables](https://lyra.liquid-js.io/theme/built-in-themes/dark-theme.md)
 
-This page on the web: https://liquid-js.github.io/lyra/theme/design-system/design-system-theme/
+This page on the web: https://lyra.liquid-js.io/theme/design-system/design-system-theme/
 
 ## Search
 

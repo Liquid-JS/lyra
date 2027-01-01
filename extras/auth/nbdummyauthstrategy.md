@@ -32,7 +32,7 @@ export class NbDummyAuthStrategyOptions extends NbAuthStrategyOptions {
 - `setOptions(options: NbAuthDeepPartial<NbDummyAuthStrategyOptions>): void` — Sets the options the strategy works with, over its defaults; they can be partial.
 - `static setup(options: NbDummyAuthStrategyOptions): [NbAuthStrategyClass, NbDummyAuthStrategyOptions]`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbdummyauthstrategy/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbdummyauthstrategy/
 
 ## Search
 

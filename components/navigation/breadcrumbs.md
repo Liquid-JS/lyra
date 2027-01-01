@@ -231,7 +231,7 @@ Replaces the `/` between breadcrumbs, e.g. with an icon.
 <ng-template nbBreadcrumbSeparator><nb-icon icon="chevron-right-outline" /></ng-template>
 ```
 
-This page on the web: https://liquid-js.github.io/lyra/components/navigation/breadcrumbs/
+This page on the web: https://lyra.liquid-js.io/components/navigation/breadcrumbs/
 
 ## Search
 

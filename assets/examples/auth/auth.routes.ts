@@ -38,7 +38,7 @@ export const AUTH_ROUTES: Routes = [
                                 title: 'GitHub'
                             },
                             {
-                                url: 'https://liquid-js.github.io/lyra/',
+                                url: 'https://lyra.liquid-js.io/',
                                 target: '_blank',
                                 title: 'Docs',
                                 icon: 'home-outline'

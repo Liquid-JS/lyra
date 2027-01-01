@@ -103,9 +103,9 @@ export class SpinnerCardComponent {
 A spinner says something is happening, but not what's coming or how long it takes, so other indicators usually say
 more:
 - a button's, a button toggle's, a split button's or an action's own `loading`, while the action it started runs;
-- a [skeleton](https://liquid-js.github.io/lyra/components/more/skeleton.md) while content whose shape is known loads, e.g. a card's text, a table's
+- a [skeleton](https://lyra.liquid-js.io/components/more/skeleton.md) while content whose shape is known loads, e.g. a card's text, a table's
 rows or a list's items;
-- a [progress bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md) for work that can say how far it is, and an `indeterminate` one
+- a [progress bar](https://lyra.liquid-js.io/components/more/progress-bar.md) for work that can say how far it is, and an `indeterminate` one
 along content that refreshes in place, which keeps the content shown.
 
 A spinner suits a short wait for content whose shape isn't known yet, e.g. search results, in the place they'll
@@ -408,7 +408,7 @@ platform look sets it, or `medium`.
 - `spinner-height-large`: `1.75rem`
 - `spinner-height-giant`: `2rem`
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/spinner/
+This page on the web: https://lyra.liquid-js.io/components/more/spinner/
 
 ## Search
 

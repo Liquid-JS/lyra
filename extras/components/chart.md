@@ -423,7 +423,7 @@ too.
 - `plugins`: `Plugin<"pie" | "doughnut", AnyObject>[]` — chart.js plugins of this chart only, e.g. one that writes the total in a doughnut's middle.
 - `slices`: `ReadonlyArray<NbChartSlice>` — The slices: each a label and a value.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/components/chart/
+This page on the web: https://lyra.liquid-js.io/extras/components/chart/
 
 ## Search
 

@@ -164,7 +164,7 @@ export class InputGroupFullWidthComponent {}
 
 The group has the `group` role; label it with `aria-label` or `aria-labelledby`.
 
-This page on the web: https://liquid-js.github.io/lyra/components/forms/input-group/
+This page on the web: https://lyra.liquid-js.io/components/forms/input-group/
 
 ## Search
 

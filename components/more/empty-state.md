@@ -228,7 +228,7 @@ What an `nb-empty-state` means and what to do about it, under its title, e.g. "T
 
 The buttons of an `nb-empty-state`, under its text, e.g. "Create a folder", centred and wrapping as they need.
 
-This page on the web: https://liquid-js.github.io/lyra/components/more/empty-state/
+This page on the web: https://lyra.liquid-js.io/components/more/empty-state/
 
 ## Search
 

@@ -129,7 +129,7 @@ export class CalendarKitMonthCellComponent
 
 - `onSelect(day: D): void`
 
-This page on the web: https://liquid-js.github.io/lyra/components/cdk/calendar-kit/
+This page on the web: https://lyra.liquid-js.io/components/cdk/calendar-kit/
 
 ## Search
 

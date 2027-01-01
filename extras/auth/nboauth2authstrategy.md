@@ -124,7 +124,7 @@ App.addListener('appUrlOpen', ({ url }) => {
 - `setOptions(options: NbAuthDeepPartial<NbOAuth2AuthStrategyOptions>): void` — Sets the options the strategy works with, over its defaults; they can be partial.
 - `static setup(options: NbOAuth2AuthStrategyOptions): [NbAuthStrategyClass, NbOAuth2AuthStrategyOptions]`
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nboauth2authstrategy/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nboauth2authstrategy/
 
 ## Search
 

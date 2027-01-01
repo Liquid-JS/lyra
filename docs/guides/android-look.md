@@ -3,10 +3,10 @@
 The Android look makes a Lyra app feel at home on current Android (Material 3 Expressive, Android 16 and later): its
 colour scheme from the brand's colour, its type scale and densities, segmented lists with accent section titles, the
 navigation bar's pill, pill buttons, outlined fields, Material's dialogs, bottom sheets and snackbars, and Android's
-motion. It keeps the product's colour, display face and content. See [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for
+motion. It keeps the product's colour, display face and content. See [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for
 setting it up.
 
-It draws Lyra's components in Android's style; it doesn't replace Jetpack Compose. The components keep Lyra's behaviour, some Android patterns have no Lyra component, and an app needs design work of its own to feel right on Android: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in Android's style; it doesn't replace Jetpack Compose. The components keep Lyra's behaviour, some Android patterns have no Lyra component, and an app needs design work of its own to feel right on Android: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 * * *
 
@@ -207,7 +207,7 @@ properties at runtime:
 
 To change them for one part of a page rather than the whole app, set them on an element around it, e.g.
 `app-filter-chips nb-tag { --tag-outline-basic-background-color: transparent; }`, and the badge variables on a bar, a
-tabset or a badge: see [Restyling a look's parts](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#restyling-a-look-s-parts).
+tabset or a badge: see [Restyling a look's parts](https://lyra.liquid-js.io/docs/guides/platform-looks.md#restyling-a-look-s-parts).
 
 Colours are easier to change as roles, through `$roles`, than one variable at a time. As in Material, one role colours
 several parts: the secondary container fills the navigation bar's pill, tonal buttons, a progress track and the
@@ -298,7 +298,7 @@ a preview on a desktop; an app that shows the look off Android can bundle Roboto
 -   **No filled fields or floating labels**: fields are outlined, with their label above.
 -   **Springs**: Material's spring motion is approximated with cubic curves.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/android-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/android-look/
 
 ## Search
 

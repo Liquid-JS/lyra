@@ -298,7 +298,7 @@ export class VisitorsFormComponent {
 
 ### Configuration
 
-`open` takes a window's options; the app's defaults go to `provideNbWindow({ ... })`. The [API tab](https://liquid-js.github.io/lyra/components/modals-overlays/window.md#nbwindowconfig) lists them.
+`open` takes a window's options; the app's defaults go to `provideNbWindow({ ... })`. The [API tab](https://lyra.liquid-js.io/components/modals-overlays/window.md#nbwindowconfig) lists them.
 
 ### Example: Configuration
 
@@ -491,7 +491,7 @@ A window's options: the app's defaults from `provideNbWindow()`, which `NbWindow
 - `viewContainerRef`: `ViewContainerRef` — Where the attached component should live in Angular's *logical* component tree. This affects what is available for injection and the change detection order for the component instantiated inside of the window. This does not affect where the window content will be rendered.
 - `windowClass`: `string` — A class added to the window's element.
 
-This page on the web: https://liquid-js.github.io/lyra/components/modals-overlays/window/
+This page on the web: https://lyra.liquid-js.io/components/modals-overlays/window/
 
 ## Search
 

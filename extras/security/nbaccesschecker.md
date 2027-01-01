@@ -9,7 +9,7 @@ Checks what the current user may do: their roles, from the `NbRoleProvider` the 
 
 - `isGranted(permission: string, resource: string): Observable<boolean>` — Whether any of the user's roles has the permission on the resource, now and as the roles change.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/security/nbaccesschecker/
+This page on the web: https://lyra.liquid-js.io/extras/security/nbaccesschecker/
 
 ## Search
 

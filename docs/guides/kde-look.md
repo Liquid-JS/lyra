@@ -3,9 +3,9 @@
 The KDE look makes a Lyra app feel at home on the Plasma desktop: Breeze's colours, 5 px corners, 32 px controls,
 Noto Sans at 10 pt, tinted highlights with the accent's 1 px line, Kirigami's section headers, dialogs and passive
 notifications. The product keeps its own colour as the accent, where Plasma puts the user's accent colour, and its
-display face for headings. See [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md) for setting it up.
+display face for headings. See [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks.md) for setting it up.
 
-It draws Lyra's components in KDE's style; it doesn't replace Qt with Kirigami. The components keep Lyra's behaviour, some KDE patterns have no Lyra component, and an app needs design work of its own to feel right on KDE: see [What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#what-a-look-isn-t).
+It draws Lyra's components in KDE's style; it doesn't replace Qt with Kirigami. The components keep Lyra's behaviour, some KDE patterns have no Lyra component, and an app needs design work of its own to feel right on KDE: see [What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks.md#what-a-look-isn-t).
 
 ```scss
 @use '@liquid-js/lyr-native/styles/kde';
@@ -140,7 +140,7 @@ Set them on an element to change one part rather than the whole app, e.g. a side
 the toolbar band, `nb-sidebar { --sidebar-header-padding: 0; --sidebar-header-divider-width: 0; }`, or pushed pages'
 titles in smaller type on the outlet that shows them,
 `nb-page-header-outlet:has(> .page-header-start:not(:empty)) { --page-header-title-text-font-size: 0.833125rem; }`: see
-[Restyling a look's parts](https://liquid-js.github.io/lyra/docs/guides/platform-looks.md#restyling-a-look-s-parts).
+[Restyling a look's parts](https://lyra.liquid-js.io/docs/guides/platform-looks.md#restyling-a-look-s-parts).
 
 Parts the table doesn't name, and what draws them:
 
@@ -215,9 +215,9 @@ With reduced motion, Lyra's own reduced-motion rules apply.
     The look doesn't follow the user's own Plasma font or accent colour, which a browser can't read.
 -   **Scrollbars**, **submenus** and **window chrome** stay the browser's and Lyra's own.
 -   **Inline messages at a page's top**, **lists beside their details** and **bottom toolbars** are no parts of their own:
-    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-banner) shows each with Lyra's parts.
+    [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps.md#a-banner) shows each with Lyra's parts.
 
-This page on the web: https://liquid-js.github.io/lyra/docs/guides/kde-look/
+This page on the web: https://lyra.liquid-js.io/docs/guides/kde-look/
 
 ## Search
 

@@ -40,7 +40,7 @@ A JWT: its payload is decoded, it's created at its `iat` claim, and it's valid u
 - `isValid(): boolean` — Whether the token isn't empty and hasn't expired.
 - `toString(): string` — The token as text, for the storage; empty without one.
 
-This page on the web: https://liquid-js.github.io/lyra/extras/auth/nbtokenservice/
+This page on the web: https://lyra.liquid-js.io/extras/auth/nbtokenservice/
 
 ## Search
 
