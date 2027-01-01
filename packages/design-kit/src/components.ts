@@ -1478,14 +1478,22 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
     },
     'tooltip': {
         name: 'Tooltip',
-        code: { inputs: { status: '`nbTooltipStatus`.' } },
+        code: {
+            inputs: { status: '`nbTooltipStatus`.' },
+            parts: { 'Shortcut': 'its host\'s `nbKeys`, or `nbTooltipKeys`', 'Shortcut Text': 'its host\'s `nbKeys`, or `nbTooltipKeys`' },
+            notes: ['A shortcut, its `Shortcut` shown, is its host\'s `nbKeys`, e.g. `Mod+B`, which code writes as the platform does, in parentheses after the text (`Bold (⌘B)`, `Bold (Ctrl+B)`), and binds, or `nbTooltipKeys` for a shortcut bound elsewhere; it shows where there\'s a mouse or a trackpad. The kit draws it in the text\'s type and colour, as code does unless the theme\'s `tooltip-shortcut-text-*` variables set it apart, e.g. dimmer.']
+        },
         page: 'Feedback',
         board: 'Tooltips',
         symbol: {},
         style: ['status'],
         labels: { status: { '': 'Plain' } },
         starter: { status: '' },
-        parts: { 'root': 'Tooltip', '.arrow': 'Arrow', '.content': 'Content' }
+        parts: { 'root': 'Tooltip', '.arrow': 'Arrow', '.content': 'Content', '.keys': 'Shortcut' },
+        // Its arrow stays in the middle as it grows with its text, or its shortcut shown.
+        floats: ['Arrow'],
+        // Its host's shortcut after its text, drawn hidden, for a design to show.
+        optional: ['Shortcut']
     },
     'popover': {
         name: 'Popover',

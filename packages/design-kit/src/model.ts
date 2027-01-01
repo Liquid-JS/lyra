@@ -2243,6 +2243,14 @@ function markShown(spec: ComponentSpec, layer: Layer, looks: Draft['looks']) {
             if (isPartIn(child, spec.optional ?? [])) {
                 child.hidden = true
             }
+            // A box that only holds its text, in a row that grows with its content, e.g. a tooltip's shortcut after its
+            // text: it grows with its text too, as a design changes it.
+            const [text] = child.children
+            if (!child.layout && child.kind === 'frame' && child.children.length === 1 && text.kind === 'text' && text.textSizing === 'auto' && layer.layout?.direction === 'row' && layer.layout.hug.width) {
+                child.layout = { direction: 'column', gap: 0, padding: [0, 0, 0, 0], align: 'start', justify: 'start', hug: { width: true, height: true } }
+                text.x = 0
+                text.y = 0
+            }
         }
         const inFlow = layer.children.filter((each) => !each.absolute)
         const row = layer.layout
@@ -2260,6 +2268,27 @@ function markShown(spec: ComponentSpec, layer: Layer, looks: Draft['looks']) {
         overhangEnd(spec, layer, child)
         markShown(spec, child, looks)
     }
+}
+
+/**
+ * A root whose one part, stretched across it, is as wide as its content and holds a part drawn hidden, e.g. a tooltip's
+ * text and its shortcut: it's as wide as that part, so as wide as its content without what's hidden, as code draws it
+ * without, and it grows as a design shows it.
+ */
+function hugAroundHidden(top: Layer) {
+    const layout = top.layout
+    const inFlow = top.children.filter((child) => !child.absolute)
+    const [only] = inFlow
+    const holdsHidden = (layer: Layer): boolean => layer.children.some((child) => !!child.hidden || holdsHidden(child))
+    if (layout?.direction !== 'column' || layout.hug.width || inFlow.length !== 1 || !only.layout?.hug.width || !holdsHidden(only)) {
+        return
+    }
+    if (Math.abs(layout.padding[1] + layout.padding[3] + only.width - top.width) > 0.6) {
+        return
+    }
+    layout.hug.width = true
+    layout.align = 'start'
+    delete only.fill
 }
 
 /**
@@ -2341,6 +2370,7 @@ function build(component: string, spec: ComponentSpec, captured: Captured[], kit
         return captured.map((capture) => {
             const draft = draftOf(spec, capture.node, bandSides, drawingParts, inlineParts(capture))
             markShown(spec, draft.layer, draft.looks)
+            hugAroundHidden(draft.layer)
             return { capture, draft }
         })
     }

@@ -1,9 +1,12 @@
 import { Component } from '@angular/core'
-import { NbButtonComponent, NbPopoverDirective, NbTooltipDirective } from '@liquid-js/lyr-core'
+import { NbButtonComponent, NbKeysDirective, NbPopoverDirective, NbTooltipDirective } from '@liquid-js/lyr-core'
 
 import { combinations, kit, STATUSES } from './specimen'
 
-/** Tooltips in each status and a popover, open, as the capture opens them, without what opens them. */
+/**
+ * Tooltips in each status and a popover, open, as the capture opens them, without what opens them. Each tooltip ends with
+ * its host's shortcut, which the kit draws hidden for a design to show.
+ */
 @Component({
     template: `
         <div class="specimens"
@@ -15,6 +18,7 @@ import { combinations, kit, STATUSES } from './specimen'
                 <button nbButton
                     size="small"
                     nbTooltip="A short hint"
+                    nbTooltipKeys="Mod+B"
                     [nbTooltipStatus]="tooltip.status">Hover</button>
             </div>
             }
@@ -27,7 +31,7 @@ import { combinations, kit, STATUSES } from './specimen'
             </div>
         </div>
     `,
-    imports: [NbButtonComponent, NbTooltipDirective, NbPopoverDirective]
+    imports: [NbButtonComponent, NbTooltipDirective, NbKeysDirective, NbPopoverDirective]
 })
 export class TooltipSpecimenComponent {
     readonly kit = kit
