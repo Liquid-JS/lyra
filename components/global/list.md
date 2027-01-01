@@ -480,12 +480,92 @@ The actions of a `nb-list-item`, such as buttons, at its end.
 
 Makes a link or button in a `nb-list-item`, usually its title, cover the whole item: a click anywhere on the item
 follows it, and the item shows its hover, active and focus states. Its actions stay clickable on their own. It looks
-like the text it's in, e.g. the title, not a link or a button; a class on it gives it a look of its own.
+like the text it's in, e.g. the title, not a link or a button; a class on it gives it a look of its own. A
+`<button>` without a `tabindex` gets `tabindex="0"`, so a click focuses it in Safari too, as a look whose list shows
+its selection while the list has the focus needs.
 
 ```html
 <nb-list-item>
   <nb-list-item-title><a nbListItemLink routerLink="/invoices/1042">Invoice 1042</a></nb-list-item-title>
 </nb-list-item>
+```
+
+## NbSectionHeaderDirective
+
+Marks a heading as the header of the section after it, whatever the section holds, e.g. a grid of cards, where a
+platform look can't tell it from the markup:
+
+```html
+<h2 nbSectionHeader>May 2026</h2>
+<div class="tiles">…</div>
+```
+
+Each platform look draws it as its section headers: iOS, Android and KDE as they draw a heading right before a list
+or a card, GNOME as a preferences group's title, macOS bold at the body's size and Windows in BodyStrong. Lyra's own
+themes leave the heading as it is.
+
+### Example: Section headers
+
+`list/list-section-headers.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbSectionHeaderDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-list-section-headers',
+    templateUrl: './list-section-headers.component.html',
+    styleUrl: './list-section-headers.component.scss',
+    imports: [NbCardComponent, NbCardBodyComponent, NbListComponent, NbListItemComponent, NbSectionHeaderDirective]
+})
+export class ListSectionHeadersComponent {}
+```
+
+`list/list-section-headers.component.html`:
+
+```html
+<h2 class="subtitle"
+    nbSectionHeader>Places</h2>
+<nb-list>
+    <nb-list-item>Riverside</nb-list-item>
+    <nb-list-item>Old town</nb-list-item>
+</nb-list>
+
+<h2 class="subtitle"
+    nbSectionHeader>May 2026</h2>
+<div class="tiles">
+    <nb-card>
+        <nb-card-body>Riverside walk, 12 photos</nb-card-body>
+    </nb-card>
+    <nb-card>
+        <nb-card-body>Old town walk, 8 photos</nb-card-body>
+    </nb-card>
+</div>
+```
+
+`list/list-section-headers.component.scss`:
+
+```scss
+:host {
+    display: block;
+    max-width: 30rem;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+nb-card {
+    margin: 0;
+}
 ```
 
 This page on the web: https://liquid-js.github.io/lyra/components/global/list/

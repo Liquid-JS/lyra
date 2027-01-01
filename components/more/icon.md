@@ -127,6 +127,9 @@ export class IconColorsComponent {
 ```html
 <nb-icon icon="star" pack="font-awesome"></nb-icon>
 ```
+An SVG pack's icon that isn't there shows nothing; in dev mode the console names it, once, with its pack and any
+other pack that has it.
+
 `iconStyle` draws the icon in another style where its pack has it, e.g. filled for a selected item; `null` draws it
 as named, whatever the app's `iconStyle` default:
 ```html

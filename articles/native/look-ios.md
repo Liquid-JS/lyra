@@ -28,11 +28,13 @@ It draws Lyra's components in iOS's style; it doesn't replace SwiftUI or UIKit. 
     and a circular progress view's do.
     `nb-spin-buttons` are a UIStepper: − and + halves of a grey rounded rectangle, a short divider between them, at
     the field's end.
--   **`nbIosLook`** makes controls capsules and selects filled; lays out spin buttons `inline`, as a stepper; lays out
+-   **`nbIosLook`** makes controls capsules and selects filled; lays out spin buttons `inline`, as a stepper; draws
+    progress bars as thin lines (`progressBar.shape: 'line'`), as a progress view, 4pt at `medium`; lays out
     the confirm dialog as an alert, Cancel on the leading side, the action on the trailing side, both sharing the
     width, the action focused unless it's destructive (red), when Cancel is, three or more responses stacked
     (`stackFrom: 3`), and on a phone as an action sheet along the bottom, the action on top; shows a dialog with an `anchor` by it as a popover with an arrow; shows dialogs on
-    a phone as sheets floating half a rem off the screen's edges; shows toasts centred at the top, one at a time,
+    a phone as sheets floating half a rem off the screen's edges, with iOS 27's 57 × 4 pt grabber only on a sheet that
+    resizes, one with `sheetDetents` (`sheetHandle: true` adds it to any other); shows toasts centred at the top, one at a time,
     without an icon; gives each icon role the glyph iOS uses; and fills the selected tab's or menu item's icon
     (`selectedIconStyle: 'filled'`), as a tab bar does.
 
@@ -101,10 +103,12 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
     glass capsule above the content, the selected tab on a lighter pill in the tint. Each tab is 88 pt wide, as in
     iOS 27's apps: three tabs sit in the middle of the screen, four or five span it between its margins. It floats
     over the home bar, 20 pt from the screen's bottom, as `footer-tab-bar-safe-area-overlap` lets it. On a desktop or
-    a tablet, a sidebar with `nb-menu`.
+    a tablet, a sidebar with `nb-menu`. An `nbTabBarAccessory` before it in the footer, e.g. a mini player, is iOS 26's
+    bottom accessory: a glass capsule 48 pt high, as wide as a four-tab bar, 8 pt above it.
 
 -   **Grouped lists**: an `nb-list` on its own is an inset card with large corners; a heading just before it, e.g.
-    `<h2 class="subtitle">Pinned</h2>`, is its section's header, bold and lined up with the rows' text. Separators start
+    `<h2 class="subtitle">Pinned</h2>`, is its section's header, bold and lined up with the rows' text. So is a heading
+    just before an `nb-card`, and one marked `nbSectionHeader` before anything else, e.g. a grid of cards. Separators start
     at the text, past a leading `nb-user`, `nb-icon` or `nb-checkbox`. A row's chevron is
     `<nb-icon nbLookIcon="disclosure" />`.
 
@@ -219,7 +223,12 @@ The look sets many of Lyra's theme variables. These are the ones an app most oft
 | Menus, popovers, pickers  | `popover-background-color`, `context-menu-background-color`                               | white, near-white glass; `#2c2c2e`, dark glass |
 | A dialog holding a list   | `ios-sheet-grouped-background-color`, the look's own                                      | `#f2f2f7`; `#1c1c1e`                           |
 | Tab bar glass             | `route-tabset-bar-background-color`                                                       | white at 74 %; `#2c2c30` at 66 %               |
+| Tab bar's selected pill   | `route-tabset-bar-tab-selected-background-color`                                          | a grey a little darker than the glass          |
+| Scroll edge               | `ios-scroll-edge-color`, `ios-scroll-edge-style`: `soft`, `hard` or `hidden`              | the page's colour; `soft`                      |
+| Header buttons' glass     | `ios-control-glass-color`                                                                 | the popover's colour at 72 %                   |
+| Section headers           | `ios-section-header-text-font-size`, `-font-weight`, `-line-height`, `-letter-spacing`    | Title 3, bold                                  |
 | Tab bar over the home bar | `footer-tab-bar-safe-area-overlap`                                                        | all of it, 34 pt                               |
+| Tab bar accessory         | `tab-bar-accessory-background-color`, `-min-height`, `-margin`, `-border-radius`          | the tab bar's glass; 48 pt; 8 pt above; round  |
 | Switches when on          | `toggle-basic-checked-background-color`, `toggle-<status>-checked-background-color`       | the tint; the status's colour                  |
 | Corners                   | `card-border-radius`, `context-menu-border-radius`, `popover-border-radius`               | 26 pt                                          |
 | Control heights           | `control-small-height`, `control-medium-height`, `control-large-height`                   | 34, 44, 52 pt                                  |
@@ -230,6 +239,10 @@ The look sets many of Lyra's theme variables. These are the ones an app most oft
 | Forms                     | `form-layout-row-gap`, `label-margin`                                                     | 28 pt; 8 pt under a label                      |
 | Progress rings            | `progress-bar-ring-line-cap`                                                              | `round`                                        |
 | Motion                    | `page-transition-duration`, `dialog-sheet-enter-animation-duration`                       | 450 ms, 500 ms                                 |
+
+The scroll edge is iOS 26's `scrollEdgeEffectStyle`: `soft` blurs and fades the content under the header and over the
+tab bar, `hard` puts a nearly opaque bar on a separator line, as iOS 18's bars, for dense pages, and `hidden`, as
+`scrollEdgeEffectHidden`, draws none, for a page where nothing scrolls under the bar, e.g. a picture filling its top.
 
 The neutrals are iOS's semantic colours, set as fixed colours in each scheme rather than from Lyra's basic palette, so
 a palette (`color-basic-*`) merged over the look doesn't move them. These are the variables that draw each part, with

@@ -24,5 +24,9 @@ export const ACTION_ROUTES: Routes = [
     {
         path: 'action-dot-mode.component',
         loadComponent: () => import('./action-dot-mode.component').then((m) => m.ActionDotModeComponent)
+    },
+    {
+        path: 'action-loading.component',
+        loadComponent: () => import('./action-loading.component').then((m) => m.ActionLoadingComponent)
     }
 ]

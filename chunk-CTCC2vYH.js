@@ -1,1 +1,0 @@
-import{t as v}from"./chunk-BJcR_aag.js";import"./main-LJERPCEA.js";export{v as WindowTemplateTitleComponent};

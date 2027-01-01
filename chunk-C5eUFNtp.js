@@ -1,1 +1,0 @@
-var e=[{path:`scroll-window.component`,loadComponent:()=>import(`./chunk-fet6s53k.js`).then(o=>o.ScrollWindowComponent)}];export{e as SCROLL_ROUTES};

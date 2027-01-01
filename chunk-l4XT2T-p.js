@@ -1,1 +1,0 @@
-import{t as m}from"./chunk-Y0BDYhbf.js";import"./chunk-DUAWe7CV.js";import"./chunk-CzujFv1r.js";import"./chunk-CkSN19Zf.js";import"./main-LJERPCEA.js";export{m as TabsetBadgeComponent};

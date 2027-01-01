@@ -54,7 +54,8 @@ export class PageComponent { }
 
 ### Usage
 
-Alert could additionally have a `close` button when `closable` property is set:
+Alert could additionally have a `close` button when `closable` property is set, its icon the components' defaults'
+`closeIcon`, e.g. a platform look's:
 ```html
 <nb-alert status="success" closable (close)="onClose()">
   You have been successfully authenticated!

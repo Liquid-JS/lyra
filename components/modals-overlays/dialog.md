@@ -901,9 +901,19 @@ screen up to 36rem, flush with the bottom. It slides up as it opens and back dow
 One that `closeOnBackdropClick` closes is swiped down to close too, once its content is scrolled to the top. The
 page dims under it by the theme's `dialog-sheet-backdrop-background-color`, the dialogs' backdrop colour unless set.
 `sheetOffset` floats it that far from the screen's sides and bottom with all its corners round, as iOS's sheets, and
-`sheetHandle` shows a drag handle at its top, as Android's.
+`sheetHandle` shows a drag handle at its top, as Android's handle and iOS's grabber.
 ```ts
 this.dialogService.open(DetailsComponent, { sheet: true, closeOnBackdropClick: true })
+```
+
+`sheetDetents` - the heights a sheet rests at, e.g. `['8rem', '50%', '100%']`: lengths, percentages of the most a
+sheet can be, or `content`. Its handle, a button, cycles through them and its arrow keys step them; dragging the
+handle, or the content where it can't scroll that way, moves the sheet between them. `sheetInitialDetent` is the one
+it opens at, `sheetBackdropFrom` the smallest at which it dims the page and is modal, and `NbDialogRef.sheetDetent`
+the one it's at. While it's open, `--nb-sheet-height` on the document's root is how much of the screen it covers,
+e.g. for a map's buttons to stay above it; at its tallest it has the `full-height` class.
+```ts
+this.dialogService.open(PlacesComponent, { sheet: true, hasBackdrop: false, sheetDetents: ['7.5rem', '50%', '100%'] })
 ```
 
 `fullScreen` - the dialog over the whole window, e.g. a step that takes a phone's whole attention, its content
@@ -1138,6 +1148,56 @@ export class DialogAskComponent {
 }
 ```
 
+A response's `icon` shows before its text, by name or config, as `confirm`'s `confirmIcon` and `cancelIcon` do on its
+buttons. Give it no `status`: it then takes the button's text colour, which reads on the button in every status and
+look, where e.g. a `danger` icon would vanish on a red button. `responseIcons` in `provideNbConfirmDialog` gives each
+role's buttons an icon where a response sets none, as the KDE look does with KDE's standard buttons' icons; `''`
+gives a response, or a role, none.
+
+### Example: Question icons
+
+`dialog/dialog-ask-icons.component.ts`:
+
+```ts
+import { Component, inject, signal } from '@angular/core'
+import { NbButtonComponent, NbDialogService } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-dialog-ask-icons',
+    templateUrl: './dialog-ask-icons.component.html',
+    imports: [NbButtonComponent]
+})
+export class DialogAskIconsComponent {
+    private readonly dialogService = inject(NbDialogService)
+
+    readonly answer = signal('')
+
+    async delete() {
+        const answer = await this.dialogService.ask({
+            title: 'Delete "Quarterly report"?',
+            message: 'It moves to the bin, where it stays for 30 days.',
+            responses: [
+                // No status on the icon: it takes the button's text colour.
+                { value: 'deleted', text: 'Delete', role: 'destructive', icon: 'trash-2-outline' },
+                { value: 'archived', text: 'Archive', role: 'other', icon: 'archive-outline' },
+                { value: 'kept', text: 'Cancel', role: 'cancel' }
+            ]
+        })
+        this.answer.set(answer ? `The report was ${answer}.` : 'The question was dismissed.')
+    }
+}
+```
+
+`dialog/dialog-ask-icons.component.html`:
+
+```html
+<button nbButton
+    (click)="delete()">Delete report</button>
+@if (answer(); as answer) {
+<p>{{ answer }}</p>
+}
+```
+
 ### Anchored dialogs
 
 `anchor` is the element a dialog is about, usually the button that opened it. The dialog shows by it as a modal
@@ -1146,7 +1206,9 @@ by its button; a click beside it closes it, and `confirm` and `ask` resolve to `
 e.g. in `provideNbDialog`, shows it as any other dialog, and a `sheet` or `fullScreen` dialog shows as such all the
 same, e.g. on a phone. Either way the focus returns to the anchor as the dialog closes, and the dialog grows from it
 as it opens. The theme's `dialog-anchored-*` variables set the space between them, the arrow that points at the
-anchor (none unless set) and the backdrop (see-through unless set).
+anchor (none unless set) and the backdrop (see-through unless set). An `anchor` is an element or an `ElementRef` of
+one: a dialog given anything else, e.g. a component a `viewChild` found, shows as one without an anchor, and in dev
+mode the console says so; read the element from the query with `{ read: ElementRef }`.
 ```ts
 this.dialogService.confirm({ title: 'Empty the cart?', confirmText: 'Empty cart', destructive: true }, { anchor: button })
 ```
@@ -1236,6 +1298,7 @@ or `dialogClass`
 - `dialog-sheet-handle-height`: `0.25rem`
 - `dialog-sheet-handle-border-radius`: `0.125rem`
 - `dialog-sheet-handle-margin`: `0.75rem`
+- `dialog-sheet-top-margin`: `0rem`
 - `dialog-anchored-backdrop-background-color`: `rgba(0, 0, 0, 0)`
 - `dialog-anchored-offset`: `0.5rem`
 - `dialog-anchored-arrow-size`: `0`
@@ -1261,10 +1324,13 @@ component can inject it.
 - `componentRef`: `ComponentRef<T>` — The rendered component, for a dialog opened with a component (not a template).
 - `onBackdropClick`: `Observable<MouseEvent>` — Emits the clicks on the backdrop, whether or not they close the dialog.
 - `onClose`: `Observable<R | undefined>` — Emits the result the dialog closes with: `undefined` when it's closed without one, e.g. by its backdrop.
+- `sheetDetent`: `Signal<NbSheetDetent | undefined>` — The detent a sheet with `sheetDetents` is at, as they give it, e.g. `50%`, following drags as they settle; `undefined` for a dialog without detents.
 
 ### Methods
 
+- `attachSheetDetents(detents: NbSheetDetents): void`
 - `close(res: R): void` — Closes the dialog: it fades out, then it's removed and `onClose` emits `res`. Closing it again meanwhile does nothing.
+- `setSheetDetent(detent: NbSheetDetent): void` — Moves a sheet with `sheetDetents` to one of them, e.g. to `100%` as a search in it starts.
 
 ## NbDialogConfig
 
@@ -1292,7 +1358,11 @@ The options of `NbDialogService.open`, and the defaults given to `provideNbDialo
 - `positionOffset`: `string` — Space between the dialog and the viewport edges it's placed against, e.g. `1rem`.
 - `role`: `'dialog' | 'alertdialog'` — The dialog's ARIA role: `dialog`, or `alertdialog` for one that asks the user to confirm or acknowledge something.
 - `sheet`: `boolean` — Shows the dialog as a sheet along the bottom of the screen, as a phone's: at the bottom whatever its `position`, as wide as the screen up to 36rem, its content's bottom corners square and its end clear of a phone's home bar. The content is what the dialog shows, or the card that a component's template is. Its own bottom padding shares the home bar's space: a card's by the theme's `card-safe-area-overlap`, and a component's host that draws the sheet itself by its `--nb-sheet-safe-area-overlap`, e.g. its bottom padding. A component's own styles on its card win over the sheet's: one that changes the bottom padding of the card or of its last part sets the card's `--nb-sheet-safe-area-overlap` to as much of it as may lie over the home bar, e.g. `0px` for none. With `closeOnBackdropClick`, it's swiped down to close too.
-- `sheetHandle`: `boolean` — Shows a drag handle at the top of a sheet, as Android's sheets have, over room that the content's top padding makes for it, a card's above its own; it pairs with `closeOnBackdropClick`, which lets the sheet be swiped down. The theme's `dialog-sheet-handle-*` variables draw it.
+- `sheetBackdropFrom`: `NbSheetDetent` — The smallest of `sheetDetents` at which a sheet dims the page and is modal; below it, the page stays usable, as with no backdrop, e.g. a map under a list that peeks. Unset, the backdrop is there at every detent.
+- `sheetDetents`: `ReadonlyArray<NbSheetDetent>` — The heights a sheet rests at, which it's dragged between by its handle and by its content, e.g. `['8rem', '50%', '100%']`: a length, a percentage of the most a sheet can be (the window, less a phone's status bar and the theme's `dialog-sheet-top-margin`), or `content`, its content's own height. With two or more, the sheet has its handle, which cycles through them, and `NbDialogRef.sheetDetent` says which it's at. Without, it's as tall as its content.
+- `sheetExpandsOnScroll`: `boolean` — Dragging a sheet's content up grows the sheet to its next detent before the content scrolls, and dragging it down at its top shrinks it, as on iOS and Android; `true` by default. Without, only the handle resizes it.
+- `sheetHandle`: `boolean` — Shows a drag handle at the top of a sheet, as Android's handle and iOS's grabber, over room that the content's top padding makes for it, a card's above its own; it pairs with `closeOnBackdropClick`, which lets the sheet be swiped down. The theme's `dialog-sheet-handle-*` variables draw it. The iOS look's sheets have none unless set, as iOS shows a grabber only on a sheet that resizes.
+- `sheetInitialDetent`: `NbSheetDetent` — The detent a sheet opens at, one of `sheetDetents`; the smallest unless set.
 - `sheetOffset`: `string` — Space between a sheet and the screen's sides and bottom, e.g. `0.5rem`, as iOS's floating sheets have; with it, the sheet's bottom corners keep their radius. A phone's home bar may lie over the space: the content's bottom padding is what's left of it. A zero, e.g. `0px`, keeps the sheet flush, as without one, e.g. over an app's default.
 - `viewContainerRef`: `ViewContainerRef` — Where the attached component should live in Angular's *logical* component tree. This affects what is available for injection and the change detection order for the component instantiated inside of the dialog. This does not affect where the dialog content will be rendered.
 
@@ -1303,12 +1373,14 @@ What `NbDialogService.confirm` asks, and its buttons.
 ### Properties
 
 - `action`: `() => Promise<unknown> | Observable<unknown>` — Runs when the user confirms. The dialog stays open until it completes, with the confirm button loading and the dialog not dismissable; if it fails, the dialog stays open so the user can retry or cancel, and the error goes to Angular's `ErrorHandler`.
-- `buttonLayout`: `NbConfirmDialogButtonLayout` — How the buttons are laid out: `end`, side by side at the end (default); `fill`, sharing the width, each on a row of its own when they don't fit, the confirming one on top, as stacked; or `stack`, one above the other at full width. Defaults to the `provideNbConfirmDialog` option.
+- `buttonLayout`: `NbConfirmDialogButtonLayout` — How the buttons are laid out: `end`, side by side at the end (default); `fill`, sharing the width, all as wide, each on a row of its own when they don't fit so, the confirming one on top, as stacked; or `stack`, one above the other at full width. Defaults to the `provideNbConfirmDialog` option.
 - `buttonOrder`: `NbConfirmDialogButtonOrder` — Which button comes first: on the start side, or on top when `buttonLayout` stacks them; `cancel-first` (default) or `confirm-first`. Defaults to the `provideNbConfirmDialog` option.
 - `cancelAppearance`: `NbButtonAppearance` — The cancel button's appearance. Defaults to the `provideNbConfirmDialog` option, `outline` unless set.
+- `cancelIcon`: `string | NbIconConfig` — An icon before the cancel button's text. Defaults to the `provideNbConfirmDialog` option `responseIcons.cancel`; `''` for none.
 - `cancelStatus`: `NbComponentOrCustomStatus` — The cancel button's status. Defaults to the `provideNbConfirmDialog` option, `basic` unless set.
 - `cancelText`: `string` — The cancel button's text. Defaults to the `provideNbConfirmDialog` option, "Cancel" unless set.
 - `confirmAppearance`: `NbButtonAppearance` — The confirm button's appearance, e.g. `ghost` for a text button. Defaults to the `provideNbConfirmDialog` option, or else the app's default for buttons.
+- `confirmIcon`: `string | NbIconConfig` — An icon before the confirm button's text, by name or config, e.g. `trash-2-outline` for "Delete"; without a `status`, it's in the button's text colour. Defaults to the `provideNbConfirmDialog` option `responseIcons` for its role, `confirm` or `destructive`; `''` for none.
 - `confirmText`: `string` — The confirm button's text, e.g. "Delete". Defaults to the `provideNbConfirmDialog` option, "Confirm" unless set.
 - `destructive`: `boolean` — Whether confirming destroys something, e.g. deletes it: the confirm button takes the `destructive` role, so its status is the `provideNbConfirmDialog` option `destructiveStatus` (`danger` unless set) and `focusedButton: 'auto'` focuses Cancel.
 - `focusedButton`: `NbConfirmDialogFocus` — The button that has the focus as the dialog opens, so Enter presses it: `cancel` (default), `confirm`, `auto` (Cancel when confirming is `destructive`, else the confirm button), or `none`, the dialog itself, so Enter presses neither, as the dialog's `autoFocus: false` does. Its button gets the `response-default` class, which a theme may tint as its platform's default button. Defaults to the `provideNbConfirmDialog` option.

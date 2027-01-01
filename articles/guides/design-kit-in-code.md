@@ -174,9 +174,10 @@ design tool's MCP server or plugin API reads the rest: the design's theme, in it
 id })`, or its CSS over the base theme. To have them as files, run the plugin's `theme-files.mjs` with Node on the saved
 design, `node "…/Contents/Sketch/theme-files.mjs" Design.sketch src/theme`, without Sketch: it writes
 `<id>-theme.css`, `<id>-theme.scss` and `<id>-theme.json`; `<id>-colours.css`, the design's own colour variables as
-custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, and `.<id>-display` where it uses the kit's
+custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, those it uses from a kit copy
+it keeps them in too, and `.<id>-display` where it uses the kit's
 `Display`, each starting with the theme's ID: list it in the app's `styles` in `angular.json`, or load it from a Sass
-file with `@use '<id>-typography'`, without the `.css`, which Sass then reads as CSS. A class sets the case and letter spacing its style draws, none included, so a heading's own, e.g.
+file with `@use '<id>-typography'`, without the `.css`, which Sass then reads as CSS. A class sets the case and letter spacing its style draws, none included, and its alignment where it isn't the start, e.g. `text-align: end` for one aligned right, so a heading's own, e.g.
 capitals a theme gives headings, don't change it; a text typed in capitals keeps them, as the app types them so too. A style
 named for a size, e.g. `Greeting/Phone`, is one class that changes at Lyra's breakpoints, `.<id>-greeting`, and a class
 per size that doesn't, `.<id>-greeting-phone`, for a text that keeps that size's look on another size's screen. Lyra ships no fonts: it names the families the theme uses, with the weights and italics the
@@ -201,7 +202,12 @@ place of `<id>-theme.scss`, and `<id>-gnome-look.json`, what went where. A value
 surfaces, paddings or corners, stays the look's, as the look's structure CSS is drawn with it: the console and the JSON's
 `dropped` list each with both values. `--keep` keeps them all, and `--keep=card-border-radius,…` those named, e.g. a
 corner that's part of the brand. A design that starts from the look's theme, as its `base`, keeps all its values. With
-`--dark` too, the file registers both schemes over the look.
+`--dark` too, the file registers both schemes over the look; give `nbPlatformThemes` their IDs, so the system's colour
+scheme picks between them:
+
+```ts
+provideNbTheme({ name: 'drumroll', themes: nbPlatformThemes('gnome', { light: 'drumroll', dark: 'drumroll-dark' }) });
+```
 
 ## One screen, step by step
 

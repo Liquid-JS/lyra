@@ -263,6 +263,51 @@ export class ActionDotModeComponent {
 </nb-card>
 ```
 
+Set an action's `loading` while what it started runs, e.g. a sync: a spinner takes the icon's place, as on a
+loading button, and clicks do nothing. Folded into the menu, it's a disabled item meanwhile:
+
+### Example: Loading action
+
+`action/action-loading.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import { NbActionComponent, NbActionsComponent, NbCardBodyComponent, NbCardComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-action-loading',
+    templateUrl: './action-loading.component.html',
+    imports: [NbCardComponent, NbCardBodyComponent, NbActionsComponent, NbActionComponent]
+})
+export class ActionLoadingComponent {
+    readonly syncing = signal(false)
+
+    sync() {
+        this.syncing.set(true)
+        setTimeout(() => this.syncing.set(false), 2000)
+    }
+}
+```
+
+`action/action-loading.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <nb-actions size="medium">
+            <nb-action icon="refresh-outline"
+                title="Sync"
+                [loading]="syncing()"
+                (click)="sync()" />
+            <nb-action icon="bell-outline"
+                title="Notifications" />
+            <nb-action icon="settings-2-outline"
+                title="Settings" />
+        </nb-actions>
+    </nb-card-body>
+</nb-card>
+```
+
 On a phone, the actions that are icons with a `title` fold into a menu button below a breakpoint, as an app bar's
 do; the others, e.g. a user's picture, stay:
 ```html
@@ -332,6 +377,7 @@ An action in `nb-actions`: a link with an icon, or any content given instead of 
 - `href`: `string` — Plain `href` of the icon. Without `link` or `href` the icon is a link that goes nowhere.
 - `icon`: `string | NbIconConfig` — Icon name or config. Without it the action shows its content instead.
 - `link`: `string` — Router link of the icon; wins over `href`.
+- `loading`: `boolean` — Shows a spinner in place of the icon and ignores clicks while the action it started runs, as a button's `loading` does: it keeps its size and focus, and tells assistive technology it is busy. An action without an icon ignores it.
 - `title`: `string` — Title (tooltip) of the icon link.
 
 ### Properties

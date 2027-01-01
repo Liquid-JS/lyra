@@ -60,7 +60,13 @@ A look is a pair of themes, light and dark, and an `NbPlatformLook`, for what a 
     put the platform's regular controls at the size they match, which the look makes the components' default: `tiny`
     in the macOS look, `small` in the Windows, GNOME and KDE looks. An app that sets `size` in
     `provideNbComponentDefaults` gets that size in every look, e.g. `medium` for Lyra's 40px controls. iOS and
-    Android have their regular controls at `medium`.
+    Android have their regular controls at `medium`. Progress bars and spinners that set no size take the look's size
+    too; a spinner on a button or an action takes that control's size, so it fits it.
+-   **Progress bars** are thin lines in every look (`progressBar: { shape: 'line' }`), as each platform's linear
+    progress indicator is, with the value or text after the line; each look sets their thickness,
+    `progress-bar-<size>-line-thickness`. One that sets no size takes the controls' size, so it draws the platform's
+    line, its value in the text of the fields and buttons beside it. `shape="bar"` on one keeps Lyra's bar, which holds
+    its value inside.
 -   **The look's structure CSS** styles what no theme variable covers, e.g. grouped lists, tab bars, sheets and headers,
     only under the look's themes, so an app can register several looks and switch between them as it runs.
 -   **The `NbPlatformLook`** gives the components their defaults (shapes, sizes, appearances), the confirm dialog and
@@ -147,6 +153,7 @@ Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-
 | A navigation bar's badges                   | the badge's own, e.g. `badge-padding` and `badge-border-radius`; where they sit on the icon, `route-tabset-bar-badge-horizontal-offset` and its kin       |
 | A page's title in the layout's header       | `page-header-title-text-*`, on the `nb-page-header-outlet` for every page, or on one page's title heading for that page                                   |
 | A sidebar's header and footer               | `sidebar-header-padding`, `sidebar-header-height`, `sidebar-header-divider-*`, `sidebar-footer-padding` and `sidebar-footer-height`, on the `nb-sidebar`  |
+| A section's header, `nbSectionHeader`       | the Android look's `android-section-title-*`; the other looks draw it in their text type, e.g. `text-paragraph-*`                                         |
 | Parts a look draws that Lyra's themes don't | the look's own variables, named after it, e.g. `android-section-title-*`, `kde-dialog-title-*`; each look's page lists them                               |
 
 A rule of the app's own is still needed for what no variable says, e.g. a check mark before a selected chip, and for
@@ -154,6 +161,17 @@ the app's own parts. Write it for the part's element with a class of the app's. 
 pads a part itself, e.g. the Android look's dialogs, its rules are as weak as the component's own, so a plain rule
 wins; where a rule of the app's still loses, look for the part's variable on the look's page before writing a longer
 selector.
+
+A part the app colours itself, e.g. a header in the brand's colour or a dark one, doesn't change its controls: give
+them `status="control"`, which draws buttons, route tabs and the like light for a coloured surface in every look.
+
+### A part in the other scheme
+
+A part of a page can show in the look's other scheme, e.g. a dark player on a light page or a light letter on a dark
+one: put the theme's class on an element around it, e.g. `<section class="nb-theme-android-dark">`, with the name the
+theme is registered under. Everything in it reads that theme's variables, as a page does. Keep to the look's own
+themes, as the page's look still draws the part's structure. Menus, dialogs, toasts and other overlays it opens show
+in the page's theme, as they open outside it.
 
 * * *
 
@@ -203,6 +221,14 @@ bootstrapApplication(AppComponent, {
     provideNbPlatformLooks(nbIosLook, nbAndroidLook),
   ],
 });
+```
+
+Themes registered under the app's own names, e.g. `harbor` and `harbor-dark` over the iOS look, are the look's all
+the same, as each says its `look`. Give `nbPlatformThemes()` those names, so the system's colour scheme picks between
+them:
+
+```ts
+provideNbTheme({ name: 'harbor', themes: nbPlatformThemes('ios', { light: 'harbor', dark: 'harbor-dark' }) });
 ```
 
 `NbPlatformLookService` tells which look is shown, as a signal, e.g. for markup a look's page asks for.
@@ -266,7 +292,7 @@ breakpoint, the look's `phone` defaults apply over its others.
 
 ### Properties
 
-- `componentDefaults`: `Signal<NbComponentDefaults>` — The component defaults of the look now.
+- `componentDefaults`: `Signal<NbComponentDefaults>` — The component defaults of the look now, with its close icon for alerts' and toasts' close buttons.
 - `confirmDefaults`: `Signal<NbConfirmDialogDefaults>` — The confirm dialog defaults of the look now.
 - `defaults`: `Signal<NbPlatformLookDefaults>` — The look's defaults now: its `phone` ones over its others on a phone.
 - `dialogDefaults`: `Signal<NbPlatformLookDialogConfig>` — The dialog defaults of the look now.

@@ -1,1 +1,0 @@
-import{t as l}from"./chunk-B-zGAsJA.js";import"./chunk-CkSN19Zf.js";import"./main-LJERPCEA.js";export{l as MenuShortcutsComponent};

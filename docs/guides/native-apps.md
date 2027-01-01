@@ -17,7 +17,9 @@ A wrapper makes a Lyra app installable; it doesn't make it look or behave like t
 
 On iOS the app draws under the status bar and the home bar when its viewport has `viewport-fit=cover`, which
 `ng add @liquid-js/lyra` adds to `index.html`. A fixed header, a fixed footer, an open drawer and a sheet then keep their
-content clear of them, their own padding sharing the space; see [Layout](https://liquid-js.github.io/lyra/components/global/layout.md).
+content clear of them, their own padding sharing the space; see [Layout](https://liquid-js.github.io/lyra/components/global/layout.md). A page without a
+header starts below the status bar, and a header holding only an `nb-page-header-outlet` draws no bar on a page without
+an `nb-page-header`, e.g. a root page, so the page needs no spacer of its own.
 
 ### The back button
 
@@ -208,11 +210,30 @@ nb-layout {
 
 Tabs in a tab bar or a sidebar switch at once, as on every platform; with reduced motion, pages change at once too.
 Where the next navigation starts before a transition plays, the browser skips it; in development, Angular's router
-logs that as an `AbortError`, which production builds don't show.
+logs that as an `AbortError`, which production builds don't show. On a phone, content that runs off the screen while
+a page comes in, e.g. an entrance animation from below, makes Chromium resize its viewport, which aborts the
+transition: the router logs an `InvalidStateError`, "Viewport size changed". Clip such an animation to its page,
+e.g. with `overflow: clip` on the element it moves in.
 
 A page's title and actions go where the platform has them, a phone's navigation bar or a desktop app's toolbar, with an
 `nb-page-header` in the page and an `nb-page-header-outlet` in the layout's header. A phone's bar centres its title,
 `page-header-title-text-align: center`; a desktop toolbar keeps it at the start.
+
+A page's view switcher, e.g. a segmented control, goes in the middle of the bar with `*nbPageHeaderCenter`. A macOS
+toolbar centres it, as its centred items are, and so does a Windows title bar, as its content is. GNOME's header bar
+and an iOS navigation bar, which centre the title, show it in the title's place, as AdwViewSwitcher and a title view
+are; the title stays the page's heading for screen readers. GNOME's top-level sections stay a route tabset in the
+header, which the look draws as its view switcher.
+
+```html
+<nb-page-header>
+  <h1 *nbPageHeaderTitle>Album</h1>
+  <nb-button-group *nbPageHeaderCenter segmented size="small" aria-label="Show" [(value)]="view">
+    <button nbButtonToggle value="photos">Photos</button>
+    <button nbButtonToggle value="albums">Albums</button>
+  </nb-button-group>
+</nb-page-header>
+```
 
 ### A page's bottom toolbar
 
@@ -238,6 +259,13 @@ export const routes: Routes = [
   },
 ];
 ```
+
+### A banner
+
+GNOME's banners (`AdwBanner`), Material's banners and KDE's inline messages at a page's top say something about the
+whole app or page, e.g. that it's offline, with an action or two. That's an `nb-alert` across the page under its
+header, with its icon, title and actions: the [Alert's Banner section](https://liquid-js.github.io/lyra/components/more/alert.md#banner) shows the
+markup and the few lines of CSS.
 
 ### A sheet's header bar
 
@@ -285,7 +313,8 @@ Material's full-screen dialog keeps its title at the start, after the close butt
 ### A list beside its details
 
 Mail, Settings and Files show a list with the open item's details beside it, and on a phone the list, then the item as
-a page of its own. In Lyra, that's a list whose rows link to a child route, with the child's outlet beside the list. A
+a page of its own: a split view, SwiftUI's `NavigationSplitView`, GNOME's `AdwNavigationSplitView`, Material's
+list-detail layout or WinUI's list/details. In Lyra, that's a list whose rows link to a child route, with the child's outlet beside the list. A
 row's `nbListItemLink` with `aria-current` shows the row as selected, in each look's own way:
 
 ```ts

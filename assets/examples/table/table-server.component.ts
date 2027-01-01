@@ -25,7 +25,7 @@ import {
     NbInputDirective,
     NbSelectComponent,
     NbOptionComponent,
-    NbSpinnerDirective
+    NbProgressBarComponent
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, TableUser } from './table-users'
@@ -60,8 +60,16 @@ function fetchUsers({ page, pageSize, sort, filters, params }: NbTableQuery<{ ci
       flex-wrap: wrap;
       gap: 1rem;
     }
+
+    .loading {
+      visibility: hidden;
+    }
+
+    .loading.shown {
+      visibility: visible;
+    }
   `,
-    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbSelectComponent, NbOptionComponent, NbSpinnerDirective, NbPaginationComponent]
+    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbSelectComponent, NbOptionComponent, NbProgressBarComponent, NbPaginationComponent]
 })
 export class TableServerComponent {
     readonly cities = ['London', 'New York', 'Chicago', 'Manchester', 'Boston', 'Leeds']

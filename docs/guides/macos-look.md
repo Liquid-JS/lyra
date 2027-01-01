@@ -151,8 +151,24 @@ The look styles the markup a Lyra app writes anyway. These patterns get the most
 -   **A group of rows**: an `nb-list` outside a card is a group. A row that starts with an `nb-user` insets the
     hairline below it to where the text starts.
 
+-   **A list to pick from**, e.g. a list--details window's: an `nb-list` with `arrowKeys`, its rows' `nbListItemLink`s
+    selecting. The arrow keys move through it, as through a Mac's lists, and a clicked row takes the focus, so its
+    selection shows the accent. Without `arrowKeys`, Safari and WKWebView (Tauri's) don't focus a button that's
+    clicked, so the list doesn't get the focus and the selection stays grey.
+
+    ```html
+    <nb-list arrowKeys>
+      @for (note of notes; track note.id) {
+        <nb-list-item [selected]="note === current()">
+          <nb-list-item-title><button nbListItemLink (click)="current.set(note)">{{ note.title }}</button></nb-list-item-title>
+        </nb-list-item>
+      }
+    </nb-list>
+    ```
+
 -   **A settings group**: an `nb-card` whose `nb-card-header` is followed straight by an `nb-list`. The header becomes
-    the group's title above it. Put the label at the start of each row and its control at the end.
+    the group's title above it. Put the label at the start of each row and its control at the end. A heading marked
+    `nbSectionHeader` is a group's title too, bold at the body's size, before anything else, e.g. a grid of cards.
 
     ```html
     <nb-card>
@@ -198,6 +214,8 @@ The look styles the markup a Lyra app writes anyway. These patterns get the most
 -   **Size**: `tiny`, AppKit's regular controls, for every control the app doesn't size; an app's own `size` in
     `provideNbComponentDefaults` wins, e.g. `medium` for Lyra's 40px controls.
 -   **Selects**: the `filled` appearance, a pop-up button.
+-   **Progress bars**: thin lines (`progressBar.shape: 'line'`), as a bar progress indicator, 6px at `tiny`, the size
+    they take as the controls do, and 2px thicker each size up, with the value or text after the line.
 -   **The confirm dialog**: an alert, as macOS 11 and later lay one out: two buttons side by side, sharing its width,
     Cancel on the leading side; three or more (`stackFrom: 3`) one above the other at its full width, the one that
     confirms on top, any others below it, Cancel at the bottom. Push buttons, the default one (with the focus, so
@@ -285,7 +303,8 @@ With reduced motion, Lyra's own reductions apply, e.g. overlays close without fa
     does.
 -   **The switch** moves its knob with Lyra's timing, not the platform's spring.
 -   **The sidebar's selection**, and a list's, takes the accent while the sidebar or the list has the focus, not while
-    the window is active.
+    the window is active. In Safari and WKWebView, a list's takes it after a click only with `arrowKeys` (see
+    "A list to pick from").
 -   **The confirm dialog** always focuses a button; macOS can show an alert where no button is the default.
 -   **Materials** blur only where the browser supports `backdrop-filter`; elsewhere they're nearly opaque.
 

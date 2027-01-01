@@ -39,7 +39,7 @@ provideNbPlatformLooks(nbKdeLook);
 -   **Controls**: 32 px high at `small`, the look's default size, Breeze's regular controls; the other sizes are Lyra's,
     24 px at `tiny` and 40, 48 and 56 px above, so a `medium` control is as tall as Lyra's medium one; 5 px corners, 1
     px frames mixed from the text's colour, a 1 px focus line in the accent; icon-only buttons square, as Breeze's tool
-    buttons; the switch a 36 px track 12 px high, its 18 px knob reaching the track's ends; a progress ring's ends
+    buttons; a ghost `control` button, for a coloured surface, in `text-control-color`; the switch a 36 px track 12 px high, its 18 px knob reaching the track's ends; a progress ring's ends
     round, as Breeze rounds a progress bar's; tags with sides in step with their height, 10 px at `small`.
 -   **Highlights**: the accent at 30 % over the surface with its 1 px line for hover (solid in menus, 80 % in lists and
     the sidebar), the default button at 20 % with a 60 % line, the current item and the pressed row solid in the accent
@@ -69,13 +69,15 @@ The look's structure CSS only styles markup an app writes anyway:
 -   **Page titles**: a page's `nb-page-header`, shown in the header's `nb-page-header-outlet`, is Kirigami's toolbar:
     the back button, then the title at 18 px, its actions at the end. A page with nothing before its title, a
     section's root, takes the brand's display font; a page pushed over it, with a back button, keeps the text font.
--   **Section headers**: a heading (`h2` to `h6`) right before an `nb-list` is drawn as Kirigami's section header, bold
-    and a little lighter, with a line to the end.
+-   **Section headers**: a heading (`h2` to `h6`) right before an `nb-list` or an `nb-card`, or one marked
+    `nbSectionHeader` before anything else, e.g. a grid of cards, is drawn as Kirigami's section header, bold and a
+    little lighter, with a line to the end.
 -   **Rows that open something**: an `nb-list-item` with an `nbListItemLink` gets a rounded highlight under the pointer
     and turns solid in the accent while pressed. Desktop lists have no chevrons, so an `nb-icon` with
     `nbLookIcon="disclosure"` is hidden.
 -   **Destructive actions**: Breeze marks them by a red icon, not red text. A menu item with `status: 'danger'` and a
-    `danger` button with an icon keep the text's colour with a red icon.
+    `danger` button with an icon keep the text's colour with a red icon, and a confirm dialog's destructive button is
+    a plain one with a red bin.
 -   **Dialogs**: the title as a page's, no lines between header, body and footer, buttons at least 80 px wide. A
     dialog's `anchor` is only where it grows from and gives the focus back to (`anchored: false`).
 -   **Menus**: an item's `shortcut` at its end, in the text's colour at 70 %, as Breeze draws it. A check item
@@ -170,9 +172,14 @@ Parts the table doesn't name, and what draws them:
 -   **Alerts**: outlined, as Kirigami's inline messages, with their type's icon (`alert.statusIcons`): an information
     sign, a check, a warning triangle or an error sign; a plain alert has none.
 -   **Spin buttons**: `stacked`, as a QSpinBox's arrows.
+-   **Progress bars**: thin lines (`progressBar.shape: 'line'`), 6 px at `small`, Breeze's, the size they take as the
+    controls do, with the percentage or text after the line, at its end, as Breeze shows a bar's text.
 -   **The confirm dialog**: the confirming button first, both at the end, push buttons, the one with the focus tinted
-    as Breeze's default button: the action, or Cancel when the action is `destructive`, whose text is then red, as
-    KMessageBox's `Dangerous` option does. `ask()` puts three responses as KDE does: Save, Discard, Cancel.
+    as Breeze's default button: the action, or Cancel when the action is `destructive`, as KMessageBox's `Dangerous`
+    option does. Each button has its role's icon, as KDE's standard buttons do (`responseIcons`): a check on a
+    confirming one, a cross on Cancel, and a red bin on a destructive one, which stays a plain push button without red
+    text, as Breeze marks it by its icon. A response's own `icon` wins, e.g. a disk on Save; `''` leaves it without
+    one. `ask()` puts three responses as KDE does: Save, Discard, Cancel.
 -   **Toasts**: Kirigami's passive notifications, centred at the bottom of the window in the complementary colours,
     as wide as their text up to 450 px or two thirds of the window, the text wrapping beside the action, four at most,
     for 7 seconds, paused under the pointer, gone on a click, with no close button; plain and primary messages without
@@ -207,3 +214,5 @@ With reduced motion, Lyra's own reduced-motion rules apply.
 -   **Fonts**: the look asks for Noto Sans, Plasma's default; on a system without it the system's sans-serif is used.
     The look doesn't follow the user's own Plasma font or accent colour, which a browser can't read.
 -   **Scrollbars**, **submenus** and **window chrome** stay the browser's and Lyra's own.
+-   **Inline messages at a page's top**, **lists beside their details** and **bottom toolbars** are no parts of their own:
+    [Native apps](docs/guides/native-apps#a-banner) shows each with Lyra's parts.

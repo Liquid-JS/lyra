@@ -225,9 +225,10 @@ export class MenuAutoCollapseComponent {
 </nb-card>
 ```
 
-The parents of the selected item show as selected too. With `highlightParents` set to `false`, only the item does,
-and a parent while its closed submenu hides the item. An item with `collapsible: false` always shows its children,
-without a toggle, e.g. the sections of the page it links to:
+The selected item keeps its colours under the pointer; in a submenu, the `menu-submenu-item-selected-hover-*`
+variables can change them. The parents of the selected item show as selected too. With `highlightParents` set to
+`false`, only the item does, and a parent while its closed submenu hides the item. An item with `collapsible: false`
+always shows its children, without a toggle, e.g. the sections of the page it links to:
 ```html
 <nb-menu [items]="[{ title: 'Guide', link: '/guide', collapsible: false, children: sections }]"
          [highlightParents]="false" />
@@ -313,15 +314,17 @@ items: NbMenuItem[] = [
   { title: 'Name', ariaRole: 'radio', checked: true },
   { title: 'Date modified', ariaRole: 'radio', checked: false },
   { title: 'Show archived', checked: false },
-  { divider: true, title: '' },
+  NbMenuItem.divider(),
   { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
 ]
 ```
 
-An item's `shortcut` shows its keyboard shortcut at its end, muted, e.g. `⌘N` or `Ctrl+N`, in a menu and in a
-context menu alike. The menu doesn't bind the keys: the app does. `keyShortcuts` gives them to assistive tech in
-`aria-keyshortcuts` syntax, e.g. `Control+N`, which then reads them rather than the shown text, so they aren't
-read twice:
+An item's `keys` give it a keyboard shortcut, e.g. `Mod+O` or a standard action's, `{ action: 'save' }`: it shows at
+the item's end, muted, as the platform writes it, e.g. `⌘S` on a Mac and `Ctrl+S` elsewhere, in a menu and in a
+context menu alike, assistive tech reads it as the item's `aria-keyshortcuts`, and pressing it does what a click on
+the item does, while the menu is on the page, in the `nbKeysScope` it's in. Here they work while the focus is in the
+card, its scope. See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md) for how to write them, where they
+show and where they work:
 
 ### Example: Shortcuts
 
@@ -329,23 +332,24 @@ read twice:
 
 ```ts
 import { Component } from '@angular/core'
-import { NbMenuItem, NbCardComponent, NbMenuComponent } from '@liquid-js/lyr-core'
+import { NbMenuItem, NbCardComponent, NbKeysScopeDirective, NbMenuComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-menu-shortcuts',
     templateUrl: './menu-shortcuts.component.html',
     styleUrls: ['./menu-shortcuts.component.scss'],
-    imports: [NbCardComponent, NbMenuComponent]
+    imports: [NbCardComponent, NbKeysScopeDirective, NbMenuComponent]
 })
 export class MenuShortcutsComponent {
 
+    // Standard actions, with each platform's keys; Settings has none on Windows.
     items: NbMenuItem[] = [
-        { title: 'New document', shortcut: 'Ctrl+N', keyShortcuts: 'Control+N' },
-        { title: 'Open…', shortcut: 'Ctrl+O', keyShortcuts: 'Control+O' },
-        { title: 'Save', shortcut: 'Ctrl+S', keyShortcuts: 'Control+S' },
-        { title: '', divider: true },
-        { title: 'Print…', shortcut: 'Ctrl+P', keyShortcuts: 'Control+P' },
-        { title: 'Close', shortcut: 'Ctrl+W', keyShortcuts: 'Control+W' }
+        { title: 'Open…', keys: { action: 'open' } },
+        { title: 'Save', keys: { action: 'save' } },
+        { title: 'Save as…', keys: { action: 'saveAs' } },
+        NbMenuItem.divider(),
+        { title: 'Print…', keys: { action: 'print' } },
+        { title: 'Settings…', keys: { action: 'preferences' } }
     ]
 }
 ```
@@ -353,7 +357,7 @@ export class MenuShortcutsComponent {
 `menu/menu-shortcuts.component.html`:
 
 ```html
-<nb-card>
+<nb-card nbKeysScope>
     <nb-menu [items]="items" />
 </nb-card>
 ```
@@ -365,6 +369,9 @@ nb-card {
     width: 20rem;
 }
 ```
+
+An item's `shortcut` shows text of the app's own there instead, the same on every platform, and `keyShortcuts` names
+its keys for assistive tech in `aria-keyshortcuts` syntax, e.g. `Control+N`; the menu binds neither.
 
 The `menu-*` theme variables apply to every menu: in the sidebar, in the header and in context menus. A sidebar's
 menu takes its colours from the `sidebar-menu-*` ones (see the sidebar). To size one kind of menu apart, set a
@@ -557,6 +564,7 @@ nb-card-body {
 - `menu-item-shortcut-text-color`: `#8f9bb3`, following `text-hint-color`
 - `menu-item-shortcut-text-font-size`: `0.8125rem`, following `text-paragraph-2-font-size`
 - `menu-item-shortcut-text-font-weight`: `400`, following `text-paragraph-2-font-weight`
+- `menu-item-shortcut-text-font-style`: `normal`
 - `menu-item-shortcut-start-margin`: `1.5rem`
 - `menu-item-basic-text-color`: `#222b45`, following `text-basic-color`
 - `menu-item-primary-text-color`: `#3469d1`, following `text-primary-color`
@@ -587,10 +595,10 @@ nb-card-body {
 - `menu-submenu-item-selected-border-color`: `#3469d1`, following `color-primary-default`
 - `menu-submenu-item-selected-text-color`: `#3469d1`, following `menu-item-selected-text-color`
 - `menu-submenu-item-icon-selected-color`: `#3469d1`, following `menu-item-icon-selected-color`
-- `menu-submenu-item-selected-hover-background-color`: `#f7f9fc`, following `menu-submenu-item-hover-background-color`
+- `menu-submenu-item-selected-hover-background-color`: `rgba(52, 105, 209, 0.08)`, following `menu-submenu-item-selected-background-color`
 - `menu-submenu-item-selected-hover-border-color`: `#5c89e4`, following `color-primary-hover`
-- `menu-submenu-item-selected-hover-text-color`: `#5c89e4`, following `menu-submenu-item-hover-text-color`
-- `menu-submenu-item-icon-selected-hover-color`: `#5c89e4`, following `menu-submenu-item-icon-hover-color`
+- `menu-submenu-item-selected-hover-text-color`: `#3469d1`, following `menu-submenu-item-selected-text-color`
+- `menu-submenu-item-icon-selected-hover-color`: `#3469d1`, following `menu-submenu-item-icon-selected-color`
 - `menu-dropdown-background-color`: `#ffffff`, following `option-list-background-color`
 - `menu-dropdown-border-style`: `solid`, following `option-list-border-style`
 - `menu-dropdown-border-width`: `0.0625rem`, following `option-list-border-width`
@@ -677,18 +685,19 @@ export class MenuLinkParamsComponent {
 - `collapsible`: `boolean` — Whether the submenu opens and closes (`true` by default). With `false` the children always show and the item has no toggle, e.g. the sections of the page it links to. A horizontal menu's dropdowns still open and close.
 - `data`: `D` — The app's own data of the item.
 - `disabled`: `boolean` — Shows the item dimmed, as one that can't be used now: it isn't followed, checked or opened, sends no click or select events, and the keyboard passes over it.
-- `divider`: `boolean` — A line between groups of items rather than an item: its other fields don't apply.
+- `divider`: `boolean` — A line between groups of items rather than an item: its other fields don't apply, so `NbMenuItem.divider()` makes one without a title.
 - `expanded`: `boolean` — Whether the submenu is open; the menu updates it as the user opens and closes submenus.
 - `group`: `boolean` — A heading rather than a link: shown as plain text.
 - `hidden`: `boolean` — Leaves the item out of the menu; a parent whose children are all hidden shows as a plain item.
 - `home`: `boolean` — The item `NbMenuService.navigateHome()` goes to.
 - `icon`: `string | NbIconConfig` — Icon name, or an icon config.
-- `keyShortcuts`: `string` — The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`. The menu doesn't bind them. With them, `shortcut` is only shown, so it isn't read twice.
+- `keys`: `NbKeys` — The item's keyboard shortcut (`NbKeys`), e.g. `Mod+N` or `{ action: 'redo' }`: it shows at the item's end as the platform writes it (`⇧⌘Z`, `Ctrl+Y`) where shortcuts show (`NbComponentDefaults.keys.show`), assistive tech reads it as `aria-keyshortcuts`, and pressing it does what a click on the item does: in an `nb-menu`, while it's on the page, in the `nbKeysScope` it's in; in a context menu a right click opens, while its host has the focus or the menu is open; in one a click opens, in the scope its host is in, or anywhere on the page. A disabled or hidden item's doesn't work. `shortcut` and `keyShortcuts` win over what it shows and what assistive tech reads. See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md).
+- `keyShortcuts`: `string` — The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`, over `keys`'. The menu binds only `keys`. With them, `shortcut` is only shown, so it isn't read twice.
 - `link`: `string` — Link for the router (`routerLink`).
 - `pathMatch`: `'full' | 'prefix'` — How the URL must match `link` for the item to be selected: wholly (`full`, the default), or as a prefix ending at a path segment (`prefix`). `queryParams` and `fragment` are matched the same way.
 - `queryParams`: `Params` — Query params of the `routerLink`; they also tell items with the same `link` apart when selecting from the URL.
 - `selectedIcon`: `string | NbIconConfig` — The icon while the item shows as selected, e.g. a filled one for `home-outline`, drawn as named. Unset, the item's `icon` shows, in `NbComponentDefaults.selectedIconStyle` if the app or its look sets one.
-- `shortcut`: `string` — The keyboard shortcut shown at the item's end, as display text, e.g. `⌘N` or `Ctrl+N`. The menu doesn't bind the keys: the app does. Without `keyShortcuts`, assistive tech reads it with the title.
+- `shortcut`: `string` — The keyboard shortcut shown at the item's end, as display text, e.g. `⌘N` or `Ctrl+N`, over `keys`'. It shows wherever the item does; the menu binds only `keys`. Without `keyShortcuts` or `keys`, assistive tech reads it with the title.
 - `skipLocationChange`: `boolean` — The `routerLink`'s `skipLocationChange`.
 - `status`: `NbComponentOrCustomStatus` — Colours the title and the icon, e.g. `danger` for an item that deletes. Some platforms don't, e.g. macOS, so a look of their kind leaves it out.
 - `target`: `string` — The link's `target`; a link that opens elsewhere (e.g. `_blank`) doesn't take the selection.

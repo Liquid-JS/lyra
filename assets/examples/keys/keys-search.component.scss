@@ -1,0 +1,19 @@
+nb-card {
+    max-width: 28rem;
+}
+
+kbd {
+    padding: 0.125rem 0.375rem;
+    border: 1px solid var(--border-basic-color-4);
+    border-radius: 0.25rem;
+    color: var(--text-hint-color);
+    font-family: inherit;
+    font-size: var(--text-caption-font-size);
+    line-height: var(--text-caption-line-height);
+}
+
+.hint {
+    margin: 0.75rem 0 0;
+    color: var(--text-hint-color);
+    font-size: var(--text-paragraph-2-font-size);
+}

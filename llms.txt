@@ -57,19 +57,20 @@ This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_79
 
 ## Components: Global
 
-- [Layout](https://liquid-js.github.io/lyra/components/global/layout.md): The page's frame: (`nb-layout`, `nb-layout-header`, `nb-layout-column`, `nb-layout-footer`, `nb-page-header`, `nb-page-header-outlet`, `[nbShownAbove]`, `[nbShownBelow]`, `[nbLtr]`, `[nbRtl]`)
+- [Layout](https://liquid-js.github.io/lyra/components/global/layout.md): The page's frame: (`nb-layout`, `nb-layout-header`, `nb-layout-column`, `nb-layout-footer`, `nb-page-header`, `nb-page-header-outlet`, `[nbTabBarAccessory]`, `[nbShownAbove]`, `[nbShownBelow]`, `[nbLtr]`, `[nbRtl]`)
 - [Card](https://liquid-js.github.io/lyra/components/global/card.md): Basic content container component. (`nb-card`, `nb-card-header`, `nb-card-body`, `nb-card-footer`, `nb-card-actions`, `[nbCardLink]`)
 - [Flip Card](https://liquid-js.github.io/lyra/components/global/flip-card.md): A card with two sides, which flips over to show its back. (`nb-flip-card`, `nb-card-front`, `nb-card-back`)
 - [Reveal Card](https://liquid-js.github.io/lyra/components/global/reveal-card.md): A card with a back that slides up over its front. (`nb-reveal-card`, `nb-card-front`, `nb-card-back`)
 - [Stepper](https://liquid-js.github.io/lyra/components/global/stepper.md): Steps through a process one `nb-step` at a time: (`nb-stepper`, `nb-step`, `button[nbStepperNext]`, `button[nbStepperPrevious]`)
 - [Accordion](https://liquid-js.github.io/lyra/components/global/accordion.md): An accordion allows to toggle the display of sections of content (`nb-accordion`, `nb-accordion-item`, `nb-accordion-item-header`, `nb-accordion-item-body`)
-- [List](https://liquid-js.github.io/lyra/components/global/list.md): A list of `nb-list-item`s, each holding any content, with dividers between them. (`nb-list`, `nb-list-item`, `nb-list-item-title`, `nb-list-item-description`, `nb-list-item-actions`, `[nbListItemLink]`)
+- [List](https://liquid-js.github.io/lyra/components/global/list.md): A list of `nb-list-item`s, each holding any content, with dividers between them. (`nb-list`, `nb-list-item`, `nb-list-item-title`, `nb-list-item-description`, `nb-list-item-actions`, `[nbListItemLink]`, `[nbSectionHeader]`)
 - [Infinite List](https://liquid-js.github.io/lyra/components/global/infinite-list.md): Tells when a list is scrolled near its top or bottom, e.g. to load more items. (`[nbInfiniteList]`, `[nbListPageTracker]`)
 
 ## Components: Navigation
 
 - [Sidebar](https://liquid-js.github.io/lyra/components/navigation/sidebar.md): A sidebar of the layout, e.g. for a menu, that expands, compacts or collapses. (`nb-sidebar`, `nb-sidebar-header`, `nb-sidebar-footer`)
 - [Menu](https://liquid-js.github.io/lyra/components/navigation/menu.md): A navigation menu of `NbMenuItem`s, with submenus of any depth, in a column or in a row. (`nb-menu`)
+- [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md): Gives an element a keyboard shortcut, written once and shown and bound as each platform does: (`[nbKeys]`, `[nbTooltipKeys]`, `[nbKeysLabel]`, `[nbKeysScope]`)
 - [Tabs](https://liquid-js.github.io/lyra/components/navigation/tabs.md): Tabs that each show their content when selected. (`nb-tabset`, `nb-tab`, `[nbTabTitle]`, `[nbTabContent]`, `nb-route-tabset`)
 - [Actions](https://liquid-js.github.io/lyra/components/navigation/actions.md): Shows a row of actions, vertically centred, in several sizes. (`nb-actions`, `nb-action`)
 - [Breadcrumbs](https://liquid-js.github.io/lyra/components/navigation/breadcrumbs.md): Shows the pages leading to the current one, e.g. above its title. (`nb-breadcrumbs`, `nb-breadcrumb`, `ng-template[nbBreadcrumbSeparator]`)
@@ -112,7 +113,7 @@ This site has a search endpoint: `https://context7.com/api/v2/ask?siteKey=ask_79
 - [Alert](https://liquid-js.github.io/lyra/components/more/alert.md): A message that stands out from the page, coloured by its status. (`nb-alert`)
 - [Icon](https://liquid-js.github.io/lyra/components/more/icon.md): Renders an SVG or font icon from a registered icon pack. (`nb-icon`)
 - [Spinner](https://liquid-js.github.io/lyra/components/more/spinner.md): Covers its host with a spinner while something loads; the host is `aria-busy` meanwhile. (`[nbSpinner]`, `nb-spinner`)
-- [Progress Bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md): Shows how far something has progressed, as a bar or a ring. (`nb-progress-bar`)
+- [Progress Bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md): Shows how far something has progressed, as a bar, a thin line or a ring. (`nb-progress-bar`)
 - [Badge](https://liquid-js.github.io/lyra/components/more/badge.md): Badge is a simple labeling component. (`nb-badge`)
 - [Divider](https://liquid-js.github.io/lyra/components/more/divider.md): A line that separates content: (`nb-divider`)
 - [Slider](https://liquid-js.github.io/lyra/components/more/slider.md): A slider picks a number, or a range with `range`, by dragging a thumb along a track, or with the keyboard. (`nb-slider`)

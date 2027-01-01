@@ -135,13 +135,121 @@ export class TooltipPlacementsComponent {}
 </nb-card>
 ```
 
-A template shows richer content, such as a few lines or a keyboard shortcut. `nbTooltipContext` is the template's
-`$implicit` context. Keep it to text and icons: a tooltip can't be reached with the keyboard, so it must not hold
-links or buttons (use a popover for those).
+A text tooltip on an element with a keyboard shortcut (`nbKeys`) ends with its keys in parentheses, as Windows and
+KDE write them, where shortcuts show (`NbComponentDefaults.keys.show`): `Bold (⌘B)` on a Mac, `Bold (Ctrl+B)`
+elsewhere. Assistive tech reads the description without them, as it reads the host's `aria-keyshortcuts`.
+`nbTooltipKeys` names the keys of a shortcut bound elsewhere, e.g. by `bindNbKeys`; both come with `NbKeysDirective`:
 
 ```html
-<button nbButton [nbTooltip]="shortcut" [nbTooltipContext]="'S'">Save</button>
-<ng-template #shortcut let-key>Save the draft <kbd>Ctrl+{{ key }}</kbd></ng-template>
+<button nbButton ghost size="small" aria-label="Bold" nbTooltip="Bold" nbKeys="Mod+B">
+  <nb-icon icon="bold-outline" />
+</button>
+```
+
+### Example: Keyboard shortcuts
+
+`tooltip/tooltip-keys.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    bindNbKeys,
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbIconComponent,
+    NbKeysDirective,
+    NbKeysScopeDirective,
+    NbTooltipDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-tooltip-keys',
+    templateUrl: './tooltip-keys.component.html',
+    styleUrls: ['./tooltip-examples.scss', './tooltip-keys.component.scss'],
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbIconComponent, NbTooltipDirective, NbKeysDirective],
+    hostDirectives: [NbKeysScopeDirective]
+})
+export class TooltipKeysComponent {
+    readonly last = signal('Nothing yet')
+
+    constructor() {
+        // Bound in code, in the example's scope, so the Undo button names its keys with `nbTooltipKeys`.
+        bindNbKeys({ action: 'undo' }, () => this.undo())
+    }
+
+    undo() {
+        this.last.set('Undo')
+    }
+}
+```
+
+`tooltip/tooltip-keys.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body class="example-items-rows">
+        <div class="toolbar"
+            role="toolbar"
+            aria-label="Format">
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Bold"
+                nbTooltip="Bold"
+                nbKeys="Mod+B"
+                (click)="last.set('Bold')">
+                <nb-icon icon="bold-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Italic"
+                nbTooltip="Italic"
+                nbKeys="Mod+I"
+                (click)="last.set('Italic')">
+                <nb-icon icon="italic-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Strikethrough"
+                nbTooltip="Strikethrough"
+                nbKeys="Mod+Shift+X"
+                (click)="last.set('Strikethrough')">
+                <nb-icon icon="strikethrough-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Undo"
+                nbTooltip="Undo"
+                [nbTooltipKeys]="{ action: 'undo' }"
+                (click)="undo()">
+                <nb-icon icon="undo-outline" />
+            </button>
+        </div>
+        <p aria-live="polite">Last: {{ last() }}</p>
+    </nb-card-body>
+</nb-card>
+```
+
+`tooltip/tooltip-keys.component.scss`:
+
+```scss
+.toolbar {
+    display: flex;
+    gap: 0.25rem;
+}
+```
+
+A template shows richer content, such as a few lines, with a shortcut where it says, e.g. in a `kbd` with
+`nbKeysLabel`. `nbTooltipContext` is the template's `$implicit` context. Keep it to text and icons: a tooltip can't
+be reached with the keyboard, so it must not hold links or buttons (use a popover for those).
+
+```html
+<button nbButton [nbTooltip]="draft" [nbKeys]="{ action: 'save' }">Save</button>
+<ng-template #draft>Save the draft <kbd [nbKeysLabel]="{ action: 'save' }"></kbd></ng-template>
 ```
 
 ### Example: Template content
@@ -150,13 +258,17 @@ links or buttons (use a popover for those).
 
 ```ts
 import { Component } from '@angular/core'
-import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbTooltipDirective } from '@liquid-js/lyr-core'
+import {
+    NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbKeysDirective, NbKeysLabelDirective, NbKeysScopeDirective,
+    NbTooltipDirective
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-tooltip-template',
     templateUrl: './tooltip-template.component.html',
     styleUrls: ['./tooltip-examples.scss'],
-    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbTooltipDirective]
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbTooltipDirective, NbKeysDirective, NbKeysLabelDirective,
+        NbKeysScopeDirective]
 })
 export class TooltipTemplateComponent {
     readonly storage = { used: '3.2 GB', total: '5 GB' }
@@ -166,11 +278,11 @@ export class TooltipTemplateComponent {
 `tooltip/tooltip-template.component.html`:
 
 ```html
-<nb-card>
+<nb-card nbKeysScope>
     <nb-card-body class="example-items-rows">
         <button nbButton
-            [nbTooltip]="shortcut"
-            nbTooltipContext="S">Save</button>
+            [nbTooltip]="draft"
+            [nbKeys]="{ action: 'save' }">Save</button>
 
         <button nbButton
             [nbTooltip]="usage"
@@ -179,8 +291,7 @@ export class TooltipTemplateComponent {
     </nb-card-body>
 </nb-card>
 
-<ng-template #shortcut
-    let-key>Save the draft <kbd>Ctrl+{{ key }}</kbd></ng-template>
+<ng-template #draft>Save the draft <kbd [nbKeysLabel]="{ action: 'save' }"></kbd></ng-template>
 
 <ng-template #usage
     let-storage>
@@ -307,7 +418,7 @@ Escape.
 
 ### Properties
 
-- `context`: `Signal<{ templateContext?: {} | null | undefined; status?: string | undefined; icon?: string | NbIconConfig | undefined; id: string; }>` — The context the tooltip renders its icon, status and template with.
+- `context`: `Signal<{ keys?: string | undefined; templateContext?: {} | null | undefined; status?: string | undefined; icon?: string | NbIconConfig | undefined; id: string; }>` — The context the tooltip renders its icon, status and template with.
 
 ### Methods
 
@@ -322,11 +433,13 @@ Escape.
 
 ## NbTooltipComponent
 
-The bubble `nbTooltip` opens, with the directive's text or template and an optional icon.
+The bubble `nbTooltip` opens, with the directive's text or template and an optional icon. A text ends with its host's
+keyboard shortcut in parentheses, hidden from assistive tech, which reads the host's `aria-keyshortcuts`. The
+shortcut has the text's type and colour, in every status, unless the `tooltip-shortcut-text-*` variables set others.
 
 ### Inputs
 
-- `context`: `{icon: string | NbIconConfig, status: NbComponentOrCustomStatus, templateContext: unknown, id: string}` — The directive's icon, status and template context, and the id its host is described by.
+- `context`: `{icon: string | NbIconConfig, status: NbComponentOrCustomStatus, templateContext: unknown, keys: string, id: string}` — The directive's icon, status and template context, its host's shortcut as the platform writes it, and the id its host is described by.
 - `position`: `NbPosition` — The side of the host the tooltip is on, which places its arrow.
 
 ### Methods
@@ -346,6 +459,10 @@ The bubble `nbTooltip` opens, with the directive's text or template and an optio
 - `tooltip-text-font-size`: `0.75rem`, following `text-caption-font-size`
 - `tooltip-text-font-weight`: `400`, following `text-caption-font-weight`
 - `tooltip-text-line-height`: `1rem`, following `text-caption-line-height`
+- `tooltip-shortcut-text-color`: `inherit`
+- `tooltip-shortcut-text-font-size`: `inherit`
+- `tooltip-shortcut-text-font-weight`: `inherit`
+- `tooltip-shortcut-text-font-style`: `inherit`
 - `tooltip-icon-height`: `1rem`
 - `tooltip-icon-width`: `1rem`
 - `tooltip-max-width`: `16rem`

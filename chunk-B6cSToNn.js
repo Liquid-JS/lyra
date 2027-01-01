@@ -1,1 +1,0 @@
-import{i as f}from"./main-LJERPCEA.js";var n=[{path:``,providers:[f()],children:[{path:`split-button-showcase.component`,loadComponent:()=>import(`./chunk-Cu5jWJm-.js`).then(t=>t.SplitButtonShowcaseComponent)},{path:`split-button-appearances.component`,loadComponent:()=>import(`./chunk-Cc3al071.js`).then(t=>t.SplitButtonAppearancesComponent)}]}];export{n as t};

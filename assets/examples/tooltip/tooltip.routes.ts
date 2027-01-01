@@ -18,6 +18,10 @@ export const TOOLTIP_ROUTES: Routes = [
         loadComponent: () => import('./tooltip-with-icon.component').then((m) => m.TooltipWithIconComponent)
     },
     {
+        path: 'tooltip-keys.component',
+        loadComponent: () => import('./tooltip-keys.component').then((m) => m.TooltipKeysComponent)
+    },
+    {
         path: 'tooltip-template.component',
         loadComponent: () => import('./tooltip-template.component').then((m) => m.TooltipTemplateComponent)
     }

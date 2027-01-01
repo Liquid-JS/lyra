@@ -2,7 +2,7 @@
 
 ## NbProgressBarComponent
 
-Shows how far something has progressed, as a bar or a ring.
+Shows how far something has progressed, as a bar, a thin line or a ring.
 
 ```html
 <nb-progress-bar [value]="50"></nb-progress-bar>
@@ -109,7 +109,8 @@ nb-progress-bar ~ nb-progress-bar {
 }
 ```
 
-`size` sets its height and font size:
+`size` sets its height and font size. Unset, it's the app's default size (`provideNbComponentDefaults`), as for the
+controls, so a progress bar sits with the buttons and fields beside it, e.g. `small` in the Windows look:
 
 ### Example: Progress bar size
 
@@ -192,7 +193,8 @@ export class ProgressBarValueComponent {}
 ```
 
 `shape="ring"` draws the progress as a ring, filling clockwise from the top, with the value or custom text in its
-middle:
+middle. A `tiny` ring fits its value only in 7px text: show the value in a label beside it or in a tooltip
+instead, or leave it out:
 
 ### Example: Progress ring
 
@@ -281,6 +283,88 @@ The ring's value ends square across it. A theme's `progress-bar-ring-line-cap: r
 platforms draw their rings; at 0 the ring shows no ends. In CSS, set it on the rings it's for, e.g.
 `nb-progress-bar { --progress-bar-ring-line-cap: round; }`.
 
+`shape="line"` draws a thin line, as each platform's linear progress indicator is, `progress-bar-<size>-line-thickness`
+thick. The value or custom text goes after it, at its end, in the size's type and `progress-bar-ring-text-color`,
+with figures of one width and room for "100%", so the line keeps its length as the value changes. Unset, `shape` is
+the app's `progressBar.shape` default (`provideNbComponentDefaults`), which each platform look sets to `line`:
+
+### Example: Progress line
+
+`progress-bar/progress-bar-line.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    NbComponentSize,
+    NbProgressBarComponent,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbButtonComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-progress-bar-line',
+    templateUrl: './progress-bar-line.component.html',
+    styles: `
+    .lines {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+  `,
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbProgressBarComponent]
+})
+export class ProgressBarLineComponent {
+    readonly value = signal(40)
+    readonly sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']
+
+    change(by: number) {
+        this.value.update((value) => Math.min(100, Math.max(0, value + by)))
+    }
+}
+```
+
+`progress-bar/progress-bar-line.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <div class="lines">
+            @for (size of sizes; track size) {
+            <nb-progress-bar shape="line"
+                status="primary"
+                [size]="size"
+                [value]="value()"
+                displayValue
+                [attr.aria-label]="'Upload, ' + size" />
+            }
+            <nb-progress-bar shape="line"
+                status="success"
+                [value]="80"
+                aria-label="Files">12 of 15</nb-progress-bar>
+            <nb-progress-bar shape="line"
+                [value]="value()"
+                aria-label="Sync" />
+        </div>
+
+        <div class="actions">
+            <button nbButton
+                size="small"
+                (click)="change(-10)">Less</button>
+            <button nbButton
+                size="small"
+                (click)="change(10)">More</button>
+        </div>
+    </nb-card-body>
+</nb-card>
+```
+
 The filled part animates as the value and the status change:
 
 ### Example: Progress bar interactive
@@ -363,14 +447,86 @@ export class ProgressBarInteractiveComponent {
 </nb-card>
 ```
 
+`indeterminate` shows that something is in progress when how far isn't known, as each platform's indeterminate
+indicator does: a segment runs along a bar or a line, and an arc turns round a ring. Assistive technologies hear no
+value. Use it where content is refreshing in place, e.g. along a table's top while it reloads, and keep the content
+shown. A bar shows no text meanwhile; a line shows its custom text after it, and a ring in its middle. When the user
+prefers reduced motion, the whole bar, line or ring fades in and out instead:
+
+### Example: Indeterminate progress
+
+`progress-bar/progress-bar-indeterminate.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbProgressBarComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-progress-bar-indeterminate',
+    templateUrl: './progress-bar-indeterminate.component.html',
+    styles: `
+    .indicators {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .actions {
+      margin-top: 1.5rem;
+    }
+  `,
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbProgressBarComponent]
+})
+export class ProgressBarIndeterminateComponent {
+    readonly indeterminate = signal(true)
+}
+```
+
+`progress-bar/progress-bar-indeterminate.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <div class="indicators">
+            <nb-progress-bar status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Sync" />
+            <nb-progress-bar shape="line"
+                status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Update">Checking…</nb-progress-bar>
+            <nb-progress-bar shape="ring"
+                status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Import" />
+        </div>
+
+        <div class="actions">
+            <button nbButton
+                size="small"
+                (click)="indeterminate.set(!indeterminate())">{{ indeterminate() ? 'Show progress' : 'Indeterminate' }}</button>
+        </div>
+    </nb-card-body>
+</nb-card>
+```
+
 ### Inputs
 
 - `aria-label`: `string | undefined` — Names the progress bar, e.g. "Upload"; "Progress" by default. An `aria-labelledby` names it instead.
-- `displayValue`: `boolean` — Shows the value, as a percentage, in the bar or the ring's middle; on its own, `displayValue` does.
-- `shape`: `'bar' | 'ring'` — The progress bar's shape: `bar` (default), or `ring`, a circle that fills clockwise from the top.
-- `size`: `NbComponentSize` — `tiny`, `small`, `medium` (default), `large` or `giant`: the height and the font size.
+- `displayValue`: `boolean` — Shows the value, as a percentage, in the bar, after the line or in the ring's middle; on its own, `displayValue` does.
+- `indeterminate`: `boolean` — Shows that something is in progress without saying how far, e.g. while content refreshes in place: a segment runs along the bar or the line, or an arc turns round the ring. `value` and `displayValue` don't show meanwhile.
+- `shape`: `NbProgressBarShape | undefined` — The progress bar's shape: `bar`, a bar the value fits in; `line`, a thin line with the value after it; or `ring`, a circle that fills clockwise from the top. Unset, it follows the app's default for progress bars, or `bar`.
+- `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium`, `large` or `giant`: the height, a line's or a ring's thickness, a ring's size, and the font size. Unset, it follows the app's default for progress bars, then the controls' size, as a platform look sets it, or `medium`.
 - `status`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`.
 - `value`: `number` — The progress in percent, 0 to 100.
+
+### Properties
+
+- `shape`: `WritableSignal<NbProgressBarShape>` — The shape in use: the input's, the app's default, or 'bar'.
+- `size`: `WritableSignal<NbComponentSize>` — The size in use: the input's, the app's default for progress bars, the controls' size, or 'medium'.
 
 ### Theme variables
 
@@ -423,10 +579,10 @@ export class ProgressBarInteractiveComponent {
 - `progress-bar-ring-line-cap`: `butt`
 - `progress-bar-tiny-ring-size`: `2rem`
 - `progress-bar-tiny-ring-thickness`: `0.25rem`
-- `progress-bar-tiny-ring-text-font-size`: `0.75rem`, following `text-caption-2-font-size`
+- `progress-bar-tiny-ring-text-font-size`: `0.4375rem`
 - `progress-bar-small-ring-size`: `2.5rem`
 - `progress-bar-small-ring-thickness`: `0.25rem`
-- `progress-bar-small-ring-text-font-size`: `0.75rem`, following `text-caption-2-font-size`
+- `progress-bar-small-ring-text-font-size`: `0.625rem`
 - `progress-bar-medium-ring-size`: `3.5rem`
 - `progress-bar-medium-ring-thickness`: `0.375rem`
 - `progress-bar-medium-ring-text-font-size`: `0.8125rem`, following `text-subtitle-2-font-size`
@@ -436,6 +592,11 @@ export class ProgressBarInteractiveComponent {
 - `progress-bar-giant-ring-size`: `6rem`
 - `progress-bar-giant-ring-thickness`: `0.625rem`
 - `progress-bar-giant-ring-text-font-size`: `1.125rem`, following `text-heading-6-font-size`
+- `progress-bar-tiny-line-thickness`: `0.125rem`
+- `progress-bar-small-line-thickness`: `0.25rem`
+- `progress-bar-medium-line-thickness`: `0.375rem`
+- `progress-bar-large-line-thickness`: `0.5rem`
+- `progress-bar-giant-line-thickness`: `0.625rem`
 
 This page on the web: https://liquid-js.github.io/lyra/components/more/progress-bar/
 

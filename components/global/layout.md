@@ -100,7 +100,9 @@ An app that draws under a phone's notch and home bar, with `viewport-fit=cover` 
 them clear: the header's colour reaches the top of the screen with its bar below the notch, an open drawer and a
 fixed footer reach its edges with their content clear of them, and the page and toasts stay inside them, also held
 sideways. The browser gives the insets; a native shell that knows them otherwise sets `--nb-safe-area-top`,
-`--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`.
+`--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`. Without a header, the page starts below
+the notch itself; a header that holds only an `nb-page-header-outlet` draws no bar on a page without an
+`nb-page-header`, e.g. a phone app's root page, only the notch's space in its colour.
 
 Their own padding shares the insets' space rather than adding to it, as far as the theme's overlaps say: the header's
 bar's top padding by `header-safe-area-overlap`, a fixed footer's bottom padding by `footer-safe-area-overlap`, an
@@ -569,8 +571,13 @@ export class LayoutSubheaderComponent {
 </nb-layout>
 ```
 
+A header in a dark colour or the brand's, by `header-background-color` and `header-text-color`, needs its controls
+drawn light: `status="control"` on its buttons, route tabs and other controls, as on any coloured surface.
+
 A routed page puts its title and actions into the header with an `nb-page-header`, where the header has an
-`nb-page-header-outlet`, e.g. a desktop app's toolbar in a subheader, or a phone's navigation bar in a fixed header.
+`nb-page-header-outlet`, e.g. a desktop app's toolbar or a phone's navigation bar, in a `fixed` header, which stays
+as the page scrolls, and which the macOS look lays beside a sidebar that runs to the top. A subheader scrolls with
+the page, unless a look keeps it at the top, as the GNOME look does.
 
 In a desktop app that draws its page over its title bar, e.g. Electron's `titleBarOverlay` or an installed web app's
 window controls overlay, a top header's bar starts beside the window controls, and moves the window as a title bar
@@ -653,9 +660,12 @@ narrow screens with `*nbShownBelow`:
 </nb-layout-footer>
 ```
 
+A bar shown above a phone's tab bar on every tab, e.g. a song in progress, is an `nbTabBarAccessory` before the tab
+bar in the footer, which stacks the two.
+
 A fixed footer's height is `--nb-layout-footer-height` on the layout, for what the page fixes above it, e.g. a
 booking bar over a phone's tab bar: `bottom: var(--nb-layout-footer-height, 0px)`. It follows the footer's size, and
-goes with the footer.
+goes with the footer. Toasts at the bottom of the screen show above it.
 
 ### Inputs
 
@@ -720,6 +730,22 @@ or a phone's navigation bar shows one: aligned as the title is, in the caption's
 ```html
 <h1 *nbPageHeaderTitle>Inbox</h1>
 <p *nbPageHeaderSubtitle>12 unread</p>
+```
+
+A `*nbPageHeaderCenter` goes in the middle of the bar, e.g. a view switcher, as macOS's toolbar and the title bar of
+a Windows app centre one. It's centred on the bar, the title's side and the end as wide either side of it unless the
+end needs more room; with too little room, the title is cut short first. A start, e.g. a back button, puts it half
+the start's width off the middle, so it suits a section's first page best. Where the look centres the title,
+`page-header-title-text-align: center`, e.g. a phone's navigation bar or GNOME's header bar, it takes the title's
+place, as their title view and view switcher do: the title, hidden from sight, stays the page's heading for
+assistive technologies.
+
+```html
+<h1 *nbPageHeaderTitle>Album</h1>
+<nb-button-group *nbPageHeaderCenter segmented size="small" aria-label="Show" [(value)]="view">
+  <button nbButtonToggle value="photos">Photos</button>
+  <button nbButtonToggle value="albums">Albums</button>
+</nb-button-group>
 ```
 
 ### Example: Page Header
@@ -793,8 +819,89 @@ export class LayoutPageHeaderComponent {
 </nb-layout>
 ```
 
+### Example: Centre of a Page Header
+
+`layout/layout-page-header-center.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    NbButtonComponent,
+    NbButtonGroupComponent,
+    NbButtonToggleDirective,
+    NbIconComponent,
+    NbLayoutColumnComponent,
+    NbLayoutComponent,
+    NbLayoutHeaderComponent,
+    NbPageHeaderCenterDirective,
+    NbPageHeaderComponent,
+    NbPageHeaderEndDirective,
+    NbPageHeaderOutletComponent,
+    NbPageHeaderSubtitleDirective,
+    NbPageHeaderTitleDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-page-header-center',
+    templateUrl: './layout-page-header-center.component.html',
+    imports: [
+        NbButtonComponent,
+        NbButtonGroupComponent,
+        NbButtonToggleDirective,
+        NbIconComponent,
+        NbLayoutColumnComponent,
+        NbLayoutComponent,
+        NbLayoutHeaderComponent,
+        NbPageHeaderCenterDirective,
+        NbPageHeaderComponent,
+        NbPageHeaderEndDirective,
+        NbPageHeaderOutletComponent,
+        NbPageHeaderSubtitleDirective,
+        NbPageHeaderTitleDirective
+    ]
+})
+export class LayoutPageHeaderCenterComponent {
+    readonly view = signal('photos')
+}
+```
+
+`layout/layout-page-header-center.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-header>
+        <nb-page-header-outlet />
+    </nb-layout-header>
+
+    <nb-layout-column class="colored-column-basic">
+        <!-- The switcher in the middle of the bar; in a look that centres the title, in the title's place. -->
+        <nb-page-header>
+            <h1 *nbPageHeaderTitle>Album</h1>
+            <p *nbPageHeaderSubtitle>{{ view() === 'photos' ? '48 photos' : '6 albums' }}</p>
+            <nb-button-group segmented
+                size="small"
+                aria-label="Show"
+                *nbPageHeaderCenter
+                [(value)]="view">
+                <button nbButtonToggle
+                    value="photos">Photos</button>
+                <button nbButtonToggle
+                    value="albums">Albums</button>
+            </nb-button-group>
+            <button nbButton
+                ghost
+                type="button"
+                aria-label="Search"
+                *nbPageHeaderEnd><nb-icon icon="search-outline" /></button>
+        </nb-page-header>
+        {{ view() === 'photos' ? 'All photos, newest first.' : 'Albums, by name.' }}
+    </nb-layout-column>
+</nb-layout>
+```
+
 ### Properties
 
+- `center`: `Signal<NbPageHeaderCenterDirective | undefined>` — What goes in the middle of the header.
 - `end`: `Signal<NbPageHeaderEndDirective | undefined>` — What goes at the header's end.
 - `start`: `Signal<NbPageHeaderStartDirective | undefined>` — What goes at the header's start.
 - `subtitle`: `Signal<NbPageHeaderSubtitleDirective | undefined>` — The line under the title.
@@ -817,12 +924,13 @@ export class LayoutPageHeaderComponent {
 
 ## NbPageHeaderOutletComponent
 
-Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle and end,
-in a bar that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that
-runs to the top makes it a desktop app's toolbar:
+Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle, centre
+and end, in a bar that takes the room the header leaves it, e.g. beside the app's brand. In a `fixed` header it's a
+toolbar that stays as the page scrolls, as a desktop app's, which the macOS look lays beside a sidebar that runs to
+the top; in a `subheader`, beside the sidebar, it scrolls with the page, unless a look keeps it at the top:
 
 ```html
-<nb-layout-header subheader>
+<nb-layout-header fixed>
   <nb-page-header-outlet />
 </nb-layout-header>
 ```
@@ -830,6 +938,149 @@ runs to the top makes it a desktop app's toolbar:
 The bar shows the page's title at its start, by `page-header-title-text-align`; `center` centres it on the bar, as a
 phone's navigation bar does, also with something at only one end, e.g. a back button: the start and the end take as
 much room either side, unless the title leaves them too little, when it's cut short between them.
+
+On a page without an `nb-page-header`, the outlet is empty; a header that holds nothing else then draws no bar, only
+a phone's notch above it.
+
+## NbTabBarAccessoryDirective
+
+A bar above a phone's tab bar, shown on every tab, e.g. a walk or a song in progress, as iOS's tab bar accessory
+(`tabViewBottomAccessory`) and an Android app's mini player are. Put it in the fixed footer before the
+`appearance="bar"` route tabset, and the footer stacks the two, the accessory as wide as the bar:
+
+```html
+<nb-layout-footer fixed>
+  @if (walk.active()) {
+    <a nbTabBarAccessory routerLink="/walk" aria-label="Back to your walk">Turn left onto Park Lane</a>
+  }
+  <nb-route-tabset [tabs]="tabs" outlet="false" appearance="bar" />
+</nb-layout-footer>
+```
+
+It's a row of what it holds, its items centred across it, at least `tab-bar-accessory-min-height` high, in the
+footer's colours by default with a divider between it and the bar. The footer's height counts it, so the page still
+scrolls clear of both, toasts at the bottom show above it, and `--nb-layout-footer-height` takes it in, as it comes
+and goes. A platform look draws it as its platform does: iOS's as a glass capsule as wide as the floating tab bar,
+Android's as a strip on the navigation bar's surface.
+
+### Example: Tab Bar Accessory
+
+`layout/layout-tab-bar-accessory.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import { RouterLink } from '@angular/router'
+import {
+    NbButtonComponent,
+    NbIconComponent,
+    NbLayoutColumnComponent,
+    NbLayoutComponent,
+    NbLayoutFooterComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbRouteTab,
+    NbRouteTabsetComponent,
+    NbTabBarAccessoryDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-tab-bar-accessory',
+    templateUrl: './layout-tab-bar-accessory.component.html',
+    styleUrl: './layout-tab-bar-accessory.component.scss',
+    imports: [
+        RouterLink,
+        NbButtonComponent,
+        NbIconComponent,
+        NbLayoutColumnComponent,
+        NbLayoutComponent,
+        NbLayoutFooterComponent,
+        NbListComponent,
+        NbListItemComponent,
+        NbRouteTabsetComponent,
+        NbTabBarAccessoryDirective
+    ]
+})
+export class LayoutTabBarAccessoryComponent {
+    readonly walking = signal(true)
+    readonly places = ['Riverside', 'Old town', 'Harbour', 'Park Lane', 'Market Street', 'Hilltop', 'Station', 'Gardens', 'Bridge', 'Library']
+    readonly tabs: NbRouteTab[] = [
+        { title: 'Walk', icon: 'navigation-2-outline', route: '.', queryParams: { tab: 'walk' } },
+        { title: 'Album', icon: 'grid-outline', route: '.', queryParams: { tab: 'album' } },
+        { title: 'Letters', icon: 'email-outline', route: '.', queryParams: { tab: 'letters' } }
+    ]
+}
+```
+
+`layout/layout-tab-bar-accessory.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-column class="colored-column-basic">
+        <button nbButton
+            size="small"
+            type="button"
+            (click)="walking.set(!walking())">{{ walking() ? 'End the walk' : 'Start a walk' }}</button>
+        <nb-list>
+            @for (place of places; track place) {
+            <nb-list-item>{{ place }}</nb-list-item>
+            }
+        </nb-list>
+    </nb-layout-column>
+
+    <nb-layout-footer fixed>
+        <!-- Shown above the tab bar on every tab while a walk is on. -->
+        @if (walking()) {
+        <a class="walk"
+            nbTabBarAccessory
+            routerLink="."
+            [queryParams]="{ tab: 'walk' }"
+            aria-label="Back to your walk">
+            <nb-icon icon="navigation-2-outline" />
+            <span class="text">Turn 4 · in 120 m<span class="cue">Left onto Park Lane</span></span>
+            <span class="eta">In by 10:40</span>
+        </a>
+        }
+        <nb-route-tabset appearance="bar"
+            outlet="false"
+            [tabs]="tabs" />
+    </nb-layout-footer>
+</nb-layout>
+```
+
+`layout/layout-tab-bar-accessory.component.scss`:
+
+```scss
+.walk {
+    .text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        font-weight: 600;
+    }
+
+    .cue {
+        overflow: hidden;
+        font-weight: 400;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .eta {
+        white-space: nowrap;
+    }
+}
+```
+
+### Theme variables
+
+- `tab-bar-accessory-background-color`: `#ffffff`, following `footer-background-color`
+- `tab-bar-accessory-text-color`: `#222b45`, following `footer-text-color`
+- `tab-bar-accessory-min-height`: `3rem`
+- `tab-bar-accessory-padding`: `0.5rem 1rem`
+- `tab-bar-accessory-margin`: `0`
+- `tab-bar-accessory-border-radius`: `0`
+- `tab-bar-accessory-divider-width`: `1px`, following `footer-divider-width`
 
 ## NbShownAboveDirective
 

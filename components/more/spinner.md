@@ -11,30 +11,60 @@ Covers its host with a spinner while something loads; the host is `aria-busy` me
 ```ts
 import { Component, signal } from '@angular/core'
 import {
+    NbButtonComponent,
+    NbCardBodyComponent,
     NbCardComponent,
     NbCardHeaderComponent,
-    NbCardBodyComponent,
-    NbSpinnerDirective,
-    NbButtonComponent
+    NbInputDirective,
+    NbSpinnerDirective
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-app-spinner-card',
     templateUrl: './spinner-card.component.html',
+    styles: `
+    .search {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .results {
+      min-height: 6rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .results li + li {
+      margin-top: 0.5rem;
+    }
+  `,
     imports: [
         NbCardComponent,
-        NbSpinnerDirective,
         NbCardHeaderComponent,
         NbCardBodyComponent,
-        NbButtonComponent
+        NbInputDirective,
+        NbButtonComponent,
+        NbSpinnerDirective
     ]
 })
 export class SpinnerCardComponent {
-    readonly loading = signal(false)
+    readonly searching = signal(false)
+    readonly results = signal(this.find(''))
 
-    toggleLoadingAnimation() {
-        this.loading.set(true)
-        setTimeout(() => this.loading.set(false), 3000)
+    search(term: string) {
+        // The results' number and shape aren't known until they come: a spinner where they'll show.
+        this.results.set([])
+        this.searching.set(true)
+        setTimeout(() => {
+            this.results.set(this.find(term))
+            this.searching.set(false)
+        }, 1500)
+    }
+
+    private find(term: string) {
+        const name = term || 'Invoice'
+        return [`${name} 1042, March`, `${name} 1043, April`, `${name} 1051, June`]
     }
 }
 ```
@@ -42,24 +72,45 @@ export class SpinnerCardComponent {
 `spinner/spinner-card.component.html`:
 
 ```html
-<nb-card accent="danger"
-    [nbSpinner]="loading()"
-    nbSpinnerStatus="danger"
-    nbSpinnerSize="large"
-    nbSpinnerMessage="">
-    <nb-card-header>Spinners</nb-card-header>
+<nb-card>
+    <nb-card-header>Documents</nb-card-header>
     <nb-card-body>
-        <p>
-            A nebula is an interstellar cloud of dust, hydrogen, helium and other ionized gases. Originally, nebula was a
-            name for any diffuse astronomical object.
-        </p>
-        <button nbButton
-            status="info"
-            size="small"
-            (click)="toggleLoadingAnimation()">Reload</button>
+        <form class="search"
+            (submit)="$event.preventDefault(); search(term.value)">
+            <input #term
+                nbInput
+                fullWidth
+                type="search"
+                placeholder="Search documents"
+                aria-label="Search documents" />
+            <button nbButton
+                type="submit"
+                status="primary">Search</button>
+        </form>
+        <ul class="results"
+            aria-label="Results"
+            [nbSpinner]="searching()">
+            @for (result of results(); track result) {
+            <li>{{ result }}</li>
+            }
+        </ul>
     </nb-card-body>
 </nb-card>
 ```
+
+### When to use a spinner
+
+A spinner says something is happening, but not what's coming or how long it takes, so other indicators usually say
+more:
+- a button's, a button toggle's, a split button's or an action's own `loading`, while the action it started runs;
+- a [skeleton](https://liquid-js.github.io/lyra/components/more/skeleton.md) while content whose shape is known loads, e.g. a card's text, a table's
+rows or a list's items;
+- a [progress bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md) for work that can say how far it is, and an `indeterminate` one
+along content that refreshes in place, which keeps the content shown.
+
+A spinner suits a short wait for content whose shape isn't known yet, e.g. search results, in the place they'll
+show, and lists, tables and tree grids show one as their last row while more loads. Show nothing for a wait under a
+second: a spinner that flashes is worse than none.
 
 ```html
 <nb-card [nbSpinner]="loading" nbSpinnerStatus="danger">
@@ -169,7 +220,9 @@ export class SpinnerColorsComponent {
 }
 ```
 
-`nbSpinnerSize` sizes it:
+`nbSpinnerSize` sizes it. Unset, a spinner on a button, a button toggle, a split button or an action takes that
+control's size, so it fits it; elsewhere it takes the app's default size (`provideNbComponentDefaults`), as a
+platform look sets it:
 
 ### Example: Spinner Sizes
 
@@ -239,68 +292,7 @@ export class SpinnerSizesComponent {
 </nb-card>
 ```
 
-On a button:
-
-### Example: Buttons with spinner
-
-`spinner/spinner-button.component.ts`:
-
-```ts
-import { Component, signal } from '@angular/core'
-import { NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbSpinnerDirective } from '@liquid-js/lyr-core'
-
-@Component({
-    selector: 'nb-app-spinner-button',
-    templateUrl: './spinner-button.component.html',
-    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbSpinnerDirective]
-})
-export class SpinnerButtonComponent {
-    readonly loading = signal(false)
-
-    toggleLoadingAnimation() {
-        this.loading.set(true)
-        setTimeout(() => this.loading.set(false), 3000)
-    }
-}
-```
-
-`spinner/spinner-button.component.html`:
-
-```html
-<nb-card>
-    <nb-card-body class="example-items-rows">
-        <button [nbSpinner]="loading()"
-            nbSpinnerStatus="success"
-            nbButton
-            (click)="toggleLoadingAnimation()">
-            Download
-        </button>
-
-        <button [nbSpinner]="loading()"
-            nbSpinnerStatus="warning"
-            nbButton
-            (click)="toggleLoadingAnimation()">
-            Download
-        </button>
-
-        <button [nbSpinner]="loading()"
-            nbSpinnerStatus="danger"
-            nbButton
-            (click)="toggleLoadingAnimation()">
-            Download
-        </button>
-
-        <button [nbSpinner]="loading()"
-            nbSpinnerStatus="info"
-            nbButton
-            (click)="toggleLoadingAnimation()">
-            Download
-        </button>
-    </nb-card-body>
-</nb-card>
-```
-
-Or in tabs:
+In a tab whose content loads when it's opened:
 
 ### Example: Spinner in tabs
 
@@ -308,38 +300,26 @@ Or in tabs:
 
 ```ts
 import { Component, signal } from '@angular/core'
-import {
-    NbCardComponent,
-    NbCardBodyComponent,
-    NbTabsetComponent,
-    NbTabComponent,
-    NbSpinnerDirective
-} from '@liquid-js/lyr-core'
+import { NbCardBodyComponent, NbCardComponent, NbSpinnerDirective, NbTabComponent, NbTabsetComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-app-spinner-tabs',
     templateUrl: './spinner-tabs.component.html',
-    styles: [
-        `
-      :host nb-tab {
-        padding: 1.25rem;
-      }
-    `
-    ],
-    imports: [
-        NbCardComponent,
-        NbCardBodyComponent,
-        NbTabsetComponent,
-        NbTabComponent,
-        NbSpinnerDirective
-    ]
+    styles: `
+    :host nb-tab {
+      min-height: 6rem;
+      padding: 1.25rem;
+    }
+  `,
+    imports: [NbCardComponent, NbCardBodyComponent, NbTabsetComponent, NbTabComponent, NbSpinnerDirective]
 })
 export class SpinnerTabsComponent {
     readonly loading = signal(false)
 
-    toggleLoadingAnimation() {
+    // Each tab's content loads when it's opened.
+    load() {
         this.loading.set(true)
-        setTimeout(() => this.loading.set(false), 20000)
+        setTimeout(() => this.loading.set(false), 1500)
     }
 }
 ```
@@ -350,25 +330,18 @@ export class SpinnerTabsComponent {
 <nb-card size="small">
     <nb-card-body>
         <nb-tabset fullWidth
-            (tabChange)="toggleLoadingAnimation()">
-            <nb-tab tabTitle="Tab 1"
-                [nbSpinner]="loading()"
-                nbSpinnerStatus="success"
-                nbSpinnerSize="giant">
-                <p>
-                    A nebula is an interstellar cloud of dust, hydrogen, helium and other ionized gases. Originally, nebula
-                    was a name for any diffuse astronomical object.
-                </p>
+            (tabChange)="load()">
+            <nb-tab tabTitle="Activity"
+                [nbSpinner]="loading()">
+                @if (!loading()) {
+                <p>Alex Smith shared the budget with the design team on Monday.</p>
+                }
             </nb-tab>
-
-            <nb-tab tabTitle="Tab 2"
-                [nbSpinner]="loading()"
-                nbSpinnerStatus="info"
-                nbSpinnerSize="giant">
-                <p>
-                    Lyra's primary goal is to assemble together and connect the most awesome features and libraries
-                    creating an efficient ecosystem to speed up and simplify the development.
-                </p>
+            <nb-tab tabTitle="Comments"
+                [nbSpinner]="loading()">
+                @if (!loading()) {
+                <p>Jane Doe: the March figures look right to me.</p>
+                }
             </nb-tab>
         </nb-tabset>
     </nb-card-body>
@@ -379,7 +352,7 @@ export class SpinnerTabsComponent {
 
 - `nbSpinner`: `boolean` — Whether the spinner shows.
 - `nbSpinnerMessage`: `string` — A message beside the spinner; none by default, unlike `nb-spinner` on its own.
-- `nbSpinnerSize`: `NbComponentSize` — `tiny`, `small`, `medium` (default), `large` or `giant`.
+- `nbSpinnerSize`: `NbComponentSize | undefined` — `tiny`, `small`, `medium`, `large` or `giant`. Unset, the size of the control it's on, e.g. a button, or the app's default.
 - `nbSpinnerStatus`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`.
 
 ## NbSpinnerComponent
@@ -387,11 +360,19 @@ export class SpinnerTabsComponent {
 A spinner with a message, "Loading..." by default; a `status` region, so assistive technologies announce it.
 `nbSpinner` places one over an element while it loads.
 
+Unset, its `size` fits the button, button toggle, split button or action it's on or in, at that control's size;
+elsewhere it's the app's default (`provideNbComponentDefaults`): `spinner.size`, then the controls' size, as a
+platform look sets it, or `medium`.
+
 ### Inputs
 
 - `message`: `string` — The message beside the spinner: "Loading..." when unset, none when empty.
-- `size`: `NbComponentSize` — `tiny`, `small`, `medium` (default), `large` or `giant`.
+- `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium`, `large` or `giant`. Unset, the size of the control it's on, e.g. a button, or the app's default.
 - `status`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`.
+
+### Properties
+
+- `size`: `WritableSignal<NbComponentSize>` — The size in use: the input's, the control's it's on, the app's default, or 'medium'.
 
 ### Theme variables
 

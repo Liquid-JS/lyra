@@ -208,6 +208,13 @@ export class SearchWithInputEventComponent {
 </nb-layout>
 ```
 
+`type="field"` is a search field in place, always there, e.g. in a toolbar or at the bottom of a phone's screen;
+what the search holds, e.g. a list of suggestions, shows under it while it's in use, and its back button leaves
+it. `type="bar"` is a toggle button that opens a strip under the layout's header with the field, as GNOME's search
+bar; Escape closes it. `findShortcut` opens either with Ctrl+F (⌘F on Apple's platforms), and `typeToSearch` opens
+a bar as the user types anywhere on the page. A platform look may make either the default, through
+`NbComponentDefaults.search`.
+
 A search opened from elsewhere, e.g. an action in `nb-actions` that folds into its menu on a phone, draws no button of
 its own, `[button]="false"`, and opens with `NbSearchService.activateSearch(undefined, tag)`; closing it returns the
 focus to what opened it.
@@ -215,10 +222,16 @@ focus to what opened it.
 ### Inputs
 
 - `button`: `boolean` — Its own button, which opens it; without one, something else opens it, with `NbSearchService.activateSearch()`.
+- `findShortcut`: `boolean | undefined` — Ctrl+F, or ⌘F on Apple's platforms, opens the search and focuses its field, as on desktop apps; off unless set, or a platform look's default.
 - `hint`: `string` — A hint under the field; "Hit enter to search" by default, from the app's texts.
 - `placeholder`: `string` — The field's placeholder; "Search..." by default, from the app's texts.
 - `tag`: `string` — Tells the searches apart in `NbSearchService` when a page has several: the service's events carry it, and a call with a tag reaches only the search with that tag, or the searches without one.
 - `type`: `NbSearchType` — The animation the field opens with; without one, the field shows without an animation.
+- `typeToSearch`: `boolean | undefined` — Typing anywhere on the page, outside a field, opens a `bar` with what's typed, as GNOME's search bars do; off unless set, or a platform look's default.
+
+### Properties
+
+- `active`: `WritableSignal<boolean>` — Whether a `field` is in use: focused, with what the search projects, e.g. suggestions, shown under it.
 
 ### Methods
 
@@ -249,6 +262,14 @@ focus to what opened it.
 - `search-info-text-font-size`: `0.9375rem`, following `text-subtitle-font-size`
 - `search-info-text-font-weight`: `600`, following `text-subtitle-font-weight`
 - `search-info-text-line-height`: `1.5rem`, following `text-subtitle-line-height`
+- `search-bar-background-color`: `#ffffff`, following `header-background-color`
+- `search-bar-padding`: `0.5rem 1rem`
+- `search-bar-max-width`: `30rem`
+- `search-bar-divider-color`: `#edf1f7`, following `divider-color`
+- `search-bar-divider-width`: `1px`, following `divider-width`
+- `search-results-background-color`: `#ffffff`, following `popover-background-color`
+- `search-results-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `popover-shadow`
+- `search-results-border-radius`: `0.25rem`, following `border-radius`
 
 ## NbSearchService
 

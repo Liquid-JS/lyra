@@ -1,0 +1,1 @@
+import{t as k}from"./chunk-CGbmKX4w.js";import"./main-K4ZLAPHU.js";export{k as DialogAnchoredComponent};

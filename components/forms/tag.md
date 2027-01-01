@@ -210,7 +210,7 @@ outline ones bind each tag's look to whether it's picked, `[appearance]="picked 
 - `tabIndex`: `number` — Tabindex of the list, e.g. `tabIndex="-1"`, as a select's.
 - `tagValidator`: `(tag: string) => boolean` — Decides whether typed text can become a tag; rejected text stays in the input.
 - `value`: `string[]` — The tags, when the list manages them; usually bound through a form control or `ngModel` instead. Leave it unset to place `nb-tag`s in the list yourself.
-- `wrap`: `boolean` — Whether its tags wrap onto more lines when they don't fit; without, they stay on one line that scrolls sideways, e.g. a phone's filters, and the active one scrolls into view.
+- `wrap`: `boolean` — Whether its tags wrap onto more lines when they don't fit; without, they stay on one line that scrolls sideways, e.g. a phone's filters, and the active one scrolls into view. That line is a row as wide as its container, so negative margins take it to a phone screen's edges.
 
 ### Outputs
 

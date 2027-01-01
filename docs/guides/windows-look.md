@@ -40,7 +40,7 @@ The themes, `nb-windows-theme($brand, $scheme, $accent)`, light and dark:
     face, Segoe UI Variable Display or the brand's `display-font`: Title Large (`display`), Title (`heading-1`, and so
     the page title) and Subtitle (`heading-2`). Smaller headings, Body Large and Body Strong sizes, are in the text
     face; the brand's `display-font-on` picks other roles. Dialog titles stay in the text face, 20px semibold, as
-    ContentDialog's do. On other systems the text falls back to the system font.
+    ContentDialog's do, whatever the app's headings. On other systems the text falls back to the system font.
 -   **Sizes**: 32px controls at `small`, the look's default size, WinUI's standard controls; the other sizes are Lyra's,
     24px at `tiny` and 40, 48 and 56px above, so a `medium` control is as tall as Lyra's medium one; 4px corners on
     controls and cards, as on everything in the page, and 8px on menus, flyouts, dialogs and toasts, which float over
@@ -80,11 +80,15 @@ Its structure CSS, `nb-windows-look`, draws what no theme variable says, only un
 -   switches with a 12px knob that grows under the pointer;
 -   toasts as app notifications: a status's 16px InfoBar icon at the start of the title's line, and the actions as
     standard buttons sharing a row under the text;
--   content dialogs: 8px corners, a title in the text face's Subtitle, 24px inside, and the buttons on a band under a
+-   content dialogs: 8px corners, a title 20px semibold in the text face, 24px inside, and the buttons on a band under a
     hairline.
 -   spin buttons as NumberBox's inline ones: an up and a down chevron at the box's end, 32px wide, 4px in from its
     edges and apart, with subtle fills under the pointer and pressed;
--   split buttons as SplitButton: the chevron small, past a divider, still while the flyout is open.
+-   split buttons as SplitButton: the chevron small, past a divider, still while the flyout is open;
+-   accordions as Expanders: each item a card of its own, 4px from the next, its header 48px in Body text, the
+    chevron in a 32px box at its end with subtle fills under the pointer and pressed, and the content 16px inside, on
+    the card's secondary fill under the header's line;
+-   breadcrumbs as a BreadcrumbBar: no underline under the pointer, only lighter text.
 
 `nbWindowsLook` gives the components their defaults:
 
@@ -100,10 +104,15 @@ Its structure CSS, `nb-windows-look`, draws what no theme variable says, only un
     doesn't delete by mistake. `ask()` orders three responses as ContentDialog's primary, secondary and close
     buttons: Save, Don't save, Cancel.
 -   **Dialogs**: modal: a click beside one doesn't close it; Escape does. Given the button that asked as its
-    `anchor`, a confirmation shows by it as a Flyout: no arrow, a click beside it cancels, and its Cancel button is out
-    of sight, kept for screen readers and shown while it has the keyboard's focus.
+    `anchor`, a confirmation shows by it as a Flyout laid out as a TeachingTip: 320px wide, 16px inside, the question
+    in Body Strong over its message, the button under them with no band, no arrow. A click beside it cancels, and its
+    Cancel button is out of sight, kept for screen readers and shown while it has the keyboard's focus.
 -   **Spin buttons**: `inline`, NumberBox's inline placement, which the structure CSS draws as its up and down
     chevrons.
+-   **Breadcrumbs**: BreadcrumbBar's chevron between them (`breadcrumbs.separatorIcon`), 12px, pointing the other way
+    in right-to-left text; the theme sets them in Body text, every item in the primary text colour.
+-   **Progress bars**: thin lines (`progressBar.shape: 'line'`), as a ProgressBar: 3px at `small`, WinUI's, the size
+    they take as the controls do, 2px at `tiny` and 4px at `medium`, with the value or text after the line.
 -   **Toasts**: app notifications, at the bottom end, where Windows shows them, for 5 seconds, with a close button and
     an InfoBar's status icons (each a filled disc, as the InfoBar's are); a toast without a status has no icon. See
     [Toasts](#toasts).
@@ -159,7 +168,8 @@ out in Sass:
 The look uses Lyra's components as they are; a few patterns read best:
 
 -   **Settings pages**: put the rows in an `nb-list` directly on the page, not in a card, and each row becomes a
-    settings card. Group them under a heading, a Subtitle in Windows.
+    settings card. Group them under a heading, a Subtitle in Windows. A heading marked `nbSectionHeader` is a
+    group's header, BodyStrong, 8px above the group, before anything else too, e.g. a grid of cards.
 
 -   **Lists in a card**: an `nb-list` right in an `nb-card` is a list view: inset rows divided by lines, with the
     rounded fill under the pointer on rows with an `nbListItemLink`.
@@ -190,6 +200,11 @@ The look uses Lyra's components as they are; a few patterns read best:
 
 -   **Segmented choices**: a button group of toggles, as Windows' toggle buttons; tabs for views of one page, as its
     selector bar.
+
+-   **BreadcrumbBar**: an `nb-breadcrumbs`, its last item the current page as text.
+
+-   **Expanders**: an `nb-accordion`, each `nb-accordion-item` an Expander; for a SettingsExpander, put the setting's
+    controls or rows in the item's body.
 
 * * *
 
@@ -260,6 +275,30 @@ provideNbSvgIcons('fluent', { home_20_regular: home, home_20_filled: homeFilled 
 | `search`   | `search_20_regular`          | `filter`     | `filter_20_regular`        |
 | `settings` | `settings_20_regular`        | `sort`       | `arrow_sort_20_regular`    |
 
+An icon named with `_filled` is drawn regular all the same, as the look's `iconStyle` is `outline` and
+`nbFluentStyledName` names the regular file for it. For a filled icon, name the regular one and set
+`iconStyle="filled"`: `<nb-icon icon="star_20_regular" pack="fluent" iconStyle="filled" />`.
+
+The InfoBar's and toasts' status icons are Lyra's own filled discs, from the `essentials` pack, so they show whatever
+the default pack is. For Fluent's discs, give the alerts and toasts Fluent's icons, each a regular name drawn filled:
+
+```ts
+const info: NbIconConfig = { icon: 'info_20_regular', pack: 'fluent', iconStyle: 'filled' };
+const statusIcons = {
+    info,
+    primary: info,
+    success: { icon: 'checkmark_circle_20_regular', pack: 'fluent', iconStyle: 'filled' },
+    warning: { icon: 'error_circle_20_regular', pack: 'fluent', iconStyle: 'filled' },
+    danger: { icon: 'dismiss_circle_20_regular', pack: 'fluent', iconStyle: 'filled' }
+} satisfies Record<string, NbIconConfig>;
+
+providers: [
+    // A plain InfoBar is informational; a plain toast has no icon.
+    provideNbComponentDefaults({ alert: { statusIcons: { ...statusIcons, basic: info, control: info } } }),
+    provideNbToastr({ statusIcons: { ...statusIcons, basic: '', control: '' } })
+];
+```
+
 Lyra fits registered SVG icons to the icon's box and draws those without a fill of their own in the text colour, so
 the Fluent icons take the size and colour of Lyra's own with no CSS of the app's. Under `ng serve`, leave the package
 out of the dev server's prebundling, as [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md) shows: otherwise the dev
@@ -324,6 +363,8 @@ zoom`), as a Windows app's pages do; switches between sections cross-fade over 8
 ## Known gaps
 
 -   Windows' focus ring is two rings, black and white; the look draws one.
+-   A long breadcrumb trail wraps onto more lines; BreadcrumbBar folds its first items into a menu behind an ellipsis.
+-   A ProgressBar's track is a 1px line under its 3px value; a progress line's track is as thick as its value.
 -   Acrylic needs `backdrop-filter`; where a browser lacks it, menus and flyouts are solid.
 -   Dialogs of the app's own keep the button order of their markup; only the confirm dialog orders its buttons.
 -   A confirm dialog called with `status: 'danger'` stays red.

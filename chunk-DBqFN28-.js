@@ -1,1 +1,0 @@
-import{A as O,Di as Nt,O as F,Wr as E}from"./main-LJERPCEA.js";function d(s){let c=E(O),m=E(F);return Nt(()=>{let i=s(),t=m.breakpoint();if(!i||!t||isNaN(t.width))return!1;let n=c.getByName(i).width;return!isNaN(n)&&t.width<n})}export{d as t};

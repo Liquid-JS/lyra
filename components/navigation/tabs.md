@@ -735,7 +735,8 @@ tabs: NbRouteTab[] = [
 A tab is active while its link is, by `activeLinkOptions`; a tab's own `activeLinkOptions` add to the tabset's.
 A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it: in a `bar`,
 over its icon's top end corner, which the `route-tabset-bar-badge-*-offset` variables move it from, as `translate`
-does (percentages of the badge's size), e.g. for a platform's own placement.
+does (percentages of the badge's size), e.g. for a platform's own placement. In the other appearances, a dot is over
+the icon's corner too, as a view switcher marks a page, and a count follows the title; without an icon, both do.
 
 A tab with a `url` rather than a `route` is a plain link, e.g. to a page outside the app beside the app's own, in
 the tab row and in the menu the tabs fold into alike; `target` says where it opens:
@@ -937,6 +938,7 @@ export class RouteTabsetShowcaseComponent {
 - `route-tabset-bar-tab-text-font-weight`: `600`, following `text-caption-2-font-weight`
 - `route-tabset-bar-tab-text-line-height`: `1rem`, following `text-caption-2-line-height`
 - `route-tabset-bar-tab-text-transform`: `none`
+- `route-tabset-bar-tab-selected-background-color`: `rgba(0, 0, 0, 0)`, following `route-tabset-tab-selected-background-color`
 - `route-tabset-bar-badge-horizontal-offset`: `50%`
 - `route-tabset-bar-badge-vertical-offset`: `-50%`
 - `route-tabset-bar-badge-dot-mode-horizontal-offset`: `50%`, following `route-tabset-bar-badge-horizontal-offset`
@@ -951,7 +953,7 @@ the app's repository beside its pages.
 ### Properties
 
 - `activeLinkOptions`: `RouterLinkActive['routerLinkActiveOptions']` — When the tab is active, over the tabset's `activeLinkOptions`: e.g. `{ paths: 'subset' }` keeps a section's tab active on the routes under it, such as `/problems/12` for `/problems`.
-- `badgeDot`: `boolean` — Shows the badge as a dot, without its text.
+- `badgeDot`: `boolean` — Shows the badge as a dot, without its text: over the icon, if the tab shows one.
 - `badgeStatus`: `NbComponentOrCustomStatus` — The badge's status colour; `basic` by default.
 - `badgeText`: `string` — A badge's text, e.g. a count, after the title, or over the icon in a `bar`.
 - `disabled`: `boolean` — Shows the tab without making it a link; in the `more` menu, or the menu the tabs fold into, it's a disabled item.

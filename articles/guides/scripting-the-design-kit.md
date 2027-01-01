@@ -41,8 +41,10 @@ the base theme, the theme's name and its variables: `require('…/theme.js')({ d
 theme, e.g. `base: 'gnome'` or `'gnome-dark'`, is a base too, for a design for that platform; the `name` gives
 the theme its `id`, e.g. `drumroll`, which `provideNbTheme` takes. A variable's name starts with its group, as
 `tokens.json` has it, e.g. `text-heading-1-font-size` or `button-filled-primary-background-color`; `jq -r
-'paths(objects and has("$value")) | join("-")' tokens.json` lists them all, and `jq -r '.components.alert.follows[]'
-lyra-kit.json` a component's, e.g. the alert's. A name that isn't a variable stops the script before it applies anything, with the name it likely meant. A typography's case and letter
+'paths(objects and has("$value")) | join("-")' tokens.json` lists those with a token's value, and `jq -r '.. |
+objects | .["$extensions"]?["io.github.liquid-js.lyra"]?.css? // empty | keys[] | ltrimstr("--")' tokens.json` the
+rest, which each group keeps as CSS in its `$extensions`, e.g. `text-label-text-transform`, `text-label-letter-spacing`
+and paddings; `jq -r '.components.alert.follows[]' lyra-kit.json` lists a component's, e.g. the alert's. A name that isn't a variable stops the script before it applies anything, with the name it likely meant. A typography's case and letter
 spacing are variables too, e.g. `text-heading-1-text-transform: uppercase` and `text-heading-1-letter-spacing:
 0.04em` for headings in spaced capitals, which the kit's text styles and the app's headings follow. Values are CSS, as in the app:
 another variable is `var(--text-basic-color)`. A status's `color-<status>-500` gives its other shades and transparencies, and
@@ -88,7 +90,16 @@ label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to 
 the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
 Update from kit: `require('…/update.js')({ document: '<path>' })`; a big design's update can outlast the tool's
 timeout too, and `defaults read com.bohemiancoding.sketch3 lyra-update-progress` reads its `phase` meanwhile, then
-when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `helpers.js` has `placeSymbol`, which places a
+when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `swap-library.js` is Lyra ›
+Swap kit copy, which moves boards to another copy of the kit by name, e.g. to the one themed dark:
+`require('…/swap-library.js')({ document: '<path>', boards: ['Settings'], to: '<dark copy path>' })`, `from` for
+what comes from one copy alone, and `copy: '{name} · Dark'` to swap a copy of each board, beside it, instead. It moves
+the boards' symbols, the symbols, styles and colours their overrides choose, their styles, each text keeping its
+alignment, and their colours, the boards' own fill among them. It returns the counts of each, the names the copy
+lacks in `missing`, the design's own symbols and styles, which every board shares, in `ownSymbols` and `ownStyles`,
+and `rawColours`, those not linked to a colour variable, with a `note` on each and on copies built from different
+kit versions; the design's `lyra-swap-result` setting keeps it, and `lyra-swap-progress` says which board it's on.
+Its `helpers.js` has `placeSymbol`, which places a
 symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
 document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
 { 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet, and
@@ -115,7 +126,9 @@ can be the end of the layers' way where one override alone ends so, e.g. `'Label
 starter's `Checkbox/Medium/Checked/Label Text`, whichever look it has. `text` sets the text of an instance with
 one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`; one with more,
 e.g. a current stepper step's index and label, takes the end of a path, `'Label Text stringValue'`. A component's
-layer names are its `parts` in `lyra-kit.json`. It lists what it couldn't find, and the
+layer names are its `parts` in `lyra-kit.json`. A part a design shows or hides takes `true` or `false`, e.g.
+`'Label isVisible': false` for a checkbox without a label, which code names with an `aria-label`, or
+`'Title Text isVisible': true` for an alert's title. It lists what it couldn't find, and the
 overrides there are. It lays the instance out as its new texts and symbols need and returns its `frame`, e.g. a
 button's width after a longer label, as `placeSymbol` does: place what's beside it from that. An override set
 through Sketch's API, `override.value = …`, leaves the frame as it was until Sketch lays it out later, so a size read
@@ -131,9 +144,10 @@ whose mark comes first, returns its `symbolId`, to swap into `Brand`. The check 
 texts and shapes, so its wordmark needs no text style. An instance of it takes its
 symbol's size, so a smaller logo, e.g. a tablet header's, is a symbol of its own at that `height`: `makeLogo({ …, name:
 'Brand/Saltwake Small', height: 24 })`. `addTextStyleSize` makes a text style of your own at another size from one
-you have, the same font, colour and case, with the line height in proportion unless you give one, or changes it if
+the document has as its own, not a library's, the same font, colour and case, with the line height in proportion unless you give one, or changes it if
 it's there, e.g. a hero's tablet size: `addTextStyleSize({ document: '<path>', from: 'Hero/Laptop', name:
-'Hero/Tablet', fontSize: 40 })`. `placePicture` places a picture from a file at its own proportions, from a `width`
+'Hero/Tablet', fontSize: 40 })`. For a style you keep in a kit copy, run it on the kit copy, where the style is its
+own, and save the copy. `placePicture` places a picture from a file at its own proportions, from a `width`
 or a `height`, or covering a box, cropped as `object-fit: cover` does, from both: `placePicture({ document: '<path>',
 path: '<file>', parent: '<frame ID>', frame: { x: 0, y: 0, width: 358, height: 200 } })`. It returns the layer's
 `id` and `frame`, and `tooBig` for a picture far bigger than it's shown, which makes the design heavy: make it about
@@ -177,8 +191,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
 -   Link a colour to a colour variable with `fill.swatch = swatch`, a text's with `style.textSwatch = swatch`, or an
     override's with `swatchValue = swatch`, a plain layer's fill too. A swatch's `referencingColor`, a library's or the
     design's own, can be undefined, throw or give another colour where Sketch takes a colour, e.g. a fill's or an
-    override's value or a board's background, e.g. a gold that comes out blue: link the swatch itself, `{ fillType:
-    'Color', swatch }`, and give a board a fill linked to it.
+    override's value or a board's background, e.g. a gold that comes out blue, and as a fill's `color`, `{ fill:
+    'Color', color: swatch.referencingColor }`, it can crash Sketch: link the swatch itself, `{ fillType: 'Color',
+    swatch }`, and give a board a fill linked to it.
 -   Swap an instance's symbol with `unwrap.js` and the `symbol` to swap to, which keeps its overrides, its texts, styles
     and colours, wherever the new symbol has a layer of the same name, e.g. a progress bar's `Track` and `Value` as it
     goes to another size, and gives it the new symbol's width unless you'd resized it, or the `width` you pass, e.g. a
@@ -214,7 +229,7 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     document ID, which each copy `kit-copy.mjs` makes has of its own. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
     few seconds later, as Sketch reads a changed library again after a moment: if nothing updated, run it again. It
     syncs the kit's symbols, whose layers carry its looks, and the colour variables your own layers use, e.g. a
-    backdrop's. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
+    backdrop's, in their fills, borders, texts and shadows, and in instances' colour overrides. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
     the active app, not behind a terminal, and the Mac's screen unlocked: it brings the design's window forward, gives
     a style it couldn't sync another copy of it that's up to date where the design has one, and counts those that still
     differ from the kit's in `stylesFromMenu`. Bring Sketch to the front, `osascript -e 'tell application "Sketch" to
@@ -222,16 +237,18 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     its result in the design's `lyra-update-result` setting, with when it `finished`: a big design takes half a minute,
     which a run-code tool may time out before. Don't import a library style again to update it:
     Sketch adds another copy, and the layers stay on the old one.
--   Import a kit style where a layer takes it, not ahead of it: Sketch keeps a library's style in the design only while
-    a layer uses it, so one imported for later can be gone by the next script, and a lookup by its name then fails.
+-   Import a kit style or colour variable where a layer takes it, not ahead of it: Sketch keeps a library's style or
+    colour variable in the design only while a layer uses it, so one imported for later can be gone by the next script,
+    and a lookup by its name then fails, or a fill given it throws.
 -   A text's `style.fontWeight` is on Sketch's scale, 0 to 12, not CSS's 100 to 900: 5 for 400, 6 for 500, 8 for 600 and 9 for 700. It
     reads `null`, and Sketch shows the family's face nearest to it, which can be a lighter one, e.g. Bold for 800. Set a
     CSS weight with `helpers.js`'s `setFontWeight({ document, layers: ['<text ID>'], weight: 800 })`, or `styles: ['Hero/Laptop']` for text styles of your own: it tries the faces around it until the text shows that weight's, and
     lists in `missing` those whose family has no such face. A font's PostScript name as its `fontFamily` falls back to
     Helvetica.
--   A text with one of the kit's text styles goes back to the style's font, size, line height, spacing and alignment when Sketch
-    syncs the style, after the script: to change them on one text, take it off the style first, `text.sharedStyle =
-    null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class. `theme.js` and
+-   A text with one of the kit's text styles goes back to the style's font, size, line height, spacing, alignment and
+    colour when Sketch syncs the style, after the script or on the next library update: to change them on one text,
+    take it off the style first, `text.sharedStyle = null`, or give it a text style of the design's own, e.g. one for
+    each colour you set texts in, which `theme-files.mjs` writes as a class. `theme.js` and
     `update.js` keep each text's alignment, e.g. a right-aligned price, as they sync the styles; Sketch's own Library
     Updates don't.
 -   Sketch has the fonts installed when it started: a text given a family it doesn't have keeps the one it had, e.g.
@@ -239,6 +256,13 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     font you've installed needs Sketch to start again before you use it.
 -   A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
     setting `shapeType` afterwards leaves it a rectangle.
+-   A layer's blurs are `style.blurs`, a list, e.g. `style.blurs = [{ blurType: sketch.Style.BlurType.Background,
+    radius: 24, enabled: true }]` for what's behind a translucent menu, or `BlurType.Glass` for Liquid Glass; setting
+    `style.blur` does nothing.
+-   `sketch.find()` takes a selector whose parts, split by commas, must all match, e.g. `SymbolMaster, [name="Button/…"]`:
+    `'ShapePath, Shape'` finds nothing, as no layer is both. Find each kind on its own and join the lists.
+-   Sketch reads a library from its saved file: save a kit copy, e.g. one you just made with `kit-copy.mjs` and themed,
+    before you add it as a library, and again after you change it.
 -   Closing a document from a script saves it: to read a design without changing it, open a copy.
 -   The kit has thousands of layers: read what you need into plain objects in one script, rather than the whole
     document, and save as you go.

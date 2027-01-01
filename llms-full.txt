@@ -578,7 +578,7 @@ to start:
 -   **Lyra design kit.sketch**: the kit, for Sketch 2026.3 or later. Save it where you keep your designs, open it, and
     add it as a library in Sketch's Settings › Libraries.
 -   **Lyra design kit.sketchplugin**: the kit's plugin, with **Lyra › Apply theme**, **Check design**, **Mirror for right
-    to left**, **Unwrap starters** and **Update from kit**. Double-click it to install it.
+    to left**, **Unwrap starters**, **Update from kit** and **Swap kit copy**. Double-click it to install it.
 -   **lyra-kit.json**: the map to code, for developers and agents.
 -   **tokens.json**: the default theme's variables as design tokens, in the W3C format, for other tools.
 -   **LICENSE.txt**: the licence.
@@ -658,7 +658,10 @@ change it in its overrides:
     button's `Icon Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a phone input's flag its `Flag`, any
     `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon placed on its own is drawn in
     `Text/Basic`: the colour of its one layer, `Icon`, is an override, any colour variable, e.g. `Text/Primary/Default`,
-    as an `<nb-icon>` takes the colour of the text around it.
+    as an `<nb-icon>` takes the colour of the text around it; in a script, `setOverrides`' `'Icon color:fill-0':
+    'Text/Primary/Default'`. A checkbox, radio or toggle without a label, e.g. one in a table's row, hides its `Label`
+    in its overrides, which takes the room around the label with it; code names it with an `aria-label`, which the
+    check asks for.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -697,8 +700,15 @@ of their sample content, for how they look: draw your own content in the kit's t
 for its toolbar, which code shows as `nb-markdown-editor` with a form control. An alert as tall as its text is `Alert/Auto/<Appearance>/Plain` or `/Closable`, as the starters,
 `Alert/<Appearance>/<Status>`, are, a file
 drop as wide as its container `File Drop/…/Full Width`, and a horizontal stepper on a phone `Stepper/Horizontal/Phone/Step <n>`,
-which shows the current step's label alone. An input with an icon before or after its text, e.g. a search's magnifier, is `Form Field/…/Prefix`, `/Suffix` or
-`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A field without a hint is `Field/…/Plain`, as code gives it no
+which shows the current step's label alone. An alert's `Icon`, `Title Text` and `Actions` are hidden in its symbols:
+show those you need in its overrides, as code shows its `icon`, `<nb-alert-title>` and `<nb-alert-actions>`. `Actions`
+holds a small ghost button to retitle or swap, and a closable alert puts it on a line of its own under its text. A
+tooltip's `Shortcut`, hidden until you show it, ends its text with its host's shortcut in parentheses, e.g. `Bold
+(⌘B)`, as code shows its host's `nbKeys` where shortcuts show: its `Shortcut Text` starts with the space before them. An input with an icon before or after its text is `Form Field/…/Prefix`, `/Suffix` or
+`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A search field in place, e.g. in a toolbar, is `Search/Field`,
+`nb-search type="field"` in code; the strip a search bar opens under the header is `Search/Bar`, its field in the
+middle as you widen it, or `Search/Bar/Phone`, whose field takes its width, placed under the `Layout Header`, and its
+button in the header a ghost `Icon Button` with `search-outline`. A field without a hint is `Field/…/Plain`, as code gives it no
 room for one, and a field with a textarea is `Field/…/Textarea`; a required field is
 `Field/…/Required` in every state, as the app marks its label throughout; a form that marks none of its fields, e.g.
 one where every field is needed, draws them all `Optional` and says so in the hand-over, as the app then leaves the
@@ -786,7 +796,12 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     `Child`, `Badge` and `Group`, each also `Selected`; `Icon` and `Text` also `…/Danger`, an item in the `danger`
     status, e.g. Delete. Starters show them at rest, hovered and selected. A context menu's rows, e.g. a phone's open
     menu's, are `Context Menu Item/Text/…` or `/Icon/…`, plain or `…/Danger/…`, `Default`, `Hover` or `Selected`, the
-    last one `…/Last`, without a divider below it.
+    last one `…/Last`, without a divider below it. A row's shortcut is its `Shortcut`, hidden until you show it, whose
+    `Shortcut Text` takes the keys, e.g. Ctrl+E, as code shows an item's `keys` or `shortcut`. Code makes a menu as wide
+    as its widest item, while the kit's rows keep the width they're drawn at, so widen the menu where a title and its
+    shortcut need more room. `Context Menu Item/Divider` is a line between groups of rows, the row above it `…/Last`. A
+    `Menu Item/Badge`'s badge is a `Badge`: give its `Body` another status's style, e.g. `Badge/Success`, and its `Text`
+    that status's colour, e.g. `Text/Control/Success`.
 -   **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
     code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
 -   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Selected` look; a `Tabset`'s tabs
@@ -862,7 +877,12 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     plugins, so draw what the data needs. The `Chart` symbol shows Lyra's charts as Chart.js draws them, in shapes and texts, in the kit's own theme.
 -   **Dialogs**: `Dialog` is the one `NbDialogService.confirm()` opens, with a title, a message and its two buttons. For
     other content, a card on a layer filled with `Effect/Backdrop`, over the screen: in code, a component of your own
-    that `open()` opens.
+    that `open()` opens. A sheet along a phone's bottom is `Sheet`, `sheet: true` in code: place it at the screen's
+    bottom, as wide as the screen and as tall as the height it rests at, its `sheetDetents`, and draw your content over
+    it, below its handle, as on a card, e.g. a `Card Header` and a frame padded as a `Card Body`. A sheet resizes to any
+    height, so draw one screen for each height it rests at. Its `Handle`, shown, is the one a sheet that rests at two or
+    more heights has, or `sheetHandle: true`: hide it for a sheet without. Under a sheet that dims the page, a layer
+    filled with `Effect/Backdrop` covers the screen.
 
 Each part maps to code as the components do: `lyra-kit.json` says what each part is in its component, e.g. a menu
 item's kind is an `NbMenuItem` with `children` or a `badge`, and the table header cell's sort is its column's
@@ -946,6 +966,15 @@ A design for one of Lyra's [platform looks](docs/native/platform-looks) can star
 over them, with Sass for the app that registers the look's theme from your brand. The kit's symbols stay Lyra's: the
 look's own drawing, e.g. GNOME's boxed lists or iOS's glass bars, is its structure CSS in the app, which the kit
 doesn't have, and the Android look's colours, which Material makes from the primary, are only near the app's.
+A look's base sets its own neutrals, surfaces and type, not from `color-basic-*`: e.g. the Windows base's greys are
+WinUI's own colours, which `color-basic-600` doesn't move. Each look's page lists the variables apps change most, with
+the look's values, e.g. [Windows](docs/native/look-windows)' `windows-content-layer-background-color`; a kit copy
+themed over the base shows every colour variable's value on its Colors page, and the look's Sass in lyr-native,
+`styles/_<look>.scss` and its `styles/<look>/` folder, has them all. Where the look's code makes a colour from your
+primary in a way the kit can't, e.g. the Windows look's text on the accent, black or white, **Apply theme** names the
+variables for you to set. Over the macOS, iOS and Windows bases, popovers, menus and glass surfaces, e.g.
+`Surface/Popover` and `Surface/Context Menu`, are see-through colours, which the look's code blurs what's behind:
+the kit doesn't, so give your layers over content a background blur, as the app shows them.
 The starters draw the controls in the size the look gives them where an app sets none, as the Theme page says: tiny
 on macOS, small on Windows, GNOME and KDE, large fields and selects on Android. In code, leave their `size` to the
 look; the sized symbols, e.g. `Button/Medium/…`, are still each size.
@@ -955,9 +984,11 @@ libraries apart by their documents' IDs, so a copy made in Finder is the same li
 plugin's `kit-copy.mjs`, which gives the copy an ID of its own, `node "…/Contents/Sketch/kit-copy.mjs" "Lyra design
 kit.sketch" "Lyra design kit Dark.sketch"`, apply your dark theme to the copy over Dark, or a look's dark theme, under a
 name of its own, e.g. Drumroll Dark, and add it as a library too. Give your own colours, e.g. a brand ink, the same
-names in both copies, each copy its scheme's value, as the kit's colours have: a board then switches scheme with its
-library, and `theme-files.mjs --dark` writes both themes in one Sass file for the app, and your colours' dark values
-under the dark theme, as [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
+names in both copies, each copy its scheme's value, as the kit's colours have. Lyra › Swap kit copy then moves the
+selected boards to the other copy, by name: their symbols, the symbols, styles and colours their overrides choose,
+and their styles and colours, or Sketch's Swap Library moves the whole document. `theme-files.mjs --dark` writes both
+themes in one Sass file for the app, and your colours' dark values under the dark theme, as
+[Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
 
 The variables a brand changes most:
 
@@ -996,6 +1027,14 @@ Newsreader, install the static files named after the family alone, its default s
 theme files give asks for weights only, so the app draws that default size too, at every size, as Sketch does.
 Install them for every script your content is written in, e.g. a family with Greek or Arabic letters where a text
 has them: where a font lacks one, Sketch draws it in a font of the Mac's own, which the app doesn't have.
+
+Over the iOS, macOS and Windows bases, the kit draws text in the first font of the look's stack that Sketch has and
+can name: the platforms' own, SF Pro behind `-apple-system` and Segoe UI Variable, aren't, so it shows e.g. Helvetica
+Neue, and the theme script warns of a font Sketch doesn't have. Install SF Pro and SF Mono from Apple's developer site
+where their licence allows your use, and name them after the system's names in `font-family-primary`, e.g.
+`-apple-system, "SF Pro Text", sans-serif`, or name a stand-in there, e.g. Inter for SF Pro, Noto Sans or Selawik for
+Segoe UI Variable: on its platform, the app still shows the system's font first. Don't name `.SF NS`, the Mac's hidden
+system face: Sketch has no weights of it, and a design that imports its styles shows Times New Roman.
 
 ### Kit changes in your designs
 
@@ -1189,9 +1228,10 @@ design tool's MCP server or plugin API reads the rest: the design's theme, in it
 id })`, or its CSS over the base theme. To have them as files, run the plugin's `theme-files.mjs` with Node on the saved
 design, `node "…/Contents/Sketch/theme-files.mjs" Design.sketch src/theme`, without Sketch: it writes
 `<id>-theme.css`, `<id>-theme.scss` and `<id>-theme.json`; `<id>-colours.css`, the design's own colour variables as
-custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, and `.<id>-display` where it uses the kit's
+custom properties, also the JSON's `colours`, and `<id>-typography.css`, its own text styles as classes, if it has any, those it uses from a kit copy
+it keeps them in too, and `.<id>-display` where it uses the kit's
 `Display`, each starting with the theme's ID: list it in the app's `styles` in `angular.json`, or load it from a Sass
-file with `@use '<id>-typography'`, without the `.css`, which Sass then reads as CSS. A class sets the case and letter spacing its style draws, none included, so a heading's own, e.g.
+file with `@use '<id>-typography'`, without the `.css`, which Sass then reads as CSS. A class sets the case and letter spacing its style draws, none included, and its alignment where it isn't the start, e.g. `text-align: end` for one aligned right, so a heading's own, e.g.
 capitals a theme gives headings, don't change it; a text typed in capitals keeps them, as the app types them so too. A style
 named for a size, e.g. `Greeting/Phone`, is one class that changes at Lyra's breakpoints, `.<id>-greeting`, and a class
 per size that doesn't, `.<id>-greeting-phone`, for a text that keeps that size's look on another size's screen. Lyra ships no fonts: it names the families the theme uses, with the weights and italics the
@@ -1216,7 +1256,12 @@ place of `<id>-theme.scss`, and `<id>-gnome-look.json`, what went where. A value
 surfaces, paddings or corners, stays the look's, as the look's structure CSS is drawn with it: the console and the JSON's
 `dropped` list each with both values. `--keep` keeps them all, and `--keep=card-border-radius,…` those named, e.g. a
 corner that's part of the brand. A design that starts from the look's theme, as its `base`, keeps all its values. With
-`--dark` too, the file registers both schemes over the look.
+`--dark` too, the file registers both schemes over the look; give `nbPlatformThemes` their IDs, so the system's colour
+scheme picks between them:
+
+```ts
+provideNbTheme({ name: 'drumroll', themes: nbPlatformThemes('gnome', { light: 'drumroll', dark: 'drumroll-dark' }) });
+```
 
 ## One screen, step by step
 
@@ -1311,8 +1356,10 @@ the base theme, the theme's name and its variables: `require('…/theme.js')({ d
 theme, e.g. `base: 'gnome'` or `'gnome-dark'`, is a base too, for a design for that platform; the `name` gives
 the theme its `id`, e.g. `drumroll`, which `provideNbTheme` takes. A variable's name starts with its group, as
 `tokens.json` has it, e.g. `text-heading-1-font-size` or `button-filled-primary-background-color`; `jq -r
-'paths(objects and has("$value")) | join("-")' tokens.json` lists them all, and `jq -r '.components.alert.follows[]'
-lyra-kit.json` a component's, e.g. the alert's. A name that isn't a variable stops the script before it applies anything, with the name it likely meant. A typography's case and letter
+'paths(objects and has("$value")) | join("-")' tokens.json` lists those with a token's value, and `jq -r '.. |
+objects | .["$extensions"]?["io.github.liquid-js.lyra"]?.css? // empty | keys[] | ltrimstr("--")' tokens.json` the
+rest, which each group keeps as CSS in its `$extensions`, e.g. `text-label-text-transform`, `text-label-letter-spacing`
+and paddings; `jq -r '.components.alert.follows[]' lyra-kit.json` lists a component's, e.g. the alert's. A name that isn't a variable stops the script before it applies anything, with the name it likely meant. A typography's case and letter
 spacing are variables too, e.g. `text-heading-1-text-transform: uppercase` and `text-heading-1-letter-spacing:
 0.04em` for headings in spaced capitals, which the kit's text styles and the app's headings follow. Values are CSS, as in the app:
 another variable is `var(--text-basic-color)`. A status's `color-<status>-500` gives its other shades and transparencies, and
@@ -1358,7 +1405,16 @@ label. Each is a new instance: its result is `{ unwrapped: [{ id, was, from, to 
 the one it replaced and the symbols it went `from` and `to`. Its `update.js` is Lyra ›
 Update from kit: `require('…/update.js')({ document: '<path>' })`; a big design's update can outlast the tool's
 timeout too, and `defaults read com.bohemiancoding.sketch3 lyra-update-progress` reads its `phase` meanwhile, then
-when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `helpers.js` has `placeSymbol`, which places a
+when it `finished`, and the design's `lyra-update-result` setting what it changed. Its `swap-library.js` is Lyra ›
+Swap kit copy, which moves boards to another copy of the kit by name, e.g. to the one themed dark:
+`require('…/swap-library.js')({ document: '<path>', boards: ['Settings'], to: '<dark copy path>' })`, `from` for
+what comes from one copy alone, and `copy: '{name} · Dark'` to swap a copy of each board, beside it, instead. It moves
+the boards' symbols, the symbols, styles and colours their overrides choose, their styles, each text keeping its
+alignment, and their colours, the boards' own fill among them. It returns the counts of each, the names the copy
+lacks in `missing`, the design's own symbols and styles, which every board shares, in `ownSymbols` and `ownStyles`,
+and `rawColours`, those not linked to a colour variable, with a `note` on each and on copies built from different
+kit versions; the design's `lyra-swap-result` setting keeps it, and `lyra-swap-progress` says which board it's on.
+Its `helpers.js` has `placeSymbol`, which places a
 symbol, e.g. a starter, in a frame at a place and size with its overrides by name, in one call: `placeSymbol({
 document: '<path>', symbol: 'Button/Filled/Primary/Default', parent: '<frame ID>', frame: { x: 24, y: 24 }, overrides:
 { 'Label stringValue': 'Join' }, kit: '<kit path>' })`, `kit` for a symbol the design doesn't use yet, and
@@ -1385,7 +1441,9 @@ can be the end of the layers' way where one override alone ends so, e.g. `'Label
 starter's `Checkbox/Medium/Checked/Label Text`, whichever look it has. `text` sets the text of an instance with
 one, e.g. a button's, a tag's or a starter's label, whatever its layer is named: `{ text: 'Join' }`; one with more,
 e.g. a current stepper step's index and label, takes the end of a path, `'Label Text stringValue'`. A component's
-layer names are its `parts` in `lyra-kit.json`. It lists what it couldn't find, and the
+layer names are its `parts` in `lyra-kit.json`. A part a design shows or hides takes `true` or `false`, e.g.
+`'Label isVisible': false` for a checkbox without a label, which code names with an `aria-label`, or
+`'Title Text isVisible': true` for an alert's title. It lists what it couldn't find, and the
 overrides there are. It lays the instance out as its new texts and symbols need and returns its `frame`, e.g. a
 button's width after a longer label, as `placeSymbol` does: place what's beside it from that. An override set
 through Sketch's API, `override.value = …`, leaves the frame as it was until Sketch lays it out later, so a size read
@@ -1401,9 +1459,10 @@ whose mark comes first, returns its `symbolId`, to swap into `Brand`. The check 
 texts and shapes, so its wordmark needs no text style. An instance of it takes its
 symbol's size, so a smaller logo, e.g. a tablet header's, is a symbol of its own at that `height`: `makeLogo({ …, name:
 'Brand/Saltwake Small', height: 24 })`. `addTextStyleSize` makes a text style of your own at another size from one
-you have, the same font, colour and case, with the line height in proportion unless you give one, or changes it if
+the document has as its own, not a library's, the same font, colour and case, with the line height in proportion unless you give one, or changes it if
 it's there, e.g. a hero's tablet size: `addTextStyleSize({ document: '<path>', from: 'Hero/Laptop', name:
-'Hero/Tablet', fontSize: 40 })`. `placePicture` places a picture from a file at its own proportions, from a `width`
+'Hero/Tablet', fontSize: 40 })`. For a style you keep in a kit copy, run it on the kit copy, where the style is its
+own, and save the copy. `placePicture` places a picture from a file at its own proportions, from a `width`
 or a `height`, or covering a box, cropped as `object-fit: cover` does, from both: `placePicture({ document: '<path>',
 path: '<file>', parent: '<frame ID>', frame: { x: 0, y: 0, width: 358, height: 200 } })`. It returns the layer's
 `id` and `frame`, and `tooBig` for a picture far bigger than it's shown, which makes the design heavy: make it about
@@ -1447,8 +1506,9 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
 -   Link a colour to a colour variable with `fill.swatch = swatch`, a text's with `style.textSwatch = swatch`, or an
     override's with `swatchValue = swatch`, a plain layer's fill too. A swatch's `referencingColor`, a library's or the
     design's own, can be undefined, throw or give another colour where Sketch takes a colour, e.g. a fill's or an
-    override's value or a board's background, e.g. a gold that comes out blue: link the swatch itself, `{ fillType:
-    'Color', swatch }`, and give a board a fill linked to it.
+    override's value or a board's background, e.g. a gold that comes out blue, and as a fill's `color`, `{ fill:
+    'Color', color: swatch.referencingColor }`, it can crash Sketch: link the swatch itself, `{ fillType: 'Color',
+    swatch }`, and give a board a fill linked to it.
 -   Swap an instance's symbol with `unwrap.js` and the `symbol` to swap to, which keeps its overrides, its texts, styles
     and colours, wherever the new symbol has a layer of the same name, e.g. a progress bar's `Track` and `Value` as it
     goes to another size, and gives it the new symbol's width unless you'd resized it, or the `width` you pass, e.g. a
@@ -1484,7 +1544,7 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     document ID, which each copy `kit-copy.mjs` makes has of its own. After the kit changes, e.g. its theme, save it and run `update.js` on the design a
     few seconds later, as Sketch reads a changed library again after a moment: if nothing updated, run it again. It
     syncs the kit's symbols, whose layers carry its looks, and the colour variables your own layers use, e.g. a
-    backdrop's. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
+    backdrop's, in their fills, borders, texts and shadows, and in instances' colour overrides. The styles your own layers and overrides use, e.g. a starter's unwrapped look, sync only with Sketch
     the active app, not behind a terminal, and the Mac's screen unlocked: it brings the design's window forward, gives
     a style it couldn't sync another copy of it that's up to date where the design has one, and counts those that still
     differ from the kit's in `stylesFromMenu`. Bring Sketch to the front, `osascript -e 'tell application "Sketch" to
@@ -1492,16 +1552,18 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     its result in the design's `lyra-update-result` setting, with when it `finished`: a big design takes half a minute,
     which a run-code tool may time out before. Don't import a library style again to update it:
     Sketch adds another copy, and the layers stay on the old one.
--   Import a kit style where a layer takes it, not ahead of it: Sketch keeps a library's style in the design only while
-    a layer uses it, so one imported for later can be gone by the next script, and a lookup by its name then fails.
+-   Import a kit style or colour variable where a layer takes it, not ahead of it: Sketch keeps a library's style or
+    colour variable in the design only while a layer uses it, so one imported for later can be gone by the next script,
+    and a lookup by its name then fails, or a fill given it throws.
 -   A text's `style.fontWeight` is on Sketch's scale, 0 to 12, not CSS's 100 to 900: 5 for 400, 6 for 500, 8 for 600 and 9 for 700. It
     reads `null`, and Sketch shows the family's face nearest to it, which can be a lighter one, e.g. Bold for 800. Set a
     CSS weight with `helpers.js`'s `setFontWeight({ document, layers: ['<text ID>'], weight: 800 })`, or `styles: ['Hero/Laptop']` for text styles of your own: it tries the faces around it until the text shows that weight's, and
     lists in `missing` those whose family has no such face. A font's PostScript name as its `fontFamily` falls back to
     Helvetica.
--   A text with one of the kit's text styles goes back to the style's font, size, line height, spacing and alignment when Sketch
-    syncs the style, after the script: to change them on one text, take it off the style first, `text.sharedStyle =
-    null`, or give it a text style of the design's own, which `theme-files.mjs` writes as a class. `theme.js` and
+-   A text with one of the kit's text styles goes back to the style's font, size, line height, spacing, alignment and
+    colour when Sketch syncs the style, after the script or on the next library update: to change them on one text,
+    take it off the style first, `text.sharedStyle = null`, or give it a text style of the design's own, e.g. one for
+    each colour you set texts in, which `theme-files.mjs` writes as a class. `theme.js` and
     `update.js` keep each text's alignment, e.g. a right-aligned price, as they sync the styles; Sketch's own Library
     Updates don't.
 -   Sketch has the fonts installed when it started: a text given a family it doesn't have keeps the one it had, e.g.
@@ -1509,6 +1571,13 @@ Sketch's plugin API, as a run-code tool uses it, has a few traps:
     font you've installed needs Sketch to start again before you use it.
 -   A shape's kind is set as it's made, e.g. `new sketch.ShapePath({ shapeType: sketch.ShapePath.ShapeType.Oval, … })`:
     setting `shapeType` afterwards leaves it a rectangle.
+-   A layer's blurs are `style.blurs`, a list, e.g. `style.blurs = [{ blurType: sketch.Style.BlurType.Background,
+    radius: 24, enabled: true }]` for what's behind a translucent menu, or `BlurType.Glass` for Liquid Glass; setting
+    `style.blur` does nothing.
+-   `sketch.find()` takes a selector whose parts, split by commas, must all match, e.g. `SymbolMaster, [name="Button/…"]`:
+    `'ShapePath, Shape'` finds nothing, as no layer is both. Find each kind on its own and join the lists.
+-   Sketch reads a library from its saved file: save a kit copy, e.g. one you just made with `kit-copy.mjs` and themed,
+    before you add it as a library, and again after you change it.
 -   Closing a document from a script saves it: to read a design without changing it, open a copy.
 -   The kit has thousands of layers: read what you need into plain objects in one script, rather than the whole
     document, and save as you go.
@@ -1556,7 +1625,9 @@ A wrapper makes a Lyra app installable; it doesn't make it look or behave like t
 
 On iOS the app draws under the status bar and the home bar when its viewport has `viewport-fit=cover`, which
 `ng add @liquid-js/lyra` adds to `index.html`. A fixed header, a fixed footer, an open drawer and a sheet then keep their
-content clear of them, their own padding sharing the space; see [Layout](https://liquid-js.github.io/lyra/components/global/layout.md).
+content clear of them, their own padding sharing the space; see [Layout](https://liquid-js.github.io/lyra/components/global/layout.md). A page without a
+header starts below the status bar, and a header holding only an `nb-page-header-outlet` draws no bar on a page without
+an `nb-page-header`, e.g. a root page, so the page needs no spacer of its own.
 
 ### The back button
 
@@ -1747,11 +1818,30 @@ nb-layout {
 
 Tabs in a tab bar or a sidebar switch at once, as on every platform; with reduced motion, pages change at once too.
 Where the next navigation starts before a transition plays, the browser skips it; in development, Angular's router
-logs that as an `AbortError`, which production builds don't show.
+logs that as an `AbortError`, which production builds don't show. On a phone, content that runs off the screen while
+a page comes in, e.g. an entrance animation from below, makes Chromium resize its viewport, which aborts the
+transition: the router logs an `InvalidStateError`, "Viewport size changed". Clip such an animation to its page,
+e.g. with `overflow: clip` on the element it moves in.
 
 A page's title and actions go where the platform has them, a phone's navigation bar or a desktop app's toolbar, with an
 `nb-page-header` in the page and an `nb-page-header-outlet` in the layout's header. A phone's bar centres its title,
 `page-header-title-text-align: center`; a desktop toolbar keeps it at the start.
+
+A page's view switcher, e.g. a segmented control, goes in the middle of the bar with `*nbPageHeaderCenter`. A macOS
+toolbar centres it, as its centred items are, and so does a Windows title bar, as its content is. GNOME's header bar
+and an iOS navigation bar, which centre the title, show it in the title's place, as AdwViewSwitcher and a title view
+are; the title stays the page's heading for screen readers. GNOME's top-level sections stay a route tabset in the
+header, which the look draws as its view switcher.
+
+```html
+<nb-page-header>
+  <h1 *nbPageHeaderTitle>Album</h1>
+  <nb-button-group *nbPageHeaderCenter segmented size="small" aria-label="Show" [(value)]="view">
+    <button nbButtonToggle value="photos">Photos</button>
+    <button nbButtonToggle value="albums">Albums</button>
+  </nb-button-group>
+</nb-page-header>
+```
 
 ### A page's bottom toolbar
 
@@ -1777,6 +1867,13 @@ export const routes: Routes = [
   },
 ];
 ```
+
+### A banner
+
+GNOME's banners (`AdwBanner`), Material's banners and KDE's inline messages at a page's top say something about the
+whole app or page, e.g. that it's offline, with an action or two. That's an `nb-alert` across the page under its
+header, with its icon, title and actions: the [Alert's Banner section](https://liquid-js.github.io/lyra/components/more/alert.md#banner) shows the
+markup and the few lines of CSS.
 
 ### A sheet's header bar
 
@@ -1824,7 +1921,8 @@ Material's full-screen dialog keeps its title at the start, after the close butt
 ### A list beside its details
 
 Mail, Settings and Files show a list with the open item's details beside it, and on a phone the list, then the item as
-a page of its own. In Lyra, that's a list whose rows link to a child route, with the child's outlet beside the list. A
+a page of its own: a split view, SwiftUI's `NavigationSplitView`, GNOME's `AdwNavigationSplitView`, Material's
+list-detail layout or WinUI's list/details. In Lyra, that's a list whose rows link to a child route, with the child's outlet beside the list. A
 row's `nbListItemLink` with `aria-current` shows the row as selected, in each look's own way:
 
 ```ts
@@ -1944,7 +2042,13 @@ A look is a pair of themes, light and dark, and an `NbPlatformLook`, for what a 
     put the platform's regular controls at the size they match, which the look makes the components' default: `tiny`
     in the macOS look, `small` in the Windows, GNOME and KDE looks. An app that sets `size` in
     `provideNbComponentDefaults` gets that size in every look, e.g. `medium` for Lyra's 40px controls. iOS and
-    Android have their regular controls at `medium`.
+    Android have their regular controls at `medium`. Progress bars and spinners that set no size take the look's size
+    too; a spinner on a button or an action takes that control's size, so it fits it.
+-   **Progress bars** are thin lines in every look (`progressBar: { shape: 'line' }`), as each platform's linear
+    progress indicator is, with the value or text after the line; each look sets their thickness,
+    `progress-bar-<size>-line-thickness`. One that sets no size takes the controls' size, so it draws the platform's
+    line, its value in the text of the fields and buttons beside it. `shape="bar"` on one keeps Lyra's bar, which holds
+    its value inside.
 -   **The look's structure CSS** styles what no theme variable covers, e.g. grouped lists, tab bars, sheets and headers,
     only under the look's themes, so an app can register several looks and switch between them as it runs.
 -   **The `NbPlatformLook`** gives the components their defaults (shapes, sizes, appearances), the confirm dialog and
@@ -2031,6 +2135,7 @@ Styles](https://liquid-js.github.io/lyra/theme/customization/override-component-
 | A navigation bar's badges                   | the badge's own, e.g. `badge-padding` and `badge-border-radius`; where they sit on the icon, `route-tabset-bar-badge-horizontal-offset` and its kin       |
 | A page's title in the layout's header       | `page-header-title-text-*`, on the `nb-page-header-outlet` for every page, or on one page's title heading for that page                                   |
 | A sidebar's header and footer               | `sidebar-header-padding`, `sidebar-header-height`, `sidebar-header-divider-*`, `sidebar-footer-padding` and `sidebar-footer-height`, on the `nb-sidebar`  |
+| A section's header, `nbSectionHeader`       | the Android look's `android-section-title-*`; the other looks draw it in their text type, e.g. `text-paragraph-*`                                         |
 | Parts a look draws that Lyra's themes don't | the look's own variables, named after it, e.g. `android-section-title-*`, `kde-dialog-title-*`; each look's page lists them                               |
 
 A rule of the app's own is still needed for what no variable says, e.g. a check mark before a selected chip, and for
@@ -2038,6 +2143,17 @@ the app's own parts. Write it for the part's element with a class of the app's. 
 pads a part itself, e.g. the Android look's dialogs, its rules are as weak as the component's own, so a plain rule
 wins; where a rule of the app's still loses, look for the part's variable on the look's page before writing a longer
 selector.
+
+A part the app colours itself, e.g. a header in the brand's colour or a dark one, doesn't change its controls: give
+them `status="control"`, which draws buttons, route tabs and the like light for a coloured surface in every look.
+
+### A part in the other scheme
+
+A part of a page can show in the look's other scheme, e.g. a dark player on a light page or a light letter on a dark
+one: put the theme's class on an element around it, e.g. `<section class="nb-theme-android-dark">`, with the name the
+theme is registered under. Everything in it reads that theme's variables, as a page does. Keep to the look's own
+themes, as the page's look still draws the part's structure. Menus, dialogs, toasts and other overlays it opens show
+in the page's theme, as they open outside it.
 
 * * *
 
@@ -2087,6 +2203,14 @@ bootstrapApplication(AppComponent, {
     provideNbPlatformLooks(nbIosLook, nbAndroidLook),
   ],
 });
+```
+
+Themes registered under the app's own names, e.g. `harbor` and `harbor-dark` over the iOS look, are the look's all
+the same, as each says its `look`. Give `nbPlatformThemes()` those names, so the system's colour scheme picks between
+them:
+
+```ts
+provideNbTheme({ name: 'harbor', themes: nbPlatformThemes('ios', { light: 'harbor', dark: 'harbor-dark' }) });
 ```
 
 `NbPlatformLookService` tells which look is shown, as a signal, e.g. for markup a look's page asks for.
@@ -2150,7 +2274,7 @@ breakpoint, the look's `phone` defaults apply over its others.
 
 ### Properties
 
-- `componentDefaults`: `Signal<NbComponentDefaults>` — The component defaults of the look now.
+- `componentDefaults`: `Signal<NbComponentDefaults>` — The component defaults of the look now, with its close icon for alerts' and toasts' close buttons.
 - `confirmDefaults`: `Signal<NbConfirmDialogDefaults>` — The confirm dialog defaults of the look now.
 - `defaults`: `Signal<NbPlatformLookDefaults>` — The look's defaults now: its `phone` ones over its others on a phone.
 - `dialogDefaults`: `Signal<NbPlatformLookDialogConfig>` — The dialog defaults of the look now.
@@ -2217,11 +2341,13 @@ It draws Lyra's components in iOS's style; it doesn't replace SwiftUI or UIKit. 
     and a circular progress view's do.
     `nb-spin-buttons` are a UIStepper: − and + halves of a grey rounded rectangle, a short divider between them, at
     the field's end.
--   **`nbIosLook`** makes controls capsules and selects filled; lays out spin buttons `inline`, as a stepper; lays out
+-   **`nbIosLook`** makes controls capsules and selects filled; lays out spin buttons `inline`, as a stepper; draws
+    progress bars as thin lines (`progressBar.shape: 'line'`), as a progress view, 4pt at `medium`; lays out
     the confirm dialog as an alert, Cancel on the leading side, the action on the trailing side, both sharing the
     width, the action focused unless it's destructive (red), when Cancel is, three or more responses stacked
     (`stackFrom: 3`), and on a phone as an action sheet along the bottom, the action on top; shows a dialog with an `anchor` by it as a popover with an arrow; shows dialogs on
-    a phone as sheets floating half a rem off the screen's edges; shows toasts centred at the top, one at a time,
+    a phone as sheets floating half a rem off the screen's edges, with iOS 27's 57 × 4 pt grabber only on a sheet that
+    resizes, one with `sheetDetents` (`sheetHandle: true` adds it to any other); shows toasts centred at the top, one at a time,
     without an icon; gives each icon role the glyph iOS uses; and fills the selected tab's or menu item's icon
     (`selectedIconStyle: 'filled'`), as a tab bar does.
 
@@ -2290,10 +2416,12 @@ The look styles the markup an app writes with Lyra anyway. These patterns get iO
     glass capsule above the content, the selected tab on a lighter pill in the tint. Each tab is 88 pt wide, as in
     iOS 27's apps: three tabs sit in the middle of the screen, four or five span it between its margins. It floats
     over the home bar, 20 pt from the screen's bottom, as `footer-tab-bar-safe-area-overlap` lets it. On a desktop or
-    a tablet, a sidebar with `nb-menu`.
+    a tablet, a sidebar with `nb-menu`. An `nbTabBarAccessory` before it in the footer, e.g. a mini player, is iOS 26's
+    bottom accessory: a glass capsule 48 pt high, as wide as a four-tab bar, 8 pt above it.
 
 -   **Grouped lists**: an `nb-list` on its own is an inset card with large corners; a heading just before it, e.g.
-    `<h2 class="subtitle">Pinned</h2>`, is its section's header, bold and lined up with the rows' text. Separators start
+    `<h2 class="subtitle">Pinned</h2>`, is its section's header, bold and lined up with the rows' text. So is a heading
+    just before an `nb-card`, and one marked `nbSectionHeader` before anything else, e.g. a grid of cards. Separators start
     at the text, past a leading `nb-user`, `nb-icon` or `nb-checkbox`. A row's chevron is
     `<nb-icon nbLookIcon="disclosure" />`.
 
@@ -2408,7 +2536,12 @@ The look sets many of Lyra's theme variables. These are the ones an app most oft
 | Menus, popovers, pickers  | `popover-background-color`, `context-menu-background-color`                               | white, near-white glass; `#2c2c2e`, dark glass |
 | A dialog holding a list   | `ios-sheet-grouped-background-color`, the look's own                                      | `#f2f2f7`; `#1c1c1e`                           |
 | Tab bar glass             | `route-tabset-bar-background-color`                                                       | white at 74 %; `#2c2c30` at 66 %               |
+| Tab bar's selected pill   | `route-tabset-bar-tab-selected-background-color`                                          | a grey a little darker than the glass          |
+| Scroll edge               | `ios-scroll-edge-color`, `ios-scroll-edge-style`: `soft`, `hard` or `hidden`              | the page's colour; `soft`                      |
+| Header buttons' glass     | `ios-control-glass-color`                                                                 | the popover's colour at 72 %                   |
+| Section headers           | `ios-section-header-text-font-size`, `-font-weight`, `-line-height`, `-letter-spacing`    | Title 3, bold                                  |
 | Tab bar over the home bar | `footer-tab-bar-safe-area-overlap`                                                        | all of it, 34 pt                               |
+| Tab bar accessory         | `tab-bar-accessory-background-color`, `-min-height`, `-margin`, `-border-radius`          | the tab bar's glass; 48 pt; 8 pt above; round  |
 | Switches when on          | `toggle-basic-checked-background-color`, `toggle-<status>-checked-background-color`       | the tint; the status's colour                  |
 | Corners                   | `card-border-radius`, `context-menu-border-radius`, `popover-border-radius`               | 26 pt                                          |
 | Control heights           | `control-small-height`, `control-medium-height`, `control-large-height`                   | 34, 44, 52 pt                                  |
@@ -2419,6 +2552,10 @@ The look sets many of Lyra's theme variables. These are the ones an app most oft
 | Forms                     | `form-layout-row-gap`, `label-margin`                                                     | 28 pt; 8 pt under a label                      |
 | Progress rings            | `progress-bar-ring-line-cap`                                                              | `round`                                        |
 | Motion                    | `page-transition-duration`, `dialog-sheet-enter-animation-duration`                       | 450 ms, 500 ms                                 |
+
+The scroll edge is iOS 26's `scrollEdgeEffectStyle`: `soft` blurs and fades the content under the header and over the
+tab bar, `hard` puts a nearly opaque bar on a separator line, as iOS 18's bars, for dense pages, and `hidden`, as
+`scrollEdgeEffectHidden`, draws none, for a page where nothing scrolls under the bar, e.g. a picture filling its top.
 
 The neutrals are iOS's semantic colours, set as fixed colours in each scheme rather than from Lyra's basic palette, so
 a palette (`color-basic-*`) merged over the look doesn't move them. These are the variables that draw each part, with
@@ -2588,8 +2725,8 @@ The themes set:
     `display` and `heading-1` to `heading-5`, and so on the top app bar's title and dialogs' headlines; `heading-6`
     (title medium) and smaller text stay in the text face. The brand's `display-font-on` picks other roles. Buttons
     aren't in capitals.
--   **Shapes and sizes**: pill buttons 40dp high, fields 56dp, a 64dp top app bar, 28dp corners on dialogs and sheets,
-    16dp on menus, Material's switch, checkbox (its check mark larger in the box than Lyra's) and radio button, and
+-   **Shapes and sizes**: pill buttons 40dp high with 18dp icons, icon buttons' icons 24dp (20dp at `small`), as
+    Material's icon buttons, fields 56dp, a 64dp top app bar, 28dp corners on dialogs and sheets, 16dp on menus, Material's switch, checkbox (its check mark larger in the box than Lyra's) and radio button, and
     round ends on the progress ring, as Material 3's circular progress indicator has.
 -   **Snackbars**: the inverse surface, one block of text, the title over the message, with the action at its end in
     the inverse primary colour. On a tablet or desktop they're as wide as their text, from 320dp to 576dp, as
@@ -2647,9 +2784,10 @@ It works on the markup an app writes anyway, with a few patterns:
     sheet the tiles keep the page's tile colour, a step off the sheet's.
 
 -   **A section's title is the heading right before its list**: a heading, `h1` to `h6`, or an element with the
-    `subtitle`, `subtitle-2` or `label` class, right before an `nb-list` takes the primary colour and the section
-    title's type, 8dp in from the group's edge, 24dp below what's above it (8dp when it starts its container) and 8dp
-    above the group. Its colour and padding are `android-section-title-text-color` and
+    `subtitle`, `subtitle-2` or `label` class, right before an `nb-list` or an `nb-card`, or one marked
+    `nbSectionHeader` before anything else, e.g. a grid of cards, takes the primary colour and the section title's
+    type, 8dp in from the group's edge, 24dp below what's above it (8dp when it starts its container) and 8dp above the
+    group. Its colour and padding are `android-section-title-text-color` and
     `android-section-title-padding`:
 
     ```html
@@ -2670,10 +2808,12 @@ It works on the markup an app writes anyway, with a few patterns:
     as Material 3 Expressive's: the active tab's icon gets Material's pill, and is the filled one where the icon pack
     has it (`selectedIconStyle: 'filled'`). A tab's badge is Material 3's: a count 16dp high and round, its start
     12dp before the icon's end and 2dp above it; a dot 6dp across in the icon's top end corner. Snackbars then show
-    above it.
+    above it. An `nbTabBarAccessory` before it in the footer, e.g. a mini player, is a 64dp strip on the bar's
+    surface right above it, as Google's own players draw one; Material 3 has no part for it.
 
 -   **Connected button groups**: an `nb-button-group` that isn't `separate` or `segmented` draws its buttons as
-    Material's connected group, 2dp apart with pill ends.
+    Material's connected group, 2dp apart with pill ends and small inner corners; the pressed button keeps its shape
+    and shows by its colour.
 
 -   **The top app bar** is the layout's header with an `nb-page-header-outlet` in it: the page's `nb-page-header` puts
     the back button in its start and the page's `h1` in its title, in title large (22sp), and a `*nbPageHeaderSubtitle`
@@ -2684,7 +2824,8 @@ It works on the markup an app writes anyway, with a few patterns:
     so what fills its first or last part keeps to them), the dialog surface and a 24sp headline. A sheet's card has
     square bottom corners, its title starts right under the drag handle, and its content clears the gesture bar. The
     look's padding of a dialog's header, body and footer is weak: a dialog component's own styles on its card win. A
-    confirm dialog the app shows in a sheet has its title and text centred.
+    confirm dialog is at least 280dp wide; with an `icon`, the icon, 24dp, stands centred over a centred headline, as
+    Material's hero icon does. One the app shows in a sheet has its title and text centred.
 
 -   **Navigation drawer**: an `nb-menu` in an `nb-sidebar` has pill items.
 
@@ -2713,6 +2854,7 @@ properties at runtime:
 | `layout-background-color`, `header-background-color`           | surface container low; surface in dark   | the page and the top app bar                                                |
 | `card-background-color`                                        | surface container lowest; high in dark   | rows of lists and cards                                                     |
 | `footer-background-color`, `route-tabset-bar-background-color` | surface container                        | the navigation bar                                                          |
+| `tab-bar-accessory-background-color`                           | surface container                        | the bar above the navigation bar, `nbTabBarAccessory`, e.g. a mini player   |
 | `route-tabset-tab-selected-background-color`                   | secondary container                      | the navigation bar's pill                                                   |
 | `button-filled-basic-background-color`                         | secondary container                      | tonal buttons: filled buttons of the `basic` status                         |
 | `datepicker-background-color`                                  | surface container high                   | dialogs and the date picker                                                 |
@@ -2767,6 +2909,8 @@ all, and a part's own variable only that part.
 -   **Components**: round buttons and button groups, large inputs, and large outlined selects; the selected tab's or
     menu item's icon filled (`selectedIconStyle: 'filled'`), as Material's navigation draws the selected destination.
 -   **Spin buttons**: `inline`, − and + side by side.
+-   **Progress bars**: thin lines (`progressBar.shape: 'line'`), as Material's linear progress indicator: 4dp at
+    `medium`, the thick 8dp one at `large` and 3dp at `small`, with the value or text after the line.
 -   **Confirm dialog**: Material's basic dialog, on a phone too (`sheet: false`), as Material's confirmations are
     dialogs: text buttons at the end, Cancel first and the action last, with the focus on the action, or on Cancel
     when it's `destructive`, which keeps Material's primary colour. `ask()` with three responses puts Cancel first and
@@ -2997,8 +3141,24 @@ The look styles the markup a Lyra app writes anyway. These patterns get the most
 -   **A group of rows**: an `nb-list` outside a card is a group. A row that starts with an `nb-user` insets the
     hairline below it to where the text starts.
 
+-   **A list to pick from**, e.g. a list--details window's: an `nb-list` with `arrowKeys`, its rows' `nbListItemLink`s
+    selecting. The arrow keys move through it, as through a Mac's lists, and a clicked row takes the focus, so its
+    selection shows the accent. Without `arrowKeys`, Safari and WKWebView (Tauri's) don't focus a button that's
+    clicked, so the list doesn't get the focus and the selection stays grey.
+
+    ```html
+    <nb-list arrowKeys>
+      @for (note of notes; track note.id) {
+        <nb-list-item [selected]="note === current()">
+          <nb-list-item-title><button nbListItemLink (click)="current.set(note)">{{ note.title }}</button></nb-list-item-title>
+        </nb-list-item>
+      }
+    </nb-list>
+    ```
+
 -   **A settings group**: an `nb-card` whose `nb-card-header` is followed straight by an `nb-list`. The header becomes
-    the group's title above it. Put the label at the start of each row and its control at the end.
+    the group's title above it. Put the label at the start of each row and its control at the end. A heading marked
+    `nbSectionHeader` is a group's title too, bold at the body's size, before anything else, e.g. a grid of cards.
 
     ```html
     <nb-card>
@@ -3044,6 +3204,8 @@ The look styles the markup a Lyra app writes anyway. These patterns get the most
 -   **Size**: `tiny`, AppKit's regular controls, for every control the app doesn't size; an app's own `size` in
     `provideNbComponentDefaults` wins, e.g. `medium` for Lyra's 40px controls.
 -   **Selects**: the `filled` appearance, a pop-up button.
+-   **Progress bars**: thin lines (`progressBar.shape: 'line'`), as a bar progress indicator, 6px at `tiny`, the size
+    they take as the controls do, and 2px thicker each size up, with the value or text after the line.
 -   **The confirm dialog**: an alert, as macOS 11 and later lay one out: two buttons side by side, sharing its width,
     Cancel on the leading side; three or more (`stackFrom: 3`) one above the other at its full width, the one that
     confirms on top, any others below it, Cancel at the bottom. Push buttons, the default one (with the focus, so
@@ -3131,7 +3293,8 @@ With reduced motion, Lyra's own reductions apply, e.g. overlays close without fa
     does.
 -   **The switch** moves its knob with Lyra's timing, not the platform's spring.
 -   **The sidebar's selection**, and a list's, takes the accent while the sidebar or the list has the focus, not while
-    the window is active.
+    the window is active. In Safari and WKWebView, a list's takes it after a click only with `arrowKeys` (see
+    "A list to pick from").
 -   **The confirm dialog** always focuses a button; macOS can show an alert where no button is the default.
 -   **Materials** blur only where the browser supports `backdrop-filter`; elsewhere they're nearly opaque.
 
@@ -3181,7 +3344,7 @@ The themes, `nb-windows-theme($brand, $scheme, $accent)`, light and dark:
     face, Segoe UI Variable Display or the brand's `display-font`: Title Large (`display`), Title (`heading-1`, and so
     the page title) and Subtitle (`heading-2`). Smaller headings, Body Large and Body Strong sizes, are in the text
     face; the brand's `display-font-on` picks other roles. Dialog titles stay in the text face, 20px semibold, as
-    ContentDialog's do. On other systems the text falls back to the system font.
+    ContentDialog's do, whatever the app's headings. On other systems the text falls back to the system font.
 -   **Sizes**: 32px controls at `small`, the look's default size, WinUI's standard controls; the other sizes are Lyra's,
     24px at `tiny` and 40, 48 and 56px above, so a `medium` control is as tall as Lyra's medium one; 4px corners on
     controls and cards, as on everything in the page, and 8px on menus, flyouts, dialogs and toasts, which float over
@@ -3221,11 +3384,15 @@ Its structure CSS, `nb-windows-look`, draws what no theme variable says, only un
 -   switches with a 12px knob that grows under the pointer;
 -   toasts as app notifications: a status's 16px InfoBar icon at the start of the title's line, and the actions as
     standard buttons sharing a row under the text;
--   content dialogs: 8px corners, a title in the text face's Subtitle, 24px inside, and the buttons on a band under a
+-   content dialogs: 8px corners, a title 20px semibold in the text face, 24px inside, and the buttons on a band under a
     hairline.
 -   spin buttons as NumberBox's inline ones: an up and a down chevron at the box's end, 32px wide, 4px in from its
     edges and apart, with subtle fills under the pointer and pressed;
--   split buttons as SplitButton: the chevron small, past a divider, still while the flyout is open.
+-   split buttons as SplitButton: the chevron small, past a divider, still while the flyout is open;
+-   accordions as Expanders: each item a card of its own, 4px from the next, its header 48px in Body text, the
+    chevron in a 32px box at its end with subtle fills under the pointer and pressed, and the content 16px inside, on
+    the card's secondary fill under the header's line;
+-   breadcrumbs as a BreadcrumbBar: no underline under the pointer, only lighter text.
 
 `nbWindowsLook` gives the components their defaults:
 
@@ -3241,10 +3408,15 @@ Its structure CSS, `nb-windows-look`, draws what no theme variable says, only un
     doesn't delete by mistake. `ask()` orders three responses as ContentDialog's primary, secondary and close
     buttons: Save, Don't save, Cancel.
 -   **Dialogs**: modal: a click beside one doesn't close it; Escape does. Given the button that asked as its
-    `anchor`, a confirmation shows by it as a Flyout: no arrow, a click beside it cancels, and its Cancel button is out
-    of sight, kept for screen readers and shown while it has the keyboard's focus.
+    `anchor`, a confirmation shows by it as a Flyout laid out as a TeachingTip: 320px wide, 16px inside, the question
+    in Body Strong over its message, the button under them with no band, no arrow. A click beside it cancels, and its
+    Cancel button is out of sight, kept for screen readers and shown while it has the keyboard's focus.
 -   **Spin buttons**: `inline`, NumberBox's inline placement, which the structure CSS draws as its up and down
     chevrons.
+-   **Breadcrumbs**: BreadcrumbBar's chevron between them (`breadcrumbs.separatorIcon`), 12px, pointing the other way
+    in right-to-left text; the theme sets them in Body text, every item in the primary text colour.
+-   **Progress bars**: thin lines (`progressBar.shape: 'line'`), as a ProgressBar: 3px at `small`, WinUI's, the size
+    they take as the controls do, 2px at `tiny` and 4px at `medium`, with the value or text after the line.
 -   **Toasts**: app notifications, at the bottom end, where Windows shows them, for 5 seconds, with a close button and
     an InfoBar's status icons (each a filled disc, as the InfoBar's are); a toast without a status has no icon. See
     [Toasts](#toasts).
@@ -3300,7 +3472,8 @@ out in Sass:
 The look uses Lyra's components as they are; a few patterns read best:
 
 -   **Settings pages**: put the rows in an `nb-list` directly on the page, not in a card, and each row becomes a
-    settings card. Group them under a heading, a Subtitle in Windows.
+    settings card. Group them under a heading, a Subtitle in Windows. A heading marked `nbSectionHeader` is a
+    group's header, BodyStrong, 8px above the group, before anything else too, e.g. a grid of cards.
 
 -   **Lists in a card**: an `nb-list` right in an `nb-card` is a list view: inset rows divided by lines, with the
     rounded fill under the pointer on rows with an `nbListItemLink`.
@@ -3331,6 +3504,11 @@ The look uses Lyra's components as they are; a few patterns read best:
 
 -   **Segmented choices**: a button group of toggles, as Windows' toggle buttons; tabs for views of one page, as its
     selector bar.
+
+-   **BreadcrumbBar**: an `nb-breadcrumbs`, its last item the current page as text.
+
+-   **Expanders**: an `nb-accordion`, each `nb-accordion-item` an Expander; for a SettingsExpander, put the setting's
+    controls or rows in the item's body.
 
 * * *
 
@@ -3401,6 +3579,30 @@ provideNbSvgIcons('fluent', { home_20_regular: home, home_20_filled: homeFilled 
 | `search`   | `search_20_regular`          | `filter`     | `filter_20_regular`        |
 | `settings` | `settings_20_regular`        | `sort`       | `arrow_sort_20_regular`    |
 
+An icon named with `_filled` is drawn regular all the same, as the look's `iconStyle` is `outline` and
+`nbFluentStyledName` names the regular file for it. For a filled icon, name the regular one and set
+`iconStyle="filled"`: `<nb-icon icon="star_20_regular" pack="fluent" iconStyle="filled" />`.
+
+The InfoBar's and toasts' status icons are Lyra's own filled discs, from the `essentials` pack, so they show whatever
+the default pack is. For Fluent's discs, give the alerts and toasts Fluent's icons, each a regular name drawn filled:
+
+```ts
+const info: NbIconConfig = { icon: 'info_20_regular', pack: 'fluent', iconStyle: 'filled' };
+const statusIcons = {
+    info,
+    primary: info,
+    success: { icon: 'checkmark_circle_20_regular', pack: 'fluent', iconStyle: 'filled' },
+    warning: { icon: 'error_circle_20_regular', pack: 'fluent', iconStyle: 'filled' },
+    danger: { icon: 'dismiss_circle_20_regular', pack: 'fluent', iconStyle: 'filled' }
+} satisfies Record<string, NbIconConfig>;
+
+providers: [
+    // A plain InfoBar is informational; a plain toast has no icon.
+    provideNbComponentDefaults({ alert: { statusIcons: { ...statusIcons, basic: info, control: info } } }),
+    provideNbToastr({ statusIcons: { ...statusIcons, basic: '', control: '' } })
+];
+```
+
 Lyra fits registered SVG icons to the icon's box and draws those without a fill of their own in the text colour, so
 the Fluent icons take the size and colour of Lyra's own with no CSS of the app's. Under `ng serve`, leave the package
 out of the dev server's prebundling, as [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md) shows: otherwise the dev
@@ -3465,6 +3667,8 @@ zoom`), as a Windows app's pages do; switches between sections cross-fade over 8
 ## Known gaps
 
 -   Windows' focus ring is two rings, black and white; the look draws one.
+-   A long breadcrumb trail wraps onto more lines; BreadcrumbBar folds its first items into a menu behind an ellipsis.
+-   A ProgressBar's track is a 1px line under its 3px value; a progress line's track is as thick as its value.
 -   Acrylic needs `backdrop-filter`; where a browser lacks it, menus and flyouts are solid.
 -   Dialogs of the app's own keep the button order of their markup; only the confirm dialog orders its buttons.
 -   A confirm dialog called with `status: 'danger'` stays red.
@@ -3535,6 +3739,8 @@ providers: [
     -   controls are `small`, libadwaita's 34px, unless the app sets their size, e.g. `medium` in
         `provideNbComponentDefaults` for 42px controls, as tall as Lyra's medium ones and 2px taller;
     -   tags are outlined, which the look draws as tinted pills;
+    -   progress bars are thin lines (`progressBar.shape: 'line'`), 8px at `small`, libadwaita's, the size they take
+        as the controls do, with the value or text after the line;
     -   spin buttons are `inline`, which the structure CSS draws as GtkSpinButton's: flat − and + buttons as tall as
         the entry at its end, each past a separator; a split button is AdwSplitButton: its arrow past a short
         separator, still while the menu is open;
@@ -3583,6 +3789,7 @@ The look styles the markup an app writes with Lyra anyway; these patterns give G
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | An `nb-list` in an `nb-layout-column` or a dialog's body, outside a card  | A boxed list: rows on a card with 12px corners                                  |
 | An `nb-card` of an `nb-card-header` and an `nb-list`                      | A preferences group: the header as the group's title over a boxed list          |
+| A heading marked `nbSectionHeader`, before a group of any kind            | A preferences group's title: `.heading`, bold at the body's size, 6px above     |
 | An `nb-select` (outline or filled) in an `nb-list-item`                   | A combo row: the value at the row's end by its chevron, no field                |
 | An `nb-toggle` in an `nb-list-item`, full-width or its label at the start | A switch row: the label at the start, the switch at the row's end               |
 | An `nb-button-group` of `nbButtonToggle` buttons, not `segmented`         | A toggle group: a grey track, the pressed toggle white and raised               |
@@ -3721,7 +3928,9 @@ With reduced motion, everything is instant; GNOME crossfades instead.
 ## Known gaps
 
 -   A dialog's header has no start, title and end slots, so its title can't be centred between its buttons as in a
-    GNOME dialog's header bar.
+    GNOME dialog's header bar by itself; [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-sheet-s-header-bar) lays one out.
+-   Banners, split views and bottom bars are no parts of their own: [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-banner)
+    shows each with Lyra's parts.
 -   A `segmented` button group can't be the default; the look draws the plain button group of toggles as GNOME's
     toggle group instead.
 -   An AdwToast fades and shrinks a little as it goes; Lyra's slides back down.
@@ -3777,7 +3986,7 @@ provideNbPlatformLooks(nbKdeLook);
 -   **Controls**: 32 px high at `small`, the look's default size, Breeze's regular controls; the other sizes are Lyra's,
     24 px at `tiny` and 40, 48 and 56 px above, so a `medium` control is as tall as Lyra's medium one; 5 px corners, 1
     px frames mixed from the text's colour, a 1 px focus line in the accent; icon-only buttons square, as Breeze's tool
-    buttons; the switch a 36 px track 12 px high, its 18 px knob reaching the track's ends; a progress ring's ends
+    buttons; a ghost `control` button, for a coloured surface, in `text-control-color`; the switch a 36 px track 12 px high, its 18 px knob reaching the track's ends; a progress ring's ends
     round, as Breeze rounds a progress bar's; tags with sides in step with their height, 10 px at `small`.
 -   **Highlights**: the accent at 30 % over the surface with its 1 px line for hover (solid in menus, 80 % in lists and
     the sidebar), the default button at 20 % with a 60 % line, the current item and the pressed row solid in the accent
@@ -3807,13 +4016,15 @@ The look's structure CSS only styles markup an app writes anyway:
 -   **Page titles**: a page's `nb-page-header`, shown in the header's `nb-page-header-outlet`, is Kirigami's toolbar:
     the back button, then the title at 18 px, its actions at the end. A page with nothing before its title, a
     section's root, takes the brand's display font; a page pushed over it, with a back button, keeps the text font.
--   **Section headers**: a heading (`h2` to `h6`) right before an `nb-list` is drawn as Kirigami's section header, bold
-    and a little lighter, with a line to the end.
+-   **Section headers**: a heading (`h2` to `h6`) right before an `nb-list` or an `nb-card`, or one marked
+    `nbSectionHeader` before anything else, e.g. a grid of cards, is drawn as Kirigami's section header, bold and a
+    little lighter, with a line to the end.
 -   **Rows that open something**: an `nb-list-item` with an `nbListItemLink` gets a rounded highlight under the pointer
     and turns solid in the accent while pressed. Desktop lists have no chevrons, so an `nb-icon` with
     `nbLookIcon="disclosure"` is hidden.
 -   **Destructive actions**: Breeze marks them by a red icon, not red text. A menu item with `status: 'danger'` and a
-    `danger` button with an icon keep the text's colour with a red icon.
+    `danger` button with an icon keep the text's colour with a red icon, and a confirm dialog's destructive button is
+    a plain one with a red bin.
 -   **Dialogs**: the title as a page's, no lines between header, body and footer, buttons at least 80 px wide. A
     dialog's `anchor` is only where it grows from and gives the focus back to (`anchored: false`).
 -   **Menus**: an item's `shortcut` at its end, in the text's colour at 70 %, as Breeze draws it. A check item
@@ -3908,9 +4119,14 @@ Parts the table doesn't name, and what draws them:
 -   **Alerts**: outlined, as Kirigami's inline messages, with their type's icon (`alert.statusIcons`): an information
     sign, a check, a warning triangle or an error sign; a plain alert has none.
 -   **Spin buttons**: `stacked`, as a QSpinBox's arrows.
+-   **Progress bars**: thin lines (`progressBar.shape: 'line'`), 6 px at `small`, Breeze's, the size they take as the
+    controls do, with the percentage or text after the line, at its end, as Breeze shows a bar's text.
 -   **The confirm dialog**: the confirming button first, both at the end, push buttons, the one with the focus tinted
-    as Breeze's default button: the action, or Cancel when the action is `destructive`, whose text is then red, as
-    KMessageBox's `Dangerous` option does. `ask()` puts three responses as KDE does: Save, Discard, Cancel.
+    as Breeze's default button: the action, or Cancel when the action is `destructive`, as KMessageBox's `Dangerous`
+    option does. Each button has its role's icon, as KDE's standard buttons do (`responseIcons`): a check on a
+    confirming one, a cross on Cancel, and a red bin on a destructive one, which stays a plain push button without red
+    text, as Breeze marks it by its icon. A response's own `icon` wins, e.g. a disk on Save; `''` leaves it without
+    one. `ask()` puts three responses as KDE does: Save, Discard, Cancel.
 -   **Toasts**: Kirigami's passive notifications, centred at the bottom of the window in the complementary colours,
     as wide as their text up to 450 px or two thirds of the window, the text wrapping beside the action, four at most,
     for 7 seconds, paused under the pointer, gone on a click, with no close button; plain and primary messages without
@@ -3945,6 +4161,8 @@ With reduced motion, Lyra's own reduced-motion rules apply.
 -   **Fonts**: the look asks for Noto Sans, Plasma's default; on a system without it the system's sans-serif is used.
     The look doesn't follow the user's own Plasma font or accent colour, which a browser can't read.
 -   **Scrollbars**, **submenus** and **window chrome** stay the browser's and Lyra's own.
+-   **Inline messages at a page's top**, **lists beside their details** and **bottom toolbars** are no parts of their own:
+    [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps.md#a-banner) shows each with Lyra's parts.
 
 This page on the web: https://liquid-js.github.io/lyra/docs/guides/kde-look/
 
@@ -4782,6 +5000,7 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 
 - [Sidebar](https://liquid-js.github.io/lyra/components/navigation/sidebar.md): A sidebar of the layout, e.g. for a menu, that expands, compacts or collapses.
 - [Menu](https://liquid-js.github.io/lyra/components/navigation/menu.md): A navigation menu of `NbMenuItem`s, with submenus of any depth, in a column or in a row.
+- [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md): Gives an element a keyboard shortcut, written once and shown and bound as each platform does:
 - [Tabs](https://liquid-js.github.io/lyra/components/navigation/tabs.md): Tabs that each show their content when selected.
 - [Actions](https://liquid-js.github.io/lyra/components/navigation/actions.md): Shows a row of actions, vertically centred, in several sizes.
 - [Breadcrumbs](https://liquid-js.github.io/lyra/components/navigation/breadcrumbs.md): Shows the pages leading to the current one, e.g. above its title.
@@ -4824,7 +5043,7 @@ Every Lyra component, grouped as the menu groups them, each with its overview, A
 - [Alert](https://liquid-js.github.io/lyra/components/more/alert.md): A message that stands out from the page, coloured by its status.
 - [Icon](https://liquid-js.github.io/lyra/components/more/icon.md): Renders an SVG or font icon from a registered icon pack.
 - [Spinner](https://liquid-js.github.io/lyra/components/more/spinner.md): Covers its host with a spinner while something loads; the host is `aria-busy` meanwhile.
-- [Progress Bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md): Shows how far something has progressed, as a bar or a ring.
+- [Progress Bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md): Shows how far something has progressed, as a bar, a thin line or a ring.
 - [Badge](https://liquid-js.github.io/lyra/components/more/badge.md): Badge is a simple labeling component.
 - [Divider](https://liquid-js.github.io/lyra/components/more/divider.md): A line that separates content:
 - [Slider](https://liquid-js.github.io/lyra/components/more/slider.md): A slider picks a number, or a range with `range`, by dragging a thumb along a track, or with the keyboard.
@@ -4951,7 +5170,9 @@ An app that draws under a phone's notch and home bar, with `viewport-fit=cover` 
 them clear: the header's colour reaches the top of the screen with its bar below the notch, an open drawer and a
 fixed footer reach its edges with their content clear of them, and the page and toasts stay inside them, also held
 sideways. The browser gives the insets; a native shell that knows them otherwise sets `--nb-safe-area-top`,
-`--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`.
+`--nb-safe-area-right`, `--nb-safe-area-bottom` and `--nb-safe-area-left`. Without a header, the page starts below
+the notch itself; a header that holds only an `nb-page-header-outlet` draws no bar on a page without an
+`nb-page-header`, e.g. a phone app's root page, only the notch's space in its colour.
 
 Their own padding shares the insets' space rather than adding to it, as far as the theme's overlaps say: the header's
 bar's top padding by `header-safe-area-overlap`, a fixed footer's bottom padding by `footer-safe-area-overlap`, an
@@ -5420,8 +5641,13 @@ export class LayoutSubheaderComponent {
 </nb-layout>
 ```
 
+A header in a dark colour or the brand's, by `header-background-color` and `header-text-color`, needs its controls
+drawn light: `status="control"` on its buttons, route tabs and other controls, as on any coloured surface.
+
 A routed page puts its title and actions into the header with an `nb-page-header`, where the header has an
-`nb-page-header-outlet`, e.g. a desktop app's toolbar in a subheader, or a phone's navigation bar in a fixed header.
+`nb-page-header-outlet`, e.g. a desktop app's toolbar or a phone's navigation bar, in a `fixed` header, which stays
+as the page scrolls, and which the macOS look lays beside a sidebar that runs to the top. A subheader scrolls with
+the page, unless a look keeps it at the top, as the GNOME look does.
 
 In a desktop app that draws its page over its title bar, e.g. Electron's `titleBarOverlay` or an installed web app's
 window controls overlay, a top header's bar starts beside the window controls, and moves the window as a title bar
@@ -5504,9 +5730,12 @@ narrow screens with `*nbShownBelow`:
 </nb-layout-footer>
 ```
 
+A bar shown above a phone's tab bar on every tab, e.g. a song in progress, is an `nbTabBarAccessory` before the tab
+bar in the footer, which stacks the two.
+
 A fixed footer's height is `--nb-layout-footer-height` on the layout, for what the page fixes above it, e.g. a
 booking bar over a phone's tab bar: `bottom: var(--nb-layout-footer-height, 0px)`. It follows the footer's size, and
-goes with the footer.
+goes with the footer. Toasts at the bottom of the screen show above it.
 
 ### Inputs
 
@@ -5571,6 +5800,22 @@ or a phone's navigation bar shows one: aligned as the title is, in the caption's
 ```html
 <h1 *nbPageHeaderTitle>Inbox</h1>
 <p *nbPageHeaderSubtitle>12 unread</p>
+```
+
+A `*nbPageHeaderCenter` goes in the middle of the bar, e.g. a view switcher, as macOS's toolbar and the title bar of
+a Windows app centre one. It's centred on the bar, the title's side and the end as wide either side of it unless the
+end needs more room; with too little room, the title is cut short first. A start, e.g. a back button, puts it half
+the start's width off the middle, so it suits a section's first page best. Where the look centres the title,
+`page-header-title-text-align: center`, e.g. a phone's navigation bar or GNOME's header bar, it takes the title's
+place, as their title view and view switcher do: the title, hidden from sight, stays the page's heading for
+assistive technologies.
+
+```html
+<h1 *nbPageHeaderTitle>Album</h1>
+<nb-button-group *nbPageHeaderCenter segmented size="small" aria-label="Show" [(value)]="view">
+  <button nbButtonToggle value="photos">Photos</button>
+  <button nbButtonToggle value="albums">Albums</button>
+</nb-button-group>
 ```
 
 ### Example: Page Header
@@ -5644,8 +5889,89 @@ export class LayoutPageHeaderComponent {
 </nb-layout>
 ```
 
+### Example: Centre of a Page Header
+
+`layout/layout-page-header-center.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    NbButtonComponent,
+    NbButtonGroupComponent,
+    NbButtonToggleDirective,
+    NbIconComponent,
+    NbLayoutColumnComponent,
+    NbLayoutComponent,
+    NbLayoutHeaderComponent,
+    NbPageHeaderCenterDirective,
+    NbPageHeaderComponent,
+    NbPageHeaderEndDirective,
+    NbPageHeaderOutletComponent,
+    NbPageHeaderSubtitleDirective,
+    NbPageHeaderTitleDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-page-header-center',
+    templateUrl: './layout-page-header-center.component.html',
+    imports: [
+        NbButtonComponent,
+        NbButtonGroupComponent,
+        NbButtonToggleDirective,
+        NbIconComponent,
+        NbLayoutColumnComponent,
+        NbLayoutComponent,
+        NbLayoutHeaderComponent,
+        NbPageHeaderCenterDirective,
+        NbPageHeaderComponent,
+        NbPageHeaderEndDirective,
+        NbPageHeaderOutletComponent,
+        NbPageHeaderSubtitleDirective,
+        NbPageHeaderTitleDirective
+    ]
+})
+export class LayoutPageHeaderCenterComponent {
+    readonly view = signal('photos')
+}
+```
+
+`layout/layout-page-header-center.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-header>
+        <nb-page-header-outlet />
+    </nb-layout-header>
+
+    <nb-layout-column class="colored-column-basic">
+        <!-- The switcher in the middle of the bar; in a look that centres the title, in the title's place. -->
+        <nb-page-header>
+            <h1 *nbPageHeaderTitle>Album</h1>
+            <p *nbPageHeaderSubtitle>{{ view() === 'photos' ? '48 photos' : '6 albums' }}</p>
+            <nb-button-group segmented
+                size="small"
+                aria-label="Show"
+                *nbPageHeaderCenter
+                [(value)]="view">
+                <button nbButtonToggle
+                    value="photos">Photos</button>
+                <button nbButtonToggle
+                    value="albums">Albums</button>
+            </nb-button-group>
+            <button nbButton
+                ghost
+                type="button"
+                aria-label="Search"
+                *nbPageHeaderEnd><nb-icon icon="search-outline" /></button>
+        </nb-page-header>
+        {{ view() === 'photos' ? 'All photos, newest first.' : 'Albums, by name.' }}
+    </nb-layout-column>
+</nb-layout>
+```
+
 ### Properties
 
+- `center`: `Signal<NbPageHeaderCenterDirective | undefined>` — What goes in the middle of the header.
 - `end`: `Signal<NbPageHeaderEndDirective | undefined>` — What goes at the header's end.
 - `start`: `Signal<NbPageHeaderStartDirective | undefined>` — What goes at the header's start.
 - `subtitle`: `Signal<NbPageHeaderSubtitleDirective | undefined>` — The line under the title.
@@ -5668,12 +5994,13 @@ export class LayoutPageHeaderComponent {
 
 ## NbPageHeaderOutletComponent
 
-Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle and end,
-in a bar that takes the room the header leaves it, e.g. beside the app's brand. A subheader beside a sidebar that
-runs to the top makes it a desktop app's toolbar:
+Where the routed page's `nb-page-header` shows, in the layout's header: the page's start, title, subtitle, centre
+and end, in a bar that takes the room the header leaves it, e.g. beside the app's brand. In a `fixed` header it's a
+toolbar that stays as the page scrolls, as a desktop app's, which the macOS look lays beside a sidebar that runs to
+the top; in a `subheader`, beside the sidebar, it scrolls with the page, unless a look keeps it at the top:
 
 ```html
-<nb-layout-header subheader>
+<nb-layout-header fixed>
   <nb-page-header-outlet />
 </nb-layout-header>
 ```
@@ -5681,6 +6008,149 @@ runs to the top makes it a desktop app's toolbar:
 The bar shows the page's title at its start, by `page-header-title-text-align`; `center` centres it on the bar, as a
 phone's navigation bar does, also with something at only one end, e.g. a back button: the start and the end take as
 much room either side, unless the title leaves them too little, when it's cut short between them.
+
+On a page without an `nb-page-header`, the outlet is empty; a header that holds nothing else then draws no bar, only
+a phone's notch above it.
+
+## NbTabBarAccessoryDirective
+
+A bar above a phone's tab bar, shown on every tab, e.g. a walk or a song in progress, as iOS's tab bar accessory
+(`tabViewBottomAccessory`) and an Android app's mini player are. Put it in the fixed footer before the
+`appearance="bar"` route tabset, and the footer stacks the two, the accessory as wide as the bar:
+
+```html
+<nb-layout-footer fixed>
+  @if (walk.active()) {
+    <a nbTabBarAccessory routerLink="/walk" aria-label="Back to your walk">Turn left onto Park Lane</a>
+  }
+  <nb-route-tabset [tabs]="tabs" outlet="false" appearance="bar" />
+</nb-layout-footer>
+```
+
+It's a row of what it holds, its items centred across it, at least `tab-bar-accessory-min-height` high, in the
+footer's colours by default with a divider between it and the bar. The footer's height counts it, so the page still
+scrolls clear of both, toasts at the bottom show above it, and `--nb-layout-footer-height` takes it in, as it comes
+and goes. A platform look draws it as its platform does: iOS's as a glass capsule as wide as the floating tab bar,
+Android's as a strip on the navigation bar's surface.
+
+### Example: Tab Bar Accessory
+
+`layout/layout-tab-bar-accessory.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import { RouterLink } from '@angular/router'
+import {
+    NbButtonComponent,
+    NbIconComponent,
+    NbLayoutColumnComponent,
+    NbLayoutComponent,
+    NbLayoutFooterComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbRouteTab,
+    NbRouteTabsetComponent,
+    NbTabBarAccessoryDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-layout-tab-bar-accessory',
+    templateUrl: './layout-tab-bar-accessory.component.html',
+    styleUrl: './layout-tab-bar-accessory.component.scss',
+    imports: [
+        RouterLink,
+        NbButtonComponent,
+        NbIconComponent,
+        NbLayoutColumnComponent,
+        NbLayoutComponent,
+        NbLayoutFooterComponent,
+        NbListComponent,
+        NbListItemComponent,
+        NbRouteTabsetComponent,
+        NbTabBarAccessoryDirective
+    ]
+})
+export class LayoutTabBarAccessoryComponent {
+    readonly walking = signal(true)
+    readonly places = ['Riverside', 'Old town', 'Harbour', 'Park Lane', 'Market Street', 'Hilltop', 'Station', 'Gardens', 'Bridge', 'Library']
+    readonly tabs: NbRouteTab[] = [
+        { title: 'Walk', icon: 'navigation-2-outline', route: '.', queryParams: { tab: 'walk' } },
+        { title: 'Album', icon: 'grid-outline', route: '.', queryParams: { tab: 'album' } },
+        { title: 'Letters', icon: 'email-outline', route: '.', queryParams: { tab: 'letters' } }
+    ]
+}
+```
+
+`layout/layout-tab-bar-accessory.component.html`:
+
+```html
+<nb-layout>
+    <nb-layout-column class="colored-column-basic">
+        <button nbButton
+            size="small"
+            type="button"
+            (click)="walking.set(!walking())">{{ walking() ? 'End the walk' : 'Start a walk' }}</button>
+        <nb-list>
+            @for (place of places; track place) {
+            <nb-list-item>{{ place }}</nb-list-item>
+            }
+        </nb-list>
+    </nb-layout-column>
+
+    <nb-layout-footer fixed>
+        <!-- Shown above the tab bar on every tab while a walk is on. -->
+        @if (walking()) {
+        <a class="walk"
+            nbTabBarAccessory
+            routerLink="."
+            [queryParams]="{ tab: 'walk' }"
+            aria-label="Back to your walk">
+            <nb-icon icon="navigation-2-outline" />
+            <span class="text">Turn 4 · in 120 m<span class="cue">Left onto Park Lane</span></span>
+            <span class="eta">In by 10:40</span>
+        </a>
+        }
+        <nb-route-tabset appearance="bar"
+            outlet="false"
+            [tabs]="tabs" />
+    </nb-layout-footer>
+</nb-layout>
+```
+
+`layout/layout-tab-bar-accessory.component.scss`:
+
+```scss
+.walk {
+    .text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        font-weight: 600;
+    }
+
+    .cue {
+        overflow: hidden;
+        font-weight: 400;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .eta {
+        white-space: nowrap;
+    }
+}
+```
+
+### Theme variables
+
+- `tab-bar-accessory-background-color`: `#ffffff`, following `footer-background-color`
+- `tab-bar-accessory-text-color`: `#222b45`, following `footer-text-color`
+- `tab-bar-accessory-min-height`: `3rem`
+- `tab-bar-accessory-padding`: `0.5rem 1rem`
+- `tab-bar-accessory-margin`: `0`
+- `tab-bar-accessory-border-radius`: `0`
+- `tab-bar-accessory-divider-width`: `1px`, following `footer-divider-width`
 
 ## NbShownAboveDirective
 
@@ -9000,12 +9470,92 @@ The actions of a `nb-list-item`, such as buttons, at its end.
 
 Makes a link or button in a `nb-list-item`, usually its title, cover the whole item: a click anywhere on the item
 follows it, and the item shows its hover, active and focus states. Its actions stay clickable on their own. It looks
-like the text it's in, e.g. the title, not a link or a button; a class on it gives it a look of its own.
+like the text it's in, e.g. the title, not a link or a button; a class on it gives it a look of its own. A
+`<button>` without a `tabindex` gets `tabindex="0"`, so a click focuses it in Safari too, as a look whose list shows
+its selection while the list has the focus needs.
 
 ```html
 <nb-list-item>
   <nb-list-item-title><a nbListItemLink routerLink="/invoices/1042">Invoice 1042</a></nb-list-item-title>
 </nb-list-item>
+```
+
+## NbSectionHeaderDirective
+
+Marks a heading as the header of the section after it, whatever the section holds, e.g. a grid of cards, where a
+platform look can't tell it from the markup:
+
+```html
+<h2 nbSectionHeader>May 2026</h2>
+<div class="tiles">…</div>
+```
+
+Each platform look draws it as its section headers: iOS, Android and KDE as they draw a heading right before a list
+or a card, GNOME as a preferences group's title, macOS bold at the body's size and Windows in BodyStrong. Lyra's own
+themes leave the heading as it is.
+
+### Example: Section headers
+
+`list/list-section-headers.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbListComponent,
+    NbListItemComponent,
+    NbSectionHeaderDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-list-section-headers',
+    templateUrl: './list-section-headers.component.html',
+    styleUrl: './list-section-headers.component.scss',
+    imports: [NbCardComponent, NbCardBodyComponent, NbListComponent, NbListItemComponent, NbSectionHeaderDirective]
+})
+export class ListSectionHeadersComponent {}
+```
+
+`list/list-section-headers.component.html`:
+
+```html
+<h2 class="subtitle"
+    nbSectionHeader>Places</h2>
+<nb-list>
+    <nb-list-item>Riverside</nb-list-item>
+    <nb-list-item>Old town</nb-list-item>
+</nb-list>
+
+<h2 class="subtitle"
+    nbSectionHeader>May 2026</h2>
+<div class="tiles">
+    <nb-card>
+        <nb-card-body>Riverside walk, 12 photos</nb-card-body>
+    </nb-card>
+    <nb-card>
+        <nb-card-body>Old town walk, 8 photos</nb-card-body>
+    </nb-card>
+</div>
+```
+
+`list/list-section-headers.component.scss`:
+
+```scss
+:host {
+    display: block;
+    max-width: 30rem;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+nb-card {
+    margin: 0;
+}
 ```
 
 This page on the web: https://liquid-js.github.io/lyra/components/global/list/
@@ -10454,9 +11004,10 @@ export class MenuAutoCollapseComponent {
 </nb-card>
 ```
 
-The parents of the selected item show as selected too. With `highlightParents` set to `false`, only the item does,
-and a parent while its closed submenu hides the item. An item with `collapsible: false` always shows its children,
-without a toggle, e.g. the sections of the page it links to:
+The selected item keeps its colours under the pointer; in a submenu, the `menu-submenu-item-selected-hover-*`
+variables can change them. The parents of the selected item show as selected too. With `highlightParents` set to
+`false`, only the item does, and a parent while its closed submenu hides the item. An item with `collapsible: false`
+always shows its children, without a toggle, e.g. the sections of the page it links to:
 ```html
 <nb-menu [items]="[{ title: 'Guide', link: '/guide', collapsible: false, children: sections }]"
          [highlightParents]="false" />
@@ -10542,15 +11093,17 @@ items: NbMenuItem[] = [
   { title: 'Name', ariaRole: 'radio', checked: true },
   { title: 'Date modified', ariaRole: 'radio', checked: false },
   { title: 'Show archived', checked: false },
-  { divider: true, title: '' },
+  NbMenuItem.divider(),
   { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
 ]
 ```
 
-An item's `shortcut` shows its keyboard shortcut at its end, muted, e.g. `⌘N` or `Ctrl+N`, in a menu and in a
-context menu alike. The menu doesn't bind the keys: the app does. `keyShortcuts` gives them to assistive tech in
-`aria-keyshortcuts` syntax, e.g. `Control+N`, which then reads them rather than the shown text, so they aren't
-read twice:
+An item's `keys` give it a keyboard shortcut, e.g. `Mod+O` or a standard action's, `{ action: 'save' }`: it shows at
+the item's end, muted, as the platform writes it, e.g. `⌘S` on a Mac and `Ctrl+S` elsewhere, in a menu and in a
+context menu alike, assistive tech reads it as the item's `aria-keyshortcuts`, and pressing it does what a click on
+the item does, while the menu is on the page, in the `nbKeysScope` it's in. Here they work while the focus is in the
+card, its scope. See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md) for how to write them, where they
+show and where they work:
 
 ### Example: Shortcuts
 
@@ -10558,23 +11111,24 @@ read twice:
 
 ```ts
 import { Component } from '@angular/core'
-import { NbMenuItem, NbCardComponent, NbMenuComponent } from '@liquid-js/lyr-core'
+import { NbMenuItem, NbCardComponent, NbKeysScopeDirective, NbMenuComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-menu-shortcuts',
     templateUrl: './menu-shortcuts.component.html',
     styleUrls: ['./menu-shortcuts.component.scss'],
-    imports: [NbCardComponent, NbMenuComponent]
+    imports: [NbCardComponent, NbKeysScopeDirective, NbMenuComponent]
 })
 export class MenuShortcutsComponent {
 
+    // Standard actions, with each platform's keys; Settings has none on Windows.
     items: NbMenuItem[] = [
-        { title: 'New document', shortcut: 'Ctrl+N', keyShortcuts: 'Control+N' },
-        { title: 'Open…', shortcut: 'Ctrl+O', keyShortcuts: 'Control+O' },
-        { title: 'Save', shortcut: 'Ctrl+S', keyShortcuts: 'Control+S' },
-        { title: '', divider: true },
-        { title: 'Print…', shortcut: 'Ctrl+P', keyShortcuts: 'Control+P' },
-        { title: 'Close', shortcut: 'Ctrl+W', keyShortcuts: 'Control+W' }
+        { title: 'Open…', keys: { action: 'open' } },
+        { title: 'Save', keys: { action: 'save' } },
+        { title: 'Save as…', keys: { action: 'saveAs' } },
+        NbMenuItem.divider(),
+        { title: 'Print…', keys: { action: 'print' } },
+        { title: 'Settings…', keys: { action: 'preferences' } }
     ]
 }
 ```
@@ -10582,7 +11136,7 @@ export class MenuShortcutsComponent {
 `menu/menu-shortcuts.component.html`:
 
 ```html
-<nb-card>
+<nb-card nbKeysScope>
     <nb-menu [items]="items" />
 </nb-card>
 ```
@@ -10594,6 +11148,9 @@ nb-card {
     width: 20rem;
 }
 ```
+
+An item's `shortcut` shows text of the app's own there instead, the same on every platform, and `keyShortcuts` names
+its keys for assistive tech in `aria-keyshortcuts` syntax, e.g. `Control+N`; the menu binds neither.
 
 The `menu-*` theme variables apply to every menu: in the sidebar, in the header and in context menus. A sidebar's
 menu takes its colours from the `sidebar-menu-*` ones (see the sidebar). To size one kind of menu apart, set a
@@ -10786,6 +11343,7 @@ nb-card-body {
 - `menu-item-shortcut-text-color`: `#8f9bb3`, following `text-hint-color`
 - `menu-item-shortcut-text-font-size`: `0.8125rem`, following `text-paragraph-2-font-size`
 - `menu-item-shortcut-text-font-weight`: `400`, following `text-paragraph-2-font-weight`
+- `menu-item-shortcut-text-font-style`: `normal`
 - `menu-item-shortcut-start-margin`: `1.5rem`
 - `menu-item-basic-text-color`: `#222b45`, following `text-basic-color`
 - `menu-item-primary-text-color`: `#3469d1`, following `text-primary-color`
@@ -10816,10 +11374,10 @@ nb-card-body {
 - `menu-submenu-item-selected-border-color`: `#3469d1`, following `color-primary-default`
 - `menu-submenu-item-selected-text-color`: `#3469d1`, following `menu-item-selected-text-color`
 - `menu-submenu-item-icon-selected-color`: `#3469d1`, following `menu-item-icon-selected-color`
-- `menu-submenu-item-selected-hover-background-color`: `#f7f9fc`, following `menu-submenu-item-hover-background-color`
+- `menu-submenu-item-selected-hover-background-color`: `rgba(52, 105, 209, 0.08)`, following `menu-submenu-item-selected-background-color`
 - `menu-submenu-item-selected-hover-border-color`: `#5c89e4`, following `color-primary-hover`
-- `menu-submenu-item-selected-hover-text-color`: `#5c89e4`, following `menu-submenu-item-hover-text-color`
-- `menu-submenu-item-icon-selected-hover-color`: `#5c89e4`, following `menu-submenu-item-icon-hover-color`
+- `menu-submenu-item-selected-hover-text-color`: `#3469d1`, following `menu-submenu-item-selected-text-color`
+- `menu-submenu-item-icon-selected-hover-color`: `#3469d1`, following `menu-submenu-item-icon-selected-color`
 - `menu-dropdown-background-color`: `#ffffff`, following `option-list-background-color`
 - `menu-dropdown-border-style`: `solid`, following `option-list-border-style`
 - `menu-dropdown-border-width`: `0.0625rem`, following `option-list-border-width`
@@ -10906,18 +11464,19 @@ export class MenuLinkParamsComponent {
 - `collapsible`: `boolean` — Whether the submenu opens and closes (`true` by default). With `false` the children always show and the item has no toggle, e.g. the sections of the page it links to. A horizontal menu's dropdowns still open and close.
 - `data`: `D` — The app's own data of the item.
 - `disabled`: `boolean` — Shows the item dimmed, as one that can't be used now: it isn't followed, checked or opened, sends no click or select events, and the keyboard passes over it.
-- `divider`: `boolean` — A line between groups of items rather than an item: its other fields don't apply.
+- `divider`: `boolean` — A line between groups of items rather than an item: its other fields don't apply, so `NbMenuItem.divider()` makes one without a title.
 - `expanded`: `boolean` — Whether the submenu is open; the menu updates it as the user opens and closes submenus.
 - `group`: `boolean` — A heading rather than a link: shown as plain text.
 - `hidden`: `boolean` — Leaves the item out of the menu; a parent whose children are all hidden shows as a plain item.
 - `home`: `boolean` — The item `NbMenuService.navigateHome()` goes to.
 - `icon`: `string | NbIconConfig` — Icon name, or an icon config.
-- `keyShortcuts`: `string` — The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`. The menu doesn't bind them. With them, `shortcut` is only shown, so it isn't read twice.
+- `keys`: `NbKeys` — The item's keyboard shortcut (`NbKeys`), e.g. `Mod+N` or `{ action: 'redo' }`: it shows at the item's end as the platform writes it (`⇧⌘Z`, `Ctrl+Y`) where shortcuts show (`NbComponentDefaults.keys.show`), assistive tech reads it as `aria-keyshortcuts`, and pressing it does what a click on the item does: in an `nb-menu`, while it's on the page, in the `nbKeysScope` it's in; in a context menu a right click opens, while its host has the focus or the menu is open; in one a click opens, in the scope its host is in, or anywhere on the page. A disabled or hidden item's doesn't work. `shortcut` and `keyShortcuts` win over what it shows and what assistive tech reads. See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md).
+- `keyShortcuts`: `string` — The item's keyboard shortcuts for assistive tech, in `aria-keyshortcuts` syntax, e.g. `Control+N Meta+N`, over `keys`'. The menu binds only `keys`. With them, `shortcut` is only shown, so it isn't read twice.
 - `link`: `string` — Link for the router (`routerLink`).
 - `pathMatch`: `'full' | 'prefix'` — How the URL must match `link` for the item to be selected: wholly (`full`, the default), or as a prefix ending at a path segment (`prefix`). `queryParams` and `fragment` are matched the same way.
 - `queryParams`: `Params` — Query params of the `routerLink`; they also tell items with the same `link` apart when selecting from the URL.
 - `selectedIcon`: `string | NbIconConfig` — The icon while the item shows as selected, e.g. a filled one for `home-outline`, drawn as named. Unset, the item's `icon` shows, in `NbComponentDefaults.selectedIconStyle` if the app or its look sets one.
-- `shortcut`: `string` — The keyboard shortcut shown at the item's end, as display text, e.g. `⌘N` or `Ctrl+N`. The menu doesn't bind the keys: the app does. Without `keyShortcuts`, assistive tech reads it with the title.
+- `shortcut`: `string` — The keyboard shortcut shown at the item's end, as display text, e.g. `⌘N` or `Ctrl+N`, over `keys`'. It shows wherever the item does; the menu binds only `keys`. Without `keyShortcuts` or `keys`, assistive tech reads it with the title.
 - `skipLocationChange`: `boolean` — The `routerLink`'s `skipLocationChange`.
 - `status`: `NbComponentOrCustomStatus` — Colours the title and the icon, e.g. `danger` for an item that deletes. Some platforms don't, e.g. macOS, so a look of their kind leaves it out.
 - `target`: `string` — The link's `target`; a link that opens elsewhere (e.g. `_blank`) doesn't take the selection.
@@ -11114,6 +11673,638 @@ export function menuServiceItems(base: string): NbMenuItem[] {
 - `onSubmenuToggle(): Observable<NbMenuBag>`
 
 This page on the web: https://liquid-js.github.io/lyra/components/navigation/menu/
+
+---
+
+# Keyboard Shortcuts
+
+## NbKeysDirective
+
+Gives an element a keyboard shortcut, written once and shown and bound as each platform does: pressing it focuses a
+field and selects its text, e.g. a search's, and clicks anything else, e.g. a button, unless the element is disabled.
+The element's `aria-keyshortcuts` names the keys for assistive tech, and `nbKeysLabel` shows them, e.g. as a hint in
+the field. It works in the closest `nbKeysScope` around it, or anywhere on the page outside any. A text tooltip on
+the element (`nbTooltip`) ends with them, e.g. `Bold (⌘B)`.
+
+### Example: Search by its shortcut
+
+`keys/keys-search.component.ts`:
+
+```ts
+import { Component } from '@angular/core'
+import {
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbFormFieldComponent,
+    NbIconComponent,
+    NbInputDirective,
+    NbKeysDirective,
+    NbKeysLabelDirective,
+    NbPrefixDirective,
+    NbSuffixDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-keys-search',
+    templateUrl: './keys-search.component.html',
+    styleUrls: ['./keys-search.component.scss'],
+    imports: [
+        NbCardComponent,
+        NbCardBodyComponent,
+        NbFormFieldComponent,
+        NbIconComponent,
+        NbInputDirective,
+        NbPrefixDirective,
+        NbSuffixDirective,
+        NbKeysDirective,
+        NbKeysLabelDirective
+    ]
+})
+export class KeysSearchComponent {}
+```
+
+`keys/keys-search.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <nb-form-field>
+            <nb-icon nbPrefix
+                icon="search-outline" />
+            <input nbInput
+                fullWidth
+                type="search"
+                placeholder="Search documents"
+                aria-label="Search documents"
+                nbKeys="Mod+K" />
+            <kbd nbSuffix
+                nbKeysLabel="Mod+K"></kbd>
+        </nb-form-field>
+        <p class="hint">The shortcut focuses the search from anywhere on the page.</p>
+    </nb-card-body>
+</nb-card>
+```
+
+`keys/keys-search.component.scss`:
+
+```scss
+nb-card {
+    max-width: 28rem;
+}
+
+kbd {
+    padding: 0.125rem 0.375rem;
+    border: 1px solid var(--border-basic-color-4);
+    border-radius: 0.25rem;
+    color: var(--text-hint-color);
+    font-family: inherit;
+    font-size: var(--text-caption-font-size);
+    line-height: var(--text-caption-line-height);
+}
+
+.hint {
+    margin: 0.75rem 0 0;
+    color: var(--text-hint-color);
+    font-size: var(--text-paragraph-2-font-size);
+}
+```
+
+```html
+<nb-form-field>
+  <input nbInput type="search" aria-label="Search" nbKeys="Mod+K">
+  <kbd nbSuffix nbKeysLabel="Mod+K"></kbd>
+</nb-form-field>
+```
+
+### Installation
+
+Import the directives into your standalone component; they need no providers:
+```ts
+@Component({
+  imports: [NbKeysDirective, NbKeysLabelDirective, NbKeysScopeDirective],
+})
+export class PageComponent { }
+```
+
+### Writing a shortcut
+
+A shortcut (`NbKeys`) is modifiers and a key joined by `+`, e.g. `Mod+Shift+P`. `Mod` is ⌘ on Apple's platforms and
+Ctrl on the others, so `Mod+K` is ⌘K on a Mac or an iPad and Ctrl+K on Windows and Linux. `Ctrl`, `Alt` (⌥ on a
+Mac), `Shift` and `Meta` (⌘, or the Windows or Super key) are those keys everywhere. The key is a letter or a digit,
+a character such as `,` or `?` (`Plus` for `+`), `Space`, `F1` to `F24`, or a `KeyboardEvent.key` name, e.g. `Enter`,
+`Escape`, `Delete`, `PageUp` or `ArrowLeft`, also written `Esc`, `Del`, `Return`, `Ins`, `PgUp` and `PgDn`. Several
+shortcuts, separated by spaces as in `aria-keyshortcuts`, all work, and the first one shows: `Mod+Y Mod+Shift+Z`.
+
+A letter matches the character typed, on any keyboard layout, or the key's place where it types no Latin letter,
+e.g. with ⌥ on a Mac or on a Cyrillic layout. A character such as `?` matches whichever key types it, so `Mod+?`
+needs no `Shift`.
+
+### Standard actions and other platforms' keys
+
+Some actions have different keys on each platform: Redo is ⇧⌘Z on a Mac and Ctrl+Y on Windows, Delete is ⌘⌫ and
+Del, Rename Return (↩︎) and F2. A shortcut that names a standard action has each platform's established keys;
+`NbKeysBinding` lists them all:
+
+```html
+<button nbButton [nbKeys]="{ action: 'redo' }" (click)="redo()">Redo</button>
+```
+
+`apple`, `windows` and `linux` give one platform keys of its own, and `null` gives it none, e.g.
+`{ action: 'find', windows: 'Mod+F F3' }`. A shortcut of the app's own has `keys` for the other platforms:
+`{ keys: 'Mod+K', apple: 'Mod+Shift+O', linux: null }`. An app changes a standard action's keys once, for every
+shortcut that names it, in its component defaults:
+
+```ts
+provideNbComponentDefaults({
+  keys: { actions: { redo: { windows: 'Mod+Shift+Z' } } },
+})
+```
+
+A shortcut's keys on a platform are the first of these it has: its own for the platform; for a standard action, the
+app's keys for the platform, then the action's standard keys; for any other, `keys`, or the string itself.
+
+### Shortcuts in code
+
+`bindNbKeys(keys, run, options)` runs a function on a shortcut, until the component or service that calls it is
+destroyed, or the function it returns is called. Call it where `inject` works, e.g. in a constructor. The keys may be
+a signal, `enabled` turns the shortcut off while its action isn't available, and `scope` names where it works:
+
+```ts
+constructor() {
+  bindNbKeys({ action: 'save' }, () => this.save(), { enabled: () => this.dirty() });
+}
+```
+
+`injectNbKeys()` gives, as a signal, the platform, whether shortcuts show, and `describe(keys)`, which writes a
+shortcut's keys as the platform does (`label`, e.g. `⇧⌘Z`) and for `aria-keyshortcuts` (`aria`), e.g. for a tooltip
+of your own. `describeNbKeys(keys, platform)` does the same for a platform you name, e.g. on the server.
+
+### In a tooltip
+
+A text tooltip ends with its host's shortcut in parentheses, as Windows and KDE write it, where shortcuts show:
+`Bold (⌘B)` on a Mac and `Bold (Ctrl+B)` elsewhere. Assistive tech reads the tooltip without them, as it reads the
+host's `aria-keyshortcuts`. `nbTooltipKeys` shows a shortcut bound elsewhere, e.g. by `bindNbKeys`, on an element
+without `nbKeys`, and gives the element its `aria-keyshortcuts`; on one with `nbKeys`, it replaces them in the
+tooltip, or leaves them out as `null`. A template tooltip shows only what it says, e.g. a `kbd` with `nbKeysLabel`.
+
+```html
+<button nbButton ghost size="small" aria-label="Bold" nbTooltip="Bold" nbKeys="Mod+B">
+  <nb-icon icon="bold-outline" />
+</button>
+<button nbButton ghost size="small" aria-label="Undo" nbTooltip="Undo" [nbTooltipKeys]="{ action: 'undo' }">
+  <nb-icon icon="undo-outline" />
+</button>
+```
+
+The shortcut has the tooltip text's type and colour, in every status, unless the theme sets
+`tooltip-shortcut-text-color`, `tooltip-shortcut-text-font-size`, `tooltip-shortcut-text-font-weight` or
+`tooltip-shortcut-text-font-style`, as `menu-item-shortcut-text-*` do for a menu's items. A colour mixed from
+`currentcolor` dims it in every status; it has less contrast than the text, so check it on the statuses you use:
+
+```scss
+$nb-themes: nb-register-theme(
+  (
+    tooltip-shortcut-text-color: color-mix(in srgb, currentcolor 70%, transparent),
+  ),
+  default,
+  default
+);
+```
+
+### Keys the focus keeps
+
+The control with the focus keeps the keys it uses. A text field keeps the keys without Ctrl, ⌥ or ⌘, but the function
+keys and Escape, and its editing keys: A, C, V, X, Y and Z with any modifier, e.g. ⌘C and Ctrl+Z, Backspace, Delete,
+the arrows, Home and End. A button, a link or a widget, e.g. a menu item or a tab, keeps Enter, Space, the arrows,
+Home, End, Page Up and Page Down. A key press that something else handled (`preventDefault`), one while an input
+method composes text, and a held key's repeats run no shortcut. A shortcut that runs takes the key press from the
+browser, e.g. Ctrl+K from its address bar.
+
+### Menus
+
+A menu item's `keys` (`NbMenuItem.keys`) shows at its end as the platform writes it, and pressing them does what a
+click on the item does: it follows the item's link, checks a choice, and emits the click. An `nb-menu`'s work while
+it's on the page. A context menu's work while its menu is closed too: for one a right click opens, while its host has
+the focus or its menu is open, as the host is a scope of its own; for one a click opens, in the scope its host is in,
+or anywhere on the page, as a menu bar's do. Hidden and disabled items' don't work. An item's `shortcut` and
+`keyShortcuts` still set the text shown and the keys assistive tech reads, over `keys`', but only `keys` binds.
+
+### Example: Standard actions in a context menu
+
+`keys/keys-menu.component.ts`:
+
+```ts
+import { Component, DestroyRef, inject, signal } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
+import { filter } from 'rxjs/operators'
+import { NbCardBodyComponent, NbCardComponent, NbContextMenuDirective, NbMenuItem, NbMenuService } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-keys-menu',
+    templateUrl: './keys-menu.component.html',
+    styleUrls: ['./keys-menu.component.scss'],
+    imports: [NbCardComponent, NbCardBodyComponent, NbContextMenuDirective]
+})
+export class KeysMenuComponent {
+    // Each platform's keys for these actions, e.g. Redo is ⇧⌘Z on a Mac, Ctrl+Y on Windows and Ctrl+Shift+Z on Linux.
+    readonly items: NbMenuItem[] = [
+        { title: 'Undo', keys: { action: 'undo' } },
+        { title: 'Redo', keys: { action: 'redo' } },
+        NbMenuItem.divider(),
+        { title: 'Cut', keys: { action: 'cut' } },
+        { title: 'Copy', keys: { action: 'copy' } },
+        { title: 'Paste', keys: { action: 'paste' } },
+        NbMenuItem.divider(),
+        { title: 'Rename', keys: { action: 'rename' } },
+        { title: 'Delete', status: 'danger', keys: { action: 'delete' } },
+        NbMenuItem.divider(),
+        { title: 'Settings…', keys: { action: 'preferences' } }
+    ]
+
+    readonly lastAction = signal('Nothing yet')
+
+    constructor() {
+        inject(NbMenuService)
+            .onItemClick()
+            .pipe(filter(({ tag }) => tag === 'keys-document'), takeUntilDestroyed(inject(DestroyRef)))
+            .subscribe(({ item }) => this.lastAction.set(item.title))
+    }
+}
+```
+
+`keys/keys-menu.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <div class="document"
+            tabindex="0"
+            role="group"
+            aria-label="Quarterly report"
+            [nbContextMenu]="items"
+            nbContextMenuTrigger="contextmenu"
+            nbContextMenuTag="keys-document">
+            <h3>Quarterly report</h3>
+            <p>Right-click here, or press the ContextMenu key, for the menu. Its shortcuts work while this has the focus.</p>
+        </div>
+        <p class="last"
+            aria-live="polite">Last action: {{ lastAction() }}</p>
+    </nb-card-body>
+</nb-card>
+```
+
+`keys/keys-menu.component.scss`:
+
+```scss
+nb-card {
+    max-width: 28rem;
+}
+
+.document {
+    padding: 1rem;
+    border: 1px dashed var(--border-basic-color-4);
+    border-radius: var(--border-radius);
+
+    h3 {
+        margin: 0 0 0.5rem;
+        font-size: var(--text-subtitle-font-size);
+        line-height: var(--text-subtitle-line-height);
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.last {
+    margin: 0.75rem 0 0;
+    color: var(--text-hint-color);
+    font-size: var(--text-paragraph-2-font-size);
+}
+```
+
+### Where shortcuts show
+
+Shortcuts show where there's a mouse or a trackpad (`any-pointer: fine`), e.g. on a desktop or an iPad with a
+trackpad, and not on a touch screen alone, where a keyboard is rare, nor on the server. They work either way, e.g.
+on a phone with a keyboard. The iOS and Android looks hide them on a phone. `NbComponentDefaults.keys.show` decides
+instead, e.g. `false` in an app whose own menu bar shows them, for the whole app or, with
+`provideNbComponentDefaults` in a component's providers, for a part of it.
+
+### The platform
+
+The keys follow the device, as its keyboard decides which keys there are: `apple` on a Mac, an iPad and an iPhone,
+`windows` on Windows, and `linux` on Linux, ChromeOS, Android and the rest, from `navigator.userAgentData` or
+`navigator.platform`. A platform look doesn't change it: a macOS look on a PC still shows the PC's Ctrl keys, which
+are the ones that work there. An app that knows better, e.g. an Electron app, or that wants its look to decide, sets
+`NbComponentDefaults.keys.platform`.
+
+### Reserved keys
+
+Some keys never reach the page. The system keeps its own, e.g. ⌘Q, ⌘H, ⌘M, ⌘Tab and ⌘Space on a Mac, Alt+F4, Alt+Tab
+and Alt+Space on Windows and Linux, and any with the Windows or Super key. A browser's tab, but not an installed
+app's window, keeps the browser's: Mod+N, Mod+T and Mod+W, with or without Shift, and Ctrl+Tab, and outside Apple's
+platforms Ctrl+F4, Ctrl+Page Up and Ctrl+Page Down too. In development, Lyra warns in the console of a shortcut with
+such keys on the platform, and binds it all the same.
+
+### Inputs
+
+- `nbKeys`: `NbKeys | null | undefined` — The shortcut.
+- `nbTooltipKeys`: `NbKeys | null | undefined` — The shortcut a text tooltip on the element ends with, where it's bound elsewhere, e.g. by `bindNbKeys`: it isn't bound here, and it's the element's `aria-keyshortcuts` without `nbKeys`. With `nbKeys`, `null` leaves the keys out of the tooltip.
+
+### Properties
+
+- `label`: `Signal<string | undefined>`
+
+## NbKeysLabelDirective
+
+Shows a shortcut's keys (`NbKeys`) as its platform writes them in its host, e.g. a `kbd` hint in a search field:
+`⌘K` on a Mac and `Ctrl+K` elsewhere for `Mod+K`, or the first of several. The host is hidden where shortcuts don't
+show (see `NbComponentDefaults.keys.show`) or the platform has no keys for the shortcut, and always hidden from
+assistive tech, which reads the keys in the `aria-keyshortcuts` of the element they work on, e.g. `nbKeys`'.
+
+```html
+<button nbButton [nbKeys]="{ action: 'save' }">
+  Save <kbd [nbKeysLabel]="{ action: 'save' }"></kbd>
+</button>
+```
+
+It only shows the keys; `nbKeys` or `bindNbKeys` binds them.
+
+### Inputs
+
+- `nbKeysLabel`: `NbKeys | null | undefined` — The shortcut.
+
+## NbKeysScopeDirective
+
+Makes its host a scope of keyboard shortcuts, e.g. an editor's: those bound in it, by `nbKeys`, `bindNbKeys` or the
+items of a menu in it, work only while it's active. Several of them beside each other, e.g. two editors that bind the
+same keys, each keep their own, so the keys go to the active one alone.
+
+A scope is active while the focus is in it, or, while nothing has the focus, after a click in it, e.g. on an editor's
+text that can't take the focus. The pointer over it doesn't make it active, as keys follow the focus on every
+platform. A context menu of an element in it counts as in it while it's open, though the menu isn't in its element,
+so the keys typed with an editor's menu open go to that editor; `NbKeysScope.attach` counts another element of the
+scope's as in it, e.g. a popover. A context menu a right click opens makes its host a scope of its own, inside the
+one around it.
+
+Scopes nest. The shortcuts of the innermost active scope come first, then those of the scopes it's in, then the
+page's, so the keys a scope doesn't bind still work in it: an editor's Mod+K, e.g. for a link, wins over the page's
+Mod+K for search while the editor is active, and the page's runs everywhere else. Within one scope, the shortcut
+bound last wins. With no scope active, scoped shortcuts don't run, and the page's do.
+
+### Example: Two editors with the same shortcuts
+
+`keys/keys-scopes.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbCardHeaderComponent,
+    NbInputDirective,
+    NbKeysDirective,
+    NbKeysLabelDirective,
+    NbKeysScopeDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-keys-scopes',
+    templateUrl: './keys-scopes.component.html',
+    styleUrls: ['./keys-scopes.component.scss'],
+    imports: [
+        NbCardComponent,
+        NbCardHeaderComponent,
+        NbCardBodyComponent,
+        NbButtonComponent,
+        NbInputDirective,
+        NbKeysDirective,
+        NbKeysLabelDirective,
+        NbKeysScopeDirective
+    ]
+})
+export class KeysScopesComponent {
+    // Each editor is a scope of its own, so the same shortcuts work only in the one with the focus.
+    readonly editors = [
+        { name: 'Summary', text: 'Sales grew in every region this quarter.', bold: signal(false), italic: signal(false) },
+        { name: 'Next steps', text: 'Hire two engineers and open the London office.', bold: signal(false), italic: signal(false) }
+    ]
+}
+```
+
+`keys/keys-scopes.component.html`:
+
+```html
+<div class="editors">
+    @for (editor of editors; track editor.name) {
+    <nb-card nbKeysScope>
+        <nb-card-header>{{ editor.name }}</nb-card-header>
+        <nb-card-body>
+            <div class="toolbar">
+                <button nbButton
+                    type="button"
+                    size="small"
+                    [status]="editor.bold() ? 'primary' : 'basic'"
+                    [attr.aria-pressed]="editor.bold()"
+                    nbKeys="Mod+B"
+                    (click)="editor.bold.set(!editor.bold())">
+                    Bold <kbd nbKeysLabel="Mod+B"></kbd>
+                </button>
+                <button nbButton
+                    type="button"
+                    size="small"
+                    [status]="editor.italic() ? 'primary' : 'basic'"
+                    [attr.aria-pressed]="editor.italic()"
+                    nbKeys="Mod+I"
+                    (click)="editor.italic.set(!editor.italic())">
+                    Italic <kbd nbKeysLabel="Mod+I"></kbd>
+                </button>
+            </div>
+            <textarea nbInput
+                fullWidth
+                rows="3"
+                [attr.aria-label]="editor.name"
+                [class.bold]="editor.bold()"
+                [class.italic]="editor.italic()">{{ editor.text }}</textarea>
+        </nb-card-body>
+    </nb-card>
+    }
+</div>
+```
+
+`keys/keys-scopes.component.scss`:
+
+```scss
+.editors {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+
+    nb-card {
+        margin: 0;
+    }
+}
+
+.toolbar {
+    display: flex;
+    gap: 0.5rem;
+    margin-block-end: 0.75rem;
+}
+
+kbd {
+    margin-inline-start: 0.5rem;
+    font-family: inherit;
+    font-weight: normal;
+    opacity: 0.7;
+    text-transform: none;
+}
+
+// The field's own weight, so that bold shows.
+textarea {
+    --input-medium-text-font-weight: var(--text-paragraph-font-weight);
+
+    resize: vertical;
+
+    &.bold {
+        --input-medium-text-font-weight: bold;
+    }
+
+    &.italic {
+        font-style: italic;
+    }
+}
+```
+
+```html
+<section nbKeysScope>
+  <textarea aria-label="Text"></textarea>
+  <button nbButton nbKeys="Mod+B">Bold</button>
+</section>
+```
+
+An editor component is a scope with the directive on its host, so the shortcuts it binds work only in the copy
+that's active:
+
+```ts
+@Component({
+  selector: 'app-editor',
+  hostDirectives: [NbKeysScopeDirective],
+})
+export class EditorComponent {
+  constructor() {
+    bindNbKeys('Mod+B', () => this.toggleBold());
+  }
+}
+```
+
+`NB_KEYS_SCOPE` injects the closest scope around a component, which `bindNbKeys` binds in by default.
+
+### Properties
+
+- `scope`: `NbKeysScope` — The scope, e.g. to `attach` an overlay of the host's to it.
+
+## NbKeysBinding
+
+A shortcut with a standard action's keys, or keys of its own on some platforms, see `NbKeys`.
+
+The standard actions' keys (`NB_STANDARD_KEYS`), as each platform writes them; where a platform has several, all of
+them work and the first shows:
+
+| Action         | Apple  | Windows              | Linux                  |
+| -------------- | ------ | -------------------- | ---------------------- |
+| `new`          | ⌘N     | Ctrl+N               | Ctrl+N                 |
+| `open`         | ⌘O     | Ctrl+O               | Ctrl+O                 |
+| `save`         | ⌘S     | Ctrl+S               | Ctrl+S                 |
+| `saveAs`       | ⇧⌘S    | Ctrl+Shift+S         | Ctrl+Shift+S           |
+| `print`        | ⌘P     | Ctrl+P               | Ctrl+P                 |
+| `close`        | ⌘W     | Ctrl+W, Ctrl+F4      | Ctrl+W                 |
+| `undo`         | ⌘Z     | Ctrl+Z               | Ctrl+Z                 |
+| `redo`         | ⇧⌘Z    | Ctrl+Y, Ctrl+Shift+Z | Ctrl+Shift+Z           |
+| `cut`          | ⌘X     | Ctrl+X               | Ctrl+X                 |
+| `copy`         | ⌘C     | Ctrl+C               | Ctrl+C                 |
+| `paste`        | ⌘V     | Ctrl+V               | Ctrl+V                 |
+| `selectAll`    | ⌘A     | Ctrl+A               | Ctrl+A                 |
+| `delete`       | ⌘⌫     | Del                  | Del                    |
+| `rename`       | ↩︎ (Return) | F2              | F2                     |
+| `find`         | ⌘F     | Ctrl+F               | Ctrl+F                 |
+| `findNext`     | ⌘G     | F3                   | Ctrl+G, F3             |
+| `findPrevious` | ⇧⌘G    | Shift+F3             | Ctrl+Shift+G, Shift+F3 |
+| `refresh`      | ⌘R     | F5, Ctrl+R           | F5, Ctrl+R             |
+| `back`         | ⌘[     | Alt+←                | Alt+←                  |
+| `forward`      | ⌘]     | Alt+→                | Alt+→                  |
+| `preferences`  | ⌘,     | none                 | Ctrl+,                 |
+| `help`         | ⌘?     | F1                   | F1                     |
+
+`apple`, `windows` and `linux` give the platform keys of the shortcut's own, over the action's and the app's, as
+`NbKeys` writes them, or `null` for none there.
+
+### Properties
+
+- `action`: `NbKeysAction` — A standard action, whose keys apply on the platforms the binding gives none for: the app's (`NbComponentDefaults.keys.actions`), or else those in `NB_STANDARD_KEYS`.
+- `keys`: `string` — Without an `action`, the keys on the platforms the binding gives none for; none there without it.
+
+## NbKeysDefaults
+
+How keyboard shortcuts show and which keys an action has, see `NbKeys`.
+
+### Properties
+
+- `actions`: `Partial<Record<NbKeysAction, Partial<NbPlatformKeys>>>` — The app's keys for standard actions, on the platforms it names, over `NB_STANDARD_KEYS`.
+- `platform`: `NbKeysPlatform` — The platform whose keys apply, over the one the browser runs on, e.g. for an Electron app to say.
+- `show`: `boolean` — Whether shortcuts show, e.g. at a menu item's end; they work either way. Unset, they show where there's a mouse or a trackpad (`any-pointer: fine`), and not on a touch screen alone, nor on the server.
+
+## NbBindKeysOptions
+
+Options of `bindNbKeys`.
+
+### Properties
+
+- `enabled`: `() => boolean` — Whether the shortcut works now, e.g. while its action is available; always without it.
+- `scope`: `NbKeysScope | 'page' | () => NbKeysScope | null | undefined` — Where the shortcut works: a scope, e.g. an editor's, or `page` for anywhere on the page; the closest `[nbKeysScope]` around the caller without it, or the page.
+
+## NbKeysContext
+
+The keyboard shortcuts' platform and whether they show, as a component reads them, see `injectNbKeys`.
+
+### Properties
+
+- `platform`: `NbKeysPlatform` — The platform whose keys apply.
+- `show`: `boolean` — Whether shortcuts show, e.g. at a menu item's end; they work either way.
+
+### Methods
+
+- `describe(keys: NbKeys | null | undefined): NbKeysLabel | undefined` — A shortcut's keys here, as people read them and as assistive tech does; `undefined` where it has none.
+
+## NbKeysLabel
+
+A shortcut's keys on a platform, as people read them and as assistive tech does.
+
+### Properties
+
+- `aria`: `string` — All of them, in `aria-keyshortcuts` syntax, e.g. `Control+Y Control+Shift+Z`.
+- `combos`: `NbKeyCombo[]`
+- `label`: `string` — The first shortcut, written as the platform writes it, e.g. `⇧⌘Z` or `Ctrl+Shift+Z`.
+
+## NbKeysScope
+
+Where keyboard shortcuts work: an element, e.g. an editor, while the focus is in it, or in an overlay it opened, e.g.
+its context menu, or, with nothing focused, after a click in it. `[nbKeysScope]` makes one; shortcuts bound in it
+belong to it.
+
+### Properties
+
+- `element`: `Element` — The scope's element.
+- `parent`: `NbKeysScope` — The scope it's in, if any.
+- `depth`: `number` — How deep in scopes it is: 1 in none, as the page's shortcuts, outside any, are at 0.
+
+### Methods
+
+- `attach(element: Element): () => void` — Counts an element outside the scope's, e.g. an overlay it opened, as in it, and in the scopes it's in, until the returned function is called.
+- `contains(node: Node): boolean` — Whether a node is in the scope: in its element, or in an element attached to it or to a scope in it.
+
+This page on the web: https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts/
 
 ---
 
@@ -11854,7 +13045,8 @@ tabs: NbRouteTab[] = [
 A tab is active while its link is, by `activeLinkOptions`; a tab's own `activeLinkOptions` add to the tabset's.
 A `disabled` tab is shown but isn't a link, and a tab's `badgeText` or `badgeDot` shows a badge on it: in a `bar`,
 over its icon's top end corner, which the `route-tabset-bar-badge-*-offset` variables move it from, as `translate`
-does (percentages of the badge's size), e.g. for a platform's own placement.
+does (percentages of the badge's size), e.g. for a platform's own placement. In the other appearances, a dot is over
+the icon's corner too, as a view switcher marks a page, and a count follows the title; without an icon, both do.
 
 A tab with a `url` rather than a `route` is a plain link, e.g. to a page outside the app beside the app's own, in
 the tab row and in the menu the tabs fold into alike; `target` says where it opens:
@@ -12056,6 +13248,7 @@ export class RouteTabsetShowcaseComponent {
 - `route-tabset-bar-tab-text-font-weight`: `600`, following `text-caption-2-font-weight`
 - `route-tabset-bar-tab-text-line-height`: `1rem`, following `text-caption-2-line-height`
 - `route-tabset-bar-tab-text-transform`: `none`
+- `route-tabset-bar-tab-selected-background-color`: `rgba(0, 0, 0, 0)`, following `route-tabset-tab-selected-background-color`
 - `route-tabset-bar-badge-horizontal-offset`: `50%`
 - `route-tabset-bar-badge-vertical-offset`: `-50%`
 - `route-tabset-bar-badge-dot-mode-horizontal-offset`: `50%`, following `route-tabset-bar-badge-horizontal-offset`
@@ -12070,7 +13263,7 @@ the app's repository beside its pages.
 ### Properties
 
 - `activeLinkOptions`: `RouterLinkActive['routerLinkActiveOptions']` — When the tab is active, over the tabset's `activeLinkOptions`: e.g. `{ paths: 'subset' }` keeps a section's tab active on the routes under it, such as `/problems/12` for `/problems`.
-- `badgeDot`: `boolean` — Shows the badge as a dot, without its text.
+- `badgeDot`: `boolean` — Shows the badge as a dot, without its text: over the icon, if the tab shows one.
 - `badgeStatus`: `NbComponentOrCustomStatus` — The badge's status colour; `basic` by default.
 - `badgeText`: `string` — A badge's text, e.g. a count, after the title, or over the icon in a `bar`.
 - `disabled`: `boolean` — Shows the tab without making it a link; in the `more` menu, or the menu the tabs fold into, it's a disabled item.
@@ -12351,6 +13544,51 @@ export class ActionDotModeComponent {
 </nb-card>
 ```
 
+Set an action's `loading` while what it started runs, e.g. a sync: a spinner takes the icon's place, as on a
+loading button, and clicks do nothing. Folded into the menu, it's a disabled item meanwhile:
+
+### Example: Loading action
+
+`action/action-loading.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import { NbActionComponent, NbActionsComponent, NbCardBodyComponent, NbCardComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-action-loading',
+    templateUrl: './action-loading.component.html',
+    imports: [NbCardComponent, NbCardBodyComponent, NbActionsComponent, NbActionComponent]
+})
+export class ActionLoadingComponent {
+    readonly syncing = signal(false)
+
+    sync() {
+        this.syncing.set(true)
+        setTimeout(() => this.syncing.set(false), 2000)
+    }
+}
+```
+
+`action/action-loading.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <nb-actions size="medium">
+            <nb-action icon="refresh-outline"
+                title="Sync"
+                [loading]="syncing()"
+                (click)="sync()" />
+            <nb-action icon="bell-outline"
+                title="Notifications" />
+            <nb-action icon="settings-2-outline"
+                title="Settings" />
+        </nb-actions>
+    </nb-card-body>
+</nb-card>
+```
+
 On a phone, the actions that are icons with a `title` fold into a menu button below a breakpoint, as an app bar's
 do; the others, e.g. a user's picture, stay:
 ```html
@@ -12420,6 +13658,7 @@ An action in `nb-actions`: a link with an icon, or any content given instead of 
 - `href`: `string` — Plain `href` of the icon. Without `link` or `href` the icon is a link that goes nowhere.
 - `icon`: `string | NbIconConfig` — Icon name or config. Without it the action shows its content instead.
 - `link`: `string` — Router link of the icon; wins over `href`.
+- `loading`: `boolean` — Shows a spinner in place of the icon and ignores clicks while the action it started runs, as a button's `loading` does: it keeps its size and focus, and tells assistive technology it is busy. An action without an icon ignores it.
 - `title`: `string` — Title (tooltip) of the icon link.
 
 ### Properties
@@ -12565,8 +13804,10 @@ It's a navigation landmark named "Breadcrumb", which `aria-label` changes, with 
 is marked as the current page, and the separators are hidden from screen readers. Long trails wrap onto more
 lines.
 
-The separator is a `/`; an `ng-template` with `nbBreadcrumbSeparator` replaces it, e.g. with an icon. Mirror
-an arrow for right-to-left text yourself, as icons aren't mirrored:
+The separator is a `/`, or the icon of the app's `breadcrumbs.separatorIcon` default (`provideNbComponentDefaults`),
+e.g. a chevron, as the Windows look gives: `breadcrumbs-separator-icon-size` tall, and mirrored in right-to-left
+text. An `ng-template` with `nbBreadcrumbSeparator` replaces either, e.g. with an icon of the trail's own; mirror an
+arrow in it for right-to-left text yourself, as icons aren't mirrored:
 
 ### Example: Custom separator
 
@@ -12629,6 +13870,7 @@ export class BreadcrumbsSeparatorComponent {}
 
 - `breadcrumbs`: `Signal<readonly NbBreadcrumbComponent[]>`
 - `last`: `Signal<NbBreadcrumbComponent | undefined>`
+- `separatorIcon`: `Signal<string | NbIconConfig | undefined>`
 - `separatorTemplate`: `Signal<TemplateRef<any> | undefined>`
 
 ### Theme variables
@@ -12647,6 +13889,7 @@ export class BreadcrumbsSeparatorComponent {}
 - `breadcrumbs-link-border-radius`: `0.25rem`, following `border-radius`
 - `breadcrumbs-current-text-color`: `#222b45`, following `text-basic-color`
 - `breadcrumbs-separator-text-color`: `#8f9bb3`, following `text-hint-color`
+- `breadcrumbs-separator-icon-size`: `1em`
 
 ## NbBreadcrumbComponent
 
@@ -23956,7 +25199,7 @@ outline ones bind each tag's look to whether it's picked, `[appearance]="picked 
 - `tabIndex`: `number` — Tabindex of the list, e.g. `tabIndex="-1"`, as a select's.
 - `tagValidator`: `(tag: string) => boolean` — Decides whether typed text can become a tag; rejected text stays in the input.
 - `value`: `string[]` — The tags, when the list manages them; usually bound through a form control or `ngModel` instead. Leave it unset to place `nb-tag`s in the list yourself.
-- `wrap`: `boolean` — Whether its tags wrap onto more lines when they don't fit; without, they stay on one line that scrolls sideways, e.g. a phone's filters, and the active one scrolls into view.
+- `wrap`: `boolean` — Whether its tags wrap onto more lines when they don't fit; without, they stay on one line that scrolls sideways, e.g. a phone's filters, and the active one scrolls into view. That line is a row as wide as its container, so negative margins take it to a phone screen's edges.
 
 ### Outputs
 
@@ -25514,11 +26757,11 @@ export class ContextMenuItemsComponent {
     readonly items: NbMenuItem[] = [
         { title: 'Open' },
         { title: 'Paste', disabled: true },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Sort by', group: true },
         { title: 'Name', ariaRole: 'radio', checked: true },
         { title: 'Date modified', ariaRole: 'radio', checked: false },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Show hidden files', checked: false },
         {
             title: 'Move to',
@@ -25528,7 +26771,7 @@ export class ContextMenuItemsComponent {
                 { title: 'Archive', children: [{ title: '2025' }, { title: '2026' }] }
             ]
         },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
     ]
 }
@@ -25547,11 +26790,13 @@ export class ContextMenuItemsComponent {
 </nb-layout>
 ```
 
-Items are `NbMenuItem`s, as in `nb-menu`: e.g. a `shortcut` shows an item's keyboard shortcut at its end, which the
-app binds, with `keyShortcuts` for assistive tech:
+Items are `NbMenuItem`s, as in `nb-menu`: e.g. `keys` gives an item a keyboard shortcut, shown at its end as the
+platform writes it, which works while the menu is closed too: for a menu a right click opens, while the host has the
+focus or the menu is open; for one a click opens, in the `nbKeysScope` the host is in, or anywhere on the page. See
+[Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md):
 
 ```ts
-items = [{ title: 'Copy', shortcut: 'Ctrl+C', keyShortcuts: 'Control+C' }, { title: 'Paste', shortcut: 'Ctrl+V' }];
+items = [{ title: 'Copy', keys: { action: 'copy' } }, { title: 'Rename', keys: { action: 'rename' } }];
 ```
 
 `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
@@ -25750,7 +26995,7 @@ export class ContextMenuRightClickComponent {
         { title: 'Open' },
         { title: 'Rename' },
         { title: 'Pinned', checked: false },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Delete', status: 'danger' }
     ]
 }
@@ -26754,9 +27999,19 @@ screen up to 36rem, flush with the bottom. It slides up as it opens and back dow
 One that `closeOnBackdropClick` closes is swiped down to close too, once its content is scrolled to the top. The
 page dims under it by the theme's `dialog-sheet-backdrop-background-color`, the dialogs' backdrop colour unless set.
 `sheetOffset` floats it that far from the screen's sides and bottom with all its corners round, as iOS's sheets, and
-`sheetHandle` shows a drag handle at its top, as Android's.
+`sheetHandle` shows a drag handle at its top, as Android's handle and iOS's grabber.
 ```ts
 this.dialogService.open(DetailsComponent, { sheet: true, closeOnBackdropClick: true })
+```
+
+`sheetDetents` - the heights a sheet rests at, e.g. `['8rem', '50%', '100%']`: lengths, percentages of the most a
+sheet can be, or `content`. Its handle, a button, cycles through them and its arrow keys step them; dragging the
+handle, or the content where it can't scroll that way, moves the sheet between them. `sheetInitialDetent` is the one
+it opens at, `sheetBackdropFrom` the smallest at which it dims the page and is modal, and `NbDialogRef.sheetDetent`
+the one it's at. While it's open, `--nb-sheet-height` on the document's root is how much of the screen it covers,
+e.g. for a map's buttons to stay above it; at its tallest it has the `full-height` class.
+```ts
+this.dialogService.open(PlacesComponent, { sheet: true, hasBackdrop: false, sheetDetents: ['7.5rem', '50%', '100%'] })
 ```
 
 `fullScreen` - the dialog over the whole window, e.g. a step that takes a phone's whole attention, its content
@@ -26991,6 +28246,56 @@ export class DialogAskComponent {
 }
 ```
 
+A response's `icon` shows before its text, by name or config, as `confirm`'s `confirmIcon` and `cancelIcon` do on its
+buttons. Give it no `status`: it then takes the button's text colour, which reads on the button in every status and
+look, where e.g. a `danger` icon would vanish on a red button. `responseIcons` in `provideNbConfirmDialog` gives each
+role's buttons an icon where a response sets none, as the KDE look does with KDE's standard buttons' icons; `''`
+gives a response, or a role, none.
+
+### Example: Question icons
+
+`dialog/dialog-ask-icons.component.ts`:
+
+```ts
+import { Component, inject, signal } from '@angular/core'
+import { NbButtonComponent, NbDialogService } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-dialog-ask-icons',
+    templateUrl: './dialog-ask-icons.component.html',
+    imports: [NbButtonComponent]
+})
+export class DialogAskIconsComponent {
+    private readonly dialogService = inject(NbDialogService)
+
+    readonly answer = signal('')
+
+    async delete() {
+        const answer = await this.dialogService.ask({
+            title: 'Delete "Quarterly report"?',
+            message: 'It moves to the bin, where it stays for 30 days.',
+            responses: [
+                // No status on the icon: it takes the button's text colour.
+                { value: 'deleted', text: 'Delete', role: 'destructive', icon: 'trash-2-outline' },
+                { value: 'archived', text: 'Archive', role: 'other', icon: 'archive-outline' },
+                { value: 'kept', text: 'Cancel', role: 'cancel' }
+            ]
+        })
+        this.answer.set(answer ? `The report was ${answer}.` : 'The question was dismissed.')
+    }
+}
+```
+
+`dialog/dialog-ask-icons.component.html`:
+
+```html
+<button nbButton
+    (click)="delete()">Delete report</button>
+@if (answer(); as answer) {
+<p>{{ answer }}</p>
+}
+```
+
 ### Anchored dialogs
 
 `anchor` is the element a dialog is about, usually the button that opened it. The dialog shows by it as a modal
@@ -26999,7 +28304,9 @@ by its button; a click beside it closes it, and `confirm` and `ask` resolve to `
 e.g. in `provideNbDialog`, shows it as any other dialog, and a `sheet` or `fullScreen` dialog shows as such all the
 same, e.g. on a phone. Either way the focus returns to the anchor as the dialog closes, and the dialog grows from it
 as it opens. The theme's `dialog-anchored-*` variables set the space between them, the arrow that points at the
-anchor (none unless set) and the backdrop (see-through unless set).
+anchor (none unless set) and the backdrop (see-through unless set). An `anchor` is an element or an `ElementRef` of
+one: a dialog given anything else, e.g. a component a `viewChild` found, shows as one without an anchor, and in dev
+mode the console says so; read the element from the query with `{ read: ElementRef }`.
 ```ts
 this.dialogService.confirm({ title: 'Empty the cart?', confirmText: 'Empty cart', destructive: true }, { anchor: button })
 ```
@@ -27089,6 +28396,7 @@ or `dialogClass`
 - `dialog-sheet-handle-height`: `0.25rem`
 - `dialog-sheet-handle-border-radius`: `0.125rem`
 - `dialog-sheet-handle-margin`: `0.75rem`
+- `dialog-sheet-top-margin`: `0rem`
 - `dialog-anchored-backdrop-background-color`: `rgba(0, 0, 0, 0)`
 - `dialog-anchored-offset`: `0.5rem`
 - `dialog-anchored-arrow-size`: `0`
@@ -27114,10 +28422,13 @@ component can inject it.
 - `componentRef`: `ComponentRef<T>` — The rendered component, for a dialog opened with a component (not a template).
 - `onBackdropClick`: `Observable<MouseEvent>` — Emits the clicks on the backdrop, whether or not they close the dialog.
 - `onClose`: `Observable<R | undefined>` — Emits the result the dialog closes with: `undefined` when it's closed without one, e.g. by its backdrop.
+- `sheetDetent`: `Signal<NbSheetDetent | undefined>` — The detent a sheet with `sheetDetents` is at, as they give it, e.g. `50%`, following drags as they settle; `undefined` for a dialog without detents.
 
 ### Methods
 
+- `attachSheetDetents(detents: NbSheetDetents): void`
 - `close(res: R): void` — Closes the dialog: it fades out, then it's removed and `onClose` emits `res`. Closing it again meanwhile does nothing.
+- `setSheetDetent(detent: NbSheetDetent): void` — Moves a sheet with `sheetDetents` to one of them, e.g. to `100%` as a search in it starts.
 
 ## NbDialogConfig
 
@@ -27145,7 +28456,11 @@ The options of `NbDialogService.open`, and the defaults given to `provideNbDialo
 - `positionOffset`: `string` — Space between the dialog and the viewport edges it's placed against, e.g. `1rem`.
 - `role`: `'dialog' | 'alertdialog'` — The dialog's ARIA role: `dialog`, or `alertdialog` for one that asks the user to confirm or acknowledge something.
 - `sheet`: `boolean` — Shows the dialog as a sheet along the bottom of the screen, as a phone's: at the bottom whatever its `position`, as wide as the screen up to 36rem, its content's bottom corners square and its end clear of a phone's home bar. The content is what the dialog shows, or the card that a component's template is. Its own bottom padding shares the home bar's space: a card's by the theme's `card-safe-area-overlap`, and a component's host that draws the sheet itself by its `--nb-sheet-safe-area-overlap`, e.g. its bottom padding. A component's own styles on its card win over the sheet's: one that changes the bottom padding of the card or of its last part sets the card's `--nb-sheet-safe-area-overlap` to as much of it as may lie over the home bar, e.g. `0px` for none. With `closeOnBackdropClick`, it's swiped down to close too.
-- `sheetHandle`: `boolean` — Shows a drag handle at the top of a sheet, as Android's sheets have, over room that the content's top padding makes for it, a card's above its own; it pairs with `closeOnBackdropClick`, which lets the sheet be swiped down. The theme's `dialog-sheet-handle-*` variables draw it.
+- `sheetBackdropFrom`: `NbSheetDetent` — The smallest of `sheetDetents` at which a sheet dims the page and is modal; below it, the page stays usable, as with no backdrop, e.g. a map under a list that peeks. Unset, the backdrop is there at every detent.
+- `sheetDetents`: `ReadonlyArray<NbSheetDetent>` — The heights a sheet rests at, which it's dragged between by its handle and by its content, e.g. `['8rem', '50%', '100%']`: a length, a percentage of the most a sheet can be (the window, less a phone's status bar and the theme's `dialog-sheet-top-margin`), or `content`, its content's own height. With two or more, the sheet has its handle, which cycles through them, and `NbDialogRef.sheetDetent` says which it's at. Without, it's as tall as its content.
+- `sheetExpandsOnScroll`: `boolean` — Dragging a sheet's content up grows the sheet to its next detent before the content scrolls, and dragging it down at its top shrinks it, as on iOS and Android; `true` by default. Without, only the handle resizes it.
+- `sheetHandle`: `boolean` — Shows a drag handle at the top of a sheet, as Android's handle and iOS's grabber, over room that the content's top padding makes for it, a card's above its own; it pairs with `closeOnBackdropClick`, which lets the sheet be swiped down. The theme's `dialog-sheet-handle-*` variables draw it. The iOS look's sheets have none unless set, as iOS shows a grabber only on a sheet that resizes.
+- `sheetInitialDetent`: `NbSheetDetent` — The detent a sheet opens at, one of `sheetDetents`; the smallest unless set.
 - `sheetOffset`: `string` — Space between a sheet and the screen's sides and bottom, e.g. `0.5rem`, as iOS's floating sheets have; with it, the sheet's bottom corners keep their radius. A phone's home bar may lie over the space: the content's bottom padding is what's left of it. A zero, e.g. `0px`, keeps the sheet flush, as without one, e.g. over an app's default.
 - `viewContainerRef`: `ViewContainerRef` — Where the attached component should live in Angular's *logical* component tree. This affects what is available for injection and the change detection order for the component instantiated inside of the dialog. This does not affect where the dialog content will be rendered.
 
@@ -27156,12 +28471,14 @@ What `NbDialogService.confirm` asks, and its buttons.
 ### Properties
 
 - `action`: `() => Promise<unknown> | Observable<unknown>` — Runs when the user confirms. The dialog stays open until it completes, with the confirm button loading and the dialog not dismissable; if it fails, the dialog stays open so the user can retry or cancel, and the error goes to Angular's `ErrorHandler`.
-- `buttonLayout`: `NbConfirmDialogButtonLayout` — How the buttons are laid out: `end`, side by side at the end (default); `fill`, sharing the width, each on a row of its own when they don't fit, the confirming one on top, as stacked; or `stack`, one above the other at full width. Defaults to the `provideNbConfirmDialog` option.
+- `buttonLayout`: `NbConfirmDialogButtonLayout` — How the buttons are laid out: `end`, side by side at the end (default); `fill`, sharing the width, all as wide, each on a row of its own when they don't fit so, the confirming one on top, as stacked; or `stack`, one above the other at full width. Defaults to the `provideNbConfirmDialog` option.
 - `buttonOrder`: `NbConfirmDialogButtonOrder` — Which button comes first: on the start side, or on top when `buttonLayout` stacks them; `cancel-first` (default) or `confirm-first`. Defaults to the `provideNbConfirmDialog` option.
 - `cancelAppearance`: `NbButtonAppearance` — The cancel button's appearance. Defaults to the `provideNbConfirmDialog` option, `outline` unless set.
+- `cancelIcon`: `string | NbIconConfig` — An icon before the cancel button's text. Defaults to the `provideNbConfirmDialog` option `responseIcons.cancel`; `''` for none.
 - `cancelStatus`: `NbComponentOrCustomStatus` — The cancel button's status. Defaults to the `provideNbConfirmDialog` option, `basic` unless set.
 - `cancelText`: `string` — The cancel button's text. Defaults to the `provideNbConfirmDialog` option, "Cancel" unless set.
 - `confirmAppearance`: `NbButtonAppearance` — The confirm button's appearance, e.g. `ghost` for a text button. Defaults to the `provideNbConfirmDialog` option, or else the app's default for buttons.
+- `confirmIcon`: `string | NbIconConfig` — An icon before the confirm button's text, by name or config, e.g. `trash-2-outline` for "Delete"; without a `status`, it's in the button's text colour. Defaults to the `provideNbConfirmDialog` option `responseIcons` for its role, `confirm` or `destructive`; `''` for none.
 - `confirmText`: `string` — The confirm button's text, e.g. "Delete". Defaults to the `provideNbConfirmDialog` option, "Confirm" unless set.
 - `destructive`: `boolean` — Whether confirming destroys something, e.g. deletes it: the confirm button takes the `destructive` role, so its status is the `provideNbConfirmDialog` option `destructiveStatus` (`danger` unless set) and `focusedButton: 'auto'` focuses Cancel.
 - `focusedButton`: `NbConfirmDialogFocus` — The button that has the focus as the dialog opens, so Enter presses it: `cancel` (default), `confirm`, `auto` (Cancel when confirming is `destructive`, else the confirm button), or `none`, the dialog itself, so Enter presses neither, as the dialog's `autoFocus: false` does. Its button gets the `response-default` class, which a theme may tint as its platform's default button. Defaults to the `provideNbConfirmDialog` option.
@@ -27243,7 +28560,8 @@ The config's options:
 `position` - where on the screen the toast appears: at a corner, by the layout's direction (`top-end`) or its sides
 (`top-right`), or centred at the top or the bottom (`top-center`, `bottom-center`), where it slides in from that edge.
 Default is `top-end`. The theme's `toastr-offset` keeps toasts clear of what's fixed at the screen's edges, e.g.
-`calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem besides.
+`calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem besides. At the
+bottom, toasts show above a fixed `nb-layout-footer`, e.g. a phone's tab bar, by its height.
 
 ### Example: Position
 
@@ -27836,7 +29154,7 @@ A toast's options: the app's defaults from `provideNbToastr()`, which `NbToastrS
 ### Properties
 
 - `actions`: `NbToastAction[]` — Buttons shown under the message, e.g. to undo what the toast tells about. While the focus is in a toast, or an action runs, its auto-dismiss timer is paused; the full duration starts again after.
-- `closeButton`: `boolean` — Renders a close button in the top-end corner of the toast that destroys it.
+- `closeButton`: `boolean` — Renders a close button in the top-end corner of the toast that destroys it, its icon the components' defaults' `closeIcon`, e.g. a platform look's.
 - `closeButtonLabel`: `string` — Accessible label of the close button; the `toastr` text of `NbTextsService` by default.
 - `destroyByClick`: `boolean` — A click on the toast closes it.
 - `duplicatesBehaviour`: `NbDuplicateToastBehaviour` — What `preventDuplicates` compares a toast with: the previous toast, or all the visible ones.
@@ -27992,13 +29310,121 @@ export class TooltipPlacementsComponent {}
 </nb-card>
 ```
 
-A template shows richer content, such as a few lines or a keyboard shortcut. `nbTooltipContext` is the template's
-`$implicit` context. Keep it to text and icons: a tooltip can't be reached with the keyboard, so it must not hold
-links or buttons (use a popover for those).
+A text tooltip on an element with a keyboard shortcut (`nbKeys`) ends with its keys in parentheses, as Windows and
+KDE write them, where shortcuts show (`NbComponentDefaults.keys.show`): `Bold (⌘B)` on a Mac, `Bold (Ctrl+B)`
+elsewhere. Assistive tech reads the description without them, as it reads the host's `aria-keyshortcuts`.
+`nbTooltipKeys` names the keys of a shortcut bound elsewhere, e.g. by `bindNbKeys`; both come with `NbKeysDirective`:
 
 ```html
-<button nbButton [nbTooltip]="shortcut" [nbTooltipContext]="'S'">Save</button>
-<ng-template #shortcut let-key>Save the draft <kbd>Ctrl+{{ key }}</kbd></ng-template>
+<button nbButton ghost size="small" aria-label="Bold" nbTooltip="Bold" nbKeys="Mod+B">
+  <nb-icon icon="bold-outline" />
+</button>
+```
+
+### Example: Keyboard shortcuts
+
+`tooltip/tooltip-keys.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    bindNbKeys,
+    NbButtonComponent,
+    NbCardBodyComponent,
+    NbCardComponent,
+    NbIconComponent,
+    NbKeysDirective,
+    NbKeysScopeDirective,
+    NbTooltipDirective
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-tooltip-keys',
+    templateUrl: './tooltip-keys.component.html',
+    styleUrls: ['./tooltip-examples.scss', './tooltip-keys.component.scss'],
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbIconComponent, NbTooltipDirective, NbKeysDirective],
+    hostDirectives: [NbKeysScopeDirective]
+})
+export class TooltipKeysComponent {
+    readonly last = signal('Nothing yet')
+
+    constructor() {
+        // Bound in code, in the example's scope, so the Undo button names its keys with `nbTooltipKeys`.
+        bindNbKeys({ action: 'undo' }, () => this.undo())
+    }
+
+    undo() {
+        this.last.set('Undo')
+    }
+}
+```
+
+`tooltip/tooltip-keys.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body class="example-items-rows">
+        <div class="toolbar"
+            role="toolbar"
+            aria-label="Format">
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Bold"
+                nbTooltip="Bold"
+                nbKeys="Mod+B"
+                (click)="last.set('Bold')">
+                <nb-icon icon="bold-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Italic"
+                nbTooltip="Italic"
+                nbKeys="Mod+I"
+                (click)="last.set('Italic')">
+                <nb-icon icon="italic-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Strikethrough"
+                nbTooltip="Strikethrough"
+                nbKeys="Mod+Shift+X"
+                (click)="last.set('Strikethrough')">
+                <nb-icon icon="strikethrough-outline" />
+            </button>
+            <button nbButton
+                ghost
+                size="small"
+                aria-label="Undo"
+                nbTooltip="Undo"
+                [nbTooltipKeys]="{ action: 'undo' }"
+                (click)="undo()">
+                <nb-icon icon="undo-outline" />
+            </button>
+        </div>
+        <p aria-live="polite">Last: {{ last() }}</p>
+    </nb-card-body>
+</nb-card>
+```
+
+`tooltip/tooltip-keys.component.scss`:
+
+```scss
+.toolbar {
+    display: flex;
+    gap: 0.25rem;
+}
+```
+
+A template shows richer content, such as a few lines, with a shortcut where it says, e.g. in a `kbd` with
+`nbKeysLabel`. `nbTooltipContext` is the template's `$implicit` context. Keep it to text and icons: a tooltip can't
+be reached with the keyboard, so it must not hold links or buttons (use a popover for those).
+
+```html
+<button nbButton [nbTooltip]="draft" [nbKeys]="{ action: 'save' }">Save</button>
+<ng-template #draft>Save the draft <kbd [nbKeysLabel]="{ action: 'save' }"></kbd></ng-template>
 ```
 
 ### Example: Template content
@@ -28007,13 +29433,17 @@ links or buttons (use a popover for those).
 
 ```ts
 import { Component } from '@angular/core'
-import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbTooltipDirective } from '@liquid-js/lyr-core'
+import {
+    NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbKeysDirective, NbKeysLabelDirective, NbKeysScopeDirective,
+    NbTooltipDirective
+} from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-tooltip-template',
     templateUrl: './tooltip-template.component.html',
     styleUrls: ['./tooltip-examples.scss'],
-    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbTooltipDirective]
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbTooltipDirective, NbKeysDirective, NbKeysLabelDirective,
+        NbKeysScopeDirective]
 })
 export class TooltipTemplateComponent {
     readonly storage = { used: '3.2 GB', total: '5 GB' }
@@ -28023,11 +29453,11 @@ export class TooltipTemplateComponent {
 `tooltip/tooltip-template.component.html`:
 
 ```html
-<nb-card>
+<nb-card nbKeysScope>
     <nb-card-body class="example-items-rows">
         <button nbButton
-            [nbTooltip]="shortcut"
-            nbTooltipContext="S">Save</button>
+            [nbTooltip]="draft"
+            [nbKeys]="{ action: 'save' }">Save</button>
 
         <button nbButton
             [nbTooltip]="usage"
@@ -28036,8 +29466,7 @@ export class TooltipTemplateComponent {
     </nb-card-body>
 </nb-card>
 
-<ng-template #shortcut
-    let-key>Save the draft <kbd>Ctrl+{{ key }}</kbd></ng-template>
+<ng-template #draft>Save the draft <kbd [nbKeysLabel]="{ action: 'save' }"></kbd></ng-template>
 
 <ng-template #usage
     let-storage>
@@ -28164,7 +29593,7 @@ Escape.
 
 ### Properties
 
-- `context`: `Signal<{ templateContext?: {} | null | undefined; status?: string | undefined; icon?: string | NbIconConfig | undefined; id: string; }>` — The context the tooltip renders its icon, status and template with.
+- `context`: `Signal<{ keys?: string | undefined; templateContext?: {} | null | undefined; status?: string | undefined; icon?: string | NbIconConfig | undefined; id: string; }>` — The context the tooltip renders its icon, status and template with.
 
 ### Methods
 
@@ -28179,11 +29608,13 @@ Escape.
 
 ## NbTooltipComponent
 
-The bubble `nbTooltip` opens, with the directive's text or template and an optional icon.
+The bubble `nbTooltip` opens, with the directive's text or template and an optional icon. A text ends with its host's
+keyboard shortcut in parentheses, hidden from assistive tech, which reads the host's `aria-keyshortcuts`. The
+shortcut has the text's type and colour, in every status, unless the `tooltip-shortcut-text-*` variables set others.
 
 ### Inputs
 
-- `context`: `{icon: string | NbIconConfig, status: NbComponentOrCustomStatus, templateContext: unknown, id: string}` — The directive's icon, status and template context, and the id its host is described by.
+- `context`: `{icon: string | NbIconConfig, status: NbComponentOrCustomStatus, templateContext: unknown, keys: string, id: string}` — The directive's icon, status and template context, its host's shortcut as the platform writes it, and the id its host is described by.
 - `position`: `NbPosition` — The side of the host the tooltip is on, which places its arrow.
 
 ### Methods
@@ -28203,6 +29634,10 @@ The bubble `nbTooltip` opens, with the directive's text or template and an optio
 - `tooltip-text-font-size`: `0.75rem`, following `text-caption-font-size`
 - `tooltip-text-font-weight`: `400`, following `text-caption-font-weight`
 - `tooltip-text-line-height`: `1rem`, following `text-caption-line-height`
+- `tooltip-shortcut-text-color`: `inherit`
+- `tooltip-shortcut-text-font-size`: `inherit`
+- `tooltip-shortcut-text-font-weight`: `inherit`
+- `tooltip-shortcut-text-font-style`: `inherit`
 - `tooltip-icon-height`: `1rem`
 - `tooltip-icon-width`: `1rem`
 - `tooltip-max-width`: `16rem`
@@ -29055,6 +30490,13 @@ export class SearchWithInputEventComponent {
 </nb-layout>
 ```
 
+`type="field"` is a search field in place, always there, e.g. in a toolbar or at the bottom of a phone's screen;
+what the search holds, e.g. a list of suggestions, shows under it while it's in use, and its back button leaves
+it. `type="bar"` is a toggle button that opens a strip under the layout's header with the field, as GNOME's search
+bar; Escape closes it. `findShortcut` opens either with Ctrl+F (⌘F on Apple's platforms), and `typeToSearch` opens
+a bar as the user types anywhere on the page. A platform look may make either the default, through
+`NbComponentDefaults.search`.
+
 A search opened from elsewhere, e.g. an action in `nb-actions` that folds into its menu on a phone, draws no button of
 its own, `[button]="false"`, and opens with `NbSearchService.activateSearch(undefined, tag)`; closing it returns the
 focus to what opened it.
@@ -29062,10 +30504,16 @@ focus to what opened it.
 ### Inputs
 
 - `button`: `boolean` — Its own button, which opens it; without one, something else opens it, with `NbSearchService.activateSearch()`.
+- `findShortcut`: `boolean | undefined` — Ctrl+F, or ⌘F on Apple's platforms, opens the search and focuses its field, as on desktop apps; off unless set, or a platform look's default.
 - `hint`: `string` — A hint under the field; "Hit enter to search" by default, from the app's texts.
 - `placeholder`: `string` — The field's placeholder; "Search..." by default, from the app's texts.
 - `tag`: `string` — Tells the searches apart in `NbSearchService` when a page has several: the service's events carry it, and a call with a tag reaches only the search with that tag, or the searches without one.
 - `type`: `NbSearchType` — The animation the field opens with; without one, the field shows without an animation.
+- `typeToSearch`: `boolean | undefined` — Typing anywhere on the page, outside a field, opens a `bar` with what's typed, as GNOME's search bars do; off unless set, or a platform look's default.
+
+### Properties
+
+- `active`: `WritableSignal<boolean>` — Whether a `field` is in use: focused, with what the search projects, e.g. suggestions, shown under it.
 
 ### Methods
 
@@ -29096,6 +30544,14 @@ focus to what opened it.
 - `search-info-text-font-size`: `0.9375rem`, following `text-subtitle-font-size`
 - `search-info-text-font-weight`: `600`, following `text-subtitle-font-weight`
 - `search-info-text-line-height`: `1.5rem`, following `text-subtitle-line-height`
+- `search-bar-background-color`: `#ffffff`, following `header-background-color`
+- `search-bar-padding`: `0.5rem 1rem`
+- `search-bar-max-width`: `30rem`
+- `search-bar-divider-color`: `#edf1f7`, following `divider-color`
+- `search-bar-divider-width`: `1px`, following `divider-width`
+- `search-results-background-color`: `#ffffff`, following `popover-background-color`
+- `search-results-shadow`: `0 0.5rem 1rem 0 rgba(44, 51, 73, 0.1)`, following `popover-shadow`
+- `search-results-border-radius`: `0.25rem`, following `border-radius`
 
 ## NbSearchService
 
@@ -29486,7 +30942,7 @@ nb-user.dome {
 - `showName`: `boolean` — Shows the name.
 - `showTitle`: `boolean` — Shows the title.
 - `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium` (default), `large` or `giant`.
-- `status`: `NbComponentOrCustomStatus` — Colours the initials' area with a status: `basic`, `primary`, `success`, `info`, `warning`, `danger` or `control`. Unset by default, which shows the area's border; `color` takes precedence.
+- `status`: `NbComponentOrCustomStatus` — Colours the initials' area with a status: `basic`, `primary`, `success`, `info`, `warning`, `danger` or `control`, by its `user-initials-<status>-*` variables. Unset by default: the initials then sit on `user-picture-box-background-color` inside the area's `user-picture-box-border-*`, in `user-initials-text-color`. `color` takes precedence.
 - `title`: `string` — A title under the name, e.g. a role.
 
 ### Properties
@@ -29762,7 +31218,8 @@ export class PageComponent { }
 
 ### Usage
 
-Alert could additionally have a `close` button when `closable` property is set:
+Alert could additionally have a `close` button when `closable` property is set, its icon the components' defaults'
+`closeIcon`, e.g. a platform look's:
 ```html
 <nb-alert status="success" closable (close)="onClose()">
   You have been successfully authenticated!
@@ -30264,6 +31721,9 @@ export class IconColorsComponent {
 ```html
 <nb-icon icon="star" pack="font-awesome"></nb-icon>
 ```
+An SVG pack's icon that isn't there shows nothing; in dev mode the console names it, once, with its pack and any
+other pack that has it.
+
 `iconStyle` draws the icon in another style where its pack has it, e.g. filled for a selected item; `null` draws it
 as named, whatever the app's `iconStyle` default:
 ```html
@@ -30351,30 +31811,60 @@ Covers its host with a spinner while something loads; the host is `aria-busy` me
 ```ts
 import { Component, signal } from '@angular/core'
 import {
+    NbButtonComponent,
+    NbCardBodyComponent,
     NbCardComponent,
     NbCardHeaderComponent,
-    NbCardBodyComponent,
-    NbSpinnerDirective,
-    NbButtonComponent
+    NbInputDirective,
+    NbSpinnerDirective
 } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-app-spinner-card',
     templateUrl: './spinner-card.component.html',
+    styles: `
+    .search {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .results {
+      min-height: 6rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .results li + li {
+      margin-top: 0.5rem;
+    }
+  `,
     imports: [
         NbCardComponent,
-        NbSpinnerDirective,
         NbCardHeaderComponent,
         NbCardBodyComponent,
-        NbButtonComponent
+        NbInputDirective,
+        NbButtonComponent,
+        NbSpinnerDirective
     ]
 })
 export class SpinnerCardComponent {
-    readonly loading = signal(false)
+    readonly searching = signal(false)
+    readonly results = signal(this.find(''))
 
-    toggleLoadingAnimation() {
-        this.loading.set(true)
-        setTimeout(() => this.loading.set(false), 3000)
+    search(term: string) {
+        // The results' number and shape aren't known until they come: a spinner where they'll show.
+        this.results.set([])
+        this.searching.set(true)
+        setTimeout(() => {
+            this.results.set(this.find(term))
+            this.searching.set(false)
+        }, 1500)
+    }
+
+    private find(term: string) {
+        const name = term || 'Invoice'
+        return [`${name} 1042, March`, `${name} 1043, April`, `${name} 1051, June`]
     }
 }
 ```
@@ -30382,24 +31872,45 @@ export class SpinnerCardComponent {
 `spinner/spinner-card.component.html`:
 
 ```html
-<nb-card accent="danger"
-    [nbSpinner]="loading()"
-    nbSpinnerStatus="danger"
-    nbSpinnerSize="large"
-    nbSpinnerMessage="">
-    <nb-card-header>Spinners</nb-card-header>
+<nb-card>
+    <nb-card-header>Documents</nb-card-header>
     <nb-card-body>
-        <p>
-            A nebula is an interstellar cloud of dust, hydrogen, helium and other ionized gases. Originally, nebula was a
-            name for any diffuse astronomical object.
-        </p>
-        <button nbButton
-            status="info"
-            size="small"
-            (click)="toggleLoadingAnimation()">Reload</button>
+        <form class="search"
+            (submit)="$event.preventDefault(); search(term.value)">
+            <input #term
+                nbInput
+                fullWidth
+                type="search"
+                placeholder="Search documents"
+                aria-label="Search documents" />
+            <button nbButton
+                type="submit"
+                status="primary">Search</button>
+        </form>
+        <ul class="results"
+            aria-label="Results"
+            [nbSpinner]="searching()">
+            @for (result of results(); track result) {
+            <li>{{ result }}</li>
+            }
+        </ul>
     </nb-card-body>
 </nb-card>
 ```
+
+### When to use a spinner
+
+A spinner says something is happening, but not what's coming or how long it takes, so other indicators usually say
+more:
+- a button's, a button toggle's, a split button's or an action's own `loading`, while the action it started runs;
+- a [skeleton](https://liquid-js.github.io/lyra/components/more/skeleton.md) while content whose shape is known loads, e.g. a card's text, a table's
+rows or a list's items;
+- a [progress bar](https://liquid-js.github.io/lyra/components/more/progress-bar.md) for work that can say how far it is, and an `indeterminate` one
+along content that refreshes in place, which keeps the content shown.
+
+A spinner suits a short wait for content whose shape isn't known yet, e.g. search results, in the place they'll
+show, and lists, tables and tree grids show one as their last row while more loads. Show nothing for a wait under a
+second: a spinner that flashes is worse than none.
 
 ```html
 <nb-card [nbSpinner]="loading" nbSpinnerStatus="danger">
@@ -30509,7 +32020,9 @@ export class SpinnerColorsComponent {
 }
 ```
 
-`nbSpinnerSize` sizes it:
+`nbSpinnerSize` sizes it. Unset, a spinner on a button, a button toggle, a split button or an action takes that
+control's size, so it fits it; elsewhere it takes the app's default size (`provideNbComponentDefaults`), as a
+platform look sets it:
 
 ### Example: Spinner Sizes
 
@@ -30579,68 +32092,7 @@ export class SpinnerSizesComponent {
 </nb-card>
 ```
 
-On a button:
-
-### Example: Buttons with spinner
-
-`spinner/spinner-button.component.ts`:
-
-```ts
-import { Component, signal } from '@angular/core'
-import { NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbSpinnerDirective } from '@liquid-js/lyr-core'
-
-@Component({
-    selector: 'nb-app-spinner-button',
-    templateUrl: './spinner-button.component.html',
-    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbSpinnerDirective]
-})
-export class SpinnerButtonComponent {
-    readonly loading = signal(false)
-
-    toggleLoadingAnimation() {
-        this.loading.set(true)
-        setTimeout(() => this.loading.set(false), 3000)
-    }
-}
-```
-
-`spinner/spinner-button.component.html`:
-
-```html
-<nb-card>
-    <nb-card-body class="example-items-rows">
-        <button [nbSpinner]="loading()"
-            nbSpinnerStatus="success"
-            nbButton
-            (click)="toggleLoadingAnimation()">
-            Download
-        </button>
-
-        <button [nbSpinner]="loading()"
-            nbSpinnerStatus="warning"
-            nbButton
-            (click)="toggleLoadingAnimation()">
-            Download
-        </button>
-
-        <button [nbSpinner]="loading()"
-            nbSpinnerStatus="danger"
-            nbButton
-            (click)="toggleLoadingAnimation()">
-            Download
-        </button>
-
-        <button [nbSpinner]="loading()"
-            nbSpinnerStatus="info"
-            nbButton
-            (click)="toggleLoadingAnimation()">
-            Download
-        </button>
-    </nb-card-body>
-</nb-card>
-```
-
-Or in tabs:
+In a tab whose content loads when it's opened:
 
 ### Example: Spinner in tabs
 
@@ -30648,38 +32100,26 @@ Or in tabs:
 
 ```ts
 import { Component, signal } from '@angular/core'
-import {
-    NbCardComponent,
-    NbCardBodyComponent,
-    NbTabsetComponent,
-    NbTabComponent,
-    NbSpinnerDirective
-} from '@liquid-js/lyr-core'
+import { NbCardBodyComponent, NbCardComponent, NbSpinnerDirective, NbTabComponent, NbTabsetComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-app-spinner-tabs',
     templateUrl: './spinner-tabs.component.html',
-    styles: [
-        `
-      :host nb-tab {
-        padding: 1.25rem;
-      }
-    `
-    ],
-    imports: [
-        NbCardComponent,
-        NbCardBodyComponent,
-        NbTabsetComponent,
-        NbTabComponent,
-        NbSpinnerDirective
-    ]
+    styles: `
+    :host nb-tab {
+      min-height: 6rem;
+      padding: 1.25rem;
+    }
+  `,
+    imports: [NbCardComponent, NbCardBodyComponent, NbTabsetComponent, NbTabComponent, NbSpinnerDirective]
 })
 export class SpinnerTabsComponent {
     readonly loading = signal(false)
 
-    toggleLoadingAnimation() {
+    // Each tab's content loads when it's opened.
+    load() {
         this.loading.set(true)
-        setTimeout(() => this.loading.set(false), 20000)
+        setTimeout(() => this.loading.set(false), 1500)
     }
 }
 ```
@@ -30690,25 +32130,18 @@ export class SpinnerTabsComponent {
 <nb-card size="small">
     <nb-card-body>
         <nb-tabset fullWidth
-            (tabChange)="toggleLoadingAnimation()">
-            <nb-tab tabTitle="Tab 1"
-                [nbSpinner]="loading()"
-                nbSpinnerStatus="success"
-                nbSpinnerSize="giant">
-                <p>
-                    A nebula is an interstellar cloud of dust, hydrogen, helium and other ionized gases. Originally, nebula
-                    was a name for any diffuse astronomical object.
-                </p>
+            (tabChange)="load()">
+            <nb-tab tabTitle="Activity"
+                [nbSpinner]="loading()">
+                @if (!loading()) {
+                <p>Alex Smith shared the budget with the design team on Monday.</p>
+                }
             </nb-tab>
-
-            <nb-tab tabTitle="Tab 2"
-                [nbSpinner]="loading()"
-                nbSpinnerStatus="info"
-                nbSpinnerSize="giant">
-                <p>
-                    Lyra's primary goal is to assemble together and connect the most awesome features and libraries
-                    creating an efficient ecosystem to speed up and simplify the development.
-                </p>
+            <nb-tab tabTitle="Comments"
+                [nbSpinner]="loading()">
+                @if (!loading()) {
+                <p>Jane Doe: the March figures look right to me.</p>
+                }
             </nb-tab>
         </nb-tabset>
     </nb-card-body>
@@ -30719,7 +32152,7 @@ export class SpinnerTabsComponent {
 
 - `nbSpinner`: `boolean` — Whether the spinner shows.
 - `nbSpinnerMessage`: `string` — A message beside the spinner; none by default, unlike `nb-spinner` on its own.
-- `nbSpinnerSize`: `NbComponentSize` — `tiny`, `small`, `medium` (default), `large` or `giant`.
+- `nbSpinnerSize`: `NbComponentSize | undefined` — `tiny`, `small`, `medium`, `large` or `giant`. Unset, the size of the control it's on, e.g. a button, or the app's default.
 - `nbSpinnerStatus`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`.
 
 ## NbSpinnerComponent
@@ -30727,11 +32160,19 @@ export class SpinnerTabsComponent {
 A spinner with a message, "Loading..." by default; a `status` region, so assistive technologies announce it.
 `nbSpinner` places one over an element while it loads.
 
+Unset, its `size` fits the button, button toggle, split button or action it's on or in, at that control's size;
+elsewhere it's the app's default (`provideNbComponentDefaults`): `spinner.size`, then the controls' size, as a
+platform look sets it, or `medium`.
+
 ### Inputs
 
 - `message`: `string` — The message beside the spinner: "Loading..." when unset, none when empty.
-- `size`: `NbComponentSize` — `tiny`, `small`, `medium` (default), `large` or `giant`.
+- `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium`, `large` or `giant`. Unset, the size of the control it's on, e.g. a button, or the app's default.
 - `status`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`.
+
+### Properties
+
+- `size`: `WritableSignal<NbComponentSize>` — The size in use: the input's, the control's it's on, the app's default, or 'medium'.
 
 ### Theme variables
 
@@ -30775,7 +32216,7 @@ This page on the web: https://liquid-js.github.io/lyra/components/more/spinner/
 
 ## NbProgressBarComponent
 
-Shows how far something has progressed, as a bar or a ring.
+Shows how far something has progressed, as a bar, a thin line or a ring.
 
 ```html
 <nb-progress-bar [value]="50"></nb-progress-bar>
@@ -30882,7 +32323,8 @@ nb-progress-bar ~ nb-progress-bar {
 }
 ```
 
-`size` sets its height and font size:
+`size` sets its height and font size. Unset, it's the app's default size (`provideNbComponentDefaults`), as for the
+controls, so a progress bar sits with the buttons and fields beside it, e.g. `small` in the Windows look:
 
 ### Example: Progress bar size
 
@@ -30965,7 +32407,8 @@ export class ProgressBarValueComponent {}
 ```
 
 `shape="ring"` draws the progress as a ring, filling clockwise from the top, with the value or custom text in its
-middle:
+middle. A `tiny` ring fits its value only in 7px text: show the value in a label beside it or in a tooltip
+instead, or leave it out:
 
 ### Example: Progress ring
 
@@ -31054,6 +32497,88 @@ The ring's value ends square across it. A theme's `progress-bar-ring-line-cap: r
 platforms draw their rings; at 0 the ring shows no ends. In CSS, set it on the rings it's for, e.g.
 `nb-progress-bar { --progress-bar-ring-line-cap: round; }`.
 
+`shape="line"` draws a thin line, as each platform's linear progress indicator is, `progress-bar-<size>-line-thickness`
+thick. The value or custom text goes after it, at its end, in the size's type and `progress-bar-ring-text-color`,
+with figures of one width and room for "100%", so the line keeps its length as the value changes. Unset, `shape` is
+the app's `progressBar.shape` default (`provideNbComponentDefaults`), which each platform look sets to `line`:
+
+### Example: Progress line
+
+`progress-bar/progress-bar-line.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import {
+    NbComponentSize,
+    NbProgressBarComponent,
+    NbCardComponent,
+    NbCardBodyComponent,
+    NbButtonComponent
+} from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-progress-bar-line',
+    templateUrl: './progress-bar-line.component.html',
+    styles: `
+    .lines {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+  `,
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbProgressBarComponent]
+})
+export class ProgressBarLineComponent {
+    readonly value = signal(40)
+    readonly sizes: NbComponentSize[] = ['tiny', 'small', 'medium', 'large', 'giant']
+
+    change(by: number) {
+        this.value.update((value) => Math.min(100, Math.max(0, value + by)))
+    }
+}
+```
+
+`progress-bar/progress-bar-line.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <div class="lines">
+            @for (size of sizes; track size) {
+            <nb-progress-bar shape="line"
+                status="primary"
+                [size]="size"
+                [value]="value()"
+                displayValue
+                [attr.aria-label]="'Upload, ' + size" />
+            }
+            <nb-progress-bar shape="line"
+                status="success"
+                [value]="80"
+                aria-label="Files">12 of 15</nb-progress-bar>
+            <nb-progress-bar shape="line"
+                [value]="value()"
+                aria-label="Sync" />
+        </div>
+
+        <div class="actions">
+            <button nbButton
+                size="small"
+                (click)="change(-10)">Less</button>
+            <button nbButton
+                size="small"
+                (click)="change(10)">More</button>
+        </div>
+    </nb-card-body>
+</nb-card>
+```
+
 The filled part animates as the value and the status change:
 
 ### Example: Progress bar interactive
@@ -31136,14 +32661,86 @@ export class ProgressBarInteractiveComponent {
 </nb-card>
 ```
 
+`indeterminate` shows that something is in progress when how far isn't known, as each platform's indeterminate
+indicator does: a segment runs along a bar or a line, and an arc turns round a ring. Assistive technologies hear no
+value. Use it where content is refreshing in place, e.g. along a table's top while it reloads, and keep the content
+shown. A bar shows no text meanwhile; a line shows its custom text after it, and a ring in its middle. When the user
+prefers reduced motion, the whole bar, line or ring fades in and out instead:
+
+### Example: Indeterminate progress
+
+`progress-bar/progress-bar-indeterminate.component.ts`:
+
+```ts
+import { Component, signal } from '@angular/core'
+import { NbButtonComponent, NbCardBodyComponent, NbCardComponent, NbProgressBarComponent } from '@liquid-js/lyr-core'
+
+@Component({
+    selector: 'nb-progress-bar-indeterminate',
+    templateUrl: './progress-bar-indeterminate.component.html',
+    styles: `
+    .indicators {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .actions {
+      margin-top: 1.5rem;
+    }
+  `,
+    imports: [NbCardComponent, NbCardBodyComponent, NbButtonComponent, NbProgressBarComponent]
+})
+export class ProgressBarIndeterminateComponent {
+    readonly indeterminate = signal(true)
+}
+```
+
+`progress-bar/progress-bar-indeterminate.component.html`:
+
+```html
+<nb-card>
+    <nb-card-body>
+        <div class="indicators">
+            <nb-progress-bar status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Sync" />
+            <nb-progress-bar shape="line"
+                status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Update">Checking…</nb-progress-bar>
+            <nb-progress-bar shape="ring"
+                status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Import" />
+        </div>
+
+        <div class="actions">
+            <button nbButton
+                size="small"
+                (click)="indeterminate.set(!indeterminate())">{{ indeterminate() ? 'Show progress' : 'Indeterminate' }}</button>
+        </div>
+    </nb-card-body>
+</nb-card>
+```
+
 ### Inputs
 
 - `aria-label`: `string | undefined` — Names the progress bar, e.g. "Upload"; "Progress" by default. An `aria-labelledby` names it instead.
-- `displayValue`: `boolean` — Shows the value, as a percentage, in the bar or the ring's middle; on its own, `displayValue` does.
-- `shape`: `'bar' | 'ring'` — The progress bar's shape: `bar` (default), or `ring`, a circle that fills clockwise from the top.
-- `size`: `NbComponentSize` — `tiny`, `small`, `medium` (default), `large` or `giant`: the height and the font size.
+- `displayValue`: `boolean` — Shows the value, as a percentage, in the bar, after the line or in the ring's middle; on its own, `displayValue` does.
+- `indeterminate`: `boolean` — Shows that something is in progress without saying how far, e.g. while content refreshes in place: a segment runs along the bar or the line, or an arc turns round the ring. `value` and `displayValue` don't show meanwhile.
+- `shape`: `NbProgressBarShape | undefined` — The progress bar's shape: `bar`, a bar the value fits in; `line`, a thin line with the value after it; or `ring`, a circle that fills clockwise from the top. Unset, it follows the app's default for progress bars, or `bar`.
+- `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium`, `large` or `giant`: the height, a line's or a ring's thickness, a ring's size, and the font size. Unset, it follows the app's default for progress bars, then the controls' size, as a platform look sets it, or `medium`.
 - `status`: `NbComponentOrCustomStatus` — `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`.
 - `value`: `number` — The progress in percent, 0 to 100.
+
+### Properties
+
+- `shape`: `WritableSignal<NbProgressBarShape>` — The shape in use: the input's, the app's default, or 'bar'.
+- `size`: `WritableSignal<NbComponentSize>` — The size in use: the input's, the app's default for progress bars, the controls' size, or 'medium'.
 
 ### Theme variables
 
@@ -31196,10 +32793,10 @@ export class ProgressBarInteractiveComponent {
 - `progress-bar-ring-line-cap`: `butt`
 - `progress-bar-tiny-ring-size`: `2rem`
 - `progress-bar-tiny-ring-thickness`: `0.25rem`
-- `progress-bar-tiny-ring-text-font-size`: `0.75rem`, following `text-caption-2-font-size`
+- `progress-bar-tiny-ring-text-font-size`: `0.4375rem`
 - `progress-bar-small-ring-size`: `2.5rem`
 - `progress-bar-small-ring-thickness`: `0.25rem`
-- `progress-bar-small-ring-text-font-size`: `0.75rem`, following `text-caption-2-font-size`
+- `progress-bar-small-ring-text-font-size`: `0.625rem`
 - `progress-bar-medium-ring-size`: `3.5rem`
 - `progress-bar-medium-ring-thickness`: `0.375rem`
 - `progress-bar-medium-ring-text-font-size`: `0.8125rem`, following `text-subtitle-2-font-size`
@@ -31209,6 +32806,11 @@ export class ProgressBarInteractiveComponent {
 - `progress-bar-giant-ring-size`: `6rem`
 - `progress-bar-giant-ring-thickness`: `0.625rem`
 - `progress-bar-giant-ring-text-font-size`: `1.125rem`, following `text-heading-6-font-size`
+- `progress-bar-tiny-line-thickness`: `0.125rem`
+- `progress-bar-small-line-thickness`: `0.25rem`
+- `progress-bar-medium-line-thickness`: `0.375rem`
+- `progress-bar-large-line-thickness`: `0.5rem`
+- `progress-bar-giant-line-thickness`: `0.625rem`
 
 This page on the web: https://liquid-js.github.io/lyra/components/more/progress-bar/
 
@@ -35472,6 +37074,9 @@ readonly source = nbTableDataSource({
 });
 ```
 
+`source.loading()` is true while a page loads. Keep the rows shown meanwhile, with an `indeterminate` progress bar
+along the table's top, so the page doesn't jump:
+
 ### Example: Rows from a server
 
 `table/table-server.component.ts`:
@@ -35504,7 +37109,7 @@ import {
     NbInputDirective,
     NbSelectComponent,
     NbOptionComponent,
-    NbSpinnerDirective
+    NbProgressBarComponent
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, TableUser } from './table-users'
@@ -35539,8 +37144,16 @@ function fetchUsers({ page, pageSize, sort, filters, params }: NbTableQuery<{ ci
       flex-wrap: wrap;
       gap: 1rem;
     }
+
+    .loading {
+      visibility: hidden;
+    }
+
+    .loading.shown {
+      visibility: visible;
+    }
   `,
-    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbSelectComponent, NbOptionComponent, NbSpinnerDirective, NbPaginationComponent]
+    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbSelectComponent, NbOptionComponent, NbProgressBarComponent, NbPaginationComponent]
 })
 export class TableServerComponent {
     readonly cities = ['London', 'New York', 'Chicago', 'Manchester', 'Boston', 'Leeds']
@@ -35563,7 +37176,7 @@ export class TableServerComponent {
 `table/table-server.component.html`:
 
 ```html
-<nb-card [nbSpinner]="source.loading()">
+<nb-card>
     <nb-card-header>
         <nb-select placeholder="All cities"
             size="small"
@@ -35582,6 +37195,14 @@ export class TableServerComponent {
             aria-label="Search names"
             (input)="source.setFilter('search', $any($event.target).value)" />
     </nb-card-header>
+    <!-- Along the table's top while a page loads; it keeps its room, so the rows don't move. -->
+    <nb-progress-bar class="loading"
+        shape="line"
+        size="tiny"
+        status="primary"
+        indeterminate
+        aria-label="Loading users"
+        [class.shown]="source.loading()" />
     <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
     <div class="table">
         <table nbTable
@@ -39738,10 +41359,12 @@ A component's own inputs still win: `<button nbButton size="small">` stays small
 ## What they apply to
 
 `shape` and `size` at the top apply to the controls: buttons, button groups, fields (`nbInput`, the phone input and
-the colour picker), selects, tags, checkboxes, radios, toggles, sliders and file drops. `appearance` at the top applies
-to each type that has that appearance, and the others keep their own: `outline` reaches buttons, button groups, selects,
-tags, alerts and the containers (cards, chats, accordions, tables and tree grids), `hero` only buttons, selects and
-tags, and `floating`, a shadow instead of a border, only the containers. Each type's own defaults apply over them:
+the colour picker), selects, tags, checkboxes, radios, toggles, sliders and file drops; `size` to progress bars and
+spinners too, as a platform look sets it, though a spinner on a button, a button toggle, a split button or an action
+takes that control's size, so it fits it. `appearance` at the top applies to each type that has that appearance, and
+the others keep their own: `outline` reaches buttons, button groups, selects, tags, alerts and the containers (cards,
+chats, accordions, tables and tree grids), `hero` only buttons, selects and tags, and `floating`, a shadow instead of a
+border, only the containers. Each type's own defaults apply over them:
 
 | Type          | Defaults                      |
 | ------------- | ----------------------------- |
@@ -39763,6 +41386,8 @@ tags, and `floating`, a shadow instead of a border, only the containers. Each ty
 | `treeGrid`    | `appearance`                  |
 | `user`        | `shape`, `size`               |
 | `pagination`  | `size`, `edge`                |
+| `progressBar` | `shape`, `size`               |
+| `spinner`     | `size`                        |
 
 Alerts, cards, avatars (`nb-user`) and pagination aren't controls, so the top-level `shape` and `size` leave them as
 they are; a card's or an alert's size is its height. Button toggles take the buttons' appearance, but `filled` for
@@ -39821,6 +41446,20 @@ draw the item that's selected. An item's own `selectedIcon` shows as named inste
 
 A pack that names its styles otherwise, e.g. Fluent's `home_20_regular` and `home_20_filled`, gives a `styledName`
 with its parameters, so both styles find its icons (see [Register Icon Packs](https://liquid-js.github.io/lyra/icons/register-icon-packs.md)).
+
+* * *
+
+## Keyboard shortcuts
+
+`keys` sets how keyboard shortcuts show and which keys they have: `platform` over the device's, e.g. in an Electron
+app, `show` over showing them where there's a mouse or a trackpad, and `actions`, the app's keys for standard actions,
+over each platform's established ones:
+
+```ts
+provideNbComponentDefaults({ keys: { actions: { redo: { windows: 'Mod+Shift+Z' } } } });
+```
+
+See [Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md).
 
 * * *
 

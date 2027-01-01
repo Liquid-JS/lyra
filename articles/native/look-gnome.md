@@ -57,6 +57,8 @@ providers: [
     -   controls are `small`, libadwaita's 34px, unless the app sets their size, e.g. `medium` in
         `provideNbComponentDefaults` for 42px controls, as tall as Lyra's medium ones and 2px taller;
     -   tags are outlined, which the look draws as tinted pills;
+    -   progress bars are thin lines (`progressBar.shape: 'line'`), 8px at `small`, libadwaita's, the size they take
+        as the controls do, with the value or text after the line;
     -   spin buttons are `inline`, which the structure CSS draws as GtkSpinButton's: flat − and + buttons as tall as
         the entry at its end, each past a separator; a split button is AdwSplitButton: its arrow past a short
         separator, still while the menu is open;
@@ -105,6 +107,7 @@ The look styles the markup an app writes with Lyra anyway; these patterns give G
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | An `nb-list` in an `nb-layout-column` or a dialog's body, outside a card  | A boxed list: rows on a card with 12px corners                                  |
 | An `nb-card` of an `nb-card-header` and an `nb-list`                      | A preferences group: the header as the group's title over a boxed list          |
+| A heading marked `nbSectionHeader`, before a group of any kind            | A preferences group's title: `.heading`, bold at the body's size, 6px above     |
 | An `nb-select` (outline or filled) in an `nb-list-item`                   | A combo row: the value at the row's end by its chevron, no field                |
 | An `nb-toggle` in an `nb-list-item`, full-width or its label at the start | A switch row: the label at the start, the switch at the row's end               |
 | An `nb-button-group` of `nbButtonToggle` buttons, not `segmented`         | A toggle group: a grey track, the pressed toggle white and raised               |
@@ -243,7 +246,9 @@ With reduced motion, everything is instant; GNOME crossfades instead.
 ## Known gaps
 
 -   A dialog's header has no start, title and end slots, so its title can't be centred between its buttons as in a
-    GNOME dialog's header bar.
+    GNOME dialog's header bar by itself; [Native apps](docs/guides/native-apps#a-sheet-s-header-bar) lays one out.
+-   Banners, split views and bottom bars are no parts of their own: [Native apps](docs/guides/native-apps#a-banner)
+    shows each with Lyra's parts.
 -   A `segmented` button group can't be the default; the look draws the plain button group of toggles as GNOME's
     toggle group instead.
 -   An AdwToast fades and shrinks a little as it goes; Lyra's slides back down.

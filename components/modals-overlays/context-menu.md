@@ -194,11 +194,11 @@ export class ContextMenuItemsComponent {
     readonly items: NbMenuItem[] = [
         { title: 'Open' },
         { title: 'Paste', disabled: true },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Sort by', group: true },
         { title: 'Name', ariaRole: 'radio', checked: true },
         { title: 'Date modified', ariaRole: 'radio', checked: false },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Show hidden files', checked: false },
         {
             title: 'Move to',
@@ -208,7 +208,7 @@ export class ContextMenuItemsComponent {
                 { title: 'Archive', children: [{ title: '2025' }, { title: '2026' }] }
             ]
         },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Delete', icon: 'trash-2-outline', status: 'danger' }
     ]
 }
@@ -227,11 +227,13 @@ export class ContextMenuItemsComponent {
 </nb-layout>
 ```
 
-Items are `NbMenuItem`s, as in `nb-menu`: e.g. a `shortcut` shows an item's keyboard shortcut at its end, which the
-app binds, with `keyShortcuts` for assistive tech:
+Items are `NbMenuItem`s, as in `nb-menu`: e.g. `keys` gives an item a keyboard shortcut, shown at its end as the
+platform writes it, which works while the menu is closed too: for a menu a right click opens, while the host has the
+focus or the menu is open; for one a click opens, in the `nbKeysScope` the host is in, or anywhere on the page. See
+[Keyboard Shortcuts](https://liquid-js.github.io/lyra/components/navigation/keyboard-shortcuts.md):
 
 ```ts
-items = [{ title: 'Copy', shortcut: 'Ctrl+C', keyShortcuts: 'Control+C' }, { title: 'Paste', shortcut: 'Ctrl+V' }];
+items = [{ title: 'Copy', keys: { action: 'copy' } }, { title: 'Rename', keys: { action: 'rename' } }];
 ```
 
 `nbContextMenuPlacement` puts the menu at the host's `bottom` (default), `top`, `start`, `end`, `left` or `right`,
@@ -430,7 +432,7 @@ export class ContextMenuRightClickComponent {
         { title: 'Open' },
         { title: 'Rename' },
         { title: 'Pinned', checked: false },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Delete', status: 'danger' }
     ]
 }

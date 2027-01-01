@@ -1,20 +1,21 @@
 import { Component } from '@angular/core'
-import { NbMenuItem, NbCardComponent, NbMenuComponent } from '@liquid-js/lyr-core'
+import { NbMenuItem, NbCardComponent, NbKeysScopeDirective, NbMenuComponent } from '@liquid-js/lyr-core'
 
 @Component({
     selector: 'nb-menu-shortcuts',
     templateUrl: './menu-shortcuts.component.html',
     styleUrls: ['./menu-shortcuts.component.scss'],
-    imports: [NbCardComponent, NbMenuComponent]
+    imports: [NbCardComponent, NbKeysScopeDirective, NbMenuComponent]
 })
 export class MenuShortcutsComponent {
 
+    // Standard actions, with each platform's keys; Settings has none on Windows.
     items: NbMenuItem[] = [
-        { title: 'New document', shortcut: 'Ctrl+N', keyShortcuts: 'Control+N' },
-        { title: 'Open…', shortcut: 'Ctrl+O', keyShortcuts: 'Control+O' },
-        { title: 'Save', shortcut: 'Ctrl+S', keyShortcuts: 'Control+S' },
-        { title: '', divider: true },
-        { title: 'Print…', shortcut: 'Ctrl+P', keyShortcuts: 'Control+P' },
-        { title: 'Close', shortcut: 'Ctrl+W', keyShortcuts: 'Control+W' }
+        { title: 'Open…', keys: { action: 'open' } },
+        { title: 'Save', keys: { action: 'save' } },
+        { title: 'Save as…', keys: { action: 'saveAs' } },
+        NbMenuItem.divider(),
+        { title: 'Print…', keys: { action: 'print' } },
+        { title: 'Settings…', keys: { action: 'preferences' } }
     ]
 }

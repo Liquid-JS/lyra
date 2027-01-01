@@ -221,6 +221,9 @@ readonly source = nbTableDataSource({
 });
 ```
 
+`source.loading()` is true while a page loads. Keep the rows shown meanwhile, with an `indeterminate` progress bar
+along the table's top, so the page doesn't jump:
+
 ### Example: Rows from a server
 
 `table/table-server.component.ts`:
@@ -253,7 +256,7 @@ import {
     NbInputDirective,
     NbSelectComponent,
     NbOptionComponent,
-    NbSpinnerDirective
+    NbProgressBarComponent
 } from '@liquid-js/lyr-core'
 
 import { TABLE_USERS, TableUser } from './table-users'
@@ -288,8 +291,16 @@ function fetchUsers({ page, pageSize, sort, filters, params }: NbTableQuery<{ ci
       flex-wrap: wrap;
       gap: 1rem;
     }
+
+    .loading {
+      visibility: hidden;
+    }
+
+    .loading.shown {
+      visibility: visible;
+    }
   `,
-    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbSelectComponent, NbOptionComponent, NbSpinnerDirective, NbPaginationComponent]
+    imports: [NbCardComponent, NbCardFooterComponent, NbCardHeaderComponent, NbHeaderCellDefDirective, NbHeaderRowDefDirective, NbColumnDefDirective, NbCellDefDirective, NbRowDefDirective, NbHeaderCellDirective, NbCellDirective, NbHeaderRowComponent, NbRowComponent, NbTableComponent, NbNoDataRowDirective, NbNoDataCellDirective, NbSortDirective, NbSortHeaderComponent, NbInputDirective, NbSelectComponent, NbOptionComponent, NbProgressBarComponent, NbPaginationComponent]
 })
 export class TableServerComponent {
     readonly cities = ['London', 'New York', 'Chicago', 'Manchester', 'Boston', 'Leeds']
@@ -312,7 +323,7 @@ export class TableServerComponent {
 `table/table-server.component.html`:
 
 ```html
-<nb-card [nbSpinner]="source.loading()">
+<nb-card>
     <nb-card-header>
         <nb-select placeholder="All cities"
             size="small"
@@ -331,6 +342,14 @@ export class TableServerComponent {
             aria-label="Search names"
             (input)="source.setFilter('search', $any($event.target).value)" />
     </nb-card-header>
+    <!-- Along the table's top while a page loads; it keeps its room, so the rows don't move. -->
+    <nb-progress-bar class="loading"
+        shape="line"
+        size="tiny"
+        status="primary"
+        indeterminate
+        aria-label="Loading users"
+        [class.shown]="source.loading()" />
     <!-- Scrolls sideways when the columns don't fit, e.g. on a phone. -->
     <div class="table">
         <table nbTable

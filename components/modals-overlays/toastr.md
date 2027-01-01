@@ -66,7 +66,8 @@ The config's options:
 `position` - where on the screen the toast appears: at a corner, by the layout's direction (`top-end`) or its sides
 (`top-right`), or centred at the top or the bottom (`top-center`, `bottom-center`), where it slides in from that edge.
 Default is `top-end`. The theme's `toastr-offset` keeps toasts clear of what's fixed at the screen's edges, e.g.
-`calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem besides.
+`calc(var(--header-height) + 0.5rem) 1.5rem 0` below a fixed header; each toast has a margin of 0.5rem besides. At the
+bottom, toasts show above a fixed `nb-layout-footer`, e.g. a phone's tab bar, by its height.
 
 ### Example: Position
 
@@ -659,7 +660,7 @@ A toast's options: the app's defaults from `provideNbToastr()`, which `NbToastrS
 ### Properties
 
 - `actions`: `NbToastAction[]` — Buttons shown under the message, e.g. to undo what the toast tells about. While the focus is in a toast, or an action runs, its auto-dismiss timer is paused; the full duration starts again after.
-- `closeButton`: `boolean` — Renders a close button in the top-end corner of the toast that destroys it.
+- `closeButton`: `boolean` — Renders a close button in the top-end corner of the toast that destroys it, its icon the components' defaults' `closeIcon`, e.g. a platform look's.
 - `closeButtonLabel`: `string` — Accessible label of the close button; the `toastr` text of `NbTextsService` by default.
 - `destroyByClick`: `boolean` — A click on the toast closes it.
 - `duplicatesBehaviour`: `NbDuplicateToastBehaviour` — What `preventDuplicates` compares a toast with: the previous toast, or all the visible ones.

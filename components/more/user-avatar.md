@@ -365,7 +365,7 @@ nb-user.dome {
 - `showName`: `boolean` — Shows the name.
 - `showTitle`: `boolean` — Shows the title.
 - `size`: `NbComponentSize | undefined` — `tiny`, `small`, `medium` (default), `large` or `giant`.
-- `status`: `NbComponentOrCustomStatus` — Colours the initials' area with a status: `basic`, `primary`, `success`, `info`, `warning`, `danger` or `control`. Unset by default, which shows the area's border; `color` takes precedence.
+- `status`: `NbComponentOrCustomStatus` — Colours the initials' area with a status: `basic`, `primary`, `success`, `info`, `warning`, `danger` or `control`, by its `user-initials-<status>-*` variables. Unset by default: the initials then sit on `user-picture-box-background-color` inside the area's `user-picture-box-border-*`, in `user-initials-text-color`. `color` takes precedence.
 - `title`: `string` — A title under the name, e.g. a role.
 
 ### Properties

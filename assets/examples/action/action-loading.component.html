@@ -1,0 +1,14 @@
+<nb-card>
+    <nb-card-body>
+        <nb-actions size="medium">
+            <nb-action icon="refresh-outline"
+                title="Sync"
+                [loading]="syncing()"
+                (click)="sync()" />
+            <nb-action icon="bell-outline"
+                title="Notifications" />
+            <nb-action icon="settings-2-outline"
+                title="Settings" />
+        </nb-actions>
+    </nb-card-body>
+</nb-card>

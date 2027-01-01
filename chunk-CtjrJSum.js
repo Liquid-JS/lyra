@@ -1,0 +1,1 @@
+import{t as w}from"./chunk-cRoxMO8l.js";import"./chunk-BbvuPUkY.js";import"./chunk-DKOOih-V.js";import"./chunk-BJzmc5Sh.js";import"./main-K4ZLAPHU.js";export{w as ChatTemplateTitleComponent};

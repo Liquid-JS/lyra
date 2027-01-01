@@ -132,8 +132,10 @@ It's a navigation landmark named "Breadcrumb", which `aria-label` changes, with 
 is marked as the current page, and the separators are hidden from screen readers. Long trails wrap onto more
 lines.
 
-The separator is a `/`; an `ng-template` with `nbBreadcrumbSeparator` replaces it, e.g. with an icon. Mirror
-an arrow for right-to-left text yourself, as icons aren't mirrored:
+The separator is a `/`, or the icon of the app's `breadcrumbs.separatorIcon` default (`provideNbComponentDefaults`),
+e.g. a chevron, as the Windows look gives: `breadcrumbs-separator-icon-size` tall, and mirrored in right-to-left
+text. An `ng-template` with `nbBreadcrumbSeparator` replaces either, e.g. with an icon of the trail's own; mirror an
+arrow in it for right-to-left text yourself, as icons aren't mirrored:
 
 ### Example: Custom separator
 
@@ -196,6 +198,7 @@ export class BreadcrumbsSeparatorComponent {}
 
 - `breadcrumbs`: `Signal<readonly NbBreadcrumbComponent[]>`
 - `last`: `Signal<NbBreadcrumbComponent | undefined>`
+- `separatorIcon`: `Signal<string | NbIconConfig | undefined>`
 - `separatorTemplate`: `Signal<TemplateRef<any> | undefined>`
 
 ### Theme variables
@@ -214,6 +217,7 @@ export class BreadcrumbsSeparatorComponent {}
 - `breadcrumbs-link-border-radius`: `0.25rem`, following `border-radius`
 - `breadcrumbs-current-text-color`: `#222b45`, following `text-basic-color`
 - `breadcrumbs-separator-text-color`: `#8f9bb3`, following `text-hint-color`
+- `breadcrumbs-separator-icon-size`: `1em`
 
 ## NbBreadcrumbComponent
 

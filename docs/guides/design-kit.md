@@ -18,7 +18,7 @@ to start:
 -   **Lyra design kit.sketch**: the kit, for Sketch 2026.3 or later. Save it where you keep your designs, open it, and
     add it as a library in Sketch's Settings › Libraries.
 -   **Lyra design kit.sketchplugin**: the kit's plugin, with **Lyra › Apply theme**, **Check design**, **Mirror for right
-    to left**, **Unwrap starters** and **Update from kit**. Double-click it to install it.
+    to left**, **Unwrap starters**, **Update from kit** and **Swap kit copy**. Double-click it to install it.
 -   **lyra-kit.json**: the map to code, for developers and agents.
 -   **tokens.json**: the default theme's variables as design tokens, in the W3C format, for other tools.
 -   **LICENSE.txt**: the licence.
@@ -98,7 +98,10 @@ change it in its overrides:
     button's `Icon Glyph`, any `Icon/Outline/…` or `Icon/Fill/…` symbol, and a phone input's flag its `Flag`, any
     `Flag/…` symbol, e.g. `Flag/GB`, which `lyra-kit.json`'s `flags` lists. An icon placed on its own is drawn in
     `Text/Basic`: the colour of its one layer, `Icon`, is an override, any colour variable, e.g. `Text/Primary/Default`,
-    as an `<nb-icon>` takes the colour of the text around it.
+    as an `<nb-icon>` takes the colour of the text around it; in a script, `setOverrides`' `'Icon color:fill-0':
+    'Text/Primary/Default'`. A checkbox, radio or toggle without a label, e.g. one in a table's row, hides its `Label`
+    in its overrides, which takes the room around the label with it; code names it with an `aria-label`, which the
+    check asks for.
 -   **Components inside components**, such as a dialog's buttons or a table's paginator, are the kit's symbols too, with
     their own overrides.
 -   **Values**: swap a symbol for the one that shows yours, e.g. `Progress Bar/Bar/Medium/30%`, or
@@ -137,8 +140,15 @@ of their sample content, for how they look: draw your own content in the kit's t
 for its toolbar, which code shows as `nb-markdown-editor` with a form control. An alert as tall as its text is `Alert/Auto/<Appearance>/Plain` or `/Closable`, as the starters,
 `Alert/<Appearance>/<Status>`, are, a file
 drop as wide as its container `File Drop/…/Full Width`, and a horizontal stepper on a phone `Stepper/Horizontal/Phone/Step <n>`,
-which shows the current step's label alone. An input with an icon before or after its text, e.g. a search's magnifier, is `Form Field/…/Prefix`, `/Suffix` or
-`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A field without a hint is `Field/…/Plain`, as code gives it no
+which shows the current step's label alone. An alert's `Icon`, `Title Text` and `Actions` are hidden in its symbols:
+show those you need in its overrides, as code shows its `icon`, `<nb-alert-title>` and `<nb-alert-actions>`. `Actions`
+holds a small ghost button to retitle or swap, and a closable alert puts it on a line of its own under its text. A
+tooltip's `Shortcut`, hidden until you show it, ends its text with its host's shortcut in parentheses, e.g. `Bold
+(⌘B)`, as code shows its host's `nbKeys` where shortcuts show: its `Shortcut Text` starts with the space before them. An input with an icon before or after its text is `Form Field/…/Prefix`, `/Suffix` or
+`/Prefix and Suffix`, whose `Icon Glyph` takes the icon. A search field in place, e.g. in a toolbar, is `Search/Field`,
+`nb-search type="field"` in code; the strip a search bar opens under the header is `Search/Bar`, its field in the
+middle as you widen it, or `Search/Bar/Phone`, whose field takes its width, placed under the `Layout Header`, and its
+button in the header a ghost `Icon Button` with `search-outline`. A field without a hint is `Field/…/Plain`, as code gives it no
 room for one, and a field with a textarea is `Field/…/Textarea`; a required field is
 `Field/…/Required` in every state, as the app marks its label throughout; a form that marks none of its fields, e.g.
 one where every field is needed, draws them all `Optional` and says so in the hand-over, as the app then leaves the
@@ -226,7 +236,12 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     `Child`, `Badge` and `Group`, each also `Selected`; `Icon` and `Text` also `…/Danger`, an item in the `danger`
     status, e.g. Delete. Starters show them at rest, hovered and selected. A context menu's rows, e.g. a phone's open
     menu's, are `Context Menu Item/Text/…` or `/Icon/…`, plain or `…/Danger/…`, `Default`, `Hover` or `Selected`, the
-    last one `…/Last`, without a divider below it.
+    last one `…/Last`, without a divider below it. A row's shortcut is its `Shortcut`, hidden until you show it, whose
+    `Shortcut Text` takes the keys, e.g. Ctrl+E, as code shows an item's `keys` or `shortcut`. Code makes a menu as wide
+    as its widest item, while the kit's rows keep the width they're drawn at, so widen the menu where a title and its
+    shortcut need more room. `Context Menu Item/Divider` is a line between groups of rows, the row above it `…/Last`. A
+    `Menu Item/Badge`'s badge is a `Badge`: give its `Body` another status's style, e.g. `Badge/Success`, and its `Text`
+    that status's colour, e.g. `Text/Control/Success`.
 -   **Actions**: `Action/…` side by side, by size, with an icon alone, a `Dot` or a `Badge`; the `Disabled` look. In
     code, actions after the first have a divider before them, as the `Actions` symbols show, unless it's turned off.
 -   **Tabs**: `Tab/Text`, `Tab/Icon` or `Tab/Badge` side by side, one of them with the `Selected` look; a `Tabset`'s tabs
@@ -302,7 +317,12 @@ and laptops; menus; actions; tabs; tables; lists; cards; steppers; charts; dialo
     plugins, so draw what the data needs. The `Chart` symbol shows Lyra's charts as Chart.js draws them, in shapes and texts, in the kit's own theme.
 -   **Dialogs**: `Dialog` is the one `NbDialogService.confirm()` opens, with a title, a message and its two buttons. For
     other content, a card on a layer filled with `Effect/Backdrop`, over the screen: in code, a component of your own
-    that `open()` opens.
+    that `open()` opens. A sheet along a phone's bottom is `Sheet`, `sheet: true` in code: place it at the screen's
+    bottom, as wide as the screen and as tall as the height it rests at, its `sheetDetents`, and draw your content over
+    it, below its handle, as on a card, e.g. a `Card Header` and a frame padded as a `Card Body`. A sheet resizes to any
+    height, so draw one screen for each height it rests at. Its `Handle`, shown, is the one a sheet that rests at two or
+    more heights has, or `sheetHandle: true`: hide it for a sheet without. Under a sheet that dims the page, a layer
+    filled with `Effect/Backdrop` covers the screen.
 
 Each part maps to code as the components do: `lyra-kit.json` says what each part is in its component, e.g. a menu
 item's kind is an `NbMenuItem` with `children` or a `badge`, and the table header cell's sort is its column's
@@ -386,6 +406,15 @@ A design for one of Lyra's [platform looks](docs/native/platform-looks) can star
 over them, with Sass for the app that registers the look's theme from your brand. The kit's symbols stay Lyra's: the
 look's own drawing, e.g. GNOME's boxed lists or iOS's glass bars, is its structure CSS in the app, which the kit
 doesn't have, and the Android look's colours, which Material makes from the primary, are only near the app's.
+A look's base sets its own neutrals, surfaces and type, not from `color-basic-*`: e.g. the Windows base's greys are
+WinUI's own colours, which `color-basic-600` doesn't move. Each look's page lists the variables apps change most, with
+the look's values, e.g. [Windows](docs/native/look-windows)' `windows-content-layer-background-color`; a kit copy
+themed over the base shows every colour variable's value on its Colors page, and the look's Sass in lyr-native,
+`styles/_<look>.scss` and its `styles/<look>/` folder, has them all. Where the look's code makes a colour from your
+primary in a way the kit can't, e.g. the Windows look's text on the accent, black or white, **Apply theme** names the
+variables for you to set. Over the macOS, iOS and Windows bases, popovers, menus and glass surfaces, e.g.
+`Surface/Popover` and `Surface/Context Menu`, are see-through colours, which the look's code blurs what's behind:
+the kit doesn't, so give your layers over content a background blur, as the app shows them.
 The starters draw the controls in the size the look gives them where an app sets none, as the Theme page says: tiny
 on macOS, small on Windows, GNOME and KDE, large fields and selects on Android. In code, leave their `size` to the
 look; the sized symbols, e.g. `Button/Medium/…`, are still each size.
@@ -395,9 +424,11 @@ libraries apart by their documents' IDs, so a copy made in Finder is the same li
 plugin's `kit-copy.mjs`, which gives the copy an ID of its own, `node "…/Contents/Sketch/kit-copy.mjs" "Lyra design
 kit.sketch" "Lyra design kit Dark.sketch"`, apply your dark theme to the copy over Dark, or a look's dark theme, under a
 name of its own, e.g. Drumroll Dark, and add it as a library too. Give your own colours, e.g. a brand ink, the same
-names in both copies, each copy its scheme's value, as the kit's colours have: a board then switches scheme with its
-library, and `theme-files.mjs --dark` writes both themes in one Sass file for the app, and your colours' dark values
-under the dark theme, as [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
+names in both copies, each copy its scheme's value, as the kit's colours have. Lyra › Swap kit copy then moves the
+selected boards to the other copy, by name: their symbols, the symbols, styles and colours their overrides choose,
+and their styles and colours, or Sketch's Swap Library moves the whole document. `theme-files.mjs --dark` writes both
+themes in one Sass file for the app, and your colours' dark values under the dark theme, as
+[Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code.md) shows.
 
 The variables a brand changes most:
 
@@ -436,6 +467,14 @@ Newsreader, install the static files named after the family alone, its default s
 theme files give asks for weights only, so the app draws that default size too, at every size, as Sketch does.
 Install them for every script your content is written in, e.g. a family with Greek or Arabic letters where a text
 has them: where a font lacks one, Sketch draws it in a font of the Mac's own, which the app doesn't have.
+
+Over the iOS, macOS and Windows bases, the kit draws text in the first font of the look's stack that Sketch has and
+can name: the platforms' own, SF Pro behind `-apple-system` and Segoe UI Variable, aren't, so it shows e.g. Helvetica
+Neue, and the theme script warns of a font Sketch doesn't have. Install SF Pro and SF Mono from Apple's developer site
+where their licence allows your use, and name them after the system's names in `font-family-primary`, e.g.
+`-apple-system, "SF Pro Text", sans-serif`, or name a stand-in there, e.g. Inter for SF Pro, Noto Sans or Selawik for
+Segoe UI Variable: on its platform, the app still shows the system's font first. Don't name `.SF NS`, the Mac's hidden
+system face: Sketch has no weights of it, and a design that imports its styles shows Times New Roman.
 
 ### Kit changes in your designs
 

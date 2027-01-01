@@ -36,7 +36,7 @@ export class ContextMenuRightClickComponent {
         { title: 'Open' },
         { title: 'Rename' },
         { title: 'Pinned', checked: false },
-        { title: '', divider: true },
+        NbMenuItem.divider(),
         { title: 'Delete', status: 'danger' }
     ]
 }

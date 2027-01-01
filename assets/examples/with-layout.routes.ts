@@ -95,6 +95,10 @@ export const WITH_LAYOUT_ROUTES: Routes = [
                 loadChildren: () => import('./menu/menu.routes').then((m) => m.MENU_ROUTES)
             },
             {
+                path: 'keys',
+                loadChildren: () => import('./keys/keys.routes').then((m) => m.KEYS_ROUTES)
+            },
+            {
                 path: 'overlay',
                 loadChildren: () => import('./overlay/overlay.routes').then((m) => m.OVERLAY_ROUTES)
             },

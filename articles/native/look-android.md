@@ -39,8 +39,8 @@ The themes set:
     `display` and `heading-1` to `heading-5`, and so on the top app bar's title and dialogs' headlines; `heading-6`
     (title medium) and smaller text stay in the text face. The brand's `display-font-on` picks other roles. Buttons
     aren't in capitals.
--   **Shapes and sizes**: pill buttons 40dp high, fields 56dp, a 64dp top app bar, 28dp corners on dialogs and sheets,
-    16dp on menus, Material's switch, checkbox (its check mark larger in the box than Lyra's) and radio button, and
+-   **Shapes and sizes**: pill buttons 40dp high with 18dp icons, icon buttons' icons 24dp (20dp at `small`), as
+    Material's icon buttons, fields 56dp, a 64dp top app bar, 28dp corners on dialogs and sheets, 16dp on menus, Material's switch, checkbox (its check mark larger in the box than Lyra's) and radio button, and
     round ends on the progress ring, as Material 3's circular progress indicator has.
 -   **Snackbars**: the inverse surface, one block of text, the title over the message, with the action at its end in
     the inverse primary colour. On a tablet or desktop they're as wide as their text, from 320dp to 576dp, as
@@ -98,9 +98,10 @@ It works on the markup an app writes anyway, with a few patterns:
     sheet the tiles keep the page's tile colour, a step off the sheet's.
 
 -   **A section's title is the heading right before its list**: a heading, `h1` to `h6`, or an element with the
-    `subtitle`, `subtitle-2` or `label` class, right before an `nb-list` takes the primary colour and the section
-    title's type, 8dp in from the group's edge, 24dp below what's above it (8dp when it starts its container) and 8dp
-    above the group. Its colour and padding are `android-section-title-text-color` and
+    `subtitle`, `subtitle-2` or `label` class, right before an `nb-list` or an `nb-card`, or one marked
+    `nbSectionHeader` before anything else, e.g. a grid of cards, takes the primary colour and the section title's
+    type, 8dp in from the group's edge, 24dp below what's above it (8dp when it starts its container) and 8dp above the
+    group. Its colour and padding are `android-section-title-text-color` and
     `android-section-title-padding`:
 
     ```html
@@ -121,10 +122,12 @@ It works on the markup an app writes anyway, with a few patterns:
     as Material 3 Expressive's: the active tab's icon gets Material's pill, and is the filled one where the icon pack
     has it (`selectedIconStyle: 'filled'`). A tab's badge is Material 3's: a count 16dp high and round, its start
     12dp before the icon's end and 2dp above it; a dot 6dp across in the icon's top end corner. Snackbars then show
-    above it.
+    above it. An `nbTabBarAccessory` before it in the footer, e.g. a mini player, is a 64dp strip on the bar's
+    surface right above it, as Google's own players draw one; Material 3 has no part for it.
 
 -   **Connected button groups**: an `nb-button-group` that isn't `separate` or `segmented` draws its buttons as
-    Material's connected group, 2dp apart with pill ends.
+    Material's connected group, 2dp apart with pill ends and small inner corners; the pressed button keeps its shape
+    and shows by its colour.
 
 -   **The top app bar** is the layout's header with an `nb-page-header-outlet` in it: the page's `nb-page-header` puts
     the back button in its start and the page's `h1` in its title, in title large (22sp), and a `*nbPageHeaderSubtitle`
@@ -135,7 +138,8 @@ It works on the markup an app writes anyway, with a few patterns:
     so what fills its first or last part keeps to them), the dialog surface and a 24sp headline. A sheet's card has
     square bottom corners, its title starts right under the drag handle, and its content clears the gesture bar. The
     look's padding of a dialog's header, body and footer is weak: a dialog component's own styles on its card win. A
-    confirm dialog the app shows in a sheet has its title and text centred.
+    confirm dialog is at least 280dp wide; with an `icon`, the icon, 24dp, stands centred over a centred headline, as
+    Material's hero icon does. One the app shows in a sheet has its title and text centred.
 
 -   **Navigation drawer**: an `nb-menu` in an `nb-sidebar` has pill items.
 
@@ -164,6 +168,7 @@ properties at runtime:
 | `layout-background-color`, `header-background-color`           | surface container low; surface in dark   | the page and the top app bar                                                |
 | `card-background-color`                                        | surface container lowest; high in dark   | rows of lists and cards                                                     |
 | `footer-background-color`, `route-tabset-bar-background-color` | surface container                        | the navigation bar                                                          |
+| `tab-bar-accessory-background-color`                           | surface container                        | the bar above the navigation bar, `nbTabBarAccessory`, e.g. a mini player   |
 | `route-tabset-tab-selected-background-color`                   | secondary container                      | the navigation bar's pill                                                   |
 | `button-filled-basic-background-color`                         | secondary container                      | tonal buttons: filled buttons of the `basic` status                         |
 | `datepicker-background-color`                                  | surface container high                   | dialogs and the date picker                                                 |
@@ -218,6 +223,8 @@ all, and a part's own variable only that part.
 -   **Components**: round buttons and button groups, large inputs, and large outlined selects; the selected tab's or
     menu item's icon filled (`selectedIconStyle: 'filled'`), as Material's navigation draws the selected destination.
 -   **Spin buttons**: `inline`, − and + side by side.
+-   **Progress bars**: thin lines (`progressBar.shape: 'line'`), as Material's linear progress indicator: 4dp at
+    `medium`, the thick 8dp one at `large` and 3dp at `small`, with the value or text after the line.
 -   **Confirm dialog**: Material's basic dialog, on a phone too (`sheet: false`), as Material's confirmations are
     dialogs: text buttons at the end, Cancel first and the action last, with the focus on the action, or on Cancel
     when it's `destructive`, which keeps Material's primary colour. `ask()` with three responses puts Cancel first and

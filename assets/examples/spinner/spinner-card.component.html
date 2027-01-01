@@ -1,17 +1,24 @@
-<nb-card accent="danger"
-    [nbSpinner]="loading()"
-    nbSpinnerStatus="danger"
-    nbSpinnerSize="large"
-    nbSpinnerMessage="">
-    <nb-card-header>Spinners</nb-card-header>
+<nb-card>
+    <nb-card-header>Documents</nb-card-header>
     <nb-card-body>
-        <p>
-            A nebula is an interstellar cloud of dust, hydrogen, helium and other ionized gases. Originally, nebula was a
-            name for any diffuse astronomical object.
-        </p>
-        <button nbButton
-            status="info"
-            size="small"
-            (click)="toggleLoadingAnimation()">Reload</button>
+        <form class="search"
+            (submit)="$event.preventDefault(); search(term.value)">
+            <input #term
+                nbInput
+                fullWidth
+                type="search"
+                placeholder="Search documents"
+                aria-label="Search documents" />
+            <button nbButton
+                type="submit"
+                status="primary">Search</button>
+        </form>
+        <ul class="results"
+            aria-label="Results"
+            [nbSpinner]="searching()">
+            @for (result of results(); track result) {
+            <li>{{ result }}</li>
+            }
+        </ul>
     </nb-card-body>
 </nb-card>

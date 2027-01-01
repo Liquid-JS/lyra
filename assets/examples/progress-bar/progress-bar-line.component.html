@@ -1,0 +1,30 @@
+<nb-card>
+    <nb-card-body>
+        <div class="lines">
+            @for (size of sizes; track size) {
+            <nb-progress-bar shape="line"
+                status="primary"
+                [size]="size"
+                [value]="value()"
+                displayValue
+                [attr.aria-label]="'Upload, ' + size" />
+            }
+            <nb-progress-bar shape="line"
+                status="success"
+                [value]="80"
+                aria-label="Files">12 of 15</nb-progress-bar>
+            <nb-progress-bar shape="line"
+                [value]="value()"
+                aria-label="Sync" />
+        </div>
+
+        <div class="actions">
+            <button nbButton
+                size="small"
+                (click)="change(-10)">Less</button>
+            <button nbButton
+                size="small"
+                (click)="change(10)">More</button>
+        </div>
+    </nb-card-body>
+</nb-card>
