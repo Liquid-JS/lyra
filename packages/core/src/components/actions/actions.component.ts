@@ -1,4 +1,4 @@
-import { afterNextRender, Component, computed, contentChildren, effect, ElementRef, forwardRef, inject, Injector, input, signal, untracked, viewChild } from '@angular/core'
+import { afterNextRender, Component, computed, contentChildren, DestroyRef, effect, ElementRef, forwardRef, inject, Injector, input, Renderer2, signal, untracked, viewChild } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { filter } from 'rxjs/operators'
 
@@ -29,6 +29,7 @@ let actionsId = 0
     imports: [RouterLink, NbIconComponent, NgTemplateOutlet, NbBadgeComponent],
     host: {
         '[class.disabled]': 'disabled()',
+        '[class.loading]': 'busy()',
         '[class.folded]': 'folded()'
     }
 })
@@ -62,6 +63,15 @@ export class NbActionComponent {
     readonly disabled = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
     /**
+     * Shows a spinner in place of the icon and ignores clicks while the action it started runs, as a button's `loading`
+     * does: it keeps its size and focus, and tells assistive technology it is busy. An action without an icon ignores it.
+     */
+    readonly loading = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
+    /** Whether it's an icon action that's loading. */
+    protected readonly busy = computed(() => this.loading() && !!this.icon())
+
+    /**
      * Shows the badge as a dot, without text.
      */
     readonly badgeDot = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
@@ -87,6 +97,18 @@ export class NbActionComponent {
 
     /** Whether it's in its `nb-actions`' menu now, rather than in the row. */
     readonly folded = computed(() => this.foldable() && !!this.actions?.collapsed())
+
+    constructor() {
+        // A capture listener on the action runs before the link's own listeners, the router link's too, so a click
+        // while it's loading does nothing.
+        const unlisten = inject(Renderer2).listen(this.element.nativeElement, 'click', (event: Event) => {
+            if (this.busy()) {
+                event.preventDefault()
+                event.stopImmediatePropagation()
+            }
+        }, { capture: true })
+        inject(DestroyRef).onDestroy(unlisten)
+    }
 }
 
 /**
@@ -126,6 +148,10 @@ export class NbActionComponent {
  *
  * Action dot mode
  * @stacked-example(Action badge in dot mode, action/action-dot-mode.component)
+ *
+ * Set an action's `loading` while what it started runs, e.g. a sync: a spinner takes the icon's place, as on a
+ * loading button, and clicks do nothing. Folded into the menu, it's a disabled item meanwhile:
+ * @stacked-example(Loading action, action/action-loading.component)
  *
  * On a phone, the actions that are icons with a `title` fold into a menu button below a breakpoint, as an app bar's
  * do; the others, e.g. a user's picture, stay:
@@ -275,6 +301,7 @@ export class NbActionsComponent {
             .map((action) => ({
                 title: action.title(),
                 icon: action.icon(),
+                ...(action.loading() ? { disabled: true } : {}),
                 ...(action.link() ? { link: action.link() } : action.href() ? { url: action.href() } : {}),
                 ...(action.badgeText() || action.badgeDot() ? { badge: { text: action.badgeText(), status: action.badgeStatus(), dotMode: action.badgeDot() } } : {}),
                 data: action

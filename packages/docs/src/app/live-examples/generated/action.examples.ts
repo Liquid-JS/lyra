@@ -5,6 +5,7 @@ import { ActionShowcaseComponent } from '../../../../../playground/src/playgroun
 import { ActionSizesComponent } from '../../../../../playground/src/playground/with-layout/action/action-sizes.component'
 import { ActionWidthComponent } from '../../../../../playground/src/playground/with-layout/action/action-width.component'
 import { ActionDotModeComponent } from '../../../../../playground/src/playground/with-layout/action/action-dot-mode.component'
+import { ActionLoadingComponent } from '../../../../../playground/src/playground/with-layout/action/action-loading.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
 /** The action examples, by id, with the providers their routes give them. */
@@ -29,6 +30,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('action/action-dot-mode.component') {
           <nb-action-dot-mode />
         }
+        @case ('action/action-loading.component') {
+          <nb-action-loading />
+        }
       }
     </ng-container>
   `,
@@ -38,7 +42,8 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         ActionShowcaseComponent,
         ActionSizesComponent,
         ActionWidthComponent,
-        ActionDotModeComponent
+        ActionDotModeComponent,
+        ActionLoadingComponent
     ]
 })
 export class NgdActionExamplesComponent {

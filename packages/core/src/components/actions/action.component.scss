@@ -74,6 +74,32 @@ a.icon-container {
     }
 }
 
+// Loading: a spinner, drawn as a button's is, in the icon's place, as big as an icon's glyph is in its box; the icon
+// keeps its space.
+:host(.loading) a.icon-container {
+    cursor: progress;
+
+    nb-icon {
+        visibility: hidden;
+    }
+
+    &:before {
+        content: "";
+        position: absolute;
+        inset: 12.5%;
+        border: 0.125rem solid currentcolor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: nb-action-spin 0.75s linear infinite;
+    }
+}
+
+@keyframes nb-action-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 @include nb-hover {
     nb-icon:hover {
         cursor: pointer;

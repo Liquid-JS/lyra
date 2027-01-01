@@ -3,6 +3,7 @@
 <a class="icon-container"
     [attr.tabindex]="disabled() ? -1 : 0"
     [attr.aria-disabled]="disabled() || null"
+    [attr.aria-busy]="busy() || null"
     [routerLink]="link()"
     [title]="title()">
     <nb-icon [config]="icon()" />
@@ -13,6 +14,7 @@
 <a class="icon-container"
     [attr.tabindex]="disabled() ? -1 : 0"
     [attr.aria-disabled]="disabled() || null"
+    [attr.aria-busy]="busy() || null"
     [href]="href()"
     [title]="title()">
     <nb-icon [config]="icon()" />
@@ -23,6 +25,7 @@
 <a class="icon-container"
     [attr.tabindex]="disabled() ? -1 : 0"
     [attr.aria-disabled]="disabled() || null"
+    [attr.aria-busy]="busy() || null"
     href="#"
     [title]="title()"
     (click)="$event.preventDefault()">

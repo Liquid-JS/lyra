@@ -37,6 +37,11 @@
             color: nb-theme(actions-icon-color);
         }
 
+        // A loading action's spinner, drawn in currentcolor, in the icon's colour.
+        &.loading a.icon-container {
+            color: nb-theme(actions-icon-color);
+        }
+
         &.disabled {
             color: nb-theme(actions-disabled-text-color);
 

@@ -1,0 +1,12 @@
+// The default theme's action and icon styles, which specs don't load otherwise.
+@use "@liquid-js/lyr-core/styles/all" as *;
+@use "actions.component.theme" as actions;
+@use "../icon/icon.component.theme" as icon;
+
+$nb-enabled-themes: (default);
+
+@include nb-install {
+    @include nb-theme-base;
+    @include icon.nb-icon-theme;
+    @include actions.nb-actions-theme;
+}
