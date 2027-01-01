@@ -8,8 +8,8 @@ A date service for Lyra's calendars and datepickers that works with Moment.js da
 
 ## Quick links
 
--   [Datepicker](https://liquid-js.github.io/lyra/components/forms/datepicker/overview/)
--   [Documentation](https://liquid-js.github.io/lyra/)
+-   [Datepicker](https://lyra.liquid-js.io/components/forms/datepicker/overview/)
+-   [Documentation](https://lyra.liquid-js.io/)
 
 ### Installing
 

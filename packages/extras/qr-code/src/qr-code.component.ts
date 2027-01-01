@@ -89,7 +89,7 @@ function createCanvas(size: number): HTMLCanvasElement | OffscreenCanvas {
  * Shows `data` as a QR code, e.g. a link to open on a phone:
  *
  * ```html
- * <nb-qr-code data="https://liquid-js.github.io/lyra/" />
+ * <nb-qr-code data="https://lyra.liquid-js.io/" />
  * ```
  *
  * @stacked-example(Showcase, qr-code/qr-code-showcase.component)

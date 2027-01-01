@@ -5,5 +5,5 @@
 
 export const environment = {
     production: true,
-    versionsUrl: '/lyra/versions.json'
+    versionsUrl: '/versions.json'
 }

@@ -2,7 +2,7 @@
 
 ## v22
 
-The first release as Lyra. [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular/)
+The first release as Lyra. [Migrating from Nebular](https://lyra.liquid-js.io/docs/migration/migrating-from-nebular/)
 lists every change in detail.
 
 -   **all**: publish the packages as `@liquid-js/lyr-*`; components, selectors and theme variables keep the `nb-` prefix

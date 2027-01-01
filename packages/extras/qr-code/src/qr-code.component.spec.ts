@@ -13,7 +13,7 @@ import { NbQrCodeComponent, NbQrCodeOptions } from '@liquid-js/lyr-extras/qr-cod
     imports: [NbQrCodeComponent]
 })
 class QrCodeHostComponent {
-    readonly data = signal('https://liquid-js.github.io/lyra/')
+    readonly data = signal('https://lyra.liquid-js.io/')
     readonly options = signal<NbQrCodeOptions>({})
     readonly label = signal<string | undefined>(undefined)
     readonly offset = signal(0.3)
@@ -86,7 +86,7 @@ describe('NbQrCodeComponent', () => {
 
     it('should be an image named by its label, or by its data', async () => {
         expect(element.getAttribute('role')).toBe('img')
-        expect(element.getAttribute('aria-label')).toBe('https://liquid-js.github.io/lyra/')
+        expect(element.getAttribute('aria-label')).toBe('https://lyra.liquid-js.io/')
 
         host.label.set('Lyra documentation')
         await render()

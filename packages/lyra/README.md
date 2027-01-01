@@ -3,7 +3,7 @@
 [![GitHub license](https://img.shields.io/github/license/Liquid-JS/lyra.svg)](https://github.com/Liquid-JS/lyra/blob/master/LICENSE.txt)
 [![npm](https://img.shields.io/npm/v/@liquid-js/lyra.svg)](https://www.npmjs.com/package/@liquid-js/lyra)
 
-[![Lyra: Angular components, themes and a design kit](https://liquid-js.github.io/lyra/assets/social-card.jpg)](https://liquid-js.github.io/lyra/)
+[![Lyra: Angular components, themes and a design kit](https://lyra.liquid-js.io/assets/social-card.jpg)](https://lyra.liquid-js.io/)
 
 A customizable Angular UI library: over 50 components and a layout, a theming system with six built-in themes, a Theme
 Editor to make your own, and a design kit for Sketch that maps a design to code. It works right to left, renders on the
@@ -32,7 +32,7 @@ Its options, for a run without questions, e.g. `ng add @liquid-js/lyra --theme=d
 | `--no-layout`        | Doesn't wrap the root component in `nb-layout`.                                           |
 | `--defaults`         | Takes the defaults for the options it isn't given, without asking.                        |
 
-[Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra/) has the rest, and how to set it up by hand.
+[Install Lyra](https://lyra.liquid-js.io/docs/guides/install-lyra/) has the rest, and how to set it up by hand.
 
 ## Packages
 
@@ -52,13 +52,13 @@ Package majors track the Angular major they support.
 
 ## Resources
 
--   [Documentation](https://liquid-js.github.io/lyra/), with [every component](https://liquid-js.github.io/lyra/components/all-components/)
--   [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor/): make a theme, see it on the components and the
+-   [Documentation](https://lyra.liquid-js.io/), with [every component](https://lyra.liquid-js.io/components/all-components/)
+-   [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor/): make a theme, see it on the components and the
     example apps, and copy it as Sass, CSS variables or for the design kit
--   [Example apps](https://liquid-js.github.io/lyra/examples/) and the [playground](https://liquid-js.github.io/lyra/playground/)
--   [Design kit](https://liquid-js.github.io/lyra/docs/guides/design-kit/): the components as Sketch symbols, a plugin that
+-   [Example apps](https://lyra.liquid-js.io/examples/) and the [playground](https://lyra.liquid-js.io/playground/)
+-   [Design kit](https://lyra.liquid-js.io/docs/guides/design-kit/): the components as Sketch symbols, a plugin that
     applies your theme, and a map from the kit to code
--   [llms.txt](https://liquid-js.github.io/lyra/llms.txt) and [llms-full.txt](https://liquid-js.github.io/lyra/llms-full.txt):
+-   [llms.txt](https://lyra.liquid-js.io/llms.txt) and [llms-full.txt](https://lyra.liquid-js.io/llms-full.txt):
     the docs as Markdown, for agents and other tools
 -   [Source, issues and releases](https://github.com/Liquid-JS/lyra) on GitHub
 

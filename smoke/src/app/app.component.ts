@@ -22,7 +22,7 @@ import { NbQrCodeComponent } from '@liquid-js/lyr-extras/qr-code'
     selector: 'app-root',
     template: `
     <nb-card><nb-card-body>Lyra works!</nb-card-body></nb-card>
-    <nb-qr-code data="https://liquid-js.github.io/lyra/" />
+    <nb-qr-code data="https://lyra.liquid-js.io/" />
     <nb-markdown-viewer [markdown]="markdown" />
     <nb-markdown-editor aria-label="Notes" />
     <nb-phone-input [(ngModel)]="phone" aria-label="Phone" />

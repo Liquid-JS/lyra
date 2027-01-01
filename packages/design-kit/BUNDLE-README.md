@@ -1,6 +1,6 @@
 # Lyra design kit
 
-The components of [Lyra](https://liquid-js.github.io/lyra/), an Angular UI library, as Sketch symbols: every size,
+The components of [Lyra](https://lyra.liquid-js.io/), an Angular UI library, as Sketch symbols: every size,
 shape, appearance, status and state they have in code, made from the components themselves, with the theme's colours
 as colour variables and its typography as text styles. A design made with it maps to code, component by component.
 
@@ -21,7 +21,7 @@ This copy was built from Lyra {{version}} on {{date}}.
 
 1.  Move `Lyra design kit.sketch` to where you keep your designs and open it. It's your copy: change it as you need.
 2.  Install the plugin, then make the kit yours: set your colours, fonts and corners on its **Theme** page and run
-    **Plugins › Lyra › Apply theme**, or make a theme in the [Theme Editor](https://liquid-js.github.io/lyra/theme/theme-editor/)
+    **Plugins › Lyra › Apply theme**, or make a theme in the [Theme Editor](https://lyra.liquid-js.io/theme/theme-editor/)
     and run the script its **Design kit** tab gives you.
 3.  Add the kit as a library, in Sketch's **Settings › Libraries**, and start a design in a document of its own.
 4.  Place the layout for your screen's size, e.g. `Adaptive Layout/Laptop`, then the components' starters, e.g.
@@ -29,14 +29,14 @@ This copy was built from Lyra {{version}} on {{date}}.
 5.  Run **Plugins › Lyra › Check design** before handing it over: it lists what the design does beyond the kit, and
     what each takes in the app.
 
-The [design kit guide](https://liquid-js.github.io/lyra/docs/guides/design-kit/) has each step in full: themes,
+The [design kit guide](https://lyra.liquid-js.io/docs/guides/design-kit/) has each step in full: themes,
 fonts, starters, composing screens, right to left, and keeping designs up to date as the kit changes.
 
 ## Build a design
 
-Hand over the design with `lyra-kit.json`. [Design kit in code](https://liquid-js.github.io/lyra/docs/guides/design-kit-in-code/)
+Hand over the design with `lyra-kit.json`. [Design kit in code](https://lyra.liquid-js.io/docs/guides/design-kit-in-code/)
 shows how a developer or an agent turns each symbol into a component with its inputs, and the design's theme into the
-app's. [Scripting the design kit](https://liquid-js.github.io/lyra/docs/guides/scripting-the-design-kit/) is for
+app's. [Scripting the design kit](https://lyra.liquid-js.io/docs/guides/scripting-the-design-kit/) is for
 agents that design through Sketch's plugin API.
 
 ## Updates

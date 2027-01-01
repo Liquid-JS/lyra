@@ -13,7 +13,7 @@
         "url": "git+https://github.com/Liquid-JS/lyra.git",
         "directory": "packages/lyra"
     },
-    "homepage": "https://liquid-js.github.io/lyra/",
+    "homepage": "https://lyra.liquid-js.io/",
     "keywords": [
         "angular",
         "angular-components",

@@ -29,6 +29,6 @@ If your use case isn't covered, look through the documentation and the existing 
     Sass, CSS variables or for the design kit.
 -   **[Example apps](examples)** and the **[playground](playground)**: whole screens built with Lyra, and every
     component's options to try.
--   **For agents and other tools**: [llms.txt](https://liquid-js.github.io/lyra/llms.txt) lists every page as Markdown,
-    and [llms-full.txt](https://liquid-js.github.io/lyra/llms-full.txt) has them all in one file. Each page names its own
+-   **For agents and other tools**: [llms.txt](https://lyra.liquid-js.io/llms.txt) lists every page as Markdown,
+    and [llms-full.txt](https://lyra.liquid-js.io/llms-full.txt) has them all in one file. Each page names its own
     Markdown in its head.

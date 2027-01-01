@@ -9,9 +9,9 @@ route guards.
 
 ## Quick links
 
--   [Introduction](https://liquid-js.github.io/lyra/extras/auth/introduction/)
--   [Installation](https://liquid-js.github.io/lyra/extras/auth/installation/)
--   [Configuring a strategy](https://liquid-js.github.io/lyra/extras/auth/configuring-a-strategy/)
+-   [Introduction](https://lyra.liquid-js.io/extras/auth/introduction/)
+-   [Installation](https://lyra.liquid-js.io/extras/auth/installation/)
+-   [Configuring a strategy](https://lyra.liquid-js.io/extras/auth/configuring-a-strategy/)
 
 ### Installing
 
@@ -19,7 +19,7 @@ route guards.
 npm install --save @liquid-js/lyr-auth
 ```
 
-The built-in pages also need [Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra/).
+The built-in pages also need [Lyra](https://lyra.liquid-js.io/docs/guides/install-lyra/).
 
 ### Provide a strategy
 

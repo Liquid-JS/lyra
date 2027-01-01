@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser'
 import { withTrailingSlash } from './trailing-slash-url-serializer'
 
 /** Where the docs are published: canonical URLs and link previews point there. */
-export const NGD_SITE_URL = 'https://liquid-js.github.io/lyra/'
+export const NGD_SITE_URL = 'https://lyra.liquid-js.io/'
 
 /** The site's own title and description, for the home page and pages that have none of their own. */
 export const NGD_SITE_TITLE = 'Lyra - Customizable Angular UI Library, Auth and Security'

@@ -15,12 +15,12 @@ A look isn't the platform's own UI toolkit, nor a copy of it. Its components are
 from Eva, and Lyra's behaviour; some platform controls and patterns have no Lyra component. It gives one product the
 same components and code on every platform, drawn in a way each platform's users know, but it isn't plug and play:
 plan design work for each platform, so the app feels right there rather than like an imitation. See
-[What a look isn't](https://liquid-js.github.io/lyra/docs/guides/platform-looks/#what-a-look-isn-t).
+[What a look isn't](https://lyra.liquid-js.io/docs/guides/platform-looks/#what-a-look-isn-t).
 
 ## Quick links
 
--   [Platform looks](https://liquid-js.github.io/lyra/docs/guides/platform-looks/)
--   [Native apps](https://liquid-js.github.io/lyra/docs/guides/native-apps/)
+-   [Platform looks](https://lyra.liquid-js.io/docs/guides/platform-looks/)
+-   [Native apps](https://lyra.liquid-js.io/docs/guides/native-apps/)
 
 ### Installing
 

@@ -9,14 +9,14 @@ libraries of the components it uses.
 
 ## Quick links
 
--   [QR code](https://liquid-js.github.io/lyra/extras/components/qr-code/overview/)
--   [Markdown editor](https://liquid-js.github.io/lyra/extras/components/markdown-editor/overview/)
--   [Markdown viewer](https://liquid-js.github.io/lyra/extras/components/markdown-viewer/overview/)
--   [Phone input](https://liquid-js.github.io/lyra/extras/components/phone-input/overview/)
--   [Input mask](https://liquid-js.github.io/lyra/extras/components/input-mask/overview/)
--   [Color picker](https://liquid-js.github.io/lyra/extras/components/color-picker/overview/)
--   [Chart](https://liquid-js.github.io/lyra/extras/components/chart/overview/)
--   [Video and audio](https://liquid-js.github.io/lyra/extras/components/video-audio/overview/)
+-   [QR code](https://lyra.liquid-js.io/extras/components/qr-code/overview/)
+-   [Markdown editor](https://lyra.liquid-js.io/extras/components/markdown-editor/overview/)
+-   [Markdown viewer](https://lyra.liquid-js.io/extras/components/markdown-viewer/overview/)
+-   [Phone input](https://lyra.liquid-js.io/extras/components/phone-input/overview/)
+-   [Input mask](https://lyra.liquid-js.io/extras/components/input-mask/overview/)
+-   [Color picker](https://lyra.liquid-js.io/extras/components/color-picker/overview/)
+-   [Chart](https://lyra.liquid-js.io/extras/components/chart/overview/)
+-   [Video and audio](https://lyra.liquid-js.io/extras/components/video-audio/overview/)
 
 ### Installing
 

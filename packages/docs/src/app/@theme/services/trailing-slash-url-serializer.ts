@@ -1,7 +1,7 @@
 import { DefaultUrlSerializer, type UrlTree } from '@angular/router'
 
 /**
- * The docs' addresses end in a slash, e.g. `/lyra/docs/getting-started/what-is-lyra/`, where GitHub Pages serves a
+ * The docs' addresses end in a slash, e.g. `/docs/getting-started/what-is-lyra/`, where GitHub Pages serves a
  * prerendered page's index.html rather than redirecting to it; a sitemap's and a canonical link's URLs end so too. The
  * router reads them without the slash, which would otherwise be an empty last segment.
  */

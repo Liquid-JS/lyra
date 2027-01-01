@@ -8,8 +8,8 @@ Firebase authentication strategies for Lyra Auth: email and password, Google, Fa
 
 ## Quick links
 
--   [Firebase authentication](https://liquid-js.github.io/lyra/extras/auth/firebase-authentication/)
--   [Lyra Auth](https://liquid-js.github.io/lyra/extras/auth/introduction/)
+-   [Firebase authentication](https://lyra.liquid-js.io/extras/auth/firebase-authentication/)
+-   [Lyra Auth](https://lyra.liquid-js.io/extras/auth/introduction/)
 
 ### Installing
 

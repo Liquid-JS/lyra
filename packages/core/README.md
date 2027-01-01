@@ -8,11 +8,11 @@ Customizable Angular UI components: over 50 components, a layout, and a theming 
 
 ## Quick links
 
--   [Documentation](https://liquid-js.github.io/lyra/)
--   [Getting started](https://liquid-js.github.io/lyra/docs/guides/install-lyra/)
--   [Components](https://liquid-js.github.io/lyra/components/all-components/)
--   [Theme editor](https://liquid-js.github.io/lyra/theme/theme-editor/)
--   [Docs as Markdown](https://liquid-js.github.io/lyra/llms.txt), for agents and other tools that read text: every page, a `.md` beside it
+-   [Documentation](https://lyra.liquid-js.io/)
+-   [Getting started](https://lyra.liquid-js.io/docs/guides/install-lyra/)
+-   [Components](https://lyra.liquid-js.io/components/all-components/)
+-   [Theme editor](https://lyra.liquid-js.io/theme/theme-editor/)
+-   [Docs as Markdown](https://lyra.liquid-js.io/llms.txt), for agents and other tools that read text: every page, a `.md` beside it
 
 ### Installing
 
@@ -46,7 +46,7 @@ bootstrapApplication(AppComponent, {
 ```
 
 Add a prebuilt theme to the `styles` in `angular.json`, or install a
-[customizable theme](https://liquid-js.github.io/lyra/theme/customization/enable-customizable-theme/):
+[customizable theme](https://lyra.liquid-js.io/theme/customization/enable-customizable-theme/):
 
 ```json
 "styles": [

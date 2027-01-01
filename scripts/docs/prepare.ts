@@ -105,7 +105,7 @@ const version = JSON.parse(readFileSync(join(root, 'lerna.json'), 'utf8')).versi
 writeIfChanged(join(docsSrc, 'version.ts'), `export const VERSION_NAME = '${version}'\n`)
 writeIfChanged(
     join(docsPublic, 'versions.json'),
-    JSON.stringify([{ checkoutTarget: 'master', name: version, path: '/lyra/', isCurrent: true }], null, 4) + '\n'
+    JSON.stringify([{ checkoutTarget: 'master', name: version, path: '/', isCurrent: true }], null, 4) + '\n'
 )
 
 // Without a leading licence header comment, so examples read cleanly in the docs; other files, e.g. pictures, as they are.

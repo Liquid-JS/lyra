@@ -17,7 +17,7 @@ export const OAUTH2_ROUTES: Routes = [
                             endpoint: 'https://accounts.google.com/o/oauth2/v2/auth',
                             responseType: NbOAuth2ResponseType.TOKEN,
                             scope: 'https://www.googleapis.com/auth/userinfo.profile',
-                            redirectUri: 'https://liquid-js.github.io/lyra/example/oauth2/callback'
+                            redirectUri: 'https://lyra.liquid-js.io/example/oauth2/callback'
                         },
                         redirect: {
                             success: '/example/oauth2'

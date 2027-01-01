@@ -11,7 +11,7 @@ test('renders a QR code from lyr-extras', async ({ page }) => {
     // Drawn on a canvas in the browser, in place of the SVG.
     await expect(page.locator('nb-qr-code canvas')).toBeVisible()
     await expect(page.locator('nb-qr-code svg')).toBeHidden()
-    await expect(page.locator('nb-qr-code')).toHaveAttribute('aria-label', 'https://liquid-js.github.io/lyra/')
+    await expect(page.locator('nb-qr-code')).toHaveAttribute('aria-label', 'https://lyra.liquid-js.io/')
 })
 
 test('renders markdown and a markdown editor from lyr-extras', async ({ page }) => {

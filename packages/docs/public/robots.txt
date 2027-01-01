@@ -1,1 +1,1 @@
-Sitemap: https://liquid-js.github.io/lyra/sitemap.xml
+Sitemap: https://lyra.liquid-js.io/sitemap.xml

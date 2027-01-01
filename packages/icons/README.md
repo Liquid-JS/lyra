@@ -8,9 +8,9 @@ Lyra's icon pack for `nb-icon`: SVG icons, most in a fill and an outline style.
 
 ## Quick links
 
--   [Icon browser](https://liquid-js.github.io/lyra/icons/browse-icons/)
--   [Register icon packs](https://liquid-js.github.io/lyra/icons/register-icon-packs/)
--   [Icon component](https://liquid-js.github.io/lyra/components/more/icon/overview/)
+-   [Icon browser](https://lyra.liquid-js.io/icons/browse-icons/)
+-   [Register icon packs](https://lyra.liquid-js.io/icons/register-icon-packs/)
+-   [Icon component](https://lyra.liquid-js.io/components/more/icon/overview/)
 
 ### Installing
 
@@ -34,7 +34,7 @@ bootstrapApplication(AppComponent, {
 
 `provideNbIcons()` keeps the icons out of the bundle: each loads the first time it's shown, and a server-rendered page
 comes with its icons. To bundle some or all of them instead, see
-[Register icon packs](https://liquid-js.github.io/lyra/icons/register-icon-packs/).
+[Register icon packs](https://lyra.liquid-js.io/icons/register-icon-packs/).
 
 ### Include it in HTML template
 

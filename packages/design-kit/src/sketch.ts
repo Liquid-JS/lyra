@@ -501,7 +501,7 @@ function writePlugin(themeScript: string, checkScript: string, mirrorScript: str
         name: 'Lyra design kit',
         description: 'Applies a theme to the Lyra design kit, and to designs made with it, as the app applies it.',
         author: 'Lyra',
-        homepage: 'https://liquid-js.github.io/lyra/docs/guides/design-kit',
+        homepage: 'https://lyra.liquid-js.io/docs/guides/design-kit',
         identifier: 'io.github.liquid-js.lyra.design-kit',
         version,
         bundleVersion: 1,

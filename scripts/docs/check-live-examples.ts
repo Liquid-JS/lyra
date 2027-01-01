@@ -10,7 +10,7 @@ import { chromium, type Browser, type CDPSession, type Page } from 'playwright'
  * Needs the docs and the playground served, e.g. a `yarn docs:build` served as the site is, and `yarn start`:
  *
  * ```sh
- * node scripts/docs/check-live-examples.ts --docs http://localhost:4100/lyra/ --playground http://localhost:4200/
+ * node scripts/docs/check-live-examples.ts --docs http://localhost:4100/ --playground http://localhost:4200/
  * ```
  *
  * The docs' pages come from the site's `sitemap.xml`, or from `--pages <file>`, a path a line, e.g.
@@ -21,7 +21,7 @@ const option = (name: string, fallback: string) => {
     const index = args.indexOf(`--${name}`)
     return index >= 0 ? args[index + 1] : fallback
 }
-const docs = option('docs', 'http://localhost:4100/lyra/')
+const docs = option('docs', 'http://localhost:4100/')
 const playground = option('playground', 'http://localhost:4200/')
 const concurrency = Number(option('concurrency', '3'))
 

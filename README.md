@@ -2,7 +2,7 @@
 
 [![GitHub license](https://img.shields.io/github/license/Liquid-JS/lyra.svg)](https://github.com/Liquid-JS/lyra/blob/master/LICENSE.txt)
 
-[![Lyra: Angular components, themes and a design kit](packages/docs/public/assets/social-card.jpg)](https://liquid-js.github.io/lyra/)
+[![Lyra: Angular components, themes and a design kit](packages/docs/public/assets/social-card.jpg)](https://lyra.liquid-js.io/)
 
 A customizable Angular UI library: over 50 components, six built-in themes, and Auth and Security packages.
 
@@ -30,7 +30,7 @@ export class WelcomeComponent {}
 ```
 
 Lyra ships no fonts. The default theme uses Inter: load it in your `index.html`, e.g. from Google Fonts, or set your own
-font in the theme. [Install Lyra](https://liquid-js.github.io/lyra/docs/guides/install-lyra/) has the `ng add` options
+font in the theme. [Install Lyra](https://lyra.liquid-js.io/docs/guides/install-lyra/) has the `ng add` options
 and how to set Lyra up by hand.
 
 ## Packages
@@ -50,10 +50,10 @@ Package majors track the Angular major they support.
 
 ## Quick links
 
--   [Documentation](https://liquid-js.github.io/lyra/)
--   [Getting started](https://liquid-js.github.io/lyra/docs/guides/install-lyra/)
--   [Components](https://liquid-js.github.io/lyra/components/all-components/)
--   [Migrating from Nebular](https://liquid-js.github.io/lyra/docs/migration/migrating-from-nebular/)
+-   [Documentation](https://lyra.liquid-js.io/)
+-   [Getting started](https://lyra.liquid-js.io/docs/guides/install-lyra/)
+-   [Components](https://lyra.liquid-js.io/components/all-components/)
+-   [Migrating from Nebular](https://lyra.liquid-js.io/docs/migration/migrating-from-nebular/)
 
 ## Development
 

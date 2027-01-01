@@ -19,7 +19,7 @@ import type { Binding, Gradient, Kit, Layer, LayerStyle, Paint, Starter, TextSty
 
 const root = resolve(import.meta.dirname, '..', '..', '..')
 const kitDir = join(root, 'dist', 'design-kit')
-const DOCS = 'https://liquid-js.github.io/lyra/'
+const DOCS = 'https://lyra.liquid-js.io/'
 
 interface ApiClass {
     name: string

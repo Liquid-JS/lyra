@@ -1,7 +1,7 @@
 {
     "$schema": "https://context7.com/schema/context7.json",
     "projectTitle": "Lyra (@liquid-js/lyra)",
-    "description": "Lyra's Angular packages: lyr-core's components and themes, lyr-icons, lyr-auth, lyr-security, lyr-extras, lyr-native, the date adapters and the ng add schematic, with their doc comments. The guides and component pages are in Lyra's docs, liquid-js.github.io/lyra.",
+    "description": "Lyra's Angular packages: lyr-core's components and themes, lyr-icons, lyr-auth, lyr-security, lyr-extras, lyr-native, the date adapters and the ng add schematic, with their doc comments. The guides and component pages are in Lyra's docs, lyra.liquid-js.io.",
     "folders": [
         "packages/core",
         "packages/icons",

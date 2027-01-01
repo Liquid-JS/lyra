@@ -77,7 +77,7 @@ let nextDialogId = 0
  * and `2:30 PM` in a 12-hour one, `hh:mm a`, which needs its AM or PM. Text in another format, e.g. `14.30`, doesn't
  * parse. For other formats, `provideNbDateFnsDate()` or `provideNbMomentDate()` read times with date-fns or moment;
  * see "Formatting Issue" at
- * <a href="https://liquid-js.github.io/lyra/components/forms/datepicker/overview#formatting-issue">Date picker docs</a>
+ * <a href="https://lyra.liquid-js.io/components/forms/datepicker/overview#formatting-issue">Date picker docs</a>
  * for installation instructions.
  * </div>
  * </div>
@@ -394,7 +394,7 @@ export class NbTimePickerDirective<D> implements AfterViewInit, ControlValueAcce
         if (this.dateService.getId() === 'native' && isDevMode()) {
             console.warn(
                 'Date.parse does not support parsing time with custom format.' +
-                    ' See details here https://liquid-js.github.io/lyra/components/forms/datepicker/overview#native-parse-issue'
+                    ' See details here https://lyra.liquid-js.io/components/forms/datepicker/overview#native-parse-issue'
             )
         }
         this.timepicker().setHost(this.hostRef)

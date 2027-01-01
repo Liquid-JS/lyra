@@ -23,7 +23,7 @@ import { CONTEXT7_ASK, writeMarkdown } from './markdown.ts'
 
 const root = resolve(import.meta.dirname, '..', '..')
 const dist = join(root, 'dist', 'docs')
-const siteUrl = 'https://liquid-js.github.io/lyra/'
+const siteUrl = 'https://lyra.liquid-js.io/'
 const shell = join(dist, 'index.csr.html')
 
 const pages = docsPages(structure)
