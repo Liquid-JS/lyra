@@ -7,6 +7,7 @@ import { ProgressBarSizeComponent } from '../../../../../playground/src/playgrou
 import { ProgressBarStatusComponent } from '../../../../../playground/src/playground/with-layout/progress-bar/progress-bar-status.component'
 import { ProgressBarValueComponent } from '../../../../../playground/src/playground/with-layout/progress-bar/progress-bar-value.component'
 import { ProgressBarLineComponent } from '../../../../../playground/src/playground/with-layout/progress-bar/progress-bar-line.component'
+import { ProgressBarIndeterminateComponent } from '../../../../../playground/src/playground/with-layout/progress-bar/progress-bar-indeterminate.component'
 import { NgdExampleEnvironmentDirective } from '../example-environment.directive'
 
 /** The progress-bar examples, by id, with the providers their routes give them. */
@@ -37,6 +38,9 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         @case ('progress-bar/progress-bar-line.component') {
           <nb-progress-bar-line />
         }
+        @case ('progress-bar/progress-bar-indeterminate.component') {
+          <nb-progress-bar-indeterminate />
+        }
       }
     </ng-container>
   `,
@@ -48,7 +52,8 @@ import { NgdExampleEnvironmentDirective } from '../example-environment.directive
         ProgressBarSizeComponent,
         ProgressBarStatusComponent,
         ProgressBarValueComponent,
-        ProgressBarLineComponent
+        ProgressBarLineComponent,
+        ProgressBarIndeterminateComponent
     ]
 })
 export class NgdProgressBarExamplesComponent {

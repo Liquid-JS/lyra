@@ -109,3 +109,66 @@
     text-align: center;
     overflow: hidden;
 }
+
+// Indeterminate: a segment runs along the track, from before its start to past its end, and an arc turns round the
+// ring. Reduced motion fades the whole track in and out instead.
+:host(.indeterminate) {
+    .progress-container {
+        position: relative;
+    }
+
+    .progress-value {
+        position: absolute;
+        inset-block: 0;
+        width: 40%;
+        animation: nb-progress-run 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    .progress-ring {
+        --nb-progress: 25;
+    }
+
+    .progress-ring:before,
+    .progress-ring-caps {
+        animation: nb-progress-turn 1s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .progress-value {
+            inset-inline-start: 0;
+            width: 100%;
+            animation: nb-progress-fade 1s ease-in-out infinite alternate;
+        }
+
+        .progress-ring {
+            --nb-progress: 100;
+        }
+
+        .progress-ring:before,
+        .progress-ring-caps {
+            animation: nb-progress-fade 1s ease-in-out infinite alternate;
+        }
+    }
+}
+
+@keyframes nb-progress-run {
+    from {
+        inset-inline-start: -40%;
+    }
+
+    to {
+        inset-inline-start: 100%;
+    }
+}
+
+@keyframes nb-progress-turn {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes nb-progress-fade {
+    to {
+        opacity: 0.35;
+    }
+}

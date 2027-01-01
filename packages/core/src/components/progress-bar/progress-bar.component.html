@@ -1,6 +1,6 @@
 <!-- One projection slot, shown in either shape. -->
 <ng-template #content>
-    @if (displayValue()) {
+    @if (displayValue() && !indeterminate()) {
     <span>{{ value() }}%</span>
     }
     <ng-content />
@@ -8,7 +8,7 @@
 
 @if (shape() === 'ring') {
 <div class="progress-ring"
-    [style.--nb-progress]="shownValue()">
+    [style.--nb-progress]="indeterminate() ? null : shownValue()">
     <!-- The value's ends, drawn by the line caps of two dots: nothing for butt ends. -->
     <svg class="progress-ring-caps"
         aria-hidden="true">
@@ -26,14 +26,17 @@
 <!-- A thin line, too thin for text: the value or custom text after it, at its end. -->
 <div class="progress-container">
     <div class="progress-value"
-        [style.width.%]="value()"></div>
+        [style.width.%]="indeterminate() ? null : value()"></div>
 </div>
 <div class="progress-line-text"><ng-container [ngTemplateOutlet]="content" /></div>
 } @else {
 <div class="progress-container">
     <div class="progress-value"
-        [style.width.%]="value()">
+        [style.width.%]="indeterminate() ? null : value()">
+        <!-- A moving segment holds no text. -->
+        @if (!indeterminate()) {
         <ng-container [ngTemplateOutlet]="content" />
+        }
     </div>
 </div>
 }

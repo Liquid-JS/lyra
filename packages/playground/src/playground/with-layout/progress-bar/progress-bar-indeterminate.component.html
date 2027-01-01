@@ -1,0 +1,26 @@
+<nb-card>
+    <nb-card-body>
+        <div class="indicators">
+            <nb-progress-bar status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Sync" />
+            <nb-progress-bar shape="line"
+                status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Update">Checking…</nb-progress-bar>
+            <nb-progress-bar shape="ring"
+                status="primary"
+                [indeterminate]="indeterminate()"
+                [value]="60"
+                aria-label="Import" />
+        </div>
+
+        <div class="actions">
+            <button nbButton
+                size="small"
+                (click)="indeterminate.set(!indeterminate())">{{ indeterminate() ? 'Show progress' : 'Indeterminate' }}</button>
+        </div>
+    </nb-card-body>
+</nb-card>

@@ -71,6 +71,13 @@ declare const $localize: NbLocalize
  *
  * The filled part animates as the value and the status change:
  * @stacked-example(Progress bar interactive, progress-bar/progress-bar-interactive.component)
+ *
+ * `indeterminate` shows that something is in progress when how far isn't known, as each platform's indeterminate
+ * indicator does: a segment runs along a bar or a line, and an arc turns round a ring. Assistive technologies hear no
+ * value. Use it where content is refreshing in place, e.g. along a table's top while it reloads, and keep the content
+ * shown. A bar shows no text meanwhile; a line shows its custom text after it, and a ring in its middle. When the user
+ * prefers reduced motion, the whole bar, line or ring fades in and out instead:
+ * @stacked-example(Indeterminate progress, progress-bar/progress-bar-indeterminate.component)
  * @playground
  * ```html
  * <nb-progress-bar value="40" />
@@ -159,7 +166,7 @@ declare const $localize: NbLocalize
         'role': 'progressbar',
         'aria-valuemin': '0',
         'aria-valuemax': '100',
-        '[attr.aria-valuenow]': 'shownValue()',
+        '[attr.aria-valuenow]': 'indeterminate() ? null : shownValue()',
         // Named as a progress bar must be: by `aria-label`, or "Progress", as a spinner is "Loading...".
         '[attr.aria-label]': 'ariaLabel() ?? texts().label'
     }
@@ -191,6 +198,12 @@ export class NbProgressBarComponent {
      */
     readonly displayValue = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
 
+    /**
+     * Shows that something is in progress without saying how far, e.g. while content refreshes in place: a segment runs
+     * along the bar or the line, or an arc turns round the ring. `value` and `displayValue` don't show meanwhile.
+     */
+    readonly indeterminate = input<boolean, NbBooleanInput>(false, { transform: convertToBoolProperty })
+
     protected readonly nbDefaults = injectNbDefaults('progressBar')
 
     /**
@@ -211,7 +224,8 @@ export class NbProgressBarComponent {
         [
             this.size() && `size-${this.size()}`,
             this.status() && `status-${this.status()}`,
-            `shape-${this.shape()}`
+            `shape-${this.shape()}`,
+            this.indeterminate() && 'indeterminate'
         ].filter(Boolean)
     )
 }
