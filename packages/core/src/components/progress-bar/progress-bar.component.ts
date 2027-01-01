@@ -55,7 +55,8 @@ declare const $localize: NbLocalize
  * @stacked-example(Progress bar value, progress-bar/progress-bar-value.component)
  *
  * `shape="ring"` draws the progress as a ring, filling clockwise from the top, with the value or custom text in its
- * middle:
+ * middle. A `tiny` ring fits its value only in 7px text: show the value in a label beside it or in a tooltip
+ * instead, or leave it out:
  * @stacked-example(Progress ring, progress-bar/progress-bar-ring.component)
  *
  * The ring's value ends square across it. A theme's `progress-bar-ring-line-cap: round` rounds both ends, as many

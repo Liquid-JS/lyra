@@ -150,3 +150,42 @@ describe('nb-progress-bar ring', () => {
         expect(getComputedStyle(element('.bar .progress-value')).transitionDuration).not.toBe('0s')
     })
 })
+
+@Component({
+    template: `
+    <div class="nb-theme-default">
+      @for (size of sizes; track size) {
+        <nb-progress-bar [attr.data-size]="size" shape="ring" [size]="size" [value]="100" displayValue />
+      }
+    </div>
+  `,
+    styleUrl: './progress-ring.spec.scss',
+    encapsulation: ViewEncapsulation.None,
+    imports: [NbProgressBarComponent]
+})
+class ProgressRingSizesComponent {
+    readonly sizes = ['tiny', 'small', 'medium', 'large', 'giant'] as const
+}
+
+describe('nb-progress-bar ring text', () => {
+    it('should fit "100%" inside the ring, clear of its line, in each size', async () => {
+        TestBed.configureTestingModule({ providers: [provideNbTheme()] })
+        const fixture = TestBed.createComponent(ProgressRingSizesComponent)
+        document.body.appendChild(fixture.nativeElement)
+        fixture.detectChanges()
+        await fixture.whenStable()
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+        for (const size of fixture.componentInstance.sizes) {
+            const ring = (fixture.nativeElement as HTMLElement).querySelector(`[data-size="${size}"] .progress-ring`) as HTMLElement
+            const style = getComputedStyle(ring)
+            const inner = ring.getBoundingClientRect().width - 2 * parseFloat(style.getPropertyValue('--nb-progress-thickness')) * rem
+            const text = (ring.querySelector('.progress-ring-content span') as HTMLElement).getBoundingClientRect().width
+            // Inside the line in whatever font renders it; and, as "100%" is at most 2.9em wide in a UI font, 1.5px clear
+            // of it on each side.
+            expect(text, size).toBeLessThanOrEqual(inner)
+            expect(parseFloat(style.fontSize) * 2.9 + 3, size).toBeLessThanOrEqual(inner + 0.01)
+        }
+        fixture.destroy()
+        ;(fixture.nativeElement as HTMLElement).remove()
+    })
+})
