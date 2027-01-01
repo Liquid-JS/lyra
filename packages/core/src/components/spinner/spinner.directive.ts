@@ -43,7 +43,9 @@ import { NbSpinnerComponent } from './spinner.component'
  * `nbSpinnerStatus` colours it:
  * @stacked-example(Spinner Colors, spinner/spinner-colors.component)
  *
- * `nbSpinnerSize` sizes it:
+ * `nbSpinnerSize` sizes it. Unset, a spinner on a button, a button toggle, a split button or an action takes that
+ * control's size, so it fits it; elsewhere it takes the app's default size (`provideNbComponentDefaults`), as a
+ * platform look sets it:
  * @stacked-example(Spinner Sizes, spinner/spinner-sizes.component)
  *
  * On a button:
@@ -79,8 +81,11 @@ export class NbSpinnerDirective {
     /** `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`. */
     readonly spinnerStatus = input<NbComponentOrCustomStatus>('basic', { alias: 'nbSpinnerStatus' })
 
-    /** `tiny`, `small`, `medium` (default), `large` or `giant`. */
-    readonly spinnerSize = input<NbComponentSize>('medium', { alias: 'nbSpinnerSize' })
+    /**
+     * `tiny`, `small`, `medium`, `large` or `giant`. Unset, the size of the control it's on, e.g. a button, or the
+     * app's default.
+     */
+    readonly spinnerSize = input<NbComponentSize | undefined>(undefined, { alias: 'nbSpinnerSize' })
 
     /** Whether the spinner shows. */
     readonly nbSpinner = input<boolean, unknown>(false, { transform: Boolean })
@@ -108,7 +113,10 @@ export class NbSpinnerDirective {
 
     private show(): ComponentRef<NbSpinnerComponent> {
         if (!this.spinner) {
-            this.spinner = this.directiveView.createComponent(NbSpinnerComponent)
+            // In the element's own injector, so a spinner on a control finds it, and fits it.
+            this.spinner = this.directiveView.createComponent(NbSpinnerComponent, {
+                injector: this.directiveView.injector
+            })
             this.renderer.appendChild(this.directiveElement.nativeElement, this.spinner.location.nativeElement)
         }
         return this.spinner

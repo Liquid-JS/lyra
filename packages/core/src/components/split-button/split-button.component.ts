@@ -10,6 +10,7 @@ import { NbComponentSize } from '../component-size'
 import { NbComponentOrCustomStatus } from '../component-status'
 import { NbAdjustmentValues, NbPositionValues } from '../cdk/overlay/overlay-position'
 import { NbContextMenuDirective } from '../context-menu/context-menu.directive'
+import { NB_SPINNER_CONTAINER } from '../spinner/spinner-container'
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { NbIconComponent } from '../icon/icon.component'
 import { NbMenuItem } from '../menu/menu.service'
@@ -61,7 +62,11 @@ declare const $localize: NbLocalize
     </button>
   `,
     imports: [NbButtonComponent, NbContextMenuDirective, NbIconComponent],
-    providers: [{ provide: NB_BUTTON_GROUP, useExisting: NbSplitButtonComponent }],
+    providers: [
+        { provide: NB_BUTTON_GROUP, useExisting: NbSplitButtonComponent },
+        // A spinner on the split button fits it.
+        { provide: NB_SPINNER_CONTAINER, useExisting: NbSplitButtonComponent }
+    ],
     host: {
         'role': 'group',
         '[class]': 'hostClasses()'

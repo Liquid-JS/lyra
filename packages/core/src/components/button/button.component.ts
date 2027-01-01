@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, input, Renderer2 } from '@angular/core'
 
 import { convertToBoolProperty, NbBooleanInput } from '../helpers'
+import { NB_SPINNER_CONTAINER } from '../spinner/spinner-container'
 import { NbButton } from './base-button'
 
 /**
@@ -575,7 +576,9 @@ import { NbButton } from './base-button'
     // Loading, it shows a spinner of its own styles in place of the content.
     template: '<ng-content />',
     providers: [
-        { provide: NbButton, useExisting: NbButtonComponent }
+        { provide: NbButton, useExisting: NbButtonComponent },
+        // A spinner on the button fits it.
+        { provide: NB_SPINNER_CONTAINER, useExisting: NbButtonComponent }
     ]
 })
 export class NbButtonComponent extends NbButton {

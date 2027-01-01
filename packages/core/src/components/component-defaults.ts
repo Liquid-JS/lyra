@@ -96,8 +96,8 @@ export interface NbControlDefaults {
 /**
  * Defaults for the components' `shape`, `size` and `appearance`, which a component's own inputs override. `shape` and
  * `size` at the top apply to the controls (buttons, button groups, fields, selects, tags, checkboxes, radios, toggles,
- * sliders, file drops, swatches), `size` to progress bars too, `appearance` at the top to each component that has it,
- * and each type's own defaults to that type.
+ * sliders, file drops, swatches), `size` to progress bars and spinners too, `appearance` at the top to each component
+ * that has it, and each type's own defaults to that type.
  */
 export interface NbComponentDefaults extends NbControlDefaults {
     /**
@@ -169,6 +169,11 @@ export interface NbComponentDefaults extends NbControlDefaults {
      */
     progressBar?: { shape?: NbProgressBarShape, size?: NbComponentSize }
     /**
+     * Spinners (`nb-spinner` and `nbSpinner`): `size`, over the controls' size, which they take too, as a platform
+     * look sets it; a spinner on a button or an action takes that control's size instead.
+     */
+    spinner?: { size?: NbComponentSize }
+    /**
      * Breadcrumbs: `separatorIcon` between them instead of a `/`, by name or config, e.g. a chevron; mirrored in
      * right-to-left text. An `nbBreadcrumbSeparator` template wins.
      */
@@ -207,7 +212,7 @@ const CONTROLS: ReadonlySet<NbComponentDefaultsType> = new Set([
 ])
 
 // The types only the controls' size applies to: their `shape` is another kind, or they have none.
-const SIZED: ReadonlySet<NbComponentDefaultsType> = new Set(['progressBar'])
+const SIZED: ReadonlySet<NbComponentDefaultsType> = new Set(['progressBar', 'spinner'])
 
 // The appearances each type has, which the appearance at the top reaches. Toggles outside a group take the buttons'.
 const APPEARANCES: Partial<Record<NbComponentDefaultsType, ReadonlyArray<NbComponentAppearance>>> = {

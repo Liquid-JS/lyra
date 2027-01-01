@@ -4,6 +4,7 @@ import { convertToBoolProperty, NbBooleanInput } from '../helpers'
 import { type NbButtonAppearance, type NbButtonToggleAppearance } from '../component-appearance'
 import { NB_BUTTON_GROUP } from '../button/button-group-injection-tokens'
 import { NbButton } from '../button/base-button'
+import { NB_SPINNER_CONTAINER } from '../spinner/spinner-container'
 
 const toggleStatuses = ['primary', 'success', 'info', 'warning', 'danger', 'control']
 
@@ -22,7 +23,11 @@ const toggleStatuses = ['primary', 'success', 'info', 'warning', 'danger', 'cont
  */
 @Directive({
     selector: 'button[nbButtonToggle],a[nbButtonToggle]',
-    providers: [{ provide: NbButton, useExisting: NbButtonToggleDirective }],
+    providers: [
+        { provide: NbButton, useExisting: NbButtonToggleDirective },
+        // A spinner on the toggle fits it.
+        { provide: NB_SPINNER_CONTAINER, useExisting: NbButtonToggleDirective }
+    ],
     exportAs: 'nbButtonToggle',
     host: {
         '[attr.aria-pressed]': 'isLink ? null : isPressed()',

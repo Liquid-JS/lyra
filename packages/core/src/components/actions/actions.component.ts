@@ -13,6 +13,7 @@ import { NbBadgePosition, NbBadgeComponent } from '../badge/badge.component'
 import { NbContextMenuDirective } from '../context-menu/context-menu.directive'
 import { NbIconConfig, NbIconComponent } from '../icon/icon.component'
 import { NbMenuItem, NbMenuService } from '../menu/menu.service'
+import { NB_SPINNER_CONTAINER } from '../spinner/spinner-container'
 
 declare const $localize: NbLocalize
 
@@ -220,6 +221,8 @@ export class NbActionComponent {
         }
     `,
     imports: [forwardRef(() => NbActionComponent), NbContextMenuDirective, NbIconComponent],
+    // A spinner on an action fits it, at the actions' size.
+    providers: [{ provide: NB_SPINNER_CONTAINER, useExisting: NbActionsComponent }],
     host: {
         '[class]': '"size-" + size()',
         '[class.full-width]': 'fullWidth()',

@@ -1,8 +1,10 @@
-import { Component, input, computed } from '@angular/core'
+import { Component, computed, inject, input, linkedSignal } from '@angular/core'
 
 import { NbComponentSize } from '../component-size'
 import { NbComponentOrCustomStatus } from '../component-status'
+import { injectNbDefaults } from '../component-defaults'
 import { injectNbTexts, NbLocalize } from '../../services/texts.service'
+import { NB_SPINNER_CONTAINER } from './spinner-container'
 
 /** @internal */
 declare const $localize: NbLocalize
@@ -10,6 +12,10 @@ declare const $localize: NbLocalize
 /**
  * A spinner with a message, "Loading..." by default; a `status` region, so assistive technologies announce it.
  * `nbSpinner` places one over an element while it loads.
+ *
+ * Unset, its `size` fits the button, button toggle, split button or action it's on or in, at that control's size;
+ * elsewhere it's the app's default (`provideNbComponentDefaults`): `spinner.size`, then the controls' size, as a
+ * platform look sets it, or `medium`.
  *
  * @styles
  *
@@ -67,8 +73,19 @@ export class NbSpinnerComponent {
     /** The message beside the spinner: "Loading..." when unset, none when empty. */
     readonly message = input<string>()
 
-    /** `tiny`, `small`, `medium` (default), `large` or `giant`. */
-    readonly size = input<NbComponentSize>('medium')
+    /**
+     * `tiny`, `small`, `medium`, `large` or `giant`. Unset, the size of the control it's on, e.g. a button, or the
+     * app's default.
+     */
+    readonly sizeInput = input<NbComponentSize | undefined>(undefined, { alias: 'size' })
+
+    protected readonly container = inject(NB_SPINNER_CONTAINER, { optional: true })
+    protected readonly nbDefaults = injectNbDefaults('spinner')
+
+    /** The size in use: the input's, the control's it's on, the app's default, or 'medium'. */
+    readonly size = linkedSignal<NbComponentSize>(
+        () => this.sizeInput() ?? this.container?.size() ?? this.nbDefaults().size ?? 'medium'
+    )
 
     /** `basic` (default), `primary`, `info`, `success`, `warning`, `danger` or `control`. */
     readonly status = input<NbComponentOrCustomStatus>('basic')
