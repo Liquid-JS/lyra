@@ -1163,7 +1163,26 @@ function stretchToField(top: Layer) {
             part.layout.hug.width = false
             part.layout.align = 'stretch'
             part.children.filter((child) => !child.absolute && child.kind !== 'text').forEach((child) => (child.fill = true))
+            stretchInside(part)
         }
+    }
+}
+
+/** The frames deeper in that hold a field, e.g. a search's form field and its control: each takes its parent's room. */
+function stretchInside(layer: Layer) {
+    if (!layer.layout || layer.layout.fixed) {
+        return
+    }
+    for (const part of layer.children.filter((child) => !child.absolute && holdsField(child))) {
+        if (layer.layout.direction === 'row') {
+            part.grow = true
+        } else {
+            part.fill = true
+        }
+        if (part.layout && !part.layout.fixed) {
+            part.layout.hug.width = false
+        }
+        stretchInside(part)
     }
 }
 

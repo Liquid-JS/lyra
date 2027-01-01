@@ -15,6 +15,8 @@ export const DESIGN_KIT_ROUTES: Routes = [
     { path: 'layout-footer', loadComponent: () => import('./layout.specimen').then((m) => m.LayoutSpecimenComponent) },
     { path: 'adaptive-layout', loadComponent: () => import('./adaptive-layout.specimen').then((m) => m.AdaptiveLayoutSpecimenComponent) },
     { path: 'site-layout', loadComponent: () => import('./site-layout.specimen').then((m) => m.SiteLayoutSpecimenComponent) },
+    // A search's bar opens under the layout's header, so its specimen has a layout of its own.
+    { path: 'search', loadComponent: () => import('./search.specimen').then((m) => m.SearchSpecimenComponent) },
     {
         path: '',
         component: DesignKitShellComponent,

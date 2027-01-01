@@ -532,6 +532,43 @@ export const COMPONENTS: Record<string, ComponentSpec> = {
             '.validation-text': 'Message'
         }
     },
+    // A search: a field in place, or the strip a bar opens under the layout's header, whose button is an icon button.
+    'search': {
+        name: 'Search',
+        code: {
+            class: 'NbSearchComponent',
+            inputs: {
+                type: '`field` is a search field in place, always there; `bar` is the strip that `nb-search type="bar"` opens under the layout\'s header, with the field, as its button, a ghost `Icon Button` with `search-outline` in the header, opens and closes it.',
+                device: 'Not an input: `phone` is a bar on a phone, narrower than its field\'s `search-bar-max-width` and its padding, whose field takes the room the padding leaves.'
+            },
+            notes: [
+                'Its placeholder is the `placeholder` input, `Search...` unless set; what a search projects, e.g. its results, shows under a field while it\'s in use.',
+                'A bar is as wide as the layout\'s header, its field centred, at most `search-bar-max-width` wide, padded by `search-bar-padding`: `Search/Bar` keeps its field that wide in the middle as it\'s drawn wider, and `Search/Bar/Phone`\'s field takes the room the padding leaves. A bar pushes the page down while it\'s open.'
+            ]
+        },
+        page: 'Form controls',
+        board: 'Searches',
+        // The bar is as wide as the layout's header, as the layouts' are drawn, and at a phone's width, where its field
+        // takes the width, as a resized symbol's can't.
+        viewport: { width: 1280, height: 800 },
+        variants: ['device=laptop', 'device=phone'],
+        viewports: { 'device=phone': { width: 390, height: 844 } },
+        symbol: { type: size, device: (value) => (value === 'phone' ? 'Phone' : '') },
+        style: [],
+        starter: { type: 'field', device: 'laptop' },
+        stretches: true,
+        // A laptop's bar's field stays in the middle of the bar as it's drawn wider.
+        floats: ['Form Field'],
+        // A form field's parts, named as the Form Field symbols' are.
+        parts: {
+            'root': 'Search',
+            '.search-field': 'Field',
+            '.nb-search-bar-content': 'Content',
+            'nb-form-field': 'Form Field',
+            '.nb-form-field-prefix-*': 'Prefix',
+            '.nb-form-control-container': 'Control'
+        }
+    },
     'alert': {
         name: 'Alert',
         code: {
